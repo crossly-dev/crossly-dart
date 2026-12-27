@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -21,84 +21,113 @@ class ListWorkflowApprovalsResponse {
   /// The rows.
   List<ListWorkflowApprovalsItem> data;
 
-  Pagination pagination;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  Pagination? pagination;
 
   /// Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty.
   Map<String, Object> meta;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorkflowApprovalsResponse &&
-     other.data == data &&
-     other.pagination == pagination &&
-     other.meta == meta;
+    _deepEquality.equals(other.data, data) &&
+    other.pagination == pagination &&
+    _deepEquality.equals(other.meta, meta);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (data == null ? 0 : data.hashCode) +
-    (pagination == null ? 0 : pagination.hashCode) +
-    (meta == null ? 0 : meta.hashCode);
+    // ignore: unnecessary_parenthesis
+    (data.hashCode) +
+    (pagination == null ? 0 : pagination!.hashCode) +
+    (meta.hashCode);
 
   @override
   String toString() => 'ListWorkflowApprovalsResponse[data=$data, pagination=$pagination, meta=$meta]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'data'] = data;
-    if (pagination != null) {
-      json[r'pagination'] = pagination;
+      json[r'data'] = this.data;
+    if (this.pagination != null) {
+      json[r'pagination'] = this.pagination;
+    } else {
+      json[r'pagination'] = null;
     }
-    if (meta != null) {
-      json[r'meta'] = meta;
-    }
+      json[r'meta'] = this.meta;
     return json;
   }
 
   /// Returns a new [ListWorkflowApprovalsResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorkflowApprovalsResponse fromJson(dynamic value) {
+  static ListWorkflowApprovalsResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'data'), 'Required key "ListWorkflowApprovalsResponse[data]" is missing from JSON.');
+        assert(json[r'data'] != null, 'Required key "ListWorkflowApprovalsResponse[data]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorkflowApprovalsResponse(
         data: ListWorkflowApprovalsItem.listFromJson(json[r'data']),
         pagination: Pagination.fromJson(json[r'pagination']),
-        meta: mapValueOfType<Map<String, Object>>(json, r'meta'),
+        meta: mapCastOfType<String, Object>(json, r'meta') ?? const {},
       );
     }
     return null;
   }
 
-  static List<ListWorkflowApprovalsResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorkflowApprovalsResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorkflowApprovalsResponse>[];
+  static List<ListWorkflowApprovalsResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorkflowApprovalsResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorkflowApprovalsResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorkflowApprovalsResponse> mapFromJson(dynamic json) {
     final map = <String, ListWorkflowApprovalsResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorkflowApprovalsResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorkflowApprovalsResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorkflowApprovalsResponse-objects as value to a dart map
-  static Map<String, List<ListWorkflowApprovalsResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorkflowApprovalsResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorkflowApprovalsResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorkflowApprovalsResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorkflowApprovalsResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'data',
+  };
 }
 

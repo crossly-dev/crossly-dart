@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateWholesaleInvoiceCreditNoteRequest {
   /// Returns a new [CreateWholesaleInvoiceCreditNoteRequest] instance.
   CreateWholesaleInvoiceCreditNoteRequest({
-    @required this.amountCents,
-    @required this.reason,
+    required this.amountCents,
+    required this.reason,
     this.note,
   });
 
@@ -22,30 +22,38 @@ class CreateWholesaleInvoiceCreditNoteRequest {
 
   CreateWholesaleInvoiceCreditNoteRequestReasonEnum reason;
 
-  String note;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? note;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWholesaleInvoiceCreditNoteRequest &&
-     other.amountCents == amountCents &&
-     other.reason == reason &&
-     other.note == note;
+    other.amountCents == amountCents &&
+    other.reason == reason &&
+    other.note == note;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (reason == null ? 0 : reason.hashCode) +
-    (note == null ? 0 : note.hashCode);
+    // ignore: unnecessary_parenthesis
+    (amountCents.hashCode) +
+    (reason.hashCode) +
+    (note == null ? 0 : note!.hashCode);
 
   @override
   String toString() => 'CreateWholesaleInvoiceCreditNoteRequest[amountCents=$amountCents, reason=$reason, note=$note]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'amountCents'] = amountCents;
-      json[r'reason'] = reason;
-    if (note != null) {
-      json[r'note'] = note;
+      json[r'amountCents'] = this.amountCents;
+      json[r'reason'] = this.reason;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
     return json;
   }
@@ -53,90 +61,117 @@ class CreateWholesaleInvoiceCreditNoteRequest {
   /// Returns a new [CreateWholesaleInvoiceCreditNoteRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWholesaleInvoiceCreditNoteRequest fromJson(dynamic value) {
+  static CreateWholesaleInvoiceCreditNoteRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'amountCents'), 'Required key "CreateWholesaleInvoiceCreditNoteRequest[amountCents]" is missing from JSON.');
+        assert(json[r'amountCents'] != null, 'Required key "CreateWholesaleInvoiceCreditNoteRequest[amountCents]" has a null value in JSON.');
+        assert(json.containsKey(r'reason'), 'Required key "CreateWholesaleInvoiceCreditNoteRequest[reason]" is missing from JSON.');
+        assert(json[r'reason'] != null, 'Required key "CreateWholesaleInvoiceCreditNoteRequest[reason]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWholesaleInvoiceCreditNoteRequest(
-        amountCents: json[r'amountCents'] == null
-          ? null
-          : num.parse(json[r'amountCents'].toString()),
-        reason: CreateWholesaleInvoiceCreditNoteRequestReasonEnum.fromJson(json[r'reason']),
+        amountCents: num.parse('${json[r'amountCents']}'),
+        reason: CreateWholesaleInvoiceCreditNoteRequestReasonEnum.fromJson(json[r'reason'])!,
         note: mapValueOfType<String>(json, r'note'),
       );
     }
     return null;
   }
 
-  static List<CreateWholesaleInvoiceCreditNoteRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWholesaleInvoiceCreditNoteRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWholesaleInvoiceCreditNoteRequest>[];
+  static List<CreateWholesaleInvoiceCreditNoteRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWholesaleInvoiceCreditNoteRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWholesaleInvoiceCreditNoteRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWholesaleInvoiceCreditNoteRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWholesaleInvoiceCreditNoteRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWholesaleInvoiceCreditNoteRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWholesaleInvoiceCreditNoteRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWholesaleInvoiceCreditNoteRequest-objects as value to a dart map
-  static Map<String, List<CreateWholesaleInvoiceCreditNoteRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWholesaleInvoiceCreditNoteRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWholesaleInvoiceCreditNoteRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWholesaleInvoiceCreditNoteRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWholesaleInvoiceCreditNoteRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'amountCents',
+    'reason',
+  };
 }
 
 
-class CreateWholesaleInvoiceCreditNoteRequestReasonEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWholesaleInvoiceCreditNoteRequestReasonEnum._(this.value);
+enum CreateWholesaleInvoiceCreditNoteRequestReasonEnum {
+  other._(r'other'),
+  returned._(r'returned'),
+  damaged._(r'damaged'),
+  goodwill._(r'goodwill'),
+  shortShipment._(r'short_shipment'),
+  pricingError._(r'pricing_error'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWholesaleInvoiceCreditNoteRequestReasonEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const other = CreateWholesaleInvoiceCreditNoteRequestReasonEnum._(r'other');
-  static const returned = CreateWholesaleInvoiceCreditNoteRequestReasonEnum._(r'returned');
-  static const damaged = CreateWholesaleInvoiceCreditNoteRequestReasonEnum._(r'damaged');
-  static const goodwill = CreateWholesaleInvoiceCreditNoteRequestReasonEnum._(r'goodwill');
-  static const shortShipment = CreateWholesaleInvoiceCreditNoteRequestReasonEnum._(r'short_shipment');
-  static const pricingError = CreateWholesaleInvoiceCreditNoteRequestReasonEnum._(r'pricing_error');
+  /// Returns the instance of [CreateWholesaleInvoiceCreditNoteRequestReasonEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWholesaleInvoiceCreditNoteRequestReasonEnum? fromJson(dynamic value) => CreateWholesaleInvoiceCreditNoteRequestReasonEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWholesaleInvoiceCreditNoteRequestReasonEnum].
-  static const values = <CreateWholesaleInvoiceCreditNoteRequestReasonEnum>[
-    other,
-    returned,
-    damaged,
-    goodwill,
-    shortShipment,
-    pricingError,
-  ];
-
-  static CreateWholesaleInvoiceCreditNoteRequestReasonEnum fromJson(dynamic value) =>
-    CreateWholesaleInvoiceCreditNoteRequestReasonEnumTypeTransformer().decode(value);
-
-  static List<CreateWholesaleInvoiceCreditNoteRequestReasonEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWholesaleInvoiceCreditNoteRequestReasonEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWholesaleInvoiceCreditNoteRequestReasonEnum>[];
+  /// Returns a [List] containing instances of [CreateWholesaleInvoiceCreditNoteRequestReasonEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWholesaleInvoiceCreditNoteRequestReasonEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWholesaleInvoiceCreditNoteRequestReasonEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWholesaleInvoiceCreditNoteRequestReasonEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWholesaleInvoiceCreditNoteRequestReasonEnum] to String,
@@ -146,9 +181,10 @@ class CreateWholesaleInvoiceCreditNoteRequestReasonEnumTypeTransformer {
 
   const CreateWholesaleInvoiceCreditNoteRequestReasonEnumTypeTransformer._();
 
-  String encode(CreateWholesaleInvoiceCreditNoteRequestReasonEnum data) => data.value;
+  String encode(CreateWholesaleInvoiceCreditNoteRequestReasonEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWholesaleInvoiceCreditNoteRequestReasonEnum.
+  /// Returns the instance of [CreateWholesaleInvoiceCreditNoteRequestReasonEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -156,9 +192,12 @@ class CreateWholesaleInvoiceCreditNoteRequestReasonEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWholesaleInvoiceCreditNoteRequestReasonEnum decode(dynamic data, {bool allowNull}) {
+  CreateWholesaleInvoiceCreditNoteRequestReasonEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWholesaleInvoiceCreditNoteRequestReasonEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'other': return CreateWholesaleInvoiceCreditNoteRequestReasonEnum.other;
         case r'returned': return CreateWholesaleInvoiceCreditNoteRequestReasonEnum.returned;
         case r'damaged': return CreateWholesaleInvoiceCreditNoteRequestReasonEnum.damaged;
@@ -166,7 +205,7 @@ class CreateWholesaleInvoiceCreditNoteRequestReasonEnumTypeTransformer {
         case r'short_shipment': return CreateWholesaleInvoiceCreditNoteRequestReasonEnum.shortShipment;
         case r'pricing_error': return CreateWholesaleInvoiceCreditNoteRequestReasonEnum.pricingError;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -174,8 +213,8 @@ class CreateWholesaleInvoiceCreditNoteRequestReasonEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWholesaleInvoiceCreditNoteRequestReasonEnumTypeTransformer] instance.
-  static CreateWholesaleInvoiceCreditNoteRequestReasonEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWholesaleInvoiceCreditNoteRequestReasonEnumTypeTransformer? _instance;
 }
 
 

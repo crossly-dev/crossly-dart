@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,28 +13,28 @@ part of openapi.api;
 class GetWorldPolicyMeResponseData {
   /// Returns a new [GetWorldPolicyMeResponseData] instance.
   GetWorldPolicyMeResponseData({
-    @required this.canPlay,
+    required this.canPlay,
     this.playSteps = const [],
-    @required this.canChat,
-    @required this.chatLevel,
-    @required this.canUseVoice,
-    @required this.canBuy,
-    @required this.canBuyPaidRandom,
-    @required this.canTrade,
-    @required this.canSeeExternalLinks,
-    @required this.canSeeAds,
-    @required this.canJoinContests,
-    @required this.ratingCeiling,
-    @required this.canViewMature,
-    @required this.canJoinMature,
+    required this.canChat,
+    required this.chatLevel,
+    required this.canUseVoice,
+    required this.canBuy,
+    required this.canBuyPaidRandom,
+    required this.canTrade,
+    required this.canSeeExternalLinks,
+    required this.canSeeAds,
+    required this.canJoinContests,
+    required this.ratingCeiling,
+    required this.canViewMature,
+    required this.canJoinMature,
     this.matureSteps = const [],
-    @required this.matureMinAge,
-    @required this.chatFriendsOnly,
+    required this.matureMinAge,
+    required this.chatFriendsOnly,
     this.monthlySpendLimitCents,
-    @required this.parentalControls,
-    @required this.region,
-    @required this.ageBand,
-    @required this.reasons,
+    required this.parentalControls,
+    required this.region,
+    required this.ageBand,
+    required this.reasons,
   });
 
   /// May join experiences at all (region not blocked; a parent link where the law needs one).
@@ -82,7 +82,7 @@ class GetWorldPolicyMeResponseData {
   bool chatFriendsOnly;
 
   /// Crossly Carnival purchases per calendar month (parental controls), cents; null = no limit.
-  num monthlySpendLimitCents;
+  num? monthlySpendLimitCents;
 
   /// A linked parent's controls apply to this account.
   bool parentalControls;
@@ -96,191 +96,279 @@ class GetWorldPolicyMeResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldPolicyMeResponseData &&
-     other.canPlay == canPlay &&
-     other.playSteps == playSteps &&
-     other.canChat == canChat &&
-     other.chatLevel == chatLevel &&
-     other.canUseVoice == canUseVoice &&
-     other.canBuy == canBuy &&
-     other.canBuyPaidRandom == canBuyPaidRandom &&
-     other.canTrade == canTrade &&
-     other.canSeeExternalLinks == canSeeExternalLinks &&
-     other.canSeeAds == canSeeAds &&
-     other.canJoinContests == canJoinContests &&
-     other.ratingCeiling == ratingCeiling &&
-     other.canViewMature == canViewMature &&
-     other.canJoinMature == canJoinMature &&
-     other.matureSteps == matureSteps &&
-     other.matureMinAge == matureMinAge &&
-     other.chatFriendsOnly == chatFriendsOnly &&
-     other.monthlySpendLimitCents == monthlySpendLimitCents &&
-     other.parentalControls == parentalControls &&
-     other.region == region &&
-     other.ageBand == ageBand &&
-     other.reasons == reasons;
+    other.canPlay == canPlay &&
+    _deepEquality.equals(other.playSteps, playSteps) &&
+    other.canChat == canChat &&
+    other.chatLevel == chatLevel &&
+    other.canUseVoice == canUseVoice &&
+    other.canBuy == canBuy &&
+    other.canBuyPaidRandom == canBuyPaidRandom &&
+    other.canTrade == canTrade &&
+    other.canSeeExternalLinks == canSeeExternalLinks &&
+    other.canSeeAds == canSeeAds &&
+    other.canJoinContests == canJoinContests &&
+    other.ratingCeiling == ratingCeiling &&
+    other.canViewMature == canViewMature &&
+    other.canJoinMature == canJoinMature &&
+    _deepEquality.equals(other.matureSteps, matureSteps) &&
+    other.matureMinAge == matureMinAge &&
+    other.chatFriendsOnly == chatFriendsOnly &&
+    other.monthlySpendLimitCents == monthlySpendLimitCents &&
+    other.parentalControls == parentalControls &&
+    other.region == region &&
+    other.ageBand == ageBand &&
+    other.reasons == reasons;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (canPlay == null ? 0 : canPlay.hashCode) +
-    (playSteps == null ? 0 : playSteps.hashCode) +
-    (canChat == null ? 0 : canChat.hashCode) +
-    (chatLevel == null ? 0 : chatLevel.hashCode) +
-    (canUseVoice == null ? 0 : canUseVoice.hashCode) +
-    (canBuy == null ? 0 : canBuy.hashCode) +
-    (canBuyPaidRandom == null ? 0 : canBuyPaidRandom.hashCode) +
-    (canTrade == null ? 0 : canTrade.hashCode) +
-    (canSeeExternalLinks == null ? 0 : canSeeExternalLinks.hashCode) +
-    (canSeeAds == null ? 0 : canSeeAds.hashCode) +
-    (canJoinContests == null ? 0 : canJoinContests.hashCode) +
-    (ratingCeiling == null ? 0 : ratingCeiling.hashCode) +
-    (canViewMature == null ? 0 : canViewMature.hashCode) +
-    (canJoinMature == null ? 0 : canJoinMature.hashCode) +
-    (matureSteps == null ? 0 : matureSteps.hashCode) +
-    (matureMinAge == null ? 0 : matureMinAge.hashCode) +
-    (chatFriendsOnly == null ? 0 : chatFriendsOnly.hashCode) +
-    (monthlySpendLimitCents == null ? 0 : monthlySpendLimitCents.hashCode) +
-    (parentalControls == null ? 0 : parentalControls.hashCode) +
-    (region == null ? 0 : region.hashCode) +
-    (ageBand == null ? 0 : ageBand.hashCode) +
-    (reasons == null ? 0 : reasons.hashCode);
+    // ignore: unnecessary_parenthesis
+    (canPlay.hashCode) +
+    (playSteps.hashCode) +
+    (canChat.hashCode) +
+    (chatLevel.hashCode) +
+    (canUseVoice.hashCode) +
+    (canBuy.hashCode) +
+    (canBuyPaidRandom.hashCode) +
+    (canTrade.hashCode) +
+    (canSeeExternalLinks.hashCode) +
+    (canSeeAds.hashCode) +
+    (canJoinContests.hashCode) +
+    (ratingCeiling.hashCode) +
+    (canViewMature.hashCode) +
+    (canJoinMature.hashCode) +
+    (matureSteps.hashCode) +
+    (matureMinAge.hashCode) +
+    (chatFriendsOnly.hashCode) +
+    (monthlySpendLimitCents == null ? 0 : monthlySpendLimitCents!.hashCode) +
+    (parentalControls.hashCode) +
+    (region.hashCode) +
+    (ageBand.hashCode) +
+    (reasons.hashCode);
 
   @override
   String toString() => 'GetWorldPolicyMeResponseData[canPlay=$canPlay, playSteps=$playSteps, canChat=$canChat, chatLevel=$chatLevel, canUseVoice=$canUseVoice, canBuy=$canBuy, canBuyPaidRandom=$canBuyPaidRandom, canTrade=$canTrade, canSeeExternalLinks=$canSeeExternalLinks, canSeeAds=$canSeeAds, canJoinContests=$canJoinContests, ratingCeiling=$ratingCeiling, canViewMature=$canViewMature, canJoinMature=$canJoinMature, matureSteps=$matureSteps, matureMinAge=$matureMinAge, chatFriendsOnly=$chatFriendsOnly, monthlySpendLimitCents=$monthlySpendLimitCents, parentalControls=$parentalControls, region=$region, ageBand=$ageBand, reasons=$reasons]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'canPlay'] = canPlay;
-      json[r'playSteps'] = playSteps;
-      json[r'canChat'] = canChat;
-      json[r'chatLevel'] = chatLevel;
-      json[r'canUseVoice'] = canUseVoice;
-      json[r'canBuy'] = canBuy;
-      json[r'canBuyPaidRandom'] = canBuyPaidRandom;
-      json[r'canTrade'] = canTrade;
-      json[r'canSeeExternalLinks'] = canSeeExternalLinks;
-      json[r'canSeeAds'] = canSeeAds;
-      json[r'canJoinContests'] = canJoinContests;
-      json[r'ratingCeiling'] = ratingCeiling;
-      json[r'canViewMature'] = canViewMature;
-      json[r'canJoinMature'] = canJoinMature;
-      json[r'matureSteps'] = matureSteps;
-      json[r'matureMinAge'] = matureMinAge;
-      json[r'chatFriendsOnly'] = chatFriendsOnly;
-    if (monthlySpendLimitCents != null) {
-      json[r'monthlySpendLimitCents'] = monthlySpendLimitCents;
+      json[r'canPlay'] = this.canPlay;
+      json[r'playSteps'] = this.playSteps;
+      json[r'canChat'] = this.canChat;
+      json[r'chatLevel'] = this.chatLevel;
+      json[r'canUseVoice'] = this.canUseVoice;
+      json[r'canBuy'] = this.canBuy;
+      json[r'canBuyPaidRandom'] = this.canBuyPaidRandom;
+      json[r'canTrade'] = this.canTrade;
+      json[r'canSeeExternalLinks'] = this.canSeeExternalLinks;
+      json[r'canSeeAds'] = this.canSeeAds;
+      json[r'canJoinContests'] = this.canJoinContests;
+      json[r'ratingCeiling'] = this.ratingCeiling;
+      json[r'canViewMature'] = this.canViewMature;
+      json[r'canJoinMature'] = this.canJoinMature;
+      json[r'matureSteps'] = this.matureSteps;
+      json[r'matureMinAge'] = this.matureMinAge;
+      json[r'chatFriendsOnly'] = this.chatFriendsOnly;
+    if (this.monthlySpendLimitCents != null) {
+      json[r'monthlySpendLimitCents'] = this.monthlySpendLimitCents;
+    } else {
+      json[r'monthlySpendLimitCents'] = null;
     }
-      json[r'parentalControls'] = parentalControls;
-      json[r'region'] = region;
-      json[r'ageBand'] = ageBand;
-      json[r'reasons'] = reasons;
+      json[r'parentalControls'] = this.parentalControls;
+      json[r'region'] = this.region;
+      json[r'ageBand'] = this.ageBand;
+      json[r'reasons'] = this.reasons;
     return json;
   }
 
   /// Returns a new [GetWorldPolicyMeResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldPolicyMeResponseData fromJson(dynamic value) {
+  static GetWorldPolicyMeResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'canPlay'), 'Required key "GetWorldPolicyMeResponseData[canPlay]" is missing from JSON.');
+        assert(json[r'canPlay'] != null, 'Required key "GetWorldPolicyMeResponseData[canPlay]" has a null value in JSON.');
+        assert(json.containsKey(r'playSteps'), 'Required key "GetWorldPolicyMeResponseData[playSteps]" is missing from JSON.');
+        assert(json[r'playSteps'] != null, 'Required key "GetWorldPolicyMeResponseData[playSteps]" has a null value in JSON.');
+        assert(json.containsKey(r'canChat'), 'Required key "GetWorldPolicyMeResponseData[canChat]" is missing from JSON.');
+        assert(json[r'canChat'] != null, 'Required key "GetWorldPolicyMeResponseData[canChat]" has a null value in JSON.');
+        assert(json.containsKey(r'chatLevel'), 'Required key "GetWorldPolicyMeResponseData[chatLevel]" is missing from JSON.');
+        assert(json[r'chatLevel'] != null, 'Required key "GetWorldPolicyMeResponseData[chatLevel]" has a null value in JSON.');
+        assert(json.containsKey(r'canUseVoice'), 'Required key "GetWorldPolicyMeResponseData[canUseVoice]" is missing from JSON.');
+        assert(json[r'canUseVoice'] != null, 'Required key "GetWorldPolicyMeResponseData[canUseVoice]" has a null value in JSON.');
+        assert(json.containsKey(r'canBuy'), 'Required key "GetWorldPolicyMeResponseData[canBuy]" is missing from JSON.');
+        assert(json[r'canBuy'] != null, 'Required key "GetWorldPolicyMeResponseData[canBuy]" has a null value in JSON.');
+        assert(json.containsKey(r'canBuyPaidRandom'), 'Required key "GetWorldPolicyMeResponseData[canBuyPaidRandom]" is missing from JSON.');
+        assert(json[r'canBuyPaidRandom'] != null, 'Required key "GetWorldPolicyMeResponseData[canBuyPaidRandom]" has a null value in JSON.');
+        assert(json.containsKey(r'canTrade'), 'Required key "GetWorldPolicyMeResponseData[canTrade]" is missing from JSON.');
+        assert(json[r'canTrade'] != null, 'Required key "GetWorldPolicyMeResponseData[canTrade]" has a null value in JSON.');
+        assert(json.containsKey(r'canSeeExternalLinks'), 'Required key "GetWorldPolicyMeResponseData[canSeeExternalLinks]" is missing from JSON.');
+        assert(json[r'canSeeExternalLinks'] != null, 'Required key "GetWorldPolicyMeResponseData[canSeeExternalLinks]" has a null value in JSON.');
+        assert(json.containsKey(r'canSeeAds'), 'Required key "GetWorldPolicyMeResponseData[canSeeAds]" is missing from JSON.');
+        assert(json[r'canSeeAds'] != null, 'Required key "GetWorldPolicyMeResponseData[canSeeAds]" has a null value in JSON.');
+        assert(json.containsKey(r'canJoinContests'), 'Required key "GetWorldPolicyMeResponseData[canJoinContests]" is missing from JSON.');
+        assert(json[r'canJoinContests'] != null, 'Required key "GetWorldPolicyMeResponseData[canJoinContests]" has a null value in JSON.');
+        assert(json.containsKey(r'ratingCeiling'), 'Required key "GetWorldPolicyMeResponseData[ratingCeiling]" is missing from JSON.');
+        assert(json[r'ratingCeiling'] != null, 'Required key "GetWorldPolicyMeResponseData[ratingCeiling]" has a null value in JSON.');
+        assert(json.containsKey(r'canViewMature'), 'Required key "GetWorldPolicyMeResponseData[canViewMature]" is missing from JSON.');
+        assert(json[r'canViewMature'] != null, 'Required key "GetWorldPolicyMeResponseData[canViewMature]" has a null value in JSON.');
+        assert(json.containsKey(r'canJoinMature'), 'Required key "GetWorldPolicyMeResponseData[canJoinMature]" is missing from JSON.');
+        assert(json[r'canJoinMature'] != null, 'Required key "GetWorldPolicyMeResponseData[canJoinMature]" has a null value in JSON.');
+        assert(json.containsKey(r'matureSteps'), 'Required key "GetWorldPolicyMeResponseData[matureSteps]" is missing from JSON.');
+        assert(json[r'matureSteps'] != null, 'Required key "GetWorldPolicyMeResponseData[matureSteps]" has a null value in JSON.');
+        assert(json.containsKey(r'matureMinAge'), 'Required key "GetWorldPolicyMeResponseData[matureMinAge]" is missing from JSON.');
+        assert(json[r'matureMinAge'] != null, 'Required key "GetWorldPolicyMeResponseData[matureMinAge]" has a null value in JSON.');
+        assert(json.containsKey(r'chatFriendsOnly'), 'Required key "GetWorldPolicyMeResponseData[chatFriendsOnly]" is missing from JSON.');
+        assert(json[r'chatFriendsOnly'] != null, 'Required key "GetWorldPolicyMeResponseData[chatFriendsOnly]" has a null value in JSON.');
+        assert(json.containsKey(r'parentalControls'), 'Required key "GetWorldPolicyMeResponseData[parentalControls]" is missing from JSON.');
+        assert(json[r'parentalControls'] != null, 'Required key "GetWorldPolicyMeResponseData[parentalControls]" has a null value in JSON.');
+        assert(json.containsKey(r'region'), 'Required key "GetWorldPolicyMeResponseData[region]" is missing from JSON.');
+        assert(json[r'region'] != null, 'Required key "GetWorldPolicyMeResponseData[region]" has a null value in JSON.');
+        assert(json.containsKey(r'ageBand'), 'Required key "GetWorldPolicyMeResponseData[ageBand]" is missing from JSON.');
+        assert(json[r'ageBand'] != null, 'Required key "GetWorldPolicyMeResponseData[ageBand]" has a null value in JSON.');
+        assert(json.containsKey(r'reasons'), 'Required key "GetWorldPolicyMeResponseData[reasons]" is missing from JSON.');
+        assert(json[r'reasons'] != null, 'Required key "GetWorldPolicyMeResponseData[reasons]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldPolicyMeResponseData(
-        canPlay: mapValueOfType<bool>(json, r'canPlay'),
+        canPlay: mapValueOfType<bool>(json, r'canPlay')!,
         playSteps: GetWorldPolicyMeResponseDataPlayStepsItem.listFromJson(json[r'playSteps']),
-        canChat: mapValueOfType<bool>(json, r'canChat'),
-        chatLevel: GetWorldPolicyMeResponseDataChatLevelEnum.fromJson(json[r'chatLevel']),
-        canUseVoice: mapValueOfType<bool>(json, r'canUseVoice'),
-        canBuy: mapValueOfType<bool>(json, r'canBuy'),
-        canBuyPaidRandom: mapValueOfType<bool>(json, r'canBuyPaidRandom'),
-        canTrade: mapValueOfType<bool>(json, r'canTrade'),
-        canSeeExternalLinks: mapValueOfType<bool>(json, r'canSeeExternalLinks'),
-        canSeeAds: mapValueOfType<bool>(json, r'canSeeAds'),
-        canJoinContests: mapValueOfType<bool>(json, r'canJoinContests'),
-        ratingCeiling: GetWorldPolicyMeResponseDataRatingCeilingEnum.fromJson(json[r'ratingCeiling']),
-        canViewMature: mapValueOfType<bool>(json, r'canViewMature'),
-        canJoinMature: mapValueOfType<bool>(json, r'canJoinMature'),
+        canChat: mapValueOfType<bool>(json, r'canChat')!,
+        chatLevel: GetWorldPolicyMeResponseDataChatLevelEnum.fromJson(json[r'chatLevel'])!,
+        canUseVoice: mapValueOfType<bool>(json, r'canUseVoice')!,
+        canBuy: mapValueOfType<bool>(json, r'canBuy')!,
+        canBuyPaidRandom: mapValueOfType<bool>(json, r'canBuyPaidRandom')!,
+        canTrade: mapValueOfType<bool>(json, r'canTrade')!,
+        canSeeExternalLinks: mapValueOfType<bool>(json, r'canSeeExternalLinks')!,
+        canSeeAds: mapValueOfType<bool>(json, r'canSeeAds')!,
+        canJoinContests: mapValueOfType<bool>(json, r'canJoinContests')!,
+        ratingCeiling: GetWorldPolicyMeResponseDataRatingCeilingEnum.fromJson(json[r'ratingCeiling'])!,
+        canViewMature: mapValueOfType<bool>(json, r'canViewMature')!,
+        canJoinMature: mapValueOfType<bool>(json, r'canJoinMature')!,
         matureSteps: GetWorldPolicyMeResponseDataMatureStepsItem.listFromJson(json[r'matureSteps']),
-        matureMinAge: json[r'matureMinAge'] == null
-          ? null
-          : num.parse(json[r'matureMinAge'].toString()),
-        chatFriendsOnly: mapValueOfType<bool>(json, r'chatFriendsOnly'),
+        matureMinAge: num.parse('${json[r'matureMinAge']}'),
+        chatFriendsOnly: mapValueOfType<bool>(json, r'chatFriendsOnly')!,
         monthlySpendLimitCents: json[r'monthlySpendLimitCents'] == null
-          ? null
-          : num.parse(json[r'monthlySpendLimitCents'].toString()),
-        parentalControls: mapValueOfType<bool>(json, r'parentalControls'),
-        region: mapValueOfType<String>(json, r'region'),
-        ageBand: GetWorldPolicyMeResponseDataAgeBandEnum.fromJson(json[r'ageBand']),
-        reasons: GetWorldPolicyMeResponseDataReasons.fromJson(json[r'reasons']),
+            ? null
+            : num.parse('${json[r'monthlySpendLimitCents']}'),
+        parentalControls: mapValueOfType<bool>(json, r'parentalControls')!,
+        region: mapValueOfType<String>(json, r'region')!,
+        ageBand: GetWorldPolicyMeResponseDataAgeBandEnum.fromJson(json[r'ageBand'])!,
+        reasons: GetWorldPolicyMeResponseDataReasons.fromJson(json[r'reasons'])!,
       );
     }
     return null;
   }
 
-  static List<GetWorldPolicyMeResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPolicyMeResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPolicyMeResponseData>[];
+  static List<GetWorldPolicyMeResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPolicyMeResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPolicyMeResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldPolicyMeResponseData> mapFromJson(dynamic json) {
     final map = <String, GetWorldPolicyMeResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldPolicyMeResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldPolicyMeResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldPolicyMeResponseData-objects as value to a dart map
-  static Map<String, List<GetWorldPolicyMeResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldPolicyMeResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldPolicyMeResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldPolicyMeResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldPolicyMeResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'canPlay',
+    'playSteps',
+    'canChat',
+    'chatLevel',
+    'canUseVoice',
+    'canBuy',
+    'canBuyPaidRandom',
+    'canTrade',
+    'canSeeExternalLinks',
+    'canSeeAds',
+    'canJoinContests',
+    'ratingCeiling',
+    'canViewMature',
+    'canJoinMature',
+    'matureSteps',
+    'matureMinAge',
+    'chatFriendsOnly',
+    'parentalControls',
+    'region',
+    'ageBand',
+    'reasons',
+  };
 }
 
 
-class GetWorldPolicyMeResponseDataChatLevelEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldPolicyMeResponseDataChatLevelEnum._(this.value);
+enum GetWorldPolicyMeResponseDataChatLevelEnum {
+  off._(r'off'),
+  verified._(r'verified'),
+  standard._(r'standard'),
+  strict._(r'strict'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldPolicyMeResponseDataChatLevelEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const off = GetWorldPolicyMeResponseDataChatLevelEnum._(r'off');
-  static const verified = GetWorldPolicyMeResponseDataChatLevelEnum._(r'verified');
-  static const standard = GetWorldPolicyMeResponseDataChatLevelEnum._(r'standard');
-  static const strict = GetWorldPolicyMeResponseDataChatLevelEnum._(r'strict');
+  /// Returns the instance of [GetWorldPolicyMeResponseDataChatLevelEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldPolicyMeResponseDataChatLevelEnum? fromJson(dynamic value) => GetWorldPolicyMeResponseDataChatLevelEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldPolicyMeResponseDataChatLevelEnum].
-  static const values = <GetWorldPolicyMeResponseDataChatLevelEnum>[
-    off,
-    verified,
-    standard,
-    strict,
-  ];
-
-  static GetWorldPolicyMeResponseDataChatLevelEnum fromJson(dynamic value) =>
-    GetWorldPolicyMeResponseDataChatLevelEnumTypeTransformer().decode(value);
-
-  static List<GetWorldPolicyMeResponseDataChatLevelEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPolicyMeResponseDataChatLevelEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPolicyMeResponseDataChatLevelEnum>[];
+  /// Returns a [List] containing instances of [GetWorldPolicyMeResponseDataChatLevelEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldPolicyMeResponseDataChatLevelEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPolicyMeResponseDataChatLevelEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPolicyMeResponseDataChatLevelEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldPolicyMeResponseDataChatLevelEnum] to String,
@@ -290,9 +378,10 @@ class GetWorldPolicyMeResponseDataChatLevelEnumTypeTransformer {
 
   const GetWorldPolicyMeResponseDataChatLevelEnumTypeTransformer._();
 
-  String encode(GetWorldPolicyMeResponseDataChatLevelEnum data) => data.value;
+  String encode(GetWorldPolicyMeResponseDataChatLevelEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldPolicyMeResponseDataChatLevelEnum.
+  /// Returns the instance of [GetWorldPolicyMeResponseDataChatLevelEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -300,15 +389,18 @@ class GetWorldPolicyMeResponseDataChatLevelEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldPolicyMeResponseDataChatLevelEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldPolicyMeResponseDataChatLevelEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldPolicyMeResponseDataChatLevelEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'off': return GetWorldPolicyMeResponseDataChatLevelEnum.off;
         case r'verified': return GetWorldPolicyMeResponseDataChatLevelEnum.verified;
         case r'standard': return GetWorldPolicyMeResponseDataChatLevelEnum.standard;
         case r'strict': return GetWorldPolicyMeResponseDataChatLevelEnum.strict;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -316,42 +408,48 @@ class GetWorldPolicyMeResponseDataChatLevelEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldPolicyMeResponseDataChatLevelEnumTypeTransformer] instance.
-  static GetWorldPolicyMeResponseDataChatLevelEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldPolicyMeResponseDataChatLevelEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldPolicyMeResponseDataRatingCeilingEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldPolicyMeResponseDataRatingCeilingEnum._(this.value);
+enum GetWorldPolicyMeResponseDataRatingCeilingEnum {
+  everyone._(r'everyone'),
+  teen._(r'teen'),
+  mature._(r'mature'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldPolicyMeResponseDataRatingCeilingEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const everyone = GetWorldPolicyMeResponseDataRatingCeilingEnum._(r'everyone');
-  static const teen = GetWorldPolicyMeResponseDataRatingCeilingEnum._(r'teen');
-  static const mature = GetWorldPolicyMeResponseDataRatingCeilingEnum._(r'mature');
+  /// Returns the instance of [GetWorldPolicyMeResponseDataRatingCeilingEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldPolicyMeResponseDataRatingCeilingEnum? fromJson(dynamic value) => GetWorldPolicyMeResponseDataRatingCeilingEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldPolicyMeResponseDataRatingCeilingEnum].
-  static const values = <GetWorldPolicyMeResponseDataRatingCeilingEnum>[
-    everyone,
-    teen,
-    mature,
-  ];
-
-  static GetWorldPolicyMeResponseDataRatingCeilingEnum fromJson(dynamic value) =>
-    GetWorldPolicyMeResponseDataRatingCeilingEnumTypeTransformer().decode(value);
-
-  static List<GetWorldPolicyMeResponseDataRatingCeilingEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPolicyMeResponseDataRatingCeilingEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPolicyMeResponseDataRatingCeilingEnum>[];
+  /// Returns a [List] containing instances of [GetWorldPolicyMeResponseDataRatingCeilingEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldPolicyMeResponseDataRatingCeilingEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPolicyMeResponseDataRatingCeilingEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPolicyMeResponseDataRatingCeilingEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldPolicyMeResponseDataRatingCeilingEnum] to String,
@@ -361,9 +459,10 @@ class GetWorldPolicyMeResponseDataRatingCeilingEnumTypeTransformer {
 
   const GetWorldPolicyMeResponseDataRatingCeilingEnumTypeTransformer._();
 
-  String encode(GetWorldPolicyMeResponseDataRatingCeilingEnum data) => data.value;
+  String encode(GetWorldPolicyMeResponseDataRatingCeilingEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldPolicyMeResponseDataRatingCeilingEnum.
+  /// Returns the instance of [GetWorldPolicyMeResponseDataRatingCeilingEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -371,14 +470,17 @@ class GetWorldPolicyMeResponseDataRatingCeilingEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldPolicyMeResponseDataRatingCeilingEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldPolicyMeResponseDataRatingCeilingEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldPolicyMeResponseDataRatingCeilingEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'everyone': return GetWorldPolicyMeResponseDataRatingCeilingEnum.everyone;
         case r'teen': return GetWorldPolicyMeResponseDataRatingCeilingEnum.teen;
         case r'mature': return GetWorldPolicyMeResponseDataRatingCeilingEnum.mature;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -386,44 +488,49 @@ class GetWorldPolicyMeResponseDataRatingCeilingEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldPolicyMeResponseDataRatingCeilingEnumTypeTransformer] instance.
-  static GetWorldPolicyMeResponseDataRatingCeilingEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldPolicyMeResponseDataRatingCeilingEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldPolicyMeResponseDataAgeBandEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldPolicyMeResponseDataAgeBandEnum._(this.value);
+enum GetWorldPolicyMeResponseDataAgeBandEnum {
+  unknown._(r'unknown'),
+  adult._(r'adult'),
+  under13._(r'under13'),
+  n13to17._(r'13to17'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldPolicyMeResponseDataAgeBandEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const unknown = GetWorldPolicyMeResponseDataAgeBandEnum._(r'unknown');
-  static const adult = GetWorldPolicyMeResponseDataAgeBandEnum._(r'adult');
-  static const under13 = GetWorldPolicyMeResponseDataAgeBandEnum._(r'under13');
-  static const n13to17 = GetWorldPolicyMeResponseDataAgeBandEnum._(r'13to17');
+  /// Returns the instance of [GetWorldPolicyMeResponseDataAgeBandEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldPolicyMeResponseDataAgeBandEnum? fromJson(dynamic value) => GetWorldPolicyMeResponseDataAgeBandEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldPolicyMeResponseDataAgeBandEnum].
-  static const values = <GetWorldPolicyMeResponseDataAgeBandEnum>[
-    unknown,
-    adult,
-    under13,
-    n13to17,
-  ];
-
-  static GetWorldPolicyMeResponseDataAgeBandEnum fromJson(dynamic value) =>
-    GetWorldPolicyMeResponseDataAgeBandEnumTypeTransformer().decode(value);
-
-  static List<GetWorldPolicyMeResponseDataAgeBandEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPolicyMeResponseDataAgeBandEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPolicyMeResponseDataAgeBandEnum>[];
+  /// Returns a [List] containing instances of [GetWorldPolicyMeResponseDataAgeBandEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldPolicyMeResponseDataAgeBandEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPolicyMeResponseDataAgeBandEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPolicyMeResponseDataAgeBandEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldPolicyMeResponseDataAgeBandEnum] to String,
@@ -433,9 +540,10 @@ class GetWorldPolicyMeResponseDataAgeBandEnumTypeTransformer {
 
   const GetWorldPolicyMeResponseDataAgeBandEnumTypeTransformer._();
 
-  String encode(GetWorldPolicyMeResponseDataAgeBandEnum data) => data.value;
+  String encode(GetWorldPolicyMeResponseDataAgeBandEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldPolicyMeResponseDataAgeBandEnum.
+  /// Returns the instance of [GetWorldPolicyMeResponseDataAgeBandEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -443,15 +551,18 @@ class GetWorldPolicyMeResponseDataAgeBandEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldPolicyMeResponseDataAgeBandEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldPolicyMeResponseDataAgeBandEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldPolicyMeResponseDataAgeBandEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'unknown': return GetWorldPolicyMeResponseDataAgeBandEnum.unknown;
         case r'adult': return GetWorldPolicyMeResponseDataAgeBandEnum.adult;
         case r'under13': return GetWorldPolicyMeResponseDataAgeBandEnum.under13;
         case r'13to17': return GetWorldPolicyMeResponseDataAgeBandEnum.n13to17;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -459,8 +570,8 @@ class GetWorldPolicyMeResponseDataAgeBandEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldPolicyMeResponseDataAgeBandEnumTypeTransformer] instance.
-  static GetWorldPolicyMeResponseDataAgeBandEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldPolicyMeResponseDataAgeBandEnumTypeTransformer? _instance;
 }
 
 

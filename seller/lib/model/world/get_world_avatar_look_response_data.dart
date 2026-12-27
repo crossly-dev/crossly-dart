@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -16,24 +16,26 @@ class GetWorldAvatarLookResponseData {
     this.look,
   });
 
-  GetWorldAvatarLookResponseDataLook look;
+  GetWorldAvatarLookResponseDataLook? look;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldAvatarLookResponseData &&
-     other.look == look;
+    other.look == look;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (look == null ? 0 : look.hashCode);
+    // ignore: unnecessary_parenthesis
+    (look == null ? 0 : look!.hashCode);
 
   @override
   String toString() => 'GetWorldAvatarLookResponseData[look=$look]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (look != null) {
-      json[r'look'] = look;
+    if (this.look != null) {
+      json[r'look'] = this.look;
+    } else {
+      json[r'look'] = null;
     }
     return json;
   }
@@ -41,9 +43,17 @@ class GetWorldAvatarLookResponseData {
   /// Returns a new [GetWorldAvatarLookResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldAvatarLookResponseData fromJson(dynamic value) {
+  static GetWorldAvatarLookResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetWorldAvatarLookResponseData(
         look: GetWorldAvatarLookResponseDataLook.fromJson(json[r'look']),
       );
@@ -51,36 +61,48 @@ class GetWorldAvatarLookResponseData {
     return null;
   }
 
-  static List<GetWorldAvatarLookResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAvatarLookResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAvatarLookResponseData>[];
+  static List<GetWorldAvatarLookResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAvatarLookResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAvatarLookResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldAvatarLookResponseData> mapFromJson(dynamic json) {
     final map = <String, GetWorldAvatarLookResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldAvatarLookResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldAvatarLookResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldAvatarLookResponseData-objects as value to a dart map
-  static Map<String, List<GetWorldAvatarLookResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldAvatarLookResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldAvatarLookResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldAvatarLookResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldAvatarLookResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

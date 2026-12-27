@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class AnalyticExperimentResponseDataRecommendation {
   /// Returns a new [AnalyticExperimentResponseDataRecommendation] instance.
   AnalyticExperimentResponseDataRecommendation({
-    @required this.action,
-    @required this.text,
+    required this.action,
+    required this.text,
   });
 
   AnalyticExperimentResponseDataRecommendationActionEnum action;
@@ -23,105 +23,136 @@ class AnalyticExperimentResponseDataRecommendation {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AnalyticExperimentResponseDataRecommendation &&
-     other.action == action &&
-     other.text == text;
+    other.action == action &&
+    other.text == text;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (action == null ? 0 : action.hashCode) +
-    (text == null ? 0 : text.hashCode);
+    // ignore: unnecessary_parenthesis
+    (action.hashCode) +
+    (text.hashCode);
 
   @override
   String toString() => 'AnalyticExperimentResponseDataRecommendation[action=$action, text=$text]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'action'] = action;
-      json[r'text'] = text;
+      json[r'action'] = this.action;
+      json[r'text'] = this.text;
     return json;
   }
 
   /// Returns a new [AnalyticExperimentResponseDataRecommendation] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static AnalyticExperimentResponseDataRecommendation fromJson(dynamic value) {
+  static AnalyticExperimentResponseDataRecommendation? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'action'), 'Required key "AnalyticExperimentResponseDataRecommendation[action]" is missing from JSON.');
+        assert(json[r'action'] != null, 'Required key "AnalyticExperimentResponseDataRecommendation[action]" has a null value in JSON.');
+        assert(json.containsKey(r'text'), 'Required key "AnalyticExperimentResponseDataRecommendation[text]" is missing from JSON.');
+        assert(json[r'text'] != null, 'Required key "AnalyticExperimentResponseDataRecommendation[text]" has a null value in JSON.');
+        return true;
+      }());
+
       return AnalyticExperimentResponseDataRecommendation(
-        action: AnalyticExperimentResponseDataRecommendationActionEnum.fromJson(json[r'action']),
-        text: mapValueOfType<String>(json, r'text'),
+        action: AnalyticExperimentResponseDataRecommendationActionEnum.fromJson(json[r'action'])!,
+        text: mapValueOfType<String>(json, r'text')!,
       );
     }
     return null;
   }
 
-  static List<AnalyticExperimentResponseDataRecommendation> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(AnalyticExperimentResponseDataRecommendation.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <AnalyticExperimentResponseDataRecommendation>[];
+  static List<AnalyticExperimentResponseDataRecommendation> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <AnalyticExperimentResponseDataRecommendation>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = AnalyticExperimentResponseDataRecommendation.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, AnalyticExperimentResponseDataRecommendation> mapFromJson(dynamic json) {
     final map = <String, AnalyticExperimentResponseDataRecommendation>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = AnalyticExperimentResponseDataRecommendation.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = AnalyticExperimentResponseDataRecommendation.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of AnalyticExperimentResponseDataRecommendation-objects as value to a dart map
-  static Map<String, List<AnalyticExperimentResponseDataRecommendation>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<AnalyticExperimentResponseDataRecommendation>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<AnalyticExperimentResponseDataRecommendation>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = AnalyticExperimentResponseDataRecommendation.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = AnalyticExperimentResponseDataRecommendation.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'action',
+    'text',
+  };
 }
 
 
-class AnalyticExperimentResponseDataRecommendationActionEnum {
-  /// Instantiate a new enum with the provided [value].
-  const AnalyticExperimentResponseDataRecommendationActionEnum._(this.value);
+enum AnalyticExperimentResponseDataRecommendationActionEnum {
+  keepRunning._(r'keep_running'),
+  declareWinner._(r'declare_winner'),
+  stopNoDifference._(r'stop_no_difference'),
+  extend._(r'extend'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const AnalyticExperimentResponseDataRecommendationActionEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const keepRunning = AnalyticExperimentResponseDataRecommendationActionEnum._(r'keep_running');
-  static const declareWinner = AnalyticExperimentResponseDataRecommendationActionEnum._(r'declare_winner');
-  static const stopNoDifference = AnalyticExperimentResponseDataRecommendationActionEnum._(r'stop_no_difference');
-  static const extend = AnalyticExperimentResponseDataRecommendationActionEnum._(r'extend');
+  /// Returns the instance of [AnalyticExperimentResponseDataRecommendationActionEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static AnalyticExperimentResponseDataRecommendationActionEnum? fromJson(dynamic value) => AnalyticExperimentResponseDataRecommendationActionEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][AnalyticExperimentResponseDataRecommendationActionEnum].
-  static const values = <AnalyticExperimentResponseDataRecommendationActionEnum>[
-    keepRunning,
-    declareWinner,
-    stopNoDifference,
-    extend,
-  ];
-
-  static AnalyticExperimentResponseDataRecommendationActionEnum fromJson(dynamic value) =>
-    AnalyticExperimentResponseDataRecommendationActionEnumTypeTransformer().decode(value);
-
-  static List<AnalyticExperimentResponseDataRecommendationActionEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(AnalyticExperimentResponseDataRecommendationActionEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <AnalyticExperimentResponseDataRecommendationActionEnum>[];
+  /// Returns a [List] containing instances of [AnalyticExperimentResponseDataRecommendationActionEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<AnalyticExperimentResponseDataRecommendationActionEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <AnalyticExperimentResponseDataRecommendationActionEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = AnalyticExperimentResponseDataRecommendationActionEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [AnalyticExperimentResponseDataRecommendationActionEnum] to String,
@@ -131,9 +162,10 @@ class AnalyticExperimentResponseDataRecommendationActionEnumTypeTransformer {
 
   const AnalyticExperimentResponseDataRecommendationActionEnumTypeTransformer._();
 
-  String encode(AnalyticExperimentResponseDataRecommendationActionEnum data) => data.value;
+  String encode(AnalyticExperimentResponseDataRecommendationActionEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a AnalyticExperimentResponseDataRecommendationActionEnum.
+  /// Returns the instance of [AnalyticExperimentResponseDataRecommendationActionEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -141,15 +173,18 @@ class AnalyticExperimentResponseDataRecommendationActionEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  AnalyticExperimentResponseDataRecommendationActionEnum decode(dynamic data, {bool allowNull}) {
+  AnalyticExperimentResponseDataRecommendationActionEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is AnalyticExperimentResponseDataRecommendationActionEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'keep_running': return AnalyticExperimentResponseDataRecommendationActionEnum.keepRunning;
         case r'declare_winner': return AnalyticExperimentResponseDataRecommendationActionEnum.declareWinner;
         case r'stop_no_difference': return AnalyticExperimentResponseDataRecommendationActionEnum.stopNoDifference;
         case r'extend': return AnalyticExperimentResponseDataRecommendationActionEnum.extend;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -157,8 +192,8 @@ class AnalyticExperimentResponseDataRecommendationActionEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [AnalyticExperimentResponseDataRecommendationActionEnumTypeTransformer] instance.
-  static AnalyticExperimentResponseDataRecommendationActionEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static AnalyticExperimentResponseDataRecommendationActionEnumTypeTransformer? _instance;
 }
 
 

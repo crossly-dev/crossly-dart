@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -25,69 +25,95 @@ class StorefrontResponse2DataDraftTemplates {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is StorefrontResponse2DataDraftTemplates &&
-     other.product == product &&
-     other.catalog == catalog;
+    _deepEquality.equals(other.product, product) &&
+    _deepEquality.equals(other.catalog, catalog);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (product == null ? 0 : product.hashCode) +
-    (catalog == null ? 0 : catalog.hashCode);
+    // ignore: unnecessary_parenthesis
+    (product.hashCode) +
+    (catalog.hashCode);
 
   @override
   String toString() => 'StorefrontResponse2DataDraftTemplates[product=$product, catalog=$catalog]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'product'] = product;
-      json[r'catalog'] = catalog;
+      json[r'product'] = this.product;
+      json[r'catalog'] = this.catalog;
     return json;
   }
 
   /// Returns a new [StorefrontResponse2DataDraftTemplates] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static StorefrontResponse2DataDraftTemplates fromJson(dynamic value) {
+  static StorefrontResponse2DataDraftTemplates? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'product'), 'Required key "StorefrontResponse2DataDraftTemplates[product]" is missing from JSON.');
+        assert(json[r'product'] != null, 'Required key "StorefrontResponse2DataDraftTemplates[product]" has a null value in JSON.');
+        assert(json.containsKey(r'catalog'), 'Required key "StorefrontResponse2DataDraftTemplates[catalog]" is missing from JSON.');
+        assert(json[r'catalog'] != null, 'Required key "StorefrontResponse2DataDraftTemplates[catalog]" has a null value in JSON.');
+        return true;
+      }());
+
       return StorefrontResponse2DataDraftTemplates(
-        product: mapValueOfType<Map<String, Object>>(json, r'product'),
-        catalog: mapValueOfType<Map<String, Object>>(json, r'catalog'),
+        product: mapCastOfType<String, Object>(json, r'product')!,
+        catalog: mapCastOfType<String, Object>(json, r'catalog')!,
       );
     }
     return null;
   }
 
-  static List<StorefrontResponse2DataDraftTemplates> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(StorefrontResponse2DataDraftTemplates.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <StorefrontResponse2DataDraftTemplates>[];
+  static List<StorefrontResponse2DataDraftTemplates> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <StorefrontResponse2DataDraftTemplates>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = StorefrontResponse2DataDraftTemplates.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, StorefrontResponse2DataDraftTemplates> mapFromJson(dynamic json) {
     final map = <String, StorefrontResponse2DataDraftTemplates>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = StorefrontResponse2DataDraftTemplates.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = StorefrontResponse2DataDraftTemplates.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of StorefrontResponse2DataDraftTemplates-objects as value to a dart map
-  static Map<String, List<StorefrontResponse2DataDraftTemplates>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<StorefrontResponse2DataDraftTemplates>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<StorefrontResponse2DataDraftTemplates>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = StorefrontResponse2DataDraftTemplates.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = StorefrontResponse2DataDraftTemplates.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'product',
+    'catalog',
+  };
 }
 

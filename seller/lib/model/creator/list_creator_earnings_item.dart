@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,19 +13,19 @@ part of openapi.api;
 class ListCreatorEarningsItem {
   /// Returns a new [ListCreatorEarningsItem] instance.
   ListCreatorEarningsItem({
-    @required this.rail,
-    @required this.source_,
-    @required this.sourceTable,
-    @required this.sourceRowId,
+    required this.rail,
+    required this.source_,
+    required this.sourceTable,
+    required this.sourceRowId,
     this.orderRef,
     this.productRef,
     this.productName,
     this.gross,
     this.shareBps,
-    @required this.amount,
-    @required this.unit,
-    @required this.state,
-    @required this.occurredAt,
+    required this.amount,
+    required this.unit,
+    required this.state,
+    required this.occurredAt,
     this.gameId,
   });
 
@@ -37,15 +37,15 @@ class ListCreatorEarningsItem {
 
   String sourceRowId;
 
-  String orderRef;
+  String? orderRef;
 
-  String productRef;
+  String? productRef;
 
-  String productName;
+  String? productName;
 
-  String gross;
+  String? gross;
 
-  num shareBps;
+  num? shareBps;
 
   String amount;
 
@@ -56,73 +56,85 @@ class ListCreatorEarningsItem {
   String occurredAt;
 
   /// The Carnival game (experience id) a Crossly Carnival row was earned in; null for every other rail.
-  String gameId;
+  String? gameId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListCreatorEarningsItem &&
-     other.rail == rail &&
-     other.source_ == source_ &&
-     other.sourceTable == sourceTable &&
-     other.sourceRowId == sourceRowId &&
-     other.orderRef == orderRef &&
-     other.productRef == productRef &&
-     other.productName == productName &&
-     other.gross == gross &&
-     other.shareBps == shareBps &&
-     other.amount == amount &&
-     other.unit == unit &&
-     other.state == state &&
-     other.occurredAt == occurredAt &&
-     other.gameId == gameId;
+    other.rail == rail &&
+    other.source_ == source_ &&
+    other.sourceTable == sourceTable &&
+    other.sourceRowId == sourceRowId &&
+    other.orderRef == orderRef &&
+    other.productRef == productRef &&
+    other.productName == productName &&
+    other.gross == gross &&
+    other.shareBps == shareBps &&
+    other.amount == amount &&
+    other.unit == unit &&
+    other.state == state &&
+    other.occurredAt == occurredAt &&
+    other.gameId == gameId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (rail == null ? 0 : rail.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (sourceTable == null ? 0 : sourceTable.hashCode) +
-    (sourceRowId == null ? 0 : sourceRowId.hashCode) +
-    (orderRef == null ? 0 : orderRef.hashCode) +
-    (productRef == null ? 0 : productRef.hashCode) +
-    (productName == null ? 0 : productName.hashCode) +
-    (gross == null ? 0 : gross.hashCode) +
-    (shareBps == null ? 0 : shareBps.hashCode) +
-    (amount == null ? 0 : amount.hashCode) +
-    (unit == null ? 0 : unit.hashCode) +
-    (state == null ? 0 : state.hashCode) +
-    (occurredAt == null ? 0 : occurredAt.hashCode) +
-    (gameId == null ? 0 : gameId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (rail.hashCode) +
+    (source_.hashCode) +
+    (sourceTable.hashCode) +
+    (sourceRowId.hashCode) +
+    (orderRef == null ? 0 : orderRef!.hashCode) +
+    (productRef == null ? 0 : productRef!.hashCode) +
+    (productName == null ? 0 : productName!.hashCode) +
+    (gross == null ? 0 : gross!.hashCode) +
+    (shareBps == null ? 0 : shareBps!.hashCode) +
+    (amount.hashCode) +
+    (unit.hashCode) +
+    (state.hashCode) +
+    (occurredAt.hashCode) +
+    (gameId == null ? 0 : gameId!.hashCode);
 
   @override
   String toString() => 'ListCreatorEarningsItem[rail=$rail, source_=$source_, sourceTable=$sourceTable, sourceRowId=$sourceRowId, orderRef=$orderRef, productRef=$productRef, productName=$productName, gross=$gross, shareBps=$shareBps, amount=$amount, unit=$unit, state=$state, occurredAt=$occurredAt, gameId=$gameId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'rail'] = rail;
-      json[r'source'] = source_;
-      json[r'sourceTable'] = sourceTable;
-      json[r'sourceRowId'] = sourceRowId;
-    if (orderRef != null) {
-      json[r'orderRef'] = orderRef;
+      json[r'rail'] = this.rail;
+      json[r'source'] = this.source_;
+      json[r'sourceTable'] = this.sourceTable;
+      json[r'sourceRowId'] = this.sourceRowId;
+    if (this.orderRef != null) {
+      json[r'orderRef'] = this.orderRef;
+    } else {
+      json[r'orderRef'] = null;
     }
-    if (productRef != null) {
-      json[r'productRef'] = productRef;
+    if (this.productRef != null) {
+      json[r'productRef'] = this.productRef;
+    } else {
+      json[r'productRef'] = null;
     }
-    if (productName != null) {
-      json[r'productName'] = productName;
+    if (this.productName != null) {
+      json[r'productName'] = this.productName;
+    } else {
+      json[r'productName'] = null;
     }
-    if (gross != null) {
-      json[r'gross'] = gross;
+    if (this.gross != null) {
+      json[r'gross'] = this.gross;
+    } else {
+      json[r'gross'] = null;
     }
-    if (shareBps != null) {
-      json[r'shareBps'] = shareBps;
+    if (this.shareBps != null) {
+      json[r'shareBps'] = this.shareBps;
+    } else {
+      json[r'shareBps'] = null;
     }
-      json[r'amount'] = amount;
-      json[r'unit'] = unit;
-      json[r'state'] = state;
-      json[r'occurredAt'] = occurredAt;
-    if (gameId != null) {
-      json[r'gameId'] = gameId;
+      json[r'amount'] = this.amount;
+      json[r'unit'] = this.unit;
+      json[r'state'] = this.state;
+      json[r'occurredAt'] = this.occurredAt;
+    if (this.gameId != null) {
+      json[r'gameId'] = this.gameId;
+    } else {
+      json[r'gameId'] = null;
     }
     return json;
   }
@@ -130,95 +142,145 @@ class ListCreatorEarningsItem {
   /// Returns a new [ListCreatorEarningsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListCreatorEarningsItem fromJson(dynamic value) {
+  static ListCreatorEarningsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'rail'), 'Required key "ListCreatorEarningsItem[rail]" is missing from JSON.');
+        assert(json[r'rail'] != null, 'Required key "ListCreatorEarningsItem[rail]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "ListCreatorEarningsItem[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "ListCreatorEarningsItem[source]" has a null value in JSON.');
+        assert(json.containsKey(r'sourceTable'), 'Required key "ListCreatorEarningsItem[sourceTable]" is missing from JSON.');
+        assert(json[r'sourceTable'] != null, 'Required key "ListCreatorEarningsItem[sourceTable]" has a null value in JSON.');
+        assert(json.containsKey(r'sourceRowId'), 'Required key "ListCreatorEarningsItem[sourceRowId]" is missing from JSON.');
+        assert(json[r'sourceRowId'] != null, 'Required key "ListCreatorEarningsItem[sourceRowId]" has a null value in JSON.');
+        assert(json.containsKey(r'amount'), 'Required key "ListCreatorEarningsItem[amount]" is missing from JSON.');
+        assert(json[r'amount'] != null, 'Required key "ListCreatorEarningsItem[amount]" has a null value in JSON.');
+        assert(json.containsKey(r'unit'), 'Required key "ListCreatorEarningsItem[unit]" is missing from JSON.');
+        assert(json[r'unit'] != null, 'Required key "ListCreatorEarningsItem[unit]" has a null value in JSON.');
+        assert(json.containsKey(r'state'), 'Required key "ListCreatorEarningsItem[state]" is missing from JSON.');
+        assert(json[r'state'] != null, 'Required key "ListCreatorEarningsItem[state]" has a null value in JSON.');
+        assert(json.containsKey(r'occurredAt'), 'Required key "ListCreatorEarningsItem[occurredAt]" is missing from JSON.');
+        assert(json[r'occurredAt'] != null, 'Required key "ListCreatorEarningsItem[occurredAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListCreatorEarningsItem(
-        rail: ListCreatorEarningsItemRailEnum.fromJson(json[r'rail']),
-        source_: ListCreatorEarningsItemSource_Enum.fromJson(json[r'source']),
-        sourceTable: mapValueOfType<String>(json, r'sourceTable'),
-        sourceRowId: mapValueOfType<String>(json, r'sourceRowId'),
+        rail: ListCreatorEarningsItemRailEnum.fromJson(json[r'rail'])!,
+        source_: ListCreatorEarningsItemSource_Enum.fromJson(json[r'source'])!,
+        sourceTable: mapValueOfType<String>(json, r'sourceTable')!,
+        sourceRowId: mapValueOfType<String>(json, r'sourceRowId')!,
         orderRef: mapValueOfType<String>(json, r'orderRef'),
         productRef: mapValueOfType<String>(json, r'productRef'),
         productName: mapValueOfType<String>(json, r'productName'),
         gross: mapValueOfType<String>(json, r'gross'),
         shareBps: json[r'shareBps'] == null
-          ? null
-          : num.parse(json[r'shareBps'].toString()),
-        amount: mapValueOfType<String>(json, r'amount'),
-        unit: ListCreatorEarningsItemUnitEnum.fromJson(json[r'unit']),
-        state: ListCreatorEarningsItemStateEnum.fromJson(json[r'state']),
-        occurredAt: mapValueOfType<String>(json, r'occurredAt'),
+            ? null
+            : num.parse('${json[r'shareBps']}'),
+        amount: mapValueOfType<String>(json, r'amount')!,
+        unit: ListCreatorEarningsItemUnitEnum.fromJson(json[r'unit'])!,
+        state: ListCreatorEarningsItemStateEnum.fromJson(json[r'state'])!,
+        occurredAt: mapValueOfType<String>(json, r'occurredAt')!,
         gameId: mapValueOfType<String>(json, r'gameId'),
       );
     }
     return null;
   }
 
-  static List<ListCreatorEarningsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorEarningsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorEarningsItem>[];
+  static List<ListCreatorEarningsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorEarningsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorEarningsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListCreatorEarningsItem> mapFromJson(dynamic json) {
     final map = <String, ListCreatorEarningsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListCreatorEarningsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListCreatorEarningsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListCreatorEarningsItem-objects as value to a dart map
-  static Map<String, List<ListCreatorEarningsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListCreatorEarningsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListCreatorEarningsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListCreatorEarningsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListCreatorEarningsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'rail',
+    'source',
+    'sourceTable',
+    'sourceRowId',
+    'amount',
+    'unit',
+    'state',
+    'occurredAt',
+  };
 }
 
 
-class ListCreatorEarningsItemRailEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListCreatorEarningsItemRailEnum._(this.value);
+enum ListCreatorEarningsItemRailEnum {
+  cash._(r'cash'),
+  cosm._(r'cosm'),
+  cbx._(r'cbx'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListCreatorEarningsItemRailEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cash = ListCreatorEarningsItemRailEnum._(r'cash');
-  static const cosm = ListCreatorEarningsItemRailEnum._(r'cosm');
-  static const cbx = ListCreatorEarningsItemRailEnum._(r'cbx');
+  /// Returns the instance of [ListCreatorEarningsItemRailEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListCreatorEarningsItemRailEnum? fromJson(dynamic value) => ListCreatorEarningsItemRailEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListCreatorEarningsItemRailEnum].
-  static const values = <ListCreatorEarningsItemRailEnum>[
-    cash,
-    cosm,
-    cbx,
-  ];
-
-  static ListCreatorEarningsItemRailEnum fromJson(dynamic value) =>
-    ListCreatorEarningsItemRailEnumTypeTransformer().decode(value);
-
-  static List<ListCreatorEarningsItemRailEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorEarningsItemRailEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorEarningsItemRailEnum>[];
+  /// Returns a [List] containing instances of [ListCreatorEarningsItemRailEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListCreatorEarningsItemRailEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorEarningsItemRailEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorEarningsItemRailEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListCreatorEarningsItemRailEnum] to String,
@@ -228,9 +290,10 @@ class ListCreatorEarningsItemRailEnumTypeTransformer {
 
   const ListCreatorEarningsItemRailEnumTypeTransformer._();
 
-  String encode(ListCreatorEarningsItemRailEnum data) => data.value;
+  String encode(ListCreatorEarningsItemRailEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListCreatorEarningsItemRailEnum.
+  /// Returns the instance of [ListCreatorEarningsItemRailEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -238,14 +301,17 @@ class ListCreatorEarningsItemRailEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListCreatorEarningsItemRailEnum decode(dynamic data, {bool allowNull}) {
+  ListCreatorEarningsItemRailEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListCreatorEarningsItemRailEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cash': return ListCreatorEarningsItemRailEnum.cash;
         case r'cosm': return ListCreatorEarningsItemRailEnum.cosm;
         case r'cbx': return ListCreatorEarningsItemRailEnum.cbx;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -253,68 +319,61 @@ class ListCreatorEarningsItemRailEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListCreatorEarningsItemRailEnumTypeTransformer] instance.
-  static ListCreatorEarningsItemRailEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListCreatorEarningsItemRailEnumTypeTransformer? _instance;
 }
 
 
 
-class ListCreatorEarningsItemSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const ListCreatorEarningsItemSource_Enum._(this.value);
+enum ListCreatorEarningsItemSource_Enum {
+  itemSale._(r'item_sale'),
+  classicStore._(r'classic_store'),
+  vaultCreatorCode._(r'vault_creator_code'),
+  itemRoyalty._(r'item_royalty'),
+  cardSale._(r'card_sale'),
+  resaleRoyalty._(r'resale_royalty'),
+  productionRoyalty._(r'production_royalty'),
+  worldPass._(r'world_pass'),
+  worldProduct._(r'world_product'),
+  worldSubscription._(r'world_subscription'),
+  worldPrivateServer._(r'world_private_server'),
+  worldPaidAccess._(r'world_paid_access'),
+  worldCommerceAffiliate._(r'world_commerce_affiliate'),
+  toolboxAsset._(r'toolbox_asset'),
+  creatorRewards._(r'creator_rewards'),
+  worldAds._(r'world_ads'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListCreatorEarningsItemSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const itemSale = ListCreatorEarningsItemSource_Enum._(r'item_sale');
-  static const classicStore = ListCreatorEarningsItemSource_Enum._(r'classic_store');
-  static const vaultCreatorCode = ListCreatorEarningsItemSource_Enum._(r'vault_creator_code');
-  static const itemRoyalty = ListCreatorEarningsItemSource_Enum._(r'item_royalty');
-  static const cardSale = ListCreatorEarningsItemSource_Enum._(r'card_sale');
-  static const resaleRoyalty = ListCreatorEarningsItemSource_Enum._(r'resale_royalty');
-  static const productionRoyalty = ListCreatorEarningsItemSource_Enum._(r'production_royalty');
-  static const worldPass = ListCreatorEarningsItemSource_Enum._(r'world_pass');
-  static const worldProduct = ListCreatorEarningsItemSource_Enum._(r'world_product');
-  static const worldSubscription = ListCreatorEarningsItemSource_Enum._(r'world_subscription');
-  static const worldPrivateServer = ListCreatorEarningsItemSource_Enum._(r'world_private_server');
-  static const worldPaidAccess = ListCreatorEarningsItemSource_Enum._(r'world_paid_access');
-  static const worldCommerceAffiliate = ListCreatorEarningsItemSource_Enum._(r'world_commerce_affiliate');
-  static const toolboxAsset = ListCreatorEarningsItemSource_Enum._(r'toolbox_asset');
-  static const creatorRewards = ListCreatorEarningsItemSource_Enum._(r'creator_rewards');
-  static const worldAds = ListCreatorEarningsItemSource_Enum._(r'world_ads');
+  /// Returns the instance of [ListCreatorEarningsItemSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListCreatorEarningsItemSource_Enum? fromJson(dynamic value) => ListCreatorEarningsItemSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListCreatorEarningsItemSource_Enum].
-  static const values = <ListCreatorEarningsItemSource_Enum>[
-    itemSale,
-    classicStore,
-    vaultCreatorCode,
-    itemRoyalty,
-    cardSale,
-    resaleRoyalty,
-    productionRoyalty,
-    worldPass,
-    worldProduct,
-    worldSubscription,
-    worldPrivateServer,
-    worldPaidAccess,
-    worldCommerceAffiliate,
-    toolboxAsset,
-    creatorRewards,
-    worldAds,
-  ];
-
-  static ListCreatorEarningsItemSource_Enum fromJson(dynamic value) =>
-    ListCreatorEarningsItemSource_EnumTypeTransformer().decode(value);
-
-  static List<ListCreatorEarningsItemSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorEarningsItemSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorEarningsItemSource_Enum>[];
+  /// Returns a [List] containing instances of [ListCreatorEarningsItemSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListCreatorEarningsItemSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorEarningsItemSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorEarningsItemSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListCreatorEarningsItemSource_Enum] to String,
@@ -324,9 +383,10 @@ class ListCreatorEarningsItemSource_EnumTypeTransformer {
 
   const ListCreatorEarningsItemSource_EnumTypeTransformer._();
 
-  String encode(ListCreatorEarningsItemSource_Enum data) => data.value;
+  String encode(ListCreatorEarningsItemSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListCreatorEarningsItemSource_Enum.
+  /// Returns the instance of [ListCreatorEarningsItemSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -334,9 +394,12 @@ class ListCreatorEarningsItemSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListCreatorEarningsItemSource_Enum decode(dynamic data, {bool allowNull}) {
+  ListCreatorEarningsItemSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListCreatorEarningsItemSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'item_sale': return ListCreatorEarningsItemSource_Enum.itemSale;
         case r'classic_store': return ListCreatorEarningsItemSource_Enum.classicStore;
         case r'vault_creator_code': return ListCreatorEarningsItemSource_Enum.vaultCreatorCode;
@@ -354,7 +417,7 @@ class ListCreatorEarningsItemSource_EnumTypeTransformer {
         case r'creator_rewards': return ListCreatorEarningsItemSource_Enum.creatorRewards;
         case r'world_ads': return ListCreatorEarningsItemSource_Enum.worldAds;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -362,42 +425,48 @@ class ListCreatorEarningsItemSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListCreatorEarningsItemSource_EnumTypeTransformer] instance.
-  static ListCreatorEarningsItemSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListCreatorEarningsItemSource_EnumTypeTransformer? _instance;
 }
 
 
 
-class ListCreatorEarningsItemUnitEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListCreatorEarningsItemUnitEnum._(this.value);
+enum ListCreatorEarningsItemUnitEnum {
+  cbxBaseUnits._(r'cbx_base_units'),
+  usdCents._(r'usd_cents'),
+  cosmBaseUnits._(r'cosm_base_units'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListCreatorEarningsItemUnitEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cbxBaseUnits = ListCreatorEarningsItemUnitEnum._(r'cbx_base_units');
-  static const usdCents = ListCreatorEarningsItemUnitEnum._(r'usd_cents');
-  static const cosmBaseUnits = ListCreatorEarningsItemUnitEnum._(r'cosm_base_units');
+  /// Returns the instance of [ListCreatorEarningsItemUnitEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListCreatorEarningsItemUnitEnum? fromJson(dynamic value) => ListCreatorEarningsItemUnitEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListCreatorEarningsItemUnitEnum].
-  static const values = <ListCreatorEarningsItemUnitEnum>[
-    cbxBaseUnits,
-    usdCents,
-    cosmBaseUnits,
-  ];
-
-  static ListCreatorEarningsItemUnitEnum fromJson(dynamic value) =>
-    ListCreatorEarningsItemUnitEnumTypeTransformer().decode(value);
-
-  static List<ListCreatorEarningsItemUnitEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorEarningsItemUnitEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorEarningsItemUnitEnum>[];
+  /// Returns a [List] containing instances of [ListCreatorEarningsItemUnitEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListCreatorEarningsItemUnitEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorEarningsItemUnitEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorEarningsItemUnitEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListCreatorEarningsItemUnitEnum] to String,
@@ -407,9 +476,10 @@ class ListCreatorEarningsItemUnitEnumTypeTransformer {
 
   const ListCreatorEarningsItemUnitEnumTypeTransformer._();
 
-  String encode(ListCreatorEarningsItemUnitEnum data) => data.value;
+  String encode(ListCreatorEarningsItemUnitEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListCreatorEarningsItemUnitEnum.
+  /// Returns the instance of [ListCreatorEarningsItemUnitEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -417,14 +487,17 @@ class ListCreatorEarningsItemUnitEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListCreatorEarningsItemUnitEnum decode(dynamic data, {bool allowNull}) {
+  ListCreatorEarningsItemUnitEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListCreatorEarningsItemUnitEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cbx_base_units': return ListCreatorEarningsItemUnitEnum.cbxBaseUnits;
         case r'usd_cents': return ListCreatorEarningsItemUnitEnum.usdCents;
         case r'cosm_base_units': return ListCreatorEarningsItemUnitEnum.cosmBaseUnits;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -432,42 +505,48 @@ class ListCreatorEarningsItemUnitEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListCreatorEarningsItemUnitEnumTypeTransformer] instance.
-  static ListCreatorEarningsItemUnitEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListCreatorEarningsItemUnitEnumTypeTransformer? _instance;
 }
 
 
 
-class ListCreatorEarningsItemStateEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListCreatorEarningsItemStateEnum._(this.value);
+enum ListCreatorEarningsItemStateEnum {
+  available._(r'available'),
+  paid._(r'paid'),
+  reversed._(r'reversed'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListCreatorEarningsItemStateEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const available = ListCreatorEarningsItemStateEnum._(r'available');
-  static const paid = ListCreatorEarningsItemStateEnum._(r'paid');
-  static const reversed = ListCreatorEarningsItemStateEnum._(r'reversed');
+  /// Returns the instance of [ListCreatorEarningsItemStateEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListCreatorEarningsItemStateEnum? fromJson(dynamic value) => ListCreatorEarningsItemStateEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListCreatorEarningsItemStateEnum].
-  static const values = <ListCreatorEarningsItemStateEnum>[
-    available,
-    paid,
-    reversed,
-  ];
-
-  static ListCreatorEarningsItemStateEnum fromJson(dynamic value) =>
-    ListCreatorEarningsItemStateEnumTypeTransformer().decode(value);
-
-  static List<ListCreatorEarningsItemStateEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorEarningsItemStateEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorEarningsItemStateEnum>[];
+  /// Returns a [List] containing instances of [ListCreatorEarningsItemStateEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListCreatorEarningsItemStateEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorEarningsItemStateEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorEarningsItemStateEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListCreatorEarningsItemStateEnum] to String,
@@ -477,9 +556,10 @@ class ListCreatorEarningsItemStateEnumTypeTransformer {
 
   const ListCreatorEarningsItemStateEnumTypeTransformer._();
 
-  String encode(ListCreatorEarningsItemStateEnum data) => data.value;
+  String encode(ListCreatorEarningsItemStateEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListCreatorEarningsItemStateEnum.
+  /// Returns the instance of [ListCreatorEarningsItemStateEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -487,14 +567,17 @@ class ListCreatorEarningsItemStateEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListCreatorEarningsItemStateEnum decode(dynamic data, {bool allowNull}) {
+  ListCreatorEarningsItemStateEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListCreatorEarningsItemStateEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'available': return ListCreatorEarningsItemStateEnum.available;
         case r'paid': return ListCreatorEarningsItemStateEnum.paid;
         case r'reversed': return ListCreatorEarningsItemStateEnum.reversed;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -502,8 +585,8 @@ class ListCreatorEarningsItemStateEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListCreatorEarningsItemStateEnumTypeTransformer] instance.
-  static ListCreatorEarningsItemStateEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListCreatorEarningsItemStateEnumTypeTransformer? _instance;
 }
 
 

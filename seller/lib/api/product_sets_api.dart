@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class ProductSetsApi {
-  ProductSetsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  ProductSetsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class ProductSetsApi {
   /// Parameters:
   ///
   /// * [CreateProductSetRequest] createProductSetRequest (required):
-  Future<Response> createProductSetWithHttpInfo(CreateProductSetRequest createProductSetRequest,) async {
-    // Verify required params are set.
-    if (createProductSetRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductSetRequest');
-    }
-
+  Future<Response> createProductSetWithHttpInfo(CreateProductSetRequest createProductSetRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-sets';
 
     // ignore: prefer_final_locals
-    Object postBody = createProductSetRequest;
+    Object? postBody = createProductSetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class ProductSetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class ProductSetsApi {
   /// Parameters:
   ///
   /// * [CreateProductSetRequest] createProductSetRequest (required):
-  Future<ListProductSetsItem> createProductSet(CreateProductSetRequest createProductSetRequest,) async {
-    final response = await createProductSetWithHttpInfo(createProductSetRequest,);
+  Future<ListProductSetsItem?> createProductSet(CreateProductSetRequest createProductSetRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createProductSetWithHttpInfo(createProductSetRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProductSetsItem',) as ListProductSetsItem;
     
     }
-    return Future<ListProductSetsItem>.value();
+    return null;
   }
 
   /// Run a bulk action (delist / relist / check-status) against the set's current members.
@@ -84,27 +78,18 @@ class ProductSetsApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductSetBulkRequest] createProductSetBulkRequest (required):
-  Future<Response> createProductSetBulkWithHttpInfo(String id, CreateProductSetBulkRequest createProductSetBulkRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createProductSetBulkRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductSetBulkRequest');
-    }
-
+  Future<Response> createProductSetBulkWithHttpInfo(String id, CreateProductSetBulkRequest createProductSetBulkRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-sets/{id}/bulk'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createProductSetBulkRequest;
+    Object? postBody = createProductSetBulkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -115,8 +100,8 @@ class ProductSetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -127,19 +112,19 @@ class ProductSetsApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductSetBulkRequest] createProductSetBulkRequest (required):
-  Future<CreateProductSetBulkResponse> createProductSetBulk(String id, CreateProductSetBulkRequest createProductSetBulkRequest,) async {
-    final response = await createProductSetBulkWithHttpInfo(id, createProductSetBulkRequest,);
+  Future<CreateProductSetBulkResponse?> createProductSetBulk(String id, CreateProductSetBulkRequest createProductSetBulkRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createProductSetBulkWithHttpInfo(id, createProductSetBulkRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateProductSetBulkResponse',) as CreateProductSetBulkResponse;
     
     }
-    return Future<CreateProductSetBulkResponse>.value();
+    return null;
   }
 
   /// Add / exclude / remove explicit picks for a set.
@@ -151,27 +136,18 @@ class ProductSetsApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductSetMemberRequest] createProductSetMemberRequest (required):
-  Future<Response> createProductSetMemberWithHttpInfo(String id, CreateProductSetMemberRequest createProductSetMemberRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createProductSetMemberRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductSetMemberRequest');
-    }
-
+  Future<Response> createProductSetMemberWithHttpInfo(String id, CreateProductSetMemberRequest createProductSetMemberRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-sets/{id}/members'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createProductSetMemberRequest;
+    Object? postBody = createProductSetMemberRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -182,8 +158,8 @@ class ProductSetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -194,19 +170,19 @@ class ProductSetsApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductSetMemberRequest] createProductSetMemberRequest (required):
-  Future<ListProductSetsItem> createProductSetMember(String id, CreateProductSetMemberRequest createProductSetMemberRequest,) async {
-    final response = await createProductSetMemberWithHttpInfo(id, createProductSetMemberRequest,);
+  Future<ListProductSetsItem?> createProductSetMember(String id, CreateProductSetMemberRequest createProductSetMemberRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createProductSetMemberWithHttpInfo(id, createProductSetMemberRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProductSetsItem',) as ListProductSetsItem;
     
     }
-    return Future<ListProductSetsItem>.value();
+    return null;
   }
 
   /// Delete a product set (its id is also dropped from any channel exclusion lists).
@@ -216,24 +192,18 @@ class ProductSetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteProductSetWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteProductSetWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-sets/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -244,8 +214,8 @@ class ProductSetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -254,19 +224,19 @@ class ProductSetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteProductSet(String id,) async {
-    final response = await deleteProductSetWithHttpInfo(id,);
+  Future<OkResponse?> deleteProductSet(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteProductSetWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Get one product set (its filters and pick counts).
@@ -276,24 +246,18 @@ class ProductSetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getProductSetWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getProductSetWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-sets/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -304,8 +268,8 @@ class ProductSetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -314,19 +278,19 @@ class ProductSetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListProductSetsItem> getProductSet(String id,) async {
-    final response = await getProductSetWithHttpInfo(id,);
+  Future<ListProductSetsItem?> getProductSet(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getProductSetWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProductSetsItem',) as ListProductSetsItem;
     
     }
-    return Future<ListProductSetsItem>.value();
+    return null;
   }
 
   /// Evaluate a set now and return a page of its member listings.
@@ -340,31 +304,25 @@ class ProductSetsApi {
   /// * [int] page:
   ///
   /// * [int] limit:
-  Future<Response> listProductSetMembersWithHttpInfo(String id, { int page, int limit, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listProductSetMembersWithHttpInfo(String id, { int? page, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-sets/{id}/members'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -375,8 +333,8 @@ class ProductSetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -389,36 +347,35 @@ class ProductSetsApi {
   /// * [int] page:
   ///
   /// * [int] limit:
-  Future<ListProductSetMembersResponse> listProductSetMembers(String id, { int page, int limit, }) async {
-    final response = await listProductSetMembersWithHttpInfo(id,  page: page, limit: limit, );
+  Future<ListProductSetMembersResponse?> listProductSetMembers(String id, { int? page, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listProductSetMembersWithHttpInfo(id, page: page, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProductSetMembersResponse',) as ListProductSetMembersResponse;
     
     }
-    return Future<ListProductSetMembersResponse>.value();
+    return null;
   }
 
   /// List your saved product sets with their live member counts.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listProductSetsWithHttpInfo() async {
+  Future<Response> listProductSetsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-sets';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -429,25 +386,25 @@ class ProductSetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List your saved product sets with their live member counts.
-  Future<ListProductSetsResponse> listProductSets() async {
-    final response = await listProductSetsWithHttpInfo();
+  Future<ListProductSetsResponse?> listProductSets({ Future<void>? abortTrigger, }) async {
+    final response = await listProductSetsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProductSetsResponse',) as ListProductSetsResponse;
     
     }
-    return Future<ListProductSetsResponse>.value();
+    return null;
   }
 
   /// Update a set: rename, description, or replace its filters.
@@ -459,27 +416,18 @@ class ProductSetsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateProductSetRequest] updateProductSetRequest (required):
-  Future<Response> updateProductSetWithHttpInfo(String id, UpdateProductSetRequest updateProductSetRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateProductSetRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateProductSetRequest');
-    }
-
+  Future<Response> updateProductSetWithHttpInfo(String id, UpdateProductSetRequest updateProductSetRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-sets/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateProductSetRequest;
+    Object? postBody = updateProductSetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -490,8 +438,8 @@ class ProductSetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -502,18 +450,18 @@ class ProductSetsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateProductSetRequest] updateProductSetRequest (required):
-  Future<ListProductSetsItem> updateProductSet(String id, UpdateProductSetRequest updateProductSetRequest,) async {
-    final response = await updateProductSetWithHttpInfo(id, updateProductSetRequest,);
+  Future<ListProductSetsItem?> updateProductSet(String id, UpdateProductSetRequest updateProductSetRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateProductSetWithHttpInfo(id, updateProductSetRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProductSetsItem',) as ListProductSetsItem;
     
     }
-    return Future<ListProductSetsItem>.value();
+    return null;
   }
 }

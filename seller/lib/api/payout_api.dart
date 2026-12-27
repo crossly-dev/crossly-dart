@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class PayoutApi {
-  PayoutApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  PayoutApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,23 +25,17 @@ class PayoutApi {
   /// Parameters:
   ///
   /// * [CreatePayoutConnectOnboardRequest] createPayoutConnectOnboardRequest (required):
-  Future<Response> createPayoutConnectOnboardWithHttpInfo(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest,) async {
-    // Verify required params are set.
-    if (createPayoutConnectOnboardRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createPayoutConnectOnboardRequest');
-    }
-
+  Future<Response> createPayoutConnectOnboardWithHttpInfo(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/payout/connect/onboard';
 
     // ignore: prefer_final_locals
-    Object postBody = createPayoutConnectOnboardRequest;
+    Object? postBody = createPayoutConnectOnboardRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -52,8 +46,8 @@ class PayoutApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -64,19 +58,19 @@ class PayoutApi {
   /// Parameters:
   ///
   /// * [CreatePayoutConnectOnboardRequest] createPayoutConnectOnboardRequest (required):
-  Future<CreatePayoutConnectOnboardResponse> createPayoutConnectOnboard(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest,) async {
-    final response = await createPayoutConnectOnboardWithHttpInfo(createPayoutConnectOnboardRequest,);
+  Future<CreatePayoutConnectOnboardResponse?> createPayoutConnectOnboard(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createPayoutConnectOnboardWithHttpInfo(createPayoutConnectOnboardRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePayoutConnectOnboardResponse',) as CreatePayoutConnectOnboardResponse;
     
     }
-    return Future<CreatePayoutConnectOnboardResponse>.value();
+    return null;
   }
 
   /// Continue with Stripe: a one-time Stripe-hosted link that collects what Stripe needs.
@@ -88,23 +82,17 @@ class PayoutApi {
   /// Parameters:
   ///
   /// * [CreatePayoutConnectOnboardRequest] createPayoutConnectOnboardRequest (required):
-  Future<Response> createPayoutIdentityLinkWithHttpInfo(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest,) async {
-    // Verify required params are set.
-    if (createPayoutConnectOnboardRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createPayoutConnectOnboardRequest');
-    }
-
+  Future<Response> createPayoutIdentityLinkWithHttpInfo(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/payouts/identity/link';
 
     // ignore: prefer_final_locals
-    Object postBody = createPayoutConnectOnboardRequest;
+    Object? postBody = createPayoutConnectOnboardRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -115,8 +103,8 @@ class PayoutApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -127,19 +115,19 @@ class PayoutApi {
   /// Parameters:
   ///
   /// * [CreatePayoutConnectOnboardRequest] createPayoutConnectOnboardRequest (required):
-  Future<CreatePayoutIdentityLinkResponse> createPayoutIdentityLink(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest,) async {
-    final response = await createPayoutIdentityLinkWithHttpInfo(createPayoutConnectOnboardRequest,);
+  Future<CreatePayoutIdentityLinkResponse?> createPayoutIdentityLink(CreatePayoutConnectOnboardRequest createPayoutConnectOnboardRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createPayoutIdentityLinkWithHttpInfo(createPayoutConnectOnboardRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePayoutIdentityLinkResponse',) as CreatePayoutIdentityLinkResponse;
     
     }
-    return Future<CreatePayoutIdentityLinkResponse>.value();
+    return null;
   }
 
   /// Pay out now: instant (fee, minutes, to an eligible card/bank) or standard (free, manual schedule only).
@@ -151,23 +139,17 @@ class PayoutApi {
   /// Parameters:
   ///
   /// * [CreatePayoutPayoutRequest] createPayoutPayoutRequest (required):
-  Future<Response> createPayoutPayoutWithHttpInfo(CreatePayoutPayoutRequest createPayoutPayoutRequest,) async {
-    // Verify required params are set.
-    if (createPayoutPayoutRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createPayoutPayoutRequest');
-    }
-
+  Future<Response> createPayoutPayoutWithHttpInfo(CreatePayoutPayoutRequest createPayoutPayoutRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/payout/payouts';
 
     // ignore: prefer_final_locals
-    Object postBody = createPayoutPayoutRequest;
+    Object? postBody = createPayoutPayoutRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -178,8 +160,8 @@ class PayoutApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -190,19 +172,19 @@ class PayoutApi {
   /// Parameters:
   ///
   /// * [CreatePayoutPayoutRequest] createPayoutPayoutRequest (required):
-  Future<CreatePayoutPayoutResponse> createPayoutPayout(CreatePayoutPayoutRequest createPayoutPayoutRequest,) async {
-    final response = await createPayoutPayoutWithHttpInfo(createPayoutPayoutRequest,);
+  Future<CreatePayoutPayoutResponse?> createPayoutPayout(CreatePayoutPayoutRequest createPayoutPayoutRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createPayoutPayoutWithHttpInfo(createPayoutPayoutRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePayoutPayoutResponse',) as CreatePayoutPayoutResponse;
     
     }
-    return Future<CreatePayoutPayoutResponse>.value();
+    return null;
   }
 
   /// Your Stripe payout account: status, country, agreement and payout currency.
@@ -210,18 +192,17 @@ class PayoutApi {
   /// status is not_started (with defaultCountry), pending, active, restricted or payouts_unavailable. Only active can be paid; payouts_unavailable means Stripe offers no payout path to the account's country yet.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getPayoutConnectWithHttpInfo() async {
+  Future<Response> getPayoutConnectWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/payout/connect';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -232,27 +213,27 @@ class PayoutApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your Stripe payout account: status, country, agreement and payout currency.
   ///
   /// status is not_started (with defaultCountry), pending, active, restricted or payouts_unavailable. Only active can be paid; payouts_unavailable means Stripe offers no payout path to the account's country yet.
-  Future<GetPayoutConnectResponse> getPayoutConnect() async {
-    final response = await getPayoutConnectWithHttpInfo();
+  Future<GetPayoutConnectResponse?> getPayoutConnect({ Future<void>? abortTrigger, }) async {
+    final response = await getPayoutConnectWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPayoutConnectResponse',) as GetPayoutConnectResponse;
     
     }
-    return Future<GetPayoutConnectResponse>.value();
+    return null;
   }
 
   /// What one platform nets at a given price, after fees and shipping.
@@ -274,38 +255,29 @@ class PayoutApi {
   ///
   /// * [num] weightOz:
   ///   Package weight in ounces, for platforms whose label cost depends on it.
-  Future<Response> getPayoutEstimateWithHttpInfo(String platform, num priceCents, { num shippingCents, String shippingPaidBy, num weightOz, }) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (priceCents == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: priceCents');
-    }
-
+  Future<Response> getPayoutEstimateWithHttpInfo(String platform, num priceCents, { num? shippingCents, String? shippingPaidBy, num? weightOz, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/payout/estimate';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'priceCents', priceCents));
+      queryParams.addAll(_queryParams('', 'platform', platform));
+      queryParams.addAll(_queryParams('', 'priceCents', priceCents));
     if (shippingCents != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'shippingCents', shippingCents));
+      queryParams.addAll(_queryParams('', 'shippingCents', shippingCents));
     }
     if (shippingPaidBy != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'shippingPaidBy', shippingPaidBy));
+      queryParams.addAll(_queryParams('', 'shippingPaidBy', shippingPaidBy));
     }
     if (weightOz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'weightOz', weightOz));
+      queryParams.addAll(_queryParams('', 'weightOz', weightOz));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -316,8 +288,8 @@ class PayoutApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -338,36 +310,35 @@ class PayoutApi {
   ///
   /// * [num] weightOz:
   ///   Package weight in ounces, for platforms whose label cost depends on it.
-  Future<GetPayoutEstimateResponse> getPayoutEstimate(String platform, num priceCents, { num shippingCents, String shippingPaidBy, num weightOz, }) async {
-    final response = await getPayoutEstimateWithHttpInfo(platform, priceCents,  shippingCents: shippingCents, shippingPaidBy: shippingPaidBy, weightOz: weightOz, );
+  Future<GetPayoutEstimateResponse?> getPayoutEstimate(String platform, num priceCents, { num? shippingCents, String? shippingPaidBy, num? weightOz, Future<void>? abortTrigger, }) async {
+    final response = await getPayoutEstimateWithHttpInfo(platform, priceCents, shippingCents: shippingCents, shippingPaidBy: shippingPaidBy, weightOz: weightOz, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPayoutEstimateResponse',) as GetPayoutEstimateResponse;
     
     }
-    return Future<GetPayoutEstimateResponse>.value();
+    return null;
   }
 
   /// The gross price needed to clear a target net on one platform.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getPayoutGrossForNetWithHttpInfo() async {
+  Future<Response> getPayoutGrossForNetWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/payout/gross-for-net';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -378,25 +349,25 @@ class PayoutApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The gross price needed to clear a target net on one platform.
-  Future<GetPayoutGrossForNetResponse> getPayoutGrossForNet() async {
-    final response = await getPayoutGrossForNetWithHttpInfo();
+  Future<GetPayoutGrossForNetResponse?> getPayoutGrossForNet({ Future<void>? abortTrigger, }) async {
+    final response = await getPayoutGrossForNetWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPayoutGrossForNetResponse',) as GetPayoutGrossForNetResponse;
     
     }
-    return Future<GetPayoutGrossForNetResponse>.value();
+    return null;
   }
 
   /// Stripe's verification of your payout account: status and what Stripe still needs, in plain words.
@@ -408,24 +379,21 @@ class PayoutApi {
   /// Parameters:
   ///
   /// * [String] fresh:
-  Future<Response> getPayoutIdentityWithHttpInfo({ String fresh, }) async {
-    // Verify required params are set.
-
+  Future<Response> getPayoutIdentityWithHttpInfo({ String? fresh, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/payouts/identity';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (fresh != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'fresh', fresh));
+      queryParams.addAll(_queryParams('', 'fresh', fresh));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -436,8 +404,8 @@ class PayoutApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -448,19 +416,19 @@ class PayoutApi {
   /// Parameters:
   ///
   /// * [String] fresh:
-  Future<GetPayoutIdentityResponse> getPayoutIdentity({ String fresh, }) async {
-    final response = await getPayoutIdentityWithHttpInfo( fresh: fresh, );
+  Future<GetPayoutIdentityResponse?> getPayoutIdentity({ String? fresh, Future<void>? abortTrigger, }) async {
+    final response = await getPayoutIdentityWithHttpInfo(fresh: fresh, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPayoutIdentityResponse',) as GetPayoutIdentityResponse;
     
     }
-    return Future<GetPayoutIdentityResponse>.value();
+    return null;
   }
 
   /// Your payout wallet: balances, schedule, next payout, instant-payout quote, methods, payouts, transactions.
@@ -468,18 +436,17 @@ class PayoutApi {
   /// connected:false (with defaultCountry) before onboarding. balance has availableCents, pendingCents and instantAvailableCents in the account currency. instant.available says whether an instant payout can be made now, with feeCents/netCents for the full instant-available amount and reason when not.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getPayoutWalletWithHttpInfo() async {
+  Future<Response> getPayoutWalletWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/payout/wallet';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -490,44 +457,43 @@ class PayoutApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your payout wallet: balances, schedule, next payout, instant-payout quote, methods, payouts, transactions.
   ///
   /// connected:false (with defaultCountry) before onboarding. balance has availableCents, pendingCents and instantAvailableCents in the account currency. instant.available says whether an instant payout can be made now, with feeCents/netCents for the full instant-available amount and reason when not.
-  Future<GetPayoutWalletResponse> getPayoutWallet() async {
-    final response = await getPayoutWalletWithHttpInfo();
+  Future<GetPayoutWalletResponse?> getPayoutWallet({ Future<void>? abortTrigger, }) async {
+    final response = await getPayoutWalletWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPayoutWalletResponse',) as GetPayoutWalletResponse;
     
     }
-    return Future<GetPayoutWalletResponse>.value();
+    return null;
   }
 
   /// Rank platforms by what they net at a given price. Defaults to connected ones.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listPayoutCompareWithHttpInfo() async {
+  Future<Response> listPayoutCompareWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/payout/compare';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -538,25 +504,25 @@ class PayoutApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Rank platforms by what they net at a given price. Defaults to connected ones.
-  Future<ListPayoutCompareResponse> listPayoutCompare() async {
-    final response = await listPayoutCompareWithHttpInfo();
+  Future<ListPayoutCompareResponse?> listPayoutCompare({ Future<void>? abortTrigger, }) async {
+    final response = await listPayoutCompareWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListPayoutCompareResponse',) as ListPayoutCompareResponse;
     
     }
-    return Future<ListPayoutCompareResponse>.value();
+    return null;
   }
 
   /// Change the automatic payout schedule.
@@ -566,23 +532,17 @@ class PayoutApi {
   /// Parameters:
   ///
   /// * [UpdatePayoutScheduleRequest] updatePayoutScheduleRequest (required):
-  Future<Response> updatePayoutScheduleWithHttpInfo(UpdatePayoutScheduleRequest updatePayoutScheduleRequest,) async {
-    // Verify required params are set.
-    if (updatePayoutScheduleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updatePayoutScheduleRequest');
-    }
-
+  Future<Response> updatePayoutScheduleWithHttpInfo(UpdatePayoutScheduleRequest updatePayoutScheduleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/payout/schedule';
 
     // ignore: prefer_final_locals
-    Object postBody = updatePayoutScheduleRequest;
+    Object? postBody = updatePayoutScheduleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -593,8 +553,8 @@ class PayoutApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -603,18 +563,18 @@ class PayoutApi {
   /// Parameters:
   ///
   /// * [UpdatePayoutScheduleRequest] updatePayoutScheduleRequest (required):
-  Future<UpdatePayoutScheduleResponse> updatePayoutSchedule(UpdatePayoutScheduleRequest updatePayoutScheduleRequest,) async {
-    final response = await updatePayoutScheduleWithHttpInfo(updatePayoutScheduleRequest,);
+  Future<UpdatePayoutScheduleResponse?> updatePayoutSchedule(UpdatePayoutScheduleRequest updatePayoutScheduleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updatePayoutScheduleWithHttpInfo(updatePayoutScheduleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdatePayoutScheduleResponse',) as UpdatePayoutScheduleResponse;
     
     }
-    return Future<UpdatePayoutScheduleResponse>.value();
+    return null;
   }
 }

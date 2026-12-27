@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetAnalyticOfferResponseData {
   /// Returns a new [GetAnalyticOfferResponseData] instance.
   GetAnalyticOfferResponseData({
-    @required this.period,
+    required this.period,
     this.platform,
-    @required this.kpis,
-    @required this.totals,
+    required this.kpis,
+    required this.totals,
     this.series = const [],
     this.byPlatform = const [],
     this.bySource = const [],
@@ -26,7 +26,7 @@ class GetAnalyticOfferResponseData {
 
   GetAnalyticInventoryResponseDataPeriod period;
 
-  String platform;
+  String? platform;
 
   GetAnalyticOfferResponseDataKpis kpis;
 
@@ -41,50 +41,54 @@ class GetAnalyticOfferResponseData {
   List<GetAnalyticOfferResponseDataDiscountBands> discountBands;
 
   /// The band with the most net profit per offer among bands with at least OFFER_BAND_MIN_DECIDED decided offers.
-  GetAnalyticOfferResponseDataBestBandEnum bestBand;
+  GetAnalyticOfferResponseDataBestBandEnum? bestBand;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticOfferResponseData &&
-     other.period == period &&
-     other.platform == platform &&
-     other.kpis == kpis &&
-     other.totals == totals &&
-     other.series == series &&
-     other.byPlatform == byPlatform &&
-     other.bySource == bySource &&
-     other.discountBands == discountBands &&
-     other.bestBand == bestBand;
+    other.period == period &&
+    other.platform == platform &&
+    other.kpis == kpis &&
+    other.totals == totals &&
+    _deepEquality.equals(other.series, series) &&
+    _deepEquality.equals(other.byPlatform, byPlatform) &&
+    _deepEquality.equals(other.bySource, bySource) &&
+    _deepEquality.equals(other.discountBands, discountBands) &&
+    other.bestBand == bestBand;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (period == null ? 0 : period.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (kpis == null ? 0 : kpis.hashCode) +
-    (totals == null ? 0 : totals.hashCode) +
-    (series == null ? 0 : series.hashCode) +
-    (byPlatform == null ? 0 : byPlatform.hashCode) +
-    (bySource == null ? 0 : bySource.hashCode) +
-    (discountBands == null ? 0 : discountBands.hashCode) +
-    (bestBand == null ? 0 : bestBand.hashCode);
+    // ignore: unnecessary_parenthesis
+    (period.hashCode) +
+    (platform == null ? 0 : platform!.hashCode) +
+    (kpis.hashCode) +
+    (totals.hashCode) +
+    (series.hashCode) +
+    (byPlatform.hashCode) +
+    (bySource.hashCode) +
+    (discountBands.hashCode) +
+    (bestBand == null ? 0 : bestBand!.hashCode);
 
   @override
   String toString() => 'GetAnalyticOfferResponseData[period=$period, platform=$platform, kpis=$kpis, totals=$totals, series=$series, byPlatform=$byPlatform, bySource=$bySource, discountBands=$discountBands, bestBand=$bestBand]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'period'] = period;
-    if (platform != null) {
-      json[r'platform'] = platform;
+      json[r'period'] = this.period;
+    if (this.platform != null) {
+      json[r'platform'] = this.platform;
+    } else {
+      json[r'platform'] = null;
     }
-      json[r'kpis'] = kpis;
-      json[r'totals'] = totals;
-      json[r'series'] = series;
-      json[r'byPlatform'] = byPlatform;
-      json[r'bySource'] = bySource;
-      json[r'discountBands'] = discountBands;
-    if (bestBand != null) {
-      json[r'bestBand'] = bestBand;
+      json[r'kpis'] = this.kpis;
+      json[r'totals'] = this.totals;
+      json[r'series'] = this.series;
+      json[r'byPlatform'] = this.byPlatform;
+      json[r'bySource'] = this.bySource;
+      json[r'discountBands'] = this.discountBands;
+    if (this.bestBand != null) {
+      json[r'bestBand'] = this.bestBand;
+    } else {
+      json[r'bestBand'] = null;
     }
     return json;
   }
@@ -92,14 +96,36 @@ class GetAnalyticOfferResponseData {
   /// Returns a new [GetAnalyticOfferResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticOfferResponseData fromJson(dynamic value) {
+  static GetAnalyticOfferResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'period'), 'Required key "GetAnalyticOfferResponseData[period]" is missing from JSON.');
+        assert(json[r'period'] != null, 'Required key "GetAnalyticOfferResponseData[period]" has a null value in JSON.');
+        assert(json.containsKey(r'kpis'), 'Required key "GetAnalyticOfferResponseData[kpis]" is missing from JSON.');
+        assert(json[r'kpis'] != null, 'Required key "GetAnalyticOfferResponseData[kpis]" has a null value in JSON.');
+        assert(json.containsKey(r'totals'), 'Required key "GetAnalyticOfferResponseData[totals]" is missing from JSON.');
+        assert(json[r'totals'] != null, 'Required key "GetAnalyticOfferResponseData[totals]" has a null value in JSON.');
+        assert(json.containsKey(r'series'), 'Required key "GetAnalyticOfferResponseData[series]" is missing from JSON.');
+        assert(json[r'series'] != null, 'Required key "GetAnalyticOfferResponseData[series]" has a null value in JSON.');
+        assert(json.containsKey(r'byPlatform'), 'Required key "GetAnalyticOfferResponseData[byPlatform]" is missing from JSON.');
+        assert(json[r'byPlatform'] != null, 'Required key "GetAnalyticOfferResponseData[byPlatform]" has a null value in JSON.');
+        assert(json.containsKey(r'bySource'), 'Required key "GetAnalyticOfferResponseData[bySource]" is missing from JSON.');
+        assert(json[r'bySource'] != null, 'Required key "GetAnalyticOfferResponseData[bySource]" has a null value in JSON.');
+        assert(json.containsKey(r'discountBands'), 'Required key "GetAnalyticOfferResponseData[discountBands]" is missing from JSON.');
+        assert(json[r'discountBands'] != null, 'Required key "GetAnalyticOfferResponseData[discountBands]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAnalyticOfferResponseData(
-        period: GetAnalyticInventoryResponseDataPeriod.fromJson(json[r'period']),
+        period: GetAnalyticInventoryResponseDataPeriod.fromJson(json[r'period'])!,
         platform: mapValueOfType<String>(json, r'platform'),
-        kpis: GetAnalyticOfferResponseDataKpis.fromJson(json[r'kpis']),
-        totals: GetAnalyticOfferResponseDataTotals.fromJson(json[r'totals']),
+        kpis: GetAnalyticOfferResponseDataKpis.fromJson(json[r'kpis'])!,
+        totals: GetAnalyticOfferResponseDataTotals.fromJson(json[r'totals'])!,
         series: GetAnalyticOfferResponseDataSeries.listFromJson(json[r'series']),
         byPlatform: GetAnalyticOfferResponseDataByPlatform.listFromJson(json[r'byPlatform']),
         bySource: GetAnalyticOfferResponseDataBySource.listFromJson(json[r'bySource']),
@@ -110,76 +136,98 @@ class GetAnalyticOfferResponseData {
     return null;
   }
 
-  static List<GetAnalyticOfferResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticOfferResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticOfferResponseData>[];
+  static List<GetAnalyticOfferResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticOfferResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticOfferResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticOfferResponseData> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticOfferResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticOfferResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticOfferResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticOfferResponseData-objects as value to a dart map
-  static Map<String, List<GetAnalyticOfferResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticOfferResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticOfferResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticOfferResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticOfferResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'period',
+    'kpis',
+    'totals',
+    'series',
+    'byPlatform',
+    'bySource',
+    'discountBands',
+  };
 }
 
 /// The band with the most net profit per offer among bands with at least OFFER_BAND_MIN_DECIDED decided offers.
-class GetAnalyticOfferResponseDataBestBandEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetAnalyticOfferResponseDataBestBandEnum._(this.value);
+enum GetAnalyticOfferResponseDataBestBandEnum {
+  n05percent._(r'0-5%'),
+  n510percent._(r'5-10%'),
+  n1015percent._(r'10-15%'),
+  n1520percent._(r'15-20%'),
+  n2030percent._(r'20-30%'),
+  n30percentPlus._(r'30%+'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetAnalyticOfferResponseDataBestBandEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const n05percent = GetAnalyticOfferResponseDataBestBandEnum._(r'0-5%');
-  static const n510percent = GetAnalyticOfferResponseDataBestBandEnum._(r'5-10%');
-  static const n1015percent = GetAnalyticOfferResponseDataBestBandEnum._(r'10-15%');
-  static const n1520percent = GetAnalyticOfferResponseDataBestBandEnum._(r'15-20%');
-  static const n2030percent = GetAnalyticOfferResponseDataBestBandEnum._(r'20-30%');
-  static const n30percentPlus = GetAnalyticOfferResponseDataBestBandEnum._(r'30%+');
+  /// Returns the instance of [GetAnalyticOfferResponseDataBestBandEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetAnalyticOfferResponseDataBestBandEnum? fromJson(dynamic value) => GetAnalyticOfferResponseDataBestBandEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetAnalyticOfferResponseDataBestBandEnum].
-  static const values = <GetAnalyticOfferResponseDataBestBandEnum>[
-    n05percent,
-    n510percent,
-    n1015percent,
-    n1520percent,
-    n2030percent,
-    n30percentPlus,
-  ];
-
-  static GetAnalyticOfferResponseDataBestBandEnum fromJson(dynamic value) =>
-    GetAnalyticOfferResponseDataBestBandEnumTypeTransformer().decode(value);
-
-  static List<GetAnalyticOfferResponseDataBestBandEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticOfferResponseDataBestBandEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticOfferResponseDataBestBandEnum>[];
+  /// Returns a [List] containing instances of [GetAnalyticOfferResponseDataBestBandEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetAnalyticOfferResponseDataBestBandEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticOfferResponseDataBestBandEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticOfferResponseDataBestBandEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetAnalyticOfferResponseDataBestBandEnum] to String,
@@ -189,9 +237,10 @@ class GetAnalyticOfferResponseDataBestBandEnumTypeTransformer {
 
   const GetAnalyticOfferResponseDataBestBandEnumTypeTransformer._();
 
-  String encode(GetAnalyticOfferResponseDataBestBandEnum data) => data.value;
+  String encode(GetAnalyticOfferResponseDataBestBandEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetAnalyticOfferResponseDataBestBandEnum.
+  /// Returns the instance of [GetAnalyticOfferResponseDataBestBandEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -199,9 +248,12 @@ class GetAnalyticOfferResponseDataBestBandEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetAnalyticOfferResponseDataBestBandEnum decode(dynamic data, {bool allowNull}) {
+  GetAnalyticOfferResponseDataBestBandEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetAnalyticOfferResponseDataBestBandEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'0-5%': return GetAnalyticOfferResponseDataBestBandEnum.n05percent;
         case r'5-10%': return GetAnalyticOfferResponseDataBestBandEnum.n510percent;
         case r'10-15%': return GetAnalyticOfferResponseDataBestBandEnum.n1015percent;
@@ -209,7 +261,7 @@ class GetAnalyticOfferResponseDataBestBandEnumTypeTransformer {
         case r'20-30%': return GetAnalyticOfferResponseDataBestBandEnum.n2030percent;
         case r'30%+': return GetAnalyticOfferResponseDataBestBandEnum.n30percentPlus;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -217,8 +269,8 @@ class GetAnalyticOfferResponseDataBestBandEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetAnalyticOfferResponseDataBestBandEnumTypeTransformer] instance.
-  static GetAnalyticOfferResponseDataBestBandEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetAnalyticOfferResponseDataBestBandEnumTypeTransformer? _instance;
 }
 
 

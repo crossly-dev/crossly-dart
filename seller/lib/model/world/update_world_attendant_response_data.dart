@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,25 +13,25 @@ part of openapi.api;
 class UpdateWorldAttendantResponseData {
   /// Returns a new [UpdateWorldAttendantResponseData] instance.
   UpdateWorldAttendantResponseData({
-    @required this.id,
+    required this.id,
     this.storefrontId,
-    @required this.createdAt,
-    @required this.updatedAt,
-    @required this.name,
-    @required this.brain,
-    @required this.enabled,
-    @required this.appearance,
-    @required this.personality,
-    @required this.knowledge,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.name,
+    required this.brain,
+    required this.enabled,
+    required this.appearance,
+    required this.personality,
+    required this.knowledge,
     this.languages = const [],
     this.hours,
-    @required this.allowedActions,
+    required this.allowedActions,
     this.showroomIds = const [],
   });
 
   String id;
 
-  String storefrontId;
+  String? storefrontId;
 
   String createdAt;
 
@@ -51,7 +51,7 @@ class UpdateWorldAttendantResponseData {
 
   List<UpdateWorldAttendantResponseDataLanguagesItem> languages;
 
-  UpdateWorldAttendantResponseDataHours hours;
+  UpdateWorldAttendantResponseDataHours? hours;
 
   GetWorldAttendantResponseDataAttendantAllowedActions allowedActions;
 
@@ -60,157 +60,223 @@ class UpdateWorldAttendantResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWorldAttendantResponseData &&
-     other.id == id &&
-     other.storefrontId == storefrontId &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt &&
-     other.name == name &&
-     other.brain == brain &&
-     other.enabled == enabled &&
-     other.appearance == appearance &&
-     other.personality == personality &&
-     other.knowledge == knowledge &&
-     other.languages == languages &&
-     other.hours == hours &&
-     other.allowedActions == allowedActions &&
-     other.showroomIds == showroomIds;
+    other.id == id &&
+    other.storefrontId == storefrontId &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt &&
+    other.name == name &&
+    other.brain == brain &&
+    other.enabled == enabled &&
+    other.appearance == appearance &&
+    other.personality == personality &&
+    other.knowledge == knowledge &&
+    _deepEquality.equals(other.languages, languages) &&
+    other.hours == hours &&
+    other.allowedActions == allowedActions &&
+    _deepEquality.equals(other.showroomIds, showroomIds);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (brain == null ? 0 : brain.hashCode) +
-    (enabled == null ? 0 : enabled.hashCode) +
-    (appearance == null ? 0 : appearance.hashCode) +
-    (personality == null ? 0 : personality.hashCode) +
-    (knowledge == null ? 0 : knowledge.hashCode) +
-    (languages == null ? 0 : languages.hashCode) +
-    (hours == null ? 0 : hours.hashCode) +
-    (allowedActions == null ? 0 : allowedActions.hashCode) +
-    (showroomIds == null ? 0 : showroomIds.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode) +
+    (name.hashCode) +
+    (brain.hashCode) +
+    (enabled.hashCode) +
+    (appearance.hashCode) +
+    (personality.hashCode) +
+    (knowledge.hashCode) +
+    (languages.hashCode) +
+    (hours == null ? 0 : hours!.hashCode) +
+    (allowedActions.hashCode) +
+    (showroomIds.hashCode);
 
   @override
   String toString() => 'UpdateWorldAttendantResponseData[id=$id, storefrontId=$storefrontId, createdAt=$createdAt, updatedAt=$updatedAt, name=$name, brain=$brain, enabled=$enabled, appearance=$appearance, personality=$personality, knowledge=$knowledge, languages=$languages, hours=$hours, allowedActions=$allowedActions, showroomIds=$showroomIds]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+      json[r'id'] = this.id;
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-      json[r'createdAt'] = createdAt;
-      json[r'updatedAt'] = updatedAt;
-      json[r'name'] = name;
-      json[r'brain'] = brain;
-      json[r'enabled'] = enabled;
-      json[r'appearance'] = appearance;
-      json[r'personality'] = personality;
-      json[r'knowledge'] = knowledge;
-      json[r'languages'] = languages;
-    if (hours != null) {
-      json[r'hours'] = hours;
+      json[r'createdAt'] = this.createdAt;
+      json[r'updatedAt'] = this.updatedAt;
+      json[r'name'] = this.name;
+      json[r'brain'] = this.brain;
+      json[r'enabled'] = this.enabled;
+      json[r'appearance'] = this.appearance;
+      json[r'personality'] = this.personality;
+      json[r'knowledge'] = this.knowledge;
+      json[r'languages'] = this.languages;
+    if (this.hours != null) {
+      json[r'hours'] = this.hours;
+    } else {
+      json[r'hours'] = null;
     }
-      json[r'allowedActions'] = allowedActions;
-      json[r'showroomIds'] = showroomIds;
+      json[r'allowedActions'] = this.allowedActions;
+      json[r'showroomIds'] = this.showroomIds;
     return json;
   }
 
   /// Returns a new [UpdateWorldAttendantResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateWorldAttendantResponseData fromJson(dynamic value) {
+  static UpdateWorldAttendantResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "UpdateWorldAttendantResponseData[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "UpdateWorldAttendantResponseData[id]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "UpdateWorldAttendantResponseData[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "UpdateWorldAttendantResponseData[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "UpdateWorldAttendantResponseData[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "UpdateWorldAttendantResponseData[updatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "UpdateWorldAttendantResponseData[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "UpdateWorldAttendantResponseData[name]" has a null value in JSON.');
+        assert(json.containsKey(r'brain'), 'Required key "UpdateWorldAttendantResponseData[brain]" is missing from JSON.');
+        assert(json[r'brain'] != null, 'Required key "UpdateWorldAttendantResponseData[brain]" has a null value in JSON.');
+        assert(json.containsKey(r'enabled'), 'Required key "UpdateWorldAttendantResponseData[enabled]" is missing from JSON.');
+        assert(json[r'enabled'] != null, 'Required key "UpdateWorldAttendantResponseData[enabled]" has a null value in JSON.');
+        assert(json.containsKey(r'appearance'), 'Required key "UpdateWorldAttendantResponseData[appearance]" is missing from JSON.');
+        assert(json[r'appearance'] != null, 'Required key "UpdateWorldAttendantResponseData[appearance]" has a null value in JSON.');
+        assert(json.containsKey(r'personality'), 'Required key "UpdateWorldAttendantResponseData[personality]" is missing from JSON.');
+        assert(json[r'personality'] != null, 'Required key "UpdateWorldAttendantResponseData[personality]" has a null value in JSON.');
+        assert(json.containsKey(r'knowledge'), 'Required key "UpdateWorldAttendantResponseData[knowledge]" is missing from JSON.');
+        assert(json[r'knowledge'] != null, 'Required key "UpdateWorldAttendantResponseData[knowledge]" has a null value in JSON.');
+        assert(json.containsKey(r'languages'), 'Required key "UpdateWorldAttendantResponseData[languages]" is missing from JSON.');
+        assert(json[r'languages'] != null, 'Required key "UpdateWorldAttendantResponseData[languages]" has a null value in JSON.');
+        assert(json.containsKey(r'allowedActions'), 'Required key "UpdateWorldAttendantResponseData[allowedActions]" is missing from JSON.');
+        assert(json[r'allowedActions'] != null, 'Required key "UpdateWorldAttendantResponseData[allowedActions]" has a null value in JSON.');
+        assert(json.containsKey(r'showroomIds'), 'Required key "UpdateWorldAttendantResponseData[showroomIds]" is missing from JSON.');
+        assert(json[r'showroomIds'] != null, 'Required key "UpdateWorldAttendantResponseData[showroomIds]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateWorldAttendantResponseData(
-        id: mapValueOfType<String>(json, r'id'),
+        id: mapValueOfType<String>(json, r'id')!,
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
-        name: mapValueOfType<String>(json, r'name'),
-        brain: UpdateWorldAttendantResponseDataBrainEnum.fromJson(json[r'brain']),
-        enabled: mapValueOfType<bool>(json, r'enabled'),
-        appearance: GetWorldAttendantResponseDataAttendantAppearance.fromJson(json[r'appearance']),
-        personality: GetWorldAttendantResponseDataAttendantPersonality.fromJson(json[r'personality']),
-        knowledge: UpdateWorldAttendantRequestKnowledge.fromJson(json[r'knowledge']),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        brain: UpdateWorldAttendantResponseDataBrainEnum.fromJson(json[r'brain'])!,
+        enabled: mapValueOfType<bool>(json, r'enabled')!,
+        appearance: GetWorldAttendantResponseDataAttendantAppearance.fromJson(json[r'appearance'])!,
+        personality: GetWorldAttendantResponseDataAttendantPersonality.fromJson(json[r'personality'])!,
+        knowledge: UpdateWorldAttendantRequestKnowledge.fromJson(json[r'knowledge'])!,
         languages: UpdateWorldAttendantResponseDataLanguagesItem.listFromJson(json[r'languages']),
         hours: UpdateWorldAttendantResponseDataHours.fromJson(json[r'hours']),
-        allowedActions: GetWorldAttendantResponseDataAttendantAllowedActions.fromJson(json[r'allowedActions']),
-        showroomIds: json[r'showroomIds'] is List
-          ? (json[r'showroomIds'] as List).cast<String>()
-          : null,
+        allowedActions: GetWorldAttendantResponseDataAttendantAllowedActions.fromJson(json[r'allowedActions'])!,
+        showroomIds: json[r'showroomIds'] is Iterable
+            ? (json[r'showroomIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<UpdateWorldAttendantResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldAttendantResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldAttendantResponseData>[];
+  static List<UpdateWorldAttendantResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldAttendantResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldAttendantResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateWorldAttendantResponseData> mapFromJson(dynamic json) {
     final map = <String, UpdateWorldAttendantResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateWorldAttendantResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateWorldAttendantResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateWorldAttendantResponseData-objects as value to a dart map
-  static Map<String, List<UpdateWorldAttendantResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateWorldAttendantResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateWorldAttendantResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateWorldAttendantResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateWorldAttendantResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'createdAt',
+    'updatedAt',
+    'name',
+    'brain',
+    'enabled',
+    'appearance',
+    'personality',
+    'knowledge',
+    'languages',
+    'allowedActions',
+    'showroomIds',
+  };
 }
 
 
-class UpdateWorldAttendantResponseDataBrainEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateWorldAttendantResponseDataBrainEnum._(this.value);
+enum UpdateWorldAttendantResponseDataBrainEnum {
+  rules._(r'rules'),
+  agent._(r'agent'),
+  byok._(r'byok'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateWorldAttendantResponseDataBrainEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const rules = UpdateWorldAttendantResponseDataBrainEnum._(r'rules');
-  static const agent = UpdateWorldAttendantResponseDataBrainEnum._(r'agent');
-  static const byok = UpdateWorldAttendantResponseDataBrainEnum._(r'byok');
+  /// Returns the instance of [UpdateWorldAttendantResponseDataBrainEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateWorldAttendantResponseDataBrainEnum? fromJson(dynamic value) => UpdateWorldAttendantResponseDataBrainEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateWorldAttendantResponseDataBrainEnum].
-  static const values = <UpdateWorldAttendantResponseDataBrainEnum>[
-    rules,
-    agent,
-    byok,
-  ];
-
-  static UpdateWorldAttendantResponseDataBrainEnum fromJson(dynamic value) =>
-    UpdateWorldAttendantResponseDataBrainEnumTypeTransformer().decode(value);
-
-  static List<UpdateWorldAttendantResponseDataBrainEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldAttendantResponseDataBrainEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldAttendantResponseDataBrainEnum>[];
+  /// Returns a [List] containing instances of [UpdateWorldAttendantResponseDataBrainEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateWorldAttendantResponseDataBrainEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldAttendantResponseDataBrainEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldAttendantResponseDataBrainEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateWorldAttendantResponseDataBrainEnum] to String,
@@ -220,9 +286,10 @@ class UpdateWorldAttendantResponseDataBrainEnumTypeTransformer {
 
   const UpdateWorldAttendantResponseDataBrainEnumTypeTransformer._();
 
-  String encode(UpdateWorldAttendantResponseDataBrainEnum data) => data.value;
+  String encode(UpdateWorldAttendantResponseDataBrainEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateWorldAttendantResponseDataBrainEnum.
+  /// Returns the instance of [UpdateWorldAttendantResponseDataBrainEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -230,14 +297,17 @@ class UpdateWorldAttendantResponseDataBrainEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateWorldAttendantResponseDataBrainEnum decode(dynamic data, {bool allowNull}) {
+  UpdateWorldAttendantResponseDataBrainEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateWorldAttendantResponseDataBrainEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'rules': return UpdateWorldAttendantResponseDataBrainEnum.rules;
         case r'agent': return UpdateWorldAttendantResponseDataBrainEnum.agent;
         case r'byok': return UpdateWorldAttendantResponseDataBrainEnum.byok;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -245,8 +315,8 @@ class UpdateWorldAttendantResponseDataBrainEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateWorldAttendantResponseDataBrainEnumTypeTransformer] instance.
-  static UpdateWorldAttendantResponseDataBrainEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateWorldAttendantResponseDataBrainEnumTypeTransformer? _instance;
 }
 
 

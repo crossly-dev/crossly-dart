@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,88 +13,116 @@ part of openapi.api;
 class GetBuyerListingAudioSummaryResponseData {
   /// Returns a new [GetBuyerListingAudioSummaryResponseData] instance.
   GetBuyerListingAudioSummaryResponseData({
-    @required this.text,
+    required this.text,
     this.audioUrl,
-    @required this.canGenerate,
+    required this.canGenerate,
   });
 
   String text;
 
-  String audioUrl;
+  String? audioUrl;
 
   bool canGenerate;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerListingAudioSummaryResponseData &&
-     other.text == text &&
-     other.audioUrl == audioUrl &&
-     other.canGenerate == canGenerate;
+    other.text == text &&
+    other.audioUrl == audioUrl &&
+    other.canGenerate == canGenerate;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (text == null ? 0 : text.hashCode) +
-    (audioUrl == null ? 0 : audioUrl.hashCode) +
-    (canGenerate == null ? 0 : canGenerate.hashCode);
+    // ignore: unnecessary_parenthesis
+    (text.hashCode) +
+    (audioUrl == null ? 0 : audioUrl!.hashCode) +
+    (canGenerate.hashCode);
 
   @override
   String toString() => 'GetBuyerListingAudioSummaryResponseData[text=$text, audioUrl=$audioUrl, canGenerate=$canGenerate]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'text'] = text;
-    if (audioUrl != null) {
-      json[r'audioUrl'] = audioUrl;
+      json[r'text'] = this.text;
+    if (this.audioUrl != null) {
+      json[r'audioUrl'] = this.audioUrl;
+    } else {
+      json[r'audioUrl'] = null;
     }
-      json[r'canGenerate'] = canGenerate;
+      json[r'canGenerate'] = this.canGenerate;
     return json;
   }
 
   /// Returns a new [GetBuyerListingAudioSummaryResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerListingAudioSummaryResponseData fromJson(dynamic value) {
+  static GetBuyerListingAudioSummaryResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'text'), 'Required key "GetBuyerListingAudioSummaryResponseData[text]" is missing from JSON.');
+        assert(json[r'text'] != null, 'Required key "GetBuyerListingAudioSummaryResponseData[text]" has a null value in JSON.');
+        assert(json.containsKey(r'canGenerate'), 'Required key "GetBuyerListingAudioSummaryResponseData[canGenerate]" is missing from JSON.');
+        assert(json[r'canGenerate'] != null, 'Required key "GetBuyerListingAudioSummaryResponseData[canGenerate]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerListingAudioSummaryResponseData(
-        text: mapValueOfType<String>(json, r'text'),
+        text: mapValueOfType<String>(json, r'text')!,
         audioUrl: mapValueOfType<String>(json, r'audioUrl'),
-        canGenerate: mapValueOfType<bool>(json, r'canGenerate'),
+        canGenerate: mapValueOfType<bool>(json, r'canGenerate')!,
       );
     }
     return null;
   }
 
-  static List<GetBuyerListingAudioSummaryResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerListingAudioSummaryResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerListingAudioSummaryResponseData>[];
+  static List<GetBuyerListingAudioSummaryResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerListingAudioSummaryResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerListingAudioSummaryResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerListingAudioSummaryResponseData> mapFromJson(dynamic json) {
     final map = <String, GetBuyerListingAudioSummaryResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerListingAudioSummaryResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerListingAudioSummaryResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerListingAudioSummaryResponseData-objects as value to a dart map
-  static Map<String, List<GetBuyerListingAudioSummaryResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerListingAudioSummaryResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerListingAudioSummaryResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerListingAudioSummaryResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerListingAudioSummaryResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'text',
+    'canGenerate',
+  };
 }
 

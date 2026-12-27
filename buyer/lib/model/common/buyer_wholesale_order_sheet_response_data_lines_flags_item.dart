@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,40 +11,44 @@
 part of openapi.api;
 
 
-class BuyerWholesaleOrderSheetResponseDataLinesFlagsItem {
-  /// Instantiate a new enum with the provided [value].
-  const BuyerWholesaleOrderSheetResponseDataLinesFlagsItem._(this.value);
+enum BuyerWholesaleOrderSheetResponseDataLinesFlagsItem {
+  outOfStock._(r'out_of_stock'),
+  unavailable._(r'unavailable'),
+  shortStock._(r'short_stock'),
+  priceHidden._(r'price_hidden'),
+  needsOption._(r'needs_option'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const BuyerWholesaleOrderSheetResponseDataLinesFlagsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const unavailable = BuyerWholesaleOrderSheetResponseDataLinesFlagsItem._(r'unavailable');
-  static const outOfStock = BuyerWholesaleOrderSheetResponseDataLinesFlagsItem._(r'out_of_stock');
-  static const shortStock = BuyerWholesaleOrderSheetResponseDataLinesFlagsItem._(r'short_stock');
-  static const priceHidden = BuyerWholesaleOrderSheetResponseDataLinesFlagsItem._(r'price_hidden');
-  static const needsOption = BuyerWholesaleOrderSheetResponseDataLinesFlagsItem._(r'needs_option');
+  /// Returns the instance of [BuyerWholesaleOrderSheetResponseDataLinesFlagsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static BuyerWholesaleOrderSheetResponseDataLinesFlagsItem? fromJson(dynamic value) => BuyerWholesaleOrderSheetResponseDataLinesFlagsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][BuyerWholesaleOrderSheetResponseDataLinesFlagsItem].
-  static const values = <BuyerWholesaleOrderSheetResponseDataLinesFlagsItem>[
-    unavailable,
-    outOfStock,
-    shortStock,
-    priceHidden,
-    needsOption,
-  ];
-
-  static BuyerWholesaleOrderSheetResponseDataLinesFlagsItem fromJson(dynamic value) =>
-    BuyerWholesaleOrderSheetResponseDataLinesFlagsItemTypeTransformer().decode(value);
-
-  static List<BuyerWholesaleOrderSheetResponseDataLinesFlagsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(BuyerWholesaleOrderSheetResponseDataLinesFlagsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <BuyerWholesaleOrderSheetResponseDataLinesFlagsItem>[];
+  /// Returns a [List] containing instances of [BuyerWholesaleOrderSheetResponseDataLinesFlagsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<BuyerWholesaleOrderSheetResponseDataLinesFlagsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <BuyerWholesaleOrderSheetResponseDataLinesFlagsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = BuyerWholesaleOrderSheetResponseDataLinesFlagsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [BuyerWholesaleOrderSheetResponseDataLinesFlagsItem] to String,
@@ -54,9 +58,11 @@ class BuyerWholesaleOrderSheetResponseDataLinesFlagsItemTypeTransformer {
 
   const BuyerWholesaleOrderSheetResponseDataLinesFlagsItemTypeTransformer._();
 
-  String encode(BuyerWholesaleOrderSheetResponseDataLinesFlagsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(BuyerWholesaleOrderSheetResponseDataLinesFlagsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a BuyerWholesaleOrderSheetResponseDataLinesFlagsItem.
+  /// Returns the instance of [BuyerWholesaleOrderSheetResponseDataLinesFlagsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -64,16 +70,19 @@ class BuyerWholesaleOrderSheetResponseDataLinesFlagsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  BuyerWholesaleOrderSheetResponseDataLinesFlagsItem decode(dynamic data, {bool allowNull}) {
+  BuyerWholesaleOrderSheetResponseDataLinesFlagsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is BuyerWholesaleOrderSheetResponseDataLinesFlagsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'unavailable': return BuyerWholesaleOrderSheetResponseDataLinesFlagsItem.unavailable;
+      switch (data) {
         case r'out_of_stock': return BuyerWholesaleOrderSheetResponseDataLinesFlagsItem.outOfStock;
+        case r'unavailable': return BuyerWholesaleOrderSheetResponseDataLinesFlagsItem.unavailable;
         case r'short_stock': return BuyerWholesaleOrderSheetResponseDataLinesFlagsItem.shortStock;
         case r'price_hidden': return BuyerWholesaleOrderSheetResponseDataLinesFlagsItem.priceHidden;
         case r'needs_option': return BuyerWholesaleOrderSheetResponseDataLinesFlagsItem.needsOption;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -81,7 +90,7 @@ class BuyerWholesaleOrderSheetResponseDataLinesFlagsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [BuyerWholesaleOrderSheetResponseDataLinesFlagsItemTypeTransformer] instance.
-  static BuyerWholesaleOrderSheetResponseDataLinesFlagsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static BuyerWholesaleOrderSheetResponseDataLinesFlagsItemTypeTransformer? _instance;
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -22,107 +22,147 @@ class CreateListingMarketplaceFitRequest {
 
   List<String> listingIds;
 
-  String categoryId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? categoryId;
 
-  String brand;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? brand;
 
-  num price;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? price;
 
   List<String> platforms;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingMarketplaceFitRequest &&
-     other.listingIds == listingIds &&
-     other.categoryId == categoryId &&
-     other.brand == brand &&
-     other.price == price &&
-     other.platforms == platforms;
+    _deepEquality.equals(other.listingIds, listingIds) &&
+    other.categoryId == categoryId &&
+    other.brand == brand &&
+    other.price == price &&
+    _deepEquality.equals(other.platforms, platforms);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (listingIds == null ? 0 : listingIds.hashCode) +
-    (categoryId == null ? 0 : categoryId.hashCode) +
-    (brand == null ? 0 : brand.hashCode) +
-    (price == null ? 0 : price.hashCode) +
-    (platforms == null ? 0 : platforms.hashCode);
+    // ignore: unnecessary_parenthesis
+    (listingIds.hashCode) +
+    (categoryId == null ? 0 : categoryId!.hashCode) +
+    (brand == null ? 0 : brand!.hashCode) +
+    (price == null ? 0 : price!.hashCode) +
+    (platforms.hashCode);
 
   @override
   String toString() => 'CreateListingMarketplaceFitRequest[listingIds=$listingIds, categoryId=$categoryId, brand=$brand, price=$price, platforms=$platforms]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (listingIds != null) {
-      json[r'listingIds'] = listingIds;
+      json[r'listingIds'] = this.listingIds;
+    if (this.categoryId != null) {
+      json[r'categoryId'] = this.categoryId;
+    } else {
+      json[r'categoryId'] = null;
     }
-    if (categoryId != null) {
-      json[r'categoryId'] = categoryId;
+    if (this.brand != null) {
+      json[r'brand'] = this.brand;
+    } else {
+      json[r'brand'] = null;
     }
-    if (brand != null) {
-      json[r'brand'] = brand;
+    if (this.price != null) {
+      json[r'price'] = this.price;
+    } else {
+      json[r'price'] = null;
     }
-    if (price != null) {
-      json[r'price'] = price;
-    }
-    if (platforms != null) {
-      json[r'platforms'] = platforms;
-    }
+      json[r'platforms'] = this.platforms;
     return json;
   }
 
   /// Returns a new [CreateListingMarketplaceFitRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingMarketplaceFitRequest fromJson(dynamic value) {
+  static CreateListingMarketplaceFitRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateListingMarketplaceFitRequest(
-        listingIds: json[r'listingIds'] is List
-          ? (json[r'listingIds'] as List).cast<String>()
-          : null,
+        listingIds: json[r'listingIds'] is Iterable
+            ? (json[r'listingIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         categoryId: mapValueOfType<String>(json, r'categoryId'),
         brand: mapValueOfType<String>(json, r'brand'),
         price: json[r'price'] == null
-          ? null
-          : num.parse(json[r'price'].toString()),
-        platforms: json[r'platforms'] is List
-          ? (json[r'platforms'] as List).cast<String>()
-          : null,
+            ? null
+            : num.parse('${json[r'price']}'),
+        platforms: json[r'platforms'] is Iterable
+            ? (json[r'platforms'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<CreateListingMarketplaceFitRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingMarketplaceFitRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingMarketplaceFitRequest>[];
+  static List<CreateListingMarketplaceFitRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingMarketplaceFitRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingMarketplaceFitRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingMarketplaceFitRequest> mapFromJson(dynamic json) {
     final map = <String, CreateListingMarketplaceFitRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingMarketplaceFitRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingMarketplaceFitRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingMarketplaceFitRequest-objects as value to a dart map
-  static Map<String, List<CreateListingMarketplaceFitRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingMarketplaceFitRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingMarketplaceFitRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingMarketplaceFitRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingMarketplaceFitRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,7 +14,7 @@ class GetBuyerCatalogListingResponseTokenGate {
   /// Returns a new [GetBuyerCatalogListingResponseTokenGate] instance.
   GetBuyerCatalogListingResponseTokenGate({
     this.collectionIds = const [],
-    @required this.unlocked,
+    required this.unlocked,
   });
 
   List<String> collectionIds;
@@ -23,71 +23,97 @@ class GetBuyerCatalogListingResponseTokenGate {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerCatalogListingResponseTokenGate &&
-     other.collectionIds == collectionIds &&
-     other.unlocked == unlocked;
+    _deepEquality.equals(other.collectionIds, collectionIds) &&
+    other.unlocked == unlocked;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (collectionIds == null ? 0 : collectionIds.hashCode) +
-    (unlocked == null ? 0 : unlocked.hashCode);
+    // ignore: unnecessary_parenthesis
+    (collectionIds.hashCode) +
+    (unlocked.hashCode);
 
   @override
   String toString() => 'GetBuyerCatalogListingResponseTokenGate[collectionIds=$collectionIds, unlocked=$unlocked]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'collectionIds'] = collectionIds;
-      json[r'unlocked'] = unlocked;
+      json[r'collectionIds'] = this.collectionIds;
+      json[r'unlocked'] = this.unlocked;
     return json;
   }
 
   /// Returns a new [GetBuyerCatalogListingResponseTokenGate] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerCatalogListingResponseTokenGate fromJson(dynamic value) {
+  static GetBuyerCatalogListingResponseTokenGate? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'collectionIds'), 'Required key "GetBuyerCatalogListingResponseTokenGate[collectionIds]" is missing from JSON.');
+        assert(json[r'collectionIds'] != null, 'Required key "GetBuyerCatalogListingResponseTokenGate[collectionIds]" has a null value in JSON.');
+        assert(json.containsKey(r'unlocked'), 'Required key "GetBuyerCatalogListingResponseTokenGate[unlocked]" is missing from JSON.');
+        assert(json[r'unlocked'] != null, 'Required key "GetBuyerCatalogListingResponseTokenGate[unlocked]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerCatalogListingResponseTokenGate(
-        collectionIds: json[r'collectionIds'] is List
-          ? (json[r'collectionIds'] as List).cast<String>()
-          : null,
-        unlocked: mapValueOfType<bool>(json, r'unlocked'),
+        collectionIds: json[r'collectionIds'] is Iterable
+            ? (json[r'collectionIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        unlocked: mapValueOfType<bool>(json, r'unlocked')!,
       );
     }
     return null;
   }
 
-  static List<GetBuyerCatalogListingResponseTokenGate> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerCatalogListingResponseTokenGate.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerCatalogListingResponseTokenGate>[];
+  static List<GetBuyerCatalogListingResponseTokenGate> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerCatalogListingResponseTokenGate>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerCatalogListingResponseTokenGate.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerCatalogListingResponseTokenGate> mapFromJson(dynamic json) {
     final map = <String, GetBuyerCatalogListingResponseTokenGate>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerCatalogListingResponseTokenGate.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerCatalogListingResponseTokenGate.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerCatalogListingResponseTokenGate-objects as value to a dart map
-  static Map<String, List<GetBuyerCatalogListingResponseTokenGate>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerCatalogListingResponseTokenGate>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerCatalogListingResponseTokenGate>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerCatalogListingResponseTokenGate.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerCatalogListingResponseTokenGate.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'collectionIds',
+    'unlocked',
+  };
 }
 

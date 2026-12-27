@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class UpdateFieldRuleRequestActionsItem {
   /// Returns a new [UpdateFieldRuleRequestActionsItem] instance.
   UpdateFieldRuleRequestActionsItem({
-    @required this.type,
+    required this.type,
     this.value,
     this.template,
     this.separator,
@@ -33,126 +33,218 @@ class UpdateFieldRuleRequestActionsItem {
 
   String type;
 
-  String value;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? value;
 
-  String template;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? template;
 
-  String separator;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? separator;
 
-  String find;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? find;
 
-  String replace;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? replace;
 
-  UpdateFieldRuleRequestActionsItemModeEnum mode;
+  UpdateFieldRuleRequestActionsItemModeEnum? mode;
 
-  bool caseSensitive;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? caseSensitive;
 
-  String pattern;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? pattern;
 
-  num group;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? group;
 
-  UpdateFieldRuleRequestActionsItemOnNoMatchEnum onNoMatch;
+  UpdateFieldRuleRequestActionsItemOnNoMatchEnum? onNoMatch;
 
   List<Map<String, Object>> entries;
 
-  UpdateFieldRuleRequestActionsItemMatchEnum match;
+  UpdateFieldRuleRequestActionsItemMatchEnum? match;
 
   /// Used when nothing matched; omit to keep the value as it was.
-  String fallback;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? fallback;
 
-  num max;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? max;
 
-  bool ellipsis;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? ellipsis;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateFieldRuleRequestActionsItem &&
-     other.type == type &&
-     other.value == value &&
-     other.template == template &&
-     other.separator == separator &&
-     other.find == find &&
-     other.replace == replace &&
-     other.mode == mode &&
-     other.caseSensitive == caseSensitive &&
-     other.pattern == pattern &&
-     other.group == group &&
-     other.onNoMatch == onNoMatch &&
-     other.entries == entries &&
-     other.match == match &&
-     other.fallback == fallback &&
-     other.max == max &&
-     other.ellipsis == ellipsis;
+    other.type == type &&
+    other.value == value &&
+    other.template == template &&
+    other.separator == separator &&
+    other.find == find &&
+    other.replace == replace &&
+    other.mode == mode &&
+    other.caseSensitive == caseSensitive &&
+    other.pattern == pattern &&
+    other.group == group &&
+    other.onNoMatch == onNoMatch &&
+    _deepEquality.equals(other.entries, entries) &&
+    other.match == match &&
+    other.fallback == fallback &&
+    other.max == max &&
+    other.ellipsis == ellipsis;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (type == null ? 0 : type.hashCode) +
-    (value == null ? 0 : value.hashCode) +
-    (template == null ? 0 : template.hashCode) +
-    (separator == null ? 0 : separator.hashCode) +
-    (find == null ? 0 : find.hashCode) +
-    (replace == null ? 0 : replace.hashCode) +
-    (mode == null ? 0 : mode.hashCode) +
-    (caseSensitive == null ? 0 : caseSensitive.hashCode) +
-    (pattern == null ? 0 : pattern.hashCode) +
-    (group == null ? 0 : group.hashCode) +
-    (onNoMatch == null ? 0 : onNoMatch.hashCode) +
-    (entries == null ? 0 : entries.hashCode) +
-    (match == null ? 0 : match.hashCode) +
-    (fallback == null ? 0 : fallback.hashCode) +
-    (max == null ? 0 : max.hashCode) +
-    (ellipsis == null ? 0 : ellipsis.hashCode);
+    // ignore: unnecessary_parenthesis
+    (type.hashCode) +
+    (value == null ? 0 : value!.hashCode) +
+    (template == null ? 0 : template!.hashCode) +
+    (separator == null ? 0 : separator!.hashCode) +
+    (find == null ? 0 : find!.hashCode) +
+    (replace == null ? 0 : replace!.hashCode) +
+    (mode == null ? 0 : mode!.hashCode) +
+    (caseSensitive == null ? 0 : caseSensitive!.hashCode) +
+    (pattern == null ? 0 : pattern!.hashCode) +
+    (group == null ? 0 : group!.hashCode) +
+    (onNoMatch == null ? 0 : onNoMatch!.hashCode) +
+    (entries.hashCode) +
+    (match == null ? 0 : match!.hashCode) +
+    (fallback == null ? 0 : fallback!.hashCode) +
+    (max == null ? 0 : max!.hashCode) +
+    (ellipsis == null ? 0 : ellipsis!.hashCode);
 
   @override
   String toString() => 'UpdateFieldRuleRequestActionsItem[type=$type, value=$value, template=$template, separator=$separator, find=$find, replace=$replace, mode=$mode, caseSensitive=$caseSensitive, pattern=$pattern, group=$group, onNoMatch=$onNoMatch, entries=$entries, match=$match, fallback=$fallback, max=$max, ellipsis=$ellipsis]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'type'] = type;
-    if (value != null) {
-      json[r'value'] = value;
+      json[r'type'] = this.type;
+    if (this.value != null) {
+      json[r'value'] = this.value;
+    } else {
+      json[r'value'] = null;
     }
-    if (template != null) {
-      json[r'template'] = template;
+    if (this.template != null) {
+      json[r'template'] = this.template;
+    } else {
+      json[r'template'] = null;
     }
-    if (separator != null) {
-      json[r'separator'] = separator;
+    if (this.separator != null) {
+      json[r'separator'] = this.separator;
+    } else {
+      json[r'separator'] = null;
     }
-    if (find != null) {
-      json[r'find'] = find;
+    if (this.find != null) {
+      json[r'find'] = this.find;
+    } else {
+      json[r'find'] = null;
     }
-    if (replace != null) {
-      json[r'replace'] = replace;
+    if (this.replace != null) {
+      json[r'replace'] = this.replace;
+    } else {
+      json[r'replace'] = null;
     }
-    if (mode != null) {
-      json[r'mode'] = mode;
+    if (this.mode != null) {
+      json[r'mode'] = this.mode;
+    } else {
+      json[r'mode'] = null;
     }
-    if (caseSensitive != null) {
-      json[r'caseSensitive'] = caseSensitive;
+    if (this.caseSensitive != null) {
+      json[r'caseSensitive'] = this.caseSensitive;
+    } else {
+      json[r'caseSensitive'] = null;
     }
-    if (pattern != null) {
-      json[r'pattern'] = pattern;
+    if (this.pattern != null) {
+      json[r'pattern'] = this.pattern;
+    } else {
+      json[r'pattern'] = null;
     }
-    if (group != null) {
-      json[r'group'] = group;
+    if (this.group != null) {
+      json[r'group'] = this.group;
+    } else {
+      json[r'group'] = null;
     }
-    if (onNoMatch != null) {
-      json[r'onNoMatch'] = onNoMatch;
+    if (this.onNoMatch != null) {
+      json[r'onNoMatch'] = this.onNoMatch;
+    } else {
+      json[r'onNoMatch'] = null;
     }
-    if (entries != null) {
-      json[r'entries'] = entries;
+      json[r'entries'] = this.entries;
+    if (this.match != null) {
+      json[r'match'] = this.match;
+    } else {
+      json[r'match'] = null;
     }
-    if (match != null) {
-      json[r'match'] = match;
+    if (this.fallback != null) {
+      json[r'fallback'] = this.fallback;
+    } else {
+      json[r'fallback'] = null;
     }
-    if (fallback != null) {
-      json[r'fallback'] = fallback;
+    if (this.max != null) {
+      json[r'max'] = this.max;
+    } else {
+      json[r'max'] = null;
     }
-    if (max != null) {
-      json[r'max'] = max;
-    }
-    if (ellipsis != null) {
-      json[r'ellipsis'] = ellipsis;
+    if (this.ellipsis != null) {
+      json[r'ellipsis'] = this.ellipsis;
+    } else {
+      json[r'ellipsis'] = null;
     }
     return json;
   }
@@ -160,11 +252,21 @@ class UpdateFieldRuleRequestActionsItem {
   /// Returns a new [UpdateFieldRuleRequestActionsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateFieldRuleRequestActionsItem fromJson(dynamic value) {
+  static UpdateFieldRuleRequestActionsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'type'), 'Required key "UpdateFieldRuleRequestActionsItem[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "UpdateFieldRuleRequestActionsItem[type]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateFieldRuleRequestActionsItem(
-        type: mapValueOfType<String>(json, r'type'),
+        type: mapValueOfType<String>(json, r'type')!,
         value: mapValueOfType<String>(json, r'value'),
         template: mapValueOfType<String>(json, r'template'),
         separator: mapValueOfType<String>(json, r'separator'),
@@ -174,91 +276,107 @@ class UpdateFieldRuleRequestActionsItem {
         caseSensitive: mapValueOfType<bool>(json, r'caseSensitive'),
         pattern: mapValueOfType<String>(json, r'pattern'),
         group: json[r'group'] == null
-          ? null
-          : num.parse(json[r'group'].toString()),
+            ? null
+            : num.parse('${json[r'group']}'),
         onNoMatch: UpdateFieldRuleRequestActionsItemOnNoMatchEnum.fromJson(json[r'onNoMatch']),
-        entries: json[r'entries'] is List ? (json[r'entries'] as List).cast<Map<String, Object>>() : const [],
+        entries: json[r'entries'] is List ? (json[r'entries'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
         match: UpdateFieldRuleRequestActionsItemMatchEnum.fromJson(json[r'match']),
         fallback: mapValueOfType<String>(json, r'fallback'),
         max: json[r'max'] == null
-          ? null
-          : num.parse(json[r'max'].toString()),
+            ? null
+            : num.parse('${json[r'max']}'),
         ellipsis: mapValueOfType<bool>(json, r'ellipsis'),
       );
     }
     return null;
   }
 
-  static List<UpdateFieldRuleRequestActionsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateFieldRuleRequestActionsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateFieldRuleRequestActionsItem>[];
+  static List<UpdateFieldRuleRequestActionsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateFieldRuleRequestActionsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateFieldRuleRequestActionsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateFieldRuleRequestActionsItem> mapFromJson(dynamic json) {
     final map = <String, UpdateFieldRuleRequestActionsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateFieldRuleRequestActionsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateFieldRuleRequestActionsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateFieldRuleRequestActionsItem-objects as value to a dart map
-  static Map<String, List<UpdateFieldRuleRequestActionsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateFieldRuleRequestActionsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateFieldRuleRequestActionsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateFieldRuleRequestActionsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateFieldRuleRequestActionsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'type',
+  };
 }
 
 
-class UpdateFieldRuleRequestActionsItemModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateFieldRuleRequestActionsItemModeEnum._(this.value);
+enum UpdateFieldRuleRequestActionsItemModeEnum {
+  literal._(r'literal'),
+  regex._(r'regex'),
+  title._(r'title'),
+  upper._(r'upper'),
+  lower._(r'lower'),
+  sentence._(r'sentence'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateFieldRuleRequestActionsItemModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const literal = UpdateFieldRuleRequestActionsItemModeEnum._(r'literal');
-  static const regex = UpdateFieldRuleRequestActionsItemModeEnum._(r'regex');
-  static const title = UpdateFieldRuleRequestActionsItemModeEnum._(r'title');
-  static const upper = UpdateFieldRuleRequestActionsItemModeEnum._(r'upper');
-  static const lower = UpdateFieldRuleRequestActionsItemModeEnum._(r'lower');
-  static const sentence = UpdateFieldRuleRequestActionsItemModeEnum._(r'sentence');
+  /// Returns the instance of [UpdateFieldRuleRequestActionsItemModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateFieldRuleRequestActionsItemModeEnum? fromJson(dynamic value) => UpdateFieldRuleRequestActionsItemModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateFieldRuleRequestActionsItemModeEnum].
-  static const values = <UpdateFieldRuleRequestActionsItemModeEnum>[
-    literal,
-    regex,
-    title,
-    upper,
-    lower,
-    sentence,
-  ];
-
-  static UpdateFieldRuleRequestActionsItemModeEnum fromJson(dynamic value) =>
-    UpdateFieldRuleRequestActionsItemModeEnumTypeTransformer().decode(value);
-
-  static List<UpdateFieldRuleRequestActionsItemModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateFieldRuleRequestActionsItemModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateFieldRuleRequestActionsItemModeEnum>[];
+  /// Returns a [List] containing instances of [UpdateFieldRuleRequestActionsItemModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateFieldRuleRequestActionsItemModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateFieldRuleRequestActionsItemModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateFieldRuleRequestActionsItemModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateFieldRuleRequestActionsItemModeEnum] to String,
@@ -268,9 +386,10 @@ class UpdateFieldRuleRequestActionsItemModeEnumTypeTransformer {
 
   const UpdateFieldRuleRequestActionsItemModeEnumTypeTransformer._();
 
-  String encode(UpdateFieldRuleRequestActionsItemModeEnum data) => data.value;
+  String encode(UpdateFieldRuleRequestActionsItemModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateFieldRuleRequestActionsItemModeEnum.
+  /// Returns the instance of [UpdateFieldRuleRequestActionsItemModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -278,9 +397,12 @@ class UpdateFieldRuleRequestActionsItemModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateFieldRuleRequestActionsItemModeEnum decode(dynamic data, {bool allowNull}) {
+  UpdateFieldRuleRequestActionsItemModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateFieldRuleRequestActionsItemModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'literal': return UpdateFieldRuleRequestActionsItemModeEnum.literal;
         case r'regex': return UpdateFieldRuleRequestActionsItemModeEnum.regex;
         case r'title': return UpdateFieldRuleRequestActionsItemModeEnum.title;
@@ -288,7 +410,7 @@ class UpdateFieldRuleRequestActionsItemModeEnumTypeTransformer {
         case r'lower': return UpdateFieldRuleRequestActionsItemModeEnum.lower;
         case r'sentence': return UpdateFieldRuleRequestActionsItemModeEnum.sentence;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -296,40 +418,47 @@ class UpdateFieldRuleRequestActionsItemModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateFieldRuleRequestActionsItemModeEnumTypeTransformer] instance.
-  static UpdateFieldRuleRequestActionsItemModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateFieldRuleRequestActionsItemModeEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateFieldRuleRequestActionsItemOnNoMatchEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateFieldRuleRequestActionsItemOnNoMatchEnum._(this.value);
+enum UpdateFieldRuleRequestActionsItemOnNoMatchEnum {
+  clear._(r'clear'),
+  keep._(r'keep'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateFieldRuleRequestActionsItemOnNoMatchEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const clear = UpdateFieldRuleRequestActionsItemOnNoMatchEnum._(r'clear');
-  static const keep = UpdateFieldRuleRequestActionsItemOnNoMatchEnum._(r'keep');
+  /// Returns the instance of [UpdateFieldRuleRequestActionsItemOnNoMatchEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateFieldRuleRequestActionsItemOnNoMatchEnum? fromJson(dynamic value) => UpdateFieldRuleRequestActionsItemOnNoMatchEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateFieldRuleRequestActionsItemOnNoMatchEnum].
-  static const values = <UpdateFieldRuleRequestActionsItemOnNoMatchEnum>[
-    clear,
-    keep,
-  ];
-
-  static UpdateFieldRuleRequestActionsItemOnNoMatchEnum fromJson(dynamic value) =>
-    UpdateFieldRuleRequestActionsItemOnNoMatchEnumTypeTransformer().decode(value);
-
-  static List<UpdateFieldRuleRequestActionsItemOnNoMatchEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateFieldRuleRequestActionsItemOnNoMatchEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateFieldRuleRequestActionsItemOnNoMatchEnum>[];
+  /// Returns a [List] containing instances of [UpdateFieldRuleRequestActionsItemOnNoMatchEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateFieldRuleRequestActionsItemOnNoMatchEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateFieldRuleRequestActionsItemOnNoMatchEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateFieldRuleRequestActionsItemOnNoMatchEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateFieldRuleRequestActionsItemOnNoMatchEnum] to String,
@@ -339,9 +468,10 @@ class UpdateFieldRuleRequestActionsItemOnNoMatchEnumTypeTransformer {
 
   const UpdateFieldRuleRequestActionsItemOnNoMatchEnumTypeTransformer._();
 
-  String encode(UpdateFieldRuleRequestActionsItemOnNoMatchEnum data) => data.value;
+  String encode(UpdateFieldRuleRequestActionsItemOnNoMatchEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateFieldRuleRequestActionsItemOnNoMatchEnum.
+  /// Returns the instance of [UpdateFieldRuleRequestActionsItemOnNoMatchEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -349,13 +479,16 @@ class UpdateFieldRuleRequestActionsItemOnNoMatchEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateFieldRuleRequestActionsItemOnNoMatchEnum decode(dynamic data, {bool allowNull}) {
+  UpdateFieldRuleRequestActionsItemOnNoMatchEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateFieldRuleRequestActionsItemOnNoMatchEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'clear': return UpdateFieldRuleRequestActionsItemOnNoMatchEnum.clear;
         case r'keep': return UpdateFieldRuleRequestActionsItemOnNoMatchEnum.keep;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -363,40 +496,47 @@ class UpdateFieldRuleRequestActionsItemOnNoMatchEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateFieldRuleRequestActionsItemOnNoMatchEnumTypeTransformer] instance.
-  static UpdateFieldRuleRequestActionsItemOnNoMatchEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateFieldRuleRequestActionsItemOnNoMatchEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateFieldRuleRequestActionsItemMatchEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateFieldRuleRequestActionsItemMatchEnum._(this.value);
+enum UpdateFieldRuleRequestActionsItemMatchEnum {
+  substring._(r'substring'),
+  whole._(r'whole'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateFieldRuleRequestActionsItemMatchEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const substring = UpdateFieldRuleRequestActionsItemMatchEnum._(r'substring');
-  static const whole = UpdateFieldRuleRequestActionsItemMatchEnum._(r'whole');
+  /// Returns the instance of [UpdateFieldRuleRequestActionsItemMatchEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateFieldRuleRequestActionsItemMatchEnum? fromJson(dynamic value) => UpdateFieldRuleRequestActionsItemMatchEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateFieldRuleRequestActionsItemMatchEnum].
-  static const values = <UpdateFieldRuleRequestActionsItemMatchEnum>[
-    substring,
-    whole,
-  ];
-
-  static UpdateFieldRuleRequestActionsItemMatchEnum fromJson(dynamic value) =>
-    UpdateFieldRuleRequestActionsItemMatchEnumTypeTransformer().decode(value);
-
-  static List<UpdateFieldRuleRequestActionsItemMatchEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateFieldRuleRequestActionsItemMatchEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateFieldRuleRequestActionsItemMatchEnum>[];
+  /// Returns a [List] containing instances of [UpdateFieldRuleRequestActionsItemMatchEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateFieldRuleRequestActionsItemMatchEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateFieldRuleRequestActionsItemMatchEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateFieldRuleRequestActionsItemMatchEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateFieldRuleRequestActionsItemMatchEnum] to String,
@@ -406,9 +546,10 @@ class UpdateFieldRuleRequestActionsItemMatchEnumTypeTransformer {
 
   const UpdateFieldRuleRequestActionsItemMatchEnumTypeTransformer._();
 
-  String encode(UpdateFieldRuleRequestActionsItemMatchEnum data) => data.value;
+  String encode(UpdateFieldRuleRequestActionsItemMatchEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateFieldRuleRequestActionsItemMatchEnum.
+  /// Returns the instance of [UpdateFieldRuleRequestActionsItemMatchEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -416,13 +557,16 @@ class UpdateFieldRuleRequestActionsItemMatchEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateFieldRuleRequestActionsItemMatchEnum decode(dynamic data, {bool allowNull}) {
+  UpdateFieldRuleRequestActionsItemMatchEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateFieldRuleRequestActionsItemMatchEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'substring': return UpdateFieldRuleRequestActionsItemMatchEnum.substring;
         case r'whole': return UpdateFieldRuleRequestActionsItemMatchEnum.whole;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -430,8 +574,8 @@ class UpdateFieldRuleRequestActionsItemMatchEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateFieldRuleRequestActionsItemMatchEnumTypeTransformer] instance.
-  static UpdateFieldRuleRequestActionsItemMatchEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateFieldRuleRequestActionsItemMatchEnumTypeTransformer? _instance;
 }
 
 

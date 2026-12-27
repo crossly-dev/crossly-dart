@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class ListAutomaticDiscountsItemExclusions {
   /// Returns a new [ListAutomaticDiscountsItemExclusions] instance.
   ListAutomaticDiscountsItemExclusions({
-    @required this.saleItems,
+    required this.saleItems,
     this.listingIds = const [],
     this.tags = const [],
   });
@@ -26,77 +26,106 @@ class ListAutomaticDiscountsItemExclusions {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListAutomaticDiscountsItemExclusions &&
-     other.saleItems == saleItems &&
-     other.listingIds == listingIds &&
-     other.tags == tags;
+    other.saleItems == saleItems &&
+    _deepEquality.equals(other.listingIds, listingIds) &&
+    _deepEquality.equals(other.tags, tags);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (saleItems == null ? 0 : saleItems.hashCode) +
-    (listingIds == null ? 0 : listingIds.hashCode) +
-    (tags == null ? 0 : tags.hashCode);
+    // ignore: unnecessary_parenthesis
+    (saleItems.hashCode) +
+    (listingIds.hashCode) +
+    (tags.hashCode);
 
   @override
   String toString() => 'ListAutomaticDiscountsItemExclusions[saleItems=$saleItems, listingIds=$listingIds, tags=$tags]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'saleItems'] = saleItems;
-      json[r'listingIds'] = listingIds;
-      json[r'tags'] = tags;
+      json[r'saleItems'] = this.saleItems;
+      json[r'listingIds'] = this.listingIds;
+      json[r'tags'] = this.tags;
     return json;
   }
 
   /// Returns a new [ListAutomaticDiscountsItemExclusions] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListAutomaticDiscountsItemExclusions fromJson(dynamic value) {
+  static ListAutomaticDiscountsItemExclusions? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'saleItems'), 'Required key "ListAutomaticDiscountsItemExclusions[saleItems]" is missing from JSON.');
+        assert(json[r'saleItems'] != null, 'Required key "ListAutomaticDiscountsItemExclusions[saleItems]" has a null value in JSON.');
+        assert(json.containsKey(r'listingIds'), 'Required key "ListAutomaticDiscountsItemExclusions[listingIds]" is missing from JSON.');
+        assert(json[r'listingIds'] != null, 'Required key "ListAutomaticDiscountsItemExclusions[listingIds]" has a null value in JSON.');
+        assert(json.containsKey(r'tags'), 'Required key "ListAutomaticDiscountsItemExclusions[tags]" is missing from JSON.');
+        assert(json[r'tags'] != null, 'Required key "ListAutomaticDiscountsItemExclusions[tags]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListAutomaticDiscountsItemExclusions(
-        saleItems: mapValueOfType<bool>(json, r'saleItems'),
-        listingIds: json[r'listingIds'] is List
-          ? (json[r'listingIds'] as List).cast<String>()
-          : null,
-        tags: json[r'tags'] is List
-          ? (json[r'tags'] as List).cast<String>()
-          : null,
+        saleItems: mapValueOfType<bool>(json, r'saleItems')!,
+        listingIds: json[r'listingIds'] is Iterable
+            ? (json[r'listingIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        tags: json[r'tags'] is Iterable
+            ? (json[r'tags'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<ListAutomaticDiscountsItemExclusions> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListAutomaticDiscountsItemExclusions.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListAutomaticDiscountsItemExclusions>[];
+  static List<ListAutomaticDiscountsItemExclusions> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListAutomaticDiscountsItemExclusions>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListAutomaticDiscountsItemExclusions.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListAutomaticDiscountsItemExclusions> mapFromJson(dynamic json) {
     final map = <String, ListAutomaticDiscountsItemExclusions>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListAutomaticDiscountsItemExclusions.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListAutomaticDiscountsItemExclusions.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListAutomaticDiscountsItemExclusions-objects as value to a dart map
-  static Map<String, List<ListAutomaticDiscountsItemExclusions>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListAutomaticDiscountsItemExclusions>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListAutomaticDiscountsItemExclusions>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListAutomaticDiscountsItemExclusions.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListAutomaticDiscountsItemExclusions.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'saleItems',
+    'listingIds',
+    'tags',
+  };
 }
 

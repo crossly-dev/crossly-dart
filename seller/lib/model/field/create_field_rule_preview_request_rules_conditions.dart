@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,111 +17,138 @@ class CreateFieldRulePreviewRequestRulesConditions {
     this.items = const [],
   });
 
-  CreateFieldRulePreviewRequestRulesConditionsMatchEnum match;
+  CreateFieldRulePreviewRequestRulesConditionsMatchEnum? match;
 
   List<Map<String, Object>> items;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateFieldRulePreviewRequestRulesConditions &&
-     other.match == match &&
-     other.items == items;
+    other.match == match &&
+    _deepEquality.equals(other.items, items);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (match == null ? 0 : match.hashCode) +
-    (items == null ? 0 : items.hashCode);
+    // ignore: unnecessary_parenthesis
+    (match == null ? 0 : match!.hashCode) +
+    (items.hashCode);
 
   @override
   String toString() => 'CreateFieldRulePreviewRequestRulesConditions[match=$match, items=$items]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (match != null) {
-      json[r'match'] = match;
+    if (this.match != null) {
+      json[r'match'] = this.match;
+    } else {
+      json[r'match'] = null;
     }
-    if (items != null) {
-      json[r'items'] = items;
-    }
+      json[r'items'] = this.items;
     return json;
   }
 
   /// Returns a new [CreateFieldRulePreviewRequestRulesConditions] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateFieldRulePreviewRequestRulesConditions fromJson(dynamic value) {
+  static CreateFieldRulePreviewRequestRulesConditions? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateFieldRulePreviewRequestRulesConditions(
         match: CreateFieldRulePreviewRequestRulesConditionsMatchEnum.fromJson(json[r'match']),
-        items: json[r'items'] is List ? (json[r'items'] as List).cast<Map<String, Object>>() : const [],
+        items: json[r'items'] is List ? (json[r'items'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
       );
     }
     return null;
   }
 
-  static List<CreateFieldRulePreviewRequestRulesConditions> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateFieldRulePreviewRequestRulesConditions.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateFieldRulePreviewRequestRulesConditions>[];
+  static List<CreateFieldRulePreviewRequestRulesConditions> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateFieldRulePreviewRequestRulesConditions>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateFieldRulePreviewRequestRulesConditions.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateFieldRulePreviewRequestRulesConditions> mapFromJson(dynamic json) {
     final map = <String, CreateFieldRulePreviewRequestRulesConditions>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateFieldRulePreviewRequestRulesConditions.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateFieldRulePreviewRequestRulesConditions.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateFieldRulePreviewRequestRulesConditions-objects as value to a dart map
-  static Map<String, List<CreateFieldRulePreviewRequestRulesConditions>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateFieldRulePreviewRequestRulesConditions>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateFieldRulePreviewRequestRulesConditions>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateFieldRulePreviewRequestRulesConditions.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateFieldRulePreviewRequestRulesConditions.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class CreateFieldRulePreviewRequestRulesConditionsMatchEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateFieldRulePreviewRequestRulesConditionsMatchEnum._(this.value);
+enum CreateFieldRulePreviewRequestRulesConditionsMatchEnum {
+  all._(r'all'),
+  any._(r'any'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateFieldRulePreviewRequestRulesConditionsMatchEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const all = CreateFieldRulePreviewRequestRulesConditionsMatchEnum._(r'all');
-  static const any = CreateFieldRulePreviewRequestRulesConditionsMatchEnum._(r'any');
+  /// Returns the instance of [CreateFieldRulePreviewRequestRulesConditionsMatchEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateFieldRulePreviewRequestRulesConditionsMatchEnum? fromJson(dynamic value) => CreateFieldRulePreviewRequestRulesConditionsMatchEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateFieldRulePreviewRequestRulesConditionsMatchEnum].
-  static const values = <CreateFieldRulePreviewRequestRulesConditionsMatchEnum>[
-    all,
-    any,
-  ];
-
-  static CreateFieldRulePreviewRequestRulesConditionsMatchEnum fromJson(dynamic value) =>
-    CreateFieldRulePreviewRequestRulesConditionsMatchEnumTypeTransformer().decode(value);
-
-  static List<CreateFieldRulePreviewRequestRulesConditionsMatchEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateFieldRulePreviewRequestRulesConditionsMatchEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateFieldRulePreviewRequestRulesConditionsMatchEnum>[];
+  /// Returns a [List] containing instances of [CreateFieldRulePreviewRequestRulesConditionsMatchEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateFieldRulePreviewRequestRulesConditionsMatchEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateFieldRulePreviewRequestRulesConditionsMatchEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateFieldRulePreviewRequestRulesConditionsMatchEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateFieldRulePreviewRequestRulesConditionsMatchEnum] to String,
@@ -131,9 +158,10 @@ class CreateFieldRulePreviewRequestRulesConditionsMatchEnumTypeTransformer {
 
   const CreateFieldRulePreviewRequestRulesConditionsMatchEnumTypeTransformer._();
 
-  String encode(CreateFieldRulePreviewRequestRulesConditionsMatchEnum data) => data.value;
+  String encode(CreateFieldRulePreviewRequestRulesConditionsMatchEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateFieldRulePreviewRequestRulesConditionsMatchEnum.
+  /// Returns the instance of [CreateFieldRulePreviewRequestRulesConditionsMatchEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -141,13 +169,16 @@ class CreateFieldRulePreviewRequestRulesConditionsMatchEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateFieldRulePreviewRequestRulesConditionsMatchEnum decode(dynamic data, {bool allowNull}) {
+  CreateFieldRulePreviewRequestRulesConditionsMatchEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateFieldRulePreviewRequestRulesConditionsMatchEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'all': return CreateFieldRulePreviewRequestRulesConditionsMatchEnum.all;
         case r'any': return CreateFieldRulePreviewRequestRulesConditionsMatchEnum.any;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -155,8 +186,8 @@ class CreateFieldRulePreviewRequestRulesConditionsMatchEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateFieldRulePreviewRequestRulesConditionsMatchEnumTypeTransformer] instance.
-  static CreateFieldRulePreviewRequestRulesConditionsMatchEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateFieldRulePreviewRequestRulesConditionsMatchEnumTypeTransformer? _instance;
 }
 
 

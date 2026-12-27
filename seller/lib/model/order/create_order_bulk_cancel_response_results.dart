@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateOrderBulkCancelResponseResults {
   /// Returns a new [CreateOrderBulkCancelResponseResults] instance.
   CreateOrderBulkCancelResponseResults({
-    @required this.orderId,
-    @required this.ok,
+    required this.orderId,
+    required this.ok,
     this.platformCancel,
     this.refundAmount,
     this.error,
@@ -26,52 +26,60 @@ class CreateOrderBulkCancelResponseResults {
   bool ok;
 
   /// The marketplace outcome ('sent', 'failed', 'recorded_only', ...) when Crossly cancelled it.
-  String platformCancel;
+  String? platformCancel;
 
   /// Major units refunded to a Crossly-marketplace buyer.
-  num refundAmount;
+  num? refundAmount;
 
-  String error;
+  String? error;
 
-  String code;
+  String? code;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateOrderBulkCancelResponseResults &&
-     other.orderId == orderId &&
-     other.ok == ok &&
-     other.platformCancel == platformCancel &&
-     other.refundAmount == refundAmount &&
-     other.error == error &&
-     other.code == code;
+    other.orderId == orderId &&
+    other.ok == ok &&
+    other.platformCancel == platformCancel &&
+    other.refundAmount == refundAmount &&
+    other.error == error &&
+    other.code == code;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (orderId == null ? 0 : orderId.hashCode) +
-    (ok == null ? 0 : ok.hashCode) +
-    (platformCancel == null ? 0 : platformCancel.hashCode) +
-    (refundAmount == null ? 0 : refundAmount.hashCode) +
-    (error == null ? 0 : error.hashCode) +
-    (code == null ? 0 : code.hashCode);
+    // ignore: unnecessary_parenthesis
+    (orderId.hashCode) +
+    (ok.hashCode) +
+    (platformCancel == null ? 0 : platformCancel!.hashCode) +
+    (refundAmount == null ? 0 : refundAmount!.hashCode) +
+    (error == null ? 0 : error!.hashCode) +
+    (code == null ? 0 : code!.hashCode);
 
   @override
   String toString() => 'CreateOrderBulkCancelResponseResults[orderId=$orderId, ok=$ok, platformCancel=$platformCancel, refundAmount=$refundAmount, error=$error, code=$code]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'orderId'] = orderId;
-      json[r'ok'] = ok;
-    if (platformCancel != null) {
-      json[r'platformCancel'] = platformCancel;
+      json[r'orderId'] = this.orderId;
+      json[r'ok'] = this.ok;
+    if (this.platformCancel != null) {
+      json[r'platformCancel'] = this.platformCancel;
+    } else {
+      json[r'platformCancel'] = null;
     }
-    if (refundAmount != null) {
-      json[r'refundAmount'] = refundAmount;
+    if (this.refundAmount != null) {
+      json[r'refundAmount'] = this.refundAmount;
+    } else {
+      json[r'refundAmount'] = null;
     }
-    if (error != null) {
-      json[r'error'] = error;
+    if (this.error != null) {
+      json[r'error'] = this.error;
+    } else {
+      json[r'error'] = null;
     }
-    if (code != null) {
-      json[r'code'] = code;
+    if (this.code != null) {
+      json[r'code'] = this.code;
+    } else {
+      json[r'code'] = null;
     }
     return json;
   }
@@ -79,16 +87,28 @@ class CreateOrderBulkCancelResponseResults {
   /// Returns a new [CreateOrderBulkCancelResponseResults] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateOrderBulkCancelResponseResults fromJson(dynamic value) {
+  static CreateOrderBulkCancelResponseResults? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'orderId'), 'Required key "CreateOrderBulkCancelResponseResults[orderId]" is missing from JSON.');
+        assert(json[r'orderId'] != null, 'Required key "CreateOrderBulkCancelResponseResults[orderId]" has a null value in JSON.');
+        assert(json.containsKey(r'ok'), 'Required key "CreateOrderBulkCancelResponseResults[ok]" is missing from JSON.');
+        assert(json[r'ok'] != null, 'Required key "CreateOrderBulkCancelResponseResults[ok]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateOrderBulkCancelResponseResults(
-        orderId: mapValueOfType<String>(json, r'orderId'),
-        ok: mapValueOfType<bool>(json, r'ok'),
+        orderId: mapValueOfType<String>(json, r'orderId')!,
+        ok: mapValueOfType<bool>(json, r'ok')!,
         platformCancel: mapValueOfType<String>(json, r'platformCancel'),
         refundAmount: json[r'refundAmount'] == null
-          ? null
-          : num.parse(json[r'refundAmount'].toString()),
+            ? null
+            : num.parse('${json[r'refundAmount']}'),
         error: mapValueOfType<String>(json, r'error'),
         code: mapValueOfType<String>(json, r'code'),
       );
@@ -96,36 +116,50 @@ class CreateOrderBulkCancelResponseResults {
     return null;
   }
 
-  static List<CreateOrderBulkCancelResponseResults> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateOrderBulkCancelResponseResults.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateOrderBulkCancelResponseResults>[];
+  static List<CreateOrderBulkCancelResponseResults> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateOrderBulkCancelResponseResults>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateOrderBulkCancelResponseResults.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateOrderBulkCancelResponseResults> mapFromJson(dynamic json) {
     final map = <String, CreateOrderBulkCancelResponseResults>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateOrderBulkCancelResponseResults.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateOrderBulkCancelResponseResults.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateOrderBulkCancelResponseResults-objects as value to a dart map
-  static Map<String, List<CreateOrderBulkCancelResponseResults>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateOrderBulkCancelResponseResults>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateOrderBulkCancelResponseResults>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateOrderBulkCancelResponseResults.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateOrderBulkCancelResponseResults.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'orderId',
+    'ok',
+  };
 }
 

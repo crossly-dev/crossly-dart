@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,25 +12,24 @@ part of openapi.api;
 
 
 class BulkBatchesApi {
-  BulkBatchesApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  BulkBatchesApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
   /// Open an empty capture batch for a preset.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createBulkBatchWithHttpInfo() async {
+  Future<Response> createBulkBatchWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/bulk-batches';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -41,25 +40,25 @@ class BulkBatchesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Open an empty capture batch for a preset.
-  Future<ListBulkBatchesItem> createBulkBatch() async {
-    final response = await createBulkBatchWithHttpInfo();
+  Future<ListBulkBatchesItem?> createBulkBatch({ Future<void>? abortTrigger, }) async {
+    final response = await createBulkBatchWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBulkBatchesItem',) as ListBulkBatchesItem;
     
     }
-    return Future<ListBulkBatchesItem>.value();
+    return null;
   }
 
   /// Identify items: match to Crossly Market, Magic List, or auto (by preset). Runs in the background.
@@ -71,24 +70,18 @@ class BulkBatchesApi {
   /// * [String] id (required):
   ///
   /// * [CreateBulkBatchIdentifyRequest] createBulkBatchIdentifyRequest:
-  Future<Response> createBulkBatchIdentifyWithHttpInfo(String id, { CreateBulkBatchIdentifyRequest createBulkBatchIdentifyRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createBulkBatchIdentifyWithHttpInfo(String id, { CreateBulkBatchIdentifyRequest? createBulkBatchIdentifyRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/bulk-batches/{id}/identify'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createBulkBatchIdentifyRequest;
+    Object? postBody = createBulkBatchIdentifyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -99,8 +92,8 @@ class BulkBatchesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -111,19 +104,19 @@ class BulkBatchesApi {
   /// * [String] id (required):
   ///
   /// * [CreateBulkBatchIdentifyRequest] createBulkBatchIdentifyRequest:
-  Future<CreateBulkBatchIdentifyResponse> createBulkBatchIdentify(String id, { CreateBulkBatchIdentifyRequest createBulkBatchIdentifyRequest, }) async {
-    final response = await createBulkBatchIdentifyWithHttpInfo(id,  createBulkBatchIdentifyRequest: createBulkBatchIdentifyRequest, );
+  Future<CreateBulkBatchIdentifyResponse?> createBulkBatchIdentify(String id, { CreateBulkBatchIdentifyRequest? createBulkBatchIdentifyRequest, Future<void>? abortTrigger, }) async {
+    final response = await createBulkBatchIdentifyWithHttpInfo(id, createBulkBatchIdentifyRequest: createBulkBatchIdentifyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBulkBatchIdentifyResponse',) as CreateBulkBatchIdentifyResponse;
     
     }
-    return Future<CreateBulkBatchIdentifyResponse>.value();
+    return null;
   }
 
   /// Append one item (every photo of it, primary first).
@@ -135,27 +128,18 @@ class BulkBatchesApi {
   /// * [String] id (required):
   ///
   /// * [CreateBulkBatchItemRequest] createBulkBatchItemRequest (required):
-  Future<Response> createBulkBatchItemWithHttpInfo(String id, CreateBulkBatchItemRequest createBulkBatchItemRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createBulkBatchItemRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBulkBatchItemRequest');
-    }
-
+  Future<Response> createBulkBatchItemWithHttpInfo(String id, CreateBulkBatchItemRequest createBulkBatchItemRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/bulk-batches/{id}/items'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createBulkBatchItemRequest;
+    Object? postBody = createBulkBatchItemRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -166,8 +150,8 @@ class BulkBatchesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -178,19 +162,19 @@ class BulkBatchesApi {
   /// * [String] id (required):
   ///
   /// * [CreateBulkBatchItemRequest] createBulkBatchItemRequest (required):
-  Future<CreateBulkBatchItemResponse> createBulkBatchItem(String id, CreateBulkBatchItemRequest createBulkBatchItemRequest,) async {
-    final response = await createBulkBatchItemWithHttpInfo(id, createBulkBatchItemRequest,);
+  Future<CreateBulkBatchItemResponse?> createBulkBatchItem(String id, CreateBulkBatchItemRequest createBulkBatchItemRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createBulkBatchItemWithHttpInfo(id, createBulkBatchItemRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBulkBatchItemResponse',) as CreateBulkBatchItemResponse;
     
     }
-    return Future<CreateBulkBatchItemResponse>.value();
+    return null;
   }
 
   /// Set price/quantity/condition/status on many items.
@@ -202,27 +186,18 @@ class BulkBatchesApi {
   /// * [String] id (required):
   ///
   /// * [CreateBulkBatchItemBulkRequest] createBulkBatchItemBulkRequest (required):
-  Future<Response> createBulkBatchItemBulkWithHttpInfo(String id, CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createBulkBatchItemBulkRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBulkBatchItemBulkRequest');
-    }
-
+  Future<Response> createBulkBatchItemBulkWithHttpInfo(String id, CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/bulk-batches/{id}/items/bulk'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createBulkBatchItemBulkRequest;
+    Object? postBody = createBulkBatchItemBulkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -233,8 +208,8 @@ class BulkBatchesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -245,19 +220,19 @@ class BulkBatchesApi {
   /// * [String] id (required):
   ///
   /// * [CreateBulkBatchItemBulkRequest] createBulkBatchItemBulkRequest (required):
-  Future<UpdatedResponse> createBulkBatchItemBulk(String id, CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest,) async {
-    final response = await createBulkBatchItemBulkWithHttpInfo(id, createBulkBatchItemBulkRequest,);
+  Future<UpdatedResponse?> createBulkBatchItemBulk(String id, CreateBulkBatchItemBulkRequest createBulkBatchItemBulkRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createBulkBatchItemBulkWithHttpInfo(id, createBulkBatchItemBulkRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdatedResponse',) as UpdatedResponse;
     
     }
-    return Future<UpdatedResponse>.value();
+    return null;
   }
 
   /// Publish reviewed items: drafts only (default) or live on destinations; adds quantity to an existing matching listing.
@@ -269,24 +244,18 @@ class BulkBatchesApi {
   /// * [String] id (required):
   ///
   /// * [CreateBulkBatchPublishRequest] createBulkBatchPublishRequest:
-  Future<Response> createBulkBatchPublishWithHttpInfo(String id, { CreateBulkBatchPublishRequest createBulkBatchPublishRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createBulkBatchPublishWithHttpInfo(String id, { CreateBulkBatchPublishRequest? createBulkBatchPublishRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/bulk-batches/{id}/publish'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createBulkBatchPublishRequest;
+    Object? postBody = createBulkBatchPublishRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -297,8 +266,8 @@ class BulkBatchesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -309,19 +278,19 @@ class BulkBatchesApi {
   /// * [String] id (required):
   ///
   /// * [CreateBulkBatchPublishRequest] createBulkBatchPublishRequest:
-  Future<CreateBulkBatchPublishResponse> createBulkBatchPublish(String id, { CreateBulkBatchPublishRequest createBulkBatchPublishRequest, }) async {
-    final response = await createBulkBatchPublishWithHttpInfo(id,  createBulkBatchPublishRequest: createBulkBatchPublishRequest, );
+  Future<CreateBulkBatchPublishResponse?> createBulkBatchPublish(String id, { CreateBulkBatchPublishRequest? createBulkBatchPublishRequest, Future<void>? abortTrigger, }) async {
+    final response = await createBulkBatchPublishWithHttpInfo(id, createBulkBatchPublishRequest: createBulkBatchPublishRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBulkBatchPublishResponse',) as CreateBulkBatchPublishResponse;
     
     }
-    return Future<CreateBulkBatchPublishResponse>.value();
+    return null;
   }
 
   /// Discard a batch (listings it produced stay).
@@ -331,24 +300,18 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteBulkBatchWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteBulkBatchWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/bulk-batches/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -359,8 +322,8 @@ class BulkBatchesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -369,19 +332,19 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteBulkBatch(String id,) async {
-    final response = await deleteBulkBatchWithHttpInfo(id,);
+  Future<OkResponse?> deleteBulkBatch(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteBulkBatchWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Remove one unpublished item.
@@ -391,24 +354,18 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteBulkBatchItemWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteBulkBatchItemWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/bulk-batches/items/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -419,8 +376,8 @@ class BulkBatchesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -429,19 +386,19 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteBulkBatchItem(String id,) async {
-    final response = await deleteBulkBatchItemWithHttpInfo(id,);
+  Future<OkResponse?> deleteBulkBatchItem(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteBulkBatchItemWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Get one bulk batch with its items (capture order) and matched catalog rows.
@@ -451,24 +408,18 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getBulkBatchWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getBulkBatchWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/bulk-batches/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -479,8 +430,8 @@ class BulkBatchesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -489,19 +440,19 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetBulkBatchResponse> getBulkBatch(String id,) async {
-    final response = await getBulkBatchWithHttpInfo(id,);
+  Future<GetBulkBatchResponse?> getBulkBatch(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getBulkBatchWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBulkBatchResponse',) as GetBulkBatchResponse;
     
     }
-    return Future<GetBulkBatchResponse>.value();
+    return null;
   }
 
   /// List recent bulk list batches, newest first.
@@ -511,24 +462,21 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [int] limit:
-  Future<Response> listBulkBatchesWithHttpInfo({ int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listBulkBatchesWithHttpInfo({ int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/bulk-batches';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -539,8 +487,8 @@ class BulkBatchesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -549,19 +497,19 @@ class BulkBatchesApi {
   /// Parameters:
   ///
   /// * [int] limit:
-  Future<ListBulkBatchesResponse> listBulkBatches({ int limit, }) async {
-    final response = await listBulkBatchesWithHttpInfo( limit: limit, );
+  Future<ListBulkBatchesResponse?> listBulkBatches({ int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listBulkBatchesWithHttpInfo(limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBulkBatchesResponse',) as ListBulkBatchesResponse;
     
     }
-    return Future<ListBulkBatchesResponse>.value();
+    return null;
   }
 
   /// Change batch settings, or set stage \"identify\" when capture is done.
@@ -573,27 +521,18 @@ class BulkBatchesApi {
   /// * [String] id (required):
   ///
   /// * [UpdateBulkBatchRequest] updateBulkBatchRequest (required):
-  Future<Response> updateBulkBatchWithHttpInfo(String id, UpdateBulkBatchRequest updateBulkBatchRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateBulkBatchRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBulkBatchRequest');
-    }
-
+  Future<Response> updateBulkBatchWithHttpInfo(String id, UpdateBulkBatchRequest updateBulkBatchRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/bulk-batches/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateBulkBatchRequest;
+    Object? postBody = updateBulkBatchRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -604,8 +543,8 @@ class BulkBatchesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -616,19 +555,19 @@ class BulkBatchesApi {
   /// * [String] id (required):
   ///
   /// * [UpdateBulkBatchRequest] updateBulkBatchRequest (required):
-  Future<ListBulkBatchesItem> updateBulkBatch(String id, UpdateBulkBatchRequest updateBulkBatchRequest,) async {
-    final response = await updateBulkBatchWithHttpInfo(id, updateBulkBatchRequest,);
+  Future<ListBulkBatchesItem?> updateBulkBatch(String id, UpdateBulkBatchRequest updateBulkBatchRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateBulkBatchWithHttpInfo(id, updateBulkBatchRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBulkBatchesItem',) as ListBulkBatchesItem;
     
     }
-    return Future<ListBulkBatchesItem>.value();
+    return null;
   }
 
   /// Correct one item (match, title, price, photos…).
@@ -640,27 +579,18 @@ class BulkBatchesApi {
   /// * [String] id (required):
   ///
   /// * [UpdateBulkBatchItemRequest] updateBulkBatchItemRequest (required):
-  Future<Response> updateBulkBatchItemWithHttpInfo(String id, UpdateBulkBatchItemRequest updateBulkBatchItemRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateBulkBatchItemRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBulkBatchItemRequest');
-    }
-
+  Future<Response> updateBulkBatchItemWithHttpInfo(String id, UpdateBulkBatchItemRequest updateBulkBatchItemRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/bulk-batches/items/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateBulkBatchItemRequest;
+    Object? postBody = updateBulkBatchItemRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -671,8 +601,8 @@ class BulkBatchesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -683,18 +613,18 @@ class BulkBatchesApi {
   /// * [String] id (required):
   ///
   /// * [UpdateBulkBatchItemRequest] updateBulkBatchItemRequest (required):
-  Future<CreateBulkBatchItemResponse> updateBulkBatchItem(String id, UpdateBulkBatchItemRequest updateBulkBatchItemRequest,) async {
-    final response = await updateBulkBatchItemWithHttpInfo(id, updateBulkBatchItemRequest,);
+  Future<CreateBulkBatchItemResponse?> updateBulkBatchItem(String id, UpdateBulkBatchItemRequest updateBulkBatchItemRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateBulkBatchItemWithHttpInfo(id, updateBulkBatchItemRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBulkBatchItemResponse',) as CreateBulkBatchItemResponse;
     
     }
-    return Future<CreateBulkBatchItemResponse>.value();
+    return null;
   }
 }

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class COSMApi {
-  COSMApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  COSMApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -27,27 +27,18 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [CreateCosmAttestationAnchorRequest] createCosmAttestationAnchorRequest (required):
-  Future<Response> createCosmAttestationAnchorWithHttpInfo(String id, CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createCosmAttestationAnchorRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmAttestationAnchorRequest');
-    }
-
+  Future<Response> createCosmAttestationAnchorWithHttpInfo(String id, CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/attestations/{id}/anchor'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createCosmAttestationAnchorRequest;
+    Object? postBody = createCosmAttestationAnchorRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -58,8 +49,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -72,19 +63,19 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [CreateCosmAttestationAnchorRequest] createCosmAttestationAnchorRequest (required):
-  Future<CreateCosmAttestationAnchorResponse> createCosmAttestationAnchor(String id, CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest,) async {
-    final response = await createCosmAttestationAnchorWithHttpInfo(id, createCosmAttestationAnchorRequest,);
+  Future<CreateCosmAttestationAnchorResponse?> createCosmAttestationAnchor(String id, CreateCosmAttestationAnchorRequest createCosmAttestationAnchorRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCosmAttestationAnchorWithHttpInfo(id, createCosmAttestationAnchorRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCosmAttestationAnchorResponse',) as CreateCosmAttestationAnchorResponse;
     
     }
-    return Future<CreateCosmAttestationAnchorResponse>.value();
+    return null;
   }
 
   /// List an owned cosmetic for COSM.
@@ -96,23 +87,17 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [CreateCosmAuctionRequest] createCosmAuctionRequest (required):
-  Future<Response> createCosmAuctionWithHttpInfo(CreateCosmAuctionRequest createCosmAuctionRequest,) async {
-    // Verify required params are set.
-    if (createCosmAuctionRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmAuctionRequest');
-    }
-
+  Future<Response> createCosmAuctionWithHttpInfo(CreateCosmAuctionRequest createCosmAuctionRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/auction';
 
     // ignore: prefer_final_locals
-    Object postBody = createCosmAuctionRequest;
+    Object? postBody = createCosmAuctionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -123,8 +108,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -135,19 +120,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [CreateCosmAuctionRequest] createCosmAuctionRequest (required):
-  Future<CreateCosmAuctionResponse> createCosmAuction(CreateCosmAuctionRequest createCosmAuctionRequest,) async {
-    final response = await createCosmAuctionWithHttpInfo(createCosmAuctionRequest,);
+  Future<CreateCosmAuctionResponse?> createCosmAuction(CreateCosmAuctionRequest createCosmAuctionRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCosmAuctionWithHttpInfo(createCosmAuctionRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCosmAuctionResponse',) as CreateCosmAuctionResponse;
     
     }
-    return Future<CreateCosmAuctionResponse>.value();
+    return null;
   }
 
   /// Buy an open listing.
@@ -161,27 +146,18 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [SubjectIdRequest] subjectIdRequest (required):
-  Future<Response> createCosmAuctionBuyWithHttpInfo(String id, SubjectIdRequest subjectIdRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (subjectIdRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectIdRequest');
-    }
-
+  Future<Response> createCosmAuctionBuyWithHttpInfo(String id, SubjectIdRequest subjectIdRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/auction/{id}/buy'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = subjectIdRequest;
+    Object? postBody = subjectIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -192,8 +168,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -206,19 +182,19 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [SubjectIdRequest] subjectIdRequest (required):
-  Future<CreateCosmFusionResponse> createCosmAuctionBuy(String id, SubjectIdRequest subjectIdRequest,) async {
-    final response = await createCosmAuctionBuyWithHttpInfo(id, subjectIdRequest,);
+  Future<CreateCosmFusionResponse?> createCosmAuctionBuy(String id, SubjectIdRequest subjectIdRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCosmAuctionBuyWithHttpInfo(id, subjectIdRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCosmFusionResponse',) as CreateCosmFusionResponse;
     
     }
-    return Future<CreateCosmFusionResponse>.value();
+    return null;
   }
 
   /// Buy an earned-tier cosmetic. The COSM is DESTROYED.
@@ -232,27 +208,18 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [SubjectIdRequest] subjectIdRequest (required):
-  Future<Response> createCosmCosmeticBuyWithHttpInfo(String id, SubjectIdRequest subjectIdRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (subjectIdRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectIdRequest');
-    }
-
+  Future<Response> createCosmCosmeticBuyWithHttpInfo(String id, SubjectIdRequest subjectIdRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/cosmetics/{id}/buy'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = subjectIdRequest;
+    Object? postBody = subjectIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -263,8 +230,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -277,19 +244,19 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [SubjectIdRequest] subjectIdRequest (required):
-  Future<CreateCosmCosmeticBuyResponse> createCosmCosmeticBuy(String id, SubjectIdRequest subjectIdRequest,) async {
-    final response = await createCosmCosmeticBuyWithHttpInfo(id, subjectIdRequest,);
+  Future<CreateCosmCosmeticBuyResponse?> createCosmCosmeticBuy(String id, SubjectIdRequest subjectIdRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCosmCosmeticBuyWithHttpInfo(id, subjectIdRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCosmCosmeticBuyResponse',) as CreateCosmCosmeticBuyResponse;
     
     }
-    return Future<CreateCosmCosmeticBuyResponse>.value();
+    return null;
   }
 
   /// Buy a dollar-priced cosmetic, paying in CBX.
@@ -303,27 +270,18 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [CreateCosmCosmeticBuyCbxRequest] createCosmCosmeticBuyCbxRequest (required):
-  Future<Response> createCosmCosmeticBuyCbxWithHttpInfo(String id, CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createCosmCosmeticBuyCbxRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmCosmeticBuyCbxRequest');
-    }
-
+  Future<Response> createCosmCosmeticBuyCbxWithHttpInfo(String id, CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/cosmetics/{id}/buy-cbx'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createCosmCosmeticBuyCbxRequest;
+    Object? postBody = createCosmCosmeticBuyCbxRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -334,8 +292,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -348,19 +306,19 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [CreateCosmCosmeticBuyCbxRequest] createCosmCosmeticBuyCbxRequest (required):
-  Future<CreateCosmCosmeticBuyCbxResponse> createCosmCosmeticBuyCbx(String id, CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest,) async {
-    final response = await createCosmCosmeticBuyCbxWithHttpInfo(id, createCosmCosmeticBuyCbxRequest,);
+  Future<CreateCosmCosmeticBuyCbxResponse?> createCosmCosmeticBuyCbx(String id, CreateCosmCosmeticBuyCbxRequest createCosmCosmeticBuyCbxRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCosmCosmeticBuyCbxWithHttpInfo(id, createCosmCosmeticBuyCbxRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCosmCosmeticBuyCbxResponse',) as CreateCosmCosmeticBuyCbxResponse;
     
     }
-    return Future<CreateCosmCosmeticBuyCbxResponse>.value();
+    return null;
   }
 
   /// Claim a stake-exclusive cosmetic once tenure qualifies.
@@ -374,27 +332,18 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [SubjectIdRequest] subjectIdRequest (required):
-  Future<Response> createCosmCosmeticClaimWithHttpInfo(String id, SubjectIdRequest subjectIdRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (subjectIdRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectIdRequest');
-    }
-
+  Future<Response> createCosmCosmeticClaimWithHttpInfo(String id, SubjectIdRequest subjectIdRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/cosmetics/{id}/claim'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = subjectIdRequest;
+    Object? postBody = subjectIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -405,8 +354,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -419,19 +368,19 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [SubjectIdRequest] subjectIdRequest (required):
-  Future<CreateCosmCosmeticClaimResponse> createCosmCosmeticClaim(String id, SubjectIdRequest subjectIdRequest,) async {
-    final response = await createCosmCosmeticClaimWithHttpInfo(id, subjectIdRequest,);
+  Future<CreateCosmCosmeticClaimResponse?> createCosmCosmeticClaim(String id, SubjectIdRequest subjectIdRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCosmCosmeticClaimWithHttpInfo(id, subjectIdRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCosmCosmeticClaimResponse',) as CreateCosmCosmeticClaimResponse;
     
     }
-    return Future<CreateCosmCosmeticClaimResponse>.value();
+    return null;
   }
 
   /// Fuse two cosmetics plus COSM into a rarer one.
@@ -445,27 +394,18 @@ class COSMApi {
   /// * [String] recipeId (required):
   ///
   /// * [SubjectIdRequest] subjectIdRequest (required):
-  Future<Response> createCosmFusionWithHttpInfo(String recipeId, SubjectIdRequest subjectIdRequest,) async {
-    // Verify required params are set.
-    if (recipeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: recipeId');
-    }
-    if (subjectIdRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectIdRequest');
-    }
-
+  Future<Response> createCosmFusionWithHttpInfo(String recipeId, SubjectIdRequest subjectIdRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/fusion/{recipeId}'
       .replaceAll('{recipeId}', recipeId);
 
     // ignore: prefer_final_locals
-    Object postBody = subjectIdRequest;
+    Object? postBody = subjectIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -476,8 +416,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -490,19 +430,19 @@ class COSMApi {
   /// * [String] recipeId (required):
   ///
   /// * [SubjectIdRequest] subjectIdRequest (required):
-  Future<CreateCosmFusionResponse> createCosmFusion(String recipeId, SubjectIdRequest subjectIdRequest,) async {
-    final response = await createCosmFusionWithHttpInfo(recipeId, subjectIdRequest,);
+  Future<CreateCosmFusionResponse?> createCosmFusion(String recipeId, SubjectIdRequest subjectIdRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCosmFusionWithHttpInfo(recipeId, subjectIdRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCosmFusionResponse',) as CreateCosmFusionResponse;
     
     }
-    return Future<CreateCosmFusionResponse>.value();
+    return null;
   }
 
   /// Claim a vanity handle, burning COSM.
@@ -514,23 +454,17 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [CreateCosmHandleRequest] createCosmHandleRequest (required):
-  Future<Response> createCosmHandleWithHttpInfo(CreateCosmHandleRequest createCosmHandleRequest,) async {
-    // Verify required params are set.
-    if (createCosmHandleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmHandleRequest');
-    }
-
+  Future<Response> createCosmHandleWithHttpInfo(CreateCosmHandleRequest createCosmHandleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/handles';
 
     // ignore: prefer_final_locals
-    Object postBody = createCosmHandleRequest;
+    Object? postBody = createCosmHandleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -541,8 +475,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -553,19 +487,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [CreateCosmHandleRequest] createCosmHandleRequest (required):
-  Future<CreateCosmHandleResponse> createCosmHandle(CreateCosmHandleRequest createCosmHandleRequest,) async {
-    final response = await createCosmHandleWithHttpInfo(createCosmHandleRequest,);
+  Future<CreateCosmHandleResponse?> createCosmHandle(CreateCosmHandleRequest createCosmHandleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCosmHandleWithHttpInfo(createCosmHandleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCosmHandleResponse',) as CreateCosmHandleResponse;
     
     }
-    return Future<CreateCosmHandleResponse>.value();
+    return null;
   }
 
   /// Request a withdrawal to your own proven wallet. REFUSES today.
@@ -577,23 +511,17 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [CreateCosmWithdrawalRequest] createCosmWithdrawalRequest (required):
-  Future<Response> createCosmWithdrawalWithHttpInfo(CreateCosmWithdrawalRequest createCosmWithdrawalRequest,) async {
-    // Verify required params are set.
-    if (createCosmWithdrawalRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCosmWithdrawalRequest');
-    }
-
+  Future<Response> createCosmWithdrawalWithHttpInfo(CreateCosmWithdrawalRequest createCosmWithdrawalRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/withdrawals';
 
     // ignore: prefer_final_locals
-    Object postBody = createCosmWithdrawalRequest;
+    Object? postBody = createCosmWithdrawalRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -604,8 +532,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -616,19 +544,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [CreateCosmWithdrawalRequest] createCosmWithdrawalRequest (required):
-  Future<CreateCosmWithdrawalResponse> createCosmWithdrawal(CreateCosmWithdrawalRequest createCosmWithdrawalRequest,) async {
-    final response = await createCosmWithdrawalWithHttpInfo(createCosmWithdrawalRequest,);
+  Future<CreateCosmWithdrawalResponse?> createCosmWithdrawal(CreateCosmWithdrawalRequest createCosmWithdrawalRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCosmWithdrawalWithHttpInfo(createCosmWithdrawalRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCosmWithdrawalResponse',) as CreateCosmWithdrawalResponse;
     
     }
-    return Future<CreateCosmWithdrawalResponse>.value();
+    return null;
   }
 
   /// Release a handle. NOTHING IS REFUNDED.
@@ -640,20 +568,17 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [DeleteCosmHandleRequest] deleteCosmHandleRequest:
-  Future<Response> deleteCosmHandleWithHttpInfo({ DeleteCosmHandleRequest deleteCosmHandleRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> deleteCosmHandleWithHttpInfo({ DeleteCosmHandleRequest? deleteCosmHandleRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/handles';
 
     // ignore: prefer_final_locals
-    Object postBody = deleteCosmHandleRequest;
+    Object? postBody = deleteCosmHandleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -664,8 +589,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -676,19 +601,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [DeleteCosmHandleRequest] deleteCosmHandleRequest:
-  Future<DeleteCosmHandleResponse> deleteCosmHandle({ DeleteCosmHandleRequest deleteCosmHandleRequest, }) async {
-    final response = await deleteCosmHandleWithHttpInfo( deleteCosmHandleRequest: deleteCosmHandleRequest, );
+  Future<DeleteCosmHandleResponse?> deleteCosmHandle({ DeleteCosmHandleRequest? deleteCosmHandleRequest, Future<void>? abortTrigger, }) async {
+    final response = await deleteCosmHandleWithHttpInfo(deleteCosmHandleRequest: deleteCosmHandleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteCosmHandleResponse',) as DeleteCosmHandleResponse;
     
     }
-    return Future<DeleteCosmHandleResponse>.value();
+    return null;
   }
 
   /// Stop repricing. The current ask stays where it is.
@@ -702,24 +627,18 @@ class COSMApi {
   /// * [String] listingId (required):
   ///
   /// * [DeleteCosmPegRequest] deleteCosmPegRequest:
-  Future<Response> deleteCosmPegWithHttpInfo(String listingId, { DeleteCosmPegRequest deleteCosmPegRequest, }) async {
-    // Verify required params are set.
-    if (listingId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: listingId');
-    }
-
+  Future<Response> deleteCosmPegWithHttpInfo(String listingId, { DeleteCosmPegRequest? deleteCosmPegRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/pegs/{listingId}'
       .replaceAll('{listingId}', listingId);
 
     // ignore: prefer_final_locals
-    Object postBody = deleteCosmPegRequest;
+    Object? postBody = deleteCosmPegRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -730,8 +649,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -744,19 +663,19 @@ class COSMApi {
   /// * [String] listingId (required):
   ///
   /// * [DeleteCosmPegRequest] deleteCosmPegRequest:
-  Future<DeleteCosmPegResponse> deleteCosmPeg(String listingId, { DeleteCosmPegRequest deleteCosmPegRequest, }) async {
-    final response = await deleteCosmPegWithHttpInfo(listingId,  deleteCosmPegRequest: deleteCosmPegRequest, );
+  Future<DeleteCosmPegResponse?> deleteCosmPeg(String listingId, { DeleteCosmPegRequest? deleteCosmPegRequest, Future<void>? abortTrigger, }) async {
+    final response = await deleteCosmPegWithHttpInfo(listingId, deleteCosmPegRequest: deleteCosmPegRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteCosmPegResponse',) as DeleteCosmPegResponse;
     
     }
-    return Future<DeleteCosmPegResponse>.value();
+    return null;
   }
 
   /// A Merkle inclusion proof for one subject, against a published root.
@@ -770,29 +689,20 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [String] subjectId (required):
-  Future<Response> getCosmAttestationProofWithHttpInfo(String id, String subjectId,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> getCosmAttestationProofWithHttpInfo(String id, String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/attestations/{id}/proof'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'subjectId', subjectId));
+      queryParams.addAll(_queryParams('', 'subjectId', subjectId));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -803,8 +713,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -817,19 +727,19 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [String] subjectId (required):
-  Future<GetCosmAttestationProofResponse> getCosmAttestationProof(String id, String subjectId,) async {
-    final response = await getCosmAttestationProofWithHttpInfo(id, subjectId,);
+  Future<GetCosmAttestationProofResponse?> getCosmAttestationProof(String id, String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await getCosmAttestationProofWithHttpInfo(id, subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCosmAttestationProofResponse',) as GetCosmAttestationProofResponse;
     
     }
-    return Future<GetCosmAttestationProofResponse>.value();
+    return null;
   }
 
   /// What an auction listing would cost in fees.
@@ -837,18 +747,17 @@ class COSMApi {
   /// Quote before committing. The fee is 8% of the ask, rounded UP so a small listing can never pay nothing — a zero-fee listing would be a free transfer channel, which is the one thing the design forbids outright. The seller always nets something, and a database CHECK asserts the same bound.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getCosmAuctionQuoteWithHttpInfo() async {
+  Future<Response> getCosmAuctionQuoteWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/auction/quote';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -859,27 +768,27 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// What an auction listing would cost in fees.
   ///
   /// Quote before committing. The fee is 8% of the ask, rounded UP so a small listing can never pay nothing — a zero-fee listing would be a free transfer channel, which is the one thing the design forbids outright. The seller always nets something, and a database CHECK asserts the same bound.
-  Future<GetCosmAuctionQuoteResponse> getCosmAuctionQuote() async {
-    final response = await getCosmAuctionQuoteWithHttpInfo();
+  Future<GetCosmAuctionQuoteResponse?> getCosmAuctionQuote({ Future<void>? abortTrigger, }) async {
+    final response = await getCosmAuctionQuoteWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCosmAuctionQuoteResponse',) as GetCosmAuctionQuoteResponse;
     
     }
-    return Future<GetCosmAuctionQuoteResponse>.value();
+    return null;
   }
 
   /// A subject's COSM balance and the earn rate in force.
@@ -891,25 +800,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> getCosmBalanceWithHttpInfo(String subjectId,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> getCosmBalanceWithHttpInfo(String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/balance';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'subjectId', subjectId));
+      queryParams.addAll(_queryParams('', 'subjectId', subjectId));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -920,8 +823,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -932,19 +835,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<GetCosmBalanceResponse> getCosmBalance(String subjectId,) async {
-    final response = await getCosmBalanceWithHttpInfo(subjectId,);
+  Future<GetCosmBalanceResponse?> getCosmBalance(String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await getCosmBalanceWithHttpInfo(subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCosmBalanceResponse',) as GetCosmBalanceResponse;
     
     }
-    return Future<GetCosmBalanceResponse>.value();
+    return null;
   }
 
   /// What one shop-employee conversation will cost, in COSM.
@@ -956,25 +859,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [num] totalCents (required):
-  Future<Response> getCosmEmployeeFeeQuoteWithHttpInfo(num totalCents,) async {
-    // Verify required params are set.
-    if (totalCents == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: totalCents');
-    }
-
+  Future<Response> getCosmEmployeeFeeQuoteWithHttpInfo(num totalCents, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/employee/fee-quote';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'totalCents', totalCents));
+      queryParams.addAll(_queryParams('', 'totalCents', totalCents));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -985,8 +882,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -997,19 +894,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [num] totalCents (required):
-  Future<GetCosmEmployeeFeeQuoteResponse> getCosmEmployeeFeeQuote(num totalCents,) async {
-    final response = await getCosmEmployeeFeeQuoteWithHttpInfo(totalCents,);
+  Future<GetCosmEmployeeFeeQuoteResponse?> getCosmEmployeeFeeQuote(num totalCents, { Future<void>? abortTrigger, }) async {
+    final response = await getCosmEmployeeFeeQuoteWithHttpInfo(totalCents, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCosmEmployeeFeeQuoteResponse',) as GetCosmEmployeeFeeQuoteResponse;
     
     }
-    return Future<GetCosmEmployeeFeeQuoteResponse>.value();
+    return null;
   }
 
   /// Is this handle available, and what does it cost?
@@ -1021,24 +918,18 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] handle (required):
-  Future<Response> getCosmHandleWithHttpInfo(String handle,) async {
-    // Verify required params are set.
-    if (handle == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: handle');
-    }
-
+  Future<Response> getCosmHandleWithHttpInfo(String handle, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/handles/{handle}'
       .replaceAll('{handle}', handle);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1049,8 +940,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1061,19 +952,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] handle (required):
-  Future<GetCosmHandleResponse> getCosmHandle(String handle,) async {
-    final response = await getCosmHandleWithHttpInfo(handle,);
+  Future<GetCosmHandleResponse?> getCosmHandle(String handle, { Future<void>? abortTrigger, }) async {
+    final response = await getCosmHandleWithHttpInfo(handle, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCosmHandleResponse',) as GetCosmHandleResponse;
     
     }
-    return Future<GetCosmHandleResponse>.value();
+    return null;
   }
 
   /// How long a subject has held a stake continuously, in days.
@@ -1085,25 +976,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> getCosmStakeTenureWithHttpInfo(String subjectId,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> getCosmStakeTenureWithHttpInfo(String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/stake-tenure';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'subjectId', subjectId));
+      queryParams.addAll(_queryParams('', 'subjectId', subjectId));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1114,8 +999,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1126,19 +1011,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<GetCosmStakeTenureResponse> getCosmStakeTenure(String subjectId,) async {
-    final response = await getCosmStakeTenureWithHttpInfo(subjectId,);
+  Future<GetCosmStakeTenureResponse?> getCosmStakeTenure(String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await getCosmStakeTenureWithHttpInfo(subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCosmStakeTenureResponse',) as GetCosmStakeTenureResponse;
     
     }
-    return Future<GetCosmStakeTenureResponse>.value();
+    return null;
   }
 
   /// Total supply — minted, burned, circulating.
@@ -1146,18 +1031,17 @@ class COSMApi {
   /// The one question a holder of an emitted currency cannot answer for themselves. Every figure is derived from the ledger rather than a cached counter, so it cannot drift from the rows it summarises. `reconciles` is the check you can run against us: minted minus burned minus reversed must equal the sum of every balance, and the auction debit/credit pair must cancel exactly. False means a bug on our side, not stale data. Once COSM is transferable the on-chain `total_minted` emitted by `cosm-minter` is the authoritative figure and this becomes the convenient one.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getCosmSupplyWithHttpInfo() async {
+  Future<Response> getCosmSupplyWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/supply';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1168,27 +1052,27 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Total supply — minted, burned, circulating.
   ///
   /// The one question a holder of an emitted currency cannot answer for themselves. Every figure is derived from the ledger rather than a cached counter, so it cannot drift from the rows it summarises. `reconciles` is the check you can run against us: minted minus burned minus reversed must equal the sum of every balance, and the auction debit/credit pair must cancel exactly. False means a bug on our side, not stale data. Once COSM is transferable the on-chain `total_minted` emitted by `cosm-minter` is the authoritative figure and this becomes the convenient one.
-  Future<GetCosmSupplyResponse> getCosmSupply() async {
-    final response = await getCosmSupplyWithHttpInfo();
+  Future<GetCosmSupplyResponse?> getCosmSupply({ Future<void>? abortTrigger, }) async {
+    final response = await getCosmSupplyWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCosmSupplyResponse',) as GetCosmSupplyResponse;
     
     }
-    return Future<GetCosmSupplyResponse>.value();
+    return null;
   }
 
   /// Published Merkle commitments. What you can check instead of trusting us.
@@ -1202,27 +1086,24 @@ class COSMApi {
   /// * [String] kind:
   ///
   /// * [num] limit:
-  Future<Response> listCosmAttestationsWithHttpInfo({ String kind, num limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listCosmAttestationsWithHttpInfo({ String? kind, num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/attestations';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (kind != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'kind', kind));
+      queryParams.addAll(_queryParams('', 'kind', kind));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1233,8 +1114,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1247,19 +1128,19 @@ class COSMApi {
   /// * [String] kind:
   ///
   /// * [num] limit:
-  Future<ListCosmAttestationsResponse> listCosmAttestations({ String kind, num limit, }) async {
-    final response = await listCosmAttestationsWithHttpInfo( kind: kind, limit: limit, );
+  Future<ListCosmAttestationsResponse?> listCosmAttestations({ String? kind, num? limit, Future<void>? abortTrigger, }) async {
+    final response = await listCosmAttestationsWithHttpInfo(kind: kind, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCosmAttestationsResponse',) as ListCosmAttestationsResponse;
     
     }
-    return Future<ListCosmAttestationsResponse>.value();
+    return null;
   }
 
   /// Open auction listings, priced in COSM.
@@ -1271,24 +1152,21 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] cosmeticId:
-  Future<Response> listCosmAuctionWithHttpInfo({ String cosmeticId, }) async {
-    // Verify required params are set.
-
+  Future<Response> listCosmAuctionWithHttpInfo({ String? cosmeticId, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/auction';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (cosmeticId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cosmeticId', cosmeticId));
+      queryParams.addAll(_queryParams('', 'cosmeticId', cosmeticId));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1299,8 +1177,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1311,19 +1189,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] cosmeticId:
-  Future<ListCosmAuctionResponse> listCosmAuction({ String cosmeticId, }) async {
-    final response = await listCosmAuctionWithHttpInfo( cosmeticId: cosmeticId, );
+  Future<ListCosmAuctionResponse?> listCosmAuction({ String? cosmeticId, Future<void>? abortTrigger, }) async {
+    final response = await listCosmAuctionWithHttpInfo(cosmeticId: cosmeticId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCosmAuctionResponse',) as ListCosmAuctionResponse;
     
     }
-    return Future<ListCosmAuctionResponse>.value();
+    return null;
   }
 
   /// The cosmetics catalogue.
@@ -1337,27 +1215,24 @@ class COSMApi {
   /// * [String] tier:
   ///
   /// * [String] slot:
-  Future<Response> listCosmCosmeticsWithHttpInfo({ String tier, String slot, }) async {
-    // Verify required params are set.
-
+  Future<Response> listCosmCosmeticsWithHttpInfo({ String? tier, String? slot, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/cosmetics';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (tier != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tier', tier));
+      queryParams.addAll(_queryParams('', 'tier', tier));
     }
     if (slot != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'slot', slot));
+      queryParams.addAll(_queryParams('', 'slot', slot));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1368,8 +1243,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1382,19 +1257,19 @@ class COSMApi {
   /// * [String] tier:
   ///
   /// * [String] slot:
-  Future<ListCosmCosmeticsResponse> listCosmCosmetics({ String tier, String slot, }) async {
-    final response = await listCosmCosmeticsWithHttpInfo( tier: tier, slot: slot, );
+  Future<ListCosmCosmeticsResponse?> listCosmCosmetics({ String? tier, String? slot, Future<void>? abortTrigger, }) async {
+    final response = await listCosmCosmeticsWithHttpInfo(tier: tier, slot: slot, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCosmCosmeticsResponse',) as ListCosmCosmeticsResponse;
     
     }
-    return Future<ListCosmCosmeticsResponse>.value();
+    return null;
   }
 
   /// Community burn goal progress.
@@ -1402,18 +1277,17 @@ class COSMApi {
   /// Aggregate burn crossing a threshold unlocks a cosmetic for everyone who contributed — scoped to contributors, because a goal that rewarded non-participants makes contributing irrational. Only burns inside the window count; a goal counting all history would complete the moment it was created. `progressBps` is capped at 10000: the total is snapshotted on completion so a bar never reads over 100%.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCosmGoalsWithHttpInfo() async {
+  Future<Response> listCosmGoalsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/goals';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1424,27 +1298,27 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Community burn goal progress.
   ///
   /// Aggregate burn crossing a threshold unlocks a cosmetic for everyone who contributed — scoped to contributors, because a goal that rewarded non-participants makes contributing irrational. Only burns inside the window count; a goal counting all history would complete the moment it was created. `progressBps` is capped at 10000: the total is snapshotted on completion so a bar never reads over 100%.
-  Future<ListCosmGoalsResponse> listCosmGoals() async {
-    final response = await listCosmGoalsWithHttpInfo();
+  Future<ListCosmGoalsResponse?> listCosmGoals({ Future<void>? abortTrigger, }) async {
+    final response = await listCosmGoalsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCosmGoalsResponse',) as ListCosmGoalsResponse;
     
     }
-    return Future<ListCosmGoalsResponse>.value();
+    return null;
   }
 
   /// Cosmetics a subject holds.
@@ -1456,25 +1330,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> listCosmInventoryWithHttpInfo(String subjectId,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> listCosmInventoryWithHttpInfo(String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/inventory';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'subjectId', subjectId));
+      queryParams.addAll(_queryParams('', 'subjectId', subjectId));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1485,8 +1353,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1497,19 +1365,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<ListCosmInventoryResponse> listCosmInventory(String subjectId,) async {
-    final response = await listCosmInventoryWithHttpInfo(subjectId,);
+  Future<ListCosmInventoryResponse?> listCosmInventory(String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await listCosmInventoryWithHttpInfo(subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCosmInventoryResponse',) as ListCosmInventoryResponse;
     
     }
-    return Future<ListCosmInventoryResponse>.value();
+    return null;
   }
 
   /// CBX-pegged listings and why each last moved.
@@ -1521,25 +1389,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] sellerUserId (required):
-  Future<Response> listCosmPegsWithHttpInfo(String sellerUserId,) async {
-    // Verify required params are set.
-    if (sellerUserId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: sellerUserId');
-    }
-
+  Future<Response> listCosmPegsWithHttpInfo(String sellerUserId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/pegs';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sellerUserId', sellerUserId));
+      queryParams.addAll(_queryParams('', 'sellerUserId', sellerUserId));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1550,8 +1412,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1562,19 +1424,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] sellerUserId (required):
-  Future<ListCosmPegsResponse> listCosmPegs(String sellerUserId,) async {
-    final response = await listCosmPegsWithHttpInfo(sellerUserId,);
+  Future<ListCosmPegsResponse?> listCosmPegs(String sellerUserId, { Future<void>? abortTrigger, }) async {
+    final response = await listCosmPegsWithHttpInfo(sellerUserId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCosmPegsResponse',) as ListCosmPegsResponse;
     
     }
-    return Future<ListCosmPegsResponse>.value();
+    return null;
   }
 
   /// Per-epoch emission against the backstop.
@@ -1582,18 +1444,17 @@ class COSMApi {
   /// `demanded` is what activity would have earned at full rate; `emitted` is what was actually credited. Both are reported because storing only the second would make a refusal indistinguishable from a quiet rate cut. `ceilingBound` should be rare — the governor is the emission rate itself, which is a share of transaction value, so the ceiling binding means an anomaly rather than a busy week.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCosmSupplyEpochsWithHttpInfo() async {
+  Future<Response> listCosmSupplyEpochsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/supply/epochs';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1604,27 +1465,27 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Per-epoch emission against the backstop.
   ///
   /// `demanded` is what activity would have earned at full rate; `emitted` is what was actually credited. Both are reported because storing only the second would make a refusal indistinguishable from a quiet rate cut. `ceilingBound` should be rare — the governor is the emission rate itself, which is a share of transaction value, so the ceiling binding means an anomaly rather than a busy week.
-  Future<ListCosmSupplyEpochsResponse> listCosmSupplyEpochs() async {
-    final response = await listCosmSupplyEpochsWithHttpInfo();
+  Future<ListCosmSupplyEpochsResponse?> listCosmSupplyEpochs({ Future<void>? abortTrigger, }) async {
+    final response = await listCosmSupplyEpochsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCosmSupplyEpochsResponse',) as ListCosmSupplyEpochsResponse;
     
     }
-    return Future<ListCosmSupplyEpochsResponse>.value();
+    return null;
   }
 
   /// The published emission taper. Fixed years ahead.
@@ -1632,18 +1493,17 @@ class COSMApi {
   /// Indexed on CUMULATIVE MINTED, which is monotonic and which nothing anybody does can move backwards. Net circulating supply would be self-correcting against a healthy sink and would also be reflexive — burning to hold the taper back would become a strategy. A schedule nobody can game beats a clever loop. The final step is a floor, not zero: a terminating schedule is a loyalty programme with an expiry date, where the last cohort to join earns nothing.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCosmSupplyScheduleWithHttpInfo() async {
+  Future<Response> listCosmSupplyScheduleWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/supply/schedule';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1654,27 +1514,27 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The published emission taper. Fixed years ahead.
   ///
   /// Indexed on CUMULATIVE MINTED, which is monotonic and which nothing anybody does can move backwards. Net circulating supply would be self-correcting against a healthy sink and would also be reflexive — burning to hold the taper back would become a strategy. A schedule nobody can game beats a clever loop. The final step is a floor, not zero: a terminating schedule is a loyalty programme with an expiry date, where the last cohort to join earns nothing.
-  Future<ListCosmSupplyScheduleResponse> listCosmSupplySchedule() async {
-    final response = await listCosmSupplyScheduleWithHttpInfo();
+  Future<ListCosmSupplyScheduleResponse?> listCosmSupplySchedule({ Future<void>? abortTrigger, }) async {
+    final response = await listCosmSupplyScheduleWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCosmSupplyScheduleResponse',) as ListCosmSupplyScheduleResponse;
     
     }
-    return Future<ListCosmSupplyScheduleResponse>.value();
+    return null;
   }
 
   /// Which spatial cosmetic values this subject may apply.
@@ -1686,25 +1546,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> listCosmUnlocksWithHttpInfo(String subjectId,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> listCosmUnlocksWithHttpInfo(String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/unlocks';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'subjectId', subjectId));
+      queryParams.addAll(_queryParams('', 'subjectId', subjectId));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1715,8 +1569,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1727,19 +1581,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<ListCosmUnlocksResponse> listCosmUnlocks(String subjectId,) async {
-    final response = await listCosmUnlocksWithHttpInfo(subjectId,);
+  Future<ListCosmUnlocksResponse?> listCosmUnlocks(String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await listCosmUnlocksWithHttpInfo(subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCosmUnlocksResponse',) as ListCosmUnlocksResponse;
     
     }
-    return Future<ListCosmUnlocksResponse>.value();
+    return null;
   }
 
   /// Withdrawal history, and whether withdrawals are open at all.
@@ -1751,25 +1605,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> listCosmWithdrawalsWithHttpInfo(String subjectId,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> listCosmWithdrawalsWithHttpInfo(String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/withdrawals';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'subjectId', subjectId));
+      queryParams.addAll(_queryParams('', 'subjectId', subjectId));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1780,8 +1628,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1792,19 +1640,19 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<ListCosmWithdrawalsResponse> listCosmWithdrawals(String subjectId,) async {
-    final response = await listCosmWithdrawalsWithHttpInfo(subjectId,);
+  Future<ListCosmWithdrawalsResponse?> listCosmWithdrawals(String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await listCosmWithdrawalsWithHttpInfo(subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCosmWithdrawalsResponse',) as ListCosmWithdrawalsResponse;
     
     }
-    return Future<ListCosmWithdrawalsResponse>.value();
+    return null;
   }
 
   /// Set (or clear) what a cosmetic unlocks spatially.
@@ -1818,27 +1666,18 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [UpdateCosmCosmeticUnlockRequest] updateCosmCosmeticUnlockRequest (required):
-  Future<Response> updateCosmCosmeticUnlockWithHttpInfo(String id, UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateCosmCosmeticUnlockRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateCosmCosmeticUnlockRequest');
-    }
-
+  Future<Response> updateCosmCosmeticUnlockWithHttpInfo(String id, UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/cosmetics/{id}/unlock'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateCosmCosmeticUnlockRequest;
+    Object? postBody = updateCosmCosmeticUnlockRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1849,8 +1688,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1863,19 +1702,19 @@ class COSMApi {
   /// * [String] id (required):
   ///
   /// * [UpdateCosmCosmeticUnlockRequest] updateCosmCosmeticUnlockRequest (required):
-  Future<UpdateCosmCosmeticUnlockResponse> updateCosmCosmeticUnlock(String id, UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest,) async {
-    final response = await updateCosmCosmeticUnlockWithHttpInfo(id, updateCosmCosmeticUnlockRequest,);
+  Future<UpdateCosmCosmeticUnlockResponse?> updateCosmCosmeticUnlock(String id, UpdateCosmCosmeticUnlockRequest updateCosmCosmeticUnlockRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateCosmCosmeticUnlockWithHttpInfo(id, updateCosmCosmeticUnlockRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateCosmCosmeticUnlockResponse',) as UpdateCosmCosmeticUnlockResponse;
     
     }
-    return Future<UpdateCosmCosmeticUnlockResponse>.value();
+    return null;
   }
 
   /// Set or update a CBX price peg. OFF unless you turn it on.
@@ -1887,23 +1726,17 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [UpdateCosmPegRequest] updateCosmPegRequest (required):
-  Future<Response> updateCosmPegWithHttpInfo(UpdateCosmPegRequest updateCosmPegRequest,) async {
-    // Verify required params are set.
-    if (updateCosmPegRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateCosmPegRequest');
-    }
-
+  Future<Response> updateCosmPegWithHttpInfo(UpdateCosmPegRequest updateCosmPegRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cosm/pegs';
 
     // ignore: prefer_final_locals
-    Object postBody = updateCosmPegRequest;
+    Object? postBody = updateCosmPegRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1914,8 +1747,8 @@ class COSMApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1926,18 +1759,18 @@ class COSMApi {
   /// Parameters:
   ///
   /// * [UpdateCosmPegRequest] updateCosmPegRequest (required):
-  Future<UpdateCosmPegResponse> updateCosmPeg(UpdateCosmPegRequest updateCosmPegRequest,) async {
-    final response = await updateCosmPegWithHttpInfo(updateCosmPegRequest,);
+  Future<UpdateCosmPegResponse?> updateCosmPeg(UpdateCosmPegRequest updateCosmPegRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateCosmPegWithHttpInfo(updateCosmPegRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateCosmPegResponse',) as UpdateCosmPegResponse;
     
     }
-    return Future<UpdateCosmPegResponse>.value();
+    return null;
   }
 }

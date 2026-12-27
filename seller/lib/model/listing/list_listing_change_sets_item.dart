@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class ListListingChangeSetsItem {
   /// Returns a new [ListListingChangeSetsItem] instance.
   ListListingChangeSetsItem({
-    @required this.id,
-    @required this.source_,
+    required this.id,
+    required this.source_,
     this.label,
-    @required this.rowCount,
+    required this.rowCount,
     this.fields = const [],
-    @required this.actor,
-    @required this.createdAt,
+    required this.actor,
+    required this.createdAt,
     this.revertedAt,
     this.revertedByChangeSetId,
     this.revertsChangeSetId,
@@ -30,7 +30,7 @@ class ListListingChangeSetsItem {
 
   ListListingChangeSetsItemSource_Enum source_;
 
-  String label;
+  String? label;
 
   num rowCount;
 
@@ -40,89 +40,117 @@ class ListListingChangeSetsItem {
 
   String createdAt;
 
-  String revertedAt;
+  String? revertedAt;
 
   /// The change set that undid this one.
-  String revertedByChangeSetId;
+  String? revertedByChangeSetId;
 
   /// The change set this one undid (a revert's own change set).
-  String revertsChangeSetId;
+  String? revertsChangeSetId;
 
   /// A few of its listings, for the row's subtitle.
   List<ListListingChangeSetsItemSample> sample;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListListingChangeSetsItem &&
-     other.id == id &&
-     other.source_ == source_ &&
-     other.label == label &&
-     other.rowCount == rowCount &&
-     other.fields == fields &&
-     other.actor == actor &&
-     other.createdAt == createdAt &&
-     other.revertedAt == revertedAt &&
-     other.revertedByChangeSetId == revertedByChangeSetId &&
-     other.revertsChangeSetId == revertsChangeSetId &&
-     other.sample == sample;
+    other.id == id &&
+    other.source_ == source_ &&
+    other.label == label &&
+    other.rowCount == rowCount &&
+    _deepEquality.equals(other.fields, fields) &&
+    other.actor == actor &&
+    other.createdAt == createdAt &&
+    other.revertedAt == revertedAt &&
+    other.revertedByChangeSetId == revertedByChangeSetId &&
+    other.revertsChangeSetId == revertsChangeSetId &&
+    _deepEquality.equals(other.sample, sample);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (rowCount == null ? 0 : rowCount.hashCode) +
-    (fields == null ? 0 : fields.hashCode) +
-    (actor == null ? 0 : actor.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (revertedAt == null ? 0 : revertedAt.hashCode) +
-    (revertedByChangeSetId == null ? 0 : revertedByChangeSetId.hashCode) +
-    (revertsChangeSetId == null ? 0 : revertsChangeSetId.hashCode) +
-    (sample == null ? 0 : sample.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (source_.hashCode) +
+    (label == null ? 0 : label!.hashCode) +
+    (rowCount.hashCode) +
+    (fields.hashCode) +
+    (actor.hashCode) +
+    (createdAt.hashCode) +
+    (revertedAt == null ? 0 : revertedAt!.hashCode) +
+    (revertedByChangeSetId == null ? 0 : revertedByChangeSetId!.hashCode) +
+    (revertsChangeSetId == null ? 0 : revertsChangeSetId!.hashCode) +
+    (sample.hashCode);
 
   @override
   String toString() => 'ListListingChangeSetsItem[id=$id, source_=$source_, label=$label, rowCount=$rowCount, fields=$fields, actor=$actor, createdAt=$createdAt, revertedAt=$revertedAt, revertedByChangeSetId=$revertedByChangeSetId, revertsChangeSetId=$revertsChangeSetId, sample=$sample]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'source'] = source_;
-    if (label != null) {
-      json[r'label'] = label;
+      json[r'id'] = this.id;
+      json[r'source'] = this.source_;
+    if (this.label != null) {
+      json[r'label'] = this.label;
+    } else {
+      json[r'label'] = null;
     }
-      json[r'rowCount'] = rowCount;
-      json[r'fields'] = fields;
-      json[r'actor'] = actor;
-      json[r'createdAt'] = createdAt;
-    if (revertedAt != null) {
-      json[r'revertedAt'] = revertedAt;
+      json[r'rowCount'] = this.rowCount;
+      json[r'fields'] = this.fields;
+      json[r'actor'] = this.actor;
+      json[r'createdAt'] = this.createdAt;
+    if (this.revertedAt != null) {
+      json[r'revertedAt'] = this.revertedAt;
+    } else {
+      json[r'revertedAt'] = null;
     }
-    if (revertedByChangeSetId != null) {
-      json[r'revertedByChangeSetId'] = revertedByChangeSetId;
+    if (this.revertedByChangeSetId != null) {
+      json[r'revertedByChangeSetId'] = this.revertedByChangeSetId;
+    } else {
+      json[r'revertedByChangeSetId'] = null;
     }
-    if (revertsChangeSetId != null) {
-      json[r'revertsChangeSetId'] = revertsChangeSetId;
+    if (this.revertsChangeSetId != null) {
+      json[r'revertsChangeSetId'] = this.revertsChangeSetId;
+    } else {
+      json[r'revertsChangeSetId'] = null;
     }
-      json[r'sample'] = sample;
+      json[r'sample'] = this.sample;
     return json;
   }
 
   /// Returns a new [ListListingChangeSetsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListListingChangeSetsItem fromJson(dynamic value) {
+  static ListListingChangeSetsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListListingChangeSetsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListListingChangeSetsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "ListListingChangeSetsItem[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "ListListingChangeSetsItem[source]" has a null value in JSON.');
+        assert(json.containsKey(r'rowCount'), 'Required key "ListListingChangeSetsItem[rowCount]" is missing from JSON.');
+        assert(json[r'rowCount'] != null, 'Required key "ListListingChangeSetsItem[rowCount]" has a null value in JSON.');
+        assert(json.containsKey(r'fields'), 'Required key "ListListingChangeSetsItem[fields]" is missing from JSON.');
+        assert(json[r'fields'] != null, 'Required key "ListListingChangeSetsItem[fields]" has a null value in JSON.');
+        assert(json.containsKey(r'actor'), 'Required key "ListListingChangeSetsItem[actor]" is missing from JSON.');
+        assert(json[r'actor'] != null, 'Required key "ListListingChangeSetsItem[actor]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListListingChangeSetsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListListingChangeSetsItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'sample'), 'Required key "ListListingChangeSetsItem[sample]" is missing from JSON.');
+        assert(json[r'sample'] != null, 'Required key "ListListingChangeSetsItem[sample]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListListingChangeSetsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        source_: ListListingChangeSetsItemSource_Enum.fromJson(json[r'source']),
+        id: mapValueOfType<String>(json, r'id')!,
+        source_: ListListingChangeSetsItemSource_Enum.fromJson(json[r'source'])!,
         label: mapValueOfType<String>(json, r'label'),
-        rowCount: json[r'rowCount'] == null
-          ? null
-          : num.parse(json[r'rowCount'].toString()),
+        rowCount: num.parse('${json[r'rowCount']}'),
         fields: ListListingChangeSetsItemFieldsItem.listFromJson(json[r'fields']),
-        actor: KindId.fromJson(json[r'actor']),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        actor: KindId.fromJson(json[r'actor'])!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
         revertedAt: mapValueOfType<String>(json, r'revertedAt'),
         revertedByChangeSetId: mapValueOfType<String>(json, r'revertedByChangeSetId'),
         revertsChangeSetId: mapValueOfType<String>(json, r'revertsChangeSetId'),
@@ -132,84 +160,102 @@ class ListListingChangeSetsItem {
     return null;
   }
 
-  static List<ListListingChangeSetsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListListingChangeSetsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListListingChangeSetsItem>[];
+  static List<ListListingChangeSetsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListListingChangeSetsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListListingChangeSetsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListListingChangeSetsItem> mapFromJson(dynamic json) {
     final map = <String, ListListingChangeSetsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListListingChangeSetsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListListingChangeSetsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListListingChangeSetsItem-objects as value to a dart map
-  static Map<String, List<ListListingChangeSetsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListListingChangeSetsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListListingChangeSetsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListListingChangeSetsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListListingChangeSetsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'source',
+    'rowCount',
+    'fields',
+    'actor',
+    'createdAt',
+    'sample',
+  };
 }
 
 
-class ListListingChangeSetsItemSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const ListListingChangeSetsItemSource_Enum._(this.value);
+enum ListListingChangeSetsItemSource_Enum {
+  api._(r'api'),
+  workflow._(r'workflow'),
+  mcp._(r'mcp'),
+  editor._(r'editor'),
+  bulkEdit._(r'bulk_edit'),
+  grid._(r'grid'),
+  aiImprove._(r'ai_improve'),
+  repricer._(r'repricer'),
+  restore._(r'restore'),
+  revert._(r'revert'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListListingChangeSetsItemSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const api = ListListingChangeSetsItemSource_Enum._(r'api');
-  static const workflow = ListListingChangeSetsItemSource_Enum._(r'workflow');
-  static const mcp = ListListingChangeSetsItemSource_Enum._(r'mcp');
-  static const grid = ListListingChangeSetsItemSource_Enum._(r'grid');
-  static const editor = ListListingChangeSetsItemSource_Enum._(r'editor');
-  static const bulkEdit = ListListingChangeSetsItemSource_Enum._(r'bulk_edit');
-  static const aiImprove = ListListingChangeSetsItemSource_Enum._(r'ai_improve');
-  static const repricer = ListListingChangeSetsItemSource_Enum._(r'repricer');
-  static const restore = ListListingChangeSetsItemSource_Enum._(r'restore');
-  static const revert = ListListingChangeSetsItemSource_Enum._(r'revert');
+  /// Returns the instance of [ListListingChangeSetsItemSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListListingChangeSetsItemSource_Enum? fromJson(dynamic value) => ListListingChangeSetsItemSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListListingChangeSetsItemSource_Enum].
-  static const values = <ListListingChangeSetsItemSource_Enum>[
-    api,
-    workflow,
-    mcp,
-    grid,
-    editor,
-    bulkEdit,
-    aiImprove,
-    repricer,
-    restore,
-    revert,
-  ];
-
-  static ListListingChangeSetsItemSource_Enum fromJson(dynamic value) =>
-    ListListingChangeSetsItemSource_EnumTypeTransformer().decode(value);
-
-  static List<ListListingChangeSetsItemSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListListingChangeSetsItemSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListListingChangeSetsItemSource_Enum>[];
+  /// Returns a [List] containing instances of [ListListingChangeSetsItemSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListListingChangeSetsItemSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListListingChangeSetsItemSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListListingChangeSetsItemSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListListingChangeSetsItemSource_Enum] to String,
@@ -219,9 +265,10 @@ class ListListingChangeSetsItemSource_EnumTypeTransformer {
 
   const ListListingChangeSetsItemSource_EnumTypeTransformer._();
 
-  String encode(ListListingChangeSetsItemSource_Enum data) => data.value;
+  String encode(ListListingChangeSetsItemSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListListingChangeSetsItemSource_Enum.
+  /// Returns the instance of [ListListingChangeSetsItemSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -229,21 +276,24 @@ class ListListingChangeSetsItemSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListListingChangeSetsItemSource_Enum decode(dynamic data, {bool allowNull}) {
+  ListListingChangeSetsItemSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListListingChangeSetsItemSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'api': return ListListingChangeSetsItemSource_Enum.api;
         case r'workflow': return ListListingChangeSetsItemSource_Enum.workflow;
         case r'mcp': return ListListingChangeSetsItemSource_Enum.mcp;
-        case r'grid': return ListListingChangeSetsItemSource_Enum.grid;
         case r'editor': return ListListingChangeSetsItemSource_Enum.editor;
         case r'bulk_edit': return ListListingChangeSetsItemSource_Enum.bulkEdit;
+        case r'grid': return ListListingChangeSetsItemSource_Enum.grid;
         case r'ai_improve': return ListListingChangeSetsItemSource_Enum.aiImprove;
         case r'repricer': return ListListingChangeSetsItemSource_Enum.repricer;
         case r'restore': return ListListingChangeSetsItemSource_Enum.restore;
         case r'revert': return ListListingChangeSetsItemSource_Enum.revert;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -251,8 +301,8 @@ class ListListingChangeSetsItemSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListListingChangeSetsItemSource_EnumTypeTransformer] instance.
-  static ListListingChangeSetsItemSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListListingChangeSetsItemSource_EnumTypeTransformer? _instance;
 }
 
 

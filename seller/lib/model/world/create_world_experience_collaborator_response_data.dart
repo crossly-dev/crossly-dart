@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,77 +13,87 @@ part of openapi.api;
 class CreateWorldExperienceCollaboratorResponseData {
   /// Returns a new [CreateWorldExperienceCollaboratorResponseData] instance.
   CreateWorldExperienceCollaboratorResponseData({
-    @required this.userId,
+    required this.userId,
     this.handle,
     this.displayName,
     this.avatarUrl,
-    @required this.role,
-    @required this.status,
+    required this.role,
+    required this.status,
     this.invitedAt,
     this.acceptedAt,
   });
 
   String userId;
 
-  String handle;
+  String? handle;
 
-  String displayName;
+  String? displayName;
 
-  String avatarUrl;
+  String? avatarUrl;
 
   CreateWorldExperienceCollaboratorResponseDataRoleEnum role;
 
   CreateWorldExperienceCollaboratorResponseDataStatusEnum status;
 
-  String invitedAt;
+  String? invitedAt;
 
-  String acceptedAt;
+  String? acceptedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldExperienceCollaboratorResponseData &&
-     other.userId == userId &&
-     other.handle == handle &&
-     other.displayName == displayName &&
-     other.avatarUrl == avatarUrl &&
-     other.role == role &&
-     other.status == status &&
-     other.invitedAt == invitedAt &&
-     other.acceptedAt == acceptedAt;
+    other.userId == userId &&
+    other.handle == handle &&
+    other.displayName == displayName &&
+    other.avatarUrl == avatarUrl &&
+    other.role == role &&
+    other.status == status &&
+    other.invitedAt == invitedAt &&
+    other.acceptedAt == acceptedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (userId == null ? 0 : userId.hashCode) +
-    (handle == null ? 0 : handle.hashCode) +
-    (displayName == null ? 0 : displayName.hashCode) +
-    (avatarUrl == null ? 0 : avatarUrl.hashCode) +
-    (role == null ? 0 : role.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (invitedAt == null ? 0 : invitedAt.hashCode) +
-    (acceptedAt == null ? 0 : acceptedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (userId.hashCode) +
+    (handle == null ? 0 : handle!.hashCode) +
+    (displayName == null ? 0 : displayName!.hashCode) +
+    (avatarUrl == null ? 0 : avatarUrl!.hashCode) +
+    (role.hashCode) +
+    (status.hashCode) +
+    (invitedAt == null ? 0 : invitedAt!.hashCode) +
+    (acceptedAt == null ? 0 : acceptedAt!.hashCode);
 
   @override
   String toString() => 'CreateWorldExperienceCollaboratorResponseData[userId=$userId, handle=$handle, displayName=$displayName, avatarUrl=$avatarUrl, role=$role, status=$status, invitedAt=$invitedAt, acceptedAt=$acceptedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'userId'] = userId;
-    if (handle != null) {
-      json[r'handle'] = handle;
+      json[r'userId'] = this.userId;
+    if (this.handle != null) {
+      json[r'handle'] = this.handle;
+    } else {
+      json[r'handle'] = null;
     }
-    if (displayName != null) {
-      json[r'displayName'] = displayName;
+    if (this.displayName != null) {
+      json[r'displayName'] = this.displayName;
+    } else {
+      json[r'displayName'] = null;
     }
-    if (avatarUrl != null) {
-      json[r'avatarUrl'] = avatarUrl;
+    if (this.avatarUrl != null) {
+      json[r'avatarUrl'] = this.avatarUrl;
+    } else {
+      json[r'avatarUrl'] = null;
     }
-      json[r'role'] = role;
-      json[r'status'] = status;
-    if (invitedAt != null) {
-      json[r'invitedAt'] = invitedAt;
+      json[r'role'] = this.role;
+      json[r'status'] = this.status;
+    if (this.invitedAt != null) {
+      json[r'invitedAt'] = this.invitedAt;
+    } else {
+      json[r'invitedAt'] = null;
     }
-    if (acceptedAt != null) {
-      json[r'acceptedAt'] = acceptedAt;
+    if (this.acceptedAt != null) {
+      json[r'acceptedAt'] = this.acceptedAt;
+    } else {
+      json[r'acceptedAt'] = null;
     }
     return json;
   }
@@ -91,16 +101,30 @@ class CreateWorldExperienceCollaboratorResponseData {
   /// Returns a new [CreateWorldExperienceCollaboratorResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldExperienceCollaboratorResponseData fromJson(dynamic value) {
+  static CreateWorldExperienceCollaboratorResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'userId'), 'Required key "CreateWorldExperienceCollaboratorResponseData[userId]" is missing from JSON.');
+        assert(json[r'userId'] != null, 'Required key "CreateWorldExperienceCollaboratorResponseData[userId]" has a null value in JSON.');
+        assert(json.containsKey(r'role'), 'Required key "CreateWorldExperienceCollaboratorResponseData[role]" is missing from JSON.');
+        assert(json[r'role'] != null, 'Required key "CreateWorldExperienceCollaboratorResponseData[role]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "CreateWorldExperienceCollaboratorResponseData[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "CreateWorldExperienceCollaboratorResponseData[status]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldExperienceCollaboratorResponseData(
-        userId: mapValueOfType<String>(json, r'userId'),
+        userId: mapValueOfType<String>(json, r'userId')!,
         handle: mapValueOfType<String>(json, r'handle'),
         displayName: mapValueOfType<String>(json, r'displayName'),
         avatarUrl: mapValueOfType<String>(json, r'avatarUrl'),
-        role: CreateWorldExperienceCollaboratorResponseDataRoleEnum.fromJson(json[r'role']),
-        status: CreateWorldExperienceCollaboratorResponseDataStatusEnum.fromJson(json[r'status']),
+        role: CreateWorldExperienceCollaboratorResponseDataRoleEnum.fromJson(json[r'role'])!,
+        status: CreateWorldExperienceCollaboratorResponseDataStatusEnum.fromJson(json[r'status'])!,
         invitedAt: mapValueOfType<String>(json, r'invitedAt'),
         acceptedAt: mapValueOfType<String>(json, r'acceptedAt'),
       );
@@ -108,78 +132,95 @@ class CreateWorldExperienceCollaboratorResponseData {
     return null;
   }
 
-  static List<CreateWorldExperienceCollaboratorResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceCollaboratorResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceCollaboratorResponseData>[];
+  static List<CreateWorldExperienceCollaboratorResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceCollaboratorResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceCollaboratorResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldExperienceCollaboratorResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateWorldExperienceCollaboratorResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldExperienceCollaboratorResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldExperienceCollaboratorResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldExperienceCollaboratorResponseData-objects as value to a dart map
-  static Map<String, List<CreateWorldExperienceCollaboratorResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldExperienceCollaboratorResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldExperienceCollaboratorResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldExperienceCollaboratorResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldExperienceCollaboratorResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'userId',
+    'role',
+    'status',
+  };
 }
 
 
-class CreateWorldExperienceCollaboratorResponseDataRoleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldExperienceCollaboratorResponseDataRoleEnum._(this.value);
+enum CreateWorldExperienceCollaboratorResponseDataRoleEnum {
+  editor._(r'editor'),
+  owner._(r'owner'),
+  admin._(r'admin'),
+  scripter._(r'scripter'),
+  builder._(r'builder'),
+  tester._(r'tester'),
+  analyst._(r'analyst'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldExperienceCollaboratorResponseDataRoleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const owner = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'owner');
-  static const editor = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'editor');
-  static const admin = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'admin');
-  static const scripter = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'scripter');
-  static const builder = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'builder');
-  static const tester = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'tester');
-  static const analyst = CreateWorldExperienceCollaboratorResponseDataRoleEnum._(r'analyst');
+  /// Returns the instance of [CreateWorldExperienceCollaboratorResponseDataRoleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldExperienceCollaboratorResponseDataRoleEnum? fromJson(dynamic value) => CreateWorldExperienceCollaboratorResponseDataRoleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldExperienceCollaboratorResponseDataRoleEnum].
-  static const values = <CreateWorldExperienceCollaboratorResponseDataRoleEnum>[
-    owner,
-    editor,
-    admin,
-    scripter,
-    builder,
-    tester,
-    analyst,
-  ];
-
-  static CreateWorldExperienceCollaboratorResponseDataRoleEnum fromJson(dynamic value) =>
-    CreateWorldExperienceCollaboratorResponseDataRoleEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldExperienceCollaboratorResponseDataRoleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceCollaboratorResponseDataRoleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceCollaboratorResponseDataRoleEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldExperienceCollaboratorResponseDataRoleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldExperienceCollaboratorResponseDataRoleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceCollaboratorResponseDataRoleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceCollaboratorResponseDataRoleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldExperienceCollaboratorResponseDataRoleEnum] to String,
@@ -189,9 +230,10 @@ class CreateWorldExperienceCollaboratorResponseDataRoleEnumTypeTransformer {
 
   const CreateWorldExperienceCollaboratorResponseDataRoleEnumTypeTransformer._();
 
-  String encode(CreateWorldExperienceCollaboratorResponseDataRoleEnum data) => data.value;
+  String encode(CreateWorldExperienceCollaboratorResponseDataRoleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldExperienceCollaboratorResponseDataRoleEnum.
+  /// Returns the instance of [CreateWorldExperienceCollaboratorResponseDataRoleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -199,18 +241,21 @@ class CreateWorldExperienceCollaboratorResponseDataRoleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldExperienceCollaboratorResponseDataRoleEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldExperienceCollaboratorResponseDataRoleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldExperienceCollaboratorResponseDataRoleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'owner': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.owner;
+      switch (data) {
         case r'editor': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.editor;
+        case r'owner': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.owner;
         case r'admin': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.admin;
         case r'scripter': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.scripter;
         case r'builder': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.builder;
         case r'tester': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.tester;
         case r'analyst': return CreateWorldExperienceCollaboratorResponseDataRoleEnum.analyst;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -218,40 +263,47 @@ class CreateWorldExperienceCollaboratorResponseDataRoleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldExperienceCollaboratorResponseDataRoleEnumTypeTransformer] instance.
-  static CreateWorldExperienceCollaboratorResponseDataRoleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldExperienceCollaboratorResponseDataRoleEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateWorldExperienceCollaboratorResponseDataStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldExperienceCollaboratorResponseDataStatusEnum._(this.value);
+enum CreateWorldExperienceCollaboratorResponseDataStatusEnum {
+  active._(r'active'),
+  invited._(r'invited'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldExperienceCollaboratorResponseDataStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = CreateWorldExperienceCollaboratorResponseDataStatusEnum._(r'active');
-  static const invited = CreateWorldExperienceCollaboratorResponseDataStatusEnum._(r'invited');
+  /// Returns the instance of [CreateWorldExperienceCollaboratorResponseDataStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldExperienceCollaboratorResponseDataStatusEnum? fromJson(dynamic value) => CreateWorldExperienceCollaboratorResponseDataStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldExperienceCollaboratorResponseDataStatusEnum].
-  static const values = <CreateWorldExperienceCollaboratorResponseDataStatusEnum>[
-    active,
-    invited,
-  ];
-
-  static CreateWorldExperienceCollaboratorResponseDataStatusEnum fromJson(dynamic value) =>
-    CreateWorldExperienceCollaboratorResponseDataStatusEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldExperienceCollaboratorResponseDataStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceCollaboratorResponseDataStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceCollaboratorResponseDataStatusEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldExperienceCollaboratorResponseDataStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldExperienceCollaboratorResponseDataStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceCollaboratorResponseDataStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceCollaboratorResponseDataStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldExperienceCollaboratorResponseDataStatusEnum] to String,
@@ -261,9 +313,10 @@ class CreateWorldExperienceCollaboratorResponseDataStatusEnumTypeTransformer {
 
   const CreateWorldExperienceCollaboratorResponseDataStatusEnumTypeTransformer._();
 
-  String encode(CreateWorldExperienceCollaboratorResponseDataStatusEnum data) => data.value;
+  String encode(CreateWorldExperienceCollaboratorResponseDataStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldExperienceCollaboratorResponseDataStatusEnum.
+  /// Returns the instance of [CreateWorldExperienceCollaboratorResponseDataStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -271,13 +324,16 @@ class CreateWorldExperienceCollaboratorResponseDataStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldExperienceCollaboratorResponseDataStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldExperienceCollaboratorResponseDataStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldExperienceCollaboratorResponseDataStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return CreateWorldExperienceCollaboratorResponseDataStatusEnum.active;
         case r'invited': return CreateWorldExperienceCollaboratorResponseDataStatusEnum.invited;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -285,8 +341,8 @@ class CreateWorldExperienceCollaboratorResponseDataStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldExperienceCollaboratorResponseDataStatusEnumTypeTransformer] instance.
-  static CreateWorldExperienceCollaboratorResponseDataStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldExperienceCollaboratorResponseDataStatusEnumTypeTransformer? _instance;
 }
 
 

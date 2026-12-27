@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,19 +13,19 @@ part of openapi.api;
 class ListVaultMarketSupplyShipmentsItem {
   /// Returns a new [ListVaultMarketSupplyShipmentsItem] instance.
   ListVaultMarketSupplyShipmentsItem({
-    @required this.receivedUnits,
-    @required this.id,
-    @required this.method,
-    @required this.units,
+    required this.receivedUnits,
+    required this.id,
+    required this.method,
+    required this.units,
     this.labelUrl,
     this.trackingCode,
     this.carrier,
     this.labelError,
     this.dropoffCode,
     this.dropoffPartner,
-    @required this.insured,
+    required this.insured,
     this.declaredValueCents,
-    @required this.createdAt,
+    required this.createdAt,
   });
 
   num receivedUnits;
@@ -36,185 +36,240 @@ class ListVaultMarketSupplyShipmentsItem {
 
   num units;
 
-  String labelUrl;
+  String? labelUrl;
 
-  String trackingCode;
+  String? trackingCode;
 
-  String carrier;
+  String? carrier;
 
-  String labelError;
+  String? labelError;
 
-  String dropoffCode;
+  String? dropoffCode;
 
-  GetVaultMarketSupplyShipmentResponseDropoffPartner dropoffPartner;
+  GetVaultMarketSupplyShipmentResponseDropoffPartner? dropoffPartner;
 
   bool insured;
 
-  num declaredValueCents;
+  num? declaredValueCents;
 
   String createdAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketSupplyShipmentsItem &&
-     other.receivedUnits == receivedUnits &&
-     other.id == id &&
-     other.method == method &&
-     other.units == units &&
-     other.labelUrl == labelUrl &&
-     other.trackingCode == trackingCode &&
-     other.carrier == carrier &&
-     other.labelError == labelError &&
-     other.dropoffCode == dropoffCode &&
-     other.dropoffPartner == dropoffPartner &&
-     other.insured == insured &&
-     other.declaredValueCents == declaredValueCents &&
-     other.createdAt == createdAt;
+    other.receivedUnits == receivedUnits &&
+    other.id == id &&
+    other.method == method &&
+    other.units == units &&
+    other.labelUrl == labelUrl &&
+    other.trackingCode == trackingCode &&
+    other.carrier == carrier &&
+    other.labelError == labelError &&
+    other.dropoffCode == dropoffCode &&
+    other.dropoffPartner == dropoffPartner &&
+    other.insured == insured &&
+    other.declaredValueCents == declaredValueCents &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (receivedUnits == null ? 0 : receivedUnits.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (method == null ? 0 : method.hashCode) +
-    (units == null ? 0 : units.hashCode) +
-    (labelUrl == null ? 0 : labelUrl.hashCode) +
-    (trackingCode == null ? 0 : trackingCode.hashCode) +
-    (carrier == null ? 0 : carrier.hashCode) +
-    (labelError == null ? 0 : labelError.hashCode) +
-    (dropoffCode == null ? 0 : dropoffCode.hashCode) +
-    (dropoffPartner == null ? 0 : dropoffPartner.hashCode) +
-    (insured == null ? 0 : insured.hashCode) +
-    (declaredValueCents == null ? 0 : declaredValueCents.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (receivedUnits.hashCode) +
+    (id.hashCode) +
+    (method.hashCode) +
+    (units.hashCode) +
+    (labelUrl == null ? 0 : labelUrl!.hashCode) +
+    (trackingCode == null ? 0 : trackingCode!.hashCode) +
+    (carrier == null ? 0 : carrier!.hashCode) +
+    (labelError == null ? 0 : labelError!.hashCode) +
+    (dropoffCode == null ? 0 : dropoffCode!.hashCode) +
+    (dropoffPartner == null ? 0 : dropoffPartner!.hashCode) +
+    (insured.hashCode) +
+    (declaredValueCents == null ? 0 : declaredValueCents!.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'ListVaultMarketSupplyShipmentsItem[receivedUnits=$receivedUnits, id=$id, method=$method, units=$units, labelUrl=$labelUrl, trackingCode=$trackingCode, carrier=$carrier, labelError=$labelError, dropoffCode=$dropoffCode, dropoffPartner=$dropoffPartner, insured=$insured, declaredValueCents=$declaredValueCents, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'receivedUnits'] = receivedUnits;
-      json[r'id'] = id;
-      json[r'method'] = method;
-      json[r'units'] = units;
-    if (labelUrl != null) {
-      json[r'labelUrl'] = labelUrl;
+      json[r'receivedUnits'] = this.receivedUnits;
+      json[r'id'] = this.id;
+      json[r'method'] = this.method;
+      json[r'units'] = this.units;
+    if (this.labelUrl != null) {
+      json[r'labelUrl'] = this.labelUrl;
+    } else {
+      json[r'labelUrl'] = null;
     }
-    if (trackingCode != null) {
-      json[r'trackingCode'] = trackingCode;
+    if (this.trackingCode != null) {
+      json[r'trackingCode'] = this.trackingCode;
+    } else {
+      json[r'trackingCode'] = null;
     }
-    if (carrier != null) {
-      json[r'carrier'] = carrier;
+    if (this.carrier != null) {
+      json[r'carrier'] = this.carrier;
+    } else {
+      json[r'carrier'] = null;
     }
-    if (labelError != null) {
-      json[r'labelError'] = labelError;
+    if (this.labelError != null) {
+      json[r'labelError'] = this.labelError;
+    } else {
+      json[r'labelError'] = null;
     }
-    if (dropoffCode != null) {
-      json[r'dropoffCode'] = dropoffCode;
+    if (this.dropoffCode != null) {
+      json[r'dropoffCode'] = this.dropoffCode;
+    } else {
+      json[r'dropoffCode'] = null;
     }
-    if (dropoffPartner != null) {
-      json[r'dropoffPartner'] = dropoffPartner;
+    if (this.dropoffPartner != null) {
+      json[r'dropoffPartner'] = this.dropoffPartner;
+    } else {
+      json[r'dropoffPartner'] = null;
     }
-      json[r'insured'] = insured;
-    if (declaredValueCents != null) {
-      json[r'declaredValueCents'] = declaredValueCents;
+      json[r'insured'] = this.insured;
+    if (this.declaredValueCents != null) {
+      json[r'declaredValueCents'] = this.declaredValueCents;
+    } else {
+      json[r'declaredValueCents'] = null;
     }
-      json[r'createdAt'] = createdAt;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [ListVaultMarketSupplyShipmentsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketSupplyShipmentsItem fromJson(dynamic value) {
+  static ListVaultMarketSupplyShipmentsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'receivedUnits'), 'Required key "ListVaultMarketSupplyShipmentsItem[receivedUnits]" is missing from JSON.');
+        assert(json[r'receivedUnits'] != null, 'Required key "ListVaultMarketSupplyShipmentsItem[receivedUnits]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListVaultMarketSupplyShipmentsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListVaultMarketSupplyShipmentsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'method'), 'Required key "ListVaultMarketSupplyShipmentsItem[method]" is missing from JSON.');
+        assert(json[r'method'] != null, 'Required key "ListVaultMarketSupplyShipmentsItem[method]" has a null value in JSON.');
+        assert(json.containsKey(r'units'), 'Required key "ListVaultMarketSupplyShipmentsItem[units]" is missing from JSON.');
+        assert(json[r'units'] != null, 'Required key "ListVaultMarketSupplyShipmentsItem[units]" has a null value in JSON.');
+        assert(json.containsKey(r'insured'), 'Required key "ListVaultMarketSupplyShipmentsItem[insured]" is missing from JSON.');
+        assert(json[r'insured'] != null, 'Required key "ListVaultMarketSupplyShipmentsItem[insured]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListVaultMarketSupplyShipmentsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListVaultMarketSupplyShipmentsItem[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketSupplyShipmentsItem(
-        receivedUnits: json[r'receivedUnits'] == null
-          ? null
-          : num.parse(json[r'receivedUnits'].toString()),
-        id: mapValueOfType<String>(json, r'id'),
-        method: ListVaultMarketSupplyShipmentsItemMethodEnum.fromJson(json[r'method']),
-        units: json[r'units'] == null
-          ? null
-          : num.parse(json[r'units'].toString()),
+        receivedUnits: num.parse('${json[r'receivedUnits']}'),
+        id: mapValueOfType<String>(json, r'id')!,
+        method: ListVaultMarketSupplyShipmentsItemMethodEnum.fromJson(json[r'method'])!,
+        units: num.parse('${json[r'units']}'),
         labelUrl: mapValueOfType<String>(json, r'labelUrl'),
         trackingCode: mapValueOfType<String>(json, r'trackingCode'),
         carrier: mapValueOfType<String>(json, r'carrier'),
         labelError: mapValueOfType<String>(json, r'labelError'),
         dropoffCode: mapValueOfType<String>(json, r'dropoffCode'),
         dropoffPartner: GetVaultMarketSupplyShipmentResponseDropoffPartner.fromJson(json[r'dropoffPartner']),
-        insured: mapValueOfType<bool>(json, r'insured'),
+        insured: mapValueOfType<bool>(json, r'insured')!,
         declaredValueCents: json[r'declaredValueCents'] == null
-          ? null
-          : num.parse(json[r'declaredValueCents'].toString()),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+            ? null
+            : num.parse('${json[r'declaredValueCents']}'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketSupplyShipmentsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketSupplyShipmentsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketSupplyShipmentsItem>[];
+  static List<ListVaultMarketSupplyShipmentsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketSupplyShipmentsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketSupplyShipmentsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketSupplyShipmentsItem> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketSupplyShipmentsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketSupplyShipmentsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketSupplyShipmentsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketSupplyShipmentsItem-objects as value to a dart map
-  static Map<String, List<ListVaultMarketSupplyShipmentsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketSupplyShipmentsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketSupplyShipmentsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketSupplyShipmentsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketSupplyShipmentsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'receivedUnits',
+    'id',
+    'method',
+    'units',
+    'insured',
+    'createdAt',
+  };
 }
 
 
-class ListVaultMarketSupplyShipmentsItemMethodEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketSupplyShipmentsItemMethodEnum._(this.value);
+enum ListVaultMarketSupplyShipmentsItemMethodEnum {
+  label._(r'label'),
+  dropoff._(r'dropoff'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketSupplyShipmentsItemMethodEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const label = ListVaultMarketSupplyShipmentsItemMethodEnum._(r'label');
-  static const dropoff = ListVaultMarketSupplyShipmentsItemMethodEnum._(r'dropoff');
+  /// Returns the instance of [ListVaultMarketSupplyShipmentsItemMethodEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketSupplyShipmentsItemMethodEnum? fromJson(dynamic value) => ListVaultMarketSupplyShipmentsItemMethodEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketSupplyShipmentsItemMethodEnum].
-  static const values = <ListVaultMarketSupplyShipmentsItemMethodEnum>[
-    label,
-    dropoff,
-  ];
-
-  static ListVaultMarketSupplyShipmentsItemMethodEnum fromJson(dynamic value) =>
-    ListVaultMarketSupplyShipmentsItemMethodEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketSupplyShipmentsItemMethodEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketSupplyShipmentsItemMethodEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketSupplyShipmentsItemMethodEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketSupplyShipmentsItemMethodEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketSupplyShipmentsItemMethodEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketSupplyShipmentsItemMethodEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketSupplyShipmentsItemMethodEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketSupplyShipmentsItemMethodEnum] to String,
@@ -224,9 +279,10 @@ class ListVaultMarketSupplyShipmentsItemMethodEnumTypeTransformer {
 
   const ListVaultMarketSupplyShipmentsItemMethodEnumTypeTransformer._();
 
-  String encode(ListVaultMarketSupplyShipmentsItemMethodEnum data) => data.value;
+  String encode(ListVaultMarketSupplyShipmentsItemMethodEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketSupplyShipmentsItemMethodEnum.
+  /// Returns the instance of [ListVaultMarketSupplyShipmentsItemMethodEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -234,13 +290,16 @@ class ListVaultMarketSupplyShipmentsItemMethodEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketSupplyShipmentsItemMethodEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketSupplyShipmentsItemMethodEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketSupplyShipmentsItemMethodEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'label': return ListVaultMarketSupplyShipmentsItemMethodEnum.label;
         case r'dropoff': return ListVaultMarketSupplyShipmentsItemMethodEnum.dropoff;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -248,8 +307,8 @@ class ListVaultMarketSupplyShipmentsItemMethodEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketSupplyShipmentsItemMethodEnumTypeTransformer] instance.
-  static ListVaultMarketSupplyShipmentsItemMethodEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketSupplyShipmentsItemMethodEnumTypeTransformer? _instance;
 }
 
 

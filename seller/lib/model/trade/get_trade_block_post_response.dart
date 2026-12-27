@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,65 +20,90 @@ class GetTradeBlockPostResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetTradeBlockPostResponse &&
-     other.posts == posts;
+    _deepEquality.equals(other.posts, posts);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (posts == null ? 0 : posts.hashCode);
+    // ignore: unnecessary_parenthesis
+    (posts.hashCode);
 
   @override
   String toString() => 'GetTradeBlockPostResponse[posts=$posts]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'posts'] = posts;
+      json[r'posts'] = this.posts;
     return json;
   }
 
   /// Returns a new [GetTradeBlockPostResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetTradeBlockPostResponse fromJson(dynamic value) {
+  static GetTradeBlockPostResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'posts'), 'Required key "GetTradeBlockPostResponse[posts]" is missing from JSON.');
+        assert(json[r'posts'] != null, 'Required key "GetTradeBlockPostResponse[posts]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetTradeBlockPostResponse(
-        posts: json[r'posts'] is List ? (json[r'posts'] as List).cast<Object>() : const [],
+        posts: json[r'posts'] is Iterable
+            ? (json[r'posts'] as Iterable).cast<Object>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<GetTradeBlockPostResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetTradeBlockPostResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetTradeBlockPostResponse>[];
+  static List<GetTradeBlockPostResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetTradeBlockPostResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetTradeBlockPostResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetTradeBlockPostResponse> mapFromJson(dynamic json) {
     final map = <String, GetTradeBlockPostResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetTradeBlockPostResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetTradeBlockPostResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetTradeBlockPostResponse-objects as value to a dart map
-  static Map<String, List<GetTradeBlockPostResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetTradeBlockPostResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetTradeBlockPostResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetTradeBlockPostResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetTradeBlockPostResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'posts',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetWorldSearchResponseDataSuggestion {
   /// Returns a new [GetWorldSearchResponseDataSuggestion] instance.
   GetWorldSearchResponseDataSuggestion({
-    @required this.chart,
-    @required this.label,
-    @required this.blurb,
+    required this.chart,
+    required this.label,
+    required this.blurb,
     this.genre,
-    @required this.generatedAt,
+    required this.generatedAt,
     this.entries = const [],
   });
 
@@ -27,7 +27,7 @@ class GetWorldSearchResponseDataSuggestion {
 
   String blurb;
 
-  GetWorldSearchResponseDataSuggestionGenreEnum genre;
+  GetWorldSearchResponseDataSuggestionGenreEnum? genre;
 
   String generatedAt;
 
@@ -35,127 +35,167 @@ class GetWorldSearchResponseDataSuggestion {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldSearchResponseDataSuggestion &&
-     other.chart == chart &&
-     other.label == label &&
-     other.blurb == blurb &&
-     other.genre == genre &&
-     other.generatedAt == generatedAt &&
-     other.entries == entries;
+    other.chart == chart &&
+    other.label == label &&
+    other.blurb == blurb &&
+    other.genre == genre &&
+    other.generatedAt == generatedAt &&
+    _deepEquality.equals(other.entries, entries);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (chart == null ? 0 : chart.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (blurb == null ? 0 : blurb.hashCode) +
-    (genre == null ? 0 : genre.hashCode) +
-    (generatedAt == null ? 0 : generatedAt.hashCode) +
-    (entries == null ? 0 : entries.hashCode);
+    // ignore: unnecessary_parenthesis
+    (chart.hashCode) +
+    (label.hashCode) +
+    (blurb.hashCode) +
+    (genre == null ? 0 : genre!.hashCode) +
+    (generatedAt.hashCode) +
+    (entries.hashCode);
 
   @override
   String toString() => 'GetWorldSearchResponseDataSuggestion[chart=$chart, label=$label, blurb=$blurb, genre=$genre, generatedAt=$generatedAt, entries=$entries]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'chart'] = chart;
-      json[r'label'] = label;
-      json[r'blurb'] = blurb;
-    if (genre != null) {
-      json[r'genre'] = genre;
+      json[r'chart'] = this.chart;
+      json[r'label'] = this.label;
+      json[r'blurb'] = this.blurb;
+    if (this.genre != null) {
+      json[r'genre'] = this.genre;
+    } else {
+      json[r'genre'] = null;
     }
-      json[r'generatedAt'] = generatedAt;
-      json[r'entries'] = entries;
+      json[r'generatedAt'] = this.generatedAt;
+      json[r'entries'] = this.entries;
     return json;
   }
 
   /// Returns a new [GetWorldSearchResponseDataSuggestion] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldSearchResponseDataSuggestion fromJson(dynamic value) {
+  static GetWorldSearchResponseDataSuggestion? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'chart'), 'Required key "GetWorldSearchResponseDataSuggestion[chart]" is missing from JSON.');
+        assert(json[r'chart'] != null, 'Required key "GetWorldSearchResponseDataSuggestion[chart]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "GetWorldSearchResponseDataSuggestion[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "GetWorldSearchResponseDataSuggestion[label]" has a null value in JSON.');
+        assert(json.containsKey(r'blurb'), 'Required key "GetWorldSearchResponseDataSuggestion[blurb]" is missing from JSON.');
+        assert(json[r'blurb'] != null, 'Required key "GetWorldSearchResponseDataSuggestion[blurb]" has a null value in JSON.');
+        assert(json.containsKey(r'generatedAt'), 'Required key "GetWorldSearchResponseDataSuggestion[generatedAt]" is missing from JSON.');
+        assert(json[r'generatedAt'] != null, 'Required key "GetWorldSearchResponseDataSuggestion[generatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'entries'), 'Required key "GetWorldSearchResponseDataSuggestion[entries]" is missing from JSON.');
+        assert(json[r'entries'] != null, 'Required key "GetWorldSearchResponseDataSuggestion[entries]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldSearchResponseDataSuggestion(
-        chart: GetWorldSearchResponseDataSuggestionChartEnum.fromJson(json[r'chart']),
-        label: mapValueOfType<String>(json, r'label'),
-        blurb: mapValueOfType<String>(json, r'blurb'),
+        chart: GetWorldSearchResponseDataSuggestionChartEnum.fromJson(json[r'chart'])!,
+        label: mapValueOfType<String>(json, r'label')!,
+        blurb: mapValueOfType<String>(json, r'blurb')!,
         genre: GetWorldSearchResponseDataSuggestionGenreEnum.fromJson(json[r'genre']),
-        generatedAt: mapValueOfType<String>(json, r'generatedAt'),
+        generatedAt: mapValueOfType<String>(json, r'generatedAt')!,
         entries: GetWorldSearchResponseDataSuggestionEntries.listFromJson(json[r'entries']),
       );
     }
     return null;
   }
 
-  static List<GetWorldSearchResponseDataSuggestion> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldSearchResponseDataSuggestion.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldSearchResponseDataSuggestion>[];
+  static List<GetWorldSearchResponseDataSuggestion> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldSearchResponseDataSuggestion>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldSearchResponseDataSuggestion.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldSearchResponseDataSuggestion> mapFromJson(dynamic json) {
     final map = <String, GetWorldSearchResponseDataSuggestion>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldSearchResponseDataSuggestion.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldSearchResponseDataSuggestion.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldSearchResponseDataSuggestion-objects as value to a dart map
-  static Map<String, List<GetWorldSearchResponseDataSuggestion>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldSearchResponseDataSuggestion>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldSearchResponseDataSuggestion>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldSearchResponseDataSuggestion.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldSearchResponseDataSuggestion.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'chart',
+    'label',
+    'blurb',
+    'generatedAt',
+    'entries',
+  };
 }
 
 
-class GetWorldSearchResponseDataSuggestionChartEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldSearchResponseDataSuggestionChartEnum._(this.value);
+enum GetWorldSearchResponseDataSuggestionChartEnum {
+  friends._(r'friends'),
+  topPlaying._(r'top-playing'),
+  trending._(r'trending'),
+  newRising._(r'new-rising'),
+  topRated._(r'top-rated'),
+  mostFavorited._(r'most-favorited'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldSearchResponseDataSuggestionChartEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const friends = GetWorldSearchResponseDataSuggestionChartEnum._(r'friends');
-  static const topPlaying = GetWorldSearchResponseDataSuggestionChartEnum._(r'top-playing');
-  static const trending = GetWorldSearchResponseDataSuggestionChartEnum._(r'trending');
-  static const newRising = GetWorldSearchResponseDataSuggestionChartEnum._(r'new-rising');
-  static const topRated = GetWorldSearchResponseDataSuggestionChartEnum._(r'top-rated');
-  static const mostFavorited = GetWorldSearchResponseDataSuggestionChartEnum._(r'most-favorited');
+  /// Returns the instance of [GetWorldSearchResponseDataSuggestionChartEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldSearchResponseDataSuggestionChartEnum? fromJson(dynamic value) => GetWorldSearchResponseDataSuggestionChartEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldSearchResponseDataSuggestionChartEnum].
-  static const values = <GetWorldSearchResponseDataSuggestionChartEnum>[
-    friends,
-    topPlaying,
-    trending,
-    newRising,
-    topRated,
-    mostFavorited,
-  ];
-
-  static GetWorldSearchResponseDataSuggestionChartEnum fromJson(dynamic value) =>
-    GetWorldSearchResponseDataSuggestionChartEnumTypeTransformer().decode(value);
-
-  static List<GetWorldSearchResponseDataSuggestionChartEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldSearchResponseDataSuggestionChartEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldSearchResponseDataSuggestionChartEnum>[];
+  /// Returns a [List] containing instances of [GetWorldSearchResponseDataSuggestionChartEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldSearchResponseDataSuggestionChartEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldSearchResponseDataSuggestionChartEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldSearchResponseDataSuggestionChartEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldSearchResponseDataSuggestionChartEnum] to String,
@@ -165,9 +205,10 @@ class GetWorldSearchResponseDataSuggestionChartEnumTypeTransformer {
 
   const GetWorldSearchResponseDataSuggestionChartEnumTypeTransformer._();
 
-  String encode(GetWorldSearchResponseDataSuggestionChartEnum data) => data.value;
+  String encode(GetWorldSearchResponseDataSuggestionChartEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldSearchResponseDataSuggestionChartEnum.
+  /// Returns the instance of [GetWorldSearchResponseDataSuggestionChartEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -175,9 +216,12 @@ class GetWorldSearchResponseDataSuggestionChartEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldSearchResponseDataSuggestionChartEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldSearchResponseDataSuggestionChartEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldSearchResponseDataSuggestionChartEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'friends': return GetWorldSearchResponseDataSuggestionChartEnum.friends;
         case r'top-playing': return GetWorldSearchResponseDataSuggestionChartEnum.topPlaying;
         case r'trending': return GetWorldSearchResponseDataSuggestionChartEnum.trending;
@@ -185,7 +229,7 @@ class GetWorldSearchResponseDataSuggestionChartEnumTypeTransformer {
         case r'top-rated': return GetWorldSearchResponseDataSuggestionChartEnum.topRated;
         case r'most-favorited': return GetWorldSearchResponseDataSuggestionChartEnum.mostFavorited;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -193,60 +237,57 @@ class GetWorldSearchResponseDataSuggestionChartEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldSearchResponseDataSuggestionChartEnumTypeTransformer] instance.
-  static GetWorldSearchResponseDataSuggestionChartEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldSearchResponseDataSuggestionChartEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldSearchResponseDataSuggestionGenreEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldSearchResponseDataSuggestionGenreEnum._(this.value);
+enum GetWorldSearchResponseDataSuggestionGenreEnum {
+  shopping._(r'shopping'),
+  other._(r'other'),
+  social._(r'social'),
+  strategy._(r'strategy'),
+  hangout._(r'hangout'),
+  simulation._(r'simulation'),
+  obby._(r'obby'),
+  adventure._(r'adventure'),
+  roleplay._(r'roleplay'),
+  sports._(r'sports'),
+  arcade._(r'arcade'),
+  cardGames._(r'card_games'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldSearchResponseDataSuggestionGenreEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const shopping = GetWorldSearchResponseDataSuggestionGenreEnum._(r'shopping');
-  static const other = GetWorldSearchResponseDataSuggestionGenreEnum._(r'other');
-  static const social = GetWorldSearchResponseDataSuggestionGenreEnum._(r'social');
-  static const strategy = GetWorldSearchResponseDataSuggestionGenreEnum._(r'strategy');
-  static const hangout = GetWorldSearchResponseDataSuggestionGenreEnum._(r'hangout');
-  static const simulation = GetWorldSearchResponseDataSuggestionGenreEnum._(r'simulation');
-  static const obby = GetWorldSearchResponseDataSuggestionGenreEnum._(r'obby');
-  static const adventure = GetWorldSearchResponseDataSuggestionGenreEnum._(r'adventure');
-  static const roleplay = GetWorldSearchResponseDataSuggestionGenreEnum._(r'roleplay');
-  static const sports = GetWorldSearchResponseDataSuggestionGenreEnum._(r'sports');
-  static const arcade = GetWorldSearchResponseDataSuggestionGenreEnum._(r'arcade');
-  static const cardGames = GetWorldSearchResponseDataSuggestionGenreEnum._(r'card_games');
+  /// Returns the instance of [GetWorldSearchResponseDataSuggestionGenreEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldSearchResponseDataSuggestionGenreEnum? fromJson(dynamic value) => GetWorldSearchResponseDataSuggestionGenreEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldSearchResponseDataSuggestionGenreEnum].
-  static const values = <GetWorldSearchResponseDataSuggestionGenreEnum>[
-    shopping,
-    other,
-    social,
-    strategy,
-    hangout,
-    simulation,
-    obby,
-    adventure,
-    roleplay,
-    sports,
-    arcade,
-    cardGames,
-  ];
-
-  static GetWorldSearchResponseDataSuggestionGenreEnum fromJson(dynamic value) =>
-    GetWorldSearchResponseDataSuggestionGenreEnumTypeTransformer().decode(value);
-
-  static List<GetWorldSearchResponseDataSuggestionGenreEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldSearchResponseDataSuggestionGenreEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldSearchResponseDataSuggestionGenreEnum>[];
+  /// Returns a [List] containing instances of [GetWorldSearchResponseDataSuggestionGenreEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldSearchResponseDataSuggestionGenreEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldSearchResponseDataSuggestionGenreEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldSearchResponseDataSuggestionGenreEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldSearchResponseDataSuggestionGenreEnum] to String,
@@ -256,9 +297,10 @@ class GetWorldSearchResponseDataSuggestionGenreEnumTypeTransformer {
 
   const GetWorldSearchResponseDataSuggestionGenreEnumTypeTransformer._();
 
-  String encode(GetWorldSearchResponseDataSuggestionGenreEnum data) => data.value;
+  String encode(GetWorldSearchResponseDataSuggestionGenreEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldSearchResponseDataSuggestionGenreEnum.
+  /// Returns the instance of [GetWorldSearchResponseDataSuggestionGenreEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -266,9 +308,12 @@ class GetWorldSearchResponseDataSuggestionGenreEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldSearchResponseDataSuggestionGenreEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldSearchResponseDataSuggestionGenreEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldSearchResponseDataSuggestionGenreEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'shopping': return GetWorldSearchResponseDataSuggestionGenreEnum.shopping;
         case r'other': return GetWorldSearchResponseDataSuggestionGenreEnum.other;
         case r'social': return GetWorldSearchResponseDataSuggestionGenreEnum.social;
@@ -282,7 +327,7 @@ class GetWorldSearchResponseDataSuggestionGenreEnumTypeTransformer {
         case r'arcade': return GetWorldSearchResponseDataSuggestionGenreEnum.arcade;
         case r'card_games': return GetWorldSearchResponseDataSuggestionGenreEnum.cardGames;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -290,8 +335,8 @@ class GetWorldSearchResponseDataSuggestionGenreEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldSearchResponseDataSuggestionGenreEnumTypeTransformer] instance.
-  static GetWorldSearchResponseDataSuggestionGenreEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldSearchResponseDataSuggestionGenreEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,38 +11,43 @@
 part of openapi.api;
 
 
-class CreateListingWordRuleResponseDataFieldsItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingWordRuleResponseDataFieldsItem._(this.value);
+enum CreateListingWordRuleResponseDataFieldsItem {
+  tags._(r'tags'),
+  description._(r'description'),
+  brand._(r'brand'),
+  title._(r'title'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingWordRuleResponseDataFieldsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const brand = CreateListingWordRuleResponseDataFieldsItem._(r'brand');
-  static const description = CreateListingWordRuleResponseDataFieldsItem._(r'description');
-  static const tags = CreateListingWordRuleResponseDataFieldsItem._(r'tags');
-  static const title = CreateListingWordRuleResponseDataFieldsItem._(r'title');
+  /// Returns the instance of [CreateListingWordRuleResponseDataFieldsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingWordRuleResponseDataFieldsItem? fromJson(dynamic value) => CreateListingWordRuleResponseDataFieldsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingWordRuleResponseDataFieldsItem].
-  static const values = <CreateListingWordRuleResponseDataFieldsItem>[
-    brand,
-    description,
-    tags,
-    title,
-  ];
-
-  static CreateListingWordRuleResponseDataFieldsItem fromJson(dynamic value) =>
-    CreateListingWordRuleResponseDataFieldsItemTypeTransformer().decode(value);
-
-  static List<CreateListingWordRuleResponseDataFieldsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingWordRuleResponseDataFieldsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingWordRuleResponseDataFieldsItem>[];
+  /// Returns a [List] containing instances of [CreateListingWordRuleResponseDataFieldsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingWordRuleResponseDataFieldsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingWordRuleResponseDataFieldsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingWordRuleResponseDataFieldsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingWordRuleResponseDataFieldsItem] to String,
@@ -52,9 +57,11 @@ class CreateListingWordRuleResponseDataFieldsItemTypeTransformer {
 
   const CreateListingWordRuleResponseDataFieldsItemTypeTransformer._();
 
-  String encode(CreateListingWordRuleResponseDataFieldsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateListingWordRuleResponseDataFieldsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingWordRuleResponseDataFieldsItem.
+  /// Returns the instance of [CreateListingWordRuleResponseDataFieldsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -62,15 +69,18 @@ class CreateListingWordRuleResponseDataFieldsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingWordRuleResponseDataFieldsItem decode(dynamic data, {bool allowNull}) {
+  CreateListingWordRuleResponseDataFieldsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingWordRuleResponseDataFieldsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'brand': return CreateListingWordRuleResponseDataFieldsItem.brand;
-        case r'description': return CreateListingWordRuleResponseDataFieldsItem.description;
+      switch (data) {
         case r'tags': return CreateListingWordRuleResponseDataFieldsItem.tags;
+        case r'description': return CreateListingWordRuleResponseDataFieldsItem.description;
+        case r'brand': return CreateListingWordRuleResponseDataFieldsItem.brand;
         case r'title': return CreateListingWordRuleResponseDataFieldsItem.title;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -78,7 +88,7 @@ class CreateListingWordRuleResponseDataFieldsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateListingWordRuleResponseDataFieldsItemTypeTransformer] instance.
-  static CreateListingWordRuleResponseDataFieldsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingWordRuleResponseDataFieldsItemTypeTransformer? _instance;
 }
 

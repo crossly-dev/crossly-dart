@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,103 +13,166 @@ part of openapi.api;
 class UpdateShowroomRequestRoomLook {
   /// Returns a new [UpdateShowroomRequestRoomLook] instance.
   UpdateShowroomRequestRoomLook({
-    this.theme,
-    this.wall,
-    this.floor,
-    this.coveColour,
-    this.coveIntensity,
-    this.shopfront,
-    this.shopfrontColour,
-    this.facade,
-    this.signStyle,
-    this.signFont,
-    this.windowMood,
+    required this.theme,
+    required this.wall,
+    required this.floor,
+    required this.coveColour,
+    required this.coveIntensity,
+    required this.shopfront,
+    required this.shopfrontColour,
+    required this.facade,
+    required this.signStyle,
+    required this.signFont,
+    required this.windowMood,
   });
 
-  UpdateShowroomRequestRoomLookThemeEnum theme;
+  UpdateShowroomRequestRoomLookThemeEnum? theme;
 
-  UpdateShowroomRequestRoomLookWallEnum wall;
+  UpdateShowroomRequestRoomLookWallEnum? wall;
 
-  UpdateShowroomRequestRoomLookFloorEnum floor;
+  UpdateShowroomRequestRoomLookFloorEnum? floor;
 
-  String coveColour;
+  String? coveColour;
 
-  num coveIntensity;
+  num? coveIntensity;
 
-  String shopfront;
+  String? shopfront;
 
-  String shopfrontColour;
+  String? shopfrontColour;
 
-  String facade;
+  String? facade;
 
-  String signStyle;
+  String? signStyle;
 
-  String signFont;
+  String? signFont;
 
-  UpdateShowroomRequestRoomLookWindowMoodEnum windowMood;
+  UpdateShowroomRequestRoomLookWindowMoodEnum? windowMood;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateShowroomRequestRoomLook &&
-     other.theme == theme &&
-     other.wall == wall &&
-     other.floor == floor &&
-     other.coveColour == coveColour &&
-     other.coveIntensity == coveIntensity &&
-     other.shopfront == shopfront &&
-     other.shopfrontColour == shopfrontColour &&
-     other.facade == facade &&
-     other.signStyle == signStyle &&
-     other.signFont == signFont &&
-     other.windowMood == windowMood;
+    other.theme == theme &&
+    other.wall == wall &&
+    other.floor == floor &&
+    other.coveColour == coveColour &&
+    other.coveIntensity == coveIntensity &&
+    other.shopfront == shopfront &&
+    other.shopfrontColour == shopfrontColour &&
+    other.facade == facade &&
+    other.signStyle == signStyle &&
+    other.signFont == signFont &&
+    other.windowMood == windowMood;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (theme == null ? 0 : theme.hashCode) +
-    (wall == null ? 0 : wall.hashCode) +
-    (floor == null ? 0 : floor.hashCode) +
-    (coveColour == null ? 0 : coveColour.hashCode) +
-    (coveIntensity == null ? 0 : coveIntensity.hashCode) +
-    (shopfront == null ? 0 : shopfront.hashCode) +
-    (shopfrontColour == null ? 0 : shopfrontColour.hashCode) +
-    (facade == null ? 0 : facade.hashCode) +
-    (signStyle == null ? 0 : signStyle.hashCode) +
-    (signFont == null ? 0 : signFont.hashCode) +
-    (windowMood == null ? 0 : windowMood.hashCode);
+    // ignore: unnecessary_parenthesis
+    (theme == null ? 0 : theme!.hashCode) +
+    (wall == null ? 0 : wall!.hashCode) +
+    (floor == null ? 0 : floor!.hashCode) +
+    (coveColour == null ? 0 : coveColour!.hashCode) +
+    (coveIntensity == null ? 0 : coveIntensity!.hashCode) +
+    (shopfront == null ? 0 : shopfront!.hashCode) +
+    (shopfrontColour == null ? 0 : shopfrontColour!.hashCode) +
+    (facade == null ? 0 : facade!.hashCode) +
+    (signStyle == null ? 0 : signStyle!.hashCode) +
+    (signFont == null ? 0 : signFont!.hashCode) +
+    (windowMood == null ? 0 : windowMood!.hashCode);
 
   @override
   String toString() => 'UpdateShowroomRequestRoomLook[theme=$theme, wall=$wall, floor=$floor, coveColour=$coveColour, coveIntensity=$coveIntensity, shopfront=$shopfront, shopfrontColour=$shopfrontColour, facade=$facade, signStyle=$signStyle, signFont=$signFont, windowMood=$windowMood]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'theme'] = theme == null ? null : theme;
-      json[r'wall'] = wall == null ? null : wall;
-      json[r'floor'] = floor == null ? null : floor;
-      json[r'coveColour'] = coveColour == null ? null : coveColour;
-      json[r'coveIntensity'] = coveIntensity == null ? null : coveIntensity;
-      json[r'shopfront'] = shopfront == null ? null : shopfront;
-      json[r'shopfrontColour'] = shopfrontColour == null ? null : shopfrontColour;
-      json[r'facade'] = facade == null ? null : facade;
-      json[r'signStyle'] = signStyle == null ? null : signStyle;
-      json[r'signFont'] = signFont == null ? null : signFont;
-      json[r'windowMood'] = windowMood == null ? null : windowMood;
+    if (this.theme != null) {
+      json[r'theme'] = this.theme;
+    } else {
+      json[r'theme'] = null;
+    }
+    if (this.wall != null) {
+      json[r'wall'] = this.wall;
+    } else {
+      json[r'wall'] = null;
+    }
+    if (this.floor != null) {
+      json[r'floor'] = this.floor;
+    } else {
+      json[r'floor'] = null;
+    }
+    if (this.coveColour != null) {
+      json[r'coveColour'] = this.coveColour;
+    } else {
+      json[r'coveColour'] = null;
+    }
+    if (this.coveIntensity != null) {
+      json[r'coveIntensity'] = this.coveIntensity;
+    } else {
+      json[r'coveIntensity'] = null;
+    }
+    if (this.shopfront != null) {
+      json[r'shopfront'] = this.shopfront;
+    } else {
+      json[r'shopfront'] = null;
+    }
+    if (this.shopfrontColour != null) {
+      json[r'shopfrontColour'] = this.shopfrontColour;
+    } else {
+      json[r'shopfrontColour'] = null;
+    }
+    if (this.facade != null) {
+      json[r'facade'] = this.facade;
+    } else {
+      json[r'facade'] = null;
+    }
+    if (this.signStyle != null) {
+      json[r'signStyle'] = this.signStyle;
+    } else {
+      json[r'signStyle'] = null;
+    }
+    if (this.signFont != null) {
+      json[r'signFont'] = this.signFont;
+    } else {
+      json[r'signFont'] = null;
+    }
+    if (this.windowMood != null) {
+      json[r'windowMood'] = this.windowMood;
+    } else {
+      json[r'windowMood'] = null;
+    }
     return json;
   }
 
   /// Returns a new [UpdateShowroomRequestRoomLook] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateShowroomRequestRoomLook fromJson(dynamic value) {
+  static UpdateShowroomRequestRoomLook? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'theme'), 'Required key "UpdateShowroomRequestRoomLook[theme]" is missing from JSON.');
+        assert(json.containsKey(r'wall'), 'Required key "UpdateShowroomRequestRoomLook[wall]" is missing from JSON.');
+        assert(json.containsKey(r'floor'), 'Required key "UpdateShowroomRequestRoomLook[floor]" is missing from JSON.');
+        assert(json.containsKey(r'coveColour'), 'Required key "UpdateShowroomRequestRoomLook[coveColour]" is missing from JSON.');
+        assert(json.containsKey(r'coveIntensity'), 'Required key "UpdateShowroomRequestRoomLook[coveIntensity]" is missing from JSON.');
+        assert(json.containsKey(r'shopfront'), 'Required key "UpdateShowroomRequestRoomLook[shopfront]" is missing from JSON.');
+        assert(json.containsKey(r'shopfrontColour'), 'Required key "UpdateShowroomRequestRoomLook[shopfrontColour]" is missing from JSON.');
+        assert(json.containsKey(r'facade'), 'Required key "UpdateShowroomRequestRoomLook[facade]" is missing from JSON.');
+        assert(json.containsKey(r'signStyle'), 'Required key "UpdateShowroomRequestRoomLook[signStyle]" is missing from JSON.');
+        assert(json.containsKey(r'signFont'), 'Required key "UpdateShowroomRequestRoomLook[signFont]" is missing from JSON.');
+        assert(json.containsKey(r'windowMood'), 'Required key "UpdateShowroomRequestRoomLook[windowMood]" is missing from JSON.');
+        return true;
+      }());
+
       return UpdateShowroomRequestRoomLook(
         theme: UpdateShowroomRequestRoomLookThemeEnum.fromJson(json[r'theme']),
         wall: UpdateShowroomRequestRoomLookWallEnum.fromJson(json[r'wall']),
         floor: UpdateShowroomRequestRoomLookFloorEnum.fromJson(json[r'floor']),
         coveColour: mapValueOfType<String>(json, r'coveColour'),
         coveIntensity: json[r'coveIntensity'] == null
-          ? null
-          : num.parse(json[r'coveIntensity'].toString()),
+            ? null
+            : num.parse('${json[r'coveIntensity']}'),
         shopfront: mapValueOfType<String>(json, r'shopfront'),
         shopfrontColour: mapValueOfType<String>(json, r'shopfrontColour'),
         facade: mapValueOfType<String>(json, r'facade'),
@@ -121,76 +184,102 @@ class UpdateShowroomRequestRoomLook {
     return null;
   }
 
-  static List<UpdateShowroomRequestRoomLook> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroomRequestRoomLook.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroomRequestRoomLook>[];
+  static List<UpdateShowroomRequestRoomLook> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroomRequestRoomLook>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroomRequestRoomLook.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateShowroomRequestRoomLook> mapFromJson(dynamic json) {
     final map = <String, UpdateShowroomRequestRoomLook>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateShowroomRequestRoomLook.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateShowroomRequestRoomLook.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateShowroomRequestRoomLook-objects as value to a dart map
-  static Map<String, List<UpdateShowroomRequestRoomLook>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateShowroomRequestRoomLook>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateShowroomRequestRoomLook>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateShowroomRequestRoomLook.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateShowroomRequestRoomLook.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'theme',
+    'wall',
+    'floor',
+    'coveColour',
+    'coveIntensity',
+    'shopfront',
+    'shopfrontColour',
+    'facade',
+    'signStyle',
+    'signFont',
+    'windowMood',
+  };
 }
 
 
-class UpdateShowroomRequestRoomLookThemeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroomRequestRoomLookThemeEnum._(this.value);
+enum UpdateShowroomRequestRoomLookThemeEnum {
+  studio._(r'studio'),
+  noir._(r'noir'),
+  daylight._(r'daylight'),
+  vitrine._(r'vitrine'),
+  street._(r'street'),
+  storybook._(r'storybook'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroomRequestRoomLookThemeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const studio = UpdateShowroomRequestRoomLookThemeEnum._(r'studio');
-  static const noir = UpdateShowroomRequestRoomLookThemeEnum._(r'noir');
-  static const daylight = UpdateShowroomRequestRoomLookThemeEnum._(r'daylight');
-  static const vitrine = UpdateShowroomRequestRoomLookThemeEnum._(r'vitrine');
-  static const street = UpdateShowroomRequestRoomLookThemeEnum._(r'street');
-  static const storybook = UpdateShowroomRequestRoomLookThemeEnum._(r'storybook');
+  /// Returns the instance of [UpdateShowroomRequestRoomLookThemeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroomRequestRoomLookThemeEnum? fromJson(dynamic value) => UpdateShowroomRequestRoomLookThemeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroomRequestRoomLookThemeEnum].
-  static const values = <UpdateShowroomRequestRoomLookThemeEnum>[
-    studio,
-    noir,
-    daylight,
-    vitrine,
-    street,
-    storybook,
-  ];
-
-  static UpdateShowroomRequestRoomLookThemeEnum fromJson(dynamic value) =>
-    UpdateShowroomRequestRoomLookThemeEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroomRequestRoomLookThemeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroomRequestRoomLookThemeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroomRequestRoomLookThemeEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroomRequestRoomLookThemeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroomRequestRoomLookThemeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroomRequestRoomLookThemeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroomRequestRoomLookThemeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroomRequestRoomLookThemeEnum] to String,
@@ -200,9 +289,10 @@ class UpdateShowroomRequestRoomLookThemeEnumTypeTransformer {
 
   const UpdateShowroomRequestRoomLookThemeEnumTypeTransformer._();
 
-  String encode(UpdateShowroomRequestRoomLookThemeEnum data) => data.value;
+  String encode(UpdateShowroomRequestRoomLookThemeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroomRequestRoomLookThemeEnum.
+  /// Returns the instance of [UpdateShowroomRequestRoomLookThemeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -210,9 +300,12 @@ class UpdateShowroomRequestRoomLookThemeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroomRequestRoomLookThemeEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroomRequestRoomLookThemeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroomRequestRoomLookThemeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'studio': return UpdateShowroomRequestRoomLookThemeEnum.studio;
         case r'noir': return UpdateShowroomRequestRoomLookThemeEnum.noir;
         case r'daylight': return UpdateShowroomRequestRoomLookThemeEnum.daylight;
@@ -220,7 +313,7 @@ class UpdateShowroomRequestRoomLookThemeEnumTypeTransformer {
         case r'street': return UpdateShowroomRequestRoomLookThemeEnum.street;
         case r'storybook': return UpdateShowroomRequestRoomLookThemeEnum.storybook;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -228,64 +321,59 @@ class UpdateShowroomRequestRoomLookThemeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroomRequestRoomLookThemeEnumTypeTransformer] instance.
-  static UpdateShowroomRequestRoomLookThemeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroomRequestRoomLookThemeEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateShowroomRequestRoomLookWallEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroomRequestRoomLookWallEnum._(this.value);
+enum UpdateShowroomRequestRoomLookWallEnum {
+  metal._(r'metal'),
+  plaster._(r'plaster'),
+  concrete._(r'concrete'),
+  wood._(r'wood'),
+  walnut._(r'walnut'),
+  leather._(r'leather'),
+  felt._(r'felt'),
+  cardboard._(r'cardboard'),
+  marble._(r'marble'),
+  oak._(r'oak'),
+  brushedSteel._(r'brushed_steel'),
+  carpet._(r'carpet'),
+  tile._(r'tile'),
+  paintedMetal._(r'painted_metal'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroomRequestRoomLookWallEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const metal = UpdateShowroomRequestRoomLookWallEnum._(r'metal');
-  static const plaster = UpdateShowroomRequestRoomLookWallEnum._(r'plaster');
-  static const concrete = UpdateShowroomRequestRoomLookWallEnum._(r'concrete');
-  static const wood = UpdateShowroomRequestRoomLookWallEnum._(r'wood');
-  static const walnut = UpdateShowroomRequestRoomLookWallEnum._(r'walnut');
-  static const leather = UpdateShowroomRequestRoomLookWallEnum._(r'leather');
-  static const felt = UpdateShowroomRequestRoomLookWallEnum._(r'felt');
-  static const cardboard = UpdateShowroomRequestRoomLookWallEnum._(r'cardboard');
-  static const marble = UpdateShowroomRequestRoomLookWallEnum._(r'marble');
-  static const oak = UpdateShowroomRequestRoomLookWallEnum._(r'oak');
-  static const brushedSteel = UpdateShowroomRequestRoomLookWallEnum._(r'brushed_steel');
-  static const carpet = UpdateShowroomRequestRoomLookWallEnum._(r'carpet');
-  static const tile = UpdateShowroomRequestRoomLookWallEnum._(r'tile');
-  static const paintedMetal = UpdateShowroomRequestRoomLookWallEnum._(r'painted_metal');
+  /// Returns the instance of [UpdateShowroomRequestRoomLookWallEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroomRequestRoomLookWallEnum? fromJson(dynamic value) => UpdateShowroomRequestRoomLookWallEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroomRequestRoomLookWallEnum].
-  static const values = <UpdateShowroomRequestRoomLookWallEnum>[
-    metal,
-    plaster,
-    concrete,
-    wood,
-    walnut,
-    leather,
-    felt,
-    cardboard,
-    marble,
-    oak,
-    brushedSteel,
-    carpet,
-    tile,
-    paintedMetal,
-  ];
-
-  static UpdateShowroomRequestRoomLookWallEnum fromJson(dynamic value) =>
-    UpdateShowroomRequestRoomLookWallEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroomRequestRoomLookWallEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroomRequestRoomLookWallEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroomRequestRoomLookWallEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroomRequestRoomLookWallEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroomRequestRoomLookWallEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroomRequestRoomLookWallEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroomRequestRoomLookWallEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroomRequestRoomLookWallEnum] to String,
@@ -295,9 +383,10 @@ class UpdateShowroomRequestRoomLookWallEnumTypeTransformer {
 
   const UpdateShowroomRequestRoomLookWallEnumTypeTransformer._();
 
-  String encode(UpdateShowroomRequestRoomLookWallEnum data) => data.value;
+  String encode(UpdateShowroomRequestRoomLookWallEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroomRequestRoomLookWallEnum.
+  /// Returns the instance of [UpdateShowroomRequestRoomLookWallEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -305,9 +394,12 @@ class UpdateShowroomRequestRoomLookWallEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroomRequestRoomLookWallEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroomRequestRoomLookWallEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroomRequestRoomLookWallEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'metal': return UpdateShowroomRequestRoomLookWallEnum.metal;
         case r'plaster': return UpdateShowroomRequestRoomLookWallEnum.plaster;
         case r'concrete': return UpdateShowroomRequestRoomLookWallEnum.concrete;
@@ -323,7 +415,7 @@ class UpdateShowroomRequestRoomLookWallEnumTypeTransformer {
         case r'tile': return UpdateShowroomRequestRoomLookWallEnum.tile;
         case r'painted_metal': return UpdateShowroomRequestRoomLookWallEnum.paintedMetal;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -331,64 +423,59 @@ class UpdateShowroomRequestRoomLookWallEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroomRequestRoomLookWallEnumTypeTransformer] instance.
-  static UpdateShowroomRequestRoomLookWallEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroomRequestRoomLookWallEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateShowroomRequestRoomLookFloorEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroomRequestRoomLookFloorEnum._(this.value);
+enum UpdateShowroomRequestRoomLookFloorEnum {
+  metal._(r'metal'),
+  plaster._(r'plaster'),
+  concrete._(r'concrete'),
+  wood._(r'wood'),
+  walnut._(r'walnut'),
+  leather._(r'leather'),
+  felt._(r'felt'),
+  cardboard._(r'cardboard'),
+  marble._(r'marble'),
+  oak._(r'oak'),
+  brushedSteel._(r'brushed_steel'),
+  carpet._(r'carpet'),
+  tile._(r'tile'),
+  paintedMetal._(r'painted_metal'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroomRequestRoomLookFloorEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const metal = UpdateShowroomRequestRoomLookFloorEnum._(r'metal');
-  static const plaster = UpdateShowroomRequestRoomLookFloorEnum._(r'plaster');
-  static const concrete = UpdateShowroomRequestRoomLookFloorEnum._(r'concrete');
-  static const wood = UpdateShowroomRequestRoomLookFloorEnum._(r'wood');
-  static const walnut = UpdateShowroomRequestRoomLookFloorEnum._(r'walnut');
-  static const leather = UpdateShowroomRequestRoomLookFloorEnum._(r'leather');
-  static const felt = UpdateShowroomRequestRoomLookFloorEnum._(r'felt');
-  static const cardboard = UpdateShowroomRequestRoomLookFloorEnum._(r'cardboard');
-  static const marble = UpdateShowroomRequestRoomLookFloorEnum._(r'marble');
-  static const oak = UpdateShowroomRequestRoomLookFloorEnum._(r'oak');
-  static const brushedSteel = UpdateShowroomRequestRoomLookFloorEnum._(r'brushed_steel');
-  static const carpet = UpdateShowroomRequestRoomLookFloorEnum._(r'carpet');
-  static const tile = UpdateShowroomRequestRoomLookFloorEnum._(r'tile');
-  static const paintedMetal = UpdateShowroomRequestRoomLookFloorEnum._(r'painted_metal');
+  /// Returns the instance of [UpdateShowroomRequestRoomLookFloorEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroomRequestRoomLookFloorEnum? fromJson(dynamic value) => UpdateShowroomRequestRoomLookFloorEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroomRequestRoomLookFloorEnum].
-  static const values = <UpdateShowroomRequestRoomLookFloorEnum>[
-    metal,
-    plaster,
-    concrete,
-    wood,
-    walnut,
-    leather,
-    felt,
-    cardboard,
-    marble,
-    oak,
-    brushedSteel,
-    carpet,
-    tile,
-    paintedMetal,
-  ];
-
-  static UpdateShowroomRequestRoomLookFloorEnum fromJson(dynamic value) =>
-    UpdateShowroomRequestRoomLookFloorEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroomRequestRoomLookFloorEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroomRequestRoomLookFloorEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroomRequestRoomLookFloorEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroomRequestRoomLookFloorEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroomRequestRoomLookFloorEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroomRequestRoomLookFloorEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroomRequestRoomLookFloorEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroomRequestRoomLookFloorEnum] to String,
@@ -398,9 +485,10 @@ class UpdateShowroomRequestRoomLookFloorEnumTypeTransformer {
 
   const UpdateShowroomRequestRoomLookFloorEnumTypeTransformer._();
 
-  String encode(UpdateShowroomRequestRoomLookFloorEnum data) => data.value;
+  String encode(UpdateShowroomRequestRoomLookFloorEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroomRequestRoomLookFloorEnum.
+  /// Returns the instance of [UpdateShowroomRequestRoomLookFloorEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -408,9 +496,12 @@ class UpdateShowroomRequestRoomLookFloorEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroomRequestRoomLookFloorEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroomRequestRoomLookFloorEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroomRequestRoomLookFloorEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'metal': return UpdateShowroomRequestRoomLookFloorEnum.metal;
         case r'plaster': return UpdateShowroomRequestRoomLookFloorEnum.plaster;
         case r'concrete': return UpdateShowroomRequestRoomLookFloorEnum.concrete;
@@ -426,7 +517,7 @@ class UpdateShowroomRequestRoomLookFloorEnumTypeTransformer {
         case r'tile': return UpdateShowroomRequestRoomLookFloorEnum.tile;
         case r'painted_metal': return UpdateShowroomRequestRoomLookFloorEnum.paintedMetal;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -434,46 +525,50 @@ class UpdateShowroomRequestRoomLookFloorEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroomRequestRoomLookFloorEnumTypeTransformer] instance.
-  static UpdateShowroomRequestRoomLookFloorEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroomRequestRoomLookFloorEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateShowroomRequestRoomLookWindowMoodEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroomRequestRoomLookWindowMoodEnum._(this.value);
+enum UpdateShowroomRequestRoomLookWindowMoodEnum {
+  none._(r'none'),
+  party._(r'party'),
+  warm._(r'warm'),
+  candle._(r'candle'),
+  cool._(r'cool'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroomRequestRoomLookWindowMoodEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = UpdateShowroomRequestRoomLookWindowMoodEnum._(r'none');
-  static const party = UpdateShowroomRequestRoomLookWindowMoodEnum._(r'party');
-  static const warm = UpdateShowroomRequestRoomLookWindowMoodEnum._(r'warm');
-  static const candle = UpdateShowroomRequestRoomLookWindowMoodEnum._(r'candle');
-  static const cool = UpdateShowroomRequestRoomLookWindowMoodEnum._(r'cool');
+  /// Returns the instance of [UpdateShowroomRequestRoomLookWindowMoodEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroomRequestRoomLookWindowMoodEnum? fromJson(dynamic value) => UpdateShowroomRequestRoomLookWindowMoodEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroomRequestRoomLookWindowMoodEnum].
-  static const values = <UpdateShowroomRequestRoomLookWindowMoodEnum>[
-    none,
-    party,
-    warm,
-    candle,
-    cool,
-  ];
-
-  static UpdateShowroomRequestRoomLookWindowMoodEnum fromJson(dynamic value) =>
-    UpdateShowroomRequestRoomLookWindowMoodEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroomRequestRoomLookWindowMoodEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroomRequestRoomLookWindowMoodEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroomRequestRoomLookWindowMoodEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroomRequestRoomLookWindowMoodEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroomRequestRoomLookWindowMoodEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroomRequestRoomLookWindowMoodEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroomRequestRoomLookWindowMoodEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroomRequestRoomLookWindowMoodEnum] to String,
@@ -483,9 +578,10 @@ class UpdateShowroomRequestRoomLookWindowMoodEnumTypeTransformer {
 
   const UpdateShowroomRequestRoomLookWindowMoodEnumTypeTransformer._();
 
-  String encode(UpdateShowroomRequestRoomLookWindowMoodEnum data) => data.value;
+  String encode(UpdateShowroomRequestRoomLookWindowMoodEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroomRequestRoomLookWindowMoodEnum.
+  /// Returns the instance of [UpdateShowroomRequestRoomLookWindowMoodEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -493,16 +589,19 @@ class UpdateShowroomRequestRoomLookWindowMoodEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroomRequestRoomLookWindowMoodEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroomRequestRoomLookWindowMoodEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroomRequestRoomLookWindowMoodEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return UpdateShowroomRequestRoomLookWindowMoodEnum.none;
         case r'party': return UpdateShowroomRequestRoomLookWindowMoodEnum.party;
         case r'warm': return UpdateShowroomRequestRoomLookWindowMoodEnum.warm;
         case r'candle': return UpdateShowroomRequestRoomLookWindowMoodEnum.candle;
         case r'cool': return UpdateShowroomRequestRoomLookWindowMoodEnum.cool;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -510,8 +609,8 @@ class UpdateShowroomRequestRoomLookWindowMoodEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroomRequestRoomLookWindowMoodEnumTypeTransformer] instance.
-  static UpdateShowroomRequestRoomLookWindowMoodEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroomRequestRoomLookWindowMoodEnumTypeTransformer? _instance;
 }
 
 

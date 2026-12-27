@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class CreateVaultMarketTodMyClaimDocumentResponse {
   /// Returns a new [CreateVaultMarketTodMyClaimDocumentResponse] instance.
   CreateVaultMarketTodMyClaimDocumentResponse({
-    @required this.id,
-    @required this.kind,
-    @required this.label,
-    @required this.filename,
-    @required this.bytes,
+    required this.id,
+    required this.kind,
+    required this.label,
+    required this.filename,
+    required this.bytes,
   });
 
   String id;
@@ -32,121 +32,158 @@ class CreateVaultMarketTodMyClaimDocumentResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketTodMyClaimDocumentResponse &&
-     other.id == id &&
-     other.kind == kind &&
-     other.label == label &&
-     other.filename == filename &&
-     other.bytes == bytes;
+    other.id == id &&
+    other.kind == kind &&
+    other.label == label &&
+    other.filename == filename &&
+    other.bytes == bytes;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (filename == null ? 0 : filename.hashCode) +
-    (bytes == null ? 0 : bytes.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (kind.hashCode) +
+    (label.hashCode) +
+    (filename.hashCode) +
+    (bytes.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketTodMyClaimDocumentResponse[id=$id, kind=$kind, label=$label, filename=$filename, bytes=$bytes]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'kind'] = kind;
-      json[r'label'] = label;
-      json[r'filename'] = filename;
-      json[r'bytes'] = bytes;
+      json[r'id'] = this.id;
+      json[r'kind'] = this.kind;
+      json[r'label'] = this.label;
+      json[r'filename'] = this.filename;
+      json[r'bytes'] = this.bytes;
     return json;
   }
 
   /// Returns a new [CreateVaultMarketTodMyClaimDocumentResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketTodMyClaimDocumentResponse fromJson(dynamic value) {
+  static CreateVaultMarketTodMyClaimDocumentResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "CreateVaultMarketTodMyClaimDocumentResponse[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateVaultMarketTodMyClaimDocumentResponse[id]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "CreateVaultMarketTodMyClaimDocumentResponse[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreateVaultMarketTodMyClaimDocumentResponse[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "CreateVaultMarketTodMyClaimDocumentResponse[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "CreateVaultMarketTodMyClaimDocumentResponse[label]" has a null value in JSON.');
+        assert(json.containsKey(r'filename'), 'Required key "CreateVaultMarketTodMyClaimDocumentResponse[filename]" is missing from JSON.');
+        assert(json[r'filename'] != null, 'Required key "CreateVaultMarketTodMyClaimDocumentResponse[filename]" has a null value in JSON.');
+        assert(json.containsKey(r'bytes'), 'Required key "CreateVaultMarketTodMyClaimDocumentResponse[bytes]" is missing from JSON.');
+        assert(json[r'bytes'] != null, 'Required key "CreateVaultMarketTodMyClaimDocumentResponse[bytes]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketTodMyClaimDocumentResponse(
-        id: mapValueOfType<String>(json, r'id'),
-        kind: CreateVaultMarketTodMyClaimDocumentResponseKindEnum.fromJson(json[r'kind']),
-        label: mapValueOfType<String>(json, r'label'),
-        filename: mapValueOfType<String>(json, r'filename'),
-        bytes: json[r'bytes'] == null
-          ? null
-          : num.parse(json[r'bytes'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        kind: CreateVaultMarketTodMyClaimDocumentResponseKindEnum.fromJson(json[r'kind'])!,
+        label: mapValueOfType<String>(json, r'label')!,
+        filename: mapValueOfType<String>(json, r'filename')!,
+        bytes: num.parse('${json[r'bytes']}'),
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketTodMyClaimDocumentResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketTodMyClaimDocumentResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketTodMyClaimDocumentResponse>[];
+  static List<CreateVaultMarketTodMyClaimDocumentResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketTodMyClaimDocumentResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketTodMyClaimDocumentResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketTodMyClaimDocumentResponse> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketTodMyClaimDocumentResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketTodMyClaimDocumentResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketTodMyClaimDocumentResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketTodMyClaimDocumentResponse-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketTodMyClaimDocumentResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketTodMyClaimDocumentResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketTodMyClaimDocumentResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketTodMyClaimDocumentResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketTodMyClaimDocumentResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'kind',
+    'label',
+    'filename',
+    'bytes',
+  };
 }
 
 
-class CreateVaultMarketTodMyClaimDocumentResponseKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketTodMyClaimDocumentResponseKindEnum._(this.value);
+enum CreateVaultMarketTodMyClaimDocumentResponseKindEnum {
+  other._(r'other'),
+  deathCertificate._(r'death_certificate'),
+  letters._(r'letters'),
+  will._(r'will'),
+  idDocument._(r'id_document'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketTodMyClaimDocumentResponseKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const other = CreateVaultMarketTodMyClaimDocumentResponseKindEnum._(r'other');
-  static const deathCertificate = CreateVaultMarketTodMyClaimDocumentResponseKindEnum._(r'death_certificate');
-  static const letters = CreateVaultMarketTodMyClaimDocumentResponseKindEnum._(r'letters');
-  static const will = CreateVaultMarketTodMyClaimDocumentResponseKindEnum._(r'will');
-  static const idDocument = CreateVaultMarketTodMyClaimDocumentResponseKindEnum._(r'id_document');
+  /// Returns the instance of [CreateVaultMarketTodMyClaimDocumentResponseKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketTodMyClaimDocumentResponseKindEnum? fromJson(dynamic value) => CreateVaultMarketTodMyClaimDocumentResponseKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketTodMyClaimDocumentResponseKindEnum].
-  static const values = <CreateVaultMarketTodMyClaimDocumentResponseKindEnum>[
-    other,
-    deathCertificate,
-    letters,
-    will,
-    idDocument,
-  ];
-
-  static CreateVaultMarketTodMyClaimDocumentResponseKindEnum fromJson(dynamic value) =>
-    CreateVaultMarketTodMyClaimDocumentResponseKindEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketTodMyClaimDocumentResponseKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketTodMyClaimDocumentResponseKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketTodMyClaimDocumentResponseKindEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketTodMyClaimDocumentResponseKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketTodMyClaimDocumentResponseKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketTodMyClaimDocumentResponseKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketTodMyClaimDocumentResponseKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketTodMyClaimDocumentResponseKindEnum] to String,
@@ -156,9 +193,10 @@ class CreateVaultMarketTodMyClaimDocumentResponseKindEnumTypeTransformer {
 
   const CreateVaultMarketTodMyClaimDocumentResponseKindEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketTodMyClaimDocumentResponseKindEnum data) => data.value;
+  String encode(CreateVaultMarketTodMyClaimDocumentResponseKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketTodMyClaimDocumentResponseKindEnum.
+  /// Returns the instance of [CreateVaultMarketTodMyClaimDocumentResponseKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -166,16 +204,19 @@ class CreateVaultMarketTodMyClaimDocumentResponseKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketTodMyClaimDocumentResponseKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketTodMyClaimDocumentResponseKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketTodMyClaimDocumentResponseKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'other': return CreateVaultMarketTodMyClaimDocumentResponseKindEnum.other;
         case r'death_certificate': return CreateVaultMarketTodMyClaimDocumentResponseKindEnum.deathCertificate;
         case r'letters': return CreateVaultMarketTodMyClaimDocumentResponseKindEnum.letters;
         case r'will': return CreateVaultMarketTodMyClaimDocumentResponseKindEnum.will;
         case r'id_document': return CreateVaultMarketTodMyClaimDocumentResponseKindEnum.idDocument;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -183,8 +224,8 @@ class CreateVaultMarketTodMyClaimDocumentResponseKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketTodMyClaimDocumentResponseKindEnumTypeTransformer] instance.
-  static CreateVaultMarketTodMyClaimDocumentResponseKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketTodMyClaimDocumentResponseKindEnumTypeTransformer? _instance;
 }
 
 

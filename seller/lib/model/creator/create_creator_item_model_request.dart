@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateCreatorItemModelRequest {
   /// Returns a new [CreateCreatorItemModelRequest] instance.
   CreateCreatorItemModelRequest({
-    @required this.glbBase64,
-    @required this.name,
+    required this.glbBase64,
+    required this.name,
     this.use,
   });
 
@@ -22,30 +22,32 @@ class CreateCreatorItemModelRequest {
 
   String name;
 
-  CreateCreatorItemModelRequestUseEnum use;
+  CreateCreatorItemModelRequestUseEnum? use;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCreatorItemModelRequest &&
-     other.glbBase64 == glbBase64 &&
-     other.name == name &&
-     other.use == use;
+    other.glbBase64 == glbBase64 &&
+    other.name == name &&
+    other.use == use;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (glbBase64 == null ? 0 : glbBase64.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (use == null ? 0 : use.hashCode);
+    // ignore: unnecessary_parenthesis
+    (glbBase64.hashCode) +
+    (name.hashCode) +
+    (use == null ? 0 : use!.hashCode);
 
   @override
   String toString() => 'CreateCreatorItemModelRequest[glbBase64=$glbBase64, name=$name, use=$use]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'glbBase64'] = glbBase64;
-      json[r'name'] = name;
-    if (use != null) {
-      json[r'use'] = use;
+      json[r'glbBase64'] = this.glbBase64;
+      json[r'name'] = this.name;
+    if (this.use != null) {
+      json[r'use'] = this.use;
+    } else {
+      json[r'use'] = null;
     }
     return json;
   }
@@ -53,80 +55,113 @@ class CreateCreatorItemModelRequest {
   /// Returns a new [CreateCreatorItemModelRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateCreatorItemModelRequest fromJson(dynamic value) {
+  static CreateCreatorItemModelRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'glbBase64'), 'Required key "CreateCreatorItemModelRequest[glbBase64]" is missing from JSON.');
+        assert(json[r'glbBase64'] != null, 'Required key "CreateCreatorItemModelRequest[glbBase64]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "CreateCreatorItemModelRequest[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreateCreatorItemModelRequest[name]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateCreatorItemModelRequest(
-        glbBase64: mapValueOfType<String>(json, r'glbBase64'),
-        name: mapValueOfType<String>(json, r'name'),
+        glbBase64: mapValueOfType<String>(json, r'glbBase64')!,
+        name: mapValueOfType<String>(json, r'name')!,
         use: CreateCreatorItemModelRequestUseEnum.fromJson(json[r'use']),
       );
     }
     return null;
   }
 
-  static List<CreateCreatorItemModelRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCreatorItemModelRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCreatorItemModelRequest>[];
+  static List<CreateCreatorItemModelRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCreatorItemModelRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCreatorItemModelRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateCreatorItemModelRequest> mapFromJson(dynamic json) {
     final map = <String, CreateCreatorItemModelRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateCreatorItemModelRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateCreatorItemModelRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateCreatorItemModelRequest-objects as value to a dart map
-  static Map<String, List<CreateCreatorItemModelRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateCreatorItemModelRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateCreatorItemModelRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateCreatorItemModelRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateCreatorItemModelRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'glbBase64',
+    'name',
+  };
 }
 
 
-class CreateCreatorItemModelRequestUseEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateCreatorItemModelRequestUseEnum._(this.value);
+enum CreateCreatorItemModelRequestUseEnum {
+  wearable._(r'wearable'),
+  prop._(r'prop'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateCreatorItemModelRequestUseEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const wearable = CreateCreatorItemModelRequestUseEnum._(r'wearable');
-  static const prop = CreateCreatorItemModelRequestUseEnum._(r'prop');
+  /// Returns the instance of [CreateCreatorItemModelRequestUseEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateCreatorItemModelRequestUseEnum? fromJson(dynamic value) => CreateCreatorItemModelRequestUseEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateCreatorItemModelRequestUseEnum].
-  static const values = <CreateCreatorItemModelRequestUseEnum>[
-    wearable,
-    prop,
-  ];
-
-  static CreateCreatorItemModelRequestUseEnum fromJson(dynamic value) =>
-    CreateCreatorItemModelRequestUseEnumTypeTransformer().decode(value);
-
-  static List<CreateCreatorItemModelRequestUseEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCreatorItemModelRequestUseEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCreatorItemModelRequestUseEnum>[];
+  /// Returns a [List] containing instances of [CreateCreatorItemModelRequestUseEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateCreatorItemModelRequestUseEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCreatorItemModelRequestUseEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCreatorItemModelRequestUseEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateCreatorItemModelRequestUseEnum] to String,
@@ -136,9 +171,10 @@ class CreateCreatorItemModelRequestUseEnumTypeTransformer {
 
   const CreateCreatorItemModelRequestUseEnumTypeTransformer._();
 
-  String encode(CreateCreatorItemModelRequestUseEnum data) => data.value;
+  String encode(CreateCreatorItemModelRequestUseEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateCreatorItemModelRequestUseEnum.
+  /// Returns the instance of [CreateCreatorItemModelRequestUseEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -146,13 +182,16 @@ class CreateCreatorItemModelRequestUseEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateCreatorItemModelRequestUseEnum decode(dynamic data, {bool allowNull}) {
+  CreateCreatorItemModelRequestUseEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateCreatorItemModelRequestUseEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'wearable': return CreateCreatorItemModelRequestUseEnum.wearable;
         case r'prop': return CreateCreatorItemModelRequestUseEnum.prop;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -160,8 +199,8 @@ class CreateCreatorItemModelRequestUseEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateCreatorItemModelRequestUseEnumTypeTransformer] instance.
-  static CreateCreatorItemModelRequestUseEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateCreatorItemModelRequestUseEnumTypeTransformer? _instance;
 }
 
 

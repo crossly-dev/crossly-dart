@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class ScanApi {
-  ScanApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  ScanApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -28,27 +28,24 @@ class ScanApi {
   ///   Filter to one status.
   ///
   /// * [int] limit:
-  Future<Response> listScanCapturesWithHttpInfo({ String status, int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listScanCapturesWithHttpInfo({ String? status, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/scan/captures';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -59,8 +56,8 @@ class ScanApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -74,19 +71,19 @@ class ScanApi {
   ///   Filter to one status.
   ///
   /// * [int] limit:
-  Future<ListScanCapturesResponse> listScanCaptures({ String status, int limit, }) async {
-    final response = await listScanCapturesWithHttpInfo( status: status, limit: limit, );
+  Future<ListScanCapturesResponse?> listScanCaptures({ String? status, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listScanCapturesWithHttpInfo(status: status, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListScanCapturesResponse',) as ListScanCapturesResponse;
     
     }
-    return Future<ListScanCapturesResponse>.value();
+    return null;
   }
 
   /// Which items already have a 3D model.
@@ -102,27 +99,24 @@ class ScanApi {
   ///
   /// * [String] inventoryItemIds:
   ///   Comma-separated inventory item ids, max 200.
-  Future<Response> listScanModelsWithHttpInfo({ String variantIds, String inventoryItemIds, }) async {
-    // Verify required params are set.
-
+  Future<Response> listScanModelsWithHttpInfo({ String? variantIds, String? inventoryItemIds, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/scan/models';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (variantIds != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'variantIds', variantIds));
+      queryParams.addAll(_queryParams('', 'variantIds', variantIds));
     }
     if (inventoryItemIds != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'inventoryItemIds', inventoryItemIds));
+      queryParams.addAll(_queryParams('', 'inventoryItemIds', inventoryItemIds));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -133,8 +127,8 @@ class ScanApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -149,18 +143,18 @@ class ScanApi {
   ///
   /// * [String] inventoryItemIds:
   ///   Comma-separated inventory item ids, max 200.
-  Future<ListScanModelsResponse> listScanModels({ String variantIds, String inventoryItemIds, }) async {
-    final response = await listScanModelsWithHttpInfo( variantIds: variantIds, inventoryItemIds: inventoryItemIds, );
+  Future<ListScanModelsResponse?> listScanModels({ String? variantIds, String? inventoryItemIds, Future<void>? abortTrigger, }) async {
+    final response = await listScanModelsWithHttpInfo(variantIds: variantIds, inventoryItemIds: inventoryItemIds, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListScanModelsResponse',) as ListScanModelsResponse;
     
     }
-    return Future<ListScanModelsResponse>.value();
+    return null;
   }
 }

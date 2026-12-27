@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class ListVaultMarketFollowFollowingItem {
   /// Returns a new [ListVaultMarketFollowFollowingItem] instance.
   ListVaultMarketFollowFollowingItem({
-    @required this.person,
+    required this.person,
     this.since,
-    @required this.shares,
-    @required this.copyWatching,
+    required this.shares,
+    required this.copyWatching,
   });
 
   ListVaultMarketFollowFollowingItemPerson person;
 
-  String since;
+  String? since;
 
   ListVaultMarketFollowFollowingItemShares shares;
 
@@ -29,79 +29,110 @@ class ListVaultMarketFollowFollowingItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketFollowFollowingItem &&
-     other.person == person &&
-     other.since == since &&
-     other.shares == shares &&
-     other.copyWatching == copyWatching;
+    other.person == person &&
+    other.since == since &&
+    other.shares == shares &&
+    other.copyWatching == copyWatching;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (person == null ? 0 : person.hashCode) +
-    (since == null ? 0 : since.hashCode) +
-    (shares == null ? 0 : shares.hashCode) +
-    (copyWatching == null ? 0 : copyWatching.hashCode);
+    // ignore: unnecessary_parenthesis
+    (person.hashCode) +
+    (since == null ? 0 : since!.hashCode) +
+    (shares.hashCode) +
+    (copyWatching.hashCode);
 
   @override
   String toString() => 'ListVaultMarketFollowFollowingItem[person=$person, since=$since, shares=$shares, copyWatching=$copyWatching]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'person'] = person;
-    if (since != null) {
-      json[r'since'] = since;
+      json[r'person'] = this.person;
+    if (this.since != null) {
+      json[r'since'] = this.since;
+    } else {
+      json[r'since'] = null;
     }
-      json[r'shares'] = shares;
-      json[r'copyWatching'] = copyWatching;
+      json[r'shares'] = this.shares;
+      json[r'copyWatching'] = this.copyWatching;
     return json;
   }
 
   /// Returns a new [ListVaultMarketFollowFollowingItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketFollowFollowingItem fromJson(dynamic value) {
+  static ListVaultMarketFollowFollowingItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'person'), 'Required key "ListVaultMarketFollowFollowingItem[person]" is missing from JSON.');
+        assert(json[r'person'] != null, 'Required key "ListVaultMarketFollowFollowingItem[person]" has a null value in JSON.');
+        assert(json.containsKey(r'shares'), 'Required key "ListVaultMarketFollowFollowingItem[shares]" is missing from JSON.');
+        assert(json[r'shares'] != null, 'Required key "ListVaultMarketFollowFollowingItem[shares]" has a null value in JSON.');
+        assert(json.containsKey(r'copyWatching'), 'Required key "ListVaultMarketFollowFollowingItem[copyWatching]" is missing from JSON.');
+        assert(json[r'copyWatching'] != null, 'Required key "ListVaultMarketFollowFollowingItem[copyWatching]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketFollowFollowingItem(
-        person: ListVaultMarketFollowFollowingItemPerson.fromJson(json[r'person']),
+        person: ListVaultMarketFollowFollowingItemPerson.fromJson(json[r'person'])!,
         since: mapValueOfType<String>(json, r'since'),
-        shares: ListVaultMarketFollowFollowingItemShares.fromJson(json[r'shares']),
-        copyWatching: mapValueOfType<bool>(json, r'copyWatching'),
+        shares: ListVaultMarketFollowFollowingItemShares.fromJson(json[r'shares'])!,
+        copyWatching: mapValueOfType<bool>(json, r'copyWatching')!,
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketFollowFollowingItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketFollowFollowingItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketFollowFollowingItem>[];
+  static List<ListVaultMarketFollowFollowingItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketFollowFollowingItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketFollowFollowingItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketFollowFollowingItem> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketFollowFollowingItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketFollowFollowingItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketFollowFollowingItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketFollowFollowingItem-objects as value to a dart map
-  static Map<String, List<ListVaultMarketFollowFollowingItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketFollowFollowingItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketFollowFollowingItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketFollowFollowingItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketFollowFollowingItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'person',
+    'shares',
+    'copyWatching',
+  };
 }
 

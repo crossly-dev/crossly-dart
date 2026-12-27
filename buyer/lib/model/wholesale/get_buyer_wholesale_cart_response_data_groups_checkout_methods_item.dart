@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,40 +11,44 @@
 part of openapi.api;
 
 
-class GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem._(this.value);
+enum GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem {
+  card._(r'card'),
+  cbx._(r'cbx'),
+  bucks._(r'bucks'),
+  onAccount._(r'on_account'),
+  ach._(r'ach'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const card = GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem._(r'card');
-  static const cbx = GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem._(r'cbx');
-  static const bucks = GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem._(r'bucks');
-  static const onAccount = GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem._(r'on_account');
-  static const ach = GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem._(r'ach');
+  /// Returns the instance of [GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem? fromJson(dynamic value) => GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem].
-  static const values = <GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem>[
-    card,
-    cbx,
-    bucks,
-    onAccount,
-    ach,
-  ];
-
-  static GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem fromJson(dynamic value) =>
-    GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItemTypeTransformer().decode(value);
-
-  static List<GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem>[];
+  /// Returns a [List] containing instances of [GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem] to String,
@@ -54,9 +58,11 @@ class GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItemTypeTransformer 
 
   const GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItemTypeTransformer._();
 
-  String encode(GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem.
+  /// Returns the instance of [GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -64,16 +70,19 @@ class GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItemTypeTransformer 
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem decode(dynamic data, {bool allowNull}) {
+  GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'card': return GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem.card;
         case r'cbx': return GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem.cbx;
         case r'bucks': return GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem.bucks;
         case r'on_account': return GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem.onAccount;
         case r'ach': return GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItem.ach;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -81,7 +90,7 @@ class GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItemTypeTransformer 
     return null;
   }
 
-  /// Singleton [GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItemTypeTransformer] instance.
-  static GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerWholesaleCartResponseDataGroupsCheckoutMethodsItemTypeTransformer? _instance;
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,8 +14,8 @@ class GetInboxSettingResponseSettings {
   /// Returns a new [GetInboxSettingResponseSettings] instance.
   GetInboxSettingResponseSettings({
     this.autoAssignRules = const [],
-    @required this.warnHours,
-    @required this.breachHours,
+    required this.warnHours,
+    required this.breachHours,
   });
 
   List<GetInboxSettingResponseSettingsAutoAssignRules> autoAssignRules;
@@ -28,77 +28,102 @@ class GetInboxSettingResponseSettings {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetInboxSettingResponseSettings &&
-     other.autoAssignRules == autoAssignRules &&
-     other.warnHours == warnHours &&
-     other.breachHours == breachHours;
+    _deepEquality.equals(other.autoAssignRules, autoAssignRules) &&
+    other.warnHours == warnHours &&
+    other.breachHours == breachHours;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (autoAssignRules == null ? 0 : autoAssignRules.hashCode) +
-    (warnHours == null ? 0 : warnHours.hashCode) +
-    (breachHours == null ? 0 : breachHours.hashCode);
+    // ignore: unnecessary_parenthesis
+    (autoAssignRules.hashCode) +
+    (warnHours.hashCode) +
+    (breachHours.hashCode);
 
   @override
   String toString() => 'GetInboxSettingResponseSettings[autoAssignRules=$autoAssignRules, warnHours=$warnHours, breachHours=$breachHours]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'autoAssignRules'] = autoAssignRules;
-      json[r'warnHours'] = warnHours;
-      json[r'breachHours'] = breachHours;
+      json[r'autoAssignRules'] = this.autoAssignRules;
+      json[r'warnHours'] = this.warnHours;
+      json[r'breachHours'] = this.breachHours;
     return json;
   }
 
   /// Returns a new [GetInboxSettingResponseSettings] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetInboxSettingResponseSettings fromJson(dynamic value) {
+  static GetInboxSettingResponseSettings? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'autoAssignRules'), 'Required key "GetInboxSettingResponseSettings[autoAssignRules]" is missing from JSON.');
+        assert(json[r'autoAssignRules'] != null, 'Required key "GetInboxSettingResponseSettings[autoAssignRules]" has a null value in JSON.');
+        assert(json.containsKey(r'warnHours'), 'Required key "GetInboxSettingResponseSettings[warnHours]" is missing from JSON.');
+        assert(json[r'warnHours'] != null, 'Required key "GetInboxSettingResponseSettings[warnHours]" has a null value in JSON.');
+        assert(json.containsKey(r'breachHours'), 'Required key "GetInboxSettingResponseSettings[breachHours]" is missing from JSON.');
+        assert(json[r'breachHours'] != null, 'Required key "GetInboxSettingResponseSettings[breachHours]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetInboxSettingResponseSettings(
         autoAssignRules: GetInboxSettingResponseSettingsAutoAssignRules.listFromJson(json[r'autoAssignRules']),
-        warnHours: json[r'warnHours'] == null
-          ? null
-          : num.parse(json[r'warnHours'].toString()),
-        breachHours: json[r'breachHours'] == null
-          ? null
-          : num.parse(json[r'breachHours'].toString()),
+        warnHours: num.parse('${json[r'warnHours']}'),
+        breachHours: num.parse('${json[r'breachHours']}'),
       );
     }
     return null;
   }
 
-  static List<GetInboxSettingResponseSettings> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetInboxSettingResponseSettings.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetInboxSettingResponseSettings>[];
+  static List<GetInboxSettingResponseSettings> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetInboxSettingResponseSettings>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetInboxSettingResponseSettings.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetInboxSettingResponseSettings> mapFromJson(dynamic json) {
     final map = <String, GetInboxSettingResponseSettings>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetInboxSettingResponseSettings.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetInboxSettingResponseSettings.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetInboxSettingResponseSettings-objects as value to a dart map
-  static Map<String, List<GetInboxSettingResponseSettings>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetInboxSettingResponseSettings>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetInboxSettingResponseSettings>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetInboxSettingResponseSettings.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetInboxSettingResponseSettings.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'autoAssignRules',
+    'warnHours',
+    'breachHours',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateTradeBlockOfferRespondRequest {
   /// Returns a new [CreateTradeBlockOfferRespondRequest] instance.
   CreateTradeBlockOfferRespondRequest({
-    @required this.action,
+    required this.action,
     this.stripePaymentMethodId,
     this.cashCents,
     this.cashPayer,
@@ -22,48 +22,56 @@ class CreateTradeBlockOfferRespondRequest {
 
   String action;
 
-  String stripePaymentMethodId;
+  String? stripePaymentMethodId;
 
-  Object cashCents;
+  Object? cashCents;
 
-  CreateTradeBlockOfferRespondRequestCashPayerEnum cashPayer;
+  CreateTradeBlockOfferRespondRequestCashPayerEnum? cashPayer;
 
-  String note;
+  String? note;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateTradeBlockOfferRespondRequest &&
-     other.action == action &&
-     other.stripePaymentMethodId == stripePaymentMethodId &&
-     other.cashCents == cashCents &&
-     other.cashPayer == cashPayer &&
-     other.note == note;
+    other.action == action &&
+    other.stripePaymentMethodId == stripePaymentMethodId &&
+    other.cashCents == cashCents &&
+    other.cashPayer == cashPayer &&
+    other.note == note;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (action == null ? 0 : action.hashCode) +
-    (stripePaymentMethodId == null ? 0 : stripePaymentMethodId.hashCode) +
-    (cashCents == null ? 0 : cashCents.hashCode) +
-    (cashPayer == null ? 0 : cashPayer.hashCode) +
-    (note == null ? 0 : note.hashCode);
+    // ignore: unnecessary_parenthesis
+    (action.hashCode) +
+    (stripePaymentMethodId == null ? 0 : stripePaymentMethodId!.hashCode) +
+    (cashCents == null ? 0 : cashCents!.hashCode) +
+    (cashPayer == null ? 0 : cashPayer!.hashCode) +
+    (note == null ? 0 : note!.hashCode);
 
   @override
   String toString() => 'CreateTradeBlockOfferRespondRequest[action=$action, stripePaymentMethodId=$stripePaymentMethodId, cashCents=$cashCents, cashPayer=$cashPayer, note=$note]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'action'] = action;
-    if (stripePaymentMethodId != null) {
-      json[r'stripePaymentMethodId'] = stripePaymentMethodId;
+      json[r'action'] = this.action;
+    if (this.stripePaymentMethodId != null) {
+      json[r'stripePaymentMethodId'] = this.stripePaymentMethodId;
+    } else {
+      json[r'stripePaymentMethodId'] = null;
     }
-    if (cashCents != null) {
-      json[r'cashCents'] = cashCents;
+    if (this.cashCents != null) {
+      json[r'cashCents'] = this.cashCents;
+    } else {
+      json[r'cashCents'] = null;
     }
-    if (cashPayer != null) {
-      json[r'cashPayer'] = cashPayer;
+    if (this.cashPayer != null) {
+      json[r'cashPayer'] = this.cashPayer;
+    } else {
+      json[r'cashPayer'] = null;
     }
-    if (note != null) {
-      json[r'note'] = note;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
     return json;
   }
@@ -71,11 +79,21 @@ class CreateTradeBlockOfferRespondRequest {
   /// Returns a new [CreateTradeBlockOfferRespondRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateTradeBlockOfferRespondRequest fromJson(dynamic value) {
+  static CreateTradeBlockOfferRespondRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'action'), 'Required key "CreateTradeBlockOfferRespondRequest[action]" is missing from JSON.');
+        assert(json[r'action'] != null, 'Required key "CreateTradeBlockOfferRespondRequest[action]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateTradeBlockOfferRespondRequest(
-        action: mapValueOfType<String>(json, r'action'),
+        action: mapValueOfType<String>(json, r'action')!,
         stripePaymentMethodId: mapValueOfType<String>(json, r'stripePaymentMethodId'),
         cashCents: mapValueOfType<Object>(json, r'cashCents'),
         cashPayer: CreateTradeBlockOfferRespondRequestCashPayerEnum.fromJson(json[r'cashPayer']),
@@ -85,68 +103,88 @@ class CreateTradeBlockOfferRespondRequest {
     return null;
   }
 
-  static List<CreateTradeBlockOfferRespondRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateTradeBlockOfferRespondRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateTradeBlockOfferRespondRequest>[];
+  static List<CreateTradeBlockOfferRespondRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateTradeBlockOfferRespondRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateTradeBlockOfferRespondRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateTradeBlockOfferRespondRequest> mapFromJson(dynamic json) {
     final map = <String, CreateTradeBlockOfferRespondRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateTradeBlockOfferRespondRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateTradeBlockOfferRespondRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateTradeBlockOfferRespondRequest-objects as value to a dart map
-  static Map<String, List<CreateTradeBlockOfferRespondRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateTradeBlockOfferRespondRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateTradeBlockOfferRespondRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateTradeBlockOfferRespondRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateTradeBlockOfferRespondRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'action',
+  };
 }
 
 
-class CreateTradeBlockOfferRespondRequestCashPayerEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateTradeBlockOfferRespondRequestCashPayerEnum._(this.value);
+enum CreateTradeBlockOfferRespondRequestCashPayerEnum {
+  responder._(r'responder'),
+  poster._(r'poster'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateTradeBlockOfferRespondRequestCashPayerEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const responder = CreateTradeBlockOfferRespondRequestCashPayerEnum._(r'responder');
-  static const poster = CreateTradeBlockOfferRespondRequestCashPayerEnum._(r'poster');
+  /// Returns the instance of [CreateTradeBlockOfferRespondRequestCashPayerEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateTradeBlockOfferRespondRequestCashPayerEnum? fromJson(dynamic value) => CreateTradeBlockOfferRespondRequestCashPayerEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateTradeBlockOfferRespondRequestCashPayerEnum].
-  static const values = <CreateTradeBlockOfferRespondRequestCashPayerEnum>[
-    responder,
-    poster,
-  ];
-
-  static CreateTradeBlockOfferRespondRequestCashPayerEnum fromJson(dynamic value) =>
-    CreateTradeBlockOfferRespondRequestCashPayerEnumTypeTransformer().decode(value);
-
-  static List<CreateTradeBlockOfferRespondRequestCashPayerEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateTradeBlockOfferRespondRequestCashPayerEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateTradeBlockOfferRespondRequestCashPayerEnum>[];
+  /// Returns a [List] containing instances of [CreateTradeBlockOfferRespondRequestCashPayerEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateTradeBlockOfferRespondRequestCashPayerEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateTradeBlockOfferRespondRequestCashPayerEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateTradeBlockOfferRespondRequestCashPayerEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateTradeBlockOfferRespondRequestCashPayerEnum] to String,
@@ -156,9 +194,10 @@ class CreateTradeBlockOfferRespondRequestCashPayerEnumTypeTransformer {
 
   const CreateTradeBlockOfferRespondRequestCashPayerEnumTypeTransformer._();
 
-  String encode(CreateTradeBlockOfferRespondRequestCashPayerEnum data) => data.value;
+  String encode(CreateTradeBlockOfferRespondRequestCashPayerEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateTradeBlockOfferRespondRequestCashPayerEnum.
+  /// Returns the instance of [CreateTradeBlockOfferRespondRequestCashPayerEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -166,13 +205,16 @@ class CreateTradeBlockOfferRespondRequestCashPayerEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateTradeBlockOfferRespondRequestCashPayerEnum decode(dynamic data, {bool allowNull}) {
+  CreateTradeBlockOfferRespondRequestCashPayerEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateTradeBlockOfferRespondRequestCashPayerEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'responder': return CreateTradeBlockOfferRespondRequestCashPayerEnum.responder;
         case r'poster': return CreateTradeBlockOfferRespondRequestCashPayerEnum.poster;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -180,8 +222,8 @@ class CreateTradeBlockOfferRespondRequestCashPayerEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateTradeBlockOfferRespondRequestCashPayerEnumTypeTransformer] instance.
-  static CreateTradeBlockOfferRespondRequestCashPayerEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateTradeBlockOfferRespondRequestCashPayerEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,31 +13,31 @@ part of openapi.api;
 class ListDiscountCodesItem {
   /// Returns a new [ListDiscountCodesItem] instance.
   ListDiscountCodesItem({
-    @required this.id,
-    @required this.code,
+    required this.id,
+    required this.code,
     this.name,
-    @required this.kind,
-    @required this.status,
-    @required this.rules,
-    @required this.usage,
-    @required this.generatedCount,
-    @required this.createdAt,
-    @required this.updatedAt,
-    @required this.discountType,
+    required this.kind,
+    required this.status,
+    required this.rules,
+    required this.usage,
+    required this.generatedCount,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.discountType,
     this.percentOffBps,
     this.fixedOffCents,
-    @required this.minOrderCents,
-    @required this.redemptionCount,
+    required this.minOrderCents,
+    required this.redemptionCount,
     this.maxRedemptions,
     this.expiresAt,
-    @required this.active,
+    required this.active,
   });
 
   String id;
 
   String code;
 
-  String name;
+  String? name;
 
   ListDiscountCodesItemKindEnum kind;
 
@@ -55,211 +55,277 @@ class ListDiscountCodesItem {
 
   ListDiscountCodesItemDiscountTypeEnum discountType;
 
-  num percentOffBps;
+  num? percentOffBps;
 
-  num fixedOffCents;
+  num? fixedOffCents;
 
   num minOrderCents;
 
   num redemptionCount;
 
-  num maxRedemptions;
+  num? maxRedemptions;
 
-  String expiresAt;
+  String? expiresAt;
 
   bool active;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListDiscountCodesItem &&
-     other.id == id &&
-     other.code == code &&
-     other.name == name &&
-     other.kind == kind &&
-     other.status == status &&
-     other.rules == rules &&
-     other.usage == usage &&
-     other.generatedCount == generatedCount &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt &&
-     other.discountType == discountType &&
-     other.percentOffBps == percentOffBps &&
-     other.fixedOffCents == fixedOffCents &&
-     other.minOrderCents == minOrderCents &&
-     other.redemptionCount == redemptionCount &&
-     other.maxRedemptions == maxRedemptions &&
-     other.expiresAt == expiresAt &&
-     other.active == active;
+    other.id == id &&
+    other.code == code &&
+    other.name == name &&
+    other.kind == kind &&
+    other.status == status &&
+    other.rules == rules &&
+    other.usage == usage &&
+    other.generatedCount == generatedCount &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt &&
+    other.discountType == discountType &&
+    other.percentOffBps == percentOffBps &&
+    other.fixedOffCents == fixedOffCents &&
+    other.minOrderCents == minOrderCents &&
+    other.redemptionCount == redemptionCount &&
+    other.maxRedemptions == maxRedemptions &&
+    other.expiresAt == expiresAt &&
+    other.active == active;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (code == null ? 0 : code.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (rules == null ? 0 : rules.hashCode) +
-    (usage == null ? 0 : usage.hashCode) +
-    (generatedCount == null ? 0 : generatedCount.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (discountType == null ? 0 : discountType.hashCode) +
-    (percentOffBps == null ? 0 : percentOffBps.hashCode) +
-    (fixedOffCents == null ? 0 : fixedOffCents.hashCode) +
-    (minOrderCents == null ? 0 : minOrderCents.hashCode) +
-    (redemptionCount == null ? 0 : redemptionCount.hashCode) +
-    (maxRedemptions == null ? 0 : maxRedemptions.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (active == null ? 0 : active.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (code.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (kind.hashCode) +
+    (status.hashCode) +
+    (rules.hashCode) +
+    (usage.hashCode) +
+    (generatedCount.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode) +
+    (discountType.hashCode) +
+    (percentOffBps == null ? 0 : percentOffBps!.hashCode) +
+    (fixedOffCents == null ? 0 : fixedOffCents!.hashCode) +
+    (minOrderCents.hashCode) +
+    (redemptionCount.hashCode) +
+    (maxRedemptions == null ? 0 : maxRedemptions!.hashCode) +
+    (expiresAt == null ? 0 : expiresAt!.hashCode) +
+    (active.hashCode);
 
   @override
   String toString() => 'ListDiscountCodesItem[id=$id, code=$code, name=$name, kind=$kind, status=$status, rules=$rules, usage=$usage, generatedCount=$generatedCount, createdAt=$createdAt, updatedAt=$updatedAt, discountType=$discountType, percentOffBps=$percentOffBps, fixedOffCents=$fixedOffCents, minOrderCents=$minOrderCents, redemptionCount=$redemptionCount, maxRedemptions=$maxRedemptions, expiresAt=$expiresAt, active=$active]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'code'] = code;
-    if (name != null) {
-      json[r'name'] = name;
+      json[r'id'] = this.id;
+      json[r'code'] = this.code;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-      json[r'kind'] = kind;
-      json[r'status'] = status;
-      json[r'rules'] = rules;
-      json[r'usage'] = usage;
-      json[r'generatedCount'] = generatedCount;
-      json[r'createdAt'] = createdAt;
-      json[r'updatedAt'] = updatedAt;
-      json[r'discountType'] = discountType;
-    if (percentOffBps != null) {
-      json[r'percentOffBps'] = percentOffBps;
+      json[r'kind'] = this.kind;
+      json[r'status'] = this.status;
+      json[r'rules'] = this.rules;
+      json[r'usage'] = this.usage;
+      json[r'generatedCount'] = this.generatedCount;
+      json[r'createdAt'] = this.createdAt;
+      json[r'updatedAt'] = this.updatedAt;
+      json[r'discountType'] = this.discountType;
+    if (this.percentOffBps != null) {
+      json[r'percentOffBps'] = this.percentOffBps;
+    } else {
+      json[r'percentOffBps'] = null;
     }
-    if (fixedOffCents != null) {
-      json[r'fixedOffCents'] = fixedOffCents;
+    if (this.fixedOffCents != null) {
+      json[r'fixedOffCents'] = this.fixedOffCents;
+    } else {
+      json[r'fixedOffCents'] = null;
     }
-      json[r'minOrderCents'] = minOrderCents;
-      json[r'redemptionCount'] = redemptionCount;
-    if (maxRedemptions != null) {
-      json[r'maxRedemptions'] = maxRedemptions;
+      json[r'minOrderCents'] = this.minOrderCents;
+      json[r'redemptionCount'] = this.redemptionCount;
+    if (this.maxRedemptions != null) {
+      json[r'maxRedemptions'] = this.maxRedemptions;
+    } else {
+      json[r'maxRedemptions'] = null;
     }
-    if (expiresAt != null) {
-      json[r'expiresAt'] = expiresAt;
+    if (this.expiresAt != null) {
+      json[r'expiresAt'] = this.expiresAt;
+    } else {
+      json[r'expiresAt'] = null;
     }
-      json[r'active'] = active;
+      json[r'active'] = this.active;
     return json;
   }
 
   /// Returns a new [ListDiscountCodesItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListDiscountCodesItem fromJson(dynamic value) {
+  static ListDiscountCodesItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListDiscountCodesItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListDiscountCodesItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'code'), 'Required key "ListDiscountCodesItem[code]" is missing from JSON.');
+        assert(json[r'code'] != null, 'Required key "ListDiscountCodesItem[code]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "ListDiscountCodesItem[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "ListDiscountCodesItem[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListDiscountCodesItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListDiscountCodesItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'rules'), 'Required key "ListDiscountCodesItem[rules]" is missing from JSON.');
+        assert(json[r'rules'] != null, 'Required key "ListDiscountCodesItem[rules]" has a null value in JSON.');
+        assert(json.containsKey(r'usage'), 'Required key "ListDiscountCodesItem[usage]" is missing from JSON.');
+        assert(json[r'usage'] != null, 'Required key "ListDiscountCodesItem[usage]" has a null value in JSON.');
+        assert(json.containsKey(r'generatedCount'), 'Required key "ListDiscountCodesItem[generatedCount]" is missing from JSON.');
+        assert(json[r'generatedCount'] != null, 'Required key "ListDiscountCodesItem[generatedCount]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListDiscountCodesItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListDiscountCodesItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "ListDiscountCodesItem[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "ListDiscountCodesItem[updatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'discountType'), 'Required key "ListDiscountCodesItem[discountType]" is missing from JSON.');
+        assert(json[r'discountType'] != null, 'Required key "ListDiscountCodesItem[discountType]" has a null value in JSON.');
+        assert(json.containsKey(r'minOrderCents'), 'Required key "ListDiscountCodesItem[minOrderCents]" is missing from JSON.');
+        assert(json[r'minOrderCents'] != null, 'Required key "ListDiscountCodesItem[minOrderCents]" has a null value in JSON.');
+        assert(json.containsKey(r'redemptionCount'), 'Required key "ListDiscountCodesItem[redemptionCount]" is missing from JSON.');
+        assert(json[r'redemptionCount'] != null, 'Required key "ListDiscountCodesItem[redemptionCount]" has a null value in JSON.');
+        assert(json.containsKey(r'active'), 'Required key "ListDiscountCodesItem[active]" is missing from JSON.');
+        assert(json[r'active'] != null, 'Required key "ListDiscountCodesItem[active]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListDiscountCodesItem(
-        id: mapValueOfType<String>(json, r'id'),
-        code: mapValueOfType<String>(json, r'code'),
+        id: mapValueOfType<String>(json, r'id')!,
+        code: mapValueOfType<String>(json, r'code')!,
         name: mapValueOfType<String>(json, r'name'),
-        kind: ListDiscountCodesItemKindEnum.fromJson(json[r'kind']),
-        status: ListDiscountCodesItemStatusEnum.fromJson(json[r'status']),
-        rules: ListDiscountCodesItemRules.fromJson(json[r'rules']),
-        usage: ListDiscountCodesItemUsage.fromJson(json[r'usage']),
-        generatedCount: json[r'generatedCount'] == null
-          ? null
-          : num.parse(json[r'generatedCount'].toString()),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
-        discountType: ListDiscountCodesItemDiscountTypeEnum.fromJson(json[r'discountType']),
+        kind: ListDiscountCodesItemKindEnum.fromJson(json[r'kind'])!,
+        status: ListDiscountCodesItemStatusEnum.fromJson(json[r'status'])!,
+        rules: ListDiscountCodesItemRules.fromJson(json[r'rules'])!,
+        usage: ListDiscountCodesItemUsage.fromJson(json[r'usage'])!,
+        generatedCount: num.parse('${json[r'generatedCount']}'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
+        discountType: ListDiscountCodesItemDiscountTypeEnum.fromJson(json[r'discountType'])!,
         percentOffBps: json[r'percentOffBps'] == null
-          ? null
-          : num.parse(json[r'percentOffBps'].toString()),
+            ? null
+            : num.parse('${json[r'percentOffBps']}'),
         fixedOffCents: json[r'fixedOffCents'] == null
-          ? null
-          : num.parse(json[r'fixedOffCents'].toString()),
-        minOrderCents: json[r'minOrderCents'] == null
-          ? null
-          : num.parse(json[r'minOrderCents'].toString()),
-        redemptionCount: json[r'redemptionCount'] == null
-          ? null
-          : num.parse(json[r'redemptionCount'].toString()),
+            ? null
+            : num.parse('${json[r'fixedOffCents']}'),
+        minOrderCents: num.parse('${json[r'minOrderCents']}'),
+        redemptionCount: num.parse('${json[r'redemptionCount']}'),
         maxRedemptions: json[r'maxRedemptions'] == null
-          ? null
-          : num.parse(json[r'maxRedemptions'].toString()),
+            ? null
+            : num.parse('${json[r'maxRedemptions']}'),
         expiresAt: mapValueOfType<String>(json, r'expiresAt'),
-        active: mapValueOfType<bool>(json, r'active'),
+        active: mapValueOfType<bool>(json, r'active')!,
       );
     }
     return null;
   }
 
-  static List<ListDiscountCodesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDiscountCodesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDiscountCodesItem>[];
+  static List<ListDiscountCodesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDiscountCodesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDiscountCodesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListDiscountCodesItem> mapFromJson(dynamic json) {
     final map = <String, ListDiscountCodesItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListDiscountCodesItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListDiscountCodesItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListDiscountCodesItem-objects as value to a dart map
-  static Map<String, List<ListDiscountCodesItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListDiscountCodesItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListDiscountCodesItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListDiscountCodesItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListDiscountCodesItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'code',
+    'kind',
+    'status',
+    'rules',
+    'usage',
+    'generatedCount',
+    'createdAt',
+    'updatedAt',
+    'discountType',
+    'minOrderCents',
+    'redemptionCount',
+    'active',
+  };
 }
 
 
-class ListDiscountCodesItemKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListDiscountCodesItemKindEnum._(this.value);
+enum ListDiscountCodesItemKindEnum {
+  fixed._(r'fixed'),
+  percent._(r'percent'),
+  freeShipping._(r'free_shipping'),
+  bxgy._(r'bxgy'),
+  spendTiers._(r'spend_tiers'),
+  fixedPriceSet._(r'fixed_price_set'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListDiscountCodesItemKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const fixed = ListDiscountCodesItemKindEnum._(r'fixed');
-  static const percent = ListDiscountCodesItemKindEnum._(r'percent');
-  static const freeShipping = ListDiscountCodesItemKindEnum._(r'free_shipping');
-  static const bxgy = ListDiscountCodesItemKindEnum._(r'bxgy');
-  static const spendTiers = ListDiscountCodesItemKindEnum._(r'spend_tiers');
-  static const fixedPriceSet = ListDiscountCodesItemKindEnum._(r'fixed_price_set');
+  /// Returns the instance of [ListDiscountCodesItemKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListDiscountCodesItemKindEnum? fromJson(dynamic value) => ListDiscountCodesItemKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListDiscountCodesItemKindEnum].
-  static const values = <ListDiscountCodesItemKindEnum>[
-    fixed,
-    percent,
-    freeShipping,
-    bxgy,
-    spendTiers,
-    fixedPriceSet,
-  ];
-
-  static ListDiscountCodesItemKindEnum fromJson(dynamic value) =>
-    ListDiscountCodesItemKindEnumTypeTransformer().decode(value);
-
-  static List<ListDiscountCodesItemKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDiscountCodesItemKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDiscountCodesItemKindEnum>[];
+  /// Returns a [List] containing instances of [ListDiscountCodesItemKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListDiscountCodesItemKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDiscountCodesItemKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDiscountCodesItemKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListDiscountCodesItemKindEnum] to String,
@@ -269,9 +335,10 @@ class ListDiscountCodesItemKindEnumTypeTransformer {
 
   const ListDiscountCodesItemKindEnumTypeTransformer._();
 
-  String encode(ListDiscountCodesItemKindEnum data) => data.value;
+  String encode(ListDiscountCodesItemKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListDiscountCodesItemKindEnum.
+  /// Returns the instance of [ListDiscountCodesItemKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -279,9 +346,12 @@ class ListDiscountCodesItemKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListDiscountCodesItemKindEnum decode(dynamic data, {bool allowNull}) {
+  ListDiscountCodesItemKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListDiscountCodesItemKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'fixed': return ListDiscountCodesItemKindEnum.fixed;
         case r'percent': return ListDiscountCodesItemKindEnum.percent;
         case r'free_shipping': return ListDiscountCodesItemKindEnum.freeShipping;
@@ -289,7 +359,7 @@ class ListDiscountCodesItemKindEnumTypeTransformer {
         case r'spend_tiers': return ListDiscountCodesItemKindEnum.spendTiers;
         case r'fixed_price_set': return ListDiscountCodesItemKindEnum.fixedPriceSet;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -297,48 +367,51 @@ class ListDiscountCodesItemKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListDiscountCodesItemKindEnumTypeTransformer] instance.
-  static ListDiscountCodesItemKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListDiscountCodesItemKindEnumTypeTransformer? _instance;
 }
 
 
 
-class ListDiscountCodesItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListDiscountCodesItemStatusEnum._(this.value);
+enum ListDiscountCodesItemStatusEnum {
+  active._(r'active'),
+  expired._(r'expired'),
+  paused._(r'paused'),
+  archived._(r'archived'),
+  scheduled._(r'scheduled'),
+  exhausted._(r'exhausted'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListDiscountCodesItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = ListDiscountCodesItemStatusEnum._(r'active');
-  static const expired = ListDiscountCodesItemStatusEnum._(r'expired');
-  static const paused = ListDiscountCodesItemStatusEnum._(r'paused');
-  static const archived = ListDiscountCodesItemStatusEnum._(r'archived');
-  static const scheduled = ListDiscountCodesItemStatusEnum._(r'scheduled');
-  static const exhausted = ListDiscountCodesItemStatusEnum._(r'exhausted');
+  /// Returns the instance of [ListDiscountCodesItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListDiscountCodesItemStatusEnum? fromJson(dynamic value) => ListDiscountCodesItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListDiscountCodesItemStatusEnum].
-  static const values = <ListDiscountCodesItemStatusEnum>[
-    active,
-    expired,
-    paused,
-    archived,
-    scheduled,
-    exhausted,
-  ];
-
-  static ListDiscountCodesItemStatusEnum fromJson(dynamic value) =>
-    ListDiscountCodesItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListDiscountCodesItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDiscountCodesItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDiscountCodesItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListDiscountCodesItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListDiscountCodesItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDiscountCodesItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDiscountCodesItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListDiscountCodesItemStatusEnum] to String,
@@ -348,9 +421,10 @@ class ListDiscountCodesItemStatusEnumTypeTransformer {
 
   const ListDiscountCodesItemStatusEnumTypeTransformer._();
 
-  String encode(ListDiscountCodesItemStatusEnum data) => data.value;
+  String encode(ListDiscountCodesItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListDiscountCodesItemStatusEnum.
+  /// Returns the instance of [ListDiscountCodesItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -358,9 +432,12 @@ class ListDiscountCodesItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListDiscountCodesItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListDiscountCodesItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListDiscountCodesItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return ListDiscountCodesItemStatusEnum.active;
         case r'expired': return ListDiscountCodesItemStatusEnum.expired;
         case r'paused': return ListDiscountCodesItemStatusEnum.paused;
@@ -368,7 +445,7 @@ class ListDiscountCodesItemStatusEnumTypeTransformer {
         case r'scheduled': return ListDiscountCodesItemStatusEnum.scheduled;
         case r'exhausted': return ListDiscountCodesItemStatusEnum.exhausted;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -376,40 +453,47 @@ class ListDiscountCodesItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListDiscountCodesItemStatusEnumTypeTransformer] instance.
-  static ListDiscountCodesItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListDiscountCodesItemStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class ListDiscountCodesItemDiscountTypeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListDiscountCodesItemDiscountTypeEnum._(this.value);
+enum ListDiscountCodesItemDiscountTypeEnum {
+  fixed._(r'fixed'),
+  percent._(r'percent'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListDiscountCodesItemDiscountTypeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const fixed = ListDiscountCodesItemDiscountTypeEnum._(r'fixed');
-  static const percent = ListDiscountCodesItemDiscountTypeEnum._(r'percent');
+  /// Returns the instance of [ListDiscountCodesItemDiscountTypeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListDiscountCodesItemDiscountTypeEnum? fromJson(dynamic value) => ListDiscountCodesItemDiscountTypeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListDiscountCodesItemDiscountTypeEnum].
-  static const values = <ListDiscountCodesItemDiscountTypeEnum>[
-    fixed,
-    percent,
-  ];
-
-  static ListDiscountCodesItemDiscountTypeEnum fromJson(dynamic value) =>
-    ListDiscountCodesItemDiscountTypeEnumTypeTransformer().decode(value);
-
-  static List<ListDiscountCodesItemDiscountTypeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDiscountCodesItemDiscountTypeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDiscountCodesItemDiscountTypeEnum>[];
+  /// Returns a [List] containing instances of [ListDiscountCodesItemDiscountTypeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListDiscountCodesItemDiscountTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDiscountCodesItemDiscountTypeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDiscountCodesItemDiscountTypeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListDiscountCodesItemDiscountTypeEnum] to String,
@@ -419,9 +503,10 @@ class ListDiscountCodesItemDiscountTypeEnumTypeTransformer {
 
   const ListDiscountCodesItemDiscountTypeEnumTypeTransformer._();
 
-  String encode(ListDiscountCodesItemDiscountTypeEnum data) => data.value;
+  String encode(ListDiscountCodesItemDiscountTypeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListDiscountCodesItemDiscountTypeEnum.
+  /// Returns the instance of [ListDiscountCodesItemDiscountTypeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -429,13 +514,16 @@ class ListDiscountCodesItemDiscountTypeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListDiscountCodesItemDiscountTypeEnum decode(dynamic data, {bool allowNull}) {
+  ListDiscountCodesItemDiscountTypeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListDiscountCodesItemDiscountTypeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'fixed': return ListDiscountCodesItemDiscountTypeEnum.fixed;
         case r'percent': return ListDiscountCodesItemDiscountTypeEnum.percent;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -443,8 +531,8 @@ class ListDiscountCodesItemDiscountTypeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListDiscountCodesItemDiscountTypeEnumTypeTransformer] instance.
-  static ListDiscountCodesItemDiscountTypeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListDiscountCodesItemDiscountTypeEnumTypeTransformer? _instance;
 }
 
 

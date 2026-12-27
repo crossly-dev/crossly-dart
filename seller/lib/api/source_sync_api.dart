@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class SourceSyncApi {
-  SourceSyncApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  SourceSyncApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,24 +23,18 @@ class SourceSyncApi {
   /// Parameters:
   ///
   /// * [String] platform (required):
-  Future<Response> createSourceSyncSyncWithHttpInfo(String platform,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> createSourceSyncSyncWithHttpInfo(String platform, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/source-sync/{platform}/sync'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -51,8 +45,8 @@ class SourceSyncApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -61,19 +55,19 @@ class SourceSyncApi {
   /// Parameters:
   ///
   /// * [String] platform (required):
-  Future<CreateSourceSyncSyncResponse> createSourceSyncSync(String platform,) async {
-    final response = await createSourceSyncSyncWithHttpInfo(platform,);
+  Future<CreateSourceSyncSyncResponse?> createSourceSyncSync(String platform, { Future<void>? abortTrigger, }) async {
+    final response = await createSourceSyncSyncWithHttpInfo(platform, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSourceSyncSyncResponse',) as CreateSourceSyncSyncResponse;
     
     }
-    return Future<CreateSourceSyncSyncResponse>.value();
+    return null;
   }
 
   /// POS only (lightspeed_r, lightspeed_x, square): the shops/outlets/locations on the account and which one Crossly syncs stock and sales with.
@@ -83,24 +77,18 @@ class SourceSyncApi {
   /// Parameters:
   ///
   /// * [String] platform (required):
-  Future<Response> getSourceSyncLocationWithHttpInfo(String platform,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> getSourceSyncLocationWithHttpInfo(String platform, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/source-sync/{platform}/locations'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -111,8 +99,8 @@ class SourceSyncApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -121,36 +109,35 @@ class SourceSyncApi {
   /// Parameters:
   ///
   /// * [String] platform (required):
-  Future<GetSourceSyncLocationResponse> getSourceSyncLocation(String platform,) async {
-    final response = await getSourceSyncLocationWithHttpInfo(platform,);
+  Future<GetSourceSyncLocationResponse?> getSourceSyncLocation(String platform, { Future<void>? abortTrigger, }) async {
+    final response = await getSourceSyncLocationWithHttpInfo(platform, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSourceSyncLocationResponse',) as GetSourceSyncLocationResponse;
     
     }
-    return Future<GetSourceSyncLocationResponse>.value();
+    return null;
   }
 
   /// List source-capable stores with their continuous-sync settings and status.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSourceSyncWithHttpInfo() async {
+  Future<Response> listSourceSyncWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/source-sync';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -161,25 +148,25 @@ class SourceSyncApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List source-capable stores with their continuous-sync settings and status.
-  Future<ListSourceSyncResponse> listSourceSync() async {
-    final response = await listSourceSyncWithHttpInfo();
+  Future<ListSourceSyncResponse?> listSourceSync({ Future<void>? abortTrigger, }) async {
+    final response = await listSourceSyncWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSourceSyncResponse',) as ListSourceSyncResponse;
     
     }
-    return Future<ListSourceSyncResponse>.value();
+    return null;
   }
 
   /// Recent source-sync activity: each webhook delivery and reconcile change, with its outcome.
@@ -191,27 +178,24 @@ class SourceSyncApi {
   /// * [String] platform:
   ///
   /// * [int] limit:
-  Future<Response> listSourceSyncEventsWithHttpInfo({ String platform, int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listSourceSyncEventsWithHttpInfo({ String? platform, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/source-sync/events';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (platform != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+      queryParams.addAll(_queryParams('', 'platform', platform));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -222,8 +206,8 @@ class SourceSyncApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -234,19 +218,19 @@ class SourceSyncApi {
   /// * [String] platform:
   ///
   /// * [int] limit:
-  Future<ListSourceSyncEventsResponse> listSourceSyncEvents({ String platform, int limit, }) async {
-    final response = await listSourceSyncEventsWithHttpInfo( platform: platform, limit: limit, );
+  Future<ListSourceSyncEventsResponse?> listSourceSyncEvents({ String? platform, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listSourceSyncEventsWithHttpInfo(platform: platform, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSourceSyncEventsResponse',) as ListSourceSyncEventsResponse;
     
     }
-    return Future<ListSourceSyncEventsResponse>.value();
+    return null;
   }
 
   /// Update a store's source-sync settings: on/off, source-owned fields, deletion handling, auto-export channels.
@@ -258,24 +242,18 @@ class SourceSyncApi {
   /// * [String] platform (required):
   ///
   /// * [UpdateSourceSyncRequest] updateSourceSyncRequest:
-  Future<Response> updateSourceSyncWithHttpInfo(String platform, { UpdateSourceSyncRequest updateSourceSyncRequest, }) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> updateSourceSyncWithHttpInfo(String platform, { UpdateSourceSyncRequest? updateSourceSyncRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/source-sync/{platform}'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody = updateSourceSyncRequest;
+    Object? postBody = updateSourceSyncRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -286,8 +264,8 @@ class SourceSyncApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -298,19 +276,19 @@ class SourceSyncApi {
   /// * [String] platform (required):
   ///
   /// * [UpdateSourceSyncRequest] updateSourceSyncRequest:
-  Future<ListSourceSyncItem> updateSourceSync(String platform, { UpdateSourceSyncRequest updateSourceSyncRequest, }) async {
-    final response = await updateSourceSyncWithHttpInfo(platform,  updateSourceSyncRequest: updateSourceSyncRequest, );
+  Future<ListSourceSyncItem?> updateSourceSync(String platform, { UpdateSourceSyncRequest? updateSourceSyncRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateSourceSyncWithHttpInfo(platform, updateSourceSyncRequest: updateSourceSyncRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSourceSyncItem',) as ListSourceSyncItem;
     
     }
-    return Future<ListSourceSyncItem>.value();
+    return null;
   }
 
   /// POS only: choose the shop (R-Series) / outlet (X-Series) / Square location whose stock and sales Crossly syncs. Must be one GET .../locations lists.
@@ -322,27 +300,18 @@ class SourceSyncApi {
   /// * [String] platform (required):
   ///
   /// * [UpdateSourceSyncLocationRequest] updateSourceSyncLocationRequest (required):
-  Future<Response> updateSourceSyncLocationWithHttpInfo(String platform, UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (updateSourceSyncLocationRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateSourceSyncLocationRequest');
-    }
-
+  Future<Response> updateSourceSyncLocationWithHttpInfo(String platform, UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/source-sync/{platform}/location'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody = updateSourceSyncLocationRequest;
+    Object? postBody = updateSourceSyncLocationRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -353,8 +322,8 @@ class SourceSyncApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -365,18 +334,18 @@ class SourceSyncApi {
   /// * [String] platform (required):
   ///
   /// * [UpdateSourceSyncLocationRequest] updateSourceSyncLocationRequest (required):
-  Future<GetSourceSyncLocationResponse> updateSourceSyncLocation(String platform, UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest,) async {
-    final response = await updateSourceSyncLocationWithHttpInfo(platform, updateSourceSyncLocationRequest,);
+  Future<GetSourceSyncLocationResponse?> updateSourceSyncLocation(String platform, UpdateSourceSyncLocationRequest updateSourceSyncLocationRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateSourceSyncLocationWithHttpInfo(platform, updateSourceSyncLocationRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSourceSyncLocationResponse',) as GetSourceSyncLocationResponse;
     
     }
-    return Future<GetSourceSyncLocationResponse>.value();
+    return null;
   }
 }

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,25 +13,25 @@ part of openapi.api;
 class ListWeb3LaunchPerksItem {
   /// Returns a new [ListWeb3LaunchPerksItem] instance.
   ListWeb3LaunchPerksItem({
-    @required this.id,
-    @required this.creatorUserId,
+    required this.id,
+    required this.creatorUserId,
     this.launchId,
-    @required this.chain,
+    required this.chain,
     this.contract,
-    @required this.type,
-    @required this.config,
-    @required this.active,
+    required this.type,
+    required this.config,
+    required this.active,
   });
 
   String id;
 
   String creatorUserId;
 
-  String launchId;
+  String? launchId;
 
   String chain;
 
-  String contract;
+  String? contract;
 
   ListWeb3LaunchPerksItemTypeEnum type;
 
@@ -41,137 +41,182 @@ class ListWeb3LaunchPerksItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWeb3LaunchPerksItem &&
-     other.id == id &&
-     other.creatorUserId == creatorUserId &&
-     other.launchId == launchId &&
-     other.chain == chain &&
-     other.contract == contract &&
-     other.type == type &&
-     other.config == config &&
-     other.active == active;
+    other.id == id &&
+    other.creatorUserId == creatorUserId &&
+    other.launchId == launchId &&
+    other.chain == chain &&
+    other.contract == contract &&
+    other.type == type &&
+    other.config == config &&
+    other.active == active;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (creatorUserId == null ? 0 : creatorUserId.hashCode) +
-    (launchId == null ? 0 : launchId.hashCode) +
-    (chain == null ? 0 : chain.hashCode) +
-    (contract == null ? 0 : contract.hashCode) +
-    (type == null ? 0 : type.hashCode) +
-    (config == null ? 0 : config.hashCode) +
-    (active == null ? 0 : active.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (creatorUserId.hashCode) +
+    (launchId == null ? 0 : launchId!.hashCode) +
+    (chain.hashCode) +
+    (contract == null ? 0 : contract!.hashCode) +
+    (type.hashCode) +
+    (config.hashCode) +
+    (active.hashCode);
 
   @override
   String toString() => 'ListWeb3LaunchPerksItem[id=$id, creatorUserId=$creatorUserId, launchId=$launchId, chain=$chain, contract=$contract, type=$type, config=$config, active=$active]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'creatorUserId'] = creatorUserId;
-    if (launchId != null) {
-      json[r'launchId'] = launchId;
+      json[r'id'] = this.id;
+      json[r'creatorUserId'] = this.creatorUserId;
+    if (this.launchId != null) {
+      json[r'launchId'] = this.launchId;
+    } else {
+      json[r'launchId'] = null;
     }
-      json[r'chain'] = chain;
-    if (contract != null) {
-      json[r'contract'] = contract;
+      json[r'chain'] = this.chain;
+    if (this.contract != null) {
+      json[r'contract'] = this.contract;
+    } else {
+      json[r'contract'] = null;
     }
-      json[r'type'] = type;
-      json[r'config'] = config;
-      json[r'active'] = active;
+      json[r'type'] = this.type;
+      json[r'config'] = this.config;
+      json[r'active'] = this.active;
     return json;
   }
 
   /// Returns a new [ListWeb3LaunchPerksItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWeb3LaunchPerksItem fromJson(dynamic value) {
+  static ListWeb3LaunchPerksItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListWeb3LaunchPerksItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListWeb3LaunchPerksItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'creatorUserId'), 'Required key "ListWeb3LaunchPerksItem[creatorUserId]" is missing from JSON.');
+        assert(json[r'creatorUserId'] != null, 'Required key "ListWeb3LaunchPerksItem[creatorUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'chain'), 'Required key "ListWeb3LaunchPerksItem[chain]" is missing from JSON.');
+        assert(json[r'chain'] != null, 'Required key "ListWeb3LaunchPerksItem[chain]" has a null value in JSON.');
+        assert(json.containsKey(r'type'), 'Required key "ListWeb3LaunchPerksItem[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "ListWeb3LaunchPerksItem[type]" has a null value in JSON.');
+        assert(json.containsKey(r'config'), 'Required key "ListWeb3LaunchPerksItem[config]" is missing from JSON.');
+        assert(json[r'config'] != null, 'Required key "ListWeb3LaunchPerksItem[config]" has a null value in JSON.');
+        assert(json.containsKey(r'active'), 'Required key "ListWeb3LaunchPerksItem[active]" is missing from JSON.');
+        assert(json[r'active'] != null, 'Required key "ListWeb3LaunchPerksItem[active]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWeb3LaunchPerksItem(
-        id: mapValueOfType<String>(json, r'id'),
-        creatorUserId: mapValueOfType<String>(json, r'creatorUserId'),
+        id: mapValueOfType<String>(json, r'id')!,
+        creatorUserId: mapValueOfType<String>(json, r'creatorUserId')!,
         launchId: mapValueOfType<String>(json, r'launchId'),
-        chain: mapValueOfType<String>(json, r'chain'),
+        chain: mapValueOfType<String>(json, r'chain')!,
         contract: mapValueOfType<String>(json, r'contract'),
-        type: ListWeb3LaunchPerksItemTypeEnum.fromJson(json[r'type']),
-        config: ListWeb3LaunchPerksItemConfig.fromJson(json[r'config']),
-        active: mapValueOfType<bool>(json, r'active'),
+        type: ListWeb3LaunchPerksItemTypeEnum.fromJson(json[r'type'])!,
+        config: ListWeb3LaunchPerksItemConfig.fromJson(json[r'config'])!,
+        active: mapValueOfType<bool>(json, r'active')!,
       );
     }
     return null;
   }
 
-  static List<ListWeb3LaunchPerksItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWeb3LaunchPerksItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWeb3LaunchPerksItem>[];
+  static List<ListWeb3LaunchPerksItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWeb3LaunchPerksItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWeb3LaunchPerksItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWeb3LaunchPerksItem> mapFromJson(dynamic json) {
     final map = <String, ListWeb3LaunchPerksItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWeb3LaunchPerksItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWeb3LaunchPerksItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWeb3LaunchPerksItem-objects as value to a dart map
-  static Map<String, List<ListWeb3LaunchPerksItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWeb3LaunchPerksItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWeb3LaunchPerksItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWeb3LaunchPerksItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWeb3LaunchPerksItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'creatorUserId',
+    'chain',
+    'type',
+    'config',
+    'active',
+  };
 }
 
 
-class ListWeb3LaunchPerksItemTypeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWeb3LaunchPerksItemTypeEnum._(this.value);
+enum ListWeb3LaunchPerksItemTypeEnum {
+  worldItem._(r'world_item'),
+  loyaltyTier._(r'loyalty_tier'),
+  earlyAccessDrops._(r'early_access_drops'),
+  liveEarlyEntry._(r'live_early_entry'),
+  eventTicket._(r'event_ticket'),
+  creatorShopPercentOff._(r'creator_shop_percent_off'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWeb3LaunchPerksItemTypeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const worldItem = ListWeb3LaunchPerksItemTypeEnum._(r'world_item');
-  static const loyaltyTier = ListWeb3LaunchPerksItemTypeEnum._(r'loyalty_tier');
-  static const earlyAccessDrops = ListWeb3LaunchPerksItemTypeEnum._(r'early_access_drops');
-  static const liveEarlyEntry = ListWeb3LaunchPerksItemTypeEnum._(r'live_early_entry');
-  static const eventTicket = ListWeb3LaunchPerksItemTypeEnum._(r'event_ticket');
-  static const creatorShopPercentOff = ListWeb3LaunchPerksItemTypeEnum._(r'creator_shop_percent_off');
+  /// Returns the instance of [ListWeb3LaunchPerksItemTypeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWeb3LaunchPerksItemTypeEnum? fromJson(dynamic value) => ListWeb3LaunchPerksItemTypeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWeb3LaunchPerksItemTypeEnum].
-  static const values = <ListWeb3LaunchPerksItemTypeEnum>[
-    worldItem,
-    loyaltyTier,
-    earlyAccessDrops,
-    liveEarlyEntry,
-    eventTicket,
-    creatorShopPercentOff,
-  ];
-
-  static ListWeb3LaunchPerksItemTypeEnum fromJson(dynamic value) =>
-    ListWeb3LaunchPerksItemTypeEnumTypeTransformer().decode(value);
-
-  static List<ListWeb3LaunchPerksItemTypeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWeb3LaunchPerksItemTypeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWeb3LaunchPerksItemTypeEnum>[];
+  /// Returns a [List] containing instances of [ListWeb3LaunchPerksItemTypeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWeb3LaunchPerksItemTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWeb3LaunchPerksItemTypeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWeb3LaunchPerksItemTypeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWeb3LaunchPerksItemTypeEnum] to String,
@@ -181,9 +226,10 @@ class ListWeb3LaunchPerksItemTypeEnumTypeTransformer {
 
   const ListWeb3LaunchPerksItemTypeEnumTypeTransformer._();
 
-  String encode(ListWeb3LaunchPerksItemTypeEnum data) => data.value;
+  String encode(ListWeb3LaunchPerksItemTypeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWeb3LaunchPerksItemTypeEnum.
+  /// Returns the instance of [ListWeb3LaunchPerksItemTypeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -191,9 +237,12 @@ class ListWeb3LaunchPerksItemTypeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWeb3LaunchPerksItemTypeEnum decode(dynamic data, {bool allowNull}) {
+  ListWeb3LaunchPerksItemTypeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWeb3LaunchPerksItemTypeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'world_item': return ListWeb3LaunchPerksItemTypeEnum.worldItem;
         case r'loyalty_tier': return ListWeb3LaunchPerksItemTypeEnum.loyaltyTier;
         case r'early_access_drops': return ListWeb3LaunchPerksItemTypeEnum.earlyAccessDrops;
@@ -201,7 +250,7 @@ class ListWeb3LaunchPerksItemTypeEnumTypeTransformer {
         case r'event_ticket': return ListWeb3LaunchPerksItemTypeEnum.eventTicket;
         case r'creator_shop_percent_off': return ListWeb3LaunchPerksItemTypeEnum.creatorShopPercentOff;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -209,8 +258,8 @@ class ListWeb3LaunchPerksItemTypeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWeb3LaunchPerksItemTypeEnumTypeTransformer] instance.
-  static ListWeb3LaunchPerksItemTypeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWeb3LaunchPerksItemTypeEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class ListWorkflowTemplatesItemSetup {
   /// Returns a new [ListWorkflowTemplatesItemSetup] instance.
   ListWorkflowTemplatesItemSetup({
-    @required this.nodeId,
-    @required this.paramKey,
-    @required this.label,
+    required this.nodeId,
+    required this.paramKey,
+    required this.label,
   });
 
   String nodeId;
@@ -26,73 +26,102 @@ class ListWorkflowTemplatesItemSetup {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorkflowTemplatesItemSetup &&
-     other.nodeId == nodeId &&
-     other.paramKey == paramKey &&
-     other.label == label;
+    other.nodeId == nodeId &&
+    other.paramKey == paramKey &&
+    other.label == label;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (nodeId == null ? 0 : nodeId.hashCode) +
-    (paramKey == null ? 0 : paramKey.hashCode) +
-    (label == null ? 0 : label.hashCode);
+    // ignore: unnecessary_parenthesis
+    (nodeId.hashCode) +
+    (paramKey.hashCode) +
+    (label.hashCode);
 
   @override
   String toString() => 'ListWorkflowTemplatesItemSetup[nodeId=$nodeId, paramKey=$paramKey, label=$label]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'nodeId'] = nodeId;
-      json[r'paramKey'] = paramKey;
-      json[r'label'] = label;
+      json[r'nodeId'] = this.nodeId;
+      json[r'paramKey'] = this.paramKey;
+      json[r'label'] = this.label;
     return json;
   }
 
   /// Returns a new [ListWorkflowTemplatesItemSetup] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorkflowTemplatesItemSetup fromJson(dynamic value) {
+  static ListWorkflowTemplatesItemSetup? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'nodeId'), 'Required key "ListWorkflowTemplatesItemSetup[nodeId]" is missing from JSON.');
+        assert(json[r'nodeId'] != null, 'Required key "ListWorkflowTemplatesItemSetup[nodeId]" has a null value in JSON.');
+        assert(json.containsKey(r'paramKey'), 'Required key "ListWorkflowTemplatesItemSetup[paramKey]" is missing from JSON.');
+        assert(json[r'paramKey'] != null, 'Required key "ListWorkflowTemplatesItemSetup[paramKey]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "ListWorkflowTemplatesItemSetup[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "ListWorkflowTemplatesItemSetup[label]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorkflowTemplatesItemSetup(
-        nodeId: mapValueOfType<String>(json, r'nodeId'),
-        paramKey: mapValueOfType<String>(json, r'paramKey'),
-        label: mapValueOfType<String>(json, r'label'),
+        nodeId: mapValueOfType<String>(json, r'nodeId')!,
+        paramKey: mapValueOfType<String>(json, r'paramKey')!,
+        label: mapValueOfType<String>(json, r'label')!,
       );
     }
     return null;
   }
 
-  static List<ListWorkflowTemplatesItemSetup> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorkflowTemplatesItemSetup.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorkflowTemplatesItemSetup>[];
+  static List<ListWorkflowTemplatesItemSetup> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorkflowTemplatesItemSetup>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorkflowTemplatesItemSetup.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorkflowTemplatesItemSetup> mapFromJson(dynamic json) {
     final map = <String, ListWorkflowTemplatesItemSetup>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorkflowTemplatesItemSetup.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorkflowTemplatesItemSetup.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorkflowTemplatesItemSetup-objects as value to a dart map
-  static Map<String, List<ListWorkflowTemplatesItemSetup>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorkflowTemplatesItemSetup>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorkflowTemplatesItemSetup>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorkflowTemplatesItemSetup.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorkflowTemplatesItemSetup.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'nodeId',
+    'paramKey',
+    'label',
+  };
 }
 

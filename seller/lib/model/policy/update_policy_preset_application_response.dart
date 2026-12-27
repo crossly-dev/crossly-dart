@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class UpdatePolicyPresetApplicationResponse {
   /// Returns a new [UpdatePolicyPresetApplicationResponse] instance.
   UpdatePolicyPresetApplicationResponse({
-    @required this.preset,
-    @required this.kind,
-    @required this.listingCount,
+    required this.preset,
+    required this.kind,
+    required this.listingCount,
     this.applications = const [],
     this.history = const [],
   });
@@ -32,46 +32,62 @@ class UpdatePolicyPresetApplicationResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdatePolicyPresetApplicationResponse &&
-     other.preset == preset &&
-     other.kind == kind &&
-     other.listingCount == listingCount &&
-     other.applications == applications &&
-     other.history == history;
+    other.preset == preset &&
+    other.kind == kind &&
+    other.listingCount == listingCount &&
+    _deepEquality.equals(other.applications, applications) &&
+    _deepEquality.equals(other.history, history);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (preset == null ? 0 : preset.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (listingCount == null ? 0 : listingCount.hashCode) +
-    (applications == null ? 0 : applications.hashCode) +
-    (history == null ? 0 : history.hashCode);
+    // ignore: unnecessary_parenthesis
+    (preset.hashCode) +
+    (kind.hashCode) +
+    (listingCount.hashCode) +
+    (applications.hashCode) +
+    (history.hashCode);
 
   @override
   String toString() => 'UpdatePolicyPresetApplicationResponse[preset=$preset, kind=$kind, listingCount=$listingCount, applications=$applications, history=$history]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'preset'] = preset;
-      json[r'kind'] = kind;
-      json[r'listingCount'] = listingCount;
-      json[r'applications'] = applications;
-      json[r'history'] = history;
+      json[r'preset'] = this.preset;
+      json[r'kind'] = this.kind;
+      json[r'listingCount'] = this.listingCount;
+      json[r'applications'] = this.applications;
+      json[r'history'] = this.history;
     return json;
   }
 
   /// Returns a new [UpdatePolicyPresetApplicationResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdatePolicyPresetApplicationResponse fromJson(dynamic value) {
+  static UpdatePolicyPresetApplicationResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'preset'), 'Required key "UpdatePolicyPresetApplicationResponse[preset]" is missing from JSON.');
+        assert(json[r'preset'] != null, 'Required key "UpdatePolicyPresetApplicationResponse[preset]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "UpdatePolicyPresetApplicationResponse[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "UpdatePolicyPresetApplicationResponse[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'listingCount'), 'Required key "UpdatePolicyPresetApplicationResponse[listingCount]" is missing from JSON.');
+        assert(json[r'listingCount'] != null, 'Required key "UpdatePolicyPresetApplicationResponse[listingCount]" has a null value in JSON.');
+        assert(json.containsKey(r'applications'), 'Required key "UpdatePolicyPresetApplicationResponse[applications]" is missing from JSON.');
+        assert(json[r'applications'] != null, 'Required key "UpdatePolicyPresetApplicationResponse[applications]" has a null value in JSON.');
+        assert(json.containsKey(r'history'), 'Required key "UpdatePolicyPresetApplicationResponse[history]" is missing from JSON.');
+        assert(json[r'history'] != null, 'Required key "UpdatePolicyPresetApplicationResponse[history]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdatePolicyPresetApplicationResponse(
-        preset: ListPolicyPresetsItem.fromJson(json[r'preset']),
-        kind: UpdatePolicyPresetApplicationResponseKindEnum.fromJson(json[r'kind']),
-        listingCount: json[r'listingCount'] == null
-          ? null
-          : num.parse(json[r'listingCount'].toString()),
+        preset: ListPolicyPresetsItem.fromJson(json[r'preset'])!,
+        kind: UpdatePolicyPresetApplicationResponseKindEnum.fromJson(json[r'kind'])!,
+        listingCount: num.parse('${json[r'listingCount']}'),
         applications: GetPolicyPresetResponseApplications.listFromJson(json[r'applications']),
         history: GetPolicyPresetResponseHistory.listFromJson(json[r'history']),
       );
@@ -79,72 +95,94 @@ class UpdatePolicyPresetApplicationResponse {
     return null;
   }
 
-  static List<UpdatePolicyPresetApplicationResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdatePolicyPresetApplicationResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdatePolicyPresetApplicationResponse>[];
+  static List<UpdatePolicyPresetApplicationResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdatePolicyPresetApplicationResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdatePolicyPresetApplicationResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdatePolicyPresetApplicationResponse> mapFromJson(dynamic json) {
     final map = <String, UpdatePolicyPresetApplicationResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdatePolicyPresetApplicationResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdatePolicyPresetApplicationResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdatePolicyPresetApplicationResponse-objects as value to a dart map
-  static Map<String, List<UpdatePolicyPresetApplicationResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdatePolicyPresetApplicationResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdatePolicyPresetApplicationResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdatePolicyPresetApplicationResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdatePolicyPresetApplicationResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'preset',
+    'kind',
+    'listingCount',
+    'applications',
+    'history',
+  };
 }
 
 
-class UpdatePolicyPresetApplicationResponseKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdatePolicyPresetApplicationResponseKindEnum._(this.value);
+enum UpdatePolicyPresetApplicationResponseKindEnum {
+  shipping._(r'shipping'),
+  return_._(r'return'),
+  payment._(r'payment'),
+  pricing._(r'pricing'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdatePolicyPresetApplicationResponseKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const shipping = UpdatePolicyPresetApplicationResponseKindEnum._(r'shipping');
-  static const pricing = UpdatePolicyPresetApplicationResponseKindEnum._(r'pricing');
-  static const return_ = UpdatePolicyPresetApplicationResponseKindEnum._(r'return');
-  static const payment = UpdatePolicyPresetApplicationResponseKindEnum._(r'payment');
+  /// Returns the instance of [UpdatePolicyPresetApplicationResponseKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdatePolicyPresetApplicationResponseKindEnum? fromJson(dynamic value) => UpdatePolicyPresetApplicationResponseKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdatePolicyPresetApplicationResponseKindEnum].
-  static const values = <UpdatePolicyPresetApplicationResponseKindEnum>[
-    shipping,
-    pricing,
-    return_,
-    payment,
-  ];
-
-  static UpdatePolicyPresetApplicationResponseKindEnum fromJson(dynamic value) =>
-    UpdatePolicyPresetApplicationResponseKindEnumTypeTransformer().decode(value);
-
-  static List<UpdatePolicyPresetApplicationResponseKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdatePolicyPresetApplicationResponseKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdatePolicyPresetApplicationResponseKindEnum>[];
+  /// Returns a [List] containing instances of [UpdatePolicyPresetApplicationResponseKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdatePolicyPresetApplicationResponseKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdatePolicyPresetApplicationResponseKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdatePolicyPresetApplicationResponseKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdatePolicyPresetApplicationResponseKindEnum] to String,
@@ -154,9 +192,10 @@ class UpdatePolicyPresetApplicationResponseKindEnumTypeTransformer {
 
   const UpdatePolicyPresetApplicationResponseKindEnumTypeTransformer._();
 
-  String encode(UpdatePolicyPresetApplicationResponseKindEnum data) => data.value;
+  String encode(UpdatePolicyPresetApplicationResponseKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdatePolicyPresetApplicationResponseKindEnum.
+  /// Returns the instance of [UpdatePolicyPresetApplicationResponseKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -164,15 +203,18 @@ class UpdatePolicyPresetApplicationResponseKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdatePolicyPresetApplicationResponseKindEnum decode(dynamic data, {bool allowNull}) {
+  UpdatePolicyPresetApplicationResponseKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdatePolicyPresetApplicationResponseKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'shipping': return UpdatePolicyPresetApplicationResponseKindEnum.shipping;
-        case r'pricing': return UpdatePolicyPresetApplicationResponseKindEnum.pricing;
         case r'return': return UpdatePolicyPresetApplicationResponseKindEnum.return_;
         case r'payment': return UpdatePolicyPresetApplicationResponseKindEnum.payment;
+        case r'pricing': return UpdatePolicyPresetApplicationResponseKindEnum.pricing;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -180,8 +222,8 @@ class UpdatePolicyPresetApplicationResponseKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdatePolicyPresetApplicationResponseKindEnumTypeTransformer] instance.
-  static UpdatePolicyPresetApplicationResponseKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdatePolicyPresetApplicationResponseKindEnumTypeTransformer? _instance;
 }
 
 

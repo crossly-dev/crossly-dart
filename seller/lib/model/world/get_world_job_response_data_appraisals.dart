@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,18 +13,18 @@ part of openapi.api;
 class GetWorldJobResponseDataAppraisals {
   /// Returns a new [GetWorldJobResponseDataAppraisals] instance.
   GetWorldJobResponseDataAppraisals({
-    @required this.id,
-    @required this.category,
-    @required this.title,
+    required this.id,
+    required this.category,
+    required this.title,
     this.skuId,
     this.note,
-    @required this.bountyCents,
-    @required this.rail,
-    @required this.status,
-    @required this.closesAt,
-    @required this.createdAt,
-    @required this.answers,
-    @required this.mine,
+    required this.bountyCents,
+    required this.rail,
+    required this.status,
+    required this.closesAt,
+    required this.createdAt,
+    required this.answers,
+    required this.mine,
     this.answerList = const [],
   });
 
@@ -34,9 +34,9 @@ class GetWorldJobResponseDataAppraisals {
 
   String title;
 
-  String skuId;
+  String? skuId;
 
-  String note;
+  String? note;
 
   num bountyCents;
 
@@ -57,153 +57,213 @@ class GetWorldJobResponseDataAppraisals {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldJobResponseDataAppraisals &&
-     other.id == id &&
-     other.category == category &&
-     other.title == title &&
-     other.skuId == skuId &&
-     other.note == note &&
-     other.bountyCents == bountyCents &&
-     other.rail == rail &&
-     other.status == status &&
-     other.closesAt == closesAt &&
-     other.createdAt == createdAt &&
-     other.answers == answers &&
-     other.mine == mine &&
-     other.answerList == answerList;
+    other.id == id &&
+    other.category == category &&
+    other.title == title &&
+    other.skuId == skuId &&
+    other.note == note &&
+    other.bountyCents == bountyCents &&
+    other.rail == rail &&
+    other.status == status &&
+    other.closesAt == closesAt &&
+    other.createdAt == createdAt &&
+    other.answers == answers &&
+    other.mine == mine &&
+    _deepEquality.equals(other.answerList, answerList);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (category == null ? 0 : category.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (skuId == null ? 0 : skuId.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (bountyCents == null ? 0 : bountyCents.hashCode) +
-    (rail == null ? 0 : rail.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (closesAt == null ? 0 : closesAt.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (answers == null ? 0 : answers.hashCode) +
-    (mine == null ? 0 : mine.hashCode) +
-    (answerList == null ? 0 : answerList.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (category.hashCode) +
+    (title.hashCode) +
+    (skuId == null ? 0 : skuId!.hashCode) +
+    (note == null ? 0 : note!.hashCode) +
+    (bountyCents.hashCode) +
+    (rail.hashCode) +
+    (status.hashCode) +
+    (closesAt.hashCode) +
+    (createdAt.hashCode) +
+    (answers.hashCode) +
+    (mine.hashCode) +
+    (answerList.hashCode);
 
   @override
   String toString() => 'GetWorldJobResponseDataAppraisals[id=$id, category=$category, title=$title, skuId=$skuId, note=$note, bountyCents=$bountyCents, rail=$rail, status=$status, closesAt=$closesAt, createdAt=$createdAt, answers=$answers, mine=$mine, answerList=$answerList]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'category'] = category;
-      json[r'title'] = title;
-    if (skuId != null) {
-      json[r'skuId'] = skuId;
+      json[r'id'] = this.id;
+      json[r'category'] = this.category;
+      json[r'title'] = this.title;
+    if (this.skuId != null) {
+      json[r'skuId'] = this.skuId;
+    } else {
+      json[r'skuId'] = null;
     }
-    if (note != null) {
-      json[r'note'] = note;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
-      json[r'bountyCents'] = bountyCents;
-      json[r'rail'] = rail;
-      json[r'status'] = status;
-      json[r'closesAt'] = closesAt;
-      json[r'createdAt'] = createdAt;
-      json[r'answers'] = answers;
-      json[r'mine'] = mine;
-      json[r'answerList'] = answerList;
+      json[r'bountyCents'] = this.bountyCents;
+      json[r'rail'] = this.rail;
+      json[r'status'] = this.status;
+      json[r'closesAt'] = this.closesAt;
+      json[r'createdAt'] = this.createdAt;
+      json[r'answers'] = this.answers;
+      json[r'mine'] = this.mine;
+      json[r'answerList'] = this.answerList;
     return json;
   }
 
   /// Returns a new [GetWorldJobResponseDataAppraisals] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldJobResponseDataAppraisals fromJson(dynamic value) {
+  static GetWorldJobResponseDataAppraisals? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetWorldJobResponseDataAppraisals[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetWorldJobResponseDataAppraisals[id]" has a null value in JSON.');
+        assert(json.containsKey(r'category'), 'Required key "GetWorldJobResponseDataAppraisals[category]" is missing from JSON.');
+        assert(json[r'category'] != null, 'Required key "GetWorldJobResponseDataAppraisals[category]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "GetWorldJobResponseDataAppraisals[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "GetWorldJobResponseDataAppraisals[title]" has a null value in JSON.');
+        assert(json.containsKey(r'bountyCents'), 'Required key "GetWorldJobResponseDataAppraisals[bountyCents]" is missing from JSON.');
+        assert(json[r'bountyCents'] != null, 'Required key "GetWorldJobResponseDataAppraisals[bountyCents]" has a null value in JSON.');
+        assert(json.containsKey(r'rail'), 'Required key "GetWorldJobResponseDataAppraisals[rail]" is missing from JSON.');
+        assert(json[r'rail'] != null, 'Required key "GetWorldJobResponseDataAppraisals[rail]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetWorldJobResponseDataAppraisals[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetWorldJobResponseDataAppraisals[status]" has a null value in JSON.');
+        assert(json.containsKey(r'closesAt'), 'Required key "GetWorldJobResponseDataAppraisals[closesAt]" is missing from JSON.');
+        assert(json[r'closesAt'] != null, 'Required key "GetWorldJobResponseDataAppraisals[closesAt]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "GetWorldJobResponseDataAppraisals[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "GetWorldJobResponseDataAppraisals[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'answers'), 'Required key "GetWorldJobResponseDataAppraisals[answers]" is missing from JSON.');
+        assert(json[r'answers'] != null, 'Required key "GetWorldJobResponseDataAppraisals[answers]" has a null value in JSON.');
+        assert(json.containsKey(r'mine'), 'Required key "GetWorldJobResponseDataAppraisals[mine]" is missing from JSON.');
+        assert(json[r'mine'] != null, 'Required key "GetWorldJobResponseDataAppraisals[mine]" has a null value in JSON.');
+        assert(json.containsKey(r'answerList'), 'Required key "GetWorldJobResponseDataAppraisals[answerList]" is missing from JSON.');
+        assert(json[r'answerList'] != null, 'Required key "GetWorldJobResponseDataAppraisals[answerList]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldJobResponseDataAppraisals(
-        id: mapValueOfType<String>(json, r'id'),
-        category: mapValueOfType<String>(json, r'category'),
-        title: mapValueOfType<String>(json, r'title'),
+        id: mapValueOfType<String>(json, r'id')!,
+        category: mapValueOfType<String>(json, r'category')!,
+        title: mapValueOfType<String>(json, r'title')!,
         skuId: mapValueOfType<String>(json, r'skuId'),
         note: mapValueOfType<String>(json, r'note'),
-        bountyCents: json[r'bountyCents'] == null
-          ? null
-          : num.parse(json[r'bountyCents'].toString()),
-        rail: GetWorldJobResponseDataAppraisalsRailEnum.fromJson(json[r'rail']),
-        status: mapValueOfType<String>(json, r'status'),
-        closesAt: mapValueOfType<String>(json, r'closesAt'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        answers: json[r'answers'] == null
-          ? null
-          : num.parse(json[r'answers'].toString()),
-        mine: mapValueOfType<bool>(json, r'mine'),
-        answerList: json[r'answerList'] is List ? (json[r'answerList'] as List).cast<Map<String, Object>>() : const [],
+        bountyCents: num.parse('${json[r'bountyCents']}'),
+        rail: GetWorldJobResponseDataAppraisalsRailEnum.fromJson(json[r'rail'])!,
+        status: mapValueOfType<String>(json, r'status')!,
+        closesAt: mapValueOfType<String>(json, r'closesAt')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        answers: num.parse('${json[r'answers']}'),
+        mine: mapValueOfType<bool>(json, r'mine')!,
+        answerList: json[r'answerList'] is List ? (json[r'answerList'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
       );
     }
     return null;
   }
 
-  static List<GetWorldJobResponseDataAppraisals> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldJobResponseDataAppraisals.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldJobResponseDataAppraisals>[];
+  static List<GetWorldJobResponseDataAppraisals> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldJobResponseDataAppraisals>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldJobResponseDataAppraisals.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldJobResponseDataAppraisals> mapFromJson(dynamic json) {
     final map = <String, GetWorldJobResponseDataAppraisals>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldJobResponseDataAppraisals.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldJobResponseDataAppraisals.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldJobResponseDataAppraisals-objects as value to a dart map
-  static Map<String, List<GetWorldJobResponseDataAppraisals>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldJobResponseDataAppraisals>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldJobResponseDataAppraisals>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldJobResponseDataAppraisals.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldJobResponseDataAppraisals.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'category',
+    'title',
+    'bountyCents',
+    'rail',
+    'status',
+    'closesAt',
+    'createdAt',
+    'answers',
+    'mine',
+    'answerList',
+  };
 }
 
 
-class GetWorldJobResponseDataAppraisalsRailEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldJobResponseDataAppraisalsRailEnum._(this.value);
+enum GetWorldJobResponseDataAppraisalsRailEnum {
+  cbx._(r'cbx'),
+  bucks._(r'bucks'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldJobResponseDataAppraisalsRailEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cbx = GetWorldJobResponseDataAppraisalsRailEnum._(r'cbx');
-  static const bucks = GetWorldJobResponseDataAppraisalsRailEnum._(r'bucks');
+  /// Returns the instance of [GetWorldJobResponseDataAppraisalsRailEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldJobResponseDataAppraisalsRailEnum? fromJson(dynamic value) => GetWorldJobResponseDataAppraisalsRailEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldJobResponseDataAppraisalsRailEnum].
-  static const values = <GetWorldJobResponseDataAppraisalsRailEnum>[
-    cbx,
-    bucks,
-  ];
-
-  static GetWorldJobResponseDataAppraisalsRailEnum fromJson(dynamic value) =>
-    GetWorldJobResponseDataAppraisalsRailEnumTypeTransformer().decode(value);
-
-  static List<GetWorldJobResponseDataAppraisalsRailEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldJobResponseDataAppraisalsRailEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldJobResponseDataAppraisalsRailEnum>[];
+  /// Returns a [List] containing instances of [GetWorldJobResponseDataAppraisalsRailEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldJobResponseDataAppraisalsRailEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldJobResponseDataAppraisalsRailEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldJobResponseDataAppraisalsRailEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldJobResponseDataAppraisalsRailEnum] to String,
@@ -213,9 +273,10 @@ class GetWorldJobResponseDataAppraisalsRailEnumTypeTransformer {
 
   const GetWorldJobResponseDataAppraisalsRailEnumTypeTransformer._();
 
-  String encode(GetWorldJobResponseDataAppraisalsRailEnum data) => data.value;
+  String encode(GetWorldJobResponseDataAppraisalsRailEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldJobResponseDataAppraisalsRailEnum.
+  /// Returns the instance of [GetWorldJobResponseDataAppraisalsRailEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -223,13 +284,16 @@ class GetWorldJobResponseDataAppraisalsRailEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldJobResponseDataAppraisalsRailEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldJobResponseDataAppraisalsRailEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldJobResponseDataAppraisalsRailEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cbx': return GetWorldJobResponseDataAppraisalsRailEnum.cbx;
         case r'bucks': return GetWorldJobResponseDataAppraisalsRailEnum.bucks;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -237,8 +301,8 @@ class GetWorldJobResponseDataAppraisalsRailEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldJobResponseDataAppraisalsRailEnumTypeTransformer] instance.
-  static GetWorldJobResponseDataAppraisalsRailEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldJobResponseDataAppraisalsRailEnumTypeTransformer? _instance;
 }
 
 

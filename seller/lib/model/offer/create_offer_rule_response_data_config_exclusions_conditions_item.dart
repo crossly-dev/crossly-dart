@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,42 +11,45 @@
 part of openapi.api;
 
 
-class CreateOfferRuleResponseDataConfigExclusionsConditionsItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateOfferRuleResponseDataConfigExclusionsConditionsItem._(this.value);
+enum CreateOfferRuleResponseDataConfigExclusionsConditionsItem {
+  new_._(r'new'),
+  fair._(r'fair'),
+  good._(r'good'),
+  refurbished._(r'refurbished'),
+  likeNew._(r'like_new'),
+  poor._(r'poor'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateOfferRuleResponseDataConfigExclusionsConditionsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const new_ = CreateOfferRuleResponseDataConfigExclusionsConditionsItem._(r'new');
-  static const good = CreateOfferRuleResponseDataConfigExclusionsConditionsItem._(r'good');
-  static const likeNew = CreateOfferRuleResponseDataConfigExclusionsConditionsItem._(r'like_new');
-  static const fair = CreateOfferRuleResponseDataConfigExclusionsConditionsItem._(r'fair');
-  static const poor = CreateOfferRuleResponseDataConfigExclusionsConditionsItem._(r'poor');
-  static const refurbished = CreateOfferRuleResponseDataConfigExclusionsConditionsItem._(r'refurbished');
+  /// Returns the instance of [CreateOfferRuleResponseDataConfigExclusionsConditionsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateOfferRuleResponseDataConfigExclusionsConditionsItem? fromJson(dynamic value) => CreateOfferRuleResponseDataConfigExclusionsConditionsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateOfferRuleResponseDataConfigExclusionsConditionsItem].
-  static const values = <CreateOfferRuleResponseDataConfigExclusionsConditionsItem>[
-    new_,
-    good,
-    likeNew,
-    fair,
-    poor,
-    refurbished,
-  ];
-
-  static CreateOfferRuleResponseDataConfigExclusionsConditionsItem fromJson(dynamic value) =>
-    CreateOfferRuleResponseDataConfigExclusionsConditionsItemTypeTransformer().decode(value);
-
-  static List<CreateOfferRuleResponseDataConfigExclusionsConditionsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateOfferRuleResponseDataConfigExclusionsConditionsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateOfferRuleResponseDataConfigExclusionsConditionsItem>[];
+  /// Returns a [List] containing instances of [CreateOfferRuleResponseDataConfigExclusionsConditionsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateOfferRuleResponseDataConfigExclusionsConditionsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateOfferRuleResponseDataConfigExclusionsConditionsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateOfferRuleResponseDataConfigExclusionsConditionsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateOfferRuleResponseDataConfigExclusionsConditionsItem] to String,
@@ -56,9 +59,11 @@ class CreateOfferRuleResponseDataConfigExclusionsConditionsItemTypeTransformer {
 
   const CreateOfferRuleResponseDataConfigExclusionsConditionsItemTypeTransformer._();
 
-  String encode(CreateOfferRuleResponseDataConfigExclusionsConditionsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateOfferRuleResponseDataConfigExclusionsConditionsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateOfferRuleResponseDataConfigExclusionsConditionsItem.
+  /// Returns the instance of [CreateOfferRuleResponseDataConfigExclusionsConditionsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -66,17 +71,20 @@ class CreateOfferRuleResponseDataConfigExclusionsConditionsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateOfferRuleResponseDataConfigExclusionsConditionsItem decode(dynamic data, {bool allowNull}) {
+  CreateOfferRuleResponseDataConfigExclusionsConditionsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateOfferRuleResponseDataConfigExclusionsConditionsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'new': return CreateOfferRuleResponseDataConfigExclusionsConditionsItem.new_;
-        case r'good': return CreateOfferRuleResponseDataConfigExclusionsConditionsItem.good;
-        case r'like_new': return CreateOfferRuleResponseDataConfigExclusionsConditionsItem.likeNew;
         case r'fair': return CreateOfferRuleResponseDataConfigExclusionsConditionsItem.fair;
-        case r'poor': return CreateOfferRuleResponseDataConfigExclusionsConditionsItem.poor;
+        case r'good': return CreateOfferRuleResponseDataConfigExclusionsConditionsItem.good;
         case r'refurbished': return CreateOfferRuleResponseDataConfigExclusionsConditionsItem.refurbished;
+        case r'like_new': return CreateOfferRuleResponseDataConfigExclusionsConditionsItem.likeNew;
+        case r'poor': return CreateOfferRuleResponseDataConfigExclusionsConditionsItem.poor;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -84,7 +92,7 @@ class CreateOfferRuleResponseDataConfigExclusionsConditionsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateOfferRuleResponseDataConfigExclusionsConditionsItemTypeTransformer] instance.
-  static CreateOfferRuleResponseDataConfigExclusionsConditionsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateOfferRuleResponseDataConfigExclusionsConditionsItemTypeTransformer? _instance;
 }
 

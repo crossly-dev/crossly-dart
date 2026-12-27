@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class CreateDropResponse {
   /// Returns a new [CreateDropResponse] instance.
   CreateDropResponse({
-    @required this.drop,
+    required this.drop,
   });
 
   ListDropMineItem drop;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateDropResponse &&
-     other.drop == drop;
+    other.drop == drop;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (drop == null ? 0 : drop.hashCode);
+    // ignore: unnecessary_parenthesis
+    (drop.hashCode);
 
   @override
   String toString() => 'CreateDropResponse[drop=$drop]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'drop'] = drop;
+      json[r'drop'] = this.drop;
     return json;
   }
 
   /// Returns a new [CreateDropResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateDropResponse fromJson(dynamic value) {
+  static CreateDropResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'drop'), 'Required key "CreateDropResponse[drop]" is missing from JSON.');
+        assert(json[r'drop'] != null, 'Required key "CreateDropResponse[drop]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateDropResponse(
-        drop: ListDropMineItem.fromJson(json[r'drop']),
+        drop: ListDropMineItem.fromJson(json[r'drop'])!,
       );
     }
     return null;
   }
 
-  static List<CreateDropResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDropResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDropResponse>[];
+  static List<CreateDropResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDropResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDropResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateDropResponse> mapFromJson(dynamic json) {
     final map = <String, CreateDropResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateDropResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateDropResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateDropResponse-objects as value to a dart map
-  static Map<String, List<CreateDropResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateDropResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateDropResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateDropResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateDropResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'drop',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class GetCreatorItemTemplateResponse {
   /// Returns a new [GetCreatorItemTemplateResponse] instance.
   GetCreatorItemTemplateResponse({
-    @required this.data,
+    required this.data,
   });
 
   GetCreatorItemTemplateResponseData data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCreatorItemTemplateResponse &&
-     other.data == data;
+    other.data == data;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (data == null ? 0 : data.hashCode);
+    // ignore: unnecessary_parenthesis
+    (data.hashCode);
 
   @override
   String toString() => 'GetCreatorItemTemplateResponse[data=$data]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'data'] = data;
+      json[r'data'] = this.data;
     return json;
   }
 
   /// Returns a new [GetCreatorItemTemplateResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetCreatorItemTemplateResponse fromJson(dynamic value) {
+  static GetCreatorItemTemplateResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'data'), 'Required key "GetCreatorItemTemplateResponse[data]" is missing from JSON.');
+        assert(json[r'data'] != null, 'Required key "GetCreatorItemTemplateResponse[data]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetCreatorItemTemplateResponse(
-        data: GetCreatorItemTemplateResponseData.fromJson(json[r'data']),
+        data: GetCreatorItemTemplateResponseData.fromJson(json[r'data'])!,
       );
     }
     return null;
   }
 
-  static List<GetCreatorItemTemplateResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCreatorItemTemplateResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCreatorItemTemplateResponse>[];
+  static List<GetCreatorItemTemplateResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCreatorItemTemplateResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCreatorItemTemplateResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetCreatorItemTemplateResponse> mapFromJson(dynamic json) {
     final map = <String, GetCreatorItemTemplateResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetCreatorItemTemplateResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetCreatorItemTemplateResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetCreatorItemTemplateResponse-objects as value to a dart map
-  static Map<String, List<GetCreatorItemTemplateResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetCreatorItemTemplateResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetCreatorItemTemplateResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetCreatorItemTemplateResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetCreatorItemTemplateResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'data',
+  };
 }
 

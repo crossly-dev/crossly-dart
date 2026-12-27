@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,31 +17,41 @@ class CreateWorldConventionWithdrawRequest {
     this.status,
   });
 
-  String username;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? username;
 
-  CreateWorldConventionWithdrawRequestStatusEnum status;
+  CreateWorldConventionWithdrawRequestStatusEnum? status;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldConventionWithdrawRequest &&
-     other.username == username &&
-     other.status == status;
+    other.username == username &&
+    other.status == status;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (username == null ? 0 : username.hashCode) +
-    (status == null ? 0 : status.hashCode);
+    // ignore: unnecessary_parenthesis
+    (username == null ? 0 : username!.hashCode) +
+    (status == null ? 0 : status!.hashCode);
 
   @override
   String toString() => 'CreateWorldConventionWithdrawRequest[username=$username, status=$status]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (username != null) {
-      json[r'username'] = username;
+    if (this.username != null) {
+      json[r'username'] = this.username;
+    } else {
+      json[r'username'] = null;
     }
-    if (status != null) {
-      json[r'status'] = status;
+    if (this.status != null) {
+      json[r'status'] = this.status;
+    } else {
+      json[r'status'] = null;
     }
     return json;
   }
@@ -49,9 +59,17 @@ class CreateWorldConventionWithdrawRequest {
   /// Returns a new [CreateWorldConventionWithdrawRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldConventionWithdrawRequest fromJson(dynamic value) {
+  static CreateWorldConventionWithdrawRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateWorldConventionWithdrawRequest(
         username: mapValueOfType<String>(json, r'username'),
         status: CreateWorldConventionWithdrawRequestStatusEnum.fromJson(json[r'status']),
@@ -60,68 +78,87 @@ class CreateWorldConventionWithdrawRequest {
     return null;
   }
 
-  static List<CreateWorldConventionWithdrawRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldConventionWithdrawRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldConventionWithdrawRequest>[];
+  static List<CreateWorldConventionWithdrawRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldConventionWithdrawRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldConventionWithdrawRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldConventionWithdrawRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWorldConventionWithdrawRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldConventionWithdrawRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldConventionWithdrawRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldConventionWithdrawRequest-objects as value to a dart map
-  static Map<String, List<CreateWorldConventionWithdrawRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldConventionWithdrawRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldConventionWithdrawRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldConventionWithdrawRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldConventionWithdrawRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class CreateWorldConventionWithdrawRequestStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldConventionWithdrawRequestStatusEnum._(this.value);
+enum CreateWorldConventionWithdrawRequestStatusEnum {
+  declined._(r'declined'),
+  withdrawn._(r'withdrawn'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldConventionWithdrawRequestStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const declined = CreateWorldConventionWithdrawRequestStatusEnum._(r'declined');
-  static const withdrawn = CreateWorldConventionWithdrawRequestStatusEnum._(r'withdrawn');
+  /// Returns the instance of [CreateWorldConventionWithdrawRequestStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldConventionWithdrawRequestStatusEnum? fromJson(dynamic value) => CreateWorldConventionWithdrawRequestStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldConventionWithdrawRequestStatusEnum].
-  static const values = <CreateWorldConventionWithdrawRequestStatusEnum>[
-    declined,
-    withdrawn,
-  ];
-
-  static CreateWorldConventionWithdrawRequestStatusEnum fromJson(dynamic value) =>
-    CreateWorldConventionWithdrawRequestStatusEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldConventionWithdrawRequestStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldConventionWithdrawRequestStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldConventionWithdrawRequestStatusEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldConventionWithdrawRequestStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldConventionWithdrawRequestStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldConventionWithdrawRequestStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldConventionWithdrawRequestStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldConventionWithdrawRequestStatusEnum] to String,
@@ -131,9 +168,10 @@ class CreateWorldConventionWithdrawRequestStatusEnumTypeTransformer {
 
   const CreateWorldConventionWithdrawRequestStatusEnumTypeTransformer._();
 
-  String encode(CreateWorldConventionWithdrawRequestStatusEnum data) => data.value;
+  String encode(CreateWorldConventionWithdrawRequestStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldConventionWithdrawRequestStatusEnum.
+  /// Returns the instance of [CreateWorldConventionWithdrawRequestStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -141,13 +179,16 @@ class CreateWorldConventionWithdrawRequestStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldConventionWithdrawRequestStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldConventionWithdrawRequestStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldConventionWithdrawRequestStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'declined': return CreateWorldConventionWithdrawRequestStatusEnum.declined;
         case r'withdrawn': return CreateWorldConventionWithdrawRequestStatusEnum.withdrawn;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -155,8 +196,8 @@ class CreateWorldConventionWithdrawRequestStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldConventionWithdrawRequestStatusEnumTypeTransformer] instance.
-  static CreateWorldConventionWithdrawRequestStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldConventionWithdrawRequestStatusEnumTypeTransformer? _instance;
 }
 
 

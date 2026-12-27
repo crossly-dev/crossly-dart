@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,40 +11,44 @@
 part of openapi.api;
 
 
-class ListProductSetsItemFiltersStatusesItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListProductSetsItemFiltersStatusesItem._(this.value);
+enum ListProductSetsItemFiltersStatusesItem {
+  active._(r'active'),
+  draft._(r'draft'),
+  paused._(r'paused'),
+  archived._(r'archived'),
+  sold._(r'sold'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListProductSetsItemFiltersStatusesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = ListProductSetsItemFiltersStatusesItem._(r'active');
-  static const draft = ListProductSetsItemFiltersStatusesItem._(r'draft');
-  static const paused = ListProductSetsItemFiltersStatusesItem._(r'paused');
-  static const archived = ListProductSetsItemFiltersStatusesItem._(r'archived');
-  static const sold = ListProductSetsItemFiltersStatusesItem._(r'sold');
+  /// Returns the instance of [ListProductSetsItemFiltersStatusesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListProductSetsItemFiltersStatusesItem? fromJson(dynamic value) => ListProductSetsItemFiltersStatusesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListProductSetsItemFiltersStatusesItem].
-  static const values = <ListProductSetsItemFiltersStatusesItem>[
-    active,
-    draft,
-    paused,
-    archived,
-    sold,
-  ];
-
-  static ListProductSetsItemFiltersStatusesItem fromJson(dynamic value) =>
-    ListProductSetsItemFiltersStatusesItemTypeTransformer().decode(value);
-
-  static List<ListProductSetsItemFiltersStatusesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListProductSetsItemFiltersStatusesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListProductSetsItemFiltersStatusesItem>[];
+  /// Returns a [List] containing instances of [ListProductSetsItemFiltersStatusesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListProductSetsItemFiltersStatusesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListProductSetsItemFiltersStatusesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListProductSetsItemFiltersStatusesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListProductSetsItemFiltersStatusesItem] to String,
@@ -54,9 +58,11 @@ class ListProductSetsItemFiltersStatusesItemTypeTransformer {
 
   const ListProductSetsItemFiltersStatusesItemTypeTransformer._();
 
-  String encode(ListProductSetsItemFiltersStatusesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListProductSetsItemFiltersStatusesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListProductSetsItemFiltersStatusesItem.
+  /// Returns the instance of [ListProductSetsItemFiltersStatusesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -64,16 +70,19 @@ class ListProductSetsItemFiltersStatusesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListProductSetsItemFiltersStatusesItem decode(dynamic data, {bool allowNull}) {
+  ListProductSetsItemFiltersStatusesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListProductSetsItemFiltersStatusesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return ListProductSetsItemFiltersStatusesItem.active;
         case r'draft': return ListProductSetsItemFiltersStatusesItem.draft;
         case r'paused': return ListProductSetsItemFiltersStatusesItem.paused;
         case r'archived': return ListProductSetsItemFiltersStatusesItem.archived;
         case r'sold': return ListProductSetsItemFiltersStatusesItem.sold;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -81,7 +90,7 @@ class ListProductSetsItemFiltersStatusesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListProductSetsItemFiltersStatusesItemTypeTransformer] instance.
-  static ListProductSetsItemFiltersStatusesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListProductSetsItemFiltersStatusesItemTypeTransformer? _instance;
 }
 

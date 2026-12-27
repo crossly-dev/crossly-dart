@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -27,13 +27,37 @@ class CreateCreatorExperienceKeyResponseN201DataKey {
     this.createdAt,
   });
 
-  String id;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? id;
 
-  String name;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? name;
 
-  String prefix;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? prefix;
 
-  String environment;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? environment;
 
   List<String> scopes;
 
@@ -41,87 +65,105 @@ class CreateCreatorExperienceKeyResponseN201DataKey {
 
   List<String> ipAllowlist;
 
-  String expiresAt;
+  String? expiresAt;
 
-  String lastUsedAt;
+  String? lastUsedAt;
 
-  String lastUsedIp;
+  String? lastUsedIp;
 
-  String rotatedFromId;
+  String? rotatedFromId;
 
-  String createdAt;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? createdAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCreatorExperienceKeyResponseN201DataKey &&
-     other.id == id &&
-     other.name == name &&
-     other.prefix == prefix &&
-     other.environment == environment &&
-     other.scopes == scopes &&
-     other.experienceIds == experienceIds &&
-     other.ipAllowlist == ipAllowlist &&
-     other.expiresAt == expiresAt &&
-     other.lastUsedAt == lastUsedAt &&
-     other.lastUsedIp == lastUsedIp &&
-     other.rotatedFromId == rotatedFromId &&
-     other.createdAt == createdAt;
+    other.id == id &&
+    other.name == name &&
+    other.prefix == prefix &&
+    other.environment == environment &&
+    _deepEquality.equals(other.scopes, scopes) &&
+    _deepEquality.equals(other.experienceIds, experienceIds) &&
+    _deepEquality.equals(other.ipAllowlist, ipAllowlist) &&
+    other.expiresAt == expiresAt &&
+    other.lastUsedAt == lastUsedAt &&
+    other.lastUsedIp == lastUsedIp &&
+    other.rotatedFromId == rotatedFromId &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (prefix == null ? 0 : prefix.hashCode) +
-    (environment == null ? 0 : environment.hashCode) +
-    (scopes == null ? 0 : scopes.hashCode) +
-    (experienceIds == null ? 0 : experienceIds.hashCode) +
-    (ipAllowlist == null ? 0 : ipAllowlist.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (lastUsedAt == null ? 0 : lastUsedAt.hashCode) +
-    (lastUsedIp == null ? 0 : lastUsedIp.hashCode) +
-    (rotatedFromId == null ? 0 : rotatedFromId.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id == null ? 0 : id!.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (prefix == null ? 0 : prefix!.hashCode) +
+    (environment == null ? 0 : environment!.hashCode) +
+    (scopes.hashCode) +
+    (experienceIds.hashCode) +
+    (ipAllowlist.hashCode) +
+    (expiresAt == null ? 0 : expiresAt!.hashCode) +
+    (lastUsedAt == null ? 0 : lastUsedAt!.hashCode) +
+    (lastUsedIp == null ? 0 : lastUsedIp!.hashCode) +
+    (rotatedFromId == null ? 0 : rotatedFromId!.hashCode) +
+    (createdAt == null ? 0 : createdAt!.hashCode);
 
   @override
   String toString() => 'CreateCreatorExperienceKeyResponseN201DataKey[id=$id, name=$name, prefix=$prefix, environment=$environment, scopes=$scopes, experienceIds=$experienceIds, ipAllowlist=$ipAllowlist, expiresAt=$expiresAt, lastUsedAt=$lastUsedAt, lastUsedIp=$lastUsedIp, rotatedFromId=$rotatedFromId, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) {
-      json[r'id'] = id;
+    if (this.id != null) {
+      json[r'id'] = this.id;
+    } else {
+      json[r'id'] = null;
     }
-    if (name != null) {
-      json[r'name'] = name;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (prefix != null) {
-      json[r'prefix'] = prefix;
+    if (this.prefix != null) {
+      json[r'prefix'] = this.prefix;
+    } else {
+      json[r'prefix'] = null;
     }
-    if (environment != null) {
-      json[r'environment'] = environment;
+    if (this.environment != null) {
+      json[r'environment'] = this.environment;
+    } else {
+      json[r'environment'] = null;
     }
-    if (scopes != null) {
-      json[r'scopes'] = scopes;
+      json[r'scopes'] = this.scopes;
+      json[r'experienceIds'] = this.experienceIds;
+      json[r'ipAllowlist'] = this.ipAllowlist;
+    if (this.expiresAt != null) {
+      json[r'expiresAt'] = this.expiresAt;
+    } else {
+      json[r'expiresAt'] = null;
     }
-    if (experienceIds != null) {
-      json[r'experienceIds'] = experienceIds;
+    if (this.lastUsedAt != null) {
+      json[r'lastUsedAt'] = this.lastUsedAt;
+    } else {
+      json[r'lastUsedAt'] = null;
     }
-    if (ipAllowlist != null) {
-      json[r'ipAllowlist'] = ipAllowlist;
+    if (this.lastUsedIp != null) {
+      json[r'lastUsedIp'] = this.lastUsedIp;
+    } else {
+      json[r'lastUsedIp'] = null;
     }
-    if (expiresAt != null) {
-      json[r'expiresAt'] = expiresAt;
+    if (this.rotatedFromId != null) {
+      json[r'rotatedFromId'] = this.rotatedFromId;
+    } else {
+      json[r'rotatedFromId'] = null;
     }
-    if (lastUsedAt != null) {
-      json[r'lastUsedAt'] = lastUsedAt;
-    }
-    if (lastUsedIp != null) {
-      json[r'lastUsedIp'] = lastUsedIp;
-    }
-    if (rotatedFromId != null) {
-      json[r'rotatedFromId'] = rotatedFromId;
-    }
-    if (createdAt != null) {
-      json[r'createdAt'] = createdAt;
+    if (this.createdAt != null) {
+      json[r'createdAt'] = this.createdAt;
+    } else {
+      json[r'createdAt'] = null;
     }
     return json;
   }
@@ -129,23 +171,31 @@ class CreateCreatorExperienceKeyResponseN201DataKey {
   /// Returns a new [CreateCreatorExperienceKeyResponseN201DataKey] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateCreatorExperienceKeyResponseN201DataKey fromJson(dynamic value) {
+  static CreateCreatorExperienceKeyResponseN201DataKey? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateCreatorExperienceKeyResponseN201DataKey(
         id: mapValueOfType<String>(json, r'id'),
         name: mapValueOfType<String>(json, r'name'),
         prefix: mapValueOfType<String>(json, r'prefix'),
         environment: mapValueOfType<String>(json, r'environment'),
-        scopes: json[r'scopes'] is List
-          ? (json[r'scopes'] as List).cast<String>()
-          : null,
-        experienceIds: json[r'experienceIds'] is List
-          ? (json[r'experienceIds'] as List).cast<String>()
-          : null,
-        ipAllowlist: json[r'ipAllowlist'] is List
-          ? (json[r'ipAllowlist'] as List).cast<String>()
-          : null,
+        scopes: json[r'scopes'] is Iterable
+            ? (json[r'scopes'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        experienceIds: json[r'experienceIds'] is Iterable
+            ? (json[r'experienceIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        ipAllowlist: json[r'ipAllowlist'] is Iterable
+            ? (json[r'ipAllowlist'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         expiresAt: mapValueOfType<String>(json, r'expiresAt'),
         lastUsedAt: mapValueOfType<String>(json, r'lastUsedAt'),
         lastUsedIp: mapValueOfType<String>(json, r'lastUsedIp'),
@@ -156,36 +206,48 @@ class CreateCreatorExperienceKeyResponseN201DataKey {
     return null;
   }
 
-  static List<CreateCreatorExperienceKeyResponseN201DataKey> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCreatorExperienceKeyResponseN201DataKey.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCreatorExperienceKeyResponseN201DataKey>[];
+  static List<CreateCreatorExperienceKeyResponseN201DataKey> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCreatorExperienceKeyResponseN201DataKey>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCreatorExperienceKeyResponseN201DataKey.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateCreatorExperienceKeyResponseN201DataKey> mapFromJson(dynamic json) {
     final map = <String, CreateCreatorExperienceKeyResponseN201DataKey>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateCreatorExperienceKeyResponseN201DataKey.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateCreatorExperienceKeyResponseN201DataKey.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateCreatorExperienceKeyResponseN201DataKey-objects as value to a dart map
-  static Map<String, List<CreateCreatorExperienceKeyResponseN201DataKey>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateCreatorExperienceKeyResponseN201DataKey>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateCreatorExperienceKeyResponseN201DataKey>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateCreatorExperienceKeyResponseN201DataKey.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateCreatorExperienceKeyResponseN201DataKey.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

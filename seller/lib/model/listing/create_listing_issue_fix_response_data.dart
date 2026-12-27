@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,54 +13,58 @@ part of openapi.api;
 class CreateListingIssueFixResponseData {
   /// Returns a new [CreateListingIssueFixResponseData] instance.
   CreateListingIssueFixResponseData({
-    @required this.key,
+    required this.key,
     this.verb,
-    @required this.status,
-    @required this.message,
+    required this.status,
+    required this.message,
     this.bulkJobId,
   });
 
   String key;
 
-  CreateListingIssueFixResponseDataVerbEnum verb;
+  CreateListingIssueFixResponseDataVerbEnum? verb;
 
   /// queued = sent to the marketplace (the issue clears once it lands); done = fixed now; cleared = nothing to fix.
   CreateListingIssueFixResponseDataStatusEnum status;
 
   String message;
 
-  String bulkJobId;
+  String? bulkJobId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingIssueFixResponseData &&
-     other.key == key &&
-     other.verb == verb &&
-     other.status == status &&
-     other.message == message &&
-     other.bulkJobId == bulkJobId;
+    other.key == key &&
+    other.verb == verb &&
+    other.status == status &&
+    other.message == message &&
+    other.bulkJobId == bulkJobId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (verb == null ? 0 : verb.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (message == null ? 0 : message.hashCode) +
-    (bulkJobId == null ? 0 : bulkJobId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (verb == null ? 0 : verb!.hashCode) +
+    (status.hashCode) +
+    (message.hashCode) +
+    (bulkJobId == null ? 0 : bulkJobId!.hashCode);
 
   @override
   String toString() => 'CreateListingIssueFixResponseData[key=$key, verb=$verb, status=$status, message=$message, bulkJobId=$bulkJobId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-    if (verb != null) {
-      json[r'verb'] = verb;
+      json[r'key'] = this.key;
+    if (this.verb != null) {
+      json[r'verb'] = this.verb;
+    } else {
+      json[r'verb'] = null;
     }
-      json[r'status'] = status;
-      json[r'message'] = message;
-    if (bulkJobId != null) {
-      json[r'bulkJobId'] = bulkJobId;
+      json[r'status'] = this.status;
+      json[r'message'] = this.message;
+    if (this.bulkJobId != null) {
+      json[r'bulkJobId'] = this.bulkJobId;
+    } else {
+      json[r'bulkJobId'] = null;
     }
     return json;
   }
@@ -68,92 +72,124 @@ class CreateListingIssueFixResponseData {
   /// Returns a new [CreateListingIssueFixResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingIssueFixResponseData fromJson(dynamic value) {
+  static CreateListingIssueFixResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "CreateListingIssueFixResponseData[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "CreateListingIssueFixResponseData[key]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "CreateListingIssueFixResponseData[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "CreateListingIssueFixResponseData[status]" has a null value in JSON.');
+        assert(json.containsKey(r'message'), 'Required key "CreateListingIssueFixResponseData[message]" is missing from JSON.');
+        assert(json[r'message'] != null, 'Required key "CreateListingIssueFixResponseData[message]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateListingIssueFixResponseData(
-        key: mapValueOfType<String>(json, r'key'),
+        key: mapValueOfType<String>(json, r'key')!,
         verb: CreateListingIssueFixResponseDataVerbEnum.fromJson(json[r'verb']),
-        status: CreateListingIssueFixResponseDataStatusEnum.fromJson(json[r'status']),
-        message: mapValueOfType<String>(json, r'message'),
+        status: CreateListingIssueFixResponseDataStatusEnum.fromJson(json[r'status'])!,
+        message: mapValueOfType<String>(json, r'message')!,
         bulkJobId: mapValueOfType<String>(json, r'bulkJobId'),
       );
     }
     return null;
   }
 
-  static List<CreateListingIssueFixResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingIssueFixResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingIssueFixResponseData>[];
+  static List<CreateListingIssueFixResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingIssueFixResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingIssueFixResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingIssueFixResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateListingIssueFixResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingIssueFixResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingIssueFixResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingIssueFixResponseData-objects as value to a dart map
-  static Map<String, List<CreateListingIssueFixResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingIssueFixResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingIssueFixResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingIssueFixResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingIssueFixResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'status',
+    'message',
+  };
 }
 
 
-class CreateListingIssueFixResponseDataVerbEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingIssueFixResponseDataVerbEnum._(this.value);
+enum CreateListingIssueFixResponseDataVerbEnum {
+  delist._(r'delist'),
+  pushQuantity._(r'push_quantity'),
+  applyPrice._(r'apply_price'),
+  addSku._(r'add_sku'),
+  retryPublish._(r'retry_publish'),
+  checkStatus._(r'check_status'),
+  linkInventory._(r'link_inventory'),
+  resolveVariations._(r'resolve_variations'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingIssueFixResponseDataVerbEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const delist = CreateListingIssueFixResponseDataVerbEnum._(r'delist');
-  static const pushQuantity = CreateListingIssueFixResponseDataVerbEnum._(r'push_quantity');
-  static const applyPrice = CreateListingIssueFixResponseDataVerbEnum._(r'apply_price');
-  static const addSku = CreateListingIssueFixResponseDataVerbEnum._(r'add_sku');
-  static const retryPublish = CreateListingIssueFixResponseDataVerbEnum._(r'retry_publish');
-  static const checkStatus = CreateListingIssueFixResponseDataVerbEnum._(r'check_status');
-  static const linkInventory = CreateListingIssueFixResponseDataVerbEnum._(r'link_inventory');
+  /// Returns the instance of [CreateListingIssueFixResponseDataVerbEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingIssueFixResponseDataVerbEnum? fromJson(dynamic value) => CreateListingIssueFixResponseDataVerbEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingIssueFixResponseDataVerbEnum].
-  static const values = <CreateListingIssueFixResponseDataVerbEnum>[
-    delist,
-    pushQuantity,
-    applyPrice,
-    addSku,
-    retryPublish,
-    checkStatus,
-    linkInventory,
-  ];
-
-  static CreateListingIssueFixResponseDataVerbEnum fromJson(dynamic value) =>
-    CreateListingIssueFixResponseDataVerbEnumTypeTransformer().decode(value);
-
-  static List<CreateListingIssueFixResponseDataVerbEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingIssueFixResponseDataVerbEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingIssueFixResponseDataVerbEnum>[];
+  /// Returns a [List] containing instances of [CreateListingIssueFixResponseDataVerbEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingIssueFixResponseDataVerbEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingIssueFixResponseDataVerbEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingIssueFixResponseDataVerbEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingIssueFixResponseDataVerbEnum] to String,
@@ -163,9 +199,10 @@ class CreateListingIssueFixResponseDataVerbEnumTypeTransformer {
 
   const CreateListingIssueFixResponseDataVerbEnumTypeTransformer._();
 
-  String encode(CreateListingIssueFixResponseDataVerbEnum data) => data.value;
+  String encode(CreateListingIssueFixResponseDataVerbEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingIssueFixResponseDataVerbEnum.
+  /// Returns the instance of [CreateListingIssueFixResponseDataVerbEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -173,9 +210,12 @@ class CreateListingIssueFixResponseDataVerbEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingIssueFixResponseDataVerbEnum decode(dynamic data, {bool allowNull}) {
+  CreateListingIssueFixResponseDataVerbEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingIssueFixResponseDataVerbEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'delist': return CreateListingIssueFixResponseDataVerbEnum.delist;
         case r'push_quantity': return CreateListingIssueFixResponseDataVerbEnum.pushQuantity;
         case r'apply_price': return CreateListingIssueFixResponseDataVerbEnum.applyPrice;
@@ -183,8 +223,9 @@ class CreateListingIssueFixResponseDataVerbEnumTypeTransformer {
         case r'retry_publish': return CreateListingIssueFixResponseDataVerbEnum.retryPublish;
         case r'check_status': return CreateListingIssueFixResponseDataVerbEnum.checkStatus;
         case r'link_inventory': return CreateListingIssueFixResponseDataVerbEnum.linkInventory;
+        case r'resolve_variations': return CreateListingIssueFixResponseDataVerbEnum.resolveVariations;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -192,42 +233,48 @@ class CreateListingIssueFixResponseDataVerbEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateListingIssueFixResponseDataVerbEnumTypeTransformer] instance.
-  static CreateListingIssueFixResponseDataVerbEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingIssueFixResponseDataVerbEnumTypeTransformer? _instance;
 }
 
 
 /// queued = sent to the marketplace (the issue clears once it lands); done = fixed now; cleared = nothing to fix.
-class CreateListingIssueFixResponseDataStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingIssueFixResponseDataStatusEnum._(this.value);
+enum CreateListingIssueFixResponseDataStatusEnum {
+  queued._(r'queued'),
+  done._(r'done'),
+  cleared._(r'cleared'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingIssueFixResponseDataStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const queued = CreateListingIssueFixResponseDataStatusEnum._(r'queued');
-  static const done = CreateListingIssueFixResponseDataStatusEnum._(r'done');
-  static const cleared = CreateListingIssueFixResponseDataStatusEnum._(r'cleared');
+  /// Returns the instance of [CreateListingIssueFixResponseDataStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingIssueFixResponseDataStatusEnum? fromJson(dynamic value) => CreateListingIssueFixResponseDataStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingIssueFixResponseDataStatusEnum].
-  static const values = <CreateListingIssueFixResponseDataStatusEnum>[
-    queued,
-    done,
-    cleared,
-  ];
-
-  static CreateListingIssueFixResponseDataStatusEnum fromJson(dynamic value) =>
-    CreateListingIssueFixResponseDataStatusEnumTypeTransformer().decode(value);
-
-  static List<CreateListingIssueFixResponseDataStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingIssueFixResponseDataStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingIssueFixResponseDataStatusEnum>[];
+  /// Returns a [List] containing instances of [CreateListingIssueFixResponseDataStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingIssueFixResponseDataStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingIssueFixResponseDataStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingIssueFixResponseDataStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingIssueFixResponseDataStatusEnum] to String,
@@ -237,9 +284,10 @@ class CreateListingIssueFixResponseDataStatusEnumTypeTransformer {
 
   const CreateListingIssueFixResponseDataStatusEnumTypeTransformer._();
 
-  String encode(CreateListingIssueFixResponseDataStatusEnum data) => data.value;
+  String encode(CreateListingIssueFixResponseDataStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingIssueFixResponseDataStatusEnum.
+  /// Returns the instance of [CreateListingIssueFixResponseDataStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -247,14 +295,17 @@ class CreateListingIssueFixResponseDataStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingIssueFixResponseDataStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreateListingIssueFixResponseDataStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingIssueFixResponseDataStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'queued': return CreateListingIssueFixResponseDataStatusEnum.queued;
         case r'done': return CreateListingIssueFixResponseDataStatusEnum.done;
         case r'cleared': return CreateListingIssueFixResponseDataStatusEnum.cleared;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -262,8 +313,8 @@ class CreateListingIssueFixResponseDataStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateListingIssueFixResponseDataStatusEnumTypeTransformer] instance.
-  static CreateListingIssueFixResponseDataStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingIssueFixResponseDataStatusEnumTypeTransformer? _instance;
 }
 
 

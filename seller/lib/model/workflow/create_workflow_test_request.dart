@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,7 +14,7 @@ class CreateWorkflowTestRequest {
   /// Returns a new [CreateWorkflowTestRequest] instance.
   CreateWorkflowTestRequest({
     this.graph = const {},
-    this.mode = const CreateWorkflowTestRequestModeEnum._('test'),
+    this.mode = CreateWorkflowTestRequestModeEnum.test,
     this.triggerNodeId,
     this.startNodeId,
     this.stopAfterNodeId,
@@ -28,71 +28,97 @@ class CreateWorkflowTestRequest {
   CreateWorkflowTestRequestModeEnum mode;
 
   /// Trigger node to start from (default: on.manual, else the first trigger).
-  String triggerNodeId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? triggerNodeId;
 
   /// Start the test at this node.
-  String startNodeId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? startNodeId;
 
   /// Stop the test after this node (\"test step\").
-  String stopAfterNodeId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? stopAfterNodeId;
 
   /// Trigger items { json } to test with.
   List<CreateWorkflowRunOnRequestItems> triggerItems;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorkflowTestRequest &&
-     other.graph == graph &&
-     other.mode == mode &&
-     other.triggerNodeId == triggerNodeId &&
-     other.startNodeId == startNodeId &&
-     other.stopAfterNodeId == stopAfterNodeId &&
-     other.triggerItems == triggerItems;
+    _deepEquality.equals(other.graph, graph) &&
+    other.mode == mode &&
+    other.triggerNodeId == triggerNodeId &&
+    other.startNodeId == startNodeId &&
+    other.stopAfterNodeId == stopAfterNodeId &&
+    _deepEquality.equals(other.triggerItems, triggerItems);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (graph == null ? 0 : graph.hashCode) +
-    (mode == null ? 0 : mode.hashCode) +
-    (triggerNodeId == null ? 0 : triggerNodeId.hashCode) +
-    (startNodeId == null ? 0 : startNodeId.hashCode) +
-    (stopAfterNodeId == null ? 0 : stopAfterNodeId.hashCode) +
-    (triggerItems == null ? 0 : triggerItems.hashCode);
+    // ignore: unnecessary_parenthesis
+    (graph.hashCode) +
+    (mode.hashCode) +
+    (triggerNodeId == null ? 0 : triggerNodeId!.hashCode) +
+    (startNodeId == null ? 0 : startNodeId!.hashCode) +
+    (stopAfterNodeId == null ? 0 : stopAfterNodeId!.hashCode) +
+    (triggerItems.hashCode);
 
   @override
   String toString() => 'CreateWorkflowTestRequest[graph=$graph, mode=$mode, triggerNodeId=$triggerNodeId, startNodeId=$startNodeId, stopAfterNodeId=$stopAfterNodeId, triggerItems=$triggerItems]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (graph != null) {
-      json[r'graph'] = graph;
+      json[r'graph'] = this.graph;
+      json[r'mode'] = this.mode;
+    if (this.triggerNodeId != null) {
+      json[r'triggerNodeId'] = this.triggerNodeId;
+    } else {
+      json[r'triggerNodeId'] = null;
     }
-    if (mode != null) {
-      json[r'mode'] = mode;
+    if (this.startNodeId != null) {
+      json[r'startNodeId'] = this.startNodeId;
+    } else {
+      json[r'startNodeId'] = null;
     }
-    if (triggerNodeId != null) {
-      json[r'triggerNodeId'] = triggerNodeId;
+    if (this.stopAfterNodeId != null) {
+      json[r'stopAfterNodeId'] = this.stopAfterNodeId;
+    } else {
+      json[r'stopAfterNodeId'] = null;
     }
-    if (startNodeId != null) {
-      json[r'startNodeId'] = startNodeId;
-    }
-    if (stopAfterNodeId != null) {
-      json[r'stopAfterNodeId'] = stopAfterNodeId;
-    }
-    if (triggerItems != null) {
-      json[r'triggerItems'] = triggerItems;
-    }
+      json[r'triggerItems'] = this.triggerItems;
     return json;
   }
 
   /// Returns a new [CreateWorkflowTestRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorkflowTestRequest fromJson(dynamic value) {
+  static CreateWorkflowTestRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateWorkflowTestRequest(
-        graph: mapValueOfType<Map<String, Object>>(json, r'graph'),
-        mode: CreateWorkflowTestRequestModeEnum.fromJson(json[r'mode']),
+        graph: mapCastOfType<String, Object>(json, r'graph') ?? const {},
+        mode: CreateWorkflowTestRequestModeEnum.fromJson(json[r'mode']) ?? CreateWorkflowTestRequestModeEnum.test,
         triggerNodeId: mapValueOfType<String>(json, r'triggerNodeId'),
         startNodeId: mapValueOfType<String>(json, r'startNodeId'),
         stopAfterNodeId: mapValueOfType<String>(json, r'stopAfterNodeId'),
@@ -102,68 +128,87 @@ class CreateWorkflowTestRequest {
     return null;
   }
 
-  static List<CreateWorkflowTestRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorkflowTestRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorkflowTestRequest>[];
+  static List<CreateWorkflowTestRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorkflowTestRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorkflowTestRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorkflowTestRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWorkflowTestRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorkflowTestRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorkflowTestRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorkflowTestRequest-objects as value to a dart map
-  static Map<String, List<CreateWorkflowTestRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorkflowTestRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorkflowTestRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorkflowTestRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorkflowTestRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 /// test (real) or dry (no changes).
-class CreateWorkflowTestRequestModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorkflowTestRequestModeEnum._(this.value);
+enum CreateWorkflowTestRequestModeEnum {
+  test._(r'test'),
+  dry._(r'dry'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorkflowTestRequestModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const test = CreateWorkflowTestRequestModeEnum._(r'test');
-  static const dry = CreateWorkflowTestRequestModeEnum._(r'dry');
+  /// Returns the instance of [CreateWorkflowTestRequestModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorkflowTestRequestModeEnum? fromJson(dynamic value) => CreateWorkflowTestRequestModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorkflowTestRequestModeEnum].
-  static const values = <CreateWorkflowTestRequestModeEnum>[
-    test,
-    dry,
-  ];
-
-  static CreateWorkflowTestRequestModeEnum fromJson(dynamic value) =>
-    CreateWorkflowTestRequestModeEnumTypeTransformer().decode(value);
-
-  static List<CreateWorkflowTestRequestModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorkflowTestRequestModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorkflowTestRequestModeEnum>[];
+  /// Returns a [List] containing instances of [CreateWorkflowTestRequestModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorkflowTestRequestModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorkflowTestRequestModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorkflowTestRequestModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorkflowTestRequestModeEnum] to String,
@@ -173,9 +218,10 @@ class CreateWorkflowTestRequestModeEnumTypeTransformer {
 
   const CreateWorkflowTestRequestModeEnumTypeTransformer._();
 
-  String encode(CreateWorkflowTestRequestModeEnum data) => data.value;
+  String encode(CreateWorkflowTestRequestModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorkflowTestRequestModeEnum.
+  /// Returns the instance of [CreateWorkflowTestRequestModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -183,13 +229,16 @@ class CreateWorkflowTestRequestModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorkflowTestRequestModeEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorkflowTestRequestModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorkflowTestRequestModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'test': return CreateWorkflowTestRequestModeEnum.test;
         case r'dry': return CreateWorkflowTestRequestModeEnum.dry;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -197,8 +246,8 @@ class CreateWorkflowTestRequestModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorkflowTestRequestModeEnumTypeTransformer] instance.
-  static CreateWorkflowTestRequestModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorkflowTestRequestModeEnumTypeTransformer? _instance;
 }
 
 

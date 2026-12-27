@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,21 +13,21 @@ part of openapi.api;
 class GetVaultMarketShareSeryHistoryResponse {
   /// Returns a new [GetVaultMarketShareSeryHistoryResponse] instance.
   GetVaultMarketShareSeryHistoryResponse({
-    @required this.seriesId,
-    @required this.code,
-    @required this.interval,
-    @required this.offeringPriceCents,
+    required this.seriesId,
+    required this.code,
+    required this.interval,
+    required this.offeringPriceCents,
     this.offeringAt,
     this.tradingSince,
-    @required this.lastPriceCents,
+    required this.lastPriceCents,
     this.changeSinceOfferingBps,
-    @required this.trades,
-    @required this.sharesTraded,
+    required this.trades,
+    required this.sharesTraded,
     this.high,
     this.low,
     this.candles = const [],
     this.appraisals = const [],
-    @required this.note,
+    required this.note,
   });
 
   String seriesId;
@@ -38,21 +38,21 @@ class GetVaultMarketShareSeryHistoryResponse {
 
   num offeringPriceCents;
 
-  String offeringAt;
+  String? offeringAt;
 
-  String tradingSince;
+  String? tradingSince;
 
   num lastPriceCents;
 
-  num changeSinceOfferingBps;
+  num? changeSinceOfferingBps;
 
   num trades;
 
   num sharesTraded;
 
-  num high;
+  num? high;
 
-  num low;
+  num? low;
 
   List<GetVaultMarketShareSeryHistoryResponseCandles> candles;
 
@@ -62,179 +62,237 @@ class GetVaultMarketShareSeryHistoryResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketShareSeryHistoryResponse &&
-     other.seriesId == seriesId &&
-     other.code == code &&
-     other.interval == interval &&
-     other.offeringPriceCents == offeringPriceCents &&
-     other.offeringAt == offeringAt &&
-     other.tradingSince == tradingSince &&
-     other.lastPriceCents == lastPriceCents &&
-     other.changeSinceOfferingBps == changeSinceOfferingBps &&
-     other.trades == trades &&
-     other.sharesTraded == sharesTraded &&
-     other.high == high &&
-     other.low == low &&
-     other.candles == candles &&
-     other.appraisals == appraisals &&
-     other.note == note;
+    other.seriesId == seriesId &&
+    other.code == code &&
+    other.interval == interval &&
+    other.offeringPriceCents == offeringPriceCents &&
+    other.offeringAt == offeringAt &&
+    other.tradingSince == tradingSince &&
+    other.lastPriceCents == lastPriceCents &&
+    other.changeSinceOfferingBps == changeSinceOfferingBps &&
+    other.trades == trades &&
+    other.sharesTraded == sharesTraded &&
+    other.high == high &&
+    other.low == low &&
+    _deepEquality.equals(other.candles, candles) &&
+    _deepEquality.equals(other.appraisals, appraisals) &&
+    other.note == note;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (seriesId == null ? 0 : seriesId.hashCode) +
-    (code == null ? 0 : code.hashCode) +
-    (interval == null ? 0 : interval.hashCode) +
-    (offeringPriceCents == null ? 0 : offeringPriceCents.hashCode) +
-    (offeringAt == null ? 0 : offeringAt.hashCode) +
-    (tradingSince == null ? 0 : tradingSince.hashCode) +
-    (lastPriceCents == null ? 0 : lastPriceCents.hashCode) +
-    (changeSinceOfferingBps == null ? 0 : changeSinceOfferingBps.hashCode) +
-    (trades == null ? 0 : trades.hashCode) +
-    (sharesTraded == null ? 0 : sharesTraded.hashCode) +
-    (high == null ? 0 : high.hashCode) +
-    (low == null ? 0 : low.hashCode) +
-    (candles == null ? 0 : candles.hashCode) +
-    (appraisals == null ? 0 : appraisals.hashCode) +
-    (note == null ? 0 : note.hashCode);
+    // ignore: unnecessary_parenthesis
+    (seriesId.hashCode) +
+    (code.hashCode) +
+    (interval.hashCode) +
+    (offeringPriceCents.hashCode) +
+    (offeringAt == null ? 0 : offeringAt!.hashCode) +
+    (tradingSince == null ? 0 : tradingSince!.hashCode) +
+    (lastPriceCents.hashCode) +
+    (changeSinceOfferingBps == null ? 0 : changeSinceOfferingBps!.hashCode) +
+    (trades.hashCode) +
+    (sharesTraded.hashCode) +
+    (high == null ? 0 : high!.hashCode) +
+    (low == null ? 0 : low!.hashCode) +
+    (candles.hashCode) +
+    (appraisals.hashCode) +
+    (note.hashCode);
 
   @override
   String toString() => 'GetVaultMarketShareSeryHistoryResponse[seriesId=$seriesId, code=$code, interval=$interval, offeringPriceCents=$offeringPriceCents, offeringAt=$offeringAt, tradingSince=$tradingSince, lastPriceCents=$lastPriceCents, changeSinceOfferingBps=$changeSinceOfferingBps, trades=$trades, sharesTraded=$sharesTraded, high=$high, low=$low, candles=$candles, appraisals=$appraisals, note=$note]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'seriesId'] = seriesId;
-      json[r'code'] = code;
-      json[r'interval'] = interval;
-      json[r'offeringPriceCents'] = offeringPriceCents;
-    if (offeringAt != null) {
-      json[r'offeringAt'] = offeringAt;
+      json[r'seriesId'] = this.seriesId;
+      json[r'code'] = this.code;
+      json[r'interval'] = this.interval;
+      json[r'offeringPriceCents'] = this.offeringPriceCents;
+    if (this.offeringAt != null) {
+      json[r'offeringAt'] = this.offeringAt;
+    } else {
+      json[r'offeringAt'] = null;
     }
-    if (tradingSince != null) {
-      json[r'tradingSince'] = tradingSince;
+    if (this.tradingSince != null) {
+      json[r'tradingSince'] = this.tradingSince;
+    } else {
+      json[r'tradingSince'] = null;
     }
-      json[r'lastPriceCents'] = lastPriceCents;
-    if (changeSinceOfferingBps != null) {
-      json[r'changeSinceOfferingBps'] = changeSinceOfferingBps;
+      json[r'lastPriceCents'] = this.lastPriceCents;
+    if (this.changeSinceOfferingBps != null) {
+      json[r'changeSinceOfferingBps'] = this.changeSinceOfferingBps;
+    } else {
+      json[r'changeSinceOfferingBps'] = null;
     }
-      json[r'trades'] = trades;
-      json[r'sharesTraded'] = sharesTraded;
-    if (high != null) {
-      json[r'high'] = high;
+      json[r'trades'] = this.trades;
+      json[r'sharesTraded'] = this.sharesTraded;
+    if (this.high != null) {
+      json[r'high'] = this.high;
+    } else {
+      json[r'high'] = null;
     }
-    if (low != null) {
-      json[r'low'] = low;
+    if (this.low != null) {
+      json[r'low'] = this.low;
+    } else {
+      json[r'low'] = null;
     }
-      json[r'candles'] = candles;
-      json[r'appraisals'] = appraisals;
-      json[r'note'] = note;
+      json[r'candles'] = this.candles;
+      json[r'appraisals'] = this.appraisals;
+      json[r'note'] = this.note;
     return json;
   }
 
   /// Returns a new [GetVaultMarketShareSeryHistoryResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketShareSeryHistoryResponse fromJson(dynamic value) {
+  static GetVaultMarketShareSeryHistoryResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'seriesId'), 'Required key "GetVaultMarketShareSeryHistoryResponse[seriesId]" is missing from JSON.');
+        assert(json[r'seriesId'] != null, 'Required key "GetVaultMarketShareSeryHistoryResponse[seriesId]" has a null value in JSON.');
+        assert(json.containsKey(r'code'), 'Required key "GetVaultMarketShareSeryHistoryResponse[code]" is missing from JSON.');
+        assert(json[r'code'] != null, 'Required key "GetVaultMarketShareSeryHistoryResponse[code]" has a null value in JSON.');
+        assert(json.containsKey(r'interval'), 'Required key "GetVaultMarketShareSeryHistoryResponse[interval]" is missing from JSON.');
+        assert(json[r'interval'] != null, 'Required key "GetVaultMarketShareSeryHistoryResponse[interval]" has a null value in JSON.');
+        assert(json.containsKey(r'offeringPriceCents'), 'Required key "GetVaultMarketShareSeryHistoryResponse[offeringPriceCents]" is missing from JSON.');
+        assert(json[r'offeringPriceCents'] != null, 'Required key "GetVaultMarketShareSeryHistoryResponse[offeringPriceCents]" has a null value in JSON.');
+        assert(json.containsKey(r'lastPriceCents'), 'Required key "GetVaultMarketShareSeryHistoryResponse[lastPriceCents]" is missing from JSON.');
+        assert(json[r'lastPriceCents'] != null, 'Required key "GetVaultMarketShareSeryHistoryResponse[lastPriceCents]" has a null value in JSON.');
+        assert(json.containsKey(r'trades'), 'Required key "GetVaultMarketShareSeryHistoryResponse[trades]" is missing from JSON.');
+        assert(json[r'trades'] != null, 'Required key "GetVaultMarketShareSeryHistoryResponse[trades]" has a null value in JSON.');
+        assert(json.containsKey(r'sharesTraded'), 'Required key "GetVaultMarketShareSeryHistoryResponse[sharesTraded]" is missing from JSON.');
+        assert(json[r'sharesTraded'] != null, 'Required key "GetVaultMarketShareSeryHistoryResponse[sharesTraded]" has a null value in JSON.');
+        assert(json.containsKey(r'candles'), 'Required key "GetVaultMarketShareSeryHistoryResponse[candles]" is missing from JSON.');
+        assert(json[r'candles'] != null, 'Required key "GetVaultMarketShareSeryHistoryResponse[candles]" has a null value in JSON.');
+        assert(json.containsKey(r'appraisals'), 'Required key "GetVaultMarketShareSeryHistoryResponse[appraisals]" is missing from JSON.');
+        assert(json[r'appraisals'] != null, 'Required key "GetVaultMarketShareSeryHistoryResponse[appraisals]" has a null value in JSON.');
+        assert(json.containsKey(r'note'), 'Required key "GetVaultMarketShareSeryHistoryResponse[note]" is missing from JSON.');
+        assert(json[r'note'] != null, 'Required key "GetVaultMarketShareSeryHistoryResponse[note]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketShareSeryHistoryResponse(
-        seriesId: mapValueOfType<String>(json, r'seriesId'),
-        code: mapValueOfType<String>(json, r'code'),
-        interval: GetVaultMarketShareSeryHistoryResponseIntervalEnum.fromJson(json[r'interval']),
-        offeringPriceCents: json[r'offeringPriceCents'] == null
-          ? null
-          : num.parse(json[r'offeringPriceCents'].toString()),
+        seriesId: mapValueOfType<String>(json, r'seriesId')!,
+        code: mapValueOfType<String>(json, r'code')!,
+        interval: GetVaultMarketShareSeryHistoryResponseIntervalEnum.fromJson(json[r'interval'])!,
+        offeringPriceCents: num.parse('${json[r'offeringPriceCents']}'),
         offeringAt: mapValueOfType<String>(json, r'offeringAt'),
         tradingSince: mapValueOfType<String>(json, r'tradingSince'),
-        lastPriceCents: json[r'lastPriceCents'] == null
-          ? null
-          : num.parse(json[r'lastPriceCents'].toString()),
+        lastPriceCents: num.parse('${json[r'lastPriceCents']}'),
         changeSinceOfferingBps: json[r'changeSinceOfferingBps'] == null
-          ? null
-          : num.parse(json[r'changeSinceOfferingBps'].toString()),
-        trades: json[r'trades'] == null
-          ? null
-          : num.parse(json[r'trades'].toString()),
-        sharesTraded: json[r'sharesTraded'] == null
-          ? null
-          : num.parse(json[r'sharesTraded'].toString()),
+            ? null
+            : num.parse('${json[r'changeSinceOfferingBps']}'),
+        trades: num.parse('${json[r'trades']}'),
+        sharesTraded: num.parse('${json[r'sharesTraded']}'),
         high: json[r'high'] == null
-          ? null
-          : num.parse(json[r'high'].toString()),
+            ? null
+            : num.parse('${json[r'high']}'),
         low: json[r'low'] == null
-          ? null
-          : num.parse(json[r'low'].toString()),
+            ? null
+            : num.parse('${json[r'low']}'),
         candles: GetVaultMarketShareSeryHistoryResponseCandles.listFromJson(json[r'candles']),
         appraisals: ListVaultMarketShareSeryAppraisalsItem.listFromJson(json[r'appraisals']),
-        note: mapValueOfType<String>(json, r'note'),
+        note: mapValueOfType<String>(json, r'note')!,
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketShareSeryHistoryResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketShareSeryHistoryResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketShareSeryHistoryResponse>[];
+  static List<GetVaultMarketShareSeryHistoryResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketShareSeryHistoryResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketShareSeryHistoryResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketShareSeryHistoryResponse> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketShareSeryHistoryResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketShareSeryHistoryResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketShareSeryHistoryResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketShareSeryHistoryResponse-objects as value to a dart map
-  static Map<String, List<GetVaultMarketShareSeryHistoryResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketShareSeryHistoryResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketShareSeryHistoryResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketShareSeryHistoryResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketShareSeryHistoryResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'seriesId',
+    'code',
+    'interval',
+    'offeringPriceCents',
+    'lastPriceCents',
+    'trades',
+    'sharesTraded',
+    'candles',
+    'appraisals',
+    'note',
+  };
 }
 
 
-class GetVaultMarketShareSeryHistoryResponseIntervalEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketShareSeryHistoryResponseIntervalEnum._(this.value);
+enum GetVaultMarketShareSeryHistoryResponseIntervalEnum {
+  n1d._(r'1d'),
+  n1w._(r'1w'),
+  n1h._(r'1h'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketShareSeryHistoryResponseIntervalEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const n1d = GetVaultMarketShareSeryHistoryResponseIntervalEnum._(r'1d');
-  static const n1w = GetVaultMarketShareSeryHistoryResponseIntervalEnum._(r'1w');
-  static const n1h = GetVaultMarketShareSeryHistoryResponseIntervalEnum._(r'1h');
+  /// Returns the instance of [GetVaultMarketShareSeryHistoryResponseIntervalEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketShareSeryHistoryResponseIntervalEnum? fromJson(dynamic value) => GetVaultMarketShareSeryHistoryResponseIntervalEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketShareSeryHistoryResponseIntervalEnum].
-  static const values = <GetVaultMarketShareSeryHistoryResponseIntervalEnum>[
-    n1d,
-    n1w,
-    n1h,
-  ];
-
-  static GetVaultMarketShareSeryHistoryResponseIntervalEnum fromJson(dynamic value) =>
-    GetVaultMarketShareSeryHistoryResponseIntervalEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketShareSeryHistoryResponseIntervalEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketShareSeryHistoryResponseIntervalEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketShareSeryHistoryResponseIntervalEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketShareSeryHistoryResponseIntervalEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketShareSeryHistoryResponseIntervalEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketShareSeryHistoryResponseIntervalEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketShareSeryHistoryResponseIntervalEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketShareSeryHistoryResponseIntervalEnum] to String,
@@ -244,9 +302,10 @@ class GetVaultMarketShareSeryHistoryResponseIntervalEnumTypeTransformer {
 
   const GetVaultMarketShareSeryHistoryResponseIntervalEnumTypeTransformer._();
 
-  String encode(GetVaultMarketShareSeryHistoryResponseIntervalEnum data) => data.value;
+  String encode(GetVaultMarketShareSeryHistoryResponseIntervalEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketShareSeryHistoryResponseIntervalEnum.
+  /// Returns the instance of [GetVaultMarketShareSeryHistoryResponseIntervalEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -254,14 +313,17 @@ class GetVaultMarketShareSeryHistoryResponseIntervalEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketShareSeryHistoryResponseIntervalEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketShareSeryHistoryResponseIntervalEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketShareSeryHistoryResponseIntervalEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'1d': return GetVaultMarketShareSeryHistoryResponseIntervalEnum.n1d;
         case r'1w': return GetVaultMarketShareSeryHistoryResponseIntervalEnum.n1w;
         case r'1h': return GetVaultMarketShareSeryHistoryResponseIntervalEnum.n1h;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -269,8 +331,8 @@ class GetVaultMarketShareSeryHistoryResponseIntervalEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketShareSeryHistoryResponseIntervalEnumTypeTransformer] instance.
-  static GetVaultMarketShareSeryHistoryResponseIntervalEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketShareSeryHistoryResponseIntervalEnumTypeTransformer? _instance;
 }
 
 

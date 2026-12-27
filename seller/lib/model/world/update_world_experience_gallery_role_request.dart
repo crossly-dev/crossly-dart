@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,108 +13,136 @@ part of openapi.api;
 class UpdateWorldExperienceGalleryRoleRequest {
   /// Returns a new [UpdateWorldExperienceGalleryRoleRequest] instance.
   UpdateWorldExperienceGalleryRoleRequest({
-    @required this.role,
+    required this.role,
   });
 
   UpdateWorldExperienceGalleryRoleRequestRoleEnum role;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWorldExperienceGalleryRoleRequest &&
-     other.role == role;
+    other.role == role;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (role == null ? 0 : role.hashCode);
+    // ignore: unnecessary_parenthesis
+    (role.hashCode);
 
   @override
   String toString() => 'UpdateWorldExperienceGalleryRoleRequest[role=$role]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'role'] = role;
+      json[r'role'] = this.role;
     return json;
   }
 
   /// Returns a new [UpdateWorldExperienceGalleryRoleRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateWorldExperienceGalleryRoleRequest fromJson(dynamic value) {
+  static UpdateWorldExperienceGalleryRoleRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'role'), 'Required key "UpdateWorldExperienceGalleryRoleRequest[role]" is missing from JSON.');
+        assert(json[r'role'] != null, 'Required key "UpdateWorldExperienceGalleryRoleRequest[role]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateWorldExperienceGalleryRoleRequest(
-        role: UpdateWorldExperienceGalleryRoleRequestRoleEnum.fromJson(json[r'role']),
+        role: UpdateWorldExperienceGalleryRoleRequestRoleEnum.fromJson(json[r'role'])!,
       );
     }
     return null;
   }
 
-  static List<UpdateWorldExperienceGalleryRoleRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldExperienceGalleryRoleRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldExperienceGalleryRoleRequest>[];
+  static List<UpdateWorldExperienceGalleryRoleRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldExperienceGalleryRoleRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldExperienceGalleryRoleRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateWorldExperienceGalleryRoleRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateWorldExperienceGalleryRoleRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateWorldExperienceGalleryRoleRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateWorldExperienceGalleryRoleRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateWorldExperienceGalleryRoleRequest-objects as value to a dart map
-  static Map<String, List<UpdateWorldExperienceGalleryRoleRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateWorldExperienceGalleryRoleRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateWorldExperienceGalleryRoleRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateWorldExperienceGalleryRoleRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateWorldExperienceGalleryRoleRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'role',
+  };
 }
 
 
-class UpdateWorldExperienceGalleryRoleRequestRoleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateWorldExperienceGalleryRoleRequestRoleEnum._(this.value);
+enum UpdateWorldExperienceGalleryRoleRequestRoleEnum {
+  trailer._(r'trailer'),
+  thumbnail._(r'thumbnail'),
+  icon._(r'icon'),
+  gallery._(r'gallery'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateWorldExperienceGalleryRoleRequestRoleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const trailer = UpdateWorldExperienceGalleryRoleRequestRoleEnum._(r'trailer');
-  static const thumbnail = UpdateWorldExperienceGalleryRoleRequestRoleEnum._(r'thumbnail');
-  static const icon = UpdateWorldExperienceGalleryRoleRequestRoleEnum._(r'icon');
-  static const gallery = UpdateWorldExperienceGalleryRoleRequestRoleEnum._(r'gallery');
+  /// Returns the instance of [UpdateWorldExperienceGalleryRoleRequestRoleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateWorldExperienceGalleryRoleRequestRoleEnum? fromJson(dynamic value) => UpdateWorldExperienceGalleryRoleRequestRoleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateWorldExperienceGalleryRoleRequestRoleEnum].
-  static const values = <UpdateWorldExperienceGalleryRoleRequestRoleEnum>[
-    trailer,
-    thumbnail,
-    icon,
-    gallery,
-  ];
-
-  static UpdateWorldExperienceGalleryRoleRequestRoleEnum fromJson(dynamic value) =>
-    UpdateWorldExperienceGalleryRoleRequestRoleEnumTypeTransformer().decode(value);
-
-  static List<UpdateWorldExperienceGalleryRoleRequestRoleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldExperienceGalleryRoleRequestRoleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldExperienceGalleryRoleRequestRoleEnum>[];
+  /// Returns a [List] containing instances of [UpdateWorldExperienceGalleryRoleRequestRoleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateWorldExperienceGalleryRoleRequestRoleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldExperienceGalleryRoleRequestRoleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldExperienceGalleryRoleRequestRoleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateWorldExperienceGalleryRoleRequestRoleEnum] to String,
@@ -124,9 +152,10 @@ class UpdateWorldExperienceGalleryRoleRequestRoleEnumTypeTransformer {
 
   const UpdateWorldExperienceGalleryRoleRequestRoleEnumTypeTransformer._();
 
-  String encode(UpdateWorldExperienceGalleryRoleRequestRoleEnum data) => data.value;
+  String encode(UpdateWorldExperienceGalleryRoleRequestRoleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateWorldExperienceGalleryRoleRequestRoleEnum.
+  /// Returns the instance of [UpdateWorldExperienceGalleryRoleRequestRoleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -134,15 +163,18 @@ class UpdateWorldExperienceGalleryRoleRequestRoleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateWorldExperienceGalleryRoleRequestRoleEnum decode(dynamic data, {bool allowNull}) {
+  UpdateWorldExperienceGalleryRoleRequestRoleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateWorldExperienceGalleryRoleRequestRoleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'trailer': return UpdateWorldExperienceGalleryRoleRequestRoleEnum.trailer;
         case r'thumbnail': return UpdateWorldExperienceGalleryRoleRequestRoleEnum.thumbnail;
         case r'icon': return UpdateWorldExperienceGalleryRoleRequestRoleEnum.icon;
         case r'gallery': return UpdateWorldExperienceGalleryRoleRequestRoleEnum.gallery;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -150,8 +182,8 @@ class UpdateWorldExperienceGalleryRoleRequestRoleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateWorldExperienceGalleryRoleRequestRoleEnumTypeTransformer] instance.
-  static UpdateWorldExperienceGalleryRoleRequestRoleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateWorldExperienceGalleryRoleRequestRoleEnumTypeTransformer? _instance;
 }
 
 

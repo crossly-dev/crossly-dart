@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,17 +13,17 @@ part of openapi.api;
 class GetWorldWorkMineResponseDataShifts {
   /// Returns a new [GetWorldWorkMineResponseDataShifts] instance.
   GetWorldWorkMineResponseDataShifts({
-    @required this.id,
-    @required this.status,
-    @required this.shift,
-    @required this.place,
+    required this.id,
+    required this.status,
+    required this.shift,
+    required this.place,
     this.postingId,
-    @required this.employer,
-    @required this.presentSeconds,
+    required this.employer,
+    required this.presentSeconds,
     this.checkedInAt,
     this.checkedOutAt,
     this.payCents,
-    @required this.paid,
+    required this.paid,
     this.payFailure,
   });
 
@@ -35,79 +35,89 @@ class GetWorldWorkMineResponseDataShifts {
 
   GetWorldWorkMineResponseDataShiftsPlace place;
 
-  String postingId;
+  String? postingId;
 
   String employer;
 
   num presentSeconds;
 
-  String checkedInAt;
+  String? checkedInAt;
 
-  String checkedOutAt;
+  String? checkedOutAt;
 
-  num payCents;
+  num? payCents;
 
   bool paid;
 
-  String payFailure;
+  String? payFailure;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldWorkMineResponseDataShifts &&
-     other.id == id &&
-     other.status == status &&
-     other.shift == shift &&
-     other.place == place &&
-     other.postingId == postingId &&
-     other.employer == employer &&
-     other.presentSeconds == presentSeconds &&
-     other.checkedInAt == checkedInAt &&
-     other.checkedOutAt == checkedOutAt &&
-     other.payCents == payCents &&
-     other.paid == paid &&
-     other.payFailure == payFailure;
+    other.id == id &&
+    other.status == status &&
+    other.shift == shift &&
+    other.place == place &&
+    other.postingId == postingId &&
+    other.employer == employer &&
+    other.presentSeconds == presentSeconds &&
+    other.checkedInAt == checkedInAt &&
+    other.checkedOutAt == checkedOutAt &&
+    other.payCents == payCents &&
+    other.paid == paid &&
+    other.payFailure == payFailure;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (shift == null ? 0 : shift.hashCode) +
-    (place == null ? 0 : place.hashCode) +
-    (postingId == null ? 0 : postingId.hashCode) +
-    (employer == null ? 0 : employer.hashCode) +
-    (presentSeconds == null ? 0 : presentSeconds.hashCode) +
-    (checkedInAt == null ? 0 : checkedInAt.hashCode) +
-    (checkedOutAt == null ? 0 : checkedOutAt.hashCode) +
-    (payCents == null ? 0 : payCents.hashCode) +
-    (paid == null ? 0 : paid.hashCode) +
-    (payFailure == null ? 0 : payFailure.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (status.hashCode) +
+    (shift.hashCode) +
+    (place.hashCode) +
+    (postingId == null ? 0 : postingId!.hashCode) +
+    (employer.hashCode) +
+    (presentSeconds.hashCode) +
+    (checkedInAt == null ? 0 : checkedInAt!.hashCode) +
+    (checkedOutAt == null ? 0 : checkedOutAt!.hashCode) +
+    (payCents == null ? 0 : payCents!.hashCode) +
+    (paid.hashCode) +
+    (payFailure == null ? 0 : payFailure!.hashCode);
 
   @override
   String toString() => 'GetWorldWorkMineResponseDataShifts[id=$id, status=$status, shift=$shift, place=$place, postingId=$postingId, employer=$employer, presentSeconds=$presentSeconds, checkedInAt=$checkedInAt, checkedOutAt=$checkedOutAt, payCents=$payCents, paid=$paid, payFailure=$payFailure]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'status'] = status;
-      json[r'shift'] = shift;
-      json[r'place'] = place;
-    if (postingId != null) {
-      json[r'postingId'] = postingId;
+      json[r'id'] = this.id;
+      json[r'status'] = this.status;
+      json[r'shift'] = this.shift;
+      json[r'place'] = this.place;
+    if (this.postingId != null) {
+      json[r'postingId'] = this.postingId;
+    } else {
+      json[r'postingId'] = null;
     }
-      json[r'employer'] = employer;
-      json[r'presentSeconds'] = presentSeconds;
-    if (checkedInAt != null) {
-      json[r'checkedInAt'] = checkedInAt;
+      json[r'employer'] = this.employer;
+      json[r'presentSeconds'] = this.presentSeconds;
+    if (this.checkedInAt != null) {
+      json[r'checkedInAt'] = this.checkedInAt;
+    } else {
+      json[r'checkedInAt'] = null;
     }
-    if (checkedOutAt != null) {
-      json[r'checkedOutAt'] = checkedOutAt;
+    if (this.checkedOutAt != null) {
+      json[r'checkedOutAt'] = this.checkedOutAt;
+    } else {
+      json[r'checkedOutAt'] = null;
     }
-    if (payCents != null) {
-      json[r'payCents'] = payCents;
+    if (this.payCents != null) {
+      json[r'payCents'] = this.payCents;
+    } else {
+      json[r'payCents'] = null;
     }
-      json[r'paid'] = paid;
-    if (payFailure != null) {
-      json[r'payFailure'] = payFailure;
+      json[r'paid'] = this.paid;
+    if (this.payFailure != null) {
+      json[r'payFailure'] = this.payFailure;
+    } else {
+      json[r'payFailure'] = null;
     }
     return json;
   }
@@ -115,61 +125,100 @@ class GetWorldWorkMineResponseDataShifts {
   /// Returns a new [GetWorldWorkMineResponseDataShifts] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldWorkMineResponseDataShifts fromJson(dynamic value) {
+  static GetWorldWorkMineResponseDataShifts? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetWorldWorkMineResponseDataShifts[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetWorldWorkMineResponseDataShifts[id]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetWorldWorkMineResponseDataShifts[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetWorldWorkMineResponseDataShifts[status]" has a null value in JSON.');
+        assert(json.containsKey(r'shift'), 'Required key "GetWorldWorkMineResponseDataShifts[shift]" is missing from JSON.');
+        assert(json[r'shift'] != null, 'Required key "GetWorldWorkMineResponseDataShifts[shift]" has a null value in JSON.');
+        assert(json.containsKey(r'place'), 'Required key "GetWorldWorkMineResponseDataShifts[place]" is missing from JSON.');
+        assert(json[r'place'] != null, 'Required key "GetWorldWorkMineResponseDataShifts[place]" has a null value in JSON.');
+        assert(json.containsKey(r'employer'), 'Required key "GetWorldWorkMineResponseDataShifts[employer]" is missing from JSON.');
+        assert(json[r'employer'] != null, 'Required key "GetWorldWorkMineResponseDataShifts[employer]" has a null value in JSON.');
+        assert(json.containsKey(r'presentSeconds'), 'Required key "GetWorldWorkMineResponseDataShifts[presentSeconds]" is missing from JSON.');
+        assert(json[r'presentSeconds'] != null, 'Required key "GetWorldWorkMineResponseDataShifts[presentSeconds]" has a null value in JSON.');
+        assert(json.containsKey(r'paid'), 'Required key "GetWorldWorkMineResponseDataShifts[paid]" is missing from JSON.');
+        assert(json[r'paid'] != null, 'Required key "GetWorldWorkMineResponseDataShifts[paid]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldWorkMineResponseDataShifts(
-        id: mapValueOfType<String>(json, r'id'),
-        status: mapValueOfType<String>(json, r'status'),
-        shift: GetWorldWorkMineResponseDataShiftsShift.fromJson(json[r'shift']),
-        place: GetWorldWorkMineResponseDataShiftsPlace.fromJson(json[r'place']),
+        id: mapValueOfType<String>(json, r'id')!,
+        status: mapValueOfType<String>(json, r'status')!,
+        shift: GetWorldWorkMineResponseDataShiftsShift.fromJson(json[r'shift'])!,
+        place: GetWorldWorkMineResponseDataShiftsPlace.fromJson(json[r'place'])!,
         postingId: mapValueOfType<String>(json, r'postingId'),
-        employer: mapValueOfType<String>(json, r'employer'),
-        presentSeconds: json[r'presentSeconds'] == null
-          ? null
-          : num.parse(json[r'presentSeconds'].toString()),
+        employer: mapValueOfType<String>(json, r'employer')!,
+        presentSeconds: num.parse('${json[r'presentSeconds']}'),
         checkedInAt: mapValueOfType<String>(json, r'checkedInAt'),
         checkedOutAt: mapValueOfType<String>(json, r'checkedOutAt'),
         payCents: json[r'payCents'] == null
-          ? null
-          : num.parse(json[r'payCents'].toString()),
-        paid: mapValueOfType<bool>(json, r'paid'),
+            ? null
+            : num.parse('${json[r'payCents']}'),
+        paid: mapValueOfType<bool>(json, r'paid')!,
         payFailure: mapValueOfType<String>(json, r'payFailure'),
       );
     }
     return null;
   }
 
-  static List<GetWorldWorkMineResponseDataShifts> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldWorkMineResponseDataShifts.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldWorkMineResponseDataShifts>[];
+  static List<GetWorldWorkMineResponseDataShifts> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldWorkMineResponseDataShifts>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldWorkMineResponseDataShifts.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldWorkMineResponseDataShifts> mapFromJson(dynamic json) {
     final map = <String, GetWorldWorkMineResponseDataShifts>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldWorkMineResponseDataShifts.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldWorkMineResponseDataShifts.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldWorkMineResponseDataShifts-objects as value to a dart map
-  static Map<String, List<GetWorldWorkMineResponseDataShifts>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldWorkMineResponseDataShifts>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldWorkMineResponseDataShifts>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldWorkMineResponseDataShifts.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldWorkMineResponseDataShifts.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'status',
+    'shift',
+    'place',
+    'employer',
+    'presentSeconds',
+    'paid',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -16,24 +16,26 @@ class GetWeb3PhygitalResponse {
     this.phygital,
   });
 
-  GetWeb3PhygitalResponsePhygital phygital;
+  GetWeb3PhygitalResponsePhygital? phygital;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWeb3PhygitalResponse &&
-     other.phygital == phygital;
+    other.phygital == phygital;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (phygital == null ? 0 : phygital.hashCode);
+    // ignore: unnecessary_parenthesis
+    (phygital == null ? 0 : phygital!.hashCode);
 
   @override
   String toString() => 'GetWeb3PhygitalResponse[phygital=$phygital]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (phygital != null) {
-      json[r'phygital'] = phygital;
+    if (this.phygital != null) {
+      json[r'phygital'] = this.phygital;
+    } else {
+      json[r'phygital'] = null;
     }
     return json;
   }
@@ -41,9 +43,17 @@ class GetWeb3PhygitalResponse {
   /// Returns a new [GetWeb3PhygitalResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWeb3PhygitalResponse fromJson(dynamic value) {
+  static GetWeb3PhygitalResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetWeb3PhygitalResponse(
         phygital: GetWeb3PhygitalResponsePhygital.fromJson(json[r'phygital']),
       );
@@ -51,36 +61,48 @@ class GetWeb3PhygitalResponse {
     return null;
   }
 
-  static List<GetWeb3PhygitalResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3PhygitalResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3PhygitalResponse>[];
+  static List<GetWeb3PhygitalResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3PhygitalResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3PhygitalResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWeb3PhygitalResponse> mapFromJson(dynamic json) {
     final map = <String, GetWeb3PhygitalResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWeb3PhygitalResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWeb3PhygitalResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWeb3PhygitalResponse-objects as value to a dart map
-  static Map<String, List<GetWeb3PhygitalResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWeb3PhygitalResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWeb3PhygitalResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWeb3PhygitalResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWeb3PhygitalResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

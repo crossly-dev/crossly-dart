@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class GetVaultMarketWorldFloorResponseTrades {
   /// Returns a new [GetVaultMarketWorldFloorResponseTrades] instance.
   GetVaultMarketWorldFloorResponseTrades({
-    @required this.id,
-    @required this.bookKey,
-    @required this.name,
-    @required this.priceCents,
-    @required this.priceText,
-    @required this.side,
-    @required this.ageS,
+    required this.id,
+    required this.bookKey,
+    required this.name,
+    required this.priceCents,
+    required this.priceText,
+    required this.side,
+    required this.ageS,
   });
 
   String id;
@@ -41,127 +41,170 @@ class GetVaultMarketWorldFloorResponseTrades {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketWorldFloorResponseTrades &&
-     other.id == id &&
-     other.bookKey == bookKey &&
-     other.name == name &&
-     other.priceCents == priceCents &&
-     other.priceText == priceText &&
-     other.side == side &&
-     other.ageS == ageS;
+    other.id == id &&
+    other.bookKey == bookKey &&
+    other.name == name &&
+    other.priceCents == priceCents &&
+    other.priceText == priceText &&
+    other.side == side &&
+    other.ageS == ageS;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (priceText == null ? 0 : priceText.hashCode) +
-    (side == null ? 0 : side.hashCode) +
-    (ageS == null ? 0 : ageS.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (bookKey.hashCode) +
+    (name.hashCode) +
+    (priceCents.hashCode) +
+    (priceText.hashCode) +
+    (side.hashCode) +
+    (ageS.hashCode);
 
   @override
   String toString() => 'GetVaultMarketWorldFloorResponseTrades[id=$id, bookKey=$bookKey, name=$name, priceCents=$priceCents, priceText=$priceText, side=$side, ageS=$ageS]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'bookKey'] = bookKey;
-      json[r'name'] = name;
-      json[r'priceCents'] = priceCents;
-      json[r'priceText'] = priceText;
-      json[r'side'] = side;
-      json[r'ageS'] = ageS;
+      json[r'id'] = this.id;
+      json[r'bookKey'] = this.bookKey;
+      json[r'name'] = this.name;
+      json[r'priceCents'] = this.priceCents;
+      json[r'priceText'] = this.priceText;
+      json[r'side'] = this.side;
+      json[r'ageS'] = this.ageS;
     return json;
   }
 
   /// Returns a new [GetVaultMarketWorldFloorResponseTrades] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketWorldFloorResponseTrades fromJson(dynamic value) {
+  static GetVaultMarketWorldFloorResponseTrades? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetVaultMarketWorldFloorResponseTrades[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetVaultMarketWorldFloorResponseTrades[id]" has a null value in JSON.');
+        assert(json.containsKey(r'bookKey'), 'Required key "GetVaultMarketWorldFloorResponseTrades[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "GetVaultMarketWorldFloorResponseTrades[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetVaultMarketWorldFloorResponseTrades[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetVaultMarketWorldFloorResponseTrades[name]" has a null value in JSON.');
+        assert(json.containsKey(r'priceCents'), 'Required key "GetVaultMarketWorldFloorResponseTrades[priceCents]" is missing from JSON.');
+        assert(json[r'priceCents'] != null, 'Required key "GetVaultMarketWorldFloorResponseTrades[priceCents]" has a null value in JSON.');
+        assert(json.containsKey(r'priceText'), 'Required key "GetVaultMarketWorldFloorResponseTrades[priceText]" is missing from JSON.');
+        assert(json[r'priceText'] != null, 'Required key "GetVaultMarketWorldFloorResponseTrades[priceText]" has a null value in JSON.');
+        assert(json.containsKey(r'side'), 'Required key "GetVaultMarketWorldFloorResponseTrades[side]" is missing from JSON.');
+        assert(json[r'side'] != null, 'Required key "GetVaultMarketWorldFloorResponseTrades[side]" has a null value in JSON.');
+        assert(json.containsKey(r'ageS'), 'Required key "GetVaultMarketWorldFloorResponseTrades[ageS]" is missing from JSON.');
+        assert(json[r'ageS'] != null, 'Required key "GetVaultMarketWorldFloorResponseTrades[ageS]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketWorldFloorResponseTrades(
-        id: mapValueOfType<String>(json, r'id'),
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
-        name: mapValueOfType<String>(json, r'name'),
-        priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
-        priceText: mapValueOfType<String>(json, r'priceText'),
-        side: GetVaultMarketWorldFloorResponseTradesSideEnum.fromJson(json[r'side']),
-        ageS: json[r'ageS'] == null
-          ? null
-          : num.parse(json[r'ageS'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        priceCents: num.parse('${json[r'priceCents']}'),
+        priceText: mapValueOfType<String>(json, r'priceText')!,
+        side: GetVaultMarketWorldFloorResponseTradesSideEnum.fromJson(json[r'side'])!,
+        ageS: num.parse('${json[r'ageS']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketWorldFloorResponseTrades> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketWorldFloorResponseTrades.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketWorldFloorResponseTrades>[];
+  static List<GetVaultMarketWorldFloorResponseTrades> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketWorldFloorResponseTrades>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketWorldFloorResponseTrades.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketWorldFloorResponseTrades> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketWorldFloorResponseTrades>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketWorldFloorResponseTrades.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketWorldFloorResponseTrades.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketWorldFloorResponseTrades-objects as value to a dart map
-  static Map<String, List<GetVaultMarketWorldFloorResponseTrades>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketWorldFloorResponseTrades>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketWorldFloorResponseTrades>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketWorldFloorResponseTrades.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketWorldFloorResponseTrades.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'bookKey',
+    'name',
+    'priceCents',
+    'priceText',
+    'side',
+    'ageS',
+  };
 }
 
 
-class GetVaultMarketWorldFloorResponseTradesSideEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketWorldFloorResponseTradesSideEnum._(this.value);
+enum GetVaultMarketWorldFloorResponseTradesSideEnum {
+  buy._(r'buy'),
+  sell._(r'sell'),
+  cross._(r'cross'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketWorldFloorResponseTradesSideEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const buy = GetVaultMarketWorldFloorResponseTradesSideEnum._(r'buy');
-  static const sell = GetVaultMarketWorldFloorResponseTradesSideEnum._(r'sell');
-  static const cross = GetVaultMarketWorldFloorResponseTradesSideEnum._(r'cross');
+  /// Returns the instance of [GetVaultMarketWorldFloorResponseTradesSideEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketWorldFloorResponseTradesSideEnum? fromJson(dynamic value) => GetVaultMarketWorldFloorResponseTradesSideEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketWorldFloorResponseTradesSideEnum].
-  static const values = <GetVaultMarketWorldFloorResponseTradesSideEnum>[
-    buy,
-    sell,
-    cross,
-  ];
-
-  static GetVaultMarketWorldFloorResponseTradesSideEnum fromJson(dynamic value) =>
-    GetVaultMarketWorldFloorResponseTradesSideEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketWorldFloorResponseTradesSideEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketWorldFloorResponseTradesSideEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketWorldFloorResponseTradesSideEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketWorldFloorResponseTradesSideEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketWorldFloorResponseTradesSideEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketWorldFloorResponseTradesSideEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketWorldFloorResponseTradesSideEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketWorldFloorResponseTradesSideEnum] to String,
@@ -171,9 +214,10 @@ class GetVaultMarketWorldFloorResponseTradesSideEnumTypeTransformer {
 
   const GetVaultMarketWorldFloorResponseTradesSideEnumTypeTransformer._();
 
-  String encode(GetVaultMarketWorldFloorResponseTradesSideEnum data) => data.value;
+  String encode(GetVaultMarketWorldFloorResponseTradesSideEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketWorldFloorResponseTradesSideEnum.
+  /// Returns the instance of [GetVaultMarketWorldFloorResponseTradesSideEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -181,14 +225,17 @@ class GetVaultMarketWorldFloorResponseTradesSideEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketWorldFloorResponseTradesSideEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketWorldFloorResponseTradesSideEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketWorldFloorResponseTradesSideEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'buy': return GetVaultMarketWorldFloorResponseTradesSideEnum.buy;
         case r'sell': return GetVaultMarketWorldFloorResponseTradesSideEnum.sell;
         case r'cross': return GetVaultMarketWorldFloorResponseTradesSideEnum.cross;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -196,8 +243,8 @@ class GetVaultMarketWorldFloorResponseTradesSideEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketWorldFloorResponseTradesSideEnumTypeTransformer] instance.
-  static GetVaultMarketWorldFloorResponseTradesSideEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketWorldFloorResponseTradesSideEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetWorldEarningResponseDataEligibility {
   /// Returns a new [GetWorldEarningResponseDataEligibility] instance.
   GetWorldEarningResponseDataEligibility({
-    @required this.eligible,
-    @required this.adult,
-    @required this.identityVerified,
-    @required this.payoutAccountReady,
-    @required this.countrySupported,
+    required this.eligible,
+    required this.adult,
+    required this.identityVerified,
+    required this.payoutAccountReady,
+    required this.countrySupported,
     this.destinationKind,
     this.missing = const [],
   });
@@ -33,132 +33,179 @@ class GetWorldEarningResponseDataEligibility {
   bool countrySupported;
 
   /// Where the next payout goes: the creator account, the person's own Connect account, or nowhere yet.
-  GetWorldEarningResponseDataEligibilityDestinationKindEnum destinationKind;
+  GetWorldEarningResponseDataEligibilityDestinationKindEnum? destinationKind;
 
   /// What is still needed, in words, in the order to do it.
   List<String> missing;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldEarningResponseDataEligibility &&
-     other.eligible == eligible &&
-     other.adult == adult &&
-     other.identityVerified == identityVerified &&
-     other.payoutAccountReady == payoutAccountReady &&
-     other.countrySupported == countrySupported &&
-     other.destinationKind == destinationKind &&
-     other.missing == missing;
+    other.eligible == eligible &&
+    other.adult == adult &&
+    other.identityVerified == identityVerified &&
+    other.payoutAccountReady == payoutAccountReady &&
+    other.countrySupported == countrySupported &&
+    other.destinationKind == destinationKind &&
+    _deepEquality.equals(other.missing, missing);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (eligible == null ? 0 : eligible.hashCode) +
-    (adult == null ? 0 : adult.hashCode) +
-    (identityVerified == null ? 0 : identityVerified.hashCode) +
-    (payoutAccountReady == null ? 0 : payoutAccountReady.hashCode) +
-    (countrySupported == null ? 0 : countrySupported.hashCode) +
-    (destinationKind == null ? 0 : destinationKind.hashCode) +
-    (missing == null ? 0 : missing.hashCode);
+    // ignore: unnecessary_parenthesis
+    (eligible.hashCode) +
+    (adult.hashCode) +
+    (identityVerified.hashCode) +
+    (payoutAccountReady.hashCode) +
+    (countrySupported.hashCode) +
+    (destinationKind == null ? 0 : destinationKind!.hashCode) +
+    (missing.hashCode);
 
   @override
   String toString() => 'GetWorldEarningResponseDataEligibility[eligible=$eligible, adult=$adult, identityVerified=$identityVerified, payoutAccountReady=$payoutAccountReady, countrySupported=$countrySupported, destinationKind=$destinationKind, missing=$missing]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'eligible'] = eligible;
-      json[r'adult'] = adult;
-      json[r'identityVerified'] = identityVerified;
-      json[r'payoutAccountReady'] = payoutAccountReady;
-      json[r'countrySupported'] = countrySupported;
-    if (destinationKind != null) {
-      json[r'destinationKind'] = destinationKind;
+      json[r'eligible'] = this.eligible;
+      json[r'adult'] = this.adult;
+      json[r'identityVerified'] = this.identityVerified;
+      json[r'payoutAccountReady'] = this.payoutAccountReady;
+      json[r'countrySupported'] = this.countrySupported;
+    if (this.destinationKind != null) {
+      json[r'destinationKind'] = this.destinationKind;
+    } else {
+      json[r'destinationKind'] = null;
     }
-      json[r'missing'] = missing;
+      json[r'missing'] = this.missing;
     return json;
   }
 
   /// Returns a new [GetWorldEarningResponseDataEligibility] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldEarningResponseDataEligibility fromJson(dynamic value) {
+  static GetWorldEarningResponseDataEligibility? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'eligible'), 'Required key "GetWorldEarningResponseDataEligibility[eligible]" is missing from JSON.');
+        assert(json[r'eligible'] != null, 'Required key "GetWorldEarningResponseDataEligibility[eligible]" has a null value in JSON.');
+        assert(json.containsKey(r'adult'), 'Required key "GetWorldEarningResponseDataEligibility[adult]" is missing from JSON.');
+        assert(json[r'adult'] != null, 'Required key "GetWorldEarningResponseDataEligibility[adult]" has a null value in JSON.');
+        assert(json.containsKey(r'identityVerified'), 'Required key "GetWorldEarningResponseDataEligibility[identityVerified]" is missing from JSON.');
+        assert(json[r'identityVerified'] != null, 'Required key "GetWorldEarningResponseDataEligibility[identityVerified]" has a null value in JSON.');
+        assert(json.containsKey(r'payoutAccountReady'), 'Required key "GetWorldEarningResponseDataEligibility[payoutAccountReady]" is missing from JSON.');
+        assert(json[r'payoutAccountReady'] != null, 'Required key "GetWorldEarningResponseDataEligibility[payoutAccountReady]" has a null value in JSON.');
+        assert(json.containsKey(r'countrySupported'), 'Required key "GetWorldEarningResponseDataEligibility[countrySupported]" is missing from JSON.');
+        assert(json[r'countrySupported'] != null, 'Required key "GetWorldEarningResponseDataEligibility[countrySupported]" has a null value in JSON.');
+        assert(json.containsKey(r'missing'), 'Required key "GetWorldEarningResponseDataEligibility[missing]" is missing from JSON.');
+        assert(json[r'missing'] != null, 'Required key "GetWorldEarningResponseDataEligibility[missing]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldEarningResponseDataEligibility(
-        eligible: mapValueOfType<bool>(json, r'eligible'),
-        adult: mapValueOfType<bool>(json, r'adult'),
-        identityVerified: mapValueOfType<bool>(json, r'identityVerified'),
-        payoutAccountReady: mapValueOfType<bool>(json, r'payoutAccountReady'),
-        countrySupported: mapValueOfType<bool>(json, r'countrySupported'),
+        eligible: mapValueOfType<bool>(json, r'eligible')!,
+        adult: mapValueOfType<bool>(json, r'adult')!,
+        identityVerified: mapValueOfType<bool>(json, r'identityVerified')!,
+        payoutAccountReady: mapValueOfType<bool>(json, r'payoutAccountReady')!,
+        countrySupported: mapValueOfType<bool>(json, r'countrySupported')!,
         destinationKind: GetWorldEarningResponseDataEligibilityDestinationKindEnum.fromJson(json[r'destinationKind']),
-        missing: json[r'missing'] is List
-          ? (json[r'missing'] as List).cast<String>()
-          : null,
+        missing: json[r'missing'] is Iterable
+            ? (json[r'missing'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<GetWorldEarningResponseDataEligibility> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldEarningResponseDataEligibility.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldEarningResponseDataEligibility>[];
+  static List<GetWorldEarningResponseDataEligibility> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldEarningResponseDataEligibility>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldEarningResponseDataEligibility.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldEarningResponseDataEligibility> mapFromJson(dynamic json) {
     final map = <String, GetWorldEarningResponseDataEligibility>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldEarningResponseDataEligibility.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldEarningResponseDataEligibility.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldEarningResponseDataEligibility-objects as value to a dart map
-  static Map<String, List<GetWorldEarningResponseDataEligibility>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldEarningResponseDataEligibility>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldEarningResponseDataEligibility>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldEarningResponseDataEligibility.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldEarningResponseDataEligibility.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'eligible',
+    'adult',
+    'identityVerified',
+    'payoutAccountReady',
+    'countrySupported',
+    'missing',
+  };
 }
 
 /// Where the next payout goes: the creator account, the person's own Connect account, or nowhere yet.
-class GetWorldEarningResponseDataEligibilityDestinationKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldEarningResponseDataEligibilityDestinationKindEnum._(this.value);
+enum GetWorldEarningResponseDataEligibilityDestinationKindEnum {
+  creator._(r'creator'),
+  ownConnectFallback._(r'own_connect_fallback'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldEarningResponseDataEligibilityDestinationKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const creator = GetWorldEarningResponseDataEligibilityDestinationKindEnum._(r'creator');
-  static const ownConnectFallback = GetWorldEarningResponseDataEligibilityDestinationKindEnum._(r'own_connect_fallback');
+  /// Returns the instance of [GetWorldEarningResponseDataEligibilityDestinationKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldEarningResponseDataEligibilityDestinationKindEnum? fromJson(dynamic value) => GetWorldEarningResponseDataEligibilityDestinationKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldEarningResponseDataEligibilityDestinationKindEnum].
-  static const values = <GetWorldEarningResponseDataEligibilityDestinationKindEnum>[
-    creator,
-    ownConnectFallback,
-  ];
-
-  static GetWorldEarningResponseDataEligibilityDestinationKindEnum fromJson(dynamic value) =>
-    GetWorldEarningResponseDataEligibilityDestinationKindEnumTypeTransformer().decode(value);
-
-  static List<GetWorldEarningResponseDataEligibilityDestinationKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldEarningResponseDataEligibilityDestinationKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldEarningResponseDataEligibilityDestinationKindEnum>[];
+  /// Returns a [List] containing instances of [GetWorldEarningResponseDataEligibilityDestinationKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldEarningResponseDataEligibilityDestinationKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldEarningResponseDataEligibilityDestinationKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldEarningResponseDataEligibilityDestinationKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldEarningResponseDataEligibilityDestinationKindEnum] to String,
@@ -168,9 +215,10 @@ class GetWorldEarningResponseDataEligibilityDestinationKindEnumTypeTransformer {
 
   const GetWorldEarningResponseDataEligibilityDestinationKindEnumTypeTransformer._();
 
-  String encode(GetWorldEarningResponseDataEligibilityDestinationKindEnum data) => data.value;
+  String encode(GetWorldEarningResponseDataEligibilityDestinationKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldEarningResponseDataEligibilityDestinationKindEnum.
+  /// Returns the instance of [GetWorldEarningResponseDataEligibilityDestinationKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -178,13 +226,16 @@ class GetWorldEarningResponseDataEligibilityDestinationKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldEarningResponseDataEligibilityDestinationKindEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldEarningResponseDataEligibilityDestinationKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldEarningResponseDataEligibilityDestinationKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'creator': return GetWorldEarningResponseDataEligibilityDestinationKindEnum.creator;
         case r'own_connect_fallback': return GetWorldEarningResponseDataEligibilityDestinationKindEnum.ownConnectFallback;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -192,8 +243,8 @@ class GetWorldEarningResponseDataEligibilityDestinationKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldEarningResponseDataEligibilityDestinationKindEnumTypeTransformer] instance.
-  static GetWorldEarningResponseDataEligibilityDestinationKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldEarningResponseDataEligibilityDestinationKindEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,21 +13,21 @@ part of openapi.api;
 class ListVaultMarketIndexConsultationsItem {
   /// Returns a new [ListVaultMarketIndexConsultationsItem] instance.
   ListVaultMarketIndexConsultationsItem({
-    this.comments,
-    @required this.id,
-    @required this.title,
-    @required this.summary,
-    @required this.proposal,
-    @required this.fromVersion,
-    @required this.toVersion,
-    @required this.opensAt,
-    @required this.closesAt,
-    @required this.status,
+    this.comments = const [],
+    required this.id,
+    required this.title,
+    required this.summary,
+    required this.proposal,
+    required this.fromVersion,
+    required this.toVersion,
+    required this.opensAt,
+    required this.closesAt,
+    required this.status,
     this.outcome,
     this.decidedAt,
   });
 
-  List<ListVaultMarketIndexConsultationsItemComments> comments;
+  List<ListVaultMarketIndexConsultationsItemComments>? comments;
 
   String id;
 
@@ -47,63 +47,69 @@ class ListVaultMarketIndexConsultationsItem {
 
   ListVaultMarketIndexConsultationsItemStatusEnum status;
 
-  String outcome;
+  String? outcome;
 
-  String decidedAt;
+  String? decidedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketIndexConsultationsItem &&
-     other.comments == comments &&
-     other.id == id &&
-     other.title == title &&
-     other.summary == summary &&
-     other.proposal == proposal &&
-     other.fromVersion == fromVersion &&
-     other.toVersion == toVersion &&
-     other.opensAt == opensAt &&
-     other.closesAt == closesAt &&
-     other.status == status &&
-     other.outcome == outcome &&
-     other.decidedAt == decidedAt;
+    _deepEquality.equals(other.comments, comments) &&
+    other.id == id &&
+    other.title == title &&
+    other.summary == summary &&
+    other.proposal == proposal &&
+    other.fromVersion == fromVersion &&
+    other.toVersion == toVersion &&
+    other.opensAt == opensAt &&
+    other.closesAt == closesAt &&
+    other.status == status &&
+    other.outcome == outcome &&
+    other.decidedAt == decidedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (comments == null ? 0 : comments.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (summary == null ? 0 : summary.hashCode) +
-    (proposal == null ? 0 : proposal.hashCode) +
-    (fromVersion == null ? 0 : fromVersion.hashCode) +
-    (toVersion == null ? 0 : toVersion.hashCode) +
-    (opensAt == null ? 0 : opensAt.hashCode) +
-    (closesAt == null ? 0 : closesAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (outcome == null ? 0 : outcome.hashCode) +
-    (decidedAt == null ? 0 : decidedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (comments == null ? 0 : comments!.hashCode) +
+    (id.hashCode) +
+    (title.hashCode) +
+    (summary.hashCode) +
+    (proposal.hashCode) +
+    (fromVersion.hashCode) +
+    (toVersion.hashCode) +
+    (opensAt.hashCode) +
+    (closesAt.hashCode) +
+    (status.hashCode) +
+    (outcome == null ? 0 : outcome!.hashCode) +
+    (decidedAt == null ? 0 : decidedAt!.hashCode);
 
   @override
   String toString() => 'ListVaultMarketIndexConsultationsItem[comments=$comments, id=$id, title=$title, summary=$summary, proposal=$proposal, fromVersion=$fromVersion, toVersion=$toVersion, opensAt=$opensAt, closesAt=$closesAt, status=$status, outcome=$outcome, decidedAt=$decidedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (comments != null) {
-      json[r'comments'] = comments;
+    if (this.comments != null) {
+      json[r'comments'] = this.comments;
+    } else {
+      json[r'comments'] = null;
     }
-      json[r'id'] = id;
-      json[r'title'] = title;
-      json[r'summary'] = summary;
-      json[r'proposal'] = proposal;
-      json[r'fromVersion'] = fromVersion;
-      json[r'toVersion'] = toVersion;
-      json[r'opensAt'] = opensAt;
-      json[r'closesAt'] = closesAt;
-      json[r'status'] = status;
-    if (outcome != null) {
-      json[r'outcome'] = outcome;
+      json[r'id'] = this.id;
+      json[r'title'] = this.title;
+      json[r'summary'] = this.summary;
+      json[r'proposal'] = this.proposal;
+      json[r'fromVersion'] = this.fromVersion;
+      json[r'toVersion'] = this.toVersion;
+      json[r'opensAt'] = this.opensAt;
+      json[r'closesAt'] = this.closesAt;
+      json[r'status'] = this.status;
+    if (this.outcome != null) {
+      json[r'outcome'] = this.outcome;
+    } else {
+      json[r'outcome'] = null;
     }
-    if (decidedAt != null) {
-      json[r'decidedAt'] = decidedAt;
+    if (this.decidedAt != null) {
+      json[r'decidedAt'] = this.decidedAt;
+    } else {
+      json[r'decidedAt'] = null;
     }
     return json;
   }
@@ -111,20 +117,46 @@ class ListVaultMarketIndexConsultationsItem {
   /// Returns a new [ListVaultMarketIndexConsultationsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketIndexConsultationsItem fromJson(dynamic value) {
+  static ListVaultMarketIndexConsultationsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListVaultMarketIndexConsultationsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListVaultMarketIndexConsultationsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "ListVaultMarketIndexConsultationsItem[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "ListVaultMarketIndexConsultationsItem[title]" has a null value in JSON.');
+        assert(json.containsKey(r'summary'), 'Required key "ListVaultMarketIndexConsultationsItem[summary]" is missing from JSON.');
+        assert(json[r'summary'] != null, 'Required key "ListVaultMarketIndexConsultationsItem[summary]" has a null value in JSON.');
+        assert(json.containsKey(r'proposal'), 'Required key "ListVaultMarketIndexConsultationsItem[proposal]" is missing from JSON.');
+        assert(json[r'proposal'] != null, 'Required key "ListVaultMarketIndexConsultationsItem[proposal]" has a null value in JSON.');
+        assert(json.containsKey(r'fromVersion'), 'Required key "ListVaultMarketIndexConsultationsItem[fromVersion]" is missing from JSON.');
+        assert(json[r'fromVersion'] != null, 'Required key "ListVaultMarketIndexConsultationsItem[fromVersion]" has a null value in JSON.');
+        assert(json.containsKey(r'toVersion'), 'Required key "ListVaultMarketIndexConsultationsItem[toVersion]" is missing from JSON.');
+        assert(json[r'toVersion'] != null, 'Required key "ListVaultMarketIndexConsultationsItem[toVersion]" has a null value in JSON.');
+        assert(json.containsKey(r'opensAt'), 'Required key "ListVaultMarketIndexConsultationsItem[opensAt]" is missing from JSON.');
+        assert(json[r'opensAt'] != null, 'Required key "ListVaultMarketIndexConsultationsItem[opensAt]" has a null value in JSON.');
+        assert(json.containsKey(r'closesAt'), 'Required key "ListVaultMarketIndexConsultationsItem[closesAt]" is missing from JSON.');
+        assert(json[r'closesAt'] != null, 'Required key "ListVaultMarketIndexConsultationsItem[closesAt]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListVaultMarketIndexConsultationsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListVaultMarketIndexConsultationsItem[status]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketIndexConsultationsItem(
         comments: ListVaultMarketIndexConsultationsItemComments.listFromJson(json[r'comments']),
-        id: mapValueOfType<String>(json, r'id'),
-        title: mapValueOfType<String>(json, r'title'),
-        summary: mapValueOfType<String>(json, r'summary'),
-        proposal: mapValueOfType<String>(json, r'proposal'),
-        fromVersion: mapValueOfType<String>(json, r'fromVersion'),
-        toVersion: mapValueOfType<String>(json, r'toVersion'),
-        opensAt: mapValueOfType<String>(json, r'opensAt'),
-        closesAt: mapValueOfType<String>(json, r'closesAt'),
-        status: ListVaultMarketIndexConsultationsItemStatusEnum.fromJson(json[r'status']),
+        id: mapValueOfType<String>(json, r'id')!,
+        title: mapValueOfType<String>(json, r'title')!,
+        summary: mapValueOfType<String>(json, r'summary')!,
+        proposal: mapValueOfType<String>(json, r'proposal')!,
+        fromVersion: mapValueOfType<String>(json, r'fromVersion')!,
+        toVersion: mapValueOfType<String>(json, r'toVersion')!,
+        opensAt: mapValueOfType<String>(json, r'opensAt')!,
+        closesAt: mapValueOfType<String>(json, r'closesAt')!,
+        status: ListVaultMarketIndexConsultationsItemStatusEnum.fromJson(json[r'status'])!,
         outcome: mapValueOfType<String>(json, r'outcome'),
         decidedAt: mapValueOfType<String>(json, r'decidedAt'),
       );
@@ -132,72 +164,98 @@ class ListVaultMarketIndexConsultationsItem {
     return null;
   }
 
-  static List<ListVaultMarketIndexConsultationsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketIndexConsultationsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketIndexConsultationsItem>[];
+  static List<ListVaultMarketIndexConsultationsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketIndexConsultationsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketIndexConsultationsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketIndexConsultationsItem> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketIndexConsultationsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketIndexConsultationsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketIndexConsultationsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketIndexConsultationsItem-objects as value to a dart map
-  static Map<String, List<ListVaultMarketIndexConsultationsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketIndexConsultationsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketIndexConsultationsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketIndexConsultationsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketIndexConsultationsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'title',
+    'summary',
+    'proposal',
+    'fromVersion',
+    'toVersion',
+    'opensAt',
+    'closesAt',
+    'status',
+  };
 }
 
 
-class ListVaultMarketIndexConsultationsItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketIndexConsultationsItemStatusEnum._(this.value);
+enum ListVaultMarketIndexConsultationsItemStatusEnum {
+  open._(r'open'),
+  closed._(r'closed'),
+  withdrawn._(r'withdrawn'),
+  adopted._(r'adopted'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketIndexConsultationsItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const open = ListVaultMarketIndexConsultationsItemStatusEnum._(r'open');
-  static const closed = ListVaultMarketIndexConsultationsItemStatusEnum._(r'closed');
-  static const withdrawn = ListVaultMarketIndexConsultationsItemStatusEnum._(r'withdrawn');
-  static const adopted = ListVaultMarketIndexConsultationsItemStatusEnum._(r'adopted');
+  /// Returns the instance of [ListVaultMarketIndexConsultationsItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketIndexConsultationsItemStatusEnum? fromJson(dynamic value) => ListVaultMarketIndexConsultationsItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketIndexConsultationsItemStatusEnum].
-  static const values = <ListVaultMarketIndexConsultationsItemStatusEnum>[
-    open,
-    closed,
-    withdrawn,
-    adopted,
-  ];
-
-  static ListVaultMarketIndexConsultationsItemStatusEnum fromJson(dynamic value) =>
-    ListVaultMarketIndexConsultationsItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketIndexConsultationsItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketIndexConsultationsItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketIndexConsultationsItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketIndexConsultationsItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketIndexConsultationsItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketIndexConsultationsItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketIndexConsultationsItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketIndexConsultationsItemStatusEnum] to String,
@@ -207,9 +265,10 @@ class ListVaultMarketIndexConsultationsItemStatusEnumTypeTransformer {
 
   const ListVaultMarketIndexConsultationsItemStatusEnumTypeTransformer._();
 
-  String encode(ListVaultMarketIndexConsultationsItemStatusEnum data) => data.value;
+  String encode(ListVaultMarketIndexConsultationsItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketIndexConsultationsItemStatusEnum.
+  /// Returns the instance of [ListVaultMarketIndexConsultationsItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -217,15 +276,18 @@ class ListVaultMarketIndexConsultationsItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketIndexConsultationsItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketIndexConsultationsItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketIndexConsultationsItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'open': return ListVaultMarketIndexConsultationsItemStatusEnum.open;
         case r'closed': return ListVaultMarketIndexConsultationsItemStatusEnum.closed;
         case r'withdrawn': return ListVaultMarketIndexConsultationsItemStatusEnum.withdrawn;
         case r'adopted': return ListVaultMarketIndexConsultationsItemStatusEnum.adopted;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -233,8 +295,8 @@ class ListVaultMarketIndexConsultationsItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketIndexConsultationsItemStatusEnumTypeTransformer] instance.
-  static ListVaultMarketIndexConsultationsItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketIndexConsultationsItemStatusEnumTypeTransformer? _instance;
 }
 
 

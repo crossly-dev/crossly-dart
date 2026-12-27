@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,23 +13,23 @@ part of openapi.api;
 class GetBuyerVaultMarketShareSeryResponseMyOrders {
   /// Returns a new [GetBuyerVaultMarketShareSeryResponseMyOrders] instance.
   GetBuyerVaultMarketShareSeryResponseMyOrders({
-    @required this.id,
-    @required this.seriesId,
-    @required this.side,
-    @required this.type,
-    @required this.tif,
-    @required this.postOnly,
-    @required this.shares,
-    @required this.filledShares,
-    @required this.remainingShares,
-    @required this.limitCents,
+    required this.id,
+    required this.seriesId,
+    required this.side,
+    required this.type,
+    required this.tif,
+    required this.postOnly,
+    required this.shares,
+    required this.filledShares,
+    required this.remainingShares,
+    required this.limitCents,
     this.amountCents,
     this.avgFillCents,
-    @required this.status,
+    required this.status,
     this.rejectReason,
     this.expiresAt,
     this.jointVaultId,
-    @required this.createdAt,
+    required this.createdAt,
   });
 
   String id;
@@ -52,199 +52,264 @@ class GetBuyerVaultMarketShareSeryResponseMyOrders {
 
   num limitCents;
 
-  num amountCents;
+  num? amountCents;
 
-  num avgFillCents;
+  num? avgFillCents;
 
   String status;
 
-  String rejectReason;
+  String? rejectReason;
 
-  String expiresAt;
+  String? expiresAt;
 
-  String jointVaultId;
+  String? jointVaultId;
 
   String createdAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerVaultMarketShareSeryResponseMyOrders &&
-     other.id == id &&
-     other.seriesId == seriesId &&
-     other.side == side &&
-     other.type == type &&
-     other.tif == tif &&
-     other.postOnly == postOnly &&
-     other.shares == shares &&
-     other.filledShares == filledShares &&
-     other.remainingShares == remainingShares &&
-     other.limitCents == limitCents &&
-     other.amountCents == amountCents &&
-     other.avgFillCents == avgFillCents &&
-     other.status == status &&
-     other.rejectReason == rejectReason &&
-     other.expiresAt == expiresAt &&
-     other.jointVaultId == jointVaultId &&
-     other.createdAt == createdAt;
+    other.id == id &&
+    other.seriesId == seriesId &&
+    other.side == side &&
+    other.type == type &&
+    other.tif == tif &&
+    other.postOnly == postOnly &&
+    other.shares == shares &&
+    other.filledShares == filledShares &&
+    other.remainingShares == remainingShares &&
+    other.limitCents == limitCents &&
+    other.amountCents == amountCents &&
+    other.avgFillCents == avgFillCents &&
+    other.status == status &&
+    other.rejectReason == rejectReason &&
+    other.expiresAt == expiresAt &&
+    other.jointVaultId == jointVaultId &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (seriesId == null ? 0 : seriesId.hashCode) +
-    (side == null ? 0 : side.hashCode) +
-    (type == null ? 0 : type.hashCode) +
-    (tif == null ? 0 : tif.hashCode) +
-    (postOnly == null ? 0 : postOnly.hashCode) +
-    (shares == null ? 0 : shares.hashCode) +
-    (filledShares == null ? 0 : filledShares.hashCode) +
-    (remainingShares == null ? 0 : remainingShares.hashCode) +
-    (limitCents == null ? 0 : limitCents.hashCode) +
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (avgFillCents == null ? 0 : avgFillCents.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (rejectReason == null ? 0 : rejectReason.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (jointVaultId == null ? 0 : jointVaultId.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (seriesId.hashCode) +
+    (side.hashCode) +
+    (type.hashCode) +
+    (tif.hashCode) +
+    (postOnly.hashCode) +
+    (shares.hashCode) +
+    (filledShares.hashCode) +
+    (remainingShares.hashCode) +
+    (limitCents.hashCode) +
+    (amountCents == null ? 0 : amountCents!.hashCode) +
+    (avgFillCents == null ? 0 : avgFillCents!.hashCode) +
+    (status.hashCode) +
+    (rejectReason == null ? 0 : rejectReason!.hashCode) +
+    (expiresAt == null ? 0 : expiresAt!.hashCode) +
+    (jointVaultId == null ? 0 : jointVaultId!.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'GetBuyerVaultMarketShareSeryResponseMyOrders[id=$id, seriesId=$seriesId, side=$side, type=$type, tif=$tif, postOnly=$postOnly, shares=$shares, filledShares=$filledShares, remainingShares=$remainingShares, limitCents=$limitCents, amountCents=$amountCents, avgFillCents=$avgFillCents, status=$status, rejectReason=$rejectReason, expiresAt=$expiresAt, jointVaultId=$jointVaultId, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'seriesId'] = seriesId;
-      json[r'side'] = side;
-      json[r'type'] = type;
-      json[r'tif'] = tif;
-      json[r'postOnly'] = postOnly;
-      json[r'shares'] = shares;
-      json[r'filledShares'] = filledShares;
-      json[r'remainingShares'] = remainingShares;
-      json[r'limitCents'] = limitCents;
-    if (amountCents != null) {
-      json[r'amountCents'] = amountCents;
+      json[r'id'] = this.id;
+      json[r'seriesId'] = this.seriesId;
+      json[r'side'] = this.side;
+      json[r'type'] = this.type;
+      json[r'tif'] = this.tif;
+      json[r'postOnly'] = this.postOnly;
+      json[r'shares'] = this.shares;
+      json[r'filledShares'] = this.filledShares;
+      json[r'remainingShares'] = this.remainingShares;
+      json[r'limitCents'] = this.limitCents;
+    if (this.amountCents != null) {
+      json[r'amountCents'] = this.amountCents;
+    } else {
+      json[r'amountCents'] = null;
     }
-    if (avgFillCents != null) {
-      json[r'avgFillCents'] = avgFillCents;
+    if (this.avgFillCents != null) {
+      json[r'avgFillCents'] = this.avgFillCents;
+    } else {
+      json[r'avgFillCents'] = null;
     }
-      json[r'status'] = status;
-    if (rejectReason != null) {
-      json[r'rejectReason'] = rejectReason;
+      json[r'status'] = this.status;
+    if (this.rejectReason != null) {
+      json[r'rejectReason'] = this.rejectReason;
+    } else {
+      json[r'rejectReason'] = null;
     }
-    if (expiresAt != null) {
-      json[r'expiresAt'] = expiresAt;
+    if (this.expiresAt != null) {
+      json[r'expiresAt'] = this.expiresAt;
+    } else {
+      json[r'expiresAt'] = null;
     }
-    if (jointVaultId != null) {
-      json[r'jointVaultId'] = jointVaultId;
+    if (this.jointVaultId != null) {
+      json[r'jointVaultId'] = this.jointVaultId;
+    } else {
+      json[r'jointVaultId'] = null;
     }
-      json[r'createdAt'] = createdAt;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [GetBuyerVaultMarketShareSeryResponseMyOrders] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerVaultMarketShareSeryResponseMyOrders fromJson(dynamic value) {
+  static GetBuyerVaultMarketShareSeryResponseMyOrders? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[id]" has a null value in JSON.');
+        assert(json.containsKey(r'seriesId'), 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[seriesId]" is missing from JSON.');
+        assert(json[r'seriesId'] != null, 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[seriesId]" has a null value in JSON.');
+        assert(json.containsKey(r'side'), 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[side]" is missing from JSON.');
+        assert(json[r'side'] != null, 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[side]" has a null value in JSON.');
+        assert(json.containsKey(r'type'), 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[type]" has a null value in JSON.');
+        assert(json.containsKey(r'tif'), 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[tif]" is missing from JSON.');
+        assert(json[r'tif'] != null, 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[tif]" has a null value in JSON.');
+        assert(json.containsKey(r'postOnly'), 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[postOnly]" is missing from JSON.');
+        assert(json[r'postOnly'] != null, 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[postOnly]" has a null value in JSON.');
+        assert(json.containsKey(r'shares'), 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[shares]" is missing from JSON.');
+        assert(json[r'shares'] != null, 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[shares]" has a null value in JSON.');
+        assert(json.containsKey(r'filledShares'), 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[filledShares]" is missing from JSON.');
+        assert(json[r'filledShares'] != null, 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[filledShares]" has a null value in JSON.');
+        assert(json.containsKey(r'remainingShares'), 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[remainingShares]" is missing from JSON.');
+        assert(json[r'remainingShares'] != null, 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[remainingShares]" has a null value in JSON.');
+        assert(json.containsKey(r'limitCents'), 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[limitCents]" is missing from JSON.');
+        assert(json[r'limitCents'] != null, 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[limitCents]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[status]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "GetBuyerVaultMarketShareSeryResponseMyOrders[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerVaultMarketShareSeryResponseMyOrders(
-        id: mapValueOfType<String>(json, r'id'),
-        seriesId: mapValueOfType<String>(json, r'seriesId'),
-        side: GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum.fromJson(json[r'side']),
-        type: GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum.fromJson(json[r'type']),
-        tif: GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum.fromJson(json[r'tif']),
-        postOnly: mapValueOfType<bool>(json, r'postOnly'),
-        shares: json[r'shares'] == null
-          ? null
-          : num.parse(json[r'shares'].toString()),
-        filledShares: json[r'filledShares'] == null
-          ? null
-          : num.parse(json[r'filledShares'].toString()),
-        remainingShares: json[r'remainingShares'] == null
-          ? null
-          : num.parse(json[r'remainingShares'].toString()),
-        limitCents: json[r'limitCents'] == null
-          ? null
-          : num.parse(json[r'limitCents'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        seriesId: mapValueOfType<String>(json, r'seriesId')!,
+        side: GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum.fromJson(json[r'side'])!,
+        type: GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum.fromJson(json[r'type'])!,
+        tif: GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum.fromJson(json[r'tif'])!,
+        postOnly: mapValueOfType<bool>(json, r'postOnly')!,
+        shares: num.parse('${json[r'shares']}'),
+        filledShares: num.parse('${json[r'filledShares']}'),
+        remainingShares: num.parse('${json[r'remainingShares']}'),
+        limitCents: num.parse('${json[r'limitCents']}'),
         amountCents: json[r'amountCents'] == null
-          ? null
-          : num.parse(json[r'amountCents'].toString()),
+            ? null
+            : num.parse('${json[r'amountCents']}'),
         avgFillCents: json[r'avgFillCents'] == null
-          ? null
-          : num.parse(json[r'avgFillCents'].toString()),
-        status: mapValueOfType<String>(json, r'status'),
+            ? null
+            : num.parse('${json[r'avgFillCents']}'),
+        status: mapValueOfType<String>(json, r'status')!,
         rejectReason: mapValueOfType<String>(json, r'rejectReason'),
         expiresAt: mapValueOfType<String>(json, r'expiresAt'),
         jointVaultId: mapValueOfType<String>(json, r'jointVaultId'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<GetBuyerVaultMarketShareSeryResponseMyOrders> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketShareSeryResponseMyOrders.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketShareSeryResponseMyOrders>[];
+  static List<GetBuyerVaultMarketShareSeryResponseMyOrders> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketShareSeryResponseMyOrders>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketShareSeryResponseMyOrders.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerVaultMarketShareSeryResponseMyOrders> mapFromJson(dynamic json) {
     final map = <String, GetBuyerVaultMarketShareSeryResponseMyOrders>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerVaultMarketShareSeryResponseMyOrders.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerVaultMarketShareSeryResponseMyOrders.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerVaultMarketShareSeryResponseMyOrders-objects as value to a dart map
-  static Map<String, List<GetBuyerVaultMarketShareSeryResponseMyOrders>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerVaultMarketShareSeryResponseMyOrders>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerVaultMarketShareSeryResponseMyOrders>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerVaultMarketShareSeryResponseMyOrders.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerVaultMarketShareSeryResponseMyOrders.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'seriesId',
+    'side',
+    'type',
+    'tif',
+    'postOnly',
+    'shares',
+    'filledShares',
+    'remainingShares',
+    'limitCents',
+    'status',
+    'createdAt',
+  };
 }
 
 
-class GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum._(this.value);
+enum GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum {
+  buy._(r'buy'),
+  sell._(r'sell'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const buy = GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum._(r'buy');
-  static const sell = GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum._(r'sell');
+  /// Returns the instance of [GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum? fromJson(dynamic value) => GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum].
-  static const values = <GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum>[
-    buy,
-    sell,
-  ];
-
-  static GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum fromJson(dynamic value) =>
-    GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum] to String,
@@ -254,9 +319,10 @@ class GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnumTypeTransformer {
 
   const GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnumTypeTransformer._();
 
-  String encode(GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum data) => data.value;
+  String encode(GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum.
+  /// Returns the instance of [GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -264,13 +330,16 @@ class GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'buy': return GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum.buy;
         case r'sell': return GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnum.sell;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -278,40 +347,47 @@ class GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnumTypeTransformer] instance.
-  static GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerVaultMarketShareSeryResponseMyOrdersSideEnumTypeTransformer? _instance;
 }
 
 
 
-class GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum._(this.value);
+enum GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum {
+  limit._(r'limit'),
+  market._(r'market'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const limit = GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum._(r'limit');
-  static const market = GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum._(r'market');
+  /// Returns the instance of [GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum? fromJson(dynamic value) => GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum].
-  static const values = <GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum>[
-    limit,
-    market,
-  ];
-
-  static GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum fromJson(dynamic value) =>
-    GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum] to String,
@@ -321,9 +397,10 @@ class GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnumTypeTransformer {
 
   const GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnumTypeTransformer._();
 
-  String encode(GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum data) => data.value;
+  String encode(GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum.
+  /// Returns the instance of [GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -331,13 +408,16 @@ class GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'limit': return GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum.limit;
         case r'market': return GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnum.market;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -345,42 +425,48 @@ class GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnumTypeTransformer] instance.
-  static GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerVaultMarketShareSeryResponseMyOrdersTypeEnumTypeTransformer? _instance;
 }
 
 
 
-class GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum._(this.value);
+enum GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum {
+  gtc._(r'gtc'),
+  gtd._(r'gtd'),
+  ioc._(r'ioc'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const gtc = GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum._(r'gtc');
-  static const gtd = GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum._(r'gtd');
-  static const ioc = GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum._(r'ioc');
+  /// Returns the instance of [GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum? fromJson(dynamic value) => GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum].
-  static const values = <GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum>[
-    gtc,
-    gtd,
-    ioc,
-  ];
-
-  static GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum fromJson(dynamic value) =>
-    GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum] to String,
@@ -390,9 +476,10 @@ class GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnumTypeTransformer {
 
   const GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnumTypeTransformer._();
 
-  String encode(GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum data) => data.value;
+  String encode(GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum.
+  /// Returns the instance of [GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -400,14 +487,17 @@ class GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'gtc': return GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum.gtc;
         case r'gtd': return GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum.gtd;
         case r'ioc': return GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnum.ioc;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -415,8 +505,8 @@ class GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnumTypeTransformer] instance.
-  static GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerVaultMarketShareSeryResponseMyOrdersTifEnumTypeTransformer? _instance;
 }
 
 

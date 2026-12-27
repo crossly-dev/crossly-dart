@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class GetToolboxAssetRatingResponse {
   /// Returns a new [GetToolboxAssetRatingResponse] instance.
   GetToolboxAssetRatingResponse({
-    @required this.data,
+    required this.data,
   });
 
   GetToolboxAssetRatingResponseData data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetToolboxAssetRatingResponse &&
-     other.data == data;
+    other.data == data;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (data == null ? 0 : data.hashCode);
+    // ignore: unnecessary_parenthesis
+    (data.hashCode);
 
   @override
   String toString() => 'GetToolboxAssetRatingResponse[data=$data]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'data'] = data;
+      json[r'data'] = this.data;
     return json;
   }
 
   /// Returns a new [GetToolboxAssetRatingResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetToolboxAssetRatingResponse fromJson(dynamic value) {
+  static GetToolboxAssetRatingResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'data'), 'Required key "GetToolboxAssetRatingResponse[data]" is missing from JSON.');
+        assert(json[r'data'] != null, 'Required key "GetToolboxAssetRatingResponse[data]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetToolboxAssetRatingResponse(
-        data: GetToolboxAssetRatingResponseData.fromJson(json[r'data']),
+        data: GetToolboxAssetRatingResponseData.fromJson(json[r'data'])!,
       );
     }
     return null;
   }
 
-  static List<GetToolboxAssetRatingResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetToolboxAssetRatingResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetToolboxAssetRatingResponse>[];
+  static List<GetToolboxAssetRatingResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetToolboxAssetRatingResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetToolboxAssetRatingResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetToolboxAssetRatingResponse> mapFromJson(dynamic json) {
     final map = <String, GetToolboxAssetRatingResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetToolboxAssetRatingResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetToolboxAssetRatingResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetToolboxAssetRatingResponse-objects as value to a dart map
-  static Map<String, List<GetToolboxAssetRatingResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetToolboxAssetRatingResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetToolboxAssetRatingResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetToolboxAssetRatingResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetToolboxAssetRatingResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'data',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateWorldWorkAssignmentRateEmployerRequest {
   /// Returns a new [CreateWorldWorkAssignmentRateEmployerRequest] instance.
   CreateWorldWorkAssignmentRateEmployerRequest({
-    @required this.paidOnTime,
-    @required this.accurate,
-    @required this.conduct,
+    required this.paidOnTime,
+    required this.accurate,
+    required this.conduct,
     this.comment,
   });
 
@@ -25,33 +25,35 @@ class CreateWorldWorkAssignmentRateEmployerRequest {
 
   num conduct;
 
-  String comment;
+  String? comment;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldWorkAssignmentRateEmployerRequest &&
-     other.paidOnTime == paidOnTime &&
-     other.accurate == accurate &&
-     other.conduct == conduct &&
-     other.comment == comment;
+    other.paidOnTime == paidOnTime &&
+    other.accurate == accurate &&
+    other.conduct == conduct &&
+    other.comment == comment;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (paidOnTime == null ? 0 : paidOnTime.hashCode) +
-    (accurate == null ? 0 : accurate.hashCode) +
-    (conduct == null ? 0 : conduct.hashCode) +
-    (comment == null ? 0 : comment.hashCode);
+    // ignore: unnecessary_parenthesis
+    (paidOnTime.hashCode) +
+    (accurate.hashCode) +
+    (conduct.hashCode) +
+    (comment == null ? 0 : comment!.hashCode);
 
   @override
   String toString() => 'CreateWorldWorkAssignmentRateEmployerRequest[paidOnTime=$paidOnTime, accurate=$accurate, conduct=$conduct, comment=$comment]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'paidOnTime'] = paidOnTime;
-      json[r'accurate'] = accurate;
-      json[r'conduct'] = conduct;
-    if (comment != null) {
-      json[r'comment'] = comment;
+      json[r'paidOnTime'] = this.paidOnTime;
+      json[r'accurate'] = this.accurate;
+      json[r'conduct'] = this.conduct;
+    if (this.comment != null) {
+      json[r'comment'] = this.comment;
+    } else {
+      json[r'comment'] = null;
     }
     return json;
   }
@@ -59,55 +61,78 @@ class CreateWorldWorkAssignmentRateEmployerRequest {
   /// Returns a new [CreateWorldWorkAssignmentRateEmployerRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldWorkAssignmentRateEmployerRequest fromJson(dynamic value) {
+  static CreateWorldWorkAssignmentRateEmployerRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'paidOnTime'), 'Required key "CreateWorldWorkAssignmentRateEmployerRequest[paidOnTime]" is missing from JSON.');
+        assert(json[r'paidOnTime'] != null, 'Required key "CreateWorldWorkAssignmentRateEmployerRequest[paidOnTime]" has a null value in JSON.');
+        assert(json.containsKey(r'accurate'), 'Required key "CreateWorldWorkAssignmentRateEmployerRequest[accurate]" is missing from JSON.');
+        assert(json[r'accurate'] != null, 'Required key "CreateWorldWorkAssignmentRateEmployerRequest[accurate]" has a null value in JSON.');
+        assert(json.containsKey(r'conduct'), 'Required key "CreateWorldWorkAssignmentRateEmployerRequest[conduct]" is missing from JSON.');
+        assert(json[r'conduct'] != null, 'Required key "CreateWorldWorkAssignmentRateEmployerRequest[conduct]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldWorkAssignmentRateEmployerRequest(
-        paidOnTime: json[r'paidOnTime'] == null
-          ? null
-          : num.parse(json[r'paidOnTime'].toString()),
-        accurate: json[r'accurate'] == null
-          ? null
-          : num.parse(json[r'accurate'].toString()),
-        conduct: json[r'conduct'] == null
-          ? null
-          : num.parse(json[r'conduct'].toString()),
+        paidOnTime: num.parse('${json[r'paidOnTime']}'),
+        accurate: num.parse('${json[r'accurate']}'),
+        conduct: num.parse('${json[r'conduct']}'),
         comment: mapValueOfType<String>(json, r'comment'),
       );
     }
     return null;
   }
 
-  static List<CreateWorldWorkAssignmentRateEmployerRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldWorkAssignmentRateEmployerRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldWorkAssignmentRateEmployerRequest>[];
+  static List<CreateWorldWorkAssignmentRateEmployerRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldWorkAssignmentRateEmployerRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldWorkAssignmentRateEmployerRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldWorkAssignmentRateEmployerRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWorldWorkAssignmentRateEmployerRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldWorkAssignmentRateEmployerRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldWorkAssignmentRateEmployerRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldWorkAssignmentRateEmployerRequest-objects as value to a dart map
-  static Map<String, List<CreateWorldWorkAssignmentRateEmployerRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldWorkAssignmentRateEmployerRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldWorkAssignmentRateEmployerRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldWorkAssignmentRateEmployerRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldWorkAssignmentRateEmployerRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'paidOnTime',
+    'accurate',
+    'conduct',
+  };
 }
 

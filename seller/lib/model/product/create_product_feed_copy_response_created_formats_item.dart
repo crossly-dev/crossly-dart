@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,40 +11,44 @@
 part of openapi.api;
 
 
-class CreateProductFeedCopyResponseCreatedFormatsItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateProductFeedCopyResponseCreatedFormatsItem._(this.value);
+enum CreateProductFeedCopyResponseCreatedFormatsItem {
+  json._(r'json'),
+  csv._(r'csv'),
+  xml._(r'xml'),
+  tsv._(r'tsv'),
+  atom._(r'atom'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateProductFeedCopyResponseCreatedFormatsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const json = CreateProductFeedCopyResponseCreatedFormatsItem._(r'json');
-  static const csv = CreateProductFeedCopyResponseCreatedFormatsItem._(r'csv');
-  static const xml = CreateProductFeedCopyResponseCreatedFormatsItem._(r'xml');
-  static const tsv = CreateProductFeedCopyResponseCreatedFormatsItem._(r'tsv');
-  static const atom = CreateProductFeedCopyResponseCreatedFormatsItem._(r'atom');
+  /// Returns the instance of [CreateProductFeedCopyResponseCreatedFormatsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateProductFeedCopyResponseCreatedFormatsItem? fromJson(dynamic value) => CreateProductFeedCopyResponseCreatedFormatsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateProductFeedCopyResponseCreatedFormatsItem].
-  static const values = <CreateProductFeedCopyResponseCreatedFormatsItem>[
-    json,
-    csv,
-    xml,
-    tsv,
-    atom,
-  ];
-
-  static CreateProductFeedCopyResponseCreatedFormatsItem fromJson(dynamic value) =>
-    CreateProductFeedCopyResponseCreatedFormatsItemTypeTransformer().decode(value);
-
-  static List<CreateProductFeedCopyResponseCreatedFormatsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductFeedCopyResponseCreatedFormatsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductFeedCopyResponseCreatedFormatsItem>[];
+  /// Returns a [List] containing instances of [CreateProductFeedCopyResponseCreatedFormatsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateProductFeedCopyResponseCreatedFormatsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductFeedCopyResponseCreatedFormatsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductFeedCopyResponseCreatedFormatsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateProductFeedCopyResponseCreatedFormatsItem] to String,
@@ -54,9 +58,11 @@ class CreateProductFeedCopyResponseCreatedFormatsItemTypeTransformer {
 
   const CreateProductFeedCopyResponseCreatedFormatsItemTypeTransformer._();
 
-  String encode(CreateProductFeedCopyResponseCreatedFormatsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateProductFeedCopyResponseCreatedFormatsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateProductFeedCopyResponseCreatedFormatsItem.
+  /// Returns the instance of [CreateProductFeedCopyResponseCreatedFormatsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -64,16 +70,19 @@ class CreateProductFeedCopyResponseCreatedFormatsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateProductFeedCopyResponseCreatedFormatsItem decode(dynamic data, {bool allowNull}) {
+  CreateProductFeedCopyResponseCreatedFormatsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateProductFeedCopyResponseCreatedFormatsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'json': return CreateProductFeedCopyResponseCreatedFormatsItem.json;
         case r'csv': return CreateProductFeedCopyResponseCreatedFormatsItem.csv;
         case r'xml': return CreateProductFeedCopyResponseCreatedFormatsItem.xml;
         case r'tsv': return CreateProductFeedCopyResponseCreatedFormatsItem.tsv;
         case r'atom': return CreateProductFeedCopyResponseCreatedFormatsItem.atom;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -81,7 +90,7 @@ class CreateProductFeedCopyResponseCreatedFormatsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateProductFeedCopyResponseCreatedFormatsItemTypeTransformer] instance.
-  static CreateProductFeedCopyResponseCreatedFormatsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateProductFeedCopyResponseCreatedFormatsItemTypeTransformer? _instance;
 }
 

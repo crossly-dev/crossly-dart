@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class CreateWorldConventionFullRequest {
   /// Returns a new [CreateWorldConventionFullRequest] instance.
   CreateWorldConventionFullRequest({
-    @required this.title,
-    @required this.venueId,
-    @required this.startsOn,
-    @required this.endsOn,
-    @required this.rail,
+    required this.title,
+    required this.venueId,
+    required this.startsOn,
+    required this.endsOn,
+    required this.rail,
     this.tiers = const [],
     this.description,
     this.theme,
@@ -44,106 +44,162 @@ class CreateWorldConventionFullRequest {
 
   List<CreateWorldConventionFullRequestTiers> tiers;
 
-  String description;
+  String? description;
 
-  CreateWorldConventionFullRequestThemeEnum theme;
+  CreateWorldConventionFullRequestThemeEnum? theme;
 
-  String categorySlug;
+  String? categorySlug;
 
   /// Opening hours each day, in the convention's timezone.
-  num opensHour;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? opensHour;
 
-  num closesHour;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? closesHour;
 
-  String timezone;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? timezone;
 
-  CreateWorldConventionFullRequestBookingModeEnum bookingMode;
+  CreateWorldConventionFullRequestBookingModeEnum? bookingMode;
 
-  num revenueShareBps;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? revenueShareBps;
 
-  CreateWorldConventionFullRequestSellerLimits sellerLimits;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateWorldConventionFullRequestSellerLimits? sellerLimits;
 
-  CreateWorldConventionFullRequestPromotion promotion;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateWorldConventionFullRequestPromotion? promotion;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldConventionFullRequest &&
-     other.title == title &&
-     other.venueId == venueId &&
-     other.startsOn == startsOn &&
-     other.endsOn == endsOn &&
-     other.rail == rail &&
-     other.tiers == tiers &&
-     other.description == description &&
-     other.theme == theme &&
-     other.categorySlug == categorySlug &&
-     other.opensHour == opensHour &&
-     other.closesHour == closesHour &&
-     other.timezone == timezone &&
-     other.bookingMode == bookingMode &&
-     other.revenueShareBps == revenueShareBps &&
-     other.sellerLimits == sellerLimits &&
-     other.promotion == promotion;
+    other.title == title &&
+    other.venueId == venueId &&
+    other.startsOn == startsOn &&
+    other.endsOn == endsOn &&
+    other.rail == rail &&
+    _deepEquality.equals(other.tiers, tiers) &&
+    other.description == description &&
+    other.theme == theme &&
+    other.categorySlug == categorySlug &&
+    other.opensHour == opensHour &&
+    other.closesHour == closesHour &&
+    other.timezone == timezone &&
+    other.bookingMode == bookingMode &&
+    other.revenueShareBps == revenueShareBps &&
+    other.sellerLimits == sellerLimits &&
+    other.promotion == promotion;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (title == null ? 0 : title.hashCode) +
-    (venueId == null ? 0 : venueId.hashCode) +
-    (startsOn == null ? 0 : startsOn.hashCode) +
-    (endsOn == null ? 0 : endsOn.hashCode) +
-    (rail == null ? 0 : rail.hashCode) +
-    (tiers == null ? 0 : tiers.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (theme == null ? 0 : theme.hashCode) +
-    (categorySlug == null ? 0 : categorySlug.hashCode) +
-    (opensHour == null ? 0 : opensHour.hashCode) +
-    (closesHour == null ? 0 : closesHour.hashCode) +
-    (timezone == null ? 0 : timezone.hashCode) +
-    (bookingMode == null ? 0 : bookingMode.hashCode) +
-    (revenueShareBps == null ? 0 : revenueShareBps.hashCode) +
-    (sellerLimits == null ? 0 : sellerLimits.hashCode) +
-    (promotion == null ? 0 : promotion.hashCode);
+    // ignore: unnecessary_parenthesis
+    (title.hashCode) +
+    (venueId.hashCode) +
+    (startsOn.hashCode) +
+    (endsOn.hashCode) +
+    (rail.hashCode) +
+    (tiers.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (theme == null ? 0 : theme!.hashCode) +
+    (categorySlug == null ? 0 : categorySlug!.hashCode) +
+    (opensHour == null ? 0 : opensHour!.hashCode) +
+    (closesHour == null ? 0 : closesHour!.hashCode) +
+    (timezone == null ? 0 : timezone!.hashCode) +
+    (bookingMode == null ? 0 : bookingMode!.hashCode) +
+    (revenueShareBps == null ? 0 : revenueShareBps!.hashCode) +
+    (sellerLimits == null ? 0 : sellerLimits!.hashCode) +
+    (promotion == null ? 0 : promotion!.hashCode);
 
   @override
   String toString() => 'CreateWorldConventionFullRequest[title=$title, venueId=$venueId, startsOn=$startsOn, endsOn=$endsOn, rail=$rail, tiers=$tiers, description=$description, theme=$theme, categorySlug=$categorySlug, opensHour=$opensHour, closesHour=$closesHour, timezone=$timezone, bookingMode=$bookingMode, revenueShareBps=$revenueShareBps, sellerLimits=$sellerLimits, promotion=$promotion]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'title'] = title;
-      json[r'venueId'] = venueId;
-      json[r'startsOn'] = startsOn;
-      json[r'endsOn'] = endsOn;
-      json[r'rail'] = rail;
-      json[r'tiers'] = tiers;
-    if (description != null) {
-      json[r'description'] = description;
+      json[r'title'] = this.title;
+      json[r'venueId'] = this.venueId;
+      json[r'startsOn'] = this.startsOn;
+      json[r'endsOn'] = this.endsOn;
+      json[r'rail'] = this.rail;
+      json[r'tiers'] = this.tiers;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (theme != null) {
-      json[r'theme'] = theme;
+    if (this.theme != null) {
+      json[r'theme'] = this.theme;
+    } else {
+      json[r'theme'] = null;
     }
-    if (categorySlug != null) {
-      json[r'categorySlug'] = categorySlug;
+    if (this.categorySlug != null) {
+      json[r'categorySlug'] = this.categorySlug;
+    } else {
+      json[r'categorySlug'] = null;
     }
-    if (opensHour != null) {
-      json[r'opensHour'] = opensHour;
+    if (this.opensHour != null) {
+      json[r'opensHour'] = this.opensHour;
+    } else {
+      json[r'opensHour'] = null;
     }
-    if (closesHour != null) {
-      json[r'closesHour'] = closesHour;
+    if (this.closesHour != null) {
+      json[r'closesHour'] = this.closesHour;
+    } else {
+      json[r'closesHour'] = null;
     }
-    if (timezone != null) {
-      json[r'timezone'] = timezone;
+    if (this.timezone != null) {
+      json[r'timezone'] = this.timezone;
+    } else {
+      json[r'timezone'] = null;
     }
-    if (bookingMode != null) {
-      json[r'bookingMode'] = bookingMode;
+    if (this.bookingMode != null) {
+      json[r'bookingMode'] = this.bookingMode;
+    } else {
+      json[r'bookingMode'] = null;
     }
-    if (revenueShareBps != null) {
-      json[r'revenueShareBps'] = revenueShareBps;
+    if (this.revenueShareBps != null) {
+      json[r'revenueShareBps'] = this.revenueShareBps;
+    } else {
+      json[r'revenueShareBps'] = null;
     }
-    if (sellerLimits != null) {
-      json[r'sellerLimits'] = sellerLimits;
+    if (this.sellerLimits != null) {
+      json[r'sellerLimits'] = this.sellerLimits;
+    } else {
+      json[r'sellerLimits'] = null;
     }
-    if (promotion != null) {
-      json[r'promotion'] = promotion;
+    if (this.promotion != null) {
+      json[r'promotion'] = this.promotion;
+    } else {
+      json[r'promotion'] = null;
     }
     return json;
   }
@@ -151,30 +207,50 @@ class CreateWorldConventionFullRequest {
   /// Returns a new [CreateWorldConventionFullRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldConventionFullRequest fromJson(dynamic value) {
+  static CreateWorldConventionFullRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'title'), 'Required key "CreateWorldConventionFullRequest[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "CreateWorldConventionFullRequest[title]" has a null value in JSON.');
+        assert(json.containsKey(r'venueId'), 'Required key "CreateWorldConventionFullRequest[venueId]" is missing from JSON.');
+        assert(json[r'venueId'] != null, 'Required key "CreateWorldConventionFullRequest[venueId]" has a null value in JSON.');
+        assert(json.containsKey(r'startsOn'), 'Required key "CreateWorldConventionFullRequest[startsOn]" is missing from JSON.');
+        assert(json[r'startsOn'] != null, 'Required key "CreateWorldConventionFullRequest[startsOn]" has a null value in JSON.');
+        assert(json.containsKey(r'endsOn'), 'Required key "CreateWorldConventionFullRequest[endsOn]" is missing from JSON.');
+        assert(json[r'endsOn'] != null, 'Required key "CreateWorldConventionFullRequest[endsOn]" has a null value in JSON.');
+        assert(json.containsKey(r'rail'), 'Required key "CreateWorldConventionFullRequest[rail]" is missing from JSON.');
+        assert(json[r'rail'] != null, 'Required key "CreateWorldConventionFullRequest[rail]" has a null value in JSON.');
+        assert(json.containsKey(r'tiers'), 'Required key "CreateWorldConventionFullRequest[tiers]" is missing from JSON.');
+        assert(json[r'tiers'] != null, 'Required key "CreateWorldConventionFullRequest[tiers]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldConventionFullRequest(
-        title: mapValueOfType<String>(json, r'title'),
-        venueId: mapValueOfType<String>(json, r'venueId'),
-        startsOn: mapValueOfType<String>(json, r'startsOn'),
-        endsOn: mapValueOfType<String>(json, r'endsOn'),
-        rail: CreateWorldConventionFullRequestRailEnum.fromJson(json[r'rail']),
+        title: mapValueOfType<String>(json, r'title')!,
+        venueId: mapValueOfType<String>(json, r'venueId')!,
+        startsOn: mapValueOfType<String>(json, r'startsOn')!,
+        endsOn: mapValueOfType<String>(json, r'endsOn')!,
+        rail: CreateWorldConventionFullRequestRailEnum.fromJson(json[r'rail'])!,
         tiers: CreateWorldConventionFullRequestTiers.listFromJson(json[r'tiers']),
         description: mapValueOfType<String>(json, r'description'),
         theme: CreateWorldConventionFullRequestThemeEnum.fromJson(json[r'theme']),
         categorySlug: mapValueOfType<String>(json, r'categorySlug'),
         opensHour: json[r'opensHour'] == null
-          ? null
-          : num.parse(json[r'opensHour'].toString()),
+            ? null
+            : num.parse('${json[r'opensHour']}'),
         closesHour: json[r'closesHour'] == null
-          ? null
-          : num.parse(json[r'closesHour'].toString()),
+            ? null
+            : num.parse('${json[r'closesHour']}'),
         timezone: mapValueOfType<String>(json, r'timezone'),
         bookingMode: CreateWorldConventionFullRequestBookingModeEnum.fromJson(json[r'bookingMode']),
         revenueShareBps: json[r'revenueShareBps'] == null
-          ? null
-          : num.parse(json[r'revenueShareBps'].toString()),
+            ? null
+            : num.parse('${json[r'revenueShareBps']}'),
         sellerLimits: CreateWorldConventionFullRequestSellerLimits.fromJson(json[r'sellerLimits']),
         promotion: CreateWorldConventionFullRequestPromotion.fromJson(json[r'promotion']),
       );
@@ -182,68 +258,93 @@ class CreateWorldConventionFullRequest {
     return null;
   }
 
-  static List<CreateWorldConventionFullRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldConventionFullRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldConventionFullRequest>[];
+  static List<CreateWorldConventionFullRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldConventionFullRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldConventionFullRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldConventionFullRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWorldConventionFullRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldConventionFullRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldConventionFullRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldConventionFullRequest-objects as value to a dart map
-  static Map<String, List<CreateWorldConventionFullRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldConventionFullRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldConventionFullRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldConventionFullRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldConventionFullRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'title',
+    'venueId',
+    'startsOn',
+    'endsOn',
+    'rail',
+    'tiers',
+  };
 }
 
 
-class CreateWorldConventionFullRequestRailEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldConventionFullRequestRailEnum._(this.value);
+enum CreateWorldConventionFullRequestRailEnum {
+  cash._(r'cash'),
+  cbx._(r'cbx'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldConventionFullRequestRailEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cash = CreateWorldConventionFullRequestRailEnum._(r'cash');
-  static const cbx = CreateWorldConventionFullRequestRailEnum._(r'cbx');
+  /// Returns the instance of [CreateWorldConventionFullRequestRailEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldConventionFullRequestRailEnum? fromJson(dynamic value) => CreateWorldConventionFullRequestRailEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldConventionFullRequestRailEnum].
-  static const values = <CreateWorldConventionFullRequestRailEnum>[
-    cash,
-    cbx,
-  ];
-
-  static CreateWorldConventionFullRequestRailEnum fromJson(dynamic value) =>
-    CreateWorldConventionFullRequestRailEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldConventionFullRequestRailEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldConventionFullRequestRailEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldConventionFullRequestRailEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldConventionFullRequestRailEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldConventionFullRequestRailEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldConventionFullRequestRailEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldConventionFullRequestRailEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldConventionFullRequestRailEnum] to String,
@@ -253,9 +354,10 @@ class CreateWorldConventionFullRequestRailEnumTypeTransformer {
 
   const CreateWorldConventionFullRequestRailEnumTypeTransformer._();
 
-  String encode(CreateWorldConventionFullRequestRailEnum data) => data.value;
+  String encode(CreateWorldConventionFullRequestRailEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldConventionFullRequestRailEnum.
+  /// Returns the instance of [CreateWorldConventionFullRequestRailEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -263,13 +365,16 @@ class CreateWorldConventionFullRequestRailEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldConventionFullRequestRailEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldConventionFullRequestRailEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldConventionFullRequestRailEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cash': return CreateWorldConventionFullRequestRailEnum.cash;
         case r'cbx': return CreateWorldConventionFullRequestRailEnum.cbx;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -277,48 +382,51 @@ class CreateWorldConventionFullRequestRailEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldConventionFullRequestRailEnumTypeTransformer] instance.
-  static CreateWorldConventionFullRequestRailEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldConventionFullRequestRailEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateWorldConventionFullRequestThemeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldConventionFullRequestThemeEnum._(this.value);
+enum CreateWorldConventionFullRequestThemeEnum {
+  classic._(r'classic'),
+  neon._(r'neon'),
+  gallery._(r'gallery'),
+  arcade._(r'arcade'),
+  marketHall._(r'market_hall'),
+  garden._(r'garden'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldConventionFullRequestThemeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const classic = CreateWorldConventionFullRequestThemeEnum._(r'classic');
-  static const neon = CreateWorldConventionFullRequestThemeEnum._(r'neon');
-  static const gallery = CreateWorldConventionFullRequestThemeEnum._(r'gallery');
-  static const arcade = CreateWorldConventionFullRequestThemeEnum._(r'arcade');
-  static const marketHall = CreateWorldConventionFullRequestThemeEnum._(r'market_hall');
-  static const garden = CreateWorldConventionFullRequestThemeEnum._(r'garden');
+  /// Returns the instance of [CreateWorldConventionFullRequestThemeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldConventionFullRequestThemeEnum? fromJson(dynamic value) => CreateWorldConventionFullRequestThemeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldConventionFullRequestThemeEnum].
-  static const values = <CreateWorldConventionFullRequestThemeEnum>[
-    classic,
-    neon,
-    gallery,
-    arcade,
-    marketHall,
-    garden,
-  ];
-
-  static CreateWorldConventionFullRequestThemeEnum fromJson(dynamic value) =>
-    CreateWorldConventionFullRequestThemeEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldConventionFullRequestThemeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldConventionFullRequestThemeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldConventionFullRequestThemeEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldConventionFullRequestThemeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldConventionFullRequestThemeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldConventionFullRequestThemeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldConventionFullRequestThemeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldConventionFullRequestThemeEnum] to String,
@@ -328,9 +436,10 @@ class CreateWorldConventionFullRequestThemeEnumTypeTransformer {
 
   const CreateWorldConventionFullRequestThemeEnumTypeTransformer._();
 
-  String encode(CreateWorldConventionFullRequestThemeEnum data) => data.value;
+  String encode(CreateWorldConventionFullRequestThemeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldConventionFullRequestThemeEnum.
+  /// Returns the instance of [CreateWorldConventionFullRequestThemeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -338,9 +447,12 @@ class CreateWorldConventionFullRequestThemeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldConventionFullRequestThemeEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldConventionFullRequestThemeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldConventionFullRequestThemeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'classic': return CreateWorldConventionFullRequestThemeEnum.classic;
         case r'neon': return CreateWorldConventionFullRequestThemeEnum.neon;
         case r'gallery': return CreateWorldConventionFullRequestThemeEnum.gallery;
@@ -348,7 +460,7 @@ class CreateWorldConventionFullRequestThemeEnumTypeTransformer {
         case r'market_hall': return CreateWorldConventionFullRequestThemeEnum.marketHall;
         case r'garden': return CreateWorldConventionFullRequestThemeEnum.garden;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -356,40 +468,47 @@ class CreateWorldConventionFullRequestThemeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldConventionFullRequestThemeEnumTypeTransformer] instance.
-  static CreateWorldConventionFullRequestThemeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldConventionFullRequestThemeEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateWorldConventionFullRequestBookingModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldConventionFullRequestBookingModeEnum._(this.value);
+enum CreateWorldConventionFullRequestBookingModeEnum {
+  open._(r'open'),
+  application._(r'application'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldConventionFullRequestBookingModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const open = CreateWorldConventionFullRequestBookingModeEnum._(r'open');
-  static const application = CreateWorldConventionFullRequestBookingModeEnum._(r'application');
+  /// Returns the instance of [CreateWorldConventionFullRequestBookingModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldConventionFullRequestBookingModeEnum? fromJson(dynamic value) => CreateWorldConventionFullRequestBookingModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldConventionFullRequestBookingModeEnum].
-  static const values = <CreateWorldConventionFullRequestBookingModeEnum>[
-    open,
-    application,
-  ];
-
-  static CreateWorldConventionFullRequestBookingModeEnum fromJson(dynamic value) =>
-    CreateWorldConventionFullRequestBookingModeEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldConventionFullRequestBookingModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldConventionFullRequestBookingModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldConventionFullRequestBookingModeEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldConventionFullRequestBookingModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldConventionFullRequestBookingModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldConventionFullRequestBookingModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldConventionFullRequestBookingModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldConventionFullRequestBookingModeEnum] to String,
@@ -399,9 +518,10 @@ class CreateWorldConventionFullRequestBookingModeEnumTypeTransformer {
 
   const CreateWorldConventionFullRequestBookingModeEnumTypeTransformer._();
 
-  String encode(CreateWorldConventionFullRequestBookingModeEnum data) => data.value;
+  String encode(CreateWorldConventionFullRequestBookingModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldConventionFullRequestBookingModeEnum.
+  /// Returns the instance of [CreateWorldConventionFullRequestBookingModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -409,13 +529,16 @@ class CreateWorldConventionFullRequestBookingModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldConventionFullRequestBookingModeEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldConventionFullRequestBookingModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldConventionFullRequestBookingModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'open': return CreateWorldConventionFullRequestBookingModeEnum.open;
         case r'application': return CreateWorldConventionFullRequestBookingModeEnum.application;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -423,8 +546,8 @@ class CreateWorldConventionFullRequestBookingModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldConventionFullRequestBookingModeEnumTypeTransformer] instance.
-  static CreateWorldConventionFullRequestBookingModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldConventionFullRequestBookingModeEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,11 +14,11 @@ class GetCreatorCollectionResponseDataLaunchStats {
   /// Returns a new [GetCreatorCollectionResponseDataLaunchStats] instance.
   GetCreatorCollectionResponseDataLaunchStats({
     this.timeline = const [],
-    @required this.proceeds,
-    @required this.progressPct,
-    @required this.allowlistCount,
-    @required this.artCount,
-    @required this.airdropped,
+    required this.proceeds,
+    required this.progressPct,
+    required this.allowlistCount,
+    required this.artCount,
+    required this.airdropped,
     this.recentMints = const [],
   });
 
@@ -38,97 +38,130 @@ class GetCreatorCollectionResponseDataLaunchStats {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCreatorCollectionResponseDataLaunchStats &&
-     other.timeline == timeline &&
-     other.proceeds == proceeds &&
-     other.progressPct == progressPct &&
-     other.allowlistCount == allowlistCount &&
-     other.artCount == artCount &&
-     other.airdropped == airdropped &&
-     other.recentMints == recentMints;
+    _deepEquality.equals(other.timeline, timeline) &&
+    other.proceeds == proceeds &&
+    other.progressPct == progressPct &&
+    other.allowlistCount == allowlistCount &&
+    other.artCount == artCount &&
+    other.airdropped == airdropped &&
+    _deepEquality.equals(other.recentMints, recentMints);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (timeline == null ? 0 : timeline.hashCode) +
-    (proceeds == null ? 0 : proceeds.hashCode) +
-    (progressPct == null ? 0 : progressPct.hashCode) +
-    (allowlistCount == null ? 0 : allowlistCount.hashCode) +
-    (artCount == null ? 0 : artCount.hashCode) +
-    (airdropped == null ? 0 : airdropped.hashCode) +
-    (recentMints == null ? 0 : recentMints.hashCode);
+    // ignore: unnecessary_parenthesis
+    (timeline.hashCode) +
+    (proceeds.hashCode) +
+    (progressPct.hashCode) +
+    (allowlistCount.hashCode) +
+    (artCount.hashCode) +
+    (airdropped.hashCode) +
+    (recentMints.hashCode);
 
   @override
   String toString() => 'GetCreatorCollectionResponseDataLaunchStats[timeline=$timeline, proceeds=$proceeds, progressPct=$progressPct, allowlistCount=$allowlistCount, artCount=$artCount, airdropped=$airdropped, recentMints=$recentMints]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'timeline'] = timeline;
-      json[r'proceeds'] = proceeds;
-      json[r'progressPct'] = progressPct;
-      json[r'allowlistCount'] = allowlistCount;
-      json[r'artCount'] = artCount;
-      json[r'airdropped'] = airdropped;
-      json[r'recentMints'] = recentMints;
+      json[r'timeline'] = this.timeline;
+      json[r'proceeds'] = this.proceeds;
+      json[r'progressPct'] = this.progressPct;
+      json[r'allowlistCount'] = this.allowlistCount;
+      json[r'artCount'] = this.artCount;
+      json[r'airdropped'] = this.airdropped;
+      json[r'recentMints'] = this.recentMints;
     return json;
   }
 
   /// Returns a new [GetCreatorCollectionResponseDataLaunchStats] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetCreatorCollectionResponseDataLaunchStats fromJson(dynamic value) {
+  static GetCreatorCollectionResponseDataLaunchStats? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'timeline'), 'Required key "GetCreatorCollectionResponseDataLaunchStats[timeline]" is missing from JSON.');
+        assert(json[r'timeline'] != null, 'Required key "GetCreatorCollectionResponseDataLaunchStats[timeline]" has a null value in JSON.');
+        assert(json.containsKey(r'proceeds'), 'Required key "GetCreatorCollectionResponseDataLaunchStats[proceeds]" is missing from JSON.');
+        assert(json[r'proceeds'] != null, 'Required key "GetCreatorCollectionResponseDataLaunchStats[proceeds]" has a null value in JSON.');
+        assert(json.containsKey(r'progressPct'), 'Required key "GetCreatorCollectionResponseDataLaunchStats[progressPct]" is missing from JSON.');
+        assert(json[r'progressPct'] != null, 'Required key "GetCreatorCollectionResponseDataLaunchStats[progressPct]" has a null value in JSON.');
+        assert(json.containsKey(r'allowlistCount'), 'Required key "GetCreatorCollectionResponseDataLaunchStats[allowlistCount]" is missing from JSON.');
+        assert(json[r'allowlistCount'] != null, 'Required key "GetCreatorCollectionResponseDataLaunchStats[allowlistCount]" has a null value in JSON.');
+        assert(json.containsKey(r'artCount'), 'Required key "GetCreatorCollectionResponseDataLaunchStats[artCount]" is missing from JSON.');
+        assert(json[r'artCount'] != null, 'Required key "GetCreatorCollectionResponseDataLaunchStats[artCount]" has a null value in JSON.');
+        assert(json.containsKey(r'airdropped'), 'Required key "GetCreatorCollectionResponseDataLaunchStats[airdropped]" is missing from JSON.');
+        assert(json[r'airdropped'] != null, 'Required key "GetCreatorCollectionResponseDataLaunchStats[airdropped]" has a null value in JSON.');
+        assert(json.containsKey(r'recentMints'), 'Required key "GetCreatorCollectionResponseDataLaunchStats[recentMints]" is missing from JSON.');
+        assert(json[r'recentMints'] != null, 'Required key "GetCreatorCollectionResponseDataLaunchStats[recentMints]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetCreatorCollectionResponseDataLaunchStats(
         timeline: GetCreatorCollectionResponseDataLaunchStatsTimeline.listFromJson(json[r'timeline']),
-        proceeds: GetCreatorCollectionResponseDataLaunchStatsProceeds.fromJson(json[r'proceeds']),
-        progressPct: json[r'progressPct'] == null
-          ? null
-          : num.parse(json[r'progressPct'].toString()),
-        allowlistCount: json[r'allowlistCount'] == null
-          ? null
-          : num.parse(json[r'allowlistCount'].toString()),
-        artCount: json[r'artCount'] == null
-          ? null
-          : num.parse(json[r'artCount'].toString()),
-        airdropped: json[r'airdropped'] == null
-          ? null
-          : num.parse(json[r'airdropped'].toString()),
+        proceeds: GetCreatorCollectionResponseDataLaunchStatsProceeds.fromJson(json[r'proceeds'])!,
+        progressPct: num.parse('${json[r'progressPct']}'),
+        allowlistCount: num.parse('${json[r'allowlistCount']}'),
+        artCount: num.parse('${json[r'artCount']}'),
+        airdropped: num.parse('${json[r'airdropped']}'),
         recentMints: GetCreatorCollectionResponseDataLaunchStatsRecentMints.listFromJson(json[r'recentMints']),
       );
     }
     return null;
   }
 
-  static List<GetCreatorCollectionResponseDataLaunchStats> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCreatorCollectionResponseDataLaunchStats.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCreatorCollectionResponseDataLaunchStats>[];
+  static List<GetCreatorCollectionResponseDataLaunchStats> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCreatorCollectionResponseDataLaunchStats>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCreatorCollectionResponseDataLaunchStats.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetCreatorCollectionResponseDataLaunchStats> mapFromJson(dynamic json) {
     final map = <String, GetCreatorCollectionResponseDataLaunchStats>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetCreatorCollectionResponseDataLaunchStats.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetCreatorCollectionResponseDataLaunchStats.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetCreatorCollectionResponseDataLaunchStats-objects as value to a dart map
-  static Map<String, List<GetCreatorCollectionResponseDataLaunchStats>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetCreatorCollectionResponseDataLaunchStats>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetCreatorCollectionResponseDataLaunchStats>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetCreatorCollectionResponseDataLaunchStats.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetCreatorCollectionResponseDataLaunchStats.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'timeline',
+    'proceeds',
+    'progressPct',
+    'allowlistCount',
+    'artCount',
+    'airdropped',
+    'recentMints',
+  };
 }
 

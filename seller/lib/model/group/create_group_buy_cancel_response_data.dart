@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,74 +13,95 @@ part of openapi.api;
 class CreateGroupBuyCancelResponseData {
   /// Returns a new [CreateGroupBuyCancelResponseData] instance.
   CreateGroupBuyCancelResponseData({
-    @required this.refunded,
+    required this.refunded,
   });
 
   num refunded;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateGroupBuyCancelResponseData &&
-     other.refunded == refunded;
+    other.refunded == refunded;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (refunded == null ? 0 : refunded.hashCode);
+    // ignore: unnecessary_parenthesis
+    (refunded.hashCode);
 
   @override
   String toString() => 'CreateGroupBuyCancelResponseData[refunded=$refunded]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'refunded'] = refunded;
+      json[r'refunded'] = this.refunded;
     return json;
   }
 
   /// Returns a new [CreateGroupBuyCancelResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateGroupBuyCancelResponseData fromJson(dynamic value) {
+  static CreateGroupBuyCancelResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'refunded'), 'Required key "CreateGroupBuyCancelResponseData[refunded]" is missing from JSON.');
+        assert(json[r'refunded'] != null, 'Required key "CreateGroupBuyCancelResponseData[refunded]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateGroupBuyCancelResponseData(
-        refunded: json[r'refunded'] == null
-          ? null
-          : num.parse(json[r'refunded'].toString()),
+        refunded: num.parse('${json[r'refunded']}'),
       );
     }
     return null;
   }
 
-  static List<CreateGroupBuyCancelResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateGroupBuyCancelResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateGroupBuyCancelResponseData>[];
+  static List<CreateGroupBuyCancelResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateGroupBuyCancelResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateGroupBuyCancelResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateGroupBuyCancelResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateGroupBuyCancelResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateGroupBuyCancelResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateGroupBuyCancelResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateGroupBuyCancelResponseData-objects as value to a dart map
-  static Map<String, List<CreateGroupBuyCancelResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateGroupBuyCancelResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateGroupBuyCancelResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateGroupBuyCancelResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateGroupBuyCancelResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'refunded',
+  };
 }
 

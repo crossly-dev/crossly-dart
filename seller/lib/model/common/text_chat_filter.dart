@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,31 +17,35 @@ class TextChatFilter {
     this.filter,
   });
 
-  bool textChat;
+  bool? textChat;
 
-  TextChatFilterFilterEnum filter;
+  TextChatFilterFilterEnum? filter;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is TextChatFilter &&
-     other.textChat == textChat &&
-     other.filter == filter;
+    other.textChat == textChat &&
+    other.filter == filter;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (textChat == null ? 0 : textChat.hashCode) +
-    (filter == null ? 0 : filter.hashCode);
+    // ignore: unnecessary_parenthesis
+    (textChat == null ? 0 : textChat!.hashCode) +
+    (filter == null ? 0 : filter!.hashCode);
 
   @override
   String toString() => 'TextChatFilter[textChat=$textChat, filter=$filter]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (textChat != null) {
-      json[r'textChat'] = textChat;
+    if (this.textChat != null) {
+      json[r'textChat'] = this.textChat;
+    } else {
+      json[r'textChat'] = null;
     }
-    if (filter != null) {
-      json[r'filter'] = filter;
+    if (this.filter != null) {
+      json[r'filter'] = this.filter;
+    } else {
+      json[r'filter'] = null;
     }
     return json;
   }
@@ -49,9 +53,17 @@ class TextChatFilter {
   /// Returns a new [TextChatFilter] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static TextChatFilter fromJson(dynamic value) {
+  static TextChatFilter? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return TextChatFilter(
         textChat: mapValueOfType<bool>(json, r'textChat'),
         filter: TextChatFilterFilterEnum.fromJson(json[r'filter']),
@@ -60,68 +72,87 @@ class TextChatFilter {
     return null;
   }
 
-  static List<TextChatFilter> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(TextChatFilter.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <TextChatFilter>[];
+  static List<TextChatFilter> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <TextChatFilter>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = TextChatFilter.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, TextChatFilter> mapFromJson(dynamic json) {
     final map = <String, TextChatFilter>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = TextChatFilter.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = TextChatFilter.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of TextChatFilter-objects as value to a dart map
-  static Map<String, List<TextChatFilter>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<TextChatFilter>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<TextChatFilter>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = TextChatFilter.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = TextChatFilter.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class TextChatFilterFilterEnum {
-  /// Instantiate a new enum with the provided [value].
-  const TextChatFilterFilterEnum._(this.value);
+enum TextChatFilterFilterEnum {
+  standard._(r'standard'),
+  strict._(r'strict'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const TextChatFilterFilterEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const standard = TextChatFilterFilterEnum._(r'standard');
-  static const strict = TextChatFilterFilterEnum._(r'strict');
+  /// Returns the instance of [TextChatFilterFilterEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static TextChatFilterFilterEnum? fromJson(dynamic value) => TextChatFilterFilterEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][TextChatFilterFilterEnum].
-  static const values = <TextChatFilterFilterEnum>[
-    standard,
-    strict,
-  ];
-
-  static TextChatFilterFilterEnum fromJson(dynamic value) =>
-    TextChatFilterFilterEnumTypeTransformer().decode(value);
-
-  static List<TextChatFilterFilterEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(TextChatFilterFilterEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <TextChatFilterFilterEnum>[];
+  /// Returns a [List] containing instances of [TextChatFilterFilterEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<TextChatFilterFilterEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <TextChatFilterFilterEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = TextChatFilterFilterEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [TextChatFilterFilterEnum] to String,
@@ -131,9 +162,10 @@ class TextChatFilterFilterEnumTypeTransformer {
 
   const TextChatFilterFilterEnumTypeTransformer._();
 
-  String encode(TextChatFilterFilterEnum data) => data.value;
+  String encode(TextChatFilterFilterEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a TextChatFilterFilterEnum.
+  /// Returns the instance of [TextChatFilterFilterEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -141,13 +173,16 @@ class TextChatFilterFilterEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  TextChatFilterFilterEnum decode(dynamic data, {bool allowNull}) {
+  TextChatFilterFilterEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is TextChatFilterFilterEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'standard': return TextChatFilterFilterEnum.standard;
         case r'strict': return TextChatFilterFilterEnum.strict;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -155,8 +190,8 @@ class TextChatFilterFilterEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [TextChatFilterFilterEnumTypeTransformer] instance.
-  static TextChatFilterFilterEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static TextChatFilterFilterEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,25 +12,24 @@ part of openapi.api;
 
 
 class ReferenceApi {
-  ReferenceApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  ReferenceApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
   /// Search the Crossly brand index. Returns up to 50 matches.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getBrandWithHttpInfo() async {
+  Future<Response> getBrandWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/brands';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -41,42 +40,41 @@ class ReferenceApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Search the Crossly brand index. Returns up to 50 matches.
-  Future<GetBrandResponse> getBrand() async {
-    final response = await getBrandWithHttpInfo();
+  Future<GetBrandResponse?> getBrand({ Future<void>? abortTrigger, }) async {
+    final response = await getBrandWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBrandResponse',) as GetBrandResponse;
     
     }
-    return Future<GetBrandResponse>.value();
+    return null;
   }
 
   /// List Crossly's canonical category tree.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getCategoryWithHttpInfo() async {
+  Future<Response> getCategoryWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/categories';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -87,42 +85,41 @@ class ReferenceApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List Crossly's canonical category tree.
-  Future<GetCategoryResponse> getCategory() async {
-    final response = await getCategoryWithHttpInfo();
+  Future<GetCategoryResponse?> getCategory({ Future<void>? abortTrigger, }) async {
+    final response = await getCategoryWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCategoryResponse',) as GetCategoryResponse;
     
     }
-    return Future<GetCategoryResponse>.value();
+    return null;
   }
 
   /// Search the eBay-sourced \"Department\" item-specific values.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getDepartmentWithHttpInfo() async {
+  Future<Response> getDepartmentWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/departments';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -133,42 +130,41 @@ class ReferenceApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Search the eBay-sourced \"Department\" item-specific values.
-  Future<GetDepartmentResponse> getDepartment() async {
-    final response = await getDepartmentWithHttpInfo();
+  Future<GetDepartmentResponse?> getDepartment({ Future<void>? abortTrigger, }) async {
+    final response = await getDepartmentWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDepartmentResponse',) as GetDepartmentResponse;
     
     }
-    return Future<GetDepartmentResponse>.value();
+    return null;
   }
 
   /// Search the eBay-sourced \"Gender\" item-specific values.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getGenderWithHttpInfo() async {
+  Future<Response> getGenderWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/genders';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -179,42 +175,41 @@ class ReferenceApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Search the eBay-sourced \"Gender\" item-specific values.
-  Future<GetGenderResponse> getGender() async {
-    final response = await getGenderWithHttpInfo();
+  Future<GetGenderResponse?> getGender({ Future<void>? abortTrigger, }) async {
+    final response = await getGenderWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetGenderResponse',) as GetGenderResponse;
     
     }
-    return Future<GetGenderResponse>.value();
+    return null;
   }
 
   /// Search the eBay-sourced \"Pattern\" item-specific values.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getPatternWithHttpInfo() async {
+  Future<Response> getPatternWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/patterns';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -225,25 +220,25 @@ class ReferenceApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Search the eBay-sourced \"Pattern\" item-specific values.
-  Future<GetPatternResponse> getPattern() async {
-    final response = await getPatternWithHttpInfo();
+  Future<GetPatternResponse?> getPattern({ Future<void>? abortTrigger, }) async {
+    final response = await getPatternWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPatternResponse',) as GetPatternResponse;
     
     }
-    return Future<GetPatternResponse>.value();
+    return null;
   }
 
   /// Look up a postal code: canonical shape, state and US metro areas.
@@ -257,28 +252,19 @@ class ReferenceApi {
   /// * [String] country (required):
   ///
   /// * [String] code (required):
-  Future<Response> getReferencePostalWithHttpInfo(String country, String code,) async {
-    // Verify required params are set.
-    if (country == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: country');
-    }
-    if (code == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: code');
-    }
-
+  Future<Response> getReferencePostalWithHttpInfo(String country, String code, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/reference/postal/{country}/{code}'
       .replaceAll('{country}', country)
       .replaceAll('{code}', code);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -289,8 +275,8 @@ class ReferenceApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -303,36 +289,35 @@ class ReferenceApi {
   /// * [String] country (required):
   ///
   /// * [String] code (required):
-  Future<GetReferencePostalResponse> getReferencePostal(String country, String code,) async {
-    final response = await getReferencePostalWithHttpInfo(country, code,);
+  Future<GetReferencePostalResponse?> getReferencePostal(String country, String code, { Future<void>? abortTrigger, }) async {
+    final response = await getReferencePostalWithHttpInfo(country, code, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetReferencePostalResponse',) as GetReferencePostalResponse;
     
     }
-    return Future<GetReferencePostalResponse>.value();
+    return null;
   }
 
   /// Search the Poshmark + Vestiaire size-system union (US/UK/EU/AU/FR/KR).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getSizeSystemWithHttpInfo() async {
+  Future<Response> getSizeSystemWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/size-systems';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -343,42 +328,41 @@ class ReferenceApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Search the Poshmark + Vestiaire size-system union (US/UK/EU/AU/FR/KR).
-  Future<GetSizeSystemResponse> getSizeSystem() async {
-    final response = await getSizeSystemWithHttpInfo();
+  Future<GetSizeSystemResponse?> getSizeSystem({ Future<void>? abortTrigger, }) async {
+    final response = await getSizeSystemWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSizeSystemResponse',) as GetSizeSystemResponse;
     
     }
-    return Future<GetSizeSystemResponse>.value();
+    return null;
   }
 
   /// Search the eBay-sourced \"Style\" item-specific values.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getStyleWithHttpInfo() async {
+  Future<Response> getStyleWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/styles';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -389,42 +373,41 @@ class ReferenceApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Search the eBay-sourced \"Style\" item-specific values.
-  Future<GetStyleResponse> getStyle() async {
-    final response = await getStyleWithHttpInfo();
+  Future<GetStyleResponse?> getStyle({ Future<void>? abortTrigger, }) async {
+    final response = await getStyleWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetStyleResponse',) as GetStyleResponse;
     
     }
-    return Future<GetStyleResponse>.value();
+    return null;
   }
 
   /// Search the eBay-sourced \"Type\" item-specific values.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getTypeWithHttpInfo() async {
+  Future<Response> getTypeWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/types';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -435,25 +418,25 @@ class ReferenceApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Search the eBay-sourced \"Type\" item-specific values.
-  Future<GetTypeResponse> getType() async {
-    final response = await getTypeWithHttpInfo();
+  Future<GetTypeResponse?> getType({ Future<void>? abortTrigger, }) async {
+    final response = await getTypeWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTypeResponse',) as GetTypeResponse;
     
     }
-    return Future<GetTypeResponse>.value();
+    return null;
   }
 
   /// Every country with its delivery-address rules.
@@ -461,18 +444,17 @@ class ReferenceApi {
   /// ISO 3166-1 alpha-2 code, name, main currency and region tags, plus what a delivery address there needs: whether a postal code / state is required, what they are called locally, and the fixed state list where carriers want one. `embargoed` marks destinations Crossly cannot deliver to.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listReferenceCountriesWithHttpInfo() async {
+  Future<Response> listReferenceCountriesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/reference/countries';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -483,27 +465,27 @@ class ReferenceApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Every country with its delivery-address rules.
   ///
   /// ISO 3166-1 alpha-2 code, name, main currency and region tags, plus what a delivery address there needs: whether a postal code / state is required, what they are called locally, and the fixed state list where carriers want one. `embargoed` marks destinations Crossly cannot deliver to.
-  Future<ListReferenceCountriesResponse> listReferenceCountries() async {
-    final response = await listReferenceCountriesWithHttpInfo();
+  Future<ListReferenceCountriesResponse?> listReferenceCountries({ Future<void>? abortTrigger, }) async {
+    final response = await listReferenceCountriesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListReferenceCountriesResponse',) as ListReferenceCountriesResponse;
     
     }
-    return Future<ListReferenceCountriesResponse>.value();
+    return null;
   }
 
   /// Search US metro areas (CSA / CBSA) for location rules.
@@ -517,28 +499,22 @@ class ReferenceApi {
   /// * [String] q (required):
   ///
   /// * [int] limit:
-  Future<Response> listReferenceMetrosWithHttpInfo(String q, { int limit, }) async {
-    // Verify required params are set.
-    if (q == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: q');
-    }
-
+  Future<Response> listReferenceMetrosWithHttpInfo(String q, { int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/reference/metros';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -549,8 +525,8 @@ class ReferenceApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -563,18 +539,18 @@ class ReferenceApi {
   /// * [String] q (required):
   ///
   /// * [int] limit:
-  Future<ListReferenceMetrosResponse> listReferenceMetros(String q, { int limit, }) async {
-    final response = await listReferenceMetrosWithHttpInfo(q,  limit: limit, );
+  Future<ListReferenceMetrosResponse?> listReferenceMetros(String q, { int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listReferenceMetrosWithHttpInfo(q, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListReferenceMetrosResponse',) as ListReferenceMetrosResponse;
     
     }
-    return Future<ListReferenceMetrosResponse>.value();
+    return null;
   }
 }

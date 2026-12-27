@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,44 +11,46 @@
 part of openapi.api;
 
 
-class ListBrandingDropsItemConfigAccessModesItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListBrandingDropsItemConfigAccessModesItem._(this.value);
+enum ListBrandingDropsItemConfigAccessModesItem {
+  public._(r'public'),
+  loyaltyTier._(r'loyalty_tier'),
+  followers._(r'followers'),
+  wholesaleBuyers._(r'wholesale_buyers'),
+  tokenHolders._(r'token_holders'),
+  invite._(r'invite'),
+  verifiedBuyers._(r'verified_buyers'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListBrandingDropsItemConfigAccessModesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const public = ListBrandingDropsItemConfigAccessModesItem._(r'public');
-  static const followers = ListBrandingDropsItemConfigAccessModesItem._(r'followers');
-  static const loyaltyTier = ListBrandingDropsItemConfigAccessModesItem._(r'loyalty_tier');
-  static const wholesaleBuyers = ListBrandingDropsItemConfigAccessModesItem._(r'wholesale_buyers');
-  static const tokenHolders = ListBrandingDropsItemConfigAccessModesItem._(r'token_holders');
-  static const invite = ListBrandingDropsItemConfigAccessModesItem._(r'invite');
-  static const verifiedBuyers = ListBrandingDropsItemConfigAccessModesItem._(r'verified_buyers');
+  /// Returns the instance of [ListBrandingDropsItemConfigAccessModesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListBrandingDropsItemConfigAccessModesItem? fromJson(dynamic value) => ListBrandingDropsItemConfigAccessModesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListBrandingDropsItemConfigAccessModesItem].
-  static const values = <ListBrandingDropsItemConfigAccessModesItem>[
-    public,
-    followers,
-    loyaltyTier,
-    wholesaleBuyers,
-    tokenHolders,
-    invite,
-    verifiedBuyers,
-  ];
-
-  static ListBrandingDropsItemConfigAccessModesItem fromJson(dynamic value) =>
-    ListBrandingDropsItemConfigAccessModesItemTypeTransformer().decode(value);
-
-  static List<ListBrandingDropsItemConfigAccessModesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListBrandingDropsItemConfigAccessModesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListBrandingDropsItemConfigAccessModesItem>[];
+  /// Returns a [List] containing instances of [ListBrandingDropsItemConfigAccessModesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListBrandingDropsItemConfigAccessModesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListBrandingDropsItemConfigAccessModesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListBrandingDropsItemConfigAccessModesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListBrandingDropsItemConfigAccessModesItem] to String,
@@ -58,9 +60,11 @@ class ListBrandingDropsItemConfigAccessModesItemTypeTransformer {
 
   const ListBrandingDropsItemConfigAccessModesItemTypeTransformer._();
 
-  String encode(ListBrandingDropsItemConfigAccessModesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListBrandingDropsItemConfigAccessModesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListBrandingDropsItemConfigAccessModesItem.
+  /// Returns the instance of [ListBrandingDropsItemConfigAccessModesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -68,18 +72,21 @@ class ListBrandingDropsItemConfigAccessModesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListBrandingDropsItemConfigAccessModesItem decode(dynamic data, {bool allowNull}) {
+  ListBrandingDropsItemConfigAccessModesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListBrandingDropsItemConfigAccessModesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'public': return ListBrandingDropsItemConfigAccessModesItem.public;
-        case r'followers': return ListBrandingDropsItemConfigAccessModesItem.followers;
         case r'loyalty_tier': return ListBrandingDropsItemConfigAccessModesItem.loyaltyTier;
+        case r'followers': return ListBrandingDropsItemConfigAccessModesItem.followers;
         case r'wholesale_buyers': return ListBrandingDropsItemConfigAccessModesItem.wholesaleBuyers;
         case r'token_holders': return ListBrandingDropsItemConfigAccessModesItem.tokenHolders;
         case r'invite': return ListBrandingDropsItemConfigAccessModesItem.invite;
         case r'verified_buyers': return ListBrandingDropsItemConfigAccessModesItem.verifiedBuyers;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -87,7 +94,7 @@ class ListBrandingDropsItemConfigAccessModesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListBrandingDropsItemConfigAccessModesItemTypeTransformer] instance.
-  static ListBrandingDropsItemConfigAccessModesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListBrandingDropsItemConfigAccessModesItemTypeTransformer? _instance;
 }
 

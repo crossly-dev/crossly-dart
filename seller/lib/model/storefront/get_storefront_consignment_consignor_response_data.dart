@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class GetStorefrontConsignmentConsignorResponseData {
   /// Returns a new [GetStorefrontConsignmentConsignorResponseData] instance.
   GetStorefrontConsignmentConsignorResponseData({
-    @required this.consignor,
+    required this.consignor,
     this.agreements = const [],
     this.items = const [],
     this.payouts = const [],
@@ -29,39 +29,55 @@ class GetStorefrontConsignmentConsignorResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetStorefrontConsignmentConsignorResponseData &&
-     other.consignor == consignor &&
-     other.agreements == agreements &&
-     other.items == items &&
-     other.payouts == payouts;
+    other.consignor == consignor &&
+    _deepEquality.equals(other.agreements, agreements) &&
+    _deepEquality.equals(other.items, items) &&
+    _deepEquality.equals(other.payouts, payouts);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (consignor == null ? 0 : consignor.hashCode) +
-    (agreements == null ? 0 : agreements.hashCode) +
-    (items == null ? 0 : items.hashCode) +
-    (payouts == null ? 0 : payouts.hashCode);
+    // ignore: unnecessary_parenthesis
+    (consignor.hashCode) +
+    (agreements.hashCode) +
+    (items.hashCode) +
+    (payouts.hashCode);
 
   @override
   String toString() => 'GetStorefrontConsignmentConsignorResponseData[consignor=$consignor, agreements=$agreements, items=$items, payouts=$payouts]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'consignor'] = consignor;
-      json[r'agreements'] = agreements;
-      json[r'items'] = items;
-      json[r'payouts'] = payouts;
+      json[r'consignor'] = this.consignor;
+      json[r'agreements'] = this.agreements;
+      json[r'items'] = this.items;
+      json[r'payouts'] = this.payouts;
     return json;
   }
 
   /// Returns a new [GetStorefrontConsignmentConsignorResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetStorefrontConsignmentConsignorResponseData fromJson(dynamic value) {
+  static GetStorefrontConsignmentConsignorResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'consignor'), 'Required key "GetStorefrontConsignmentConsignorResponseData[consignor]" is missing from JSON.');
+        assert(json[r'consignor'] != null, 'Required key "GetStorefrontConsignmentConsignorResponseData[consignor]" has a null value in JSON.');
+        assert(json.containsKey(r'agreements'), 'Required key "GetStorefrontConsignmentConsignorResponseData[agreements]" is missing from JSON.');
+        assert(json[r'agreements'] != null, 'Required key "GetStorefrontConsignmentConsignorResponseData[agreements]" has a null value in JSON.');
+        assert(json.containsKey(r'items'), 'Required key "GetStorefrontConsignmentConsignorResponseData[items]" is missing from JSON.');
+        assert(json[r'items'] != null, 'Required key "GetStorefrontConsignmentConsignorResponseData[items]" has a null value in JSON.');
+        assert(json.containsKey(r'payouts'), 'Required key "GetStorefrontConsignmentConsignorResponseData[payouts]" is missing from JSON.');
+        assert(json[r'payouts'] != null, 'Required key "GetStorefrontConsignmentConsignorResponseData[payouts]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetStorefrontConsignmentConsignorResponseData(
-        consignor: ListStorefrontConsignmentConsignorsItem.fromJson(json[r'consignor']),
+        consignor: ListStorefrontConsignmentConsignorsItem.fromJson(json[r'consignor'])!,
         agreements: CreateStorefrontConsignmentConsignorAgreementResponseData.listFromJson(json[r'agreements']),
         items: GetStorefrontConsignmentConsignorResponseDataItems.listFromJson(json[r'items']),
         payouts: CreateStorefrontConsignmentConsignorPayoutResponseData.listFromJson(json[r'payouts']),
@@ -70,36 +86,52 @@ class GetStorefrontConsignmentConsignorResponseData {
     return null;
   }
 
-  static List<GetStorefrontConsignmentConsignorResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetStorefrontConsignmentConsignorResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetStorefrontConsignmentConsignorResponseData>[];
+  static List<GetStorefrontConsignmentConsignorResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetStorefrontConsignmentConsignorResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetStorefrontConsignmentConsignorResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetStorefrontConsignmentConsignorResponseData> mapFromJson(dynamic json) {
     final map = <String, GetStorefrontConsignmentConsignorResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetStorefrontConsignmentConsignorResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetStorefrontConsignmentConsignorResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetStorefrontConsignmentConsignorResponseData-objects as value to a dart map
-  static Map<String, List<GetStorefrontConsignmentConsignorResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetStorefrontConsignmentConsignorResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetStorefrontConsignmentConsignorResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetStorefrontConsignmentConsignorResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetStorefrontConsignmentConsignorResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'consignor',
+    'agreements',
+    'items',
+    'payouts',
+  };
 }
 

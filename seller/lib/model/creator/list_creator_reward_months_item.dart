@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,24 +13,24 @@ part of openapi.api;
 class ListCreatorRewardMonthsItem {
   /// Returns a new [ListCreatorRewardMonthsItem] instance.
   ListCreatorRewardMonthsItem({
-    @required this.month,
-    @required this.formulaVersion,
-    @required this.retentionBonusBps,
-    @required this.newPlayerBonusBps,
-    @required this.termsVersion,
-    @required this.poolShareBps,
-    @required this.worldsNetCents,
-    @required this.crosslyTakeCents,
-    @required this.fundedCents,
-    @required this.carriedInCents,
-    @required this.poolCents,
-    @required this.distributedCents,
-    @required this.carriedOutCents,
-    @required this.countedMinutes,
-    @required this.weightedMinutes,
-    @required this.eligibleExperiences,
+    required this.month,
+    required this.formulaVersion,
+    required this.retentionBonusBps,
+    required this.newPlayerBonusBps,
+    required this.termsVersion,
+    required this.poolShareBps,
+    required this.worldsNetCents,
+    required this.crosslyTakeCents,
+    required this.fundedCents,
+    required this.carriedInCents,
+    required this.poolCents,
+    required this.distributedCents,
+    required this.carriedOutCents,
+    required this.countedMinutes,
+    required this.weightedMinutes,
+    required this.eligibleExperiences,
     this.exclusions = const {},
-    @required this.calculatedAt,
+    required this.calculatedAt,
   });
 
   String month;
@@ -71,163 +71,207 @@ class ListCreatorRewardMonthsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListCreatorRewardMonthsItem &&
-     other.month == month &&
-     other.formulaVersion == formulaVersion &&
-     other.retentionBonusBps == retentionBonusBps &&
-     other.newPlayerBonusBps == newPlayerBonusBps &&
-     other.termsVersion == termsVersion &&
-     other.poolShareBps == poolShareBps &&
-     other.worldsNetCents == worldsNetCents &&
-     other.crosslyTakeCents == crosslyTakeCents &&
-     other.fundedCents == fundedCents &&
-     other.carriedInCents == carriedInCents &&
-     other.poolCents == poolCents &&
-     other.distributedCents == distributedCents &&
-     other.carriedOutCents == carriedOutCents &&
-     other.countedMinutes == countedMinutes &&
-     other.weightedMinutes == weightedMinutes &&
-     other.eligibleExperiences == eligibleExperiences &&
-     other.exclusions == exclusions &&
-     other.calculatedAt == calculatedAt;
+    other.month == month &&
+    other.formulaVersion == formulaVersion &&
+    other.retentionBonusBps == retentionBonusBps &&
+    other.newPlayerBonusBps == newPlayerBonusBps &&
+    other.termsVersion == termsVersion &&
+    other.poolShareBps == poolShareBps &&
+    other.worldsNetCents == worldsNetCents &&
+    other.crosslyTakeCents == crosslyTakeCents &&
+    other.fundedCents == fundedCents &&
+    other.carriedInCents == carriedInCents &&
+    other.poolCents == poolCents &&
+    other.distributedCents == distributedCents &&
+    other.carriedOutCents == carriedOutCents &&
+    other.countedMinutes == countedMinutes &&
+    other.weightedMinutes == weightedMinutes &&
+    other.eligibleExperiences == eligibleExperiences &&
+    _deepEquality.equals(other.exclusions, exclusions) &&
+    other.calculatedAt == calculatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (month == null ? 0 : month.hashCode) +
-    (formulaVersion == null ? 0 : formulaVersion.hashCode) +
-    (retentionBonusBps == null ? 0 : retentionBonusBps.hashCode) +
-    (newPlayerBonusBps == null ? 0 : newPlayerBonusBps.hashCode) +
-    (termsVersion == null ? 0 : termsVersion.hashCode) +
-    (poolShareBps == null ? 0 : poolShareBps.hashCode) +
-    (worldsNetCents == null ? 0 : worldsNetCents.hashCode) +
-    (crosslyTakeCents == null ? 0 : crosslyTakeCents.hashCode) +
-    (fundedCents == null ? 0 : fundedCents.hashCode) +
-    (carriedInCents == null ? 0 : carriedInCents.hashCode) +
-    (poolCents == null ? 0 : poolCents.hashCode) +
-    (distributedCents == null ? 0 : distributedCents.hashCode) +
-    (carriedOutCents == null ? 0 : carriedOutCents.hashCode) +
-    (countedMinutes == null ? 0 : countedMinutes.hashCode) +
-    (weightedMinutes == null ? 0 : weightedMinutes.hashCode) +
-    (eligibleExperiences == null ? 0 : eligibleExperiences.hashCode) +
-    (exclusions == null ? 0 : exclusions.hashCode) +
-    (calculatedAt == null ? 0 : calculatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (month.hashCode) +
+    (formulaVersion.hashCode) +
+    (retentionBonusBps.hashCode) +
+    (newPlayerBonusBps.hashCode) +
+    (termsVersion.hashCode) +
+    (poolShareBps.hashCode) +
+    (worldsNetCents.hashCode) +
+    (crosslyTakeCents.hashCode) +
+    (fundedCents.hashCode) +
+    (carriedInCents.hashCode) +
+    (poolCents.hashCode) +
+    (distributedCents.hashCode) +
+    (carriedOutCents.hashCode) +
+    (countedMinutes.hashCode) +
+    (weightedMinutes.hashCode) +
+    (eligibleExperiences.hashCode) +
+    (exclusions.hashCode) +
+    (calculatedAt.hashCode);
 
   @override
   String toString() => 'ListCreatorRewardMonthsItem[month=$month, formulaVersion=$formulaVersion, retentionBonusBps=$retentionBonusBps, newPlayerBonusBps=$newPlayerBonusBps, termsVersion=$termsVersion, poolShareBps=$poolShareBps, worldsNetCents=$worldsNetCents, crosslyTakeCents=$crosslyTakeCents, fundedCents=$fundedCents, carriedInCents=$carriedInCents, poolCents=$poolCents, distributedCents=$distributedCents, carriedOutCents=$carriedOutCents, countedMinutes=$countedMinutes, weightedMinutes=$weightedMinutes, eligibleExperiences=$eligibleExperiences, exclusions=$exclusions, calculatedAt=$calculatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'month'] = month;
-      json[r'formulaVersion'] = formulaVersion;
-      json[r'retentionBonusBps'] = retentionBonusBps;
-      json[r'newPlayerBonusBps'] = newPlayerBonusBps;
-      json[r'termsVersion'] = termsVersion;
-      json[r'poolShareBps'] = poolShareBps;
-      json[r'worldsNetCents'] = worldsNetCents;
-      json[r'crosslyTakeCents'] = crosslyTakeCents;
-      json[r'fundedCents'] = fundedCents;
-      json[r'carriedInCents'] = carriedInCents;
-      json[r'poolCents'] = poolCents;
-      json[r'distributedCents'] = distributedCents;
-      json[r'carriedOutCents'] = carriedOutCents;
-      json[r'countedMinutes'] = countedMinutes;
-      json[r'weightedMinutes'] = weightedMinutes;
-      json[r'eligibleExperiences'] = eligibleExperiences;
-      json[r'exclusions'] = exclusions;
-      json[r'calculatedAt'] = calculatedAt;
+      json[r'month'] = this.month;
+      json[r'formulaVersion'] = this.formulaVersion;
+      json[r'retentionBonusBps'] = this.retentionBonusBps;
+      json[r'newPlayerBonusBps'] = this.newPlayerBonusBps;
+      json[r'termsVersion'] = this.termsVersion;
+      json[r'poolShareBps'] = this.poolShareBps;
+      json[r'worldsNetCents'] = this.worldsNetCents;
+      json[r'crosslyTakeCents'] = this.crosslyTakeCents;
+      json[r'fundedCents'] = this.fundedCents;
+      json[r'carriedInCents'] = this.carriedInCents;
+      json[r'poolCents'] = this.poolCents;
+      json[r'distributedCents'] = this.distributedCents;
+      json[r'carriedOutCents'] = this.carriedOutCents;
+      json[r'countedMinutes'] = this.countedMinutes;
+      json[r'weightedMinutes'] = this.weightedMinutes;
+      json[r'eligibleExperiences'] = this.eligibleExperiences;
+      json[r'exclusions'] = this.exclusions;
+      json[r'calculatedAt'] = this.calculatedAt;
     return json;
   }
 
   /// Returns a new [ListCreatorRewardMonthsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListCreatorRewardMonthsItem fromJson(dynamic value) {
+  static ListCreatorRewardMonthsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'month'), 'Required key "ListCreatorRewardMonthsItem[month]" is missing from JSON.');
+        assert(json[r'month'] != null, 'Required key "ListCreatorRewardMonthsItem[month]" has a null value in JSON.');
+        assert(json.containsKey(r'formulaVersion'), 'Required key "ListCreatorRewardMonthsItem[formulaVersion]" is missing from JSON.');
+        assert(json[r'formulaVersion'] != null, 'Required key "ListCreatorRewardMonthsItem[formulaVersion]" has a null value in JSON.');
+        assert(json.containsKey(r'retentionBonusBps'), 'Required key "ListCreatorRewardMonthsItem[retentionBonusBps]" is missing from JSON.');
+        assert(json[r'retentionBonusBps'] != null, 'Required key "ListCreatorRewardMonthsItem[retentionBonusBps]" has a null value in JSON.');
+        assert(json.containsKey(r'newPlayerBonusBps'), 'Required key "ListCreatorRewardMonthsItem[newPlayerBonusBps]" is missing from JSON.');
+        assert(json[r'newPlayerBonusBps'] != null, 'Required key "ListCreatorRewardMonthsItem[newPlayerBonusBps]" has a null value in JSON.');
+        assert(json.containsKey(r'termsVersion'), 'Required key "ListCreatorRewardMonthsItem[termsVersion]" is missing from JSON.');
+        assert(json[r'termsVersion'] != null, 'Required key "ListCreatorRewardMonthsItem[termsVersion]" has a null value in JSON.');
+        assert(json.containsKey(r'poolShareBps'), 'Required key "ListCreatorRewardMonthsItem[poolShareBps]" is missing from JSON.');
+        assert(json[r'poolShareBps'] != null, 'Required key "ListCreatorRewardMonthsItem[poolShareBps]" has a null value in JSON.');
+        assert(json.containsKey(r'worldsNetCents'), 'Required key "ListCreatorRewardMonthsItem[worldsNetCents]" is missing from JSON.');
+        assert(json[r'worldsNetCents'] != null, 'Required key "ListCreatorRewardMonthsItem[worldsNetCents]" has a null value in JSON.');
+        assert(json.containsKey(r'crosslyTakeCents'), 'Required key "ListCreatorRewardMonthsItem[crosslyTakeCents]" is missing from JSON.');
+        assert(json[r'crosslyTakeCents'] != null, 'Required key "ListCreatorRewardMonthsItem[crosslyTakeCents]" has a null value in JSON.');
+        assert(json.containsKey(r'fundedCents'), 'Required key "ListCreatorRewardMonthsItem[fundedCents]" is missing from JSON.');
+        assert(json[r'fundedCents'] != null, 'Required key "ListCreatorRewardMonthsItem[fundedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'carriedInCents'), 'Required key "ListCreatorRewardMonthsItem[carriedInCents]" is missing from JSON.');
+        assert(json[r'carriedInCents'] != null, 'Required key "ListCreatorRewardMonthsItem[carriedInCents]" has a null value in JSON.');
+        assert(json.containsKey(r'poolCents'), 'Required key "ListCreatorRewardMonthsItem[poolCents]" is missing from JSON.');
+        assert(json[r'poolCents'] != null, 'Required key "ListCreatorRewardMonthsItem[poolCents]" has a null value in JSON.');
+        assert(json.containsKey(r'distributedCents'), 'Required key "ListCreatorRewardMonthsItem[distributedCents]" is missing from JSON.');
+        assert(json[r'distributedCents'] != null, 'Required key "ListCreatorRewardMonthsItem[distributedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'carriedOutCents'), 'Required key "ListCreatorRewardMonthsItem[carriedOutCents]" is missing from JSON.');
+        assert(json[r'carriedOutCents'] != null, 'Required key "ListCreatorRewardMonthsItem[carriedOutCents]" has a null value in JSON.');
+        assert(json.containsKey(r'countedMinutes'), 'Required key "ListCreatorRewardMonthsItem[countedMinutes]" is missing from JSON.');
+        assert(json[r'countedMinutes'] != null, 'Required key "ListCreatorRewardMonthsItem[countedMinutes]" has a null value in JSON.');
+        assert(json.containsKey(r'weightedMinutes'), 'Required key "ListCreatorRewardMonthsItem[weightedMinutes]" is missing from JSON.');
+        assert(json[r'weightedMinutes'] != null, 'Required key "ListCreatorRewardMonthsItem[weightedMinutes]" has a null value in JSON.');
+        assert(json.containsKey(r'eligibleExperiences'), 'Required key "ListCreatorRewardMonthsItem[eligibleExperiences]" is missing from JSON.');
+        assert(json[r'eligibleExperiences'] != null, 'Required key "ListCreatorRewardMonthsItem[eligibleExperiences]" has a null value in JSON.');
+        assert(json.containsKey(r'exclusions'), 'Required key "ListCreatorRewardMonthsItem[exclusions]" is missing from JSON.');
+        assert(json[r'exclusions'] != null, 'Required key "ListCreatorRewardMonthsItem[exclusions]" has a null value in JSON.');
+        assert(json.containsKey(r'calculatedAt'), 'Required key "ListCreatorRewardMonthsItem[calculatedAt]" is missing from JSON.');
+        assert(json[r'calculatedAt'] != null, 'Required key "ListCreatorRewardMonthsItem[calculatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListCreatorRewardMonthsItem(
-        month: mapValueOfType<String>(json, r'month'),
-        formulaVersion: json[r'formulaVersion'] == null
-          ? null
-          : num.parse(json[r'formulaVersion'].toString()),
-        retentionBonusBps: json[r'retentionBonusBps'] == null
-          ? null
-          : num.parse(json[r'retentionBonusBps'].toString()),
-        newPlayerBonusBps: json[r'newPlayerBonusBps'] == null
-          ? null
-          : num.parse(json[r'newPlayerBonusBps'].toString()),
-        termsVersion: json[r'termsVersion'] == null
-          ? null
-          : num.parse(json[r'termsVersion'].toString()),
-        poolShareBps: json[r'poolShareBps'] == null
-          ? null
-          : num.parse(json[r'poolShareBps'].toString()),
-        worldsNetCents: json[r'worldsNetCents'] == null
-          ? null
-          : num.parse(json[r'worldsNetCents'].toString()),
-        crosslyTakeCents: json[r'crosslyTakeCents'] == null
-          ? null
-          : num.parse(json[r'crosslyTakeCents'].toString()),
-        fundedCents: json[r'fundedCents'] == null
-          ? null
-          : num.parse(json[r'fundedCents'].toString()),
-        carriedInCents: json[r'carriedInCents'] == null
-          ? null
-          : num.parse(json[r'carriedInCents'].toString()),
-        poolCents: json[r'poolCents'] == null
-          ? null
-          : num.parse(json[r'poolCents'].toString()),
-        distributedCents: json[r'distributedCents'] == null
-          ? null
-          : num.parse(json[r'distributedCents'].toString()),
-        carriedOutCents: json[r'carriedOutCents'] == null
-          ? null
-          : num.parse(json[r'carriedOutCents'].toString()),
-        countedMinutes: json[r'countedMinutes'] == null
-          ? null
-          : num.parse(json[r'countedMinutes'].toString()),
-        weightedMinutes: json[r'weightedMinutes'] == null
-          ? null
-          : num.parse(json[r'weightedMinutes'].toString()),
-        eligibleExperiences: json[r'eligibleExperiences'] == null
-          ? null
-          : num.parse(json[r'eligibleExperiences'].toString()),
-        exclusions: mapValueOfType<Map<String, Object>>(json, r'exclusions'),
-        calculatedAt: mapValueOfType<String>(json, r'calculatedAt'),
+        month: mapValueOfType<String>(json, r'month')!,
+        formulaVersion: num.parse('${json[r'formulaVersion']}'),
+        retentionBonusBps: num.parse('${json[r'retentionBonusBps']}'),
+        newPlayerBonusBps: num.parse('${json[r'newPlayerBonusBps']}'),
+        termsVersion: num.parse('${json[r'termsVersion']}'),
+        poolShareBps: num.parse('${json[r'poolShareBps']}'),
+        worldsNetCents: num.parse('${json[r'worldsNetCents']}'),
+        crosslyTakeCents: num.parse('${json[r'crosslyTakeCents']}'),
+        fundedCents: num.parse('${json[r'fundedCents']}'),
+        carriedInCents: num.parse('${json[r'carriedInCents']}'),
+        poolCents: num.parse('${json[r'poolCents']}'),
+        distributedCents: num.parse('${json[r'distributedCents']}'),
+        carriedOutCents: num.parse('${json[r'carriedOutCents']}'),
+        countedMinutes: num.parse('${json[r'countedMinutes']}'),
+        weightedMinutes: num.parse('${json[r'weightedMinutes']}'),
+        eligibleExperiences: num.parse('${json[r'eligibleExperiences']}'),
+        exclusions: mapCastOfType<String, Object>(json, r'exclusions')!,
+        calculatedAt: mapValueOfType<String>(json, r'calculatedAt')!,
       );
     }
     return null;
   }
 
-  static List<ListCreatorRewardMonthsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorRewardMonthsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorRewardMonthsItem>[];
+  static List<ListCreatorRewardMonthsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorRewardMonthsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorRewardMonthsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListCreatorRewardMonthsItem> mapFromJson(dynamic json) {
     final map = <String, ListCreatorRewardMonthsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListCreatorRewardMonthsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListCreatorRewardMonthsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListCreatorRewardMonthsItem-objects as value to a dart map
-  static Map<String, List<ListCreatorRewardMonthsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListCreatorRewardMonthsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListCreatorRewardMonthsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListCreatorRewardMonthsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListCreatorRewardMonthsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'month',
+    'formulaVersion',
+    'retentionBonusBps',
+    'newPlayerBonusBps',
+    'termsVersion',
+    'poolShareBps',
+    'worldsNetCents',
+    'crosslyTakeCents',
+    'fundedCents',
+    'carriedInCents',
+    'poolCents',
+    'distributedCents',
+    'carriedOutCents',
+    'countedMinutes',
+    'weightedMinutes',
+    'eligibleExperiences',
+    'exclusions',
+    'calculatedAt',
+  };
 }
 

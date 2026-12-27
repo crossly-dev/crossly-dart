@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,17 +13,17 @@ part of openapi.api;
 class CreateSpatialSceneShopPlaceResponseData {
   /// Returns a new [CreateSpatialSceneShopPlaceResponseData] instance.
   CreateSpatialSceneShopPlaceResponseData({
-    @required this.sceneId,
-    @required this.inventoryItemId,
+    required this.sceneId,
+    required this.inventoryItemId,
     this.inventoryUnitId,
-    @required this.slotIndex,
-    @required this.containerIndex,
-    @required this.pinned,
+    required this.slotIndex,
+    required this.containerIndex,
+    required this.pinned,
     this.listingId,
-    @required this.fixtureId,
-    @required this.unit,
-    @required this.slot,
-    @required this.itemId,
+    required this.fixtureId,
+    required this.unit,
+    required this.slot,
+    required this.itemId,
     this.unitId,
   });
 
@@ -31,7 +31,7 @@ class CreateSpatialSceneShopPlaceResponseData {
 
   String inventoryItemId;
 
-  String inventoryUnitId;
+  String? inventoryUnitId;
 
   num slotIndex;
 
@@ -40,7 +40,7 @@ class CreateSpatialSceneShopPlaceResponseData {
   /// False = placed by the automatic layout, not by a person.
   bool pinned;
 
-  String listingId;
+  String? listingId;
 
   String fixtureId;
 
@@ -50,61 +50,67 @@ class CreateSpatialSceneShopPlaceResponseData {
 
   String itemId;
 
-  String unitId;
+  String? unitId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateSpatialSceneShopPlaceResponseData &&
-     other.sceneId == sceneId &&
-     other.inventoryItemId == inventoryItemId &&
-     other.inventoryUnitId == inventoryUnitId &&
-     other.slotIndex == slotIndex &&
-     other.containerIndex == containerIndex &&
-     other.pinned == pinned &&
-     other.listingId == listingId &&
-     other.fixtureId == fixtureId &&
-     other.unit == unit &&
-     other.slot == slot &&
-     other.itemId == itemId &&
-     other.unitId == unitId;
+    other.sceneId == sceneId &&
+    other.inventoryItemId == inventoryItemId &&
+    other.inventoryUnitId == inventoryUnitId &&
+    other.slotIndex == slotIndex &&
+    other.containerIndex == containerIndex &&
+    other.pinned == pinned &&
+    other.listingId == listingId &&
+    other.fixtureId == fixtureId &&
+    other.unit == unit &&
+    other.slot == slot &&
+    other.itemId == itemId &&
+    other.unitId == unitId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (sceneId == null ? 0 : sceneId.hashCode) +
-    (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
-    (inventoryUnitId == null ? 0 : inventoryUnitId.hashCode) +
-    (slotIndex == null ? 0 : slotIndex.hashCode) +
-    (containerIndex == null ? 0 : containerIndex.hashCode) +
-    (pinned == null ? 0 : pinned.hashCode) +
-    (listingId == null ? 0 : listingId.hashCode) +
-    (fixtureId == null ? 0 : fixtureId.hashCode) +
-    (unit == null ? 0 : unit.hashCode) +
-    (slot == null ? 0 : slot.hashCode) +
-    (itemId == null ? 0 : itemId.hashCode) +
-    (unitId == null ? 0 : unitId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (sceneId.hashCode) +
+    (inventoryItemId.hashCode) +
+    (inventoryUnitId == null ? 0 : inventoryUnitId!.hashCode) +
+    (slotIndex.hashCode) +
+    (containerIndex.hashCode) +
+    (pinned.hashCode) +
+    (listingId == null ? 0 : listingId!.hashCode) +
+    (fixtureId.hashCode) +
+    (unit.hashCode) +
+    (slot.hashCode) +
+    (itemId.hashCode) +
+    (unitId == null ? 0 : unitId!.hashCode);
 
   @override
   String toString() => 'CreateSpatialSceneShopPlaceResponseData[sceneId=$sceneId, inventoryItemId=$inventoryItemId, inventoryUnitId=$inventoryUnitId, slotIndex=$slotIndex, containerIndex=$containerIndex, pinned=$pinned, listingId=$listingId, fixtureId=$fixtureId, unit=$unit, slot=$slot, itemId=$itemId, unitId=$unitId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'sceneId'] = sceneId;
-      json[r'inventoryItemId'] = inventoryItemId;
-    if (inventoryUnitId != null) {
-      json[r'inventoryUnitId'] = inventoryUnitId;
+      json[r'sceneId'] = this.sceneId;
+      json[r'inventoryItemId'] = this.inventoryItemId;
+    if (this.inventoryUnitId != null) {
+      json[r'inventoryUnitId'] = this.inventoryUnitId;
+    } else {
+      json[r'inventoryUnitId'] = null;
     }
-      json[r'slotIndex'] = slotIndex;
-      json[r'containerIndex'] = containerIndex;
-      json[r'pinned'] = pinned;
-    if (listingId != null) {
-      json[r'listingId'] = listingId;
+      json[r'slotIndex'] = this.slotIndex;
+      json[r'containerIndex'] = this.containerIndex;
+      json[r'pinned'] = this.pinned;
+    if (this.listingId != null) {
+      json[r'listingId'] = this.listingId;
+    } else {
+      json[r'listingId'] = null;
     }
-      json[r'fixtureId'] = fixtureId;
-      json[r'unit'] = unit;
-      json[r'slot'] = slot;
-      json[r'itemId'] = itemId;
-    if (unitId != null) {
-      json[r'unitId'] = unitId;
+      json[r'fixtureId'] = this.fixtureId;
+      json[r'unit'] = this.unit;
+      json[r'slot'] = this.slot;
+      json[r'itemId'] = this.itemId;
+    if (this.unitId != null) {
+      json[r'unitId'] = this.unitId;
+    } else {
+      json[r'unitId'] = null;
     }
     return json;
   }
@@ -112,65 +118,104 @@ class CreateSpatialSceneShopPlaceResponseData {
   /// Returns a new [CreateSpatialSceneShopPlaceResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateSpatialSceneShopPlaceResponseData fromJson(dynamic value) {
+  static CreateSpatialSceneShopPlaceResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'sceneId'), 'Required key "CreateSpatialSceneShopPlaceResponseData[sceneId]" is missing from JSON.');
+        assert(json[r'sceneId'] != null, 'Required key "CreateSpatialSceneShopPlaceResponseData[sceneId]" has a null value in JSON.');
+        assert(json.containsKey(r'inventoryItemId'), 'Required key "CreateSpatialSceneShopPlaceResponseData[inventoryItemId]" is missing from JSON.');
+        assert(json[r'inventoryItemId'] != null, 'Required key "CreateSpatialSceneShopPlaceResponseData[inventoryItemId]" has a null value in JSON.');
+        assert(json.containsKey(r'slotIndex'), 'Required key "CreateSpatialSceneShopPlaceResponseData[slotIndex]" is missing from JSON.');
+        assert(json[r'slotIndex'] != null, 'Required key "CreateSpatialSceneShopPlaceResponseData[slotIndex]" has a null value in JSON.');
+        assert(json.containsKey(r'containerIndex'), 'Required key "CreateSpatialSceneShopPlaceResponseData[containerIndex]" is missing from JSON.');
+        assert(json[r'containerIndex'] != null, 'Required key "CreateSpatialSceneShopPlaceResponseData[containerIndex]" has a null value in JSON.');
+        assert(json.containsKey(r'pinned'), 'Required key "CreateSpatialSceneShopPlaceResponseData[pinned]" is missing from JSON.');
+        assert(json[r'pinned'] != null, 'Required key "CreateSpatialSceneShopPlaceResponseData[pinned]" has a null value in JSON.');
+        assert(json.containsKey(r'fixtureId'), 'Required key "CreateSpatialSceneShopPlaceResponseData[fixtureId]" is missing from JSON.');
+        assert(json[r'fixtureId'] != null, 'Required key "CreateSpatialSceneShopPlaceResponseData[fixtureId]" has a null value in JSON.');
+        assert(json.containsKey(r'unit'), 'Required key "CreateSpatialSceneShopPlaceResponseData[unit]" is missing from JSON.');
+        assert(json[r'unit'] != null, 'Required key "CreateSpatialSceneShopPlaceResponseData[unit]" has a null value in JSON.');
+        assert(json.containsKey(r'slot'), 'Required key "CreateSpatialSceneShopPlaceResponseData[slot]" is missing from JSON.');
+        assert(json[r'slot'] != null, 'Required key "CreateSpatialSceneShopPlaceResponseData[slot]" has a null value in JSON.');
+        assert(json.containsKey(r'itemId'), 'Required key "CreateSpatialSceneShopPlaceResponseData[itemId]" is missing from JSON.');
+        assert(json[r'itemId'] != null, 'Required key "CreateSpatialSceneShopPlaceResponseData[itemId]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateSpatialSceneShopPlaceResponseData(
-        sceneId: mapValueOfType<String>(json, r'sceneId'),
-        inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
+        sceneId: mapValueOfType<String>(json, r'sceneId')!,
+        inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId')!,
         inventoryUnitId: mapValueOfType<String>(json, r'inventoryUnitId'),
-        slotIndex: json[r'slotIndex'] == null
-          ? null
-          : num.parse(json[r'slotIndex'].toString()),
-        containerIndex: json[r'containerIndex'] == null
-          ? null
-          : num.parse(json[r'containerIndex'].toString()),
-        pinned: mapValueOfType<bool>(json, r'pinned'),
+        slotIndex: num.parse('${json[r'slotIndex']}'),
+        containerIndex: num.parse('${json[r'containerIndex']}'),
+        pinned: mapValueOfType<bool>(json, r'pinned')!,
         listingId: mapValueOfType<String>(json, r'listingId'),
-        fixtureId: mapValueOfType<String>(json, r'fixtureId'),
-        unit: json[r'unit'] == null
-          ? null
-          : num.parse(json[r'unit'].toString()),
-        slot: json[r'slot'] == null
-          ? null
-          : num.parse(json[r'slot'].toString()),
-        itemId: mapValueOfType<String>(json, r'itemId'),
+        fixtureId: mapValueOfType<String>(json, r'fixtureId')!,
+        unit: num.parse('${json[r'unit']}'),
+        slot: num.parse('${json[r'slot']}'),
+        itemId: mapValueOfType<String>(json, r'itemId')!,
         unitId: mapValueOfType<String>(json, r'unitId'),
       );
     }
     return null;
   }
 
-  static List<CreateSpatialSceneShopPlaceResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSpatialSceneShopPlaceResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSpatialSceneShopPlaceResponseData>[];
+  static List<CreateSpatialSceneShopPlaceResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSpatialSceneShopPlaceResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSpatialSceneShopPlaceResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateSpatialSceneShopPlaceResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateSpatialSceneShopPlaceResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateSpatialSceneShopPlaceResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateSpatialSceneShopPlaceResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateSpatialSceneShopPlaceResponseData-objects as value to a dart map
-  static Map<String, List<CreateSpatialSceneShopPlaceResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateSpatialSceneShopPlaceResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateSpatialSceneShopPlaceResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateSpatialSceneShopPlaceResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateSpatialSceneShopPlaceResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'sceneId',
+    'inventoryItemId',
+    'slotIndex',
+    'containerIndex',
+    'pinned',
+    'fixtureId',
+    'unit',
+    'slot',
+    'itemId',
+  };
 }
 

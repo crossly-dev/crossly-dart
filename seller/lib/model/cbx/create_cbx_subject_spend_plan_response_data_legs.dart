@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateCbxSubjectSpendPlanResponseDataLegs {
   /// Returns a new [CreateCbxSubjectSpendPlanResponseDataLegs] instance.
   CreateCbxSubjectSpendPlanResponseDataLegs({
-    @required this.source_,
-    @required this.baseUnits,
+    required this.source_,
+    required this.baseUnits,
   });
 
   CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum source_;
@@ -23,103 +23,135 @@ class CreateCbxSubjectSpendPlanResponseDataLegs {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCbxSubjectSpendPlanResponseDataLegs &&
-     other.source_ == source_ &&
-     other.baseUnits == baseUnits;
+    other.source_ == source_ &&
+    other.baseUnits == baseUnits;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (source_ == null ? 0 : source_.hashCode) +
-    (baseUnits == null ? 0 : baseUnits.hashCode);
+    // ignore: unnecessary_parenthesis
+    (source_.hashCode) +
+    (baseUnits.hashCode);
 
   @override
   String toString() => 'CreateCbxSubjectSpendPlanResponseDataLegs[source_=$source_, baseUnits=$baseUnits]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'source'] = source_;
-      json[r'baseUnits'] = baseUnits;
+      json[r'source'] = this.source_;
+      json[r'baseUnits'] = this.baseUnits;
     return json;
   }
 
   /// Returns a new [CreateCbxSubjectSpendPlanResponseDataLegs] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateCbxSubjectSpendPlanResponseDataLegs fromJson(dynamic value) {
+  static CreateCbxSubjectSpendPlanResponseDataLegs? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'source'), 'Required key "CreateCbxSubjectSpendPlanResponseDataLegs[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "CreateCbxSubjectSpendPlanResponseDataLegs[source]" has a null value in JSON.');
+        assert(json.containsKey(r'baseUnits'), 'Required key "CreateCbxSubjectSpendPlanResponseDataLegs[baseUnits]" is missing from JSON.');
+        assert(json[r'baseUnits'] != null, 'Required key "CreateCbxSubjectSpendPlanResponseDataLegs[baseUnits]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateCbxSubjectSpendPlanResponseDataLegs(
-        source_: CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum.fromJson(json[r'source']),
-        baseUnits: mapValueOfType<String>(json, r'baseUnits'),
+        source_: CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum.fromJson(json[r'source'])!,
+        baseUnits: mapValueOfType<String>(json, r'baseUnits')!,
       );
     }
     return null;
   }
 
-  static List<CreateCbxSubjectSpendPlanResponseDataLegs> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCbxSubjectSpendPlanResponseDataLegs.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCbxSubjectSpendPlanResponseDataLegs>[];
+  static List<CreateCbxSubjectSpendPlanResponseDataLegs> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCbxSubjectSpendPlanResponseDataLegs>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCbxSubjectSpendPlanResponseDataLegs.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateCbxSubjectSpendPlanResponseDataLegs> mapFromJson(dynamic json) {
     final map = <String, CreateCbxSubjectSpendPlanResponseDataLegs>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateCbxSubjectSpendPlanResponseDataLegs.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateCbxSubjectSpendPlanResponseDataLegs.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateCbxSubjectSpendPlanResponseDataLegs-objects as value to a dart map
-  static Map<String, List<CreateCbxSubjectSpendPlanResponseDataLegs>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateCbxSubjectSpendPlanResponseDataLegs>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateCbxSubjectSpendPlanResponseDataLegs>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateCbxSubjectSpendPlanResponseDataLegs.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateCbxSubjectSpendPlanResponseDataLegs.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'source',
+    'baseUnits',
+  };
 }
 
 
-class CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum._(this.value);
+enum CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum {
+  earned._(r'earned'),
+  connected._(r'connected'),
+  granted._(r'granted'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const earned = CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum._(r'earned');
-  static const connected = CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum._(r'connected');
-  static const granted = CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum._(r'granted');
+  /// Returns the instance of [CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum? fromJson(dynamic value) => CreateCbxSubjectSpendPlanResponseDataLegsSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum].
-  static const values = <CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum>[
-    earned,
-    connected,
-    granted,
-  ];
-
-  static CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum fromJson(dynamic value) =>
-    CreateCbxSubjectSpendPlanResponseDataLegsSource_EnumTypeTransformer().decode(value);
-
-  static List<CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum>[];
+  /// Returns a [List] containing instances of [CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum] to String,
@@ -129,9 +161,10 @@ class CreateCbxSubjectSpendPlanResponseDataLegsSource_EnumTypeTransformer {
 
   const CreateCbxSubjectSpendPlanResponseDataLegsSource_EnumTypeTransformer._();
 
-  String encode(CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum data) => data.value;
+  String encode(CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum.
+  /// Returns the instance of [CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -139,14 +172,17 @@ class CreateCbxSubjectSpendPlanResponseDataLegsSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum decode(dynamic data, {bool allowNull}) {
+  CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'earned': return CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum.earned;
         case r'connected': return CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum.connected;
         case r'granted': return CreateCbxSubjectSpendPlanResponseDataLegsSource_Enum.granted;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -154,8 +190,8 @@ class CreateCbxSubjectSpendPlanResponseDataLegsSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateCbxSubjectSpendPlanResponseDataLegsSource_EnumTypeTransformer] instance.
-  static CreateCbxSubjectSpendPlanResponseDataLegsSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateCbxSubjectSpendPlanResponseDataLegsSource_EnumTypeTransformer? _instance;
 }
 
 

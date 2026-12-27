@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class ListWorldCosmDesignsItemPopularity {
   /// Returns a new [ListWorldCosmDesignsItemPopularity] instance.
   ListWorldCosmDesignsItemPopularity({
-    @required this.holders,
-    @required this.issued,
+    required this.holders,
+    required this.issued,
     this.maxSupply,
-    @required this.resales,
-    @required this.inUse,
-    @required this.progress,
-    @required this.passed,
+    required this.resales,
+    required this.inUse,
+    required this.progress,
+    required this.passed,
     this.why,
   });
 
@@ -30,7 +30,7 @@ class ListWorldCosmDesignsItemPopularity {
   num issued;
 
   /// The design's edition cap. Null = open edition, never eligible (minting it means nothing).
-  num maxSupply;
+  num? maxSupply;
 
   /// Copies resold between players (closed auction sales).
   num resales;
@@ -42,47 +42,51 @@ class ListWorldCosmDesignsItemPopularity {
 
   bool passed;
 
-  String why;
+  String? why;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldCosmDesignsItemPopularity &&
-     other.holders == holders &&
-     other.issued == issued &&
-     other.maxSupply == maxSupply &&
-     other.resales == resales &&
-     other.inUse == inUse &&
-     other.progress == progress &&
-     other.passed == passed &&
-     other.why == why;
+    other.holders == holders &&
+    other.issued == issued &&
+    other.maxSupply == maxSupply &&
+    other.resales == resales &&
+    other.inUse == inUse &&
+    other.progress == progress &&
+    other.passed == passed &&
+    other.why == why;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (holders == null ? 0 : holders.hashCode) +
-    (issued == null ? 0 : issued.hashCode) +
-    (maxSupply == null ? 0 : maxSupply.hashCode) +
-    (resales == null ? 0 : resales.hashCode) +
-    (inUse == null ? 0 : inUse.hashCode) +
-    (progress == null ? 0 : progress.hashCode) +
-    (passed == null ? 0 : passed.hashCode) +
-    (why == null ? 0 : why.hashCode);
+    // ignore: unnecessary_parenthesis
+    (holders.hashCode) +
+    (issued.hashCode) +
+    (maxSupply == null ? 0 : maxSupply!.hashCode) +
+    (resales.hashCode) +
+    (inUse.hashCode) +
+    (progress.hashCode) +
+    (passed.hashCode) +
+    (why == null ? 0 : why!.hashCode);
 
   @override
   String toString() => 'ListWorldCosmDesignsItemPopularity[holders=$holders, issued=$issued, maxSupply=$maxSupply, resales=$resales, inUse=$inUse, progress=$progress, passed=$passed, why=$why]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'holders'] = holders;
-      json[r'issued'] = issued;
-    if (maxSupply != null) {
-      json[r'maxSupply'] = maxSupply;
+      json[r'holders'] = this.holders;
+      json[r'issued'] = this.issued;
+    if (this.maxSupply != null) {
+      json[r'maxSupply'] = this.maxSupply;
+    } else {
+      json[r'maxSupply'] = null;
     }
-      json[r'resales'] = resales;
-      json[r'inUse'] = inUse;
-      json[r'progress'] = progress;
-      json[r'passed'] = passed;
-    if (why != null) {
-      json[r'why'] = why;
+      json[r'resales'] = this.resales;
+      json[r'inUse'] = this.inUse;
+      json[r'progress'] = this.progress;
+      json[r'passed'] = this.passed;
+    if (this.why != null) {
+      json[r'why'] = this.why;
+    } else {
+      json[r'why'] = null;
     }
     return json;
   }
@@ -90,65 +94,93 @@ class ListWorldCosmDesignsItemPopularity {
   /// Returns a new [ListWorldCosmDesignsItemPopularity] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldCosmDesignsItemPopularity fromJson(dynamic value) {
+  static ListWorldCosmDesignsItemPopularity? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'holders'), 'Required key "ListWorldCosmDesignsItemPopularity[holders]" is missing from JSON.');
+        assert(json[r'holders'] != null, 'Required key "ListWorldCosmDesignsItemPopularity[holders]" has a null value in JSON.');
+        assert(json.containsKey(r'issued'), 'Required key "ListWorldCosmDesignsItemPopularity[issued]" is missing from JSON.');
+        assert(json[r'issued'] != null, 'Required key "ListWorldCosmDesignsItemPopularity[issued]" has a null value in JSON.');
+        assert(json.containsKey(r'resales'), 'Required key "ListWorldCosmDesignsItemPopularity[resales]" is missing from JSON.');
+        assert(json[r'resales'] != null, 'Required key "ListWorldCosmDesignsItemPopularity[resales]" has a null value in JSON.');
+        assert(json.containsKey(r'inUse'), 'Required key "ListWorldCosmDesignsItemPopularity[inUse]" is missing from JSON.');
+        assert(json[r'inUse'] != null, 'Required key "ListWorldCosmDesignsItemPopularity[inUse]" has a null value in JSON.');
+        assert(json.containsKey(r'progress'), 'Required key "ListWorldCosmDesignsItemPopularity[progress]" is missing from JSON.');
+        assert(json[r'progress'] != null, 'Required key "ListWorldCosmDesignsItemPopularity[progress]" has a null value in JSON.');
+        assert(json.containsKey(r'passed'), 'Required key "ListWorldCosmDesignsItemPopularity[passed]" is missing from JSON.');
+        assert(json[r'passed'] != null, 'Required key "ListWorldCosmDesignsItemPopularity[passed]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorldCosmDesignsItemPopularity(
-        holders: json[r'holders'] == null
-          ? null
-          : num.parse(json[r'holders'].toString()),
-        issued: json[r'issued'] == null
-          ? null
-          : num.parse(json[r'issued'].toString()),
+        holders: num.parse('${json[r'holders']}'),
+        issued: num.parse('${json[r'issued']}'),
         maxSupply: json[r'maxSupply'] == null
-          ? null
-          : num.parse(json[r'maxSupply'].toString()),
-        resales: json[r'resales'] == null
-          ? null
-          : num.parse(json[r'resales'].toString()),
-        inUse: json[r'inUse'] == null
-          ? null
-          : num.parse(json[r'inUse'].toString()),
-        progress: json[r'progress'] == null
-          ? null
-          : num.parse(json[r'progress'].toString()),
-        passed: mapValueOfType<bool>(json, r'passed'),
+            ? null
+            : num.parse('${json[r'maxSupply']}'),
+        resales: num.parse('${json[r'resales']}'),
+        inUse: num.parse('${json[r'inUse']}'),
+        progress: num.parse('${json[r'progress']}'),
+        passed: mapValueOfType<bool>(json, r'passed')!,
         why: mapValueOfType<String>(json, r'why'),
       );
     }
     return null;
   }
 
-  static List<ListWorldCosmDesignsItemPopularity> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldCosmDesignsItemPopularity.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldCosmDesignsItemPopularity>[];
+  static List<ListWorldCosmDesignsItemPopularity> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldCosmDesignsItemPopularity>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldCosmDesignsItemPopularity.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldCosmDesignsItemPopularity> mapFromJson(dynamic json) {
     final map = <String, ListWorldCosmDesignsItemPopularity>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldCosmDesignsItemPopularity.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldCosmDesignsItemPopularity.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldCosmDesignsItemPopularity-objects as value to a dart map
-  static Map<String, List<ListWorldCosmDesignsItemPopularity>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldCosmDesignsItemPopularity>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldCosmDesignsItemPopularity>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldCosmDesignsItemPopularity.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldCosmDesignsItemPopularity.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'holders',
+    'issued',
+    'resales',
+    'inUse',
+    'progress',
+    'passed',
+  };
 }
 

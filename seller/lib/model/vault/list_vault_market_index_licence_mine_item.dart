@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,97 +13,128 @@ part of openapi.api;
 class ListVaultMarketIndexLicenceMineItem {
   /// Returns a new [ListVaultMarketIndexLicenceMineItem] instance.
   ListVaultMarketIndexLicenceMineItem({
-    @required this.id,
-    @required this.name,
-    this.indexSlugs,
-    @required this.since,
+    required this.id,
+    required this.name,
+    this.indexSlugs = const [],
+    required this.since,
   });
 
   String id;
 
   String name;
 
-  List<String> indexSlugs;
+  List<String>? indexSlugs;
 
   String since;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketIndexLicenceMineItem &&
-     other.id == id &&
-     other.name == name &&
-     other.indexSlugs == indexSlugs &&
-     other.since == since;
+    other.id == id &&
+    other.name == name &&
+    _deepEquality.equals(other.indexSlugs, indexSlugs) &&
+    other.since == since;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (indexSlugs == null ? 0 : indexSlugs.hashCode) +
-    (since == null ? 0 : since.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (name.hashCode) +
+    (indexSlugs == null ? 0 : indexSlugs!.hashCode) +
+    (since.hashCode);
 
   @override
   String toString() => 'ListVaultMarketIndexLicenceMineItem[id=$id, name=$name, indexSlugs=$indexSlugs, since=$since]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'name'] = name;
-    if (indexSlugs != null) {
-      json[r'indexSlugs'] = indexSlugs;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+    if (this.indexSlugs != null) {
+      json[r'indexSlugs'] = this.indexSlugs;
+    } else {
+      json[r'indexSlugs'] = null;
     }
-      json[r'since'] = since;
+      json[r'since'] = this.since;
     return json;
   }
 
   /// Returns a new [ListVaultMarketIndexLicenceMineItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketIndexLicenceMineItem fromJson(dynamic value) {
+  static ListVaultMarketIndexLicenceMineItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListVaultMarketIndexLicenceMineItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListVaultMarketIndexLicenceMineItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListVaultMarketIndexLicenceMineItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListVaultMarketIndexLicenceMineItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'since'), 'Required key "ListVaultMarketIndexLicenceMineItem[since]" is missing from JSON.');
+        assert(json[r'since'] != null, 'Required key "ListVaultMarketIndexLicenceMineItem[since]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketIndexLicenceMineItem(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
-        indexSlugs: json[r'indexSlugs'] is List
-          ? (json[r'indexSlugs'] as List).cast<String>()
-          : null,
-        since: mapValueOfType<String>(json, r'since'),
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        indexSlugs: json[r'indexSlugs'] is Iterable
+            ? (json[r'indexSlugs'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        since: mapValueOfType<String>(json, r'since')!,
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketIndexLicenceMineItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketIndexLicenceMineItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketIndexLicenceMineItem>[];
+  static List<ListVaultMarketIndexLicenceMineItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketIndexLicenceMineItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketIndexLicenceMineItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketIndexLicenceMineItem> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketIndexLicenceMineItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketIndexLicenceMineItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketIndexLicenceMineItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketIndexLicenceMineItem-objects as value to a dart map
-  static Map<String, List<ListVaultMarketIndexLicenceMineItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketIndexLicenceMineItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketIndexLicenceMineItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketIndexLicenceMineItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketIndexLicenceMineItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'name',
+    'since',
+  };
 }
 

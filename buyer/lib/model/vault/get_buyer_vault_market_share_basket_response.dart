@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -15,26 +15,26 @@ class GetBuyerVaultMarketShareBasketResponse {
   GetBuyerVaultMarketShareBasketResponse({
     this.members = const [],
     this.mine,
-    @required this.note,
-    @required this.id,
-    @required this.slug,
-    @required this.name,
+    required this.note,
+    required this.id,
+    required this.slug,
+    required this.name,
     this.theme,
     this.description,
     this.imageUrl,
-    @required this.status,
-    @required this.rebalanceEvery,
-    @required this.toleranceBps,
-    @required this.liveMembers,
-    @required this.followers,
-    @required this.myPlanId,
+    required this.status,
+    required this.rebalanceEvery,
+    required this.toleranceBps,
+    required this.liveMembers,
+    required this.followers,
+    required this.myPlanId,
     this.lastRebalancedAt,
     this.nextRebalanceAt,
   });
 
   List<GetBuyerVaultMarketShareBasketResponseMembers> members;
 
-  GetBuyerVaultMarketShareBasketResponseMine mine;
+  GetBuyerVaultMarketShareBasketResponseMine? mine;
 
   String note;
 
@@ -44,11 +44,11 @@ class GetBuyerVaultMarketShareBasketResponse {
 
   String name;
 
-  String theme;
+  String? theme;
 
-  String description;
+  String? description;
 
-  String imageUrl;
+  String? imageUrl;
 
   GetBuyerVaultMarketShareBasketResponseStatusEnum status;
 
@@ -62,84 +62,96 @@ class GetBuyerVaultMarketShareBasketResponse {
 
   String myPlanId;
 
-  String lastRebalancedAt;
+  String? lastRebalancedAt;
 
-  String nextRebalanceAt;
+  String? nextRebalanceAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerVaultMarketShareBasketResponse &&
-     other.members == members &&
-     other.mine == mine &&
-     other.note == note &&
-     other.id == id &&
-     other.slug == slug &&
-     other.name == name &&
-     other.theme == theme &&
-     other.description == description &&
-     other.imageUrl == imageUrl &&
-     other.status == status &&
-     other.rebalanceEvery == rebalanceEvery &&
-     other.toleranceBps == toleranceBps &&
-     other.liveMembers == liveMembers &&
-     other.followers == followers &&
-     other.myPlanId == myPlanId &&
-     other.lastRebalancedAt == lastRebalancedAt &&
-     other.nextRebalanceAt == nextRebalanceAt;
+    _deepEquality.equals(other.members, members) &&
+    other.mine == mine &&
+    other.note == note &&
+    other.id == id &&
+    other.slug == slug &&
+    other.name == name &&
+    other.theme == theme &&
+    other.description == description &&
+    other.imageUrl == imageUrl &&
+    other.status == status &&
+    other.rebalanceEvery == rebalanceEvery &&
+    other.toleranceBps == toleranceBps &&
+    other.liveMembers == liveMembers &&
+    other.followers == followers &&
+    other.myPlanId == myPlanId &&
+    other.lastRebalancedAt == lastRebalancedAt &&
+    other.nextRebalanceAt == nextRebalanceAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (members == null ? 0 : members.hashCode) +
-    (mine == null ? 0 : mine.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (theme == null ? 0 : theme.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (rebalanceEvery == null ? 0 : rebalanceEvery.hashCode) +
-    (toleranceBps == null ? 0 : toleranceBps.hashCode) +
-    (liveMembers == null ? 0 : liveMembers.hashCode) +
-    (followers == null ? 0 : followers.hashCode) +
-    (myPlanId == null ? 0 : myPlanId.hashCode) +
-    (lastRebalancedAt == null ? 0 : lastRebalancedAt.hashCode) +
-    (nextRebalanceAt == null ? 0 : nextRebalanceAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (members.hashCode) +
+    (mine == null ? 0 : mine!.hashCode) +
+    (note.hashCode) +
+    (id.hashCode) +
+    (slug.hashCode) +
+    (name.hashCode) +
+    (theme == null ? 0 : theme!.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (status.hashCode) +
+    (rebalanceEvery.hashCode) +
+    (toleranceBps.hashCode) +
+    (liveMembers.hashCode) +
+    (followers.hashCode) +
+    (myPlanId.hashCode) +
+    (lastRebalancedAt == null ? 0 : lastRebalancedAt!.hashCode) +
+    (nextRebalanceAt == null ? 0 : nextRebalanceAt!.hashCode);
 
   @override
   String toString() => 'GetBuyerVaultMarketShareBasketResponse[members=$members, mine=$mine, note=$note, id=$id, slug=$slug, name=$name, theme=$theme, description=$description, imageUrl=$imageUrl, status=$status, rebalanceEvery=$rebalanceEvery, toleranceBps=$toleranceBps, liveMembers=$liveMembers, followers=$followers, myPlanId=$myPlanId, lastRebalancedAt=$lastRebalancedAt, nextRebalanceAt=$nextRebalanceAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'members'] = members;
-    if (mine != null) {
-      json[r'mine'] = mine;
+      json[r'members'] = this.members;
+    if (this.mine != null) {
+      json[r'mine'] = this.mine;
+    } else {
+      json[r'mine'] = null;
     }
-      json[r'note'] = note;
-      json[r'id'] = id;
-      json[r'slug'] = slug;
-      json[r'name'] = name;
-    if (theme != null) {
-      json[r'theme'] = theme;
+      json[r'note'] = this.note;
+      json[r'id'] = this.id;
+      json[r'slug'] = this.slug;
+      json[r'name'] = this.name;
+    if (this.theme != null) {
+      json[r'theme'] = this.theme;
+    } else {
+      json[r'theme'] = null;
     }
-    if (description != null) {
-      json[r'description'] = description;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-      json[r'status'] = status;
-      json[r'rebalanceEvery'] = rebalanceEvery;
-      json[r'toleranceBps'] = toleranceBps;
-      json[r'liveMembers'] = liveMembers;
-      json[r'followers'] = followers;
-      json[r'myPlanId'] = myPlanId;
-    if (lastRebalancedAt != null) {
-      json[r'lastRebalancedAt'] = lastRebalancedAt;
+      json[r'status'] = this.status;
+      json[r'rebalanceEvery'] = this.rebalanceEvery;
+      json[r'toleranceBps'] = this.toleranceBps;
+      json[r'liveMembers'] = this.liveMembers;
+      json[r'followers'] = this.followers;
+      json[r'myPlanId'] = this.myPlanId;
+    if (this.lastRebalancedAt != null) {
+      json[r'lastRebalancedAt'] = this.lastRebalancedAt;
+    } else {
+      json[r'lastRebalancedAt'] = null;
     }
-    if (nextRebalanceAt != null) {
-      json[r'nextRebalanceAt'] = nextRebalanceAt;
+    if (this.nextRebalanceAt != null) {
+      json[r'nextRebalanceAt'] = this.nextRebalanceAt;
+    } else {
+      json[r'nextRebalanceAt'] = null;
     }
     return json;
   }
@@ -147,31 +159,55 @@ class GetBuyerVaultMarketShareBasketResponse {
   /// Returns a new [GetBuyerVaultMarketShareBasketResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerVaultMarketShareBasketResponse fromJson(dynamic value) {
+  static GetBuyerVaultMarketShareBasketResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'members'), 'Required key "GetBuyerVaultMarketShareBasketResponse[members]" is missing from JSON.');
+        assert(json[r'members'] != null, 'Required key "GetBuyerVaultMarketShareBasketResponse[members]" has a null value in JSON.');
+        assert(json.containsKey(r'note'), 'Required key "GetBuyerVaultMarketShareBasketResponse[note]" is missing from JSON.');
+        assert(json[r'note'] != null, 'Required key "GetBuyerVaultMarketShareBasketResponse[note]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "GetBuyerVaultMarketShareBasketResponse[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetBuyerVaultMarketShareBasketResponse[id]" has a null value in JSON.');
+        assert(json.containsKey(r'slug'), 'Required key "GetBuyerVaultMarketShareBasketResponse[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "GetBuyerVaultMarketShareBasketResponse[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetBuyerVaultMarketShareBasketResponse[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetBuyerVaultMarketShareBasketResponse[name]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetBuyerVaultMarketShareBasketResponse[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetBuyerVaultMarketShareBasketResponse[status]" has a null value in JSON.');
+        assert(json.containsKey(r'rebalanceEvery'), 'Required key "GetBuyerVaultMarketShareBasketResponse[rebalanceEvery]" is missing from JSON.');
+        assert(json[r'rebalanceEvery'] != null, 'Required key "GetBuyerVaultMarketShareBasketResponse[rebalanceEvery]" has a null value in JSON.');
+        assert(json.containsKey(r'toleranceBps'), 'Required key "GetBuyerVaultMarketShareBasketResponse[toleranceBps]" is missing from JSON.');
+        assert(json[r'toleranceBps'] != null, 'Required key "GetBuyerVaultMarketShareBasketResponse[toleranceBps]" has a null value in JSON.');
+        assert(json.containsKey(r'liveMembers'), 'Required key "GetBuyerVaultMarketShareBasketResponse[liveMembers]" is missing from JSON.');
+        assert(json[r'liveMembers'] != null, 'Required key "GetBuyerVaultMarketShareBasketResponse[liveMembers]" has a null value in JSON.');
+        assert(json.containsKey(r'followers'), 'Required key "GetBuyerVaultMarketShareBasketResponse[followers]" is missing from JSON.');
+        assert(json[r'followers'] != null, 'Required key "GetBuyerVaultMarketShareBasketResponse[followers]" has a null value in JSON.');
+        assert(json.containsKey(r'myPlanId'), 'Required key "GetBuyerVaultMarketShareBasketResponse[myPlanId]" is missing from JSON.');
+        assert(json[r'myPlanId'] != null, 'Required key "GetBuyerVaultMarketShareBasketResponse[myPlanId]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerVaultMarketShareBasketResponse(
         members: GetBuyerVaultMarketShareBasketResponseMembers.listFromJson(json[r'members']),
         mine: GetBuyerVaultMarketShareBasketResponseMine.fromJson(json[r'mine']),
-        note: mapValueOfType<String>(json, r'note'),
-        id: mapValueOfType<String>(json, r'id'),
-        slug: mapValueOfType<String>(json, r'slug'),
-        name: mapValueOfType<String>(json, r'name'),
+        note: mapValueOfType<String>(json, r'note')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        slug: mapValueOfType<String>(json, r'slug')!,
+        name: mapValueOfType<String>(json, r'name')!,
         theme: mapValueOfType<String>(json, r'theme'),
         description: mapValueOfType<String>(json, r'description'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
-        status: GetBuyerVaultMarketShareBasketResponseStatusEnum.fromJson(json[r'status']),
-        rebalanceEvery: GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum.fromJson(json[r'rebalanceEvery']),
-        toleranceBps: json[r'toleranceBps'] == null
-          ? null
-          : num.parse(json[r'toleranceBps'].toString()),
-        liveMembers: json[r'liveMembers'] == null
-          ? null
-          : num.parse(json[r'liveMembers'].toString()),
-        followers: json[r'followers'] == null
-          ? null
-          : num.parse(json[r'followers'].toString()),
-        myPlanId: mapValueOfType<String>(json, r'myPlanId'),
+        status: GetBuyerVaultMarketShareBasketResponseStatusEnum.fromJson(json[r'status'])!,
+        rebalanceEvery: GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum.fromJson(json[r'rebalanceEvery'])!,
+        toleranceBps: num.parse('${json[r'toleranceBps']}'),
+        liveMembers: num.parse('${json[r'liveMembers']}'),
+        followers: num.parse('${json[r'followers']}'),
+        myPlanId: mapValueOfType<String>(json, r'myPlanId')!,
         lastRebalancedAt: mapValueOfType<String>(json, r'lastRebalancedAt'),
         nextRebalanceAt: mapValueOfType<String>(json, r'nextRebalanceAt'),
       );
@@ -179,70 +215,99 @@ class GetBuyerVaultMarketShareBasketResponse {
     return null;
   }
 
-  static List<GetBuyerVaultMarketShareBasketResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketShareBasketResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketShareBasketResponse>[];
+  static List<GetBuyerVaultMarketShareBasketResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketShareBasketResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketShareBasketResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerVaultMarketShareBasketResponse> mapFromJson(dynamic json) {
     final map = <String, GetBuyerVaultMarketShareBasketResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerVaultMarketShareBasketResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerVaultMarketShareBasketResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerVaultMarketShareBasketResponse-objects as value to a dart map
-  static Map<String, List<GetBuyerVaultMarketShareBasketResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerVaultMarketShareBasketResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerVaultMarketShareBasketResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerVaultMarketShareBasketResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerVaultMarketShareBasketResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'members',
+    'note',
+    'id',
+    'slug',
+    'name',
+    'status',
+    'rebalanceEvery',
+    'toleranceBps',
+    'liveMembers',
+    'followers',
+    'myPlanId',
+  };
 }
 
 
-class GetBuyerVaultMarketShareBasketResponseStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerVaultMarketShareBasketResponseStatusEnum._(this.value);
+enum GetBuyerVaultMarketShareBasketResponseStatusEnum {
+  draft._(r'draft'),
+  live._(r'live'),
+  retired._(r'retired'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerVaultMarketShareBasketResponseStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const draft = GetBuyerVaultMarketShareBasketResponseStatusEnum._(r'draft');
-  static const live = GetBuyerVaultMarketShareBasketResponseStatusEnum._(r'live');
-  static const retired = GetBuyerVaultMarketShareBasketResponseStatusEnum._(r'retired');
+  /// Returns the instance of [GetBuyerVaultMarketShareBasketResponseStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerVaultMarketShareBasketResponseStatusEnum? fromJson(dynamic value) => GetBuyerVaultMarketShareBasketResponseStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerVaultMarketShareBasketResponseStatusEnum].
-  static const values = <GetBuyerVaultMarketShareBasketResponseStatusEnum>[
-    draft,
-    live,
-    retired,
-  ];
-
-  static GetBuyerVaultMarketShareBasketResponseStatusEnum fromJson(dynamic value) =>
-    GetBuyerVaultMarketShareBasketResponseStatusEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerVaultMarketShareBasketResponseStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketShareBasketResponseStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketShareBasketResponseStatusEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerVaultMarketShareBasketResponseStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerVaultMarketShareBasketResponseStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketShareBasketResponseStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketShareBasketResponseStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerVaultMarketShareBasketResponseStatusEnum] to String,
@@ -252,9 +317,10 @@ class GetBuyerVaultMarketShareBasketResponseStatusEnumTypeTransformer {
 
   const GetBuyerVaultMarketShareBasketResponseStatusEnumTypeTransformer._();
 
-  String encode(GetBuyerVaultMarketShareBasketResponseStatusEnum data) => data.value;
+  String encode(GetBuyerVaultMarketShareBasketResponseStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerVaultMarketShareBasketResponseStatusEnum.
+  /// Returns the instance of [GetBuyerVaultMarketShareBasketResponseStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -262,14 +328,17 @@ class GetBuyerVaultMarketShareBasketResponseStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerVaultMarketShareBasketResponseStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerVaultMarketShareBasketResponseStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerVaultMarketShareBasketResponseStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'draft': return GetBuyerVaultMarketShareBasketResponseStatusEnum.draft;
         case r'live': return GetBuyerVaultMarketShareBasketResponseStatusEnum.live;
         case r'retired': return GetBuyerVaultMarketShareBasketResponseStatusEnum.retired;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -277,40 +346,47 @@ class GetBuyerVaultMarketShareBasketResponseStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBuyerVaultMarketShareBasketResponseStatusEnumTypeTransformer] instance.
-  static GetBuyerVaultMarketShareBasketResponseStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerVaultMarketShareBasketResponseStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum._(this.value);
+enum GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum {
+  monthly._(r'monthly'),
+  quarterly._(r'quarterly'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const monthly = GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum._(r'monthly');
-  static const quarterly = GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum._(r'quarterly');
+  /// Returns the instance of [GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum? fromJson(dynamic value) => GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum].
-  static const values = <GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum>[
-    monthly,
-    quarterly,
-  ];
-
-  static GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum fromJson(dynamic value) =>
-    GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum] to String,
@@ -320,9 +396,10 @@ class GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnumTypeTransformer {
 
   const GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnumTypeTransformer._();
 
-  String encode(GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum data) => data.value;
+  String encode(GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum.
+  /// Returns the instance of [GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -330,13 +407,16 @@ class GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'monthly': return GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum.monthly;
         case r'quarterly': return GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnum.quarterly;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -344,8 +424,8 @@ class GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnumTypeTransformer] instance.
-  static GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerVaultMarketShareBasketResponseRebalanceEveryEnumTypeTransformer? _instance;
 }
 
 

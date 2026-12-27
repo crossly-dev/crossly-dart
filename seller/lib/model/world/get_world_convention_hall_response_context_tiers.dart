@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetWorldConventionHallResponseContextTiers {
   /// Returns a new [GetWorldConventionHallResponseContextTiers] instance.
   GetWorldConventionHallResponseContextTiers({
-    @required this.id,
-    @required this.size,
-    @required this.count,
+    required this.id,
+    required this.size,
+    required this.count,
     this.name,
   });
 
@@ -25,33 +25,35 @@ class GetWorldConventionHallResponseContextTiers {
 
   num count;
 
-  String name;
+  String? name;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldConventionHallResponseContextTiers &&
-     other.id == id &&
-     other.size == size &&
-     other.count == count &&
-     other.name == name;
+    other.id == id &&
+    other.size == size &&
+    other.count == count &&
+    other.name == name;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (size == null ? 0 : size.hashCode) +
-    (count == null ? 0 : count.hashCode) +
-    (name == null ? 0 : name.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (size.hashCode) +
+    (count.hashCode) +
+    (name == null ? 0 : name!.hashCode);
 
   @override
   String toString() => 'GetWorldConventionHallResponseContextTiers[id=$id, size=$size, count=$count, name=$name]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'size'] = size;
-      json[r'count'] = count;
-    if (name != null) {
-      json[r'name'] = name;
+      json[r'id'] = this.id;
+      json[r'size'] = this.size;
+      json[r'count'] = this.count;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
     return json;
   }
@@ -59,85 +61,118 @@ class GetWorldConventionHallResponseContextTiers {
   /// Returns a new [GetWorldConventionHallResponseContextTiers] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldConventionHallResponseContextTiers fromJson(dynamic value) {
+  static GetWorldConventionHallResponseContextTiers? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetWorldConventionHallResponseContextTiers[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetWorldConventionHallResponseContextTiers[id]" has a null value in JSON.');
+        assert(json.containsKey(r'size'), 'Required key "GetWorldConventionHallResponseContextTiers[size]" is missing from JSON.');
+        assert(json[r'size'] != null, 'Required key "GetWorldConventionHallResponseContextTiers[size]" has a null value in JSON.');
+        assert(json.containsKey(r'count'), 'Required key "GetWorldConventionHallResponseContextTiers[count]" is missing from JSON.');
+        assert(json[r'count'] != null, 'Required key "GetWorldConventionHallResponseContextTiers[count]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldConventionHallResponseContextTiers(
-        id: mapValueOfType<String>(json, r'id'),
-        size: GetWorldConventionHallResponseContextTiersSizeEnum.fromJson(json[r'size']),
-        count: json[r'count'] == null
-          ? null
-          : num.parse(json[r'count'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        size: GetWorldConventionHallResponseContextTiersSizeEnum.fromJson(json[r'size'])!,
+        count: num.parse('${json[r'count']}'),
         name: mapValueOfType<String>(json, r'name'),
       );
     }
     return null;
   }
 
-  static List<GetWorldConventionHallResponseContextTiers> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldConventionHallResponseContextTiers.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldConventionHallResponseContextTiers>[];
+  static List<GetWorldConventionHallResponseContextTiers> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldConventionHallResponseContextTiers>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldConventionHallResponseContextTiers.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldConventionHallResponseContextTiers> mapFromJson(dynamic json) {
     final map = <String, GetWorldConventionHallResponseContextTiers>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldConventionHallResponseContextTiers.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldConventionHallResponseContextTiers.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldConventionHallResponseContextTiers-objects as value to a dart map
-  static Map<String, List<GetWorldConventionHallResponseContextTiers>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldConventionHallResponseContextTiers>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldConventionHallResponseContextTiers>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldConventionHallResponseContextTiers.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldConventionHallResponseContextTiers.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'size',
+    'count',
+  };
 }
 
 
-class GetWorldConventionHallResponseContextTiersSizeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldConventionHallResponseContextTiersSizeEnum._(this.value);
+enum GetWorldConventionHallResponseContextTiersSizeEnum {
+  small._(r'small'),
+  large._(r'large'),
+  medium._(r'medium'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldConventionHallResponseContextTiersSizeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const small = GetWorldConventionHallResponseContextTiersSizeEnum._(r'small');
-  static const large = GetWorldConventionHallResponseContextTiersSizeEnum._(r'large');
-  static const medium = GetWorldConventionHallResponseContextTiersSizeEnum._(r'medium');
+  /// Returns the instance of [GetWorldConventionHallResponseContextTiersSizeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldConventionHallResponseContextTiersSizeEnum? fromJson(dynamic value) => GetWorldConventionHallResponseContextTiersSizeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldConventionHallResponseContextTiersSizeEnum].
-  static const values = <GetWorldConventionHallResponseContextTiersSizeEnum>[
-    small,
-    large,
-    medium,
-  ];
-
-  static GetWorldConventionHallResponseContextTiersSizeEnum fromJson(dynamic value) =>
-    GetWorldConventionHallResponseContextTiersSizeEnumTypeTransformer().decode(value);
-
-  static List<GetWorldConventionHallResponseContextTiersSizeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldConventionHallResponseContextTiersSizeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldConventionHallResponseContextTiersSizeEnum>[];
+  /// Returns a [List] containing instances of [GetWorldConventionHallResponseContextTiersSizeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldConventionHallResponseContextTiersSizeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldConventionHallResponseContextTiersSizeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldConventionHallResponseContextTiersSizeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldConventionHallResponseContextTiersSizeEnum] to String,
@@ -147,9 +182,10 @@ class GetWorldConventionHallResponseContextTiersSizeEnumTypeTransformer {
 
   const GetWorldConventionHallResponseContextTiersSizeEnumTypeTransformer._();
 
-  String encode(GetWorldConventionHallResponseContextTiersSizeEnum data) => data.value;
+  String encode(GetWorldConventionHallResponseContextTiersSizeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldConventionHallResponseContextTiersSizeEnum.
+  /// Returns the instance of [GetWorldConventionHallResponseContextTiersSizeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -157,14 +193,17 @@ class GetWorldConventionHallResponseContextTiersSizeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldConventionHallResponseContextTiersSizeEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldConventionHallResponseContextTiersSizeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldConventionHallResponseContextTiersSizeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'small': return GetWorldConventionHallResponseContextTiersSizeEnum.small;
         case r'large': return GetWorldConventionHallResponseContextTiersSizeEnum.large;
         case r'medium': return GetWorldConventionHallResponseContextTiersSizeEnum.medium;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -172,8 +211,8 @@ class GetWorldConventionHallResponseContextTiersSizeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldConventionHallResponseContextTiersSizeEnumTypeTransformer] instance.
-  static GetWorldConventionHallResponseContextTiersSizeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldConventionHallResponseContextTiersSizeEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,13 +14,13 @@ class GetVaultMarketItemLocationResponseSellFrom {
   /// Returns a new [GetVaultMarketItemLocationResponseSellFrom] instance.
   GetVaultMarketItemLocationResponseSellFrom({
     this.item,
-    @required this.sellerDefault,
-    @required this.effective,
-    @required this.applies,
+    required this.sellerDefault,
+    required this.effective,
+    required this.applies,
     this.options = const [],
   });
 
-  GetVaultMarketItemLocationResponseSellFromItemEnum item;
+  GetVaultMarketItemLocationResponseSellFromItemEnum? item;
 
   GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum sellerDefault;
 
@@ -32,117 +32,157 @@ class GetVaultMarketItemLocationResponseSellFrom {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketItemLocationResponseSellFrom &&
-     other.item == item &&
-     other.sellerDefault == sellerDefault &&
-     other.effective == effective &&
-     other.applies == applies &&
-     other.options == options;
+    other.item == item &&
+    other.sellerDefault == sellerDefault &&
+    other.effective == effective &&
+    other.applies == applies &&
+    _deepEquality.equals(other.options, options);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (item == null ? 0 : item.hashCode) +
-    (sellerDefault == null ? 0 : sellerDefault.hashCode) +
-    (effective == null ? 0 : effective.hashCode) +
-    (applies == null ? 0 : applies.hashCode) +
-    (options == null ? 0 : options.hashCode);
+    // ignore: unnecessary_parenthesis
+    (item == null ? 0 : item!.hashCode) +
+    (sellerDefault.hashCode) +
+    (effective.hashCode) +
+    (applies.hashCode) +
+    (options.hashCode);
 
   @override
   String toString() => 'GetVaultMarketItemLocationResponseSellFrom[item=$item, sellerDefault=$sellerDefault, effective=$effective, applies=$applies, options=$options]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (item != null) {
-      json[r'item'] = item;
+    if (this.item != null) {
+      json[r'item'] = this.item;
+    } else {
+      json[r'item'] = null;
     }
-      json[r'sellerDefault'] = sellerDefault;
-      json[r'effective'] = effective;
-      json[r'applies'] = applies;
-      json[r'options'] = options;
+      json[r'sellerDefault'] = this.sellerDefault;
+      json[r'effective'] = this.effective;
+      json[r'applies'] = this.applies;
+      json[r'options'] = this.options;
     return json;
   }
 
   /// Returns a new [GetVaultMarketItemLocationResponseSellFrom] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketItemLocationResponseSellFrom fromJson(dynamic value) {
+  static GetVaultMarketItemLocationResponseSellFrom? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'sellerDefault'), 'Required key "GetVaultMarketItemLocationResponseSellFrom[sellerDefault]" is missing from JSON.');
+        assert(json[r'sellerDefault'] != null, 'Required key "GetVaultMarketItemLocationResponseSellFrom[sellerDefault]" has a null value in JSON.');
+        assert(json.containsKey(r'effective'), 'Required key "GetVaultMarketItemLocationResponseSellFrom[effective]" is missing from JSON.');
+        assert(json[r'effective'] != null, 'Required key "GetVaultMarketItemLocationResponseSellFrom[effective]" has a null value in JSON.');
+        assert(json.containsKey(r'applies'), 'Required key "GetVaultMarketItemLocationResponseSellFrom[applies]" is missing from JSON.');
+        assert(json[r'applies'] != null, 'Required key "GetVaultMarketItemLocationResponseSellFrom[applies]" has a null value in JSON.');
+        assert(json.containsKey(r'options'), 'Required key "GetVaultMarketItemLocationResponseSellFrom[options]" is missing from JSON.');
+        assert(json[r'options'] != null, 'Required key "GetVaultMarketItemLocationResponseSellFrom[options]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketItemLocationResponseSellFrom(
         item: GetVaultMarketItemLocationResponseSellFromItemEnum.fromJson(json[r'item']),
-        sellerDefault: GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum.fromJson(json[r'sellerDefault']),
-        effective: GetVaultMarketItemLocationResponseSellFromEffectiveEnum.fromJson(json[r'effective']),
-        applies: mapValueOfType<bool>(json, r'applies'),
+        sellerDefault: GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum.fromJson(json[r'sellerDefault'])!,
+        effective: GetVaultMarketItemLocationResponseSellFromEffectiveEnum.fromJson(json[r'effective'])!,
+        applies: mapValueOfType<bool>(json, r'applies')!,
         options: GetVaultMarketItemLocationResponseSellFromOptions.listFromJson(json[r'options']),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketItemLocationResponseSellFrom> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketItemLocationResponseSellFrom.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketItemLocationResponseSellFrom>[];
+  static List<GetVaultMarketItemLocationResponseSellFrom> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketItemLocationResponseSellFrom>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketItemLocationResponseSellFrom.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketItemLocationResponseSellFrom> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketItemLocationResponseSellFrom>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketItemLocationResponseSellFrom.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketItemLocationResponseSellFrom.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketItemLocationResponseSellFrom-objects as value to a dart map
-  static Map<String, List<GetVaultMarketItemLocationResponseSellFrom>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketItemLocationResponseSellFrom>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketItemLocationResponseSellFrom>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketItemLocationResponseSellFrom.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketItemLocationResponseSellFrom.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'sellerDefault',
+    'effective',
+    'applies',
+    'options',
+  };
 }
 
 
-class GetVaultMarketItemLocationResponseSellFromItemEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketItemLocationResponseSellFromItemEnum._(this.value);
+enum GetVaultMarketItemLocationResponseSellFromItemEnum {
+  vaultFirst._(r'vault_first'),
+  warehouseFirst._(r'warehouse_first'),
+  cheapest._(r'cheapest'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketItemLocationResponseSellFromItemEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const vaultFirst = GetVaultMarketItemLocationResponseSellFromItemEnum._(r'vault_first');
-  static const warehouseFirst = GetVaultMarketItemLocationResponseSellFromItemEnum._(r'warehouse_first');
-  static const cheapest = GetVaultMarketItemLocationResponseSellFromItemEnum._(r'cheapest');
+  /// Returns the instance of [GetVaultMarketItemLocationResponseSellFromItemEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketItemLocationResponseSellFromItemEnum? fromJson(dynamic value) => GetVaultMarketItemLocationResponseSellFromItemEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketItemLocationResponseSellFromItemEnum].
-  static const values = <GetVaultMarketItemLocationResponseSellFromItemEnum>[
-    vaultFirst,
-    warehouseFirst,
-    cheapest,
-  ];
-
-  static GetVaultMarketItemLocationResponseSellFromItemEnum fromJson(dynamic value) =>
-    GetVaultMarketItemLocationResponseSellFromItemEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketItemLocationResponseSellFromItemEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketItemLocationResponseSellFromItemEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketItemLocationResponseSellFromItemEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketItemLocationResponseSellFromItemEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketItemLocationResponseSellFromItemEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketItemLocationResponseSellFromItemEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketItemLocationResponseSellFromItemEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketItemLocationResponseSellFromItemEnum] to String,
@@ -152,9 +192,10 @@ class GetVaultMarketItemLocationResponseSellFromItemEnumTypeTransformer {
 
   const GetVaultMarketItemLocationResponseSellFromItemEnumTypeTransformer._();
 
-  String encode(GetVaultMarketItemLocationResponseSellFromItemEnum data) => data.value;
+  String encode(GetVaultMarketItemLocationResponseSellFromItemEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketItemLocationResponseSellFromItemEnum.
+  /// Returns the instance of [GetVaultMarketItemLocationResponseSellFromItemEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -162,14 +203,17 @@ class GetVaultMarketItemLocationResponseSellFromItemEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketItemLocationResponseSellFromItemEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketItemLocationResponseSellFromItemEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketItemLocationResponseSellFromItemEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'vault_first': return GetVaultMarketItemLocationResponseSellFromItemEnum.vaultFirst;
         case r'warehouse_first': return GetVaultMarketItemLocationResponseSellFromItemEnum.warehouseFirst;
         case r'cheapest': return GetVaultMarketItemLocationResponseSellFromItemEnum.cheapest;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -177,42 +221,48 @@ class GetVaultMarketItemLocationResponseSellFromItemEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketItemLocationResponseSellFromItemEnumTypeTransformer] instance.
-  static GetVaultMarketItemLocationResponseSellFromItemEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketItemLocationResponseSellFromItemEnumTypeTransformer? _instance;
 }
 
 
 
-class GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum._(this.value);
+enum GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum {
+  vaultFirst._(r'vault_first'),
+  warehouseFirst._(r'warehouse_first'),
+  cheapest._(r'cheapest'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const vaultFirst = GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum._(r'vault_first');
-  static const warehouseFirst = GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum._(r'warehouse_first');
-  static const cheapest = GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum._(r'cheapest');
+  /// Returns the instance of [GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum? fromJson(dynamic value) => GetVaultMarketItemLocationResponseSellFromSellerDefaultEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum].
-  static const values = <GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum>[
-    vaultFirst,
-    warehouseFirst,
-    cheapest,
-  ];
-
-  static GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum fromJson(dynamic value) =>
-    GetVaultMarketItemLocationResponseSellFromSellerDefaultEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum] to String,
@@ -222,9 +272,10 @@ class GetVaultMarketItemLocationResponseSellFromSellerDefaultEnumTypeTransformer
 
   const GetVaultMarketItemLocationResponseSellFromSellerDefaultEnumTypeTransformer._();
 
-  String encode(GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum data) => data.value;
+  String encode(GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum.
+  /// Returns the instance of [GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -232,14 +283,17 @@ class GetVaultMarketItemLocationResponseSellFromSellerDefaultEnumTypeTransformer
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'vault_first': return GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum.vaultFirst;
         case r'warehouse_first': return GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum.warehouseFirst;
         case r'cheapest': return GetVaultMarketItemLocationResponseSellFromSellerDefaultEnum.cheapest;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -247,42 +301,48 @@ class GetVaultMarketItemLocationResponseSellFromSellerDefaultEnumTypeTransformer
     return null;
   }
 
-  /// Singleton [GetVaultMarketItemLocationResponseSellFromSellerDefaultEnumTypeTransformer] instance.
-  static GetVaultMarketItemLocationResponseSellFromSellerDefaultEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketItemLocationResponseSellFromSellerDefaultEnumTypeTransformer? _instance;
 }
 
 
 
-class GetVaultMarketItemLocationResponseSellFromEffectiveEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketItemLocationResponseSellFromEffectiveEnum._(this.value);
+enum GetVaultMarketItemLocationResponseSellFromEffectiveEnum {
+  vaultFirst._(r'vault_first'),
+  warehouseFirst._(r'warehouse_first'),
+  cheapest._(r'cheapest'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketItemLocationResponseSellFromEffectiveEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const vaultFirst = GetVaultMarketItemLocationResponseSellFromEffectiveEnum._(r'vault_first');
-  static const warehouseFirst = GetVaultMarketItemLocationResponseSellFromEffectiveEnum._(r'warehouse_first');
-  static const cheapest = GetVaultMarketItemLocationResponseSellFromEffectiveEnum._(r'cheapest');
+  /// Returns the instance of [GetVaultMarketItemLocationResponseSellFromEffectiveEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketItemLocationResponseSellFromEffectiveEnum? fromJson(dynamic value) => GetVaultMarketItemLocationResponseSellFromEffectiveEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketItemLocationResponseSellFromEffectiveEnum].
-  static const values = <GetVaultMarketItemLocationResponseSellFromEffectiveEnum>[
-    vaultFirst,
-    warehouseFirst,
-    cheapest,
-  ];
-
-  static GetVaultMarketItemLocationResponseSellFromEffectiveEnum fromJson(dynamic value) =>
-    GetVaultMarketItemLocationResponseSellFromEffectiveEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketItemLocationResponseSellFromEffectiveEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketItemLocationResponseSellFromEffectiveEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketItemLocationResponseSellFromEffectiveEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketItemLocationResponseSellFromEffectiveEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketItemLocationResponseSellFromEffectiveEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketItemLocationResponseSellFromEffectiveEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketItemLocationResponseSellFromEffectiveEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketItemLocationResponseSellFromEffectiveEnum] to String,
@@ -292,9 +352,10 @@ class GetVaultMarketItemLocationResponseSellFromEffectiveEnumTypeTransformer {
 
   const GetVaultMarketItemLocationResponseSellFromEffectiveEnumTypeTransformer._();
 
-  String encode(GetVaultMarketItemLocationResponseSellFromEffectiveEnum data) => data.value;
+  String encode(GetVaultMarketItemLocationResponseSellFromEffectiveEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketItemLocationResponseSellFromEffectiveEnum.
+  /// Returns the instance of [GetVaultMarketItemLocationResponseSellFromEffectiveEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -302,14 +363,17 @@ class GetVaultMarketItemLocationResponseSellFromEffectiveEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketItemLocationResponseSellFromEffectiveEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketItemLocationResponseSellFromEffectiveEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketItemLocationResponseSellFromEffectiveEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'vault_first': return GetVaultMarketItemLocationResponseSellFromEffectiveEnum.vaultFirst;
         case r'warehouse_first': return GetVaultMarketItemLocationResponseSellFromEffectiveEnum.warehouseFirst;
         case r'cheapest': return GetVaultMarketItemLocationResponseSellFromEffectiveEnum.cheapest;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -317,8 +381,8 @@ class GetVaultMarketItemLocationResponseSellFromEffectiveEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketItemLocationResponseSellFromEffectiveEnumTypeTransformer] instance.
-  static GetVaultMarketItemLocationResponseSellFromEffectiveEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketItemLocationResponseSellFromEffectiveEnumTypeTransformer? _instance;
 }
 
 

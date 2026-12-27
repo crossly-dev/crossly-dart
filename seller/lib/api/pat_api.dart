@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class PATApi {
-  PATApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  PATApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class PATApi {
   /// Parameters:
   ///
   /// * [CreatePatRequest] createPatRequest (required):
-  Future<Response> createPatWithHttpInfo(CreatePatRequest createPatRequest,) async {
-    // Verify required params are set.
-    if (createPatRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createPatRequest');
-    }
-
+  Future<Response> createPatWithHttpInfo(CreatePatRequest createPatRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/pat';
 
     // ignore: prefer_final_locals
-    Object postBody = createPatRequest;
+    Object? postBody = createPatRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class PATApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class PATApi {
   /// Parameters:
   ///
   /// * [CreatePatRequest] createPatRequest (required):
-  Future<CreatePatResponse> createPat(CreatePatRequest createPatRequest,) async {
-    final response = await createPatWithHttpInfo(createPatRequest,);
+  Future<CreatePatResponse?> createPat(CreatePatRequest createPatRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createPatWithHttpInfo(createPatRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePatResponse',) as CreatePatResponse;
     
     }
-    return Future<CreatePatResponse>.value();
+    return null;
   }
 
   /// Revoke a PAT by id.
@@ -82,24 +76,18 @@ class PATApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deletePatWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deletePatWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/pat/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -110,8 +98,8 @@ class PATApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -120,36 +108,35 @@ class PATApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deletePat(String id,) async {
-    final response = await deletePatWithHttpInfo(id,);
+  Future<OkResponse?> deletePat(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deletePatWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// List the canonical scope catalog.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getPatScopeWithHttpInfo() async {
+  Future<Response> getPatScopeWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/pat/scopes';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -160,42 +147,41 @@ class PATApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List the canonical scope catalog.
-  Future<GetPatScopeResponse> getPatScope() async {
-    final response = await getPatScopeWithHttpInfo();
+  Future<GetPatScopeResponse?> getPatScope({ Future<void>? abortTrigger, }) async {
+    final response = await getPatScopeWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPatScopeResponse',) as GetPatScopeResponse;
     
     }
-    return Future<GetPatScopeResponse>.value();
+    return null;
   }
 
   /// List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listPatWithHttpInfo() async {
+  Future<Response> listPatWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/pat';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -206,24 +192,24 @@ class PATApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List the caller's PATs (preview only). Optional: q (name or prefix), scope, lastUsed (7d|30d|90d|never|stale), status (active|expired|revoked|all), page, pageSize.
-  Future<ListPatResponse> listPat() async {
-    final response = await listPatWithHttpInfo();
+  Future<ListPatResponse?> listPat({ Future<void>? abortTrigger, }) async {
+    final response = await listPatWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListPatResponse',) as ListPatResponse;
     
     }
-    return Future<ListPatResponse>.value();
+    return null;
   }
 }

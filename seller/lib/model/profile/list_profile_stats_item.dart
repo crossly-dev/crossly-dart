@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,19 +13,19 @@ part of openapi.api;
 class ListProfileStatsItem {
   /// Returns a new [ListProfileStatsItem] instance.
   ListProfileStatsItem({
-    @required this.key,
-    @required this.range,
-    @required this.display,
+    required this.key,
+    required this.range,
+    required this.display,
     this.value,
-    this.items,
-    this.series,
+    this.items = const [],
+    this.series = const [],
     this.detail,
-    this.perPlatform,
+    this.perPlatform = const [],
     this.compare,
-    @required this.verified,
-    @required this.basis,
-    @required this.coverage,
-    @required this.asOf,
+    required this.verified,
+    required this.basis,
+    required this.coverage,
+    required this.asOf,
   });
 
   ListProfileStatsItemKeyEnum key;
@@ -35,20 +35,20 @@ class ListProfileStatsItem {
   ListProfileStatsItemDisplay display;
 
   /// Public: present only when display.mode === 'exact'. Owner: always.
-  num value;
+  num? value;
 
   /// list / split stats. `value` only in exact owner views.
-  List<ListProfileStatsItemItems> items;
+  List<ListProfileStatsItemItems>? items;
 
   /// Trend points. Public non-exact: normalised 0..1.
-  List<ListProfileStatsItemSeries> series;
+  List<ListProfileStatsItemSeries>? series;
 
-  ListProfileStatsItemDetail detail;
+  ListProfileStatsItemDetail? detail;
 
   /// Additive to the C0 contract (stats track): the same stat per shown marketplace, for gmv / items_sold / orders / avg_sale_price (the platforms block). `text` is in this value's display mode; `value` follows the same public rule as the top-level `value`.
-  List<ListProfileStatsItemPerPlatform> perPlatform;
+  List<ListProfileStatsItemPerPlatform>? perPlatform;
 
-  ListProfileStatsItemCompare compare;
+  ListProfileStatsItemCompare? compare;
 
   bool verified;
 
@@ -61,213 +61,246 @@ class ListProfileStatsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListProfileStatsItem &&
-     other.key == key &&
-     other.range == range &&
-     other.display == display &&
-     other.value == value &&
-     other.items == items &&
-     other.series == series &&
-     other.detail == detail &&
-     other.perPlatform == perPlatform &&
-     other.compare == compare &&
-     other.verified == verified &&
-     other.basis == basis &&
-     other.coverage == coverage &&
-     other.asOf == asOf;
+    other.key == key &&
+    other.range == range &&
+    other.display == display &&
+    other.value == value &&
+    _deepEquality.equals(other.items, items) &&
+    _deepEquality.equals(other.series, series) &&
+    other.detail == detail &&
+    _deepEquality.equals(other.perPlatform, perPlatform) &&
+    other.compare == compare &&
+    other.verified == verified &&
+    other.basis == basis &&
+    other.coverage == coverage &&
+    other.asOf == asOf;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (range == null ? 0 : range.hashCode) +
-    (display == null ? 0 : display.hashCode) +
-    (value == null ? 0 : value.hashCode) +
-    (items == null ? 0 : items.hashCode) +
-    (series == null ? 0 : series.hashCode) +
-    (detail == null ? 0 : detail.hashCode) +
-    (perPlatform == null ? 0 : perPlatform.hashCode) +
-    (compare == null ? 0 : compare.hashCode) +
-    (verified == null ? 0 : verified.hashCode) +
-    (basis == null ? 0 : basis.hashCode) +
-    (coverage == null ? 0 : coverage.hashCode) +
-    (asOf == null ? 0 : asOf.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (range.hashCode) +
+    (display.hashCode) +
+    (value == null ? 0 : value!.hashCode) +
+    (items == null ? 0 : items!.hashCode) +
+    (series == null ? 0 : series!.hashCode) +
+    (detail == null ? 0 : detail!.hashCode) +
+    (perPlatform == null ? 0 : perPlatform!.hashCode) +
+    (compare == null ? 0 : compare!.hashCode) +
+    (verified.hashCode) +
+    (basis.hashCode) +
+    (coverage.hashCode) +
+    (asOf.hashCode);
 
   @override
   String toString() => 'ListProfileStatsItem[key=$key, range=$range, display=$display, value=$value, items=$items, series=$series, detail=$detail, perPlatform=$perPlatform, compare=$compare, verified=$verified, basis=$basis, coverage=$coverage, asOf=$asOf]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'range'] = range;
-      json[r'display'] = display;
-    if (value != null) {
-      json[r'value'] = value;
+      json[r'key'] = this.key;
+      json[r'range'] = this.range;
+      json[r'display'] = this.display;
+    if (this.value != null) {
+      json[r'value'] = this.value;
+    } else {
+      json[r'value'] = null;
     }
-    if (items != null) {
-      json[r'items'] = items;
+    if (this.items != null) {
+      json[r'items'] = this.items;
+    } else {
+      json[r'items'] = null;
     }
-    if (series != null) {
-      json[r'series'] = series;
+    if (this.series != null) {
+      json[r'series'] = this.series;
+    } else {
+      json[r'series'] = null;
     }
-    if (detail != null) {
-      json[r'detail'] = detail;
+    if (this.detail != null) {
+      json[r'detail'] = this.detail;
+    } else {
+      json[r'detail'] = null;
     }
-    if (perPlatform != null) {
-      json[r'perPlatform'] = perPlatform;
+    if (this.perPlatform != null) {
+      json[r'perPlatform'] = this.perPlatform;
+    } else {
+      json[r'perPlatform'] = null;
     }
-    if (compare != null) {
-      json[r'compare'] = compare;
+    if (this.compare != null) {
+      json[r'compare'] = this.compare;
+    } else {
+      json[r'compare'] = null;
     }
-      json[r'verified'] = verified;
-      json[r'basis'] = basis;
-      json[r'coverage'] = coverage;
-      json[r'asOf'] = asOf;
+      json[r'verified'] = this.verified;
+      json[r'basis'] = this.basis;
+      json[r'coverage'] = this.coverage;
+      json[r'asOf'] = this.asOf;
     return json;
   }
 
   /// Returns a new [ListProfileStatsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListProfileStatsItem fromJson(dynamic value) {
+  static ListProfileStatsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "ListProfileStatsItem[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "ListProfileStatsItem[key]" has a null value in JSON.');
+        assert(json.containsKey(r'range'), 'Required key "ListProfileStatsItem[range]" is missing from JSON.');
+        assert(json[r'range'] != null, 'Required key "ListProfileStatsItem[range]" has a null value in JSON.');
+        assert(json.containsKey(r'display'), 'Required key "ListProfileStatsItem[display]" is missing from JSON.');
+        assert(json[r'display'] != null, 'Required key "ListProfileStatsItem[display]" has a null value in JSON.');
+        assert(json.containsKey(r'verified'), 'Required key "ListProfileStatsItem[verified]" is missing from JSON.');
+        assert(json[r'verified'] != null, 'Required key "ListProfileStatsItem[verified]" has a null value in JSON.');
+        assert(json.containsKey(r'basis'), 'Required key "ListProfileStatsItem[basis]" is missing from JSON.');
+        assert(json[r'basis'] != null, 'Required key "ListProfileStatsItem[basis]" has a null value in JSON.');
+        assert(json.containsKey(r'coverage'), 'Required key "ListProfileStatsItem[coverage]" is missing from JSON.');
+        assert(json[r'coverage'] != null, 'Required key "ListProfileStatsItem[coverage]" has a null value in JSON.');
+        assert(json.containsKey(r'asOf'), 'Required key "ListProfileStatsItem[asOf]" is missing from JSON.');
+        assert(json[r'asOf'] != null, 'Required key "ListProfileStatsItem[asOf]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListProfileStatsItem(
-        key: ListProfileStatsItemKeyEnum.fromJson(json[r'key']),
-        range: GetBookExpenseResponseDataRange.fromJson(json[r'range']),
-        display: ListProfileStatsItemDisplay.fromJson(json[r'display']),
+        key: ListProfileStatsItemKeyEnum.fromJson(json[r'key'])!,
+        range: GetBookExpenseResponseDataRange.fromJson(json[r'range'])!,
+        display: ListProfileStatsItemDisplay.fromJson(json[r'display'])!,
         value: json[r'value'] == null
-          ? null
-          : num.parse(json[r'value'].toString()),
+            ? null
+            : num.parse('${json[r'value']}'),
         items: ListProfileStatsItemItems.listFromJson(json[r'items']),
         series: ListProfileStatsItemSeries.listFromJson(json[r'series']),
         detail: ListProfileStatsItemDetail.fromJson(json[r'detail']),
         perPlatform: ListProfileStatsItemPerPlatform.listFromJson(json[r'perPlatform']),
         compare: ListProfileStatsItemCompare.fromJson(json[r'compare']),
-        verified: mapValueOfType<bool>(json, r'verified'),
-        basis: ListProfileStatsItemBasisEnum.fromJson(json[r'basis']),
-        coverage: ListProfileStatsItemCoverage.fromJson(json[r'coverage']),
-        asOf: mapValueOfType<String>(json, r'asOf'),
+        verified: mapValueOfType<bool>(json, r'verified')!,
+        basis: ListProfileStatsItemBasisEnum.fromJson(json[r'basis'])!,
+        coverage: ListProfileStatsItemCoverage.fromJson(json[r'coverage'])!,
+        asOf: mapValueOfType<String>(json, r'asOf')!,
       );
     }
     return null;
   }
 
-  static List<ListProfileStatsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListProfileStatsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListProfileStatsItem>[];
+  static List<ListProfileStatsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListProfileStatsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListProfileStatsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListProfileStatsItem> mapFromJson(dynamic json) {
     final map = <String, ListProfileStatsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListProfileStatsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListProfileStatsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListProfileStatsItem-objects as value to a dart map
-  static Map<String, List<ListProfileStatsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListProfileStatsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListProfileStatsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListProfileStatsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListProfileStatsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'range',
+    'display',
+    'verified',
+    'basis',
+    'coverage',
+    'asOf',
+  };
 }
 
 
-class ListProfileStatsItemKeyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListProfileStatsItemKeyEnum._(this.value);
+enum ListProfileStatsItemKeyEnum {
+  orders._(r'orders'),
+  netProfit._(r'net_profit'),
+  rating._(r'rating'),
+  gmv._(r'gmv'),
+  itemsSold._(r'items_sold'),
+  avgSalePrice._(r'avg_sale_price'),
+  bestSale._(r'best_sale'),
+  bestMonth._(r'best_month'),
+  sellThroughRate._(r'sell_through_rate'),
+  medianDaysToSale._(r'median_days_to_sale'),
+  repeatBuyers._(r'repeat_buyers'),
+  repeatBuyerRate._(r'repeat_buyer_rate'),
+  feedbackCount._(r'feedback_count'),
+  topCategories._(r'top_categories'),
+  topBrands._(r'top_brands'),
+  platformSplit._(r'platform_split'),
+  marketplaces._(r'marketplaces'),
+  salesStreakCurrent._(r'sales_streak_current'),
+  salesStreakLongest._(r'sales_streak_longest'),
+  activeListings._(r'active_listings'),
+  vaultValue._(r'vault_value'),
+  vaultItems._(r'vault_items'),
+  gradedItems._(r'graded_items'),
+  wholesaleGmv._(r'wholesale_gmv'),
+  countriesShipped._(r'countries_shipped'),
+  followers._(r'followers'),
+  responseTime._(r'response_time'),
+  memberSince._(r'member_since'),
+  yearsSelling._(r'years_selling'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListProfileStatsItemKeyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const orders = ListProfileStatsItemKeyEnum._(r'orders');
-  static const netProfit = ListProfileStatsItemKeyEnum._(r'net_profit');
-  static const rating = ListProfileStatsItemKeyEnum._(r'rating');
-  static const gmv = ListProfileStatsItemKeyEnum._(r'gmv');
-  static const itemsSold = ListProfileStatsItemKeyEnum._(r'items_sold');
-  static const avgSalePrice = ListProfileStatsItemKeyEnum._(r'avg_sale_price');
-  static const bestSale = ListProfileStatsItemKeyEnum._(r'best_sale');
-  static const bestMonth = ListProfileStatsItemKeyEnum._(r'best_month');
-  static const sellThroughRate = ListProfileStatsItemKeyEnum._(r'sell_through_rate');
-  static const medianDaysToSale = ListProfileStatsItemKeyEnum._(r'median_days_to_sale');
-  static const repeatBuyers = ListProfileStatsItemKeyEnum._(r'repeat_buyers');
-  static const repeatBuyerRate = ListProfileStatsItemKeyEnum._(r'repeat_buyer_rate');
-  static const feedbackCount = ListProfileStatsItemKeyEnum._(r'feedback_count');
-  static const topCategories = ListProfileStatsItemKeyEnum._(r'top_categories');
-  static const topBrands = ListProfileStatsItemKeyEnum._(r'top_brands');
-  static const platformSplit = ListProfileStatsItemKeyEnum._(r'platform_split');
-  static const marketplaces = ListProfileStatsItemKeyEnum._(r'marketplaces');
-  static const salesStreakCurrent = ListProfileStatsItemKeyEnum._(r'sales_streak_current');
-  static const salesStreakLongest = ListProfileStatsItemKeyEnum._(r'sales_streak_longest');
-  static const activeListings = ListProfileStatsItemKeyEnum._(r'active_listings');
-  static const vaultValue = ListProfileStatsItemKeyEnum._(r'vault_value');
-  static const vaultItems = ListProfileStatsItemKeyEnum._(r'vault_items');
-  static const gradedItems = ListProfileStatsItemKeyEnum._(r'graded_items');
-  static const wholesaleGmv = ListProfileStatsItemKeyEnum._(r'wholesale_gmv');
-  static const countriesShipped = ListProfileStatsItemKeyEnum._(r'countries_shipped');
-  static const followers = ListProfileStatsItemKeyEnum._(r'followers');
-  static const responseTime = ListProfileStatsItemKeyEnum._(r'response_time');
-  static const memberSince = ListProfileStatsItemKeyEnum._(r'member_since');
-  static const yearsSelling = ListProfileStatsItemKeyEnum._(r'years_selling');
+  /// Returns the instance of [ListProfileStatsItemKeyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListProfileStatsItemKeyEnum? fromJson(dynamic value) => ListProfileStatsItemKeyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListProfileStatsItemKeyEnum].
-  static const values = <ListProfileStatsItemKeyEnum>[
-    orders,
-    netProfit,
-    rating,
-    gmv,
-    itemsSold,
-    avgSalePrice,
-    bestSale,
-    bestMonth,
-    sellThroughRate,
-    medianDaysToSale,
-    repeatBuyers,
-    repeatBuyerRate,
-    feedbackCount,
-    topCategories,
-    topBrands,
-    platformSplit,
-    marketplaces,
-    salesStreakCurrent,
-    salesStreakLongest,
-    activeListings,
-    vaultValue,
-    vaultItems,
-    gradedItems,
-    wholesaleGmv,
-    countriesShipped,
-    followers,
-    responseTime,
-    memberSince,
-    yearsSelling,
-  ];
-
-  static ListProfileStatsItemKeyEnum fromJson(dynamic value) =>
-    ListProfileStatsItemKeyEnumTypeTransformer().decode(value);
-
-  static List<ListProfileStatsItemKeyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListProfileStatsItemKeyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListProfileStatsItemKeyEnum>[];
+  /// Returns a [List] containing instances of [ListProfileStatsItemKeyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListProfileStatsItemKeyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListProfileStatsItemKeyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListProfileStatsItemKeyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListProfileStatsItemKeyEnum] to String,
@@ -277,9 +310,10 @@ class ListProfileStatsItemKeyEnumTypeTransformer {
 
   const ListProfileStatsItemKeyEnumTypeTransformer._();
 
-  String encode(ListProfileStatsItemKeyEnum data) => data.value;
+  String encode(ListProfileStatsItemKeyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListProfileStatsItemKeyEnum.
+  /// Returns the instance of [ListProfileStatsItemKeyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -287,9 +321,12 @@ class ListProfileStatsItemKeyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListProfileStatsItemKeyEnum decode(dynamic data, {bool allowNull}) {
+  ListProfileStatsItemKeyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListProfileStatsItemKeyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'orders': return ListProfileStatsItemKeyEnum.orders;
         case r'net_profit': return ListProfileStatsItemKeyEnum.netProfit;
         case r'rating': return ListProfileStatsItemKeyEnum.rating;
@@ -320,7 +357,7 @@ class ListProfileStatsItemKeyEnumTypeTransformer {
         case r'member_since': return ListProfileStatsItemKeyEnum.memberSince;
         case r'years_selling': return ListProfileStatsItemKeyEnum.yearsSelling;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -328,40 +365,47 @@ class ListProfileStatsItemKeyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListProfileStatsItemKeyEnumTypeTransformer] instance.
-  static ListProfileStatsItemKeyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListProfileStatsItemKeyEnumTypeTransformer? _instance;
 }
 
 
 
-class ListProfileStatsItemBasisEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListProfileStatsItemBasisEnum._(this.value);
+enum ListProfileStatsItemBasisEnum {
+  all._(r'all'),
+  verified._(r'verified'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListProfileStatsItemBasisEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const all = ListProfileStatsItemBasisEnum._(r'all');
-  static const verified = ListProfileStatsItemBasisEnum._(r'verified');
+  /// Returns the instance of [ListProfileStatsItemBasisEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListProfileStatsItemBasisEnum? fromJson(dynamic value) => ListProfileStatsItemBasisEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListProfileStatsItemBasisEnum].
-  static const values = <ListProfileStatsItemBasisEnum>[
-    all,
-    verified,
-  ];
-
-  static ListProfileStatsItemBasisEnum fromJson(dynamic value) =>
-    ListProfileStatsItemBasisEnumTypeTransformer().decode(value);
-
-  static List<ListProfileStatsItemBasisEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListProfileStatsItemBasisEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListProfileStatsItemBasisEnum>[];
+  /// Returns a [List] containing instances of [ListProfileStatsItemBasisEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListProfileStatsItemBasisEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListProfileStatsItemBasisEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListProfileStatsItemBasisEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListProfileStatsItemBasisEnum] to String,
@@ -371,9 +415,10 @@ class ListProfileStatsItemBasisEnumTypeTransformer {
 
   const ListProfileStatsItemBasisEnumTypeTransformer._();
 
-  String encode(ListProfileStatsItemBasisEnum data) => data.value;
+  String encode(ListProfileStatsItemBasisEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListProfileStatsItemBasisEnum.
+  /// Returns the instance of [ListProfileStatsItemBasisEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -381,13 +426,16 @@ class ListProfileStatsItemBasisEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListProfileStatsItemBasisEnum decode(dynamic data, {bool allowNull}) {
+  ListProfileStatsItemBasisEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListProfileStatsItemBasisEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'all': return ListProfileStatsItemBasisEnum.all;
         case r'verified': return ListProfileStatsItemBasisEnum.verified;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -395,8 +443,8 @@ class ListProfileStatsItemBasisEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListProfileStatsItemBasisEnumTypeTransformer] instance.
-  static ListProfileStatsItemBasisEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListProfileStatsItemBasisEnumTypeTransformer? _instance;
 }
 
 

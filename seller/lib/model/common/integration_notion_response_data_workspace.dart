@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -18,38 +18,44 @@ class IntegrationNotionResponseDataWorkspace {
     this.icon,
   });
 
-  String id;
+  String? id;
 
-  String name;
+  String? name;
 
-  String icon;
+  String? icon;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is IntegrationNotionResponseDataWorkspace &&
-     other.id == id &&
-     other.name == name &&
-     other.icon == icon;
+    other.id == id &&
+    other.name == name &&
+    other.icon == icon;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (icon == null ? 0 : icon.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id == null ? 0 : id!.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (icon == null ? 0 : icon!.hashCode);
 
   @override
   String toString() => 'IntegrationNotionResponseDataWorkspace[id=$id, name=$name, icon=$icon]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) {
-      json[r'id'] = id;
+    if (this.id != null) {
+      json[r'id'] = this.id;
+    } else {
+      json[r'id'] = null;
     }
-    if (name != null) {
-      json[r'name'] = name;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (icon != null) {
-      json[r'icon'] = icon;
+    if (this.icon != null) {
+      json[r'icon'] = this.icon;
+    } else {
+      json[r'icon'] = null;
     }
     return json;
   }
@@ -57,9 +63,17 @@ class IntegrationNotionResponseDataWorkspace {
   /// Returns a new [IntegrationNotionResponseDataWorkspace] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static IntegrationNotionResponseDataWorkspace fromJson(dynamic value) {
+  static IntegrationNotionResponseDataWorkspace? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return IntegrationNotionResponseDataWorkspace(
         id: mapValueOfType<String>(json, r'id'),
         name: mapValueOfType<String>(json, r'name'),
@@ -69,36 +83,48 @@ class IntegrationNotionResponseDataWorkspace {
     return null;
   }
 
-  static List<IntegrationNotionResponseDataWorkspace> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(IntegrationNotionResponseDataWorkspace.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <IntegrationNotionResponseDataWorkspace>[];
+  static List<IntegrationNotionResponseDataWorkspace> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <IntegrationNotionResponseDataWorkspace>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = IntegrationNotionResponseDataWorkspace.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, IntegrationNotionResponseDataWorkspace> mapFromJson(dynamic json) {
     final map = <String, IntegrationNotionResponseDataWorkspace>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = IntegrationNotionResponseDataWorkspace.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = IntegrationNotionResponseDataWorkspace.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of IntegrationNotionResponseDataWorkspace-objects as value to a dart map
-  static Map<String, List<IntegrationNotionResponseDataWorkspace>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<IntegrationNotionResponseDataWorkspace>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<IntegrationNotionResponseDataWorkspace>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = IntegrationNotionResponseDataWorkspace.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = IntegrationNotionResponseDataWorkspace.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

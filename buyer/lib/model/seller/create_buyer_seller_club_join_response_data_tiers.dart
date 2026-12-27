@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateBuyerSellerClubJoinResponseDataTiers {
   /// Returns a new [CreateBuyerSellerClubJoinResponseDataTiers] instance.
   CreateBuyerSellerClubJoinResponseDataTiers({
-    @required this.name,
-    @required this.minSpendCents,
-    @required this.discountBps,
+    required this.name,
+    required this.minSpendCents,
+    required this.discountBps,
     this.perks,
   });
 
@@ -25,33 +25,35 @@ class CreateBuyerSellerClubJoinResponseDataTiers {
 
   num discountBps;
 
-  String perks;
+  String? perks;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerSellerClubJoinResponseDataTiers &&
-     other.name == name &&
-     other.minSpendCents == minSpendCents &&
-     other.discountBps == discountBps &&
-     other.perks == perks;
+    other.name == name &&
+    other.minSpendCents == minSpendCents &&
+    other.discountBps == discountBps &&
+    other.perks == perks;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (minSpendCents == null ? 0 : minSpendCents.hashCode) +
-    (discountBps == null ? 0 : discountBps.hashCode) +
-    (perks == null ? 0 : perks.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name.hashCode) +
+    (minSpendCents.hashCode) +
+    (discountBps.hashCode) +
+    (perks == null ? 0 : perks!.hashCode);
 
   @override
   String toString() => 'CreateBuyerSellerClubJoinResponseDataTiers[name=$name, minSpendCents=$minSpendCents, discountBps=$discountBps, perks=$perks]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'name'] = name;
-      json[r'minSpendCents'] = minSpendCents;
-      json[r'discountBps'] = discountBps;
-    if (perks != null) {
-      json[r'perks'] = perks;
+      json[r'name'] = this.name;
+      json[r'minSpendCents'] = this.minSpendCents;
+      json[r'discountBps'] = this.discountBps;
+    if (this.perks != null) {
+      json[r'perks'] = this.perks;
+    } else {
+      json[r'perks'] = null;
     }
     return json;
   }
@@ -59,53 +61,78 @@ class CreateBuyerSellerClubJoinResponseDataTiers {
   /// Returns a new [CreateBuyerSellerClubJoinResponseDataTiers] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerSellerClubJoinResponseDataTiers fromJson(dynamic value) {
+  static CreateBuyerSellerClubJoinResponseDataTiers? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'name'), 'Required key "CreateBuyerSellerClubJoinResponseDataTiers[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreateBuyerSellerClubJoinResponseDataTiers[name]" has a null value in JSON.');
+        assert(json.containsKey(r'minSpendCents'), 'Required key "CreateBuyerSellerClubJoinResponseDataTiers[minSpendCents]" is missing from JSON.');
+        assert(json[r'minSpendCents'] != null, 'Required key "CreateBuyerSellerClubJoinResponseDataTiers[minSpendCents]" has a null value in JSON.');
+        assert(json.containsKey(r'discountBps'), 'Required key "CreateBuyerSellerClubJoinResponseDataTiers[discountBps]" is missing from JSON.');
+        assert(json[r'discountBps'] != null, 'Required key "CreateBuyerSellerClubJoinResponseDataTiers[discountBps]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateBuyerSellerClubJoinResponseDataTiers(
-        name: mapValueOfType<String>(json, r'name'),
-        minSpendCents: json[r'minSpendCents'] == null
-          ? null
-          : num.parse(json[r'minSpendCents'].toString()),
-        discountBps: json[r'discountBps'] == null
-          ? null
-          : num.parse(json[r'discountBps'].toString()),
+        name: mapValueOfType<String>(json, r'name')!,
+        minSpendCents: num.parse('${json[r'minSpendCents']}'),
+        discountBps: num.parse('${json[r'discountBps']}'),
         perks: mapValueOfType<String>(json, r'perks'),
       );
     }
     return null;
   }
 
-  static List<CreateBuyerSellerClubJoinResponseDataTiers> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerSellerClubJoinResponseDataTiers.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerSellerClubJoinResponseDataTiers>[];
+  static List<CreateBuyerSellerClubJoinResponseDataTiers> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerSellerClubJoinResponseDataTiers>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerSellerClubJoinResponseDataTiers.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerSellerClubJoinResponseDataTiers> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerSellerClubJoinResponseDataTiers>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerSellerClubJoinResponseDataTiers.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerSellerClubJoinResponseDataTiers.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerSellerClubJoinResponseDataTiers-objects as value to a dart map
-  static Map<String, List<CreateBuyerSellerClubJoinResponseDataTiers>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerSellerClubJoinResponseDataTiers>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerSellerClubJoinResponseDataTiers>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerSellerClubJoinResponseDataTiers.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerSellerClubJoinResponseDataTiers.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'name',
+    'minSpendCents',
+    'discountBps',
+  };
 }
 

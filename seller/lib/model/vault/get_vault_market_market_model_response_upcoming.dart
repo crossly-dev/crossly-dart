@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetVaultMarketMarketModelResponseUpcoming {
   /// Returns a new [GetVaultMarketMarketModelResponseUpcoming] instance.
   GetVaultMarketMarketModelResponseUpcoming({
-    @required this.id,
-    @required this.kind,
-    @required this.opensAt,
-    @required this.closesAt,
-    @required this.closeJitterSeconds,
+    required this.id,
+    required this.kind,
+    required this.opensAt,
+    required this.closesAt,
+    required this.closeJitterSeconds,
     this.indicativeCents,
     this.indicativeVolume,
     this.imbalanceSide,
@@ -36,67 +36,77 @@ class GetVaultMarketMarketModelResponseUpcoming {
 
   num closeJitterSeconds;
 
-  num indicativeCents;
+  num? indicativeCents;
 
-  num indicativeVolume;
+  num? indicativeVolume;
 
-  GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum imbalanceSide;
+  GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum? imbalanceSide;
 
-  String indicativeAt;
+  String? indicativeAt;
 
-  GetVaultMarketMarketModelResponseCallBand band;
+  GetVaultMarketMarketModelResponseCallBand? band;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketMarketModelResponseUpcoming &&
-     other.id == id &&
-     other.kind == kind &&
-     other.opensAt == opensAt &&
-     other.closesAt == closesAt &&
-     other.closeJitterSeconds == closeJitterSeconds &&
-     other.indicativeCents == indicativeCents &&
-     other.indicativeVolume == indicativeVolume &&
-     other.imbalanceSide == imbalanceSide &&
-     other.indicativeAt == indicativeAt &&
-     other.band == band;
+    other.id == id &&
+    other.kind == kind &&
+    other.opensAt == opensAt &&
+    other.closesAt == closesAt &&
+    other.closeJitterSeconds == closeJitterSeconds &&
+    other.indicativeCents == indicativeCents &&
+    other.indicativeVolume == indicativeVolume &&
+    other.imbalanceSide == imbalanceSide &&
+    other.indicativeAt == indicativeAt &&
+    other.band == band;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (opensAt == null ? 0 : opensAt.hashCode) +
-    (closesAt == null ? 0 : closesAt.hashCode) +
-    (closeJitterSeconds == null ? 0 : closeJitterSeconds.hashCode) +
-    (indicativeCents == null ? 0 : indicativeCents.hashCode) +
-    (indicativeVolume == null ? 0 : indicativeVolume.hashCode) +
-    (imbalanceSide == null ? 0 : imbalanceSide.hashCode) +
-    (indicativeAt == null ? 0 : indicativeAt.hashCode) +
-    (band == null ? 0 : band.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (kind.hashCode) +
+    (opensAt.hashCode) +
+    (closesAt.hashCode) +
+    (closeJitterSeconds.hashCode) +
+    (indicativeCents == null ? 0 : indicativeCents!.hashCode) +
+    (indicativeVolume == null ? 0 : indicativeVolume!.hashCode) +
+    (imbalanceSide == null ? 0 : imbalanceSide!.hashCode) +
+    (indicativeAt == null ? 0 : indicativeAt!.hashCode) +
+    (band == null ? 0 : band!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketMarketModelResponseUpcoming[id=$id, kind=$kind, opensAt=$opensAt, closesAt=$closesAt, closeJitterSeconds=$closeJitterSeconds, indicativeCents=$indicativeCents, indicativeVolume=$indicativeVolume, imbalanceSide=$imbalanceSide, indicativeAt=$indicativeAt, band=$band]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'kind'] = kind;
-      json[r'opensAt'] = opensAt;
-      json[r'closesAt'] = closesAt;
-      json[r'closeJitterSeconds'] = closeJitterSeconds;
-    if (indicativeCents != null) {
-      json[r'indicativeCents'] = indicativeCents;
+      json[r'id'] = this.id;
+      json[r'kind'] = this.kind;
+      json[r'opensAt'] = this.opensAt;
+      json[r'closesAt'] = this.closesAt;
+      json[r'closeJitterSeconds'] = this.closeJitterSeconds;
+    if (this.indicativeCents != null) {
+      json[r'indicativeCents'] = this.indicativeCents;
+    } else {
+      json[r'indicativeCents'] = null;
     }
-    if (indicativeVolume != null) {
-      json[r'indicativeVolume'] = indicativeVolume;
+    if (this.indicativeVolume != null) {
+      json[r'indicativeVolume'] = this.indicativeVolume;
+    } else {
+      json[r'indicativeVolume'] = null;
     }
-    if (imbalanceSide != null) {
-      json[r'imbalanceSide'] = imbalanceSide;
+    if (this.imbalanceSide != null) {
+      json[r'imbalanceSide'] = this.imbalanceSide;
+    } else {
+      json[r'imbalanceSide'] = null;
     }
-    if (indicativeAt != null) {
-      json[r'indicativeAt'] = indicativeAt;
+    if (this.indicativeAt != null) {
+      json[r'indicativeAt'] = this.indicativeAt;
+    } else {
+      json[r'indicativeAt'] = null;
     }
-    if (band != null) {
-      json[r'band'] = band;
+    if (this.band != null) {
+      json[r'band'] = this.band;
+    } else {
+      json[r'band'] = null;
     }
     return json;
   }
@@ -104,23 +114,39 @@ class GetVaultMarketMarketModelResponseUpcoming {
   /// Returns a new [GetVaultMarketMarketModelResponseUpcoming] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketMarketModelResponseUpcoming fromJson(dynamic value) {
+  static GetVaultMarketMarketModelResponseUpcoming? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetVaultMarketMarketModelResponseUpcoming[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetVaultMarketMarketModelResponseUpcoming[id]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "GetVaultMarketMarketModelResponseUpcoming[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetVaultMarketMarketModelResponseUpcoming[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'opensAt'), 'Required key "GetVaultMarketMarketModelResponseUpcoming[opensAt]" is missing from JSON.');
+        assert(json[r'opensAt'] != null, 'Required key "GetVaultMarketMarketModelResponseUpcoming[opensAt]" has a null value in JSON.');
+        assert(json.containsKey(r'closesAt'), 'Required key "GetVaultMarketMarketModelResponseUpcoming[closesAt]" is missing from JSON.');
+        assert(json[r'closesAt'] != null, 'Required key "GetVaultMarketMarketModelResponseUpcoming[closesAt]" has a null value in JSON.');
+        assert(json.containsKey(r'closeJitterSeconds'), 'Required key "GetVaultMarketMarketModelResponseUpcoming[closeJitterSeconds]" is missing from JSON.');
+        assert(json[r'closeJitterSeconds'] != null, 'Required key "GetVaultMarketMarketModelResponseUpcoming[closeJitterSeconds]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketMarketModelResponseUpcoming(
-        id: mapValueOfType<String>(json, r'id'),
-        kind: GetVaultMarketMarketModelResponseUpcomingKindEnum.fromJson(json[r'kind']),
-        opensAt: mapValueOfType<String>(json, r'opensAt'),
-        closesAt: mapValueOfType<String>(json, r'closesAt'),
-        closeJitterSeconds: json[r'closeJitterSeconds'] == null
-          ? null
-          : num.parse(json[r'closeJitterSeconds'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        kind: GetVaultMarketMarketModelResponseUpcomingKindEnum.fromJson(json[r'kind'])!,
+        opensAt: mapValueOfType<String>(json, r'opensAt')!,
+        closesAt: mapValueOfType<String>(json, r'closesAt')!,
+        closeJitterSeconds: num.parse('${json[r'closeJitterSeconds']}'),
         indicativeCents: json[r'indicativeCents'] == null
-          ? null
-          : num.parse(json[r'indicativeCents'].toString()),
+            ? null
+            : num.parse('${json[r'indicativeCents']}'),
         indicativeVolume: json[r'indicativeVolume'] == null
-          ? null
-          : num.parse(json[r'indicativeVolume'].toString()),
+            ? null
+            : num.parse('${json[r'indicativeVolume']}'),
         imbalanceSide: GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum.fromJson(json[r'imbalanceSide']),
         indicativeAt: mapValueOfType<String>(json, r'indicativeAt'),
         band: GetVaultMarketMarketModelResponseCallBand.fromJson(json[r'band']),
@@ -129,76 +155,96 @@ class GetVaultMarketMarketModelResponseUpcoming {
     return null;
   }
 
-  static List<GetVaultMarketMarketModelResponseUpcoming> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketMarketModelResponseUpcoming.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketMarketModelResponseUpcoming>[];
+  static List<GetVaultMarketMarketModelResponseUpcoming> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketMarketModelResponseUpcoming>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketMarketModelResponseUpcoming.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketMarketModelResponseUpcoming> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketMarketModelResponseUpcoming>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketMarketModelResponseUpcoming.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketMarketModelResponseUpcoming.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketMarketModelResponseUpcoming-objects as value to a dart map
-  static Map<String, List<GetVaultMarketMarketModelResponseUpcoming>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketMarketModelResponseUpcoming>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketMarketModelResponseUpcoming>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketMarketModelResponseUpcoming.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketMarketModelResponseUpcoming.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'kind',
+    'opensAt',
+    'closesAt',
+    'closeJitterSeconds',
+  };
 }
 
 
-class GetVaultMarketMarketModelResponseUpcomingKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketMarketModelResponseUpcomingKindEnum._(this.value);
+enum GetVaultMarketMarketModelResponseUpcomingKindEnum {
+  daily._(r'daily'),
+  open._(r'open'),
+  buyIn._(r'buy_in'),
+  sellOff._(r'sell_off'),
+  reopen._(r'reopen'),
+  periodic._(r'periodic'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketMarketModelResponseUpcomingKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const daily = GetVaultMarketMarketModelResponseUpcomingKindEnum._(r'daily');
-  static const open = GetVaultMarketMarketModelResponseUpcomingKindEnum._(r'open');
-  static const buyIn = GetVaultMarketMarketModelResponseUpcomingKindEnum._(r'buy_in');
-  static const sellOff = GetVaultMarketMarketModelResponseUpcomingKindEnum._(r'sell_off');
-  static const reopen = GetVaultMarketMarketModelResponseUpcomingKindEnum._(r'reopen');
-  static const periodic = GetVaultMarketMarketModelResponseUpcomingKindEnum._(r'periodic');
+  /// Returns the instance of [GetVaultMarketMarketModelResponseUpcomingKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketMarketModelResponseUpcomingKindEnum? fromJson(dynamic value) => GetVaultMarketMarketModelResponseUpcomingKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketMarketModelResponseUpcomingKindEnum].
-  static const values = <GetVaultMarketMarketModelResponseUpcomingKindEnum>[
-    daily,
-    open,
-    buyIn,
-    sellOff,
-    reopen,
-    periodic,
-  ];
-
-  static GetVaultMarketMarketModelResponseUpcomingKindEnum fromJson(dynamic value) =>
-    GetVaultMarketMarketModelResponseUpcomingKindEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketMarketModelResponseUpcomingKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketMarketModelResponseUpcomingKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketMarketModelResponseUpcomingKindEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketMarketModelResponseUpcomingKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketMarketModelResponseUpcomingKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketMarketModelResponseUpcomingKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketMarketModelResponseUpcomingKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketMarketModelResponseUpcomingKindEnum] to String,
@@ -208,9 +254,10 @@ class GetVaultMarketMarketModelResponseUpcomingKindEnumTypeTransformer {
 
   const GetVaultMarketMarketModelResponseUpcomingKindEnumTypeTransformer._();
 
-  String encode(GetVaultMarketMarketModelResponseUpcomingKindEnum data) => data.value;
+  String encode(GetVaultMarketMarketModelResponseUpcomingKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketMarketModelResponseUpcomingKindEnum.
+  /// Returns the instance of [GetVaultMarketMarketModelResponseUpcomingKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -218,9 +265,12 @@ class GetVaultMarketMarketModelResponseUpcomingKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketMarketModelResponseUpcomingKindEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketMarketModelResponseUpcomingKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketMarketModelResponseUpcomingKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'daily': return GetVaultMarketMarketModelResponseUpcomingKindEnum.daily;
         case r'open': return GetVaultMarketMarketModelResponseUpcomingKindEnum.open;
         case r'buy_in': return GetVaultMarketMarketModelResponseUpcomingKindEnum.buyIn;
@@ -228,7 +278,7 @@ class GetVaultMarketMarketModelResponseUpcomingKindEnumTypeTransformer {
         case r'reopen': return GetVaultMarketMarketModelResponseUpcomingKindEnum.reopen;
         case r'periodic': return GetVaultMarketMarketModelResponseUpcomingKindEnum.periodic;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -236,40 +286,47 @@ class GetVaultMarketMarketModelResponseUpcomingKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketMarketModelResponseUpcomingKindEnumTypeTransformer] instance.
-  static GetVaultMarketMarketModelResponseUpcomingKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketMarketModelResponseUpcomingKindEnumTypeTransformer? _instance;
 }
 
 
 
-class GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum._(this.value);
+enum GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum {
+  buy._(r'buy'),
+  sell._(r'sell'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const buy = GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum._(r'buy');
-  static const sell = GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum._(r'sell');
+  /// Returns the instance of [GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum? fromJson(dynamic value) => GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum].
-  static const values = <GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum>[
-    buy,
-    sell,
-  ];
-
-  static GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum fromJson(dynamic value) =>
-    GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum] to String,
@@ -279,9 +336,10 @@ class GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnumTypeTransformer 
 
   const GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnumTypeTransformer._();
 
-  String encode(GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum data) => data.value;
+  String encode(GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum.
+  /// Returns the instance of [GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -289,13 +347,16 @@ class GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnumTypeTransformer 
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'buy': return GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum.buy;
         case r'sell': return GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnum.sell;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -303,8 +364,8 @@ class GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnumTypeTransformer 
     return null;
   }
 
-  /// Singleton [GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnumTypeTransformer] instance.
-  static GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketMarketModelResponseUpcomingImbalanceSideEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -18,90 +18,106 @@ class GetVaultMarketDcmOptionsInputResponseVol {
     this.annualisedVolBps,
     this.desmoothedVolBps,
     this.desmoothingPhi,
-    @required this.n,
-    @required this.insufficient,
+    required this.n,
+    required this.insufficient,
     this.reason,
     this.firstWeek,
     this.lastWeek,
   });
 
-  num volBps;
+  num? volBps;
 
-  GetVaultMarketDcmOptionsInputResponseVolBasisEnum basis;
+  GetVaultMarketDcmOptionsInputResponseVolBasisEnum? basis;
 
-  num annualisedVolBps;
+  num? annualisedVolBps;
 
-  num desmoothedVolBps;
+  num? desmoothedVolBps;
 
-  num desmoothingPhi;
+  num? desmoothingPhi;
 
   num n;
 
   bool insufficient;
 
-  String reason;
+  String? reason;
 
-  String firstWeek;
+  String? firstWeek;
 
-  String lastWeek;
+  String? lastWeek;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketDcmOptionsInputResponseVol &&
-     other.volBps == volBps &&
-     other.basis == basis &&
-     other.annualisedVolBps == annualisedVolBps &&
-     other.desmoothedVolBps == desmoothedVolBps &&
-     other.desmoothingPhi == desmoothingPhi &&
-     other.n == n &&
-     other.insufficient == insufficient &&
-     other.reason == reason &&
-     other.firstWeek == firstWeek &&
-     other.lastWeek == lastWeek;
+    other.volBps == volBps &&
+    other.basis == basis &&
+    other.annualisedVolBps == annualisedVolBps &&
+    other.desmoothedVolBps == desmoothedVolBps &&
+    other.desmoothingPhi == desmoothingPhi &&
+    other.n == n &&
+    other.insufficient == insufficient &&
+    other.reason == reason &&
+    other.firstWeek == firstWeek &&
+    other.lastWeek == lastWeek;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (volBps == null ? 0 : volBps.hashCode) +
-    (basis == null ? 0 : basis.hashCode) +
-    (annualisedVolBps == null ? 0 : annualisedVolBps.hashCode) +
-    (desmoothedVolBps == null ? 0 : desmoothedVolBps.hashCode) +
-    (desmoothingPhi == null ? 0 : desmoothingPhi.hashCode) +
-    (n == null ? 0 : n.hashCode) +
-    (insufficient == null ? 0 : insufficient.hashCode) +
-    (reason == null ? 0 : reason.hashCode) +
-    (firstWeek == null ? 0 : firstWeek.hashCode) +
-    (lastWeek == null ? 0 : lastWeek.hashCode);
+    // ignore: unnecessary_parenthesis
+    (volBps == null ? 0 : volBps!.hashCode) +
+    (basis == null ? 0 : basis!.hashCode) +
+    (annualisedVolBps == null ? 0 : annualisedVolBps!.hashCode) +
+    (desmoothedVolBps == null ? 0 : desmoothedVolBps!.hashCode) +
+    (desmoothingPhi == null ? 0 : desmoothingPhi!.hashCode) +
+    (n.hashCode) +
+    (insufficient.hashCode) +
+    (reason == null ? 0 : reason!.hashCode) +
+    (firstWeek == null ? 0 : firstWeek!.hashCode) +
+    (lastWeek == null ? 0 : lastWeek!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketDcmOptionsInputResponseVol[volBps=$volBps, basis=$basis, annualisedVolBps=$annualisedVolBps, desmoothedVolBps=$desmoothedVolBps, desmoothingPhi=$desmoothingPhi, n=$n, insufficient=$insufficient, reason=$reason, firstWeek=$firstWeek, lastWeek=$lastWeek]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (volBps != null) {
-      json[r'volBps'] = volBps;
+    if (this.volBps != null) {
+      json[r'volBps'] = this.volBps;
+    } else {
+      json[r'volBps'] = null;
     }
-    if (basis != null) {
-      json[r'basis'] = basis;
+    if (this.basis != null) {
+      json[r'basis'] = this.basis;
+    } else {
+      json[r'basis'] = null;
     }
-    if (annualisedVolBps != null) {
-      json[r'annualisedVolBps'] = annualisedVolBps;
+    if (this.annualisedVolBps != null) {
+      json[r'annualisedVolBps'] = this.annualisedVolBps;
+    } else {
+      json[r'annualisedVolBps'] = null;
     }
-    if (desmoothedVolBps != null) {
-      json[r'desmoothedVolBps'] = desmoothedVolBps;
+    if (this.desmoothedVolBps != null) {
+      json[r'desmoothedVolBps'] = this.desmoothedVolBps;
+    } else {
+      json[r'desmoothedVolBps'] = null;
     }
-    if (desmoothingPhi != null) {
-      json[r'desmoothingPhi'] = desmoothingPhi;
+    if (this.desmoothingPhi != null) {
+      json[r'desmoothingPhi'] = this.desmoothingPhi;
+    } else {
+      json[r'desmoothingPhi'] = null;
     }
-      json[r'n'] = n;
-      json[r'insufficient'] = insufficient;
-    if (reason != null) {
-      json[r'reason'] = reason;
+      json[r'n'] = this.n;
+      json[r'insufficient'] = this.insufficient;
+    if (this.reason != null) {
+      json[r'reason'] = this.reason;
+    } else {
+      json[r'reason'] = null;
     }
-    if (firstWeek != null) {
-      json[r'firstWeek'] = firstWeek;
+    if (this.firstWeek != null) {
+      json[r'firstWeek'] = this.firstWeek;
+    } else {
+      json[r'firstWeek'] = null;
     }
-    if (lastWeek != null) {
-      json[r'lastWeek'] = lastWeek;
+    if (this.lastWeek != null) {
+      json[r'lastWeek'] = this.lastWeek;
+    } else {
+      json[r'lastWeek'] = null;
     }
     return json;
   }
@@ -109,27 +125,37 @@ class GetVaultMarketDcmOptionsInputResponseVol {
   /// Returns a new [GetVaultMarketDcmOptionsInputResponseVol] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketDcmOptionsInputResponseVol fromJson(dynamic value) {
+  static GetVaultMarketDcmOptionsInputResponseVol? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'n'), 'Required key "GetVaultMarketDcmOptionsInputResponseVol[n]" is missing from JSON.');
+        assert(json[r'n'] != null, 'Required key "GetVaultMarketDcmOptionsInputResponseVol[n]" has a null value in JSON.');
+        assert(json.containsKey(r'insufficient'), 'Required key "GetVaultMarketDcmOptionsInputResponseVol[insufficient]" is missing from JSON.');
+        assert(json[r'insufficient'] != null, 'Required key "GetVaultMarketDcmOptionsInputResponseVol[insufficient]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketDcmOptionsInputResponseVol(
         volBps: json[r'volBps'] == null
-          ? null
-          : num.parse(json[r'volBps'].toString()),
+            ? null
+            : num.parse('${json[r'volBps']}'),
         basis: GetVaultMarketDcmOptionsInputResponseVolBasisEnum.fromJson(json[r'basis']),
         annualisedVolBps: json[r'annualisedVolBps'] == null
-          ? null
-          : num.parse(json[r'annualisedVolBps'].toString()),
+            ? null
+            : num.parse('${json[r'annualisedVolBps']}'),
         desmoothedVolBps: json[r'desmoothedVolBps'] == null
-          ? null
-          : num.parse(json[r'desmoothedVolBps'].toString()),
+            ? null
+            : num.parse('${json[r'desmoothedVolBps']}'),
         desmoothingPhi: json[r'desmoothingPhi'] == null
-          ? null
-          : num.parse(json[r'desmoothingPhi'].toString()),
-        n: json[r'n'] == null
-          ? null
-          : num.parse(json[r'n'].toString()),
-        insufficient: mapValueOfType<bool>(json, r'insufficient'),
+            ? null
+            : num.parse('${json[r'desmoothingPhi']}'),
+        n: num.parse('${json[r'n']}'),
+        insufficient: mapValueOfType<bool>(json, r'insufficient')!,
         reason: mapValueOfType<String>(json, r'reason'),
         firstWeek: mapValueOfType<String>(json, r'firstWeek'),
         lastWeek: mapValueOfType<String>(json, r'lastWeek'),
@@ -138,68 +164,89 @@ class GetVaultMarketDcmOptionsInputResponseVol {
     return null;
   }
 
-  static List<GetVaultMarketDcmOptionsInputResponseVol> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketDcmOptionsInputResponseVol.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketDcmOptionsInputResponseVol>[];
+  static List<GetVaultMarketDcmOptionsInputResponseVol> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketDcmOptionsInputResponseVol>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketDcmOptionsInputResponseVol.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketDcmOptionsInputResponseVol> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketDcmOptionsInputResponseVol>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketDcmOptionsInputResponseVol.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketDcmOptionsInputResponseVol.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketDcmOptionsInputResponseVol-objects as value to a dart map
-  static Map<String, List<GetVaultMarketDcmOptionsInputResponseVol>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketDcmOptionsInputResponseVol>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketDcmOptionsInputResponseVol>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketDcmOptionsInputResponseVol.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketDcmOptionsInputResponseVol.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'n',
+    'insufficient',
+  };
 }
 
 
-class GetVaultMarketDcmOptionsInputResponseVolBasisEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketDcmOptionsInputResponseVolBasisEnum._(this.value);
+enum GetVaultMarketDcmOptionsInputResponseVolBasisEnum {
+  raw._(r'raw'),
+  desmoothed._(r'desmoothed'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketDcmOptionsInputResponseVolBasisEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const raw = GetVaultMarketDcmOptionsInputResponseVolBasisEnum._(r'raw');
-  static const desmoothed = GetVaultMarketDcmOptionsInputResponseVolBasisEnum._(r'desmoothed');
+  /// Returns the instance of [GetVaultMarketDcmOptionsInputResponseVolBasisEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketDcmOptionsInputResponseVolBasisEnum? fromJson(dynamic value) => GetVaultMarketDcmOptionsInputResponseVolBasisEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketDcmOptionsInputResponseVolBasisEnum].
-  static const values = <GetVaultMarketDcmOptionsInputResponseVolBasisEnum>[
-    raw,
-    desmoothed,
-  ];
-
-  static GetVaultMarketDcmOptionsInputResponseVolBasisEnum fromJson(dynamic value) =>
-    GetVaultMarketDcmOptionsInputResponseVolBasisEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketDcmOptionsInputResponseVolBasisEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketDcmOptionsInputResponseVolBasisEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketDcmOptionsInputResponseVolBasisEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketDcmOptionsInputResponseVolBasisEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketDcmOptionsInputResponseVolBasisEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketDcmOptionsInputResponseVolBasisEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketDcmOptionsInputResponseVolBasisEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketDcmOptionsInputResponseVolBasisEnum] to String,
@@ -209,9 +256,10 @@ class GetVaultMarketDcmOptionsInputResponseVolBasisEnumTypeTransformer {
 
   const GetVaultMarketDcmOptionsInputResponseVolBasisEnumTypeTransformer._();
 
-  String encode(GetVaultMarketDcmOptionsInputResponseVolBasisEnum data) => data.value;
+  String encode(GetVaultMarketDcmOptionsInputResponseVolBasisEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketDcmOptionsInputResponseVolBasisEnum.
+  /// Returns the instance of [GetVaultMarketDcmOptionsInputResponseVolBasisEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -219,13 +267,16 @@ class GetVaultMarketDcmOptionsInputResponseVolBasisEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketDcmOptionsInputResponseVolBasisEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketDcmOptionsInputResponseVolBasisEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketDcmOptionsInputResponseVolBasisEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'raw': return GetVaultMarketDcmOptionsInputResponseVolBasisEnum.raw;
         case r'desmoothed': return GetVaultMarketDcmOptionsInputResponseVolBasisEnum.desmoothed;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -233,8 +284,8 @@ class GetVaultMarketDcmOptionsInputResponseVolBasisEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketDcmOptionsInputResponseVolBasisEnumTypeTransformer] instance.
-  static GetVaultMarketDcmOptionsInputResponseVolBasisEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketDcmOptionsInputResponseVolBasisEnumTypeTransformer? _instance;
 }
 
 

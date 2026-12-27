@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,21 +13,21 @@ part of openapi.api;
 class GetCbxMeResponseData {
   /// Returns a new [GetCbxMeResponseData] instance.
   GetCbxMeResponseData({
-    @required this.merchantId,
+    required this.merchantId,
     this.slug,
     this.name,
     this.status,
     this.scopes = const [],
-    @required this.terms,
+    required this.terms,
   });
 
   String merchantId;
 
-  String slug;
+  String? slug;
 
-  String name;
+  String? name;
 
-  String status;
+  String? status;
 
   List<GetCbxMeResponseDataScopesItem> scopes;
 
@@ -35,91 +35,126 @@ class GetCbxMeResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCbxMeResponseData &&
-     other.merchantId == merchantId &&
-     other.slug == slug &&
-     other.name == name &&
-     other.status == status &&
-     other.scopes == scopes &&
-     other.terms == terms;
+    other.merchantId == merchantId &&
+    other.slug == slug &&
+    other.name == name &&
+    other.status == status &&
+    _deepEquality.equals(other.scopes, scopes) &&
+    other.terms == terms;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (merchantId == null ? 0 : merchantId.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (scopes == null ? 0 : scopes.hashCode) +
-    (terms == null ? 0 : terms.hashCode);
+    // ignore: unnecessary_parenthesis
+    (merchantId.hashCode) +
+    (slug == null ? 0 : slug!.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (status == null ? 0 : status!.hashCode) +
+    (scopes.hashCode) +
+    (terms.hashCode);
 
   @override
   String toString() => 'GetCbxMeResponseData[merchantId=$merchantId, slug=$slug, name=$name, status=$status, scopes=$scopes, terms=$terms]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'merchantId'] = merchantId;
-    if (slug != null) {
-      json[r'slug'] = slug;
+      json[r'merchantId'] = this.merchantId;
+    if (this.slug != null) {
+      json[r'slug'] = this.slug;
+    } else {
+      json[r'slug'] = null;
     }
-    if (name != null) {
-      json[r'name'] = name;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (status != null) {
-      json[r'status'] = status;
+    if (this.status != null) {
+      json[r'status'] = this.status;
+    } else {
+      json[r'status'] = null;
     }
-      json[r'scopes'] = scopes;
-      json[r'terms'] = terms;
+      json[r'scopes'] = this.scopes;
+      json[r'terms'] = this.terms;
     return json;
   }
 
   /// Returns a new [GetCbxMeResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetCbxMeResponseData fromJson(dynamic value) {
+  static GetCbxMeResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'merchantId'), 'Required key "GetCbxMeResponseData[merchantId]" is missing from JSON.');
+        assert(json[r'merchantId'] != null, 'Required key "GetCbxMeResponseData[merchantId]" has a null value in JSON.');
+        assert(json.containsKey(r'scopes'), 'Required key "GetCbxMeResponseData[scopes]" is missing from JSON.');
+        assert(json[r'scopes'] != null, 'Required key "GetCbxMeResponseData[scopes]" has a null value in JSON.');
+        assert(json.containsKey(r'terms'), 'Required key "GetCbxMeResponseData[terms]" is missing from JSON.');
+        assert(json[r'terms'] != null, 'Required key "GetCbxMeResponseData[terms]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetCbxMeResponseData(
-        merchantId: mapValueOfType<String>(json, r'merchantId'),
+        merchantId: mapValueOfType<String>(json, r'merchantId')!,
         slug: mapValueOfType<String>(json, r'slug'),
         name: mapValueOfType<String>(json, r'name'),
         status: mapValueOfType<String>(json, r'status'),
         scopes: GetCbxMeResponseDataScopesItem.listFromJson(json[r'scopes']),
-        terms: GetCbxMeResponseDataTerms.fromJson(json[r'terms']),
+        terms: GetCbxMeResponseDataTerms.fromJson(json[r'terms'])!,
       );
     }
     return null;
   }
 
-  static List<GetCbxMeResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCbxMeResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCbxMeResponseData>[];
+  static List<GetCbxMeResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCbxMeResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCbxMeResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetCbxMeResponseData> mapFromJson(dynamic json) {
     final map = <String, GetCbxMeResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetCbxMeResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetCbxMeResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetCbxMeResponseData-objects as value to a dart map
-  static Map<String, List<GetCbxMeResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetCbxMeResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetCbxMeResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetCbxMeResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetCbxMeResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'merchantId',
+    'scopes',
+    'terms',
+  };
 }
 

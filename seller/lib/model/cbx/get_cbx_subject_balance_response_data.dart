@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetCbxSubjectBalanceResponseData {
   /// Returns a new [GetCbxSubjectBalanceResponseData] instance.
   GetCbxSubjectBalanceResponseData({
-    @required this.subjectId,
-    @required this.availableBaseUnits,
-    @required this.pendingCents,
+    required this.subjectId,
+    required this.availableBaseUnits,
+    required this.pendingCents,
   });
 
   String subjectId;
@@ -26,75 +26,102 @@ class GetCbxSubjectBalanceResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCbxSubjectBalanceResponseData &&
-     other.subjectId == subjectId &&
-     other.availableBaseUnits == availableBaseUnits &&
-     other.pendingCents == pendingCents;
+    other.subjectId == subjectId &&
+    other.availableBaseUnits == availableBaseUnits &&
+    other.pendingCents == pendingCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (subjectId == null ? 0 : subjectId.hashCode) +
-    (availableBaseUnits == null ? 0 : availableBaseUnits.hashCode) +
-    (pendingCents == null ? 0 : pendingCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (subjectId.hashCode) +
+    (availableBaseUnits.hashCode) +
+    (pendingCents.hashCode);
 
   @override
   String toString() => 'GetCbxSubjectBalanceResponseData[subjectId=$subjectId, availableBaseUnits=$availableBaseUnits, pendingCents=$pendingCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'subjectId'] = subjectId;
-      json[r'availableBaseUnits'] = availableBaseUnits;
-      json[r'pendingCents'] = pendingCents;
+      json[r'subjectId'] = this.subjectId;
+      json[r'availableBaseUnits'] = this.availableBaseUnits;
+      json[r'pendingCents'] = this.pendingCents;
     return json;
   }
 
   /// Returns a new [GetCbxSubjectBalanceResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetCbxSubjectBalanceResponseData fromJson(dynamic value) {
+  static GetCbxSubjectBalanceResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'subjectId'), 'Required key "GetCbxSubjectBalanceResponseData[subjectId]" is missing from JSON.');
+        assert(json[r'subjectId'] != null, 'Required key "GetCbxSubjectBalanceResponseData[subjectId]" has a null value in JSON.');
+        assert(json.containsKey(r'availableBaseUnits'), 'Required key "GetCbxSubjectBalanceResponseData[availableBaseUnits]" is missing from JSON.');
+        assert(json[r'availableBaseUnits'] != null, 'Required key "GetCbxSubjectBalanceResponseData[availableBaseUnits]" has a null value in JSON.');
+        assert(json.containsKey(r'pendingCents'), 'Required key "GetCbxSubjectBalanceResponseData[pendingCents]" is missing from JSON.');
+        assert(json[r'pendingCents'] != null, 'Required key "GetCbxSubjectBalanceResponseData[pendingCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetCbxSubjectBalanceResponseData(
-        subjectId: mapValueOfType<String>(json, r'subjectId'),
-        availableBaseUnits: mapValueOfType<String>(json, r'availableBaseUnits'),
-        pendingCents: json[r'pendingCents'] == null
-          ? null
-          : num.parse(json[r'pendingCents'].toString()),
+        subjectId: mapValueOfType<String>(json, r'subjectId')!,
+        availableBaseUnits: mapValueOfType<String>(json, r'availableBaseUnits')!,
+        pendingCents: num.parse('${json[r'pendingCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetCbxSubjectBalanceResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCbxSubjectBalanceResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCbxSubjectBalanceResponseData>[];
+  static List<GetCbxSubjectBalanceResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCbxSubjectBalanceResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCbxSubjectBalanceResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetCbxSubjectBalanceResponseData> mapFromJson(dynamic json) {
     final map = <String, GetCbxSubjectBalanceResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetCbxSubjectBalanceResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetCbxSubjectBalanceResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetCbxSubjectBalanceResponseData-objects as value to a dart map
-  static Map<String, List<GetCbxSubjectBalanceResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetCbxSubjectBalanceResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetCbxSubjectBalanceResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetCbxSubjectBalanceResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetCbxSubjectBalanceResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'subjectId',
+    'availableBaseUnits',
+    'pendingCents',
+  };
 }
 

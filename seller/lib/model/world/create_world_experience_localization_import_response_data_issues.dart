@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class CreateWorldExperienceLocalizationImportResponseDataIssues {
   /// Returns a new [CreateWorldExperienceLocalizationImportResponseDataIssues] instance.
   CreateWorldExperienceLocalizationImportResponseDataIssues({
-    @required this.line,
+    required this.line,
     this.column,
-    @required this.message,
-    @required this.severity,
+    required this.message,
+    required this.severity,
   });
 
   num line;
 
-  String column;
+  String? column;
 
   String message;
 
@@ -29,113 +29,149 @@ class CreateWorldExperienceLocalizationImportResponseDataIssues {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldExperienceLocalizationImportResponseDataIssues &&
-     other.line == line &&
-     other.column == column &&
-     other.message == message &&
-     other.severity == severity;
+    other.line == line &&
+    other.column == column &&
+    other.message == message &&
+    other.severity == severity;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (line == null ? 0 : line.hashCode) +
-    (column == null ? 0 : column.hashCode) +
-    (message == null ? 0 : message.hashCode) +
-    (severity == null ? 0 : severity.hashCode);
+    // ignore: unnecessary_parenthesis
+    (line.hashCode) +
+    (column == null ? 0 : column!.hashCode) +
+    (message.hashCode) +
+    (severity.hashCode);
 
   @override
   String toString() => 'CreateWorldExperienceLocalizationImportResponseDataIssues[line=$line, column=$column, message=$message, severity=$severity]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'line'] = line;
-    if (column != null) {
-      json[r'column'] = column;
+      json[r'line'] = this.line;
+    if (this.column != null) {
+      json[r'column'] = this.column;
+    } else {
+      json[r'column'] = null;
     }
-      json[r'message'] = message;
-      json[r'severity'] = severity;
+      json[r'message'] = this.message;
+      json[r'severity'] = this.severity;
     return json;
   }
 
   /// Returns a new [CreateWorldExperienceLocalizationImportResponseDataIssues] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldExperienceLocalizationImportResponseDataIssues fromJson(dynamic value) {
+  static CreateWorldExperienceLocalizationImportResponseDataIssues? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'line'), 'Required key "CreateWorldExperienceLocalizationImportResponseDataIssues[line]" is missing from JSON.');
+        assert(json[r'line'] != null, 'Required key "CreateWorldExperienceLocalizationImportResponseDataIssues[line]" has a null value in JSON.');
+        assert(json.containsKey(r'message'), 'Required key "CreateWorldExperienceLocalizationImportResponseDataIssues[message]" is missing from JSON.');
+        assert(json[r'message'] != null, 'Required key "CreateWorldExperienceLocalizationImportResponseDataIssues[message]" has a null value in JSON.');
+        assert(json.containsKey(r'severity'), 'Required key "CreateWorldExperienceLocalizationImportResponseDataIssues[severity]" is missing from JSON.');
+        assert(json[r'severity'] != null, 'Required key "CreateWorldExperienceLocalizationImportResponseDataIssues[severity]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldExperienceLocalizationImportResponseDataIssues(
-        line: json[r'line'] == null
-          ? null
-          : num.parse(json[r'line'].toString()),
+        line: num.parse('${json[r'line']}'),
         column: mapValueOfType<String>(json, r'column'),
-        message: mapValueOfType<String>(json, r'message'),
-        severity: CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum.fromJson(json[r'severity']),
+        message: mapValueOfType<String>(json, r'message')!,
+        severity: CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum.fromJson(json[r'severity'])!,
       );
     }
     return null;
   }
 
-  static List<CreateWorldExperienceLocalizationImportResponseDataIssues> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceLocalizationImportResponseDataIssues.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceLocalizationImportResponseDataIssues>[];
+  static List<CreateWorldExperienceLocalizationImportResponseDataIssues> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceLocalizationImportResponseDataIssues>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceLocalizationImportResponseDataIssues.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldExperienceLocalizationImportResponseDataIssues> mapFromJson(dynamic json) {
     final map = <String, CreateWorldExperienceLocalizationImportResponseDataIssues>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldExperienceLocalizationImportResponseDataIssues.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldExperienceLocalizationImportResponseDataIssues.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldExperienceLocalizationImportResponseDataIssues-objects as value to a dart map
-  static Map<String, List<CreateWorldExperienceLocalizationImportResponseDataIssues>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldExperienceLocalizationImportResponseDataIssues>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldExperienceLocalizationImportResponseDataIssues>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldExperienceLocalizationImportResponseDataIssues.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldExperienceLocalizationImportResponseDataIssues.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'line',
+    'message',
+    'severity',
+  };
 }
 
 
-class CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum._(this.value);
+enum CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum {
+  error._(r'error'),
+  warning._(r'warning'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const warning = CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum._(r'warning');
-  static const error = CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum._(r'error');
+  /// Returns the instance of [CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum? fromJson(dynamic value) => CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum].
-  static const values = <CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum>[
-    warning,
-    error,
-  ];
-
-  static CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum fromJson(dynamic value) =>
-    CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum] to String,
@@ -145,9 +181,10 @@ class CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnumTypeT
 
   const CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnumTypeTransformer._();
 
-  String encode(CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum data) => data.value;
+  String encode(CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum.
+  /// Returns the instance of [CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -155,13 +192,16 @@ class CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnumTypeT
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'warning': return CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum.warning;
+      switch (data) {
         case r'error': return CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum.error;
+        case r'warning': return CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnum.warning;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -169,8 +209,8 @@ class CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnumTypeT
     return null;
   }
 
-  /// Singleton [CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnumTypeTransformer] instance.
-  static CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldExperienceLocalizationImportResponseDataIssuesSeverityEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateFundingRepayRequest {
   /// Returns a new [CreateFundingRepayRequest] instance.
   CreateFundingRepayRequest({
-    @required this.amountCents,
-    @required this.idempotencyKey,
+    required this.amountCents,
+    required this.idempotencyKey,
     this.source_,
   });
 
@@ -22,30 +22,32 @@ class CreateFundingRepayRequest {
 
   String idempotencyKey;
 
-  CreateFundingRepayRequestSource_Enum source_;
+  CreateFundingRepayRequestSource_Enum? source_;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateFundingRepayRequest &&
-     other.amountCents == amountCents &&
-     other.idempotencyKey == idempotencyKey &&
-     other.source_ == source_;
+    other.amountCents == amountCents &&
+    other.idempotencyKey == idempotencyKey &&
+    other.source_ == source_;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (idempotencyKey == null ? 0 : idempotencyKey.hashCode) +
-    (source_ == null ? 0 : source_.hashCode);
+    // ignore: unnecessary_parenthesis
+    (amountCents.hashCode) +
+    (idempotencyKey.hashCode) +
+    (source_ == null ? 0 : source_!.hashCode);
 
   @override
   String toString() => 'CreateFundingRepayRequest[amountCents=$amountCents, idempotencyKey=$idempotencyKey, source_=$source_]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'amountCents'] = amountCents;
-      json[r'idempotencyKey'] = idempotencyKey;
-    if (source_ != null) {
-      json[r'source'] = source_;
+      json[r'amountCents'] = this.amountCents;
+      json[r'idempotencyKey'] = this.idempotencyKey;
+    if (this.source_ != null) {
+      json[r'source'] = this.source_;
+    } else {
+      json[r'source'] = null;
     }
     return json;
   }
@@ -53,86 +55,115 @@ class CreateFundingRepayRequest {
   /// Returns a new [CreateFundingRepayRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateFundingRepayRequest fromJson(dynamic value) {
+  static CreateFundingRepayRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'amountCents'), 'Required key "CreateFundingRepayRequest[amountCents]" is missing from JSON.');
+        assert(json[r'amountCents'] != null, 'Required key "CreateFundingRepayRequest[amountCents]" has a null value in JSON.');
+        assert(json.containsKey(r'idempotencyKey'), 'Required key "CreateFundingRepayRequest[idempotencyKey]" is missing from JSON.');
+        assert(json[r'idempotencyKey'] != null, 'Required key "CreateFundingRepayRequest[idempotencyKey]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateFundingRepayRequest(
-        amountCents: json[r'amountCents'] == null
-          ? null
-          : num.parse(json[r'amountCents'].toString()),
-        idempotencyKey: mapValueOfType<String>(json, r'idempotencyKey'),
+        amountCents: num.parse('${json[r'amountCents']}'),
+        idempotencyKey: mapValueOfType<String>(json, r'idempotencyKey')!,
         source_: CreateFundingRepayRequestSource_Enum.fromJson(json[r'source']),
       );
     }
     return null;
   }
 
-  static List<CreateFundingRepayRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateFundingRepayRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateFundingRepayRequest>[];
+  static List<CreateFundingRepayRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateFundingRepayRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateFundingRepayRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateFundingRepayRequest> mapFromJson(dynamic json) {
     final map = <String, CreateFundingRepayRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateFundingRepayRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateFundingRepayRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateFundingRepayRequest-objects as value to a dart map
-  static Map<String, List<CreateFundingRepayRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateFundingRepayRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateFundingRepayRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateFundingRepayRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateFundingRepayRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'amountCents',
+    'idempotencyKey',
+  };
 }
 
 
-class CreateFundingRepayRequestSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateFundingRepayRequestSource_Enum._(this.value);
+enum CreateFundingRepayRequestSource_Enum {
+  card._(r'card'),
+  cbx._(r'cbx'),
+  balance._(r'balance'),
+  checkout._(r'checkout'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateFundingRepayRequestSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const card = CreateFundingRepayRequestSource_Enum._(r'card');
-  static const cbx = CreateFundingRepayRequestSource_Enum._(r'cbx');
-  static const balance = CreateFundingRepayRequestSource_Enum._(r'balance');
-  static const checkout = CreateFundingRepayRequestSource_Enum._(r'checkout');
+  /// Returns the instance of [CreateFundingRepayRequestSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateFundingRepayRequestSource_Enum? fromJson(dynamic value) => CreateFundingRepayRequestSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateFundingRepayRequestSource_Enum].
-  static const values = <CreateFundingRepayRequestSource_Enum>[
-    card,
-    cbx,
-    balance,
-    checkout,
-  ];
-
-  static CreateFundingRepayRequestSource_Enum fromJson(dynamic value) =>
-    CreateFundingRepayRequestSource_EnumTypeTransformer().decode(value);
-
-  static List<CreateFundingRepayRequestSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateFundingRepayRequestSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateFundingRepayRequestSource_Enum>[];
+  /// Returns a [List] containing instances of [CreateFundingRepayRequestSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateFundingRepayRequestSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateFundingRepayRequestSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateFundingRepayRequestSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateFundingRepayRequestSource_Enum] to String,
@@ -142,9 +173,10 @@ class CreateFundingRepayRequestSource_EnumTypeTransformer {
 
   const CreateFundingRepayRequestSource_EnumTypeTransformer._();
 
-  String encode(CreateFundingRepayRequestSource_Enum data) => data.value;
+  String encode(CreateFundingRepayRequestSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateFundingRepayRequestSource_Enum.
+  /// Returns the instance of [CreateFundingRepayRequestSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -152,15 +184,18 @@ class CreateFundingRepayRequestSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateFundingRepayRequestSource_Enum decode(dynamic data, {bool allowNull}) {
+  CreateFundingRepayRequestSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateFundingRepayRequestSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'card': return CreateFundingRepayRequestSource_Enum.card;
         case r'cbx': return CreateFundingRepayRequestSource_Enum.cbx;
         case r'balance': return CreateFundingRepayRequestSource_Enum.balance;
         case r'checkout': return CreateFundingRepayRequestSource_Enum.checkout;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -168,8 +203,8 @@ class CreateFundingRepayRequestSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateFundingRepayRequestSource_EnumTypeTransformer] instance.
-  static CreateFundingRepayRequestSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateFundingRepayRequestSource_EnumTypeTransformer? _instance;
 }
 
 

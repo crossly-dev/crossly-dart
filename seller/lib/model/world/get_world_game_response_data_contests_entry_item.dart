@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,36 +11,42 @@
 part of openapi.api;
 
 
-class GetWorldGameResponseDataContestsEntryItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldGameResponseDataContestsEntryItem._(this.value);
+enum GetWorldGameResponseDataContestsEntryItem {
+  free._(r'free'),
+  paid._(r'paid'),
+  sponsored._(r'sponsored'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldGameResponseDataContestsEntryItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const free = GetWorldGameResponseDataContestsEntryItem._(r'free');
-  static const paid = GetWorldGameResponseDataContestsEntryItem._(r'paid');
-  static const sponsored = GetWorldGameResponseDataContestsEntryItem._(r'sponsored');
+  /// Returns the instance of [GetWorldGameResponseDataContestsEntryItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldGameResponseDataContestsEntryItem? fromJson(dynamic value) => GetWorldGameResponseDataContestsEntryItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldGameResponseDataContestsEntryItem].
-  static const values = <GetWorldGameResponseDataContestsEntryItem>[
-    free,
-    paid,
-    sponsored,
-  ];
-
-  static GetWorldGameResponseDataContestsEntryItem fromJson(dynamic value) =>
-    GetWorldGameResponseDataContestsEntryItemTypeTransformer().decode(value);
-
-  static List<GetWorldGameResponseDataContestsEntryItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameResponseDataContestsEntryItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameResponseDataContestsEntryItem>[];
+  /// Returns a [List] containing instances of [GetWorldGameResponseDataContestsEntryItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldGameResponseDataContestsEntryItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameResponseDataContestsEntryItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameResponseDataContestsEntryItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldGameResponseDataContestsEntryItem] to String,
@@ -50,9 +56,11 @@ class GetWorldGameResponseDataContestsEntryItemTypeTransformer {
 
   const GetWorldGameResponseDataContestsEntryItemTypeTransformer._();
 
-  String encode(GetWorldGameResponseDataContestsEntryItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetWorldGameResponseDataContestsEntryItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldGameResponseDataContestsEntryItem.
+  /// Returns the instance of [GetWorldGameResponseDataContestsEntryItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -60,14 +68,17 @@ class GetWorldGameResponseDataContestsEntryItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldGameResponseDataContestsEntryItem decode(dynamic data, {bool allowNull}) {
+  GetWorldGameResponseDataContestsEntryItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldGameResponseDataContestsEntryItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'free': return GetWorldGameResponseDataContestsEntryItem.free;
         case r'paid': return GetWorldGameResponseDataContestsEntryItem.paid;
         case r'sponsored': return GetWorldGameResponseDataContestsEntryItem.sponsored;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -75,7 +86,7 @@ class GetWorldGameResponseDataContestsEntryItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldGameResponseDataContestsEntryItemTypeTransformer] instance.
-  static GetWorldGameResponseDataContestsEntryItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldGameResponseDataContestsEntryItemTypeTransformer? _instance;
 }
 

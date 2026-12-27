@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetHomeResponseGiftShelf {
   /// Returns a new [GetHomeResponseGiftShelf] instance.
   GetHomeResponseGiftShelf({
-    @required this.token,
-    @required this.kind,
+    required this.token,
+    required this.kind,
     this.items = const [],
   });
 
@@ -26,73 +26,102 @@ class GetHomeResponseGiftShelf {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetHomeResponseGiftShelf &&
-     other.token == token &&
-     other.kind == kind &&
-     other.items == items;
+    other.token == token &&
+    other.kind == kind &&
+    _deepEquality.equals(other.items, items);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (token == null ? 0 : token.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (items == null ? 0 : items.hashCode);
+    // ignore: unnecessary_parenthesis
+    (token.hashCode) +
+    (kind.hashCode) +
+    (items.hashCode);
 
   @override
   String toString() => 'GetHomeResponseGiftShelf[token=$token, kind=$kind, items=$items]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'token'] = token;
-      json[r'kind'] = kind;
-      json[r'items'] = items;
+      json[r'token'] = this.token;
+      json[r'kind'] = this.kind;
+      json[r'items'] = this.items;
     return json;
   }
 
   /// Returns a new [GetHomeResponseGiftShelf] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetHomeResponseGiftShelf fromJson(dynamic value) {
+  static GetHomeResponseGiftShelf? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'token'), 'Required key "GetHomeResponseGiftShelf[token]" is missing from JSON.');
+        assert(json[r'token'] != null, 'Required key "GetHomeResponseGiftShelf[token]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "GetHomeResponseGiftShelf[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetHomeResponseGiftShelf[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'items'), 'Required key "GetHomeResponseGiftShelf[items]" is missing from JSON.');
+        assert(json[r'items'] != null, 'Required key "GetHomeResponseGiftShelf[items]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetHomeResponseGiftShelf(
-        token: mapValueOfType<String>(json, r'token'),
-        kind: mapValueOfType<String>(json, r'kind'),
+        token: mapValueOfType<String>(json, r'token')!,
+        kind: mapValueOfType<String>(json, r'kind')!,
         items: GetHomeResponseGiftShelfItems.listFromJson(json[r'items']),
       );
     }
     return null;
   }
 
-  static List<GetHomeResponseGiftShelf> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetHomeResponseGiftShelf.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetHomeResponseGiftShelf>[];
+  static List<GetHomeResponseGiftShelf> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetHomeResponseGiftShelf>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetHomeResponseGiftShelf.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetHomeResponseGiftShelf> mapFromJson(dynamic json) {
     final map = <String, GetHomeResponseGiftShelf>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetHomeResponseGiftShelf.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetHomeResponseGiftShelf.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetHomeResponseGiftShelf-objects as value to a dart map
-  static Map<String, List<GetHomeResponseGiftShelf>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetHomeResponseGiftShelf>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetHomeResponseGiftShelf>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetHomeResponseGiftShelf.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetHomeResponseGiftShelf.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'token',
+    'kind',
+    'items',
+  };
 }
 

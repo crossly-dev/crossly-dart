@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class IntegrationNotionResponseData {
   /// Returns a new [IntegrationNotionResponseData] instance.
   IntegrationNotionResponseData({
-    @required this.configured,
-    @required this.status,
+    required this.configured,
+    required this.status,
     this.storefrontId,
     this.workspace,
     this.parentPage,
     this.databases = const [],
-    @required this.listingsEnabled,
+    required this.listingsEnabled,
     this.connectedAt,
     this.lastSyncAt,
     this.lastFullSyncAt,
@@ -35,104 +35,124 @@ class IntegrationNotionResponseData {
   IntegrationNotionResponseDataStatusEnum status;
 
   /// The store this connection syncs (null = the account's default store).
-  String storefrontId;
+  String? storefrontId;
 
-  IntegrationNotionResponseDataWorkspace workspace;
+  IntegrationNotionResponseDataWorkspace? workspace;
 
-  IntegrationNotionResponseDataParentPage parentPage;
+  IntegrationNotionResponseDataParentPage? parentPage;
 
   List<IntegrationNotionResponseDataDatabases> databases;
 
   bool listingsEnabled;
 
-  String connectedAt;
+  String? connectedAt;
 
-  String lastSyncAt;
+  String? lastSyncAt;
 
-  String lastFullSyncAt;
+  String? lastFullSyncAt;
 
-  IntegrationNotionResponseDataLastSyncModeEnum lastSyncMode;
+  IntegrationNotionResponseDataLastSyncModeEnum? lastSyncMode;
 
-  IntegrationNotionResponseDataCounts counts;
+  IntegrationNotionResponseDataCounts? counts;
 
   /// One sanitized line, never upstream text.
-  String lastError;
+  String? lastError;
 
-  String lastErrorAt;
+  String? lastErrorAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is IntegrationNotionResponseData &&
-     other.configured == configured &&
-     other.status == status &&
-     other.storefrontId == storefrontId &&
-     other.workspace == workspace &&
-     other.parentPage == parentPage &&
-     other.databases == databases &&
-     other.listingsEnabled == listingsEnabled &&
-     other.connectedAt == connectedAt &&
-     other.lastSyncAt == lastSyncAt &&
-     other.lastFullSyncAt == lastFullSyncAt &&
-     other.lastSyncMode == lastSyncMode &&
-     other.counts == counts &&
-     other.lastError == lastError &&
-     other.lastErrorAt == lastErrorAt;
+    other.configured == configured &&
+    other.status == status &&
+    other.storefrontId == storefrontId &&
+    other.workspace == workspace &&
+    other.parentPage == parentPage &&
+    _deepEquality.equals(other.databases, databases) &&
+    other.listingsEnabled == listingsEnabled &&
+    other.connectedAt == connectedAt &&
+    other.lastSyncAt == lastSyncAt &&
+    other.lastFullSyncAt == lastFullSyncAt &&
+    other.lastSyncMode == lastSyncMode &&
+    other.counts == counts &&
+    other.lastError == lastError &&
+    other.lastErrorAt == lastErrorAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (configured == null ? 0 : configured.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (workspace == null ? 0 : workspace.hashCode) +
-    (parentPage == null ? 0 : parentPage.hashCode) +
-    (databases == null ? 0 : databases.hashCode) +
-    (listingsEnabled == null ? 0 : listingsEnabled.hashCode) +
-    (connectedAt == null ? 0 : connectedAt.hashCode) +
-    (lastSyncAt == null ? 0 : lastSyncAt.hashCode) +
-    (lastFullSyncAt == null ? 0 : lastFullSyncAt.hashCode) +
-    (lastSyncMode == null ? 0 : lastSyncMode.hashCode) +
-    (counts == null ? 0 : counts.hashCode) +
-    (lastError == null ? 0 : lastError.hashCode) +
-    (lastErrorAt == null ? 0 : lastErrorAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (configured.hashCode) +
+    (status.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (workspace == null ? 0 : workspace!.hashCode) +
+    (parentPage == null ? 0 : parentPage!.hashCode) +
+    (databases.hashCode) +
+    (listingsEnabled.hashCode) +
+    (connectedAt == null ? 0 : connectedAt!.hashCode) +
+    (lastSyncAt == null ? 0 : lastSyncAt!.hashCode) +
+    (lastFullSyncAt == null ? 0 : lastFullSyncAt!.hashCode) +
+    (lastSyncMode == null ? 0 : lastSyncMode!.hashCode) +
+    (counts == null ? 0 : counts!.hashCode) +
+    (lastError == null ? 0 : lastError!.hashCode) +
+    (lastErrorAt == null ? 0 : lastErrorAt!.hashCode);
 
   @override
   String toString() => 'IntegrationNotionResponseData[configured=$configured, status=$status, storefrontId=$storefrontId, workspace=$workspace, parentPage=$parentPage, databases=$databases, listingsEnabled=$listingsEnabled, connectedAt=$connectedAt, lastSyncAt=$lastSyncAt, lastFullSyncAt=$lastFullSyncAt, lastSyncMode=$lastSyncMode, counts=$counts, lastError=$lastError, lastErrorAt=$lastErrorAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'configured'] = configured;
-      json[r'status'] = status;
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+      json[r'configured'] = this.configured;
+      json[r'status'] = this.status;
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-    if (workspace != null) {
-      json[r'workspace'] = workspace;
+    if (this.workspace != null) {
+      json[r'workspace'] = this.workspace;
+    } else {
+      json[r'workspace'] = null;
     }
-    if (parentPage != null) {
-      json[r'parentPage'] = parentPage;
+    if (this.parentPage != null) {
+      json[r'parentPage'] = this.parentPage;
+    } else {
+      json[r'parentPage'] = null;
     }
-      json[r'databases'] = databases;
-      json[r'listingsEnabled'] = listingsEnabled;
-    if (connectedAt != null) {
-      json[r'connectedAt'] = connectedAt;
+      json[r'databases'] = this.databases;
+      json[r'listingsEnabled'] = this.listingsEnabled;
+    if (this.connectedAt != null) {
+      json[r'connectedAt'] = this.connectedAt;
+    } else {
+      json[r'connectedAt'] = null;
     }
-    if (lastSyncAt != null) {
-      json[r'lastSyncAt'] = lastSyncAt;
+    if (this.lastSyncAt != null) {
+      json[r'lastSyncAt'] = this.lastSyncAt;
+    } else {
+      json[r'lastSyncAt'] = null;
     }
-    if (lastFullSyncAt != null) {
-      json[r'lastFullSyncAt'] = lastFullSyncAt;
+    if (this.lastFullSyncAt != null) {
+      json[r'lastFullSyncAt'] = this.lastFullSyncAt;
+    } else {
+      json[r'lastFullSyncAt'] = null;
     }
-    if (lastSyncMode != null) {
-      json[r'lastSyncMode'] = lastSyncMode;
+    if (this.lastSyncMode != null) {
+      json[r'lastSyncMode'] = this.lastSyncMode;
+    } else {
+      json[r'lastSyncMode'] = null;
     }
-    if (counts != null) {
-      json[r'counts'] = counts;
+    if (this.counts != null) {
+      json[r'counts'] = this.counts;
+    } else {
+      json[r'counts'] = null;
     }
-    if (lastError != null) {
-      json[r'lastError'] = lastError;
+    if (this.lastError != null) {
+      json[r'lastError'] = this.lastError;
+    } else {
+      json[r'lastError'] = null;
     }
-    if (lastErrorAt != null) {
-      json[r'lastErrorAt'] = lastErrorAt;
+    if (this.lastErrorAt != null) {
+      json[r'lastErrorAt'] = this.lastErrorAt;
+    } else {
+      json[r'lastErrorAt'] = null;
     }
     return json;
   }
@@ -140,17 +160,33 @@ class IntegrationNotionResponseData {
   /// Returns a new [IntegrationNotionResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static IntegrationNotionResponseData fromJson(dynamic value) {
+  static IntegrationNotionResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'configured'), 'Required key "IntegrationNotionResponseData[configured]" is missing from JSON.');
+        assert(json[r'configured'] != null, 'Required key "IntegrationNotionResponseData[configured]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "IntegrationNotionResponseData[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "IntegrationNotionResponseData[status]" has a null value in JSON.');
+        assert(json.containsKey(r'databases'), 'Required key "IntegrationNotionResponseData[databases]" is missing from JSON.');
+        assert(json[r'databases'] != null, 'Required key "IntegrationNotionResponseData[databases]" has a null value in JSON.');
+        assert(json.containsKey(r'listingsEnabled'), 'Required key "IntegrationNotionResponseData[listingsEnabled]" is missing from JSON.');
+        assert(json[r'listingsEnabled'] != null, 'Required key "IntegrationNotionResponseData[listingsEnabled]" has a null value in JSON.');
+        return true;
+      }());
+
       return IntegrationNotionResponseData(
-        configured: mapValueOfType<bool>(json, r'configured'),
-        status: IntegrationNotionResponseDataStatusEnum.fromJson(json[r'status']),
+        configured: mapValueOfType<bool>(json, r'configured')!,
+        status: IntegrationNotionResponseDataStatusEnum.fromJson(json[r'status'])!,
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         workspace: IntegrationNotionResponseDataWorkspace.fromJson(json[r'workspace']),
         parentPage: IntegrationNotionResponseDataParentPage.fromJson(json[r'parentPage']),
         databases: IntegrationNotionResponseDataDatabases.listFromJson(json[r'databases']),
-        listingsEnabled: mapValueOfType<bool>(json, r'listingsEnabled'),
+        listingsEnabled: mapValueOfType<bool>(json, r'listingsEnabled')!,
         connectedAt: mapValueOfType<String>(json, r'connectedAt'),
         lastSyncAt: mapValueOfType<String>(json, r'lastSyncAt'),
         lastFullSyncAt: mapValueOfType<String>(json, r'lastFullSyncAt'),
@@ -163,72 +199,93 @@ class IntegrationNotionResponseData {
     return null;
   }
 
-  static List<IntegrationNotionResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(IntegrationNotionResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <IntegrationNotionResponseData>[];
+  static List<IntegrationNotionResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <IntegrationNotionResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = IntegrationNotionResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, IntegrationNotionResponseData> mapFromJson(dynamic json) {
     final map = <String, IntegrationNotionResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = IntegrationNotionResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = IntegrationNotionResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of IntegrationNotionResponseData-objects as value to a dart map
-  static Map<String, List<IntegrationNotionResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<IntegrationNotionResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<IntegrationNotionResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = IntegrationNotionResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = IntegrationNotionResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'configured',
+    'status',
+    'databases',
+    'listingsEnabled',
+  };
 }
 
 
-class IntegrationNotionResponseDataStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const IntegrationNotionResponseDataStatusEnum._(this.value);
+enum IntegrationNotionResponseDataStatusEnum {
+  active._(r'active'),
+  revoked._(r'revoked'),
+  notConnected._(r'not_connected'),
+  choosePage._(r'choose_page'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const IntegrationNotionResponseDataStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = IntegrationNotionResponseDataStatusEnum._(r'active');
-  static const revoked = IntegrationNotionResponseDataStatusEnum._(r'revoked');
-  static const notConnected = IntegrationNotionResponseDataStatusEnum._(r'not_connected');
-  static const choosePage = IntegrationNotionResponseDataStatusEnum._(r'choose_page');
+  /// Returns the instance of [IntegrationNotionResponseDataStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static IntegrationNotionResponseDataStatusEnum? fromJson(dynamic value) => IntegrationNotionResponseDataStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][IntegrationNotionResponseDataStatusEnum].
-  static const values = <IntegrationNotionResponseDataStatusEnum>[
-    active,
-    revoked,
-    notConnected,
-    choosePage,
-  ];
-
-  static IntegrationNotionResponseDataStatusEnum fromJson(dynamic value) =>
-    IntegrationNotionResponseDataStatusEnumTypeTransformer().decode(value);
-
-  static List<IntegrationNotionResponseDataStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(IntegrationNotionResponseDataStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <IntegrationNotionResponseDataStatusEnum>[];
+  /// Returns a [List] containing instances of [IntegrationNotionResponseDataStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<IntegrationNotionResponseDataStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <IntegrationNotionResponseDataStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = IntegrationNotionResponseDataStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [IntegrationNotionResponseDataStatusEnum] to String,
@@ -238,9 +295,10 @@ class IntegrationNotionResponseDataStatusEnumTypeTransformer {
 
   const IntegrationNotionResponseDataStatusEnumTypeTransformer._();
 
-  String encode(IntegrationNotionResponseDataStatusEnum data) => data.value;
+  String encode(IntegrationNotionResponseDataStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a IntegrationNotionResponseDataStatusEnum.
+  /// Returns the instance of [IntegrationNotionResponseDataStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -248,15 +306,18 @@ class IntegrationNotionResponseDataStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  IntegrationNotionResponseDataStatusEnum decode(dynamic data, {bool allowNull}) {
+  IntegrationNotionResponseDataStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is IntegrationNotionResponseDataStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return IntegrationNotionResponseDataStatusEnum.active;
         case r'revoked': return IntegrationNotionResponseDataStatusEnum.revoked;
         case r'not_connected': return IntegrationNotionResponseDataStatusEnum.notConnected;
         case r'choose_page': return IntegrationNotionResponseDataStatusEnum.choosePage;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -264,40 +325,47 @@ class IntegrationNotionResponseDataStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [IntegrationNotionResponseDataStatusEnumTypeTransformer] instance.
-  static IntegrationNotionResponseDataStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static IntegrationNotionResponseDataStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class IntegrationNotionResponseDataLastSyncModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const IntegrationNotionResponseDataLastSyncModeEnum._(this.value);
+enum IntegrationNotionResponseDataLastSyncModeEnum {
+  full._(r'full'),
+  incremental._(r'incremental'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const IntegrationNotionResponseDataLastSyncModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const full = IntegrationNotionResponseDataLastSyncModeEnum._(r'full');
-  static const incremental = IntegrationNotionResponseDataLastSyncModeEnum._(r'incremental');
+  /// Returns the instance of [IntegrationNotionResponseDataLastSyncModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static IntegrationNotionResponseDataLastSyncModeEnum? fromJson(dynamic value) => IntegrationNotionResponseDataLastSyncModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][IntegrationNotionResponseDataLastSyncModeEnum].
-  static const values = <IntegrationNotionResponseDataLastSyncModeEnum>[
-    full,
-    incremental,
-  ];
-
-  static IntegrationNotionResponseDataLastSyncModeEnum fromJson(dynamic value) =>
-    IntegrationNotionResponseDataLastSyncModeEnumTypeTransformer().decode(value);
-
-  static List<IntegrationNotionResponseDataLastSyncModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(IntegrationNotionResponseDataLastSyncModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <IntegrationNotionResponseDataLastSyncModeEnum>[];
+  /// Returns a [List] containing instances of [IntegrationNotionResponseDataLastSyncModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<IntegrationNotionResponseDataLastSyncModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <IntegrationNotionResponseDataLastSyncModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = IntegrationNotionResponseDataLastSyncModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [IntegrationNotionResponseDataLastSyncModeEnum] to String,
@@ -307,9 +375,10 @@ class IntegrationNotionResponseDataLastSyncModeEnumTypeTransformer {
 
   const IntegrationNotionResponseDataLastSyncModeEnumTypeTransformer._();
 
-  String encode(IntegrationNotionResponseDataLastSyncModeEnum data) => data.value;
+  String encode(IntegrationNotionResponseDataLastSyncModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a IntegrationNotionResponseDataLastSyncModeEnum.
+  /// Returns the instance of [IntegrationNotionResponseDataLastSyncModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -317,13 +386,16 @@ class IntegrationNotionResponseDataLastSyncModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  IntegrationNotionResponseDataLastSyncModeEnum decode(dynamic data, {bool allowNull}) {
+  IntegrationNotionResponseDataLastSyncModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is IntegrationNotionResponseDataLastSyncModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'full': return IntegrationNotionResponseDataLastSyncModeEnum.full;
         case r'incremental': return IntegrationNotionResponseDataLastSyncModeEnum.incremental;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -331,8 +403,8 @@ class IntegrationNotionResponseDataLastSyncModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [IntegrationNotionResponseDataLastSyncModeEnumTypeTransformer] instance.
-  static IntegrationNotionResponseDataLastSyncModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static IntegrationNotionResponseDataLastSyncModeEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class AmountCurrency {
   /// Returns a new [AmountCurrency] instance.
   AmountCurrency({
-    @required this.amount,
-    @required this.currency,
+    required this.amount,
+    required this.currency,
   });
 
   num amount;
@@ -23,71 +23,95 @@ class AmountCurrency {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is AmountCurrency &&
-     other.amount == amount &&
-     other.currency == currency;
+    other.amount == amount &&
+    other.currency == currency;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (amount == null ? 0 : amount.hashCode) +
-    (currency == null ? 0 : currency.hashCode);
+    // ignore: unnecessary_parenthesis
+    (amount.hashCode) +
+    (currency.hashCode);
 
   @override
   String toString() => 'AmountCurrency[amount=$amount, currency=$currency]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'amount'] = amount;
-      json[r'currency'] = currency;
+      json[r'amount'] = this.amount;
+      json[r'currency'] = this.currency;
     return json;
   }
 
   /// Returns a new [AmountCurrency] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static AmountCurrency fromJson(dynamic value) {
+  static AmountCurrency? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'amount'), 'Required key "AmountCurrency[amount]" is missing from JSON.');
+        assert(json[r'amount'] != null, 'Required key "AmountCurrency[amount]" has a null value in JSON.');
+        assert(json.containsKey(r'currency'), 'Required key "AmountCurrency[currency]" is missing from JSON.');
+        assert(json[r'currency'] != null, 'Required key "AmountCurrency[currency]" has a null value in JSON.');
+        return true;
+      }());
+
       return AmountCurrency(
-        amount: json[r'amount'] == null
-          ? null
-          : num.parse(json[r'amount'].toString()),
-        currency: mapValueOfType<String>(json, r'currency'),
+        amount: num.parse('${json[r'amount']}'),
+        currency: mapValueOfType<String>(json, r'currency')!,
       );
     }
     return null;
   }
 
-  static List<AmountCurrency> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(AmountCurrency.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <AmountCurrency>[];
+  static List<AmountCurrency> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <AmountCurrency>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = AmountCurrency.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, AmountCurrency> mapFromJson(dynamic json) {
     final map = <String, AmountCurrency>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = AmountCurrency.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = AmountCurrency.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of AmountCurrency-objects as value to a dart map
-  static Map<String, List<AmountCurrency>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<AmountCurrency>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<AmountCurrency>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = AmountCurrency.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = AmountCurrency.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'amount',
+    'currency',
+  };
 }
 

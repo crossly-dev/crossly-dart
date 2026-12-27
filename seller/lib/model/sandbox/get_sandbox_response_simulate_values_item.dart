@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,36 +11,42 @@
 part of openapi.api;
 
 
-class GetSandboxResponseSimulateValuesItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetSandboxResponseSimulateValuesItem._(this.value);
+enum GetSandboxResponseSimulateValuesItem {
+  none._(r'none'),
+  rateLimited._(r'rate_limited'),
+  platformError._(r'platform_error'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSandboxResponseSimulateValuesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = GetSandboxResponseSimulateValuesItem._(r'none');
-  static const rateLimited = GetSandboxResponseSimulateValuesItem._(r'rate_limited');
-  static const platformError = GetSandboxResponseSimulateValuesItem._(r'platform_error');
+  /// Returns the instance of [GetSandboxResponseSimulateValuesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSandboxResponseSimulateValuesItem? fromJson(dynamic value) => GetSandboxResponseSimulateValuesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSandboxResponseSimulateValuesItem].
-  static const values = <GetSandboxResponseSimulateValuesItem>[
-    none,
-    rateLimited,
-    platformError,
-  ];
-
-  static GetSandboxResponseSimulateValuesItem fromJson(dynamic value) =>
-    GetSandboxResponseSimulateValuesItemTypeTransformer().decode(value);
-
-  static List<GetSandboxResponseSimulateValuesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSandboxResponseSimulateValuesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSandboxResponseSimulateValuesItem>[];
+  /// Returns a [List] containing instances of [GetSandboxResponseSimulateValuesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSandboxResponseSimulateValuesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSandboxResponseSimulateValuesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSandboxResponseSimulateValuesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSandboxResponseSimulateValuesItem] to String,
@@ -50,9 +56,11 @@ class GetSandboxResponseSimulateValuesItemTypeTransformer {
 
   const GetSandboxResponseSimulateValuesItemTypeTransformer._();
 
-  String encode(GetSandboxResponseSimulateValuesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetSandboxResponseSimulateValuesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSandboxResponseSimulateValuesItem.
+  /// Returns the instance of [GetSandboxResponseSimulateValuesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -60,14 +68,17 @@ class GetSandboxResponseSimulateValuesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSandboxResponseSimulateValuesItem decode(dynamic data, {bool allowNull}) {
+  GetSandboxResponseSimulateValuesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSandboxResponseSimulateValuesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return GetSandboxResponseSimulateValuesItem.none;
         case r'rate_limited': return GetSandboxResponseSimulateValuesItem.rateLimited;
         case r'platform_error': return GetSandboxResponseSimulateValuesItem.platformError;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -75,7 +86,7 @@ class GetSandboxResponseSimulateValuesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSandboxResponseSimulateValuesItemTypeTransformer] instance.
-  static GetSandboxResponseSimulateValuesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSandboxResponseSimulateValuesItemTypeTransformer? _instance;
 }
 

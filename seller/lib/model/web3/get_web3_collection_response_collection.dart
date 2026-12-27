@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,26 +14,26 @@ class GetWeb3CollectionResponseCollection {
   /// Returns a new [GetWeb3CollectionResponseCollection] instance.
   GetWeb3CollectionResponseCollection({
     this.symbol,
-    this.name,
     this.description,
+    this.name,
     this.slug,
     this.category,
     this.imageUrl,
-    @required this.verified,
+    required this.verified,
     this.hiddenAt,
-    this.discord,
-    @required this.refreshedAt,
+    required this.refreshedAt,
     this.externalUrl,
-    @required this.chain,
-    @required this.contract,
+    this.discord,
+    required this.chain,
+    required this.contract,
     this.tokenType,
     this.totalSupply,
     this.featuredRank,
-    @required this.firstSeenAt,
+    required this.firstSeenAt,
     this.bannerUrl,
     this.twitter,
     this.deployedBlock,
-    @required this.collectors,
+    required this.collectors,
     this.indexedAt,
     this.indexedCount,
     this.imageSource,
@@ -45,215 +45,263 @@ class GetWeb3CollectionResponseCollection {
     this.hiddenCategory,
   });
 
-  String symbol;
+  String? symbol;
 
-  String name;
+  String? description;
 
-  String description;
+  String? name;
 
-  String slug;
+  String? slug;
 
-  String category;
+  String? category;
 
-  String imageUrl;
+  String? imageUrl;
 
   bool verified;
 
-  DateTime hiddenAt;
-
-  String discord;
+  DateTime? hiddenAt;
 
   DateTime refreshedAt;
 
-  String externalUrl;
+  String? externalUrl;
+
+  String? discord;
 
   String chain;
 
   String contract;
 
-  String tokenType;
+  String? tokenType;
 
-  String totalSupply;
+  String? totalSupply;
 
-  num featuredRank;
+  num? featuredRank;
 
   DateTime firstSeenAt;
 
-  String bannerUrl;
+  String? bannerUrl;
 
-  String twitter;
+  String? twitter;
 
-  num deployedBlock;
+  num? deployedBlock;
 
   num collectors;
 
-  DateTime indexedAt;
+  DateTime? indexedAt;
 
-  num indexedCount;
+  num? indexedCount;
 
-  String imageSource;
+  String? imageSource;
 
-  String bannerSource;
+  String? bannerSource;
 
-  String imageThumbUrl;
+  String? imageThumbUrl;
 
-  String bannerThumbUrl;
+  String? bannerThumbUrl;
 
-  DateTime rehostCheckedAt;
+  DateTime? rehostCheckedAt;
 
-  String hiddenReason;
+  String? hiddenReason;
 
-  String hiddenCategory;
+  String? hiddenCategory;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWeb3CollectionResponseCollection &&
-     other.symbol == symbol &&
-     other.name == name &&
-     other.description == description &&
-     other.slug == slug &&
-     other.category == category &&
-     other.imageUrl == imageUrl &&
-     other.verified == verified &&
-     other.hiddenAt == hiddenAt &&
-     other.discord == discord &&
-     other.refreshedAt == refreshedAt &&
-     other.externalUrl == externalUrl &&
-     other.chain == chain &&
-     other.contract == contract &&
-     other.tokenType == tokenType &&
-     other.totalSupply == totalSupply &&
-     other.featuredRank == featuredRank &&
-     other.firstSeenAt == firstSeenAt &&
-     other.bannerUrl == bannerUrl &&
-     other.twitter == twitter &&
-     other.deployedBlock == deployedBlock &&
-     other.collectors == collectors &&
-     other.indexedAt == indexedAt &&
-     other.indexedCount == indexedCount &&
-     other.imageSource == imageSource &&
-     other.bannerSource == bannerSource &&
-     other.imageThumbUrl == imageThumbUrl &&
-     other.bannerThumbUrl == bannerThumbUrl &&
-     other.rehostCheckedAt == rehostCheckedAt &&
-     other.hiddenReason == hiddenReason &&
-     other.hiddenCategory == hiddenCategory;
+    other.symbol == symbol &&
+    other.description == description &&
+    other.name == name &&
+    other.slug == slug &&
+    other.category == category &&
+    other.imageUrl == imageUrl &&
+    other.verified == verified &&
+    other.hiddenAt == hiddenAt &&
+    other.refreshedAt == refreshedAt &&
+    other.externalUrl == externalUrl &&
+    other.discord == discord &&
+    other.chain == chain &&
+    other.contract == contract &&
+    other.tokenType == tokenType &&
+    other.totalSupply == totalSupply &&
+    other.featuredRank == featuredRank &&
+    other.firstSeenAt == firstSeenAt &&
+    other.bannerUrl == bannerUrl &&
+    other.twitter == twitter &&
+    other.deployedBlock == deployedBlock &&
+    other.collectors == collectors &&
+    other.indexedAt == indexedAt &&
+    other.indexedCount == indexedCount &&
+    other.imageSource == imageSource &&
+    other.bannerSource == bannerSource &&
+    other.imageThumbUrl == imageThumbUrl &&
+    other.bannerThumbUrl == bannerThumbUrl &&
+    other.rehostCheckedAt == rehostCheckedAt &&
+    other.hiddenReason == hiddenReason &&
+    other.hiddenCategory == hiddenCategory;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (symbol == null ? 0 : symbol.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (category == null ? 0 : category.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (verified == null ? 0 : verified.hashCode) +
-    (hiddenAt == null ? 0 : hiddenAt.hashCode) +
-    (discord == null ? 0 : discord.hashCode) +
-    (refreshedAt == null ? 0 : refreshedAt.hashCode) +
-    (externalUrl == null ? 0 : externalUrl.hashCode) +
-    (chain == null ? 0 : chain.hashCode) +
-    (contract == null ? 0 : contract.hashCode) +
-    (tokenType == null ? 0 : tokenType.hashCode) +
-    (totalSupply == null ? 0 : totalSupply.hashCode) +
-    (featuredRank == null ? 0 : featuredRank.hashCode) +
-    (firstSeenAt == null ? 0 : firstSeenAt.hashCode) +
-    (bannerUrl == null ? 0 : bannerUrl.hashCode) +
-    (twitter == null ? 0 : twitter.hashCode) +
-    (deployedBlock == null ? 0 : deployedBlock.hashCode) +
-    (collectors == null ? 0 : collectors.hashCode) +
-    (indexedAt == null ? 0 : indexedAt.hashCode) +
-    (indexedCount == null ? 0 : indexedCount.hashCode) +
-    (imageSource == null ? 0 : imageSource.hashCode) +
-    (bannerSource == null ? 0 : bannerSource.hashCode) +
-    (imageThumbUrl == null ? 0 : imageThumbUrl.hashCode) +
-    (bannerThumbUrl == null ? 0 : bannerThumbUrl.hashCode) +
-    (rehostCheckedAt == null ? 0 : rehostCheckedAt.hashCode) +
-    (hiddenReason == null ? 0 : hiddenReason.hashCode) +
-    (hiddenCategory == null ? 0 : hiddenCategory.hashCode);
+    // ignore: unnecessary_parenthesis
+    (symbol == null ? 0 : symbol!.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (slug == null ? 0 : slug!.hashCode) +
+    (category == null ? 0 : category!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (verified.hashCode) +
+    (hiddenAt == null ? 0 : hiddenAt!.hashCode) +
+    (refreshedAt.hashCode) +
+    (externalUrl == null ? 0 : externalUrl!.hashCode) +
+    (discord == null ? 0 : discord!.hashCode) +
+    (chain.hashCode) +
+    (contract.hashCode) +
+    (tokenType == null ? 0 : tokenType!.hashCode) +
+    (totalSupply == null ? 0 : totalSupply!.hashCode) +
+    (featuredRank == null ? 0 : featuredRank!.hashCode) +
+    (firstSeenAt.hashCode) +
+    (bannerUrl == null ? 0 : bannerUrl!.hashCode) +
+    (twitter == null ? 0 : twitter!.hashCode) +
+    (deployedBlock == null ? 0 : deployedBlock!.hashCode) +
+    (collectors.hashCode) +
+    (indexedAt == null ? 0 : indexedAt!.hashCode) +
+    (indexedCount == null ? 0 : indexedCount!.hashCode) +
+    (imageSource == null ? 0 : imageSource!.hashCode) +
+    (bannerSource == null ? 0 : bannerSource!.hashCode) +
+    (imageThumbUrl == null ? 0 : imageThumbUrl!.hashCode) +
+    (bannerThumbUrl == null ? 0 : bannerThumbUrl!.hashCode) +
+    (rehostCheckedAt == null ? 0 : rehostCheckedAt!.hashCode) +
+    (hiddenReason == null ? 0 : hiddenReason!.hashCode) +
+    (hiddenCategory == null ? 0 : hiddenCategory!.hashCode);
 
   @override
-  String toString() => 'GetWeb3CollectionResponseCollection[symbol=$symbol, name=$name, description=$description, slug=$slug, category=$category, imageUrl=$imageUrl, verified=$verified, hiddenAt=$hiddenAt, discord=$discord, refreshedAt=$refreshedAt, externalUrl=$externalUrl, chain=$chain, contract=$contract, tokenType=$tokenType, totalSupply=$totalSupply, featuredRank=$featuredRank, firstSeenAt=$firstSeenAt, bannerUrl=$bannerUrl, twitter=$twitter, deployedBlock=$deployedBlock, collectors=$collectors, indexedAt=$indexedAt, indexedCount=$indexedCount, imageSource=$imageSource, bannerSource=$bannerSource, imageThumbUrl=$imageThumbUrl, bannerThumbUrl=$bannerThumbUrl, rehostCheckedAt=$rehostCheckedAt, hiddenReason=$hiddenReason, hiddenCategory=$hiddenCategory]';
+  String toString() => 'GetWeb3CollectionResponseCollection[symbol=$symbol, description=$description, name=$name, slug=$slug, category=$category, imageUrl=$imageUrl, verified=$verified, hiddenAt=$hiddenAt, refreshedAt=$refreshedAt, externalUrl=$externalUrl, discord=$discord, chain=$chain, contract=$contract, tokenType=$tokenType, totalSupply=$totalSupply, featuredRank=$featuredRank, firstSeenAt=$firstSeenAt, bannerUrl=$bannerUrl, twitter=$twitter, deployedBlock=$deployedBlock, collectors=$collectors, indexedAt=$indexedAt, indexedCount=$indexedCount, imageSource=$imageSource, bannerSource=$bannerSource, imageThumbUrl=$imageThumbUrl, bannerThumbUrl=$bannerThumbUrl, rehostCheckedAt=$rehostCheckedAt, hiddenReason=$hiddenReason, hiddenCategory=$hiddenCategory]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (symbol != null) {
-      json[r'symbol'] = symbol;
+    if (this.symbol != null) {
+      json[r'symbol'] = this.symbol;
+    } else {
+      json[r'symbol'] = null;
     }
-    if (name != null) {
-      json[r'name'] = name;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (description != null) {
-      json[r'description'] = description;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (slug != null) {
-      json[r'slug'] = slug;
+    if (this.slug != null) {
+      json[r'slug'] = this.slug;
+    } else {
+      json[r'slug'] = null;
     }
-    if (category != null) {
-      json[r'category'] = category;
+    if (this.category != null) {
+      json[r'category'] = this.category;
+    } else {
+      json[r'category'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-      json[r'verified'] = verified;
-    if (hiddenAt != null) {
-      json[r'hiddenAt'] = hiddenAt.toUtc().toIso8601String();
+      json[r'verified'] = this.verified;
+    if (this.hiddenAt != null) {
+      json[r'hiddenAt'] = this.hiddenAt!.toUtc().toIso8601String();
+    } else {
+      json[r'hiddenAt'] = null;
     }
-    if (discord != null) {
-      json[r'discord'] = discord;
+      json[r'refreshedAt'] = this.refreshedAt.toUtc().toIso8601String();
+    if (this.externalUrl != null) {
+      json[r'externalUrl'] = this.externalUrl;
+    } else {
+      json[r'externalUrl'] = null;
     }
-      json[r'refreshedAt'] = refreshedAt.toUtc().toIso8601String();
-    if (externalUrl != null) {
-      json[r'externalUrl'] = externalUrl;
+    if (this.discord != null) {
+      json[r'discord'] = this.discord;
+    } else {
+      json[r'discord'] = null;
     }
-      json[r'chain'] = chain;
-      json[r'contract'] = contract;
-    if (tokenType != null) {
-      json[r'tokenType'] = tokenType;
+      json[r'chain'] = this.chain;
+      json[r'contract'] = this.contract;
+    if (this.tokenType != null) {
+      json[r'tokenType'] = this.tokenType;
+    } else {
+      json[r'tokenType'] = null;
     }
-    if (totalSupply != null) {
-      json[r'totalSupply'] = totalSupply;
+    if (this.totalSupply != null) {
+      json[r'totalSupply'] = this.totalSupply;
+    } else {
+      json[r'totalSupply'] = null;
     }
-    if (featuredRank != null) {
-      json[r'featuredRank'] = featuredRank;
+    if (this.featuredRank != null) {
+      json[r'featuredRank'] = this.featuredRank;
+    } else {
+      json[r'featuredRank'] = null;
     }
-      json[r'firstSeenAt'] = firstSeenAt.toUtc().toIso8601String();
-    if (bannerUrl != null) {
-      json[r'bannerUrl'] = bannerUrl;
+      json[r'firstSeenAt'] = this.firstSeenAt.toUtc().toIso8601String();
+    if (this.bannerUrl != null) {
+      json[r'bannerUrl'] = this.bannerUrl;
+    } else {
+      json[r'bannerUrl'] = null;
     }
-    if (twitter != null) {
-      json[r'twitter'] = twitter;
+    if (this.twitter != null) {
+      json[r'twitter'] = this.twitter;
+    } else {
+      json[r'twitter'] = null;
     }
-    if (deployedBlock != null) {
-      json[r'deployedBlock'] = deployedBlock;
+    if (this.deployedBlock != null) {
+      json[r'deployedBlock'] = this.deployedBlock;
+    } else {
+      json[r'deployedBlock'] = null;
     }
-      json[r'collectors'] = collectors;
-    if (indexedAt != null) {
-      json[r'indexedAt'] = indexedAt.toUtc().toIso8601String();
+      json[r'collectors'] = this.collectors;
+    if (this.indexedAt != null) {
+      json[r'indexedAt'] = this.indexedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'indexedAt'] = null;
     }
-    if (indexedCount != null) {
-      json[r'indexedCount'] = indexedCount;
+    if (this.indexedCount != null) {
+      json[r'indexedCount'] = this.indexedCount;
+    } else {
+      json[r'indexedCount'] = null;
     }
-    if (imageSource != null) {
-      json[r'imageSource'] = imageSource;
+    if (this.imageSource != null) {
+      json[r'imageSource'] = this.imageSource;
+    } else {
+      json[r'imageSource'] = null;
     }
-    if (bannerSource != null) {
-      json[r'bannerSource'] = bannerSource;
+    if (this.bannerSource != null) {
+      json[r'bannerSource'] = this.bannerSource;
+    } else {
+      json[r'bannerSource'] = null;
     }
-    if (imageThumbUrl != null) {
-      json[r'imageThumbUrl'] = imageThumbUrl;
+    if (this.imageThumbUrl != null) {
+      json[r'imageThumbUrl'] = this.imageThumbUrl;
+    } else {
+      json[r'imageThumbUrl'] = null;
     }
-    if (bannerThumbUrl != null) {
-      json[r'bannerThumbUrl'] = bannerThumbUrl;
+    if (this.bannerThumbUrl != null) {
+      json[r'bannerThumbUrl'] = this.bannerThumbUrl;
+    } else {
+      json[r'bannerThumbUrl'] = null;
     }
-    if (rehostCheckedAt != null) {
-      json[r'rehostCheckedAt'] = rehostCheckedAt.toUtc().toIso8601String();
+    if (this.rehostCheckedAt != null) {
+      json[r'rehostCheckedAt'] = this.rehostCheckedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'rehostCheckedAt'] = null;
     }
-    if (hiddenReason != null) {
-      json[r'hiddenReason'] = hiddenReason;
+    if (this.hiddenReason != null) {
+      json[r'hiddenReason'] = this.hiddenReason;
+    } else {
+      json[r'hiddenReason'] = null;
     }
-    if (hiddenCategory != null) {
-      json[r'hiddenCategory'] = hiddenCategory;
+    if (this.hiddenCategory != null) {
+      json[r'hiddenCategory'] = this.hiddenCategory;
+    } else {
+      json[r'hiddenCategory'] = null;
     }
     return json;
   }
@@ -261,46 +309,64 @@ class GetWeb3CollectionResponseCollection {
   /// Returns a new [GetWeb3CollectionResponseCollection] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWeb3CollectionResponseCollection fromJson(dynamic value) {
+  static GetWeb3CollectionResponseCollection? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'verified'), 'Required key "GetWeb3CollectionResponseCollection[verified]" is missing from JSON.');
+        assert(json[r'verified'] != null, 'Required key "GetWeb3CollectionResponseCollection[verified]" has a null value in JSON.');
+        assert(json.containsKey(r'refreshedAt'), 'Required key "GetWeb3CollectionResponseCollection[refreshedAt]" is missing from JSON.');
+        assert(json[r'refreshedAt'] != null, 'Required key "GetWeb3CollectionResponseCollection[refreshedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'chain'), 'Required key "GetWeb3CollectionResponseCollection[chain]" is missing from JSON.');
+        assert(json[r'chain'] != null, 'Required key "GetWeb3CollectionResponseCollection[chain]" has a null value in JSON.');
+        assert(json.containsKey(r'contract'), 'Required key "GetWeb3CollectionResponseCollection[contract]" is missing from JSON.');
+        assert(json[r'contract'] != null, 'Required key "GetWeb3CollectionResponseCollection[contract]" has a null value in JSON.');
+        assert(json.containsKey(r'firstSeenAt'), 'Required key "GetWeb3CollectionResponseCollection[firstSeenAt]" is missing from JSON.');
+        assert(json[r'firstSeenAt'] != null, 'Required key "GetWeb3CollectionResponseCollection[firstSeenAt]" has a null value in JSON.');
+        assert(json.containsKey(r'collectors'), 'Required key "GetWeb3CollectionResponseCollection[collectors]" is missing from JSON.');
+        assert(json[r'collectors'] != null, 'Required key "GetWeb3CollectionResponseCollection[collectors]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWeb3CollectionResponseCollection(
         symbol: mapValueOfType<String>(json, r'symbol'),
-        name: mapValueOfType<String>(json, r'name'),
         description: mapValueOfType<String>(json, r'description'),
+        name: mapValueOfType<String>(json, r'name'),
         slug: mapValueOfType<String>(json, r'slug'),
         category: mapValueOfType<String>(json, r'category'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
-        verified: mapValueOfType<bool>(json, r'verified'),
-        hiddenAt: mapDateTime(json, r'hiddenAt', ''),
-        discord: mapValueOfType<String>(json, r'discord'),
-        refreshedAt: mapDateTime(json, r'refreshedAt', ''),
+        verified: mapValueOfType<bool>(json, r'verified')!,
+        hiddenAt: mapDateTime(json, r'hiddenAt', r''),
+        refreshedAt: mapDateTime(json, r'refreshedAt', r'')!,
         externalUrl: mapValueOfType<String>(json, r'externalUrl'),
-        chain: mapValueOfType<String>(json, r'chain'),
-        contract: mapValueOfType<String>(json, r'contract'),
+        discord: mapValueOfType<String>(json, r'discord'),
+        chain: mapValueOfType<String>(json, r'chain')!,
+        contract: mapValueOfType<String>(json, r'contract')!,
         tokenType: mapValueOfType<String>(json, r'tokenType'),
         totalSupply: mapValueOfType<String>(json, r'totalSupply'),
         featuredRank: json[r'featuredRank'] == null
-          ? null
-          : num.parse(json[r'featuredRank'].toString()),
-        firstSeenAt: mapDateTime(json, r'firstSeenAt', ''),
+            ? null
+            : num.parse('${json[r'featuredRank']}'),
+        firstSeenAt: mapDateTime(json, r'firstSeenAt', r'')!,
         bannerUrl: mapValueOfType<String>(json, r'bannerUrl'),
         twitter: mapValueOfType<String>(json, r'twitter'),
         deployedBlock: json[r'deployedBlock'] == null
-          ? null
-          : num.parse(json[r'deployedBlock'].toString()),
-        collectors: json[r'collectors'] == null
-          ? null
-          : num.parse(json[r'collectors'].toString()),
-        indexedAt: mapDateTime(json, r'indexedAt', ''),
+            ? null
+            : num.parse('${json[r'deployedBlock']}'),
+        collectors: num.parse('${json[r'collectors']}'),
+        indexedAt: mapDateTime(json, r'indexedAt', r''),
         indexedCount: json[r'indexedCount'] == null
-          ? null
-          : num.parse(json[r'indexedCount'].toString()),
+            ? null
+            : num.parse('${json[r'indexedCount']}'),
         imageSource: mapValueOfType<String>(json, r'imageSource'),
         bannerSource: mapValueOfType<String>(json, r'bannerSource'),
         imageThumbUrl: mapValueOfType<String>(json, r'imageThumbUrl'),
         bannerThumbUrl: mapValueOfType<String>(json, r'bannerThumbUrl'),
-        rehostCheckedAt: mapDateTime(json, r'rehostCheckedAt', ''),
+        rehostCheckedAt: mapDateTime(json, r'rehostCheckedAt', r''),
         hiddenReason: mapValueOfType<String>(json, r'hiddenReason'),
         hiddenCategory: mapValueOfType<String>(json, r'hiddenCategory'),
       );
@@ -308,36 +374,54 @@ class GetWeb3CollectionResponseCollection {
     return null;
   }
 
-  static List<GetWeb3CollectionResponseCollection> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3CollectionResponseCollection.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3CollectionResponseCollection>[];
+  static List<GetWeb3CollectionResponseCollection> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3CollectionResponseCollection>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3CollectionResponseCollection.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWeb3CollectionResponseCollection> mapFromJson(dynamic json) {
     final map = <String, GetWeb3CollectionResponseCollection>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWeb3CollectionResponseCollection.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWeb3CollectionResponseCollection.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWeb3CollectionResponseCollection-objects as value to a dart map
-  static Map<String, List<GetWeb3CollectionResponseCollection>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWeb3CollectionResponseCollection>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWeb3CollectionResponseCollection>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWeb3CollectionResponseCollection.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWeb3CollectionResponseCollection.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'verified',
+    'refreshedAt',
+    'chain',
+    'contract',
+    'firstSeenAt',
+    'collectors',
+  };
 }
 

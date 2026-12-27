@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,222 +11,135 @@
 part of openapi.api;
 
 
-class GetSpatialPublicResponseDataProfileItemModelPoolItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetSpatialPublicResponseDataProfileItemModelPoolItem._(this.value);
+enum GetSpatialPublicResponseDataProfileItemModelPoolItem {
+  itemCard._(r'item-card'),
+  itemCardSlab._(r'item-card-slab'),
+  itemComic._(r'item-comic'),
+  itemComicSlab._(r'item-comic-slab'),
+  itemVinyl._(r'item-vinyl'),
+  itemVinylDisc._(r'item-vinyl-disc'),
+  itemFunkoBox._(r'item-funko-box'),
+  itemLegoBox._(r'item-lego-box'),
+  itemMinifig._(r'item-minifig'),
+  itemGameCase._(r'item-game-case'),
+  itemBook._(r'item-book'),
+  itemFramedPrint._(r'item-framed-print'),
+  itemSneaker._(r'item-sneaker'),
+  itemSneakerCourt._(r'item-sneaker-court'),
+  itemSneakerHigh._(r'item-sneaker-high'),
+  itemSneakerCanvas._(r'item-sneaker-canvas'),
+  itemSlide._(r'item-slide'),
+  itemClog._(r'item-clog'),
+  itemBoot._(r'item-boot'),
+  itemBootChelsea._(r'item-boot-chelsea'),
+  itemBootCowboy._(r'item-boot-cowboy'),
+  itemBootShearling._(r'item-boot-shearling'),
+  itemHeel._(r'item-heel'),
+  itemLoafer._(r'item-loafer'),
+  itemOxford._(r'item-oxford'),
+  itemFlat._(r'item-flat'),
+  itemSandal._(r'item-sandal'),
+  itemCleat._(r'item-cleat'),
+  itemHandbag._(r'item-handbag'),
+  itemBagTote._(r'item-bag-tote'),
+  itemBagCrossbody._(r'item-bag-crossbody'),
+  itemBagBackpack._(r'item-bag-backpack'),
+  itemBagClutch._(r'item-bag-clutch'),
+  itemWatch._(r'item-watch'),
+  itemWatchBracelet._(r'item-watch-bracelet'),
+  itemWatchTank._(r'item-watch-tank'),
+  itemWatchSmart._(r'item-watch-smart'),
+  itemPhone._(r'item-phone'),
+  itemLaptop._(r'item-laptop'),
+  itemConsole._(r'item-console'),
+  itemController._(r'item-controller'),
+  itemHeadphones._(r'item-headphones'),
+  itemCamera._(r'item-camera'),
+  itemTablet._(r'item-tablet'),
+  itemHandheld._(r'item-handheld'),
+  itemMouse._(r'item-mouse'),
+  itemKeyboard._(r'item-keyboard'),
+  itemSpeaker._(r'item-speaker'),
+  itemEarbuds._(r'item-earbuds'),
+  itemTechBox._(r'item-tech-box'),
+  itemSkateDeck._(r'item-skate-deck'),
+  itemTee._(r'item-tee'),
+  itemHoodie._(r'item-hoodie'),
+  itemCrewneck._(r'item-crewneck'),
+  itemTeeLs._(r'item-tee-ls'),
+  itemJacket._(r'item-jacket'),
+  itemJeans._(r'item-jeans'),
+  itemDress._(r'item-dress'),
+  itemSkirt._(r'item-skirt'),
+  itemShorts._(r'item-shorts'),
+  itemTank._(r'item-tank'),
+  itemPolo._(r'item-polo'),
+  itemShirt._(r'item-shirt'),
+  itemVest._(r'item-vest'),
+  itemCap._(r'item-cap'),
+  itemBeanie._(r'item-beanie'),
+  itemBucket._(r'item-bucket'),
+  itemFlatCap._(r'item-flat-cap'),
+  itemBalaclava._(r'item-balaclava'),
+  itemSocks._(r'item-socks'),
+  itemGloves._(r'item-gloves'),
+  itemScarf._(r'item-scarf'),
+  itemKeychain._(r'item-keychain'),
+  itemSunglasses._(r'item-sunglasses'),
+  itemTie._(r'item-tie'),
+  itemHeadband._(r'item-headband'),
+  itemPinCard._(r'item-pin-card'),
+  itemMug._(r'item-mug'),
+  itemPlate._(r'item-plate'),
+  itemLighter._(r'item-lighter'),
+  itemBelt._(r'item-belt'),
+  itemRetailBox._(r'item-retail-box'),
+  itemRing._(r'item-ring'),
+  itemNecklace._(r'item-necklace'),
+  itemPerfume._(r'item-perfume'),
+  itemBoosterBox._(r'item-booster-box'),
+  itemBoosterPack._(r'item-booster-pack'),
+  itemBullionBar._(r'item-bullion-bar'),
+  itemBall._(r'item-ball'),
+  itemGuitar._(r'item-guitar'),
+  itemCoin._(r'item-coin'),
+  itemStamp._(r'item-stamp'),
+  itemBanknote._(r'item-banknote'),
+  itemFigure._(r'item-figure'),
+  itemFigureBox._(r'item-figure-box'),
+  itemFigureLoose._(r'item-figure-loose'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSpatialPublicResponseDataProfileItemModelPoolItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const card = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-card');
-  static const cardSlab = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-card-slab');
-  static const comic = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-comic');
-  static const comicSlab = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-comic-slab');
-  static const vinyl = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-vinyl');
-  static const vinylDisc = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-vinyl-disc');
-  static const funkoBox = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-funko-box');
-  static const legoBox = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-lego-box');
-  static const minifig = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-minifig');
-  static const gameCase = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-game-case');
-  static const book = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-book');
-  static const framedPrint = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-framed-print');
-  static const sneaker = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-sneaker');
-  static const sneakerCourt = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-sneaker-court');
-  static const sneakerHigh = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-sneaker-high');
-  static const sneakerCanvas = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-sneaker-canvas');
-  static const slide = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-slide');
-  static const clog = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-clog');
-  static const boot = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-boot');
-  static const bootChelsea = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-boot-chelsea');
-  static const bootCowboy = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-boot-cowboy');
-  static const bootShearling = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-boot-shearling');
-  static const heel = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-heel');
-  static const loafer = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-loafer');
-  static const oxford = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-oxford');
-  static const flat = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-flat');
-  static const sandal = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-sandal');
-  static const cleat = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-cleat');
-  static const handbag = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-handbag');
-  static const bagTote = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-bag-tote');
-  static const bagCrossbody = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-bag-crossbody');
-  static const bagBackpack = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-bag-backpack');
-  static const bagClutch = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-bag-clutch');
-  static const watch = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-watch');
-  static const watchBracelet = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-watch-bracelet');
-  static const watchTank = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-watch-tank');
-  static const watchSmart = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-watch-smart');
-  static const phone = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-phone');
-  static const laptop = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-laptop');
-  static const console = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-console');
-  static const controller = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-controller');
-  static const headphones = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-headphones');
-  static const camera = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-camera');
-  static const tablet = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-tablet');
-  static const handheld = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-handheld');
-  static const mouse = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-mouse');
-  static const keyboard = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-keyboard');
-  static const speaker = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-speaker');
-  static const earbuds = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-earbuds');
-  static const techBox = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-tech-box');
-  static const skateDeck = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-skate-deck');
-  static const tee = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-tee');
-  static const hoodie = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-hoodie');
-  static const crewneck = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-crewneck');
-  static const teeLs = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-tee-ls');
-  static const jacket = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-jacket');
-  static const jeans = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-jeans');
-  static const dress = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-dress');
-  static const skirt = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-skirt');
-  static const shorts = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-shorts');
-  static const tank = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-tank');
-  static const polo = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-polo');
-  static const shirt = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-shirt');
-  static const vest = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-vest');
-  static const cap = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-cap');
-  static const beanie = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-beanie');
-  static const bucket = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-bucket');
-  static const flatCap = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-flat-cap');
-  static const balaclava = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-balaclava');
-  static const socks = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-socks');
-  static const gloves = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-gloves');
-  static const scarf = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-scarf');
-  static const keychain = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-keychain');
-  static const sunglasses = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-sunglasses');
-  static const tie = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-tie');
-  static const headband = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-headband');
-  static const pinCard = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-pin-card');
-  static const mug = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-mug');
-  static const plate = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-plate');
-  static const lighter = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-lighter');
-  static const belt = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-belt');
-  static const retailBox = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-retail-box');
-  static const ring = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-ring');
-  static const necklace = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-necklace');
-  static const perfume = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-perfume');
-  static const boosterBox = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-booster-box');
-  static const boosterPack = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-booster-pack');
-  static const bullionBar = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-bullion-bar');
-  static const ball = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-ball');
-  static const guitar = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-guitar');
-  static const coin = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-coin');
-  static const stamp = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-stamp');
-  static const banknote = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-banknote');
-  static const figure = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-figure');
-  static const figureBox = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-figure-box');
-  static const figureLoose = GetSpatialPublicResponseDataProfileItemModelPoolItem._(r'item-figure-loose');
+  /// Returns the instance of [GetSpatialPublicResponseDataProfileItemModelPoolItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSpatialPublicResponseDataProfileItemModelPoolItem? fromJson(dynamic value) => GetSpatialPublicResponseDataProfileItemModelPoolItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSpatialPublicResponseDataProfileItemModelPoolItem].
-  static const values = <GetSpatialPublicResponseDataProfileItemModelPoolItem>[
-    card,
-    cardSlab,
-    comic,
-    comicSlab,
-    vinyl,
-    vinylDisc,
-    funkoBox,
-    legoBox,
-    minifig,
-    gameCase,
-    book,
-    framedPrint,
-    sneaker,
-    sneakerCourt,
-    sneakerHigh,
-    sneakerCanvas,
-    slide,
-    clog,
-    boot,
-    bootChelsea,
-    bootCowboy,
-    bootShearling,
-    heel,
-    loafer,
-    oxford,
-    flat,
-    sandal,
-    cleat,
-    handbag,
-    bagTote,
-    bagCrossbody,
-    bagBackpack,
-    bagClutch,
-    watch,
-    watchBracelet,
-    watchTank,
-    watchSmart,
-    phone,
-    laptop,
-    console,
-    controller,
-    headphones,
-    camera,
-    tablet,
-    handheld,
-    mouse,
-    keyboard,
-    speaker,
-    earbuds,
-    techBox,
-    skateDeck,
-    tee,
-    hoodie,
-    crewneck,
-    teeLs,
-    jacket,
-    jeans,
-    dress,
-    skirt,
-    shorts,
-    tank,
-    polo,
-    shirt,
-    vest,
-    cap,
-    beanie,
-    bucket,
-    flatCap,
-    balaclava,
-    socks,
-    gloves,
-    scarf,
-    keychain,
-    sunglasses,
-    tie,
-    headband,
-    pinCard,
-    mug,
-    plate,
-    lighter,
-    belt,
-    retailBox,
-    ring,
-    necklace,
-    perfume,
-    boosterBox,
-    boosterPack,
-    bullionBar,
-    ball,
-    guitar,
-    coin,
-    stamp,
-    banknote,
-    figure,
-    figureBox,
-    figureLoose,
-  ];
-
-  static GetSpatialPublicResponseDataProfileItemModelPoolItem fromJson(dynamic value) =>
-    GetSpatialPublicResponseDataProfileItemModelPoolItemTypeTransformer().decode(value);
-
-  static List<GetSpatialPublicResponseDataProfileItemModelPoolItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialPublicResponseDataProfileItemModelPoolItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialPublicResponseDataProfileItemModelPoolItem>[];
+  /// Returns a [List] containing instances of [GetSpatialPublicResponseDataProfileItemModelPoolItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSpatialPublicResponseDataProfileItemModelPoolItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialPublicResponseDataProfileItemModelPoolItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialPublicResponseDataProfileItemModelPoolItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSpatialPublicResponseDataProfileItemModelPoolItem] to String,
@@ -236,9 +149,11 @@ class GetSpatialPublicResponseDataProfileItemModelPoolItemTypeTransformer {
 
   const GetSpatialPublicResponseDataProfileItemModelPoolItemTypeTransformer._();
 
-  String encode(GetSpatialPublicResponseDataProfileItemModelPoolItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetSpatialPublicResponseDataProfileItemModelPoolItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSpatialPublicResponseDataProfileItemModelPoolItem.
+  /// Returns the instance of [GetSpatialPublicResponseDataProfileItemModelPoolItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -246,107 +161,110 @@ class GetSpatialPublicResponseDataProfileItemModelPoolItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSpatialPublicResponseDataProfileItemModelPoolItem decode(dynamic data, {bool allowNull}) {
+  GetSpatialPublicResponseDataProfileItemModelPoolItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSpatialPublicResponseDataProfileItemModelPoolItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'item-card': return GetSpatialPublicResponseDataProfileItemModelPoolItem.card;
-        case r'item-card-slab': return GetSpatialPublicResponseDataProfileItemModelPoolItem.cardSlab;
-        case r'item-comic': return GetSpatialPublicResponseDataProfileItemModelPoolItem.comic;
-        case r'item-comic-slab': return GetSpatialPublicResponseDataProfileItemModelPoolItem.comicSlab;
-        case r'item-vinyl': return GetSpatialPublicResponseDataProfileItemModelPoolItem.vinyl;
-        case r'item-vinyl-disc': return GetSpatialPublicResponseDataProfileItemModelPoolItem.vinylDisc;
-        case r'item-funko-box': return GetSpatialPublicResponseDataProfileItemModelPoolItem.funkoBox;
-        case r'item-lego-box': return GetSpatialPublicResponseDataProfileItemModelPoolItem.legoBox;
-        case r'item-minifig': return GetSpatialPublicResponseDataProfileItemModelPoolItem.minifig;
-        case r'item-game-case': return GetSpatialPublicResponseDataProfileItemModelPoolItem.gameCase;
-        case r'item-book': return GetSpatialPublicResponseDataProfileItemModelPoolItem.book;
-        case r'item-framed-print': return GetSpatialPublicResponseDataProfileItemModelPoolItem.framedPrint;
-        case r'item-sneaker': return GetSpatialPublicResponseDataProfileItemModelPoolItem.sneaker;
-        case r'item-sneaker-court': return GetSpatialPublicResponseDataProfileItemModelPoolItem.sneakerCourt;
-        case r'item-sneaker-high': return GetSpatialPublicResponseDataProfileItemModelPoolItem.sneakerHigh;
-        case r'item-sneaker-canvas': return GetSpatialPublicResponseDataProfileItemModelPoolItem.sneakerCanvas;
-        case r'item-slide': return GetSpatialPublicResponseDataProfileItemModelPoolItem.slide;
-        case r'item-clog': return GetSpatialPublicResponseDataProfileItemModelPoolItem.clog;
-        case r'item-boot': return GetSpatialPublicResponseDataProfileItemModelPoolItem.boot;
-        case r'item-boot-chelsea': return GetSpatialPublicResponseDataProfileItemModelPoolItem.bootChelsea;
-        case r'item-boot-cowboy': return GetSpatialPublicResponseDataProfileItemModelPoolItem.bootCowboy;
-        case r'item-boot-shearling': return GetSpatialPublicResponseDataProfileItemModelPoolItem.bootShearling;
-        case r'item-heel': return GetSpatialPublicResponseDataProfileItemModelPoolItem.heel;
-        case r'item-loafer': return GetSpatialPublicResponseDataProfileItemModelPoolItem.loafer;
-        case r'item-oxford': return GetSpatialPublicResponseDataProfileItemModelPoolItem.oxford;
-        case r'item-flat': return GetSpatialPublicResponseDataProfileItemModelPoolItem.flat;
-        case r'item-sandal': return GetSpatialPublicResponseDataProfileItemModelPoolItem.sandal;
-        case r'item-cleat': return GetSpatialPublicResponseDataProfileItemModelPoolItem.cleat;
-        case r'item-handbag': return GetSpatialPublicResponseDataProfileItemModelPoolItem.handbag;
-        case r'item-bag-tote': return GetSpatialPublicResponseDataProfileItemModelPoolItem.bagTote;
-        case r'item-bag-crossbody': return GetSpatialPublicResponseDataProfileItemModelPoolItem.bagCrossbody;
-        case r'item-bag-backpack': return GetSpatialPublicResponseDataProfileItemModelPoolItem.bagBackpack;
-        case r'item-bag-clutch': return GetSpatialPublicResponseDataProfileItemModelPoolItem.bagClutch;
-        case r'item-watch': return GetSpatialPublicResponseDataProfileItemModelPoolItem.watch;
-        case r'item-watch-bracelet': return GetSpatialPublicResponseDataProfileItemModelPoolItem.watchBracelet;
-        case r'item-watch-tank': return GetSpatialPublicResponseDataProfileItemModelPoolItem.watchTank;
-        case r'item-watch-smart': return GetSpatialPublicResponseDataProfileItemModelPoolItem.watchSmart;
-        case r'item-phone': return GetSpatialPublicResponseDataProfileItemModelPoolItem.phone;
-        case r'item-laptop': return GetSpatialPublicResponseDataProfileItemModelPoolItem.laptop;
-        case r'item-console': return GetSpatialPublicResponseDataProfileItemModelPoolItem.console;
-        case r'item-controller': return GetSpatialPublicResponseDataProfileItemModelPoolItem.controller;
-        case r'item-headphones': return GetSpatialPublicResponseDataProfileItemModelPoolItem.headphones;
-        case r'item-camera': return GetSpatialPublicResponseDataProfileItemModelPoolItem.camera;
-        case r'item-tablet': return GetSpatialPublicResponseDataProfileItemModelPoolItem.tablet;
-        case r'item-handheld': return GetSpatialPublicResponseDataProfileItemModelPoolItem.handheld;
-        case r'item-mouse': return GetSpatialPublicResponseDataProfileItemModelPoolItem.mouse;
-        case r'item-keyboard': return GetSpatialPublicResponseDataProfileItemModelPoolItem.keyboard;
-        case r'item-speaker': return GetSpatialPublicResponseDataProfileItemModelPoolItem.speaker;
-        case r'item-earbuds': return GetSpatialPublicResponseDataProfileItemModelPoolItem.earbuds;
-        case r'item-tech-box': return GetSpatialPublicResponseDataProfileItemModelPoolItem.techBox;
-        case r'item-skate-deck': return GetSpatialPublicResponseDataProfileItemModelPoolItem.skateDeck;
-        case r'item-tee': return GetSpatialPublicResponseDataProfileItemModelPoolItem.tee;
-        case r'item-hoodie': return GetSpatialPublicResponseDataProfileItemModelPoolItem.hoodie;
-        case r'item-crewneck': return GetSpatialPublicResponseDataProfileItemModelPoolItem.crewneck;
-        case r'item-tee-ls': return GetSpatialPublicResponseDataProfileItemModelPoolItem.teeLs;
-        case r'item-jacket': return GetSpatialPublicResponseDataProfileItemModelPoolItem.jacket;
-        case r'item-jeans': return GetSpatialPublicResponseDataProfileItemModelPoolItem.jeans;
-        case r'item-dress': return GetSpatialPublicResponseDataProfileItemModelPoolItem.dress;
-        case r'item-skirt': return GetSpatialPublicResponseDataProfileItemModelPoolItem.skirt;
-        case r'item-shorts': return GetSpatialPublicResponseDataProfileItemModelPoolItem.shorts;
-        case r'item-tank': return GetSpatialPublicResponseDataProfileItemModelPoolItem.tank;
-        case r'item-polo': return GetSpatialPublicResponseDataProfileItemModelPoolItem.polo;
-        case r'item-shirt': return GetSpatialPublicResponseDataProfileItemModelPoolItem.shirt;
-        case r'item-vest': return GetSpatialPublicResponseDataProfileItemModelPoolItem.vest;
-        case r'item-cap': return GetSpatialPublicResponseDataProfileItemModelPoolItem.cap;
-        case r'item-beanie': return GetSpatialPublicResponseDataProfileItemModelPoolItem.beanie;
-        case r'item-bucket': return GetSpatialPublicResponseDataProfileItemModelPoolItem.bucket;
-        case r'item-flat-cap': return GetSpatialPublicResponseDataProfileItemModelPoolItem.flatCap;
-        case r'item-balaclava': return GetSpatialPublicResponseDataProfileItemModelPoolItem.balaclava;
-        case r'item-socks': return GetSpatialPublicResponseDataProfileItemModelPoolItem.socks;
-        case r'item-gloves': return GetSpatialPublicResponseDataProfileItemModelPoolItem.gloves;
-        case r'item-scarf': return GetSpatialPublicResponseDataProfileItemModelPoolItem.scarf;
-        case r'item-keychain': return GetSpatialPublicResponseDataProfileItemModelPoolItem.keychain;
-        case r'item-sunglasses': return GetSpatialPublicResponseDataProfileItemModelPoolItem.sunglasses;
-        case r'item-tie': return GetSpatialPublicResponseDataProfileItemModelPoolItem.tie;
-        case r'item-headband': return GetSpatialPublicResponseDataProfileItemModelPoolItem.headband;
-        case r'item-pin-card': return GetSpatialPublicResponseDataProfileItemModelPoolItem.pinCard;
-        case r'item-mug': return GetSpatialPublicResponseDataProfileItemModelPoolItem.mug;
-        case r'item-plate': return GetSpatialPublicResponseDataProfileItemModelPoolItem.plate;
-        case r'item-lighter': return GetSpatialPublicResponseDataProfileItemModelPoolItem.lighter;
-        case r'item-belt': return GetSpatialPublicResponseDataProfileItemModelPoolItem.belt;
-        case r'item-retail-box': return GetSpatialPublicResponseDataProfileItemModelPoolItem.retailBox;
-        case r'item-ring': return GetSpatialPublicResponseDataProfileItemModelPoolItem.ring;
-        case r'item-necklace': return GetSpatialPublicResponseDataProfileItemModelPoolItem.necklace;
-        case r'item-perfume': return GetSpatialPublicResponseDataProfileItemModelPoolItem.perfume;
-        case r'item-booster-box': return GetSpatialPublicResponseDataProfileItemModelPoolItem.boosterBox;
-        case r'item-booster-pack': return GetSpatialPublicResponseDataProfileItemModelPoolItem.boosterPack;
-        case r'item-bullion-bar': return GetSpatialPublicResponseDataProfileItemModelPoolItem.bullionBar;
-        case r'item-ball': return GetSpatialPublicResponseDataProfileItemModelPoolItem.ball;
-        case r'item-guitar': return GetSpatialPublicResponseDataProfileItemModelPoolItem.guitar;
-        case r'item-coin': return GetSpatialPublicResponseDataProfileItemModelPoolItem.coin;
-        case r'item-stamp': return GetSpatialPublicResponseDataProfileItemModelPoolItem.stamp;
-        case r'item-banknote': return GetSpatialPublicResponseDataProfileItemModelPoolItem.banknote;
-        case r'item-figure': return GetSpatialPublicResponseDataProfileItemModelPoolItem.figure;
-        case r'item-figure-box': return GetSpatialPublicResponseDataProfileItemModelPoolItem.figureBox;
-        case r'item-figure-loose': return GetSpatialPublicResponseDataProfileItemModelPoolItem.figureLoose;
+      switch (data) {
+        case r'item-card': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemCard;
+        case r'item-card-slab': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemCardSlab;
+        case r'item-comic': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemComic;
+        case r'item-comic-slab': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemComicSlab;
+        case r'item-vinyl': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemVinyl;
+        case r'item-vinyl-disc': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemVinylDisc;
+        case r'item-funko-box': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemFunkoBox;
+        case r'item-lego-box': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemLegoBox;
+        case r'item-minifig': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemMinifig;
+        case r'item-game-case': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemGameCase;
+        case r'item-book': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBook;
+        case r'item-framed-print': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemFramedPrint;
+        case r'item-sneaker': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemSneaker;
+        case r'item-sneaker-court': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemSneakerCourt;
+        case r'item-sneaker-high': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemSneakerHigh;
+        case r'item-sneaker-canvas': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemSneakerCanvas;
+        case r'item-slide': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemSlide;
+        case r'item-clog': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemClog;
+        case r'item-boot': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBoot;
+        case r'item-boot-chelsea': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBootChelsea;
+        case r'item-boot-cowboy': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBootCowboy;
+        case r'item-boot-shearling': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBootShearling;
+        case r'item-heel': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemHeel;
+        case r'item-loafer': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemLoafer;
+        case r'item-oxford': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemOxford;
+        case r'item-flat': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemFlat;
+        case r'item-sandal': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemSandal;
+        case r'item-cleat': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemCleat;
+        case r'item-handbag': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemHandbag;
+        case r'item-bag-tote': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBagTote;
+        case r'item-bag-crossbody': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBagCrossbody;
+        case r'item-bag-backpack': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBagBackpack;
+        case r'item-bag-clutch': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBagClutch;
+        case r'item-watch': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemWatch;
+        case r'item-watch-bracelet': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemWatchBracelet;
+        case r'item-watch-tank': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemWatchTank;
+        case r'item-watch-smart': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemWatchSmart;
+        case r'item-phone': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemPhone;
+        case r'item-laptop': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemLaptop;
+        case r'item-console': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemConsole;
+        case r'item-controller': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemController;
+        case r'item-headphones': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemHeadphones;
+        case r'item-camera': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemCamera;
+        case r'item-tablet': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemTablet;
+        case r'item-handheld': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemHandheld;
+        case r'item-mouse': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemMouse;
+        case r'item-keyboard': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemKeyboard;
+        case r'item-speaker': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemSpeaker;
+        case r'item-earbuds': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemEarbuds;
+        case r'item-tech-box': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemTechBox;
+        case r'item-skate-deck': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemSkateDeck;
+        case r'item-tee': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemTee;
+        case r'item-hoodie': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemHoodie;
+        case r'item-crewneck': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemCrewneck;
+        case r'item-tee-ls': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemTeeLs;
+        case r'item-jacket': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemJacket;
+        case r'item-jeans': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemJeans;
+        case r'item-dress': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemDress;
+        case r'item-skirt': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemSkirt;
+        case r'item-shorts': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemShorts;
+        case r'item-tank': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemTank;
+        case r'item-polo': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemPolo;
+        case r'item-shirt': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemShirt;
+        case r'item-vest': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemVest;
+        case r'item-cap': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemCap;
+        case r'item-beanie': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBeanie;
+        case r'item-bucket': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBucket;
+        case r'item-flat-cap': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemFlatCap;
+        case r'item-balaclava': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBalaclava;
+        case r'item-socks': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemSocks;
+        case r'item-gloves': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemGloves;
+        case r'item-scarf': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemScarf;
+        case r'item-keychain': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemKeychain;
+        case r'item-sunglasses': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemSunglasses;
+        case r'item-tie': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemTie;
+        case r'item-headband': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemHeadband;
+        case r'item-pin-card': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemPinCard;
+        case r'item-mug': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemMug;
+        case r'item-plate': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemPlate;
+        case r'item-lighter': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemLighter;
+        case r'item-belt': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBelt;
+        case r'item-retail-box': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemRetailBox;
+        case r'item-ring': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemRing;
+        case r'item-necklace': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemNecklace;
+        case r'item-perfume': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemPerfume;
+        case r'item-booster-box': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBoosterBox;
+        case r'item-booster-pack': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBoosterPack;
+        case r'item-bullion-bar': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBullionBar;
+        case r'item-ball': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBall;
+        case r'item-guitar': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemGuitar;
+        case r'item-coin': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemCoin;
+        case r'item-stamp': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemStamp;
+        case r'item-banknote': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemBanknote;
+        case r'item-figure': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemFigure;
+        case r'item-figure-box': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemFigureBox;
+        case r'item-figure-loose': return GetSpatialPublicResponseDataProfileItemModelPoolItem.itemFigureLoose;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -354,7 +272,7 @@ class GetSpatialPublicResponseDataProfileItemModelPoolItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSpatialPublicResponseDataProfileItemModelPoolItemTypeTransformer] instance.
-  static GetSpatialPublicResponseDataProfileItemModelPoolItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSpatialPublicResponseDataProfileItemModelPoolItemTypeTransformer? _instance;
 }
 

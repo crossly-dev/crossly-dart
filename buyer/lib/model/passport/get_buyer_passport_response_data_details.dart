@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -19,45 +19,53 @@ class GetBuyerPassportResponseDataDetails {
     this.serialLast4,
   });
 
-  String maker;
+  String? maker;
 
-  String year;
+  String? year;
 
-  String materials;
+  String? materials;
 
-  String serialLast4;
+  String? serialLast4;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerPassportResponseDataDetails &&
-     other.maker == maker &&
-     other.year == year &&
-     other.materials == materials &&
-     other.serialLast4 == serialLast4;
+    other.maker == maker &&
+    other.year == year &&
+    other.materials == materials &&
+    other.serialLast4 == serialLast4;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (maker == null ? 0 : maker.hashCode) +
-    (year == null ? 0 : year.hashCode) +
-    (materials == null ? 0 : materials.hashCode) +
-    (serialLast4 == null ? 0 : serialLast4.hashCode);
+    // ignore: unnecessary_parenthesis
+    (maker == null ? 0 : maker!.hashCode) +
+    (year == null ? 0 : year!.hashCode) +
+    (materials == null ? 0 : materials!.hashCode) +
+    (serialLast4 == null ? 0 : serialLast4!.hashCode);
 
   @override
   String toString() => 'GetBuyerPassportResponseDataDetails[maker=$maker, year=$year, materials=$materials, serialLast4=$serialLast4]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (maker != null) {
-      json[r'maker'] = maker;
+    if (this.maker != null) {
+      json[r'maker'] = this.maker;
+    } else {
+      json[r'maker'] = null;
     }
-    if (year != null) {
-      json[r'year'] = year;
+    if (this.year != null) {
+      json[r'year'] = this.year;
+    } else {
+      json[r'year'] = null;
     }
-    if (materials != null) {
-      json[r'materials'] = materials;
+    if (this.materials != null) {
+      json[r'materials'] = this.materials;
+    } else {
+      json[r'materials'] = null;
     }
-    if (serialLast4 != null) {
-      json[r'serialLast4'] = serialLast4;
+    if (this.serialLast4 != null) {
+      json[r'serialLast4'] = this.serialLast4;
+    } else {
+      json[r'serialLast4'] = null;
     }
     return json;
   }
@@ -65,9 +73,17 @@ class GetBuyerPassportResponseDataDetails {
   /// Returns a new [GetBuyerPassportResponseDataDetails] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerPassportResponseDataDetails fromJson(dynamic value) {
+  static GetBuyerPassportResponseDataDetails? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetBuyerPassportResponseDataDetails(
         maker: mapValueOfType<String>(json, r'maker'),
         year: mapValueOfType<String>(json, r'year'),
@@ -78,36 +94,48 @@ class GetBuyerPassportResponseDataDetails {
     return null;
   }
 
-  static List<GetBuyerPassportResponseDataDetails> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerPassportResponseDataDetails.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerPassportResponseDataDetails>[];
+  static List<GetBuyerPassportResponseDataDetails> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerPassportResponseDataDetails>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerPassportResponseDataDetails.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerPassportResponseDataDetails> mapFromJson(dynamic json) {
     final map = <String, GetBuyerPassportResponseDataDetails>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerPassportResponseDataDetails.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerPassportResponseDataDetails.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerPassportResponseDataDetails-objects as value to a dart map
-  static Map<String, List<GetBuyerPassportResponseDataDetails>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerPassportResponseDataDetails>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerPassportResponseDataDetails>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerPassportResponseDataDetails.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerPassportResponseDataDetails.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

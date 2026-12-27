@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -15,87 +15,97 @@ class ListBrandingBrandSellersItem {
   ListBrandingBrandSellersItem({
     this.storeName,
     this.storeSlug,
-    @required this.id,
-    @required this.createdAt,
-    @required this.status,
-    this.storefrontId,
+    required this.status,
     this.note,
-    @required this.sellerUserId,
-    @required this.partnerId,
+    required this.id,
+    required this.partnerId,
+    required this.createdAt,
+    this.storefrontId,
+    required this.sellerUserId,
     this.decidedAt,
   });
 
-  String storeName;
+  String? storeName;
 
-  String storeSlug;
-
-  String id;
-
-  DateTime createdAt;
+  String? storeSlug;
 
   String status;
 
-  String storefrontId;
+  String? note;
 
-  String note;
-
-  String sellerUserId;
+  String id;
 
   String partnerId;
 
-  DateTime decidedAt;
+  DateTime createdAt;
+
+  String? storefrontId;
+
+  String sellerUserId;
+
+  DateTime? decidedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListBrandingBrandSellersItem &&
-     other.storeName == storeName &&
-     other.storeSlug == storeSlug &&
-     other.id == id &&
-     other.createdAt == createdAt &&
-     other.status == status &&
-     other.storefrontId == storefrontId &&
-     other.note == note &&
-     other.sellerUserId == sellerUserId &&
-     other.partnerId == partnerId &&
-     other.decidedAt == decidedAt;
+    other.storeName == storeName &&
+    other.storeSlug == storeSlug &&
+    other.status == status &&
+    other.note == note &&
+    other.id == id &&
+    other.partnerId == partnerId &&
+    other.createdAt == createdAt &&
+    other.storefrontId == storefrontId &&
+    other.sellerUserId == sellerUserId &&
+    other.decidedAt == decidedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (storeName == null ? 0 : storeName.hashCode) +
-    (storeSlug == null ? 0 : storeSlug.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (partnerId == null ? 0 : partnerId.hashCode) +
-    (decidedAt == null ? 0 : decidedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (storeName == null ? 0 : storeName!.hashCode) +
+    (storeSlug == null ? 0 : storeSlug!.hashCode) +
+    (status.hashCode) +
+    (note == null ? 0 : note!.hashCode) +
+    (id.hashCode) +
+    (partnerId.hashCode) +
+    (createdAt.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (sellerUserId.hashCode) +
+    (decidedAt == null ? 0 : decidedAt!.hashCode);
 
   @override
-  String toString() => 'ListBrandingBrandSellersItem[storeName=$storeName, storeSlug=$storeSlug, id=$id, createdAt=$createdAt, status=$status, storefrontId=$storefrontId, note=$note, sellerUserId=$sellerUserId, partnerId=$partnerId, decidedAt=$decidedAt]';
+  String toString() => 'ListBrandingBrandSellersItem[storeName=$storeName, storeSlug=$storeSlug, status=$status, note=$note, id=$id, partnerId=$partnerId, createdAt=$createdAt, storefrontId=$storefrontId, sellerUserId=$sellerUserId, decidedAt=$decidedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (storeName != null) {
-      json[r'storeName'] = storeName;
+    if (this.storeName != null) {
+      json[r'storeName'] = this.storeName;
+    } else {
+      json[r'storeName'] = null;
     }
-    if (storeSlug != null) {
-      json[r'storeSlug'] = storeSlug;
+    if (this.storeSlug != null) {
+      json[r'storeSlug'] = this.storeSlug;
+    } else {
+      json[r'storeSlug'] = null;
     }
-      json[r'id'] = id;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'status'] = status;
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+      json[r'status'] = this.status;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
-    if (note != null) {
-      json[r'note'] = note;
+      json[r'id'] = this.id;
+      json[r'partnerId'] = this.partnerId;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-      json[r'sellerUserId'] = sellerUserId;
-      json[r'partnerId'] = partnerId;
-    if (decidedAt != null) {
-      json[r'decidedAt'] = decidedAt.toUtc().toIso8601String();
+      json[r'sellerUserId'] = this.sellerUserId;
+    if (this.decidedAt != null) {
+      json[r'decidedAt'] = this.decidedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'decidedAt'] = null;
     }
     return json;
   }
@@ -103,55 +113,90 @@ class ListBrandingBrandSellersItem {
   /// Returns a new [ListBrandingBrandSellersItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListBrandingBrandSellersItem fromJson(dynamic value) {
+  static ListBrandingBrandSellersItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "ListBrandingBrandSellersItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListBrandingBrandSellersItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListBrandingBrandSellersItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListBrandingBrandSellersItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'partnerId'), 'Required key "ListBrandingBrandSellersItem[partnerId]" is missing from JSON.');
+        assert(json[r'partnerId'] != null, 'Required key "ListBrandingBrandSellersItem[partnerId]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListBrandingBrandSellersItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListBrandingBrandSellersItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'sellerUserId'), 'Required key "ListBrandingBrandSellersItem[sellerUserId]" is missing from JSON.');
+        assert(json[r'sellerUserId'] != null, 'Required key "ListBrandingBrandSellersItem[sellerUserId]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListBrandingBrandSellersItem(
         storeName: mapValueOfType<String>(json, r'storeName'),
         storeSlug: mapValueOfType<String>(json, r'storeSlug'),
-        id: mapValueOfType<String>(json, r'id'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        status: mapValueOfType<String>(json, r'status'),
-        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        status: mapValueOfType<String>(json, r'status')!,
         note: mapValueOfType<String>(json, r'note'),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
-        partnerId: mapValueOfType<String>(json, r'partnerId'),
-        decidedAt: mapDateTime(json, r'decidedAt', ''),
+        id: mapValueOfType<String>(json, r'id')!,
+        partnerId: mapValueOfType<String>(json, r'partnerId')!,
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId')!,
+        decidedAt: mapDateTime(json, r'decidedAt', r''),
       );
     }
     return null;
   }
 
-  static List<ListBrandingBrandSellersItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListBrandingBrandSellersItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListBrandingBrandSellersItem>[];
+  static List<ListBrandingBrandSellersItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListBrandingBrandSellersItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListBrandingBrandSellersItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListBrandingBrandSellersItem> mapFromJson(dynamic json) {
     final map = <String, ListBrandingBrandSellersItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListBrandingBrandSellersItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListBrandingBrandSellersItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListBrandingBrandSellersItem-objects as value to a dart map
-  static Map<String, List<ListBrandingBrandSellersItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListBrandingBrandSellersItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListBrandingBrandSellersItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListBrandingBrandSellersItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListBrandingBrandSellersItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'id',
+    'partnerId',
+    'createdAt',
+    'sellerUserId',
+  };
 }
 

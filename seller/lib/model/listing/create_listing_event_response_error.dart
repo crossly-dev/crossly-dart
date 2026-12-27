@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateListingEventResponseError {
   /// Returns a new [CreateListingEventResponseError] instance.
   CreateListingEventResponseError({
-    @required this.code,
-    @required this.message,
+    required this.code,
+    required this.message,
   });
 
   CreateListingEventResponseErrorCodeEnum code;
@@ -23,135 +23,151 @@ class CreateListingEventResponseError {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingEventResponseError &&
-     other.code == code &&
-     other.message == message;
+    other.code == code &&
+    other.message == message;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (code == null ? 0 : code.hashCode) +
-    (message == null ? 0 : message.hashCode);
+    // ignore: unnecessary_parenthesis
+    (code.hashCode) +
+    (message.hashCode);
 
   @override
   String toString() => 'CreateListingEventResponseError[code=$code, message=$message]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'code'] = code;
-      json[r'message'] = message;
+      json[r'code'] = this.code;
+      json[r'message'] = this.message;
     return json;
   }
 
   /// Returns a new [CreateListingEventResponseError] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingEventResponseError fromJson(dynamic value) {
+  static CreateListingEventResponseError? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'code'), 'Required key "CreateListingEventResponseError[code]" is missing from JSON.');
+        assert(json[r'code'] != null, 'Required key "CreateListingEventResponseError[code]" has a null value in JSON.');
+        assert(json.containsKey(r'message'), 'Required key "CreateListingEventResponseError[message]" is missing from JSON.');
+        assert(json[r'message'] != null, 'Required key "CreateListingEventResponseError[message]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateListingEventResponseError(
-        code: CreateListingEventResponseErrorCodeEnum.fromJson(json[r'code']),
-        message: mapValueOfType<String>(json, r'message'),
+        code: CreateListingEventResponseErrorCodeEnum.fromJson(json[r'code'])!,
+        message: mapValueOfType<String>(json, r'message')!,
       );
     }
     return null;
   }
 
-  static List<CreateListingEventResponseError> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingEventResponseError.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingEventResponseError>[];
+  static List<CreateListingEventResponseError> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingEventResponseError>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingEventResponseError.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingEventResponseError> mapFromJson(dynamic json) {
     final map = <String, CreateListingEventResponseError>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingEventResponseError.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingEventResponseError.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingEventResponseError-objects as value to a dart map
-  static Map<String, List<CreateListingEventResponseError>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingEventResponseError>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingEventResponseError>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingEventResponseError.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingEventResponseError.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'code',
+    'message',
+  };
 }
 
 
-class CreateListingEventResponseErrorCodeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingEventResponseErrorCodeEnum._(this.value);
+enum CreateListingEventResponseErrorCodeEnum {
+  appTokenRequired._(r'app_token_required'),
+  platformNotSupported._(r'platform_not_supported'),
+  itemNotFound._(r'item_not_found'),
+  itemNotActive._(r'item_not_active'),
+  itemNotOwned._(r'item_not_owned'),
+  snapshotRequired._(r'snapshot_required'),
+  managedByAnotherApp._(r'managed_by_another_app'),
+  listingPlatformConflict._(r'listing_platform_conflict'),
+  externalIdLinkedElsewhere._(r'external_id_linked_elsewhere'),
+  listingNotFound._(r'listing_not_found'),
+  listingNotManaged._(r'listing_not_managed'),
+  notManagingApp._(r'not_managing_app'),
+  listingManagedElsewhere._(r'listing_managed_elsewhere'),
+  eventInvalid._(r'event_invalid'),
+  commandNotFound._(r'command_not_found'),
+  commandStateConflict._(r'command_state_conflict'),
+  orderNotFound._(r'order_not_found'),
+  completionInvalid._(r'completion_invalid'),
+  platformUnavailable._(r'platform_unavailable'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingEventResponseErrorCodeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const appTokenRequired = CreateListingEventResponseErrorCodeEnum._(r'app_token_required');
-  static const platformNotSupported = CreateListingEventResponseErrorCodeEnum._(r'platform_not_supported');
-  static const itemNotFound = CreateListingEventResponseErrorCodeEnum._(r'item_not_found');
-  static const itemNotActive = CreateListingEventResponseErrorCodeEnum._(r'item_not_active');
-  static const itemNotOwned = CreateListingEventResponseErrorCodeEnum._(r'item_not_owned');
-  static const snapshotRequired = CreateListingEventResponseErrorCodeEnum._(r'snapshot_required');
-  static const managedByAnotherApp = CreateListingEventResponseErrorCodeEnum._(r'managed_by_another_app');
-  static const listingPlatformConflict = CreateListingEventResponseErrorCodeEnum._(r'listing_platform_conflict');
-  static const externalIdLinkedElsewhere = CreateListingEventResponseErrorCodeEnum._(r'external_id_linked_elsewhere');
-  static const listingNotFound = CreateListingEventResponseErrorCodeEnum._(r'listing_not_found');
-  static const listingNotManaged = CreateListingEventResponseErrorCodeEnum._(r'listing_not_managed');
-  static const notManagingApp = CreateListingEventResponseErrorCodeEnum._(r'not_managing_app');
-  static const listingManagedElsewhere = CreateListingEventResponseErrorCodeEnum._(r'listing_managed_elsewhere');
-  static const eventInvalid = CreateListingEventResponseErrorCodeEnum._(r'event_invalid');
-  static const commandNotFound = CreateListingEventResponseErrorCodeEnum._(r'command_not_found');
-  static const commandStateConflict = CreateListingEventResponseErrorCodeEnum._(r'command_state_conflict');
-  static const orderNotFound = CreateListingEventResponseErrorCodeEnum._(r'order_not_found');
-  static const completionInvalid = CreateListingEventResponseErrorCodeEnum._(r'completion_invalid');
-  static const platformUnavailable = CreateListingEventResponseErrorCodeEnum._(r'platform_unavailable');
+  /// Returns the instance of [CreateListingEventResponseErrorCodeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingEventResponseErrorCodeEnum? fromJson(dynamic value) => CreateListingEventResponseErrorCodeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingEventResponseErrorCodeEnum].
-  static const values = <CreateListingEventResponseErrorCodeEnum>[
-    appTokenRequired,
-    platformNotSupported,
-    itemNotFound,
-    itemNotActive,
-    itemNotOwned,
-    snapshotRequired,
-    managedByAnotherApp,
-    listingPlatformConflict,
-    externalIdLinkedElsewhere,
-    listingNotFound,
-    listingNotManaged,
-    notManagingApp,
-    listingManagedElsewhere,
-    eventInvalid,
-    commandNotFound,
-    commandStateConflict,
-    orderNotFound,
-    completionInvalid,
-    platformUnavailable,
-  ];
-
-  static CreateListingEventResponseErrorCodeEnum fromJson(dynamic value) =>
-    CreateListingEventResponseErrorCodeEnumTypeTransformer().decode(value);
-
-  static List<CreateListingEventResponseErrorCodeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingEventResponseErrorCodeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingEventResponseErrorCodeEnum>[];
+  /// Returns a [List] containing instances of [CreateListingEventResponseErrorCodeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingEventResponseErrorCodeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingEventResponseErrorCodeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingEventResponseErrorCodeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingEventResponseErrorCodeEnum] to String,
@@ -161,9 +177,10 @@ class CreateListingEventResponseErrorCodeEnumTypeTransformer {
 
   const CreateListingEventResponseErrorCodeEnumTypeTransformer._();
 
-  String encode(CreateListingEventResponseErrorCodeEnum data) => data.value;
+  String encode(CreateListingEventResponseErrorCodeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingEventResponseErrorCodeEnum.
+  /// Returns the instance of [CreateListingEventResponseErrorCodeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -171,9 +188,12 @@ class CreateListingEventResponseErrorCodeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingEventResponseErrorCodeEnum decode(dynamic data, {bool allowNull}) {
+  CreateListingEventResponseErrorCodeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingEventResponseErrorCodeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'app_token_required': return CreateListingEventResponseErrorCodeEnum.appTokenRequired;
         case r'platform_not_supported': return CreateListingEventResponseErrorCodeEnum.platformNotSupported;
         case r'item_not_found': return CreateListingEventResponseErrorCodeEnum.itemNotFound;
@@ -194,7 +214,7 @@ class CreateListingEventResponseErrorCodeEnumTypeTransformer {
         case r'completion_invalid': return CreateListingEventResponseErrorCodeEnum.completionInvalid;
         case r'platform_unavailable': return CreateListingEventResponseErrorCodeEnum.platformUnavailable;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -202,8 +222,8 @@ class CreateListingEventResponseErrorCodeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateListingEventResponseErrorCodeEnumTypeTransformer] instance.
-  static CreateListingEventResponseErrorCodeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingEventResponseErrorCodeEnumTypeTransformer? _instance;
 }
 
 

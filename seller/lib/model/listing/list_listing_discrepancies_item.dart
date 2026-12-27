@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,26 +13,28 @@ part of openapi.api;
 class ListListingDiscrepanciesItem {
   /// Returns a new [ListListingDiscrepanciesItem] instance.
   ListListingDiscrepanciesItem({
-    @required this.id,
-    @required this.createdAt,
-    @required this.updatedAt,
-    @required this.userId,
-    @required this.platform,
-    @required this.accountSlot,
-    @required this.marketplaceId,
-    @required this.source_,
-    @required this.listingId,
+    required this.id,
+    required this.platform,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.userId,
+    required this.accountSlot,
+    required this.marketplaceId,
+    required this.source_,
+    required this.field,
+    required this.listingId,
     this.lastError,
-    @required this.field,
     this.ourValue,
     this.remoteValue,
-    @required this.firstDetectedAt,
-    @required this.lastDetectedAt,
+    required this.firstDetectedAt,
+    required this.lastDetectedAt,
     this.dismissedAt,
     this.dismissedRemoteValue,
   });
 
   String id;
+
+  String platform;
 
   DateTime createdAt;
 
@@ -40,104 +42,112 @@ class ListListingDiscrepanciesItem {
 
   String userId;
 
-  String platform;
-
   num accountSlot;
 
   String marketplaceId;
 
   String source_;
 
-  String listingId;
-
-  String lastError;
-
   String field;
 
-  String ourValue;
+  String listingId;
 
-  String remoteValue;
+  String? lastError;
+
+  String? ourValue;
+
+  String? remoteValue;
 
   DateTime firstDetectedAt;
 
   DateTime lastDetectedAt;
 
-  DateTime dismissedAt;
+  DateTime? dismissedAt;
 
-  String dismissedRemoteValue;
+  String? dismissedRemoteValue;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListListingDiscrepanciesItem &&
-     other.id == id &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt &&
-     other.userId == userId &&
-     other.platform == platform &&
-     other.accountSlot == accountSlot &&
-     other.marketplaceId == marketplaceId &&
-     other.source_ == source_ &&
-     other.listingId == listingId &&
-     other.lastError == lastError &&
-     other.field == field &&
-     other.ourValue == ourValue &&
-     other.remoteValue == remoteValue &&
-     other.firstDetectedAt == firstDetectedAt &&
-     other.lastDetectedAt == lastDetectedAt &&
-     other.dismissedAt == dismissedAt &&
-     other.dismissedRemoteValue == dismissedRemoteValue;
+    other.id == id &&
+    other.platform == platform &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt &&
+    other.userId == userId &&
+    other.accountSlot == accountSlot &&
+    other.marketplaceId == marketplaceId &&
+    other.source_ == source_ &&
+    other.field == field &&
+    other.listingId == listingId &&
+    other.lastError == lastError &&
+    other.ourValue == ourValue &&
+    other.remoteValue == remoteValue &&
+    other.firstDetectedAt == firstDetectedAt &&
+    other.lastDetectedAt == lastDetectedAt &&
+    other.dismissedAt == dismissedAt &&
+    other.dismissedRemoteValue == dismissedRemoteValue;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (userId == null ? 0 : userId.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (accountSlot == null ? 0 : accountSlot.hashCode) +
-    (marketplaceId == null ? 0 : marketplaceId.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (listingId == null ? 0 : listingId.hashCode) +
-    (lastError == null ? 0 : lastError.hashCode) +
-    (field == null ? 0 : field.hashCode) +
-    (ourValue == null ? 0 : ourValue.hashCode) +
-    (remoteValue == null ? 0 : remoteValue.hashCode) +
-    (firstDetectedAt == null ? 0 : firstDetectedAt.hashCode) +
-    (lastDetectedAt == null ? 0 : lastDetectedAt.hashCode) +
-    (dismissedAt == null ? 0 : dismissedAt.hashCode) +
-    (dismissedRemoteValue == null ? 0 : dismissedRemoteValue.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (platform.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode) +
+    (userId.hashCode) +
+    (accountSlot.hashCode) +
+    (marketplaceId.hashCode) +
+    (source_.hashCode) +
+    (field.hashCode) +
+    (listingId.hashCode) +
+    (lastError == null ? 0 : lastError!.hashCode) +
+    (ourValue == null ? 0 : ourValue!.hashCode) +
+    (remoteValue == null ? 0 : remoteValue!.hashCode) +
+    (firstDetectedAt.hashCode) +
+    (lastDetectedAt.hashCode) +
+    (dismissedAt == null ? 0 : dismissedAt!.hashCode) +
+    (dismissedRemoteValue == null ? 0 : dismissedRemoteValue!.hashCode);
 
   @override
-  String toString() => 'ListListingDiscrepanciesItem[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, platform=$platform, accountSlot=$accountSlot, marketplaceId=$marketplaceId, source_=$source_, listingId=$listingId, lastError=$lastError, field=$field, ourValue=$ourValue, remoteValue=$remoteValue, firstDetectedAt=$firstDetectedAt, lastDetectedAt=$lastDetectedAt, dismissedAt=$dismissedAt, dismissedRemoteValue=$dismissedRemoteValue]';
+  String toString() => 'ListListingDiscrepanciesItem[id=$id, platform=$platform, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, accountSlot=$accountSlot, marketplaceId=$marketplaceId, source_=$source_, field=$field, listingId=$listingId, lastError=$lastError, ourValue=$ourValue, remoteValue=$remoteValue, firstDetectedAt=$firstDetectedAt, lastDetectedAt=$lastDetectedAt, dismissedAt=$dismissedAt, dismissedRemoteValue=$dismissedRemoteValue]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
-      json[r'userId'] = userId;
-      json[r'platform'] = platform;
-      json[r'accountSlot'] = accountSlot;
-      json[r'marketplaceId'] = marketplaceId;
-      json[r'source'] = source_;
-      json[r'listingId'] = listingId;
-    if (lastError != null) {
-      json[r'lastError'] = lastError;
+      json[r'id'] = this.id;
+      json[r'platform'] = this.platform;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+      json[r'updatedAt'] = this.updatedAt.toUtc().toIso8601String();
+      json[r'userId'] = this.userId;
+      json[r'accountSlot'] = this.accountSlot;
+      json[r'marketplaceId'] = this.marketplaceId;
+      json[r'source'] = this.source_;
+      json[r'field'] = this.field;
+      json[r'listingId'] = this.listingId;
+    if (this.lastError != null) {
+      json[r'lastError'] = this.lastError;
+    } else {
+      json[r'lastError'] = null;
     }
-      json[r'field'] = field;
-    if (ourValue != null) {
-      json[r'ourValue'] = ourValue;
+    if (this.ourValue != null) {
+      json[r'ourValue'] = this.ourValue;
+    } else {
+      json[r'ourValue'] = null;
     }
-    if (remoteValue != null) {
-      json[r'remoteValue'] = remoteValue;
+    if (this.remoteValue != null) {
+      json[r'remoteValue'] = this.remoteValue;
+    } else {
+      json[r'remoteValue'] = null;
     }
-      json[r'firstDetectedAt'] = firstDetectedAt.toUtc().toIso8601String();
-      json[r'lastDetectedAt'] = lastDetectedAt.toUtc().toIso8601String();
-    if (dismissedAt != null) {
-      json[r'dismissedAt'] = dismissedAt.toUtc().toIso8601String();
+      json[r'firstDetectedAt'] = this.firstDetectedAt.toUtc().toIso8601String();
+      json[r'lastDetectedAt'] = this.lastDetectedAt.toUtc().toIso8601String();
+    if (this.dismissedAt != null) {
+      json[r'dismissedAt'] = this.dismissedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'dismissedAt'] = null;
     }
-    if (dismissedRemoteValue != null) {
-      json[r'dismissedRemoteValue'] = dismissedRemoteValue;
+    if (this.dismissedRemoteValue != null) {
+      json[r'dismissedRemoteValue'] = this.dismissedRemoteValue;
+    } else {
+      json[r'dismissedRemoteValue'] = null;
     }
     return json;
   }
@@ -145,64 +155,118 @@ class ListListingDiscrepanciesItem {
   /// Returns a new [ListListingDiscrepanciesItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListListingDiscrepanciesItem fromJson(dynamic value) {
+  static ListListingDiscrepanciesItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListListingDiscrepanciesItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListListingDiscrepanciesItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'platform'), 'Required key "ListListingDiscrepanciesItem[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "ListListingDiscrepanciesItem[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListListingDiscrepanciesItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListListingDiscrepanciesItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "ListListingDiscrepanciesItem[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "ListListingDiscrepanciesItem[updatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'userId'), 'Required key "ListListingDiscrepanciesItem[userId]" is missing from JSON.');
+        assert(json[r'userId'] != null, 'Required key "ListListingDiscrepanciesItem[userId]" has a null value in JSON.');
+        assert(json.containsKey(r'accountSlot'), 'Required key "ListListingDiscrepanciesItem[accountSlot]" is missing from JSON.');
+        assert(json[r'accountSlot'] != null, 'Required key "ListListingDiscrepanciesItem[accountSlot]" has a null value in JSON.');
+        assert(json.containsKey(r'marketplaceId'), 'Required key "ListListingDiscrepanciesItem[marketplaceId]" is missing from JSON.');
+        assert(json[r'marketplaceId'] != null, 'Required key "ListListingDiscrepanciesItem[marketplaceId]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "ListListingDiscrepanciesItem[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "ListListingDiscrepanciesItem[source]" has a null value in JSON.');
+        assert(json.containsKey(r'field'), 'Required key "ListListingDiscrepanciesItem[field]" is missing from JSON.');
+        assert(json[r'field'] != null, 'Required key "ListListingDiscrepanciesItem[field]" has a null value in JSON.');
+        assert(json.containsKey(r'listingId'), 'Required key "ListListingDiscrepanciesItem[listingId]" is missing from JSON.');
+        assert(json[r'listingId'] != null, 'Required key "ListListingDiscrepanciesItem[listingId]" has a null value in JSON.');
+        assert(json.containsKey(r'firstDetectedAt'), 'Required key "ListListingDiscrepanciesItem[firstDetectedAt]" is missing from JSON.');
+        assert(json[r'firstDetectedAt'] != null, 'Required key "ListListingDiscrepanciesItem[firstDetectedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'lastDetectedAt'), 'Required key "ListListingDiscrepanciesItem[lastDetectedAt]" is missing from JSON.');
+        assert(json[r'lastDetectedAt'] != null, 'Required key "ListListingDiscrepanciesItem[lastDetectedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListListingDiscrepanciesItem(
-        id: mapValueOfType<String>(json, r'id'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        updatedAt: mapDateTime(json, r'updatedAt', ''),
-        userId: mapValueOfType<String>(json, r'userId'),
-        platform: mapValueOfType<String>(json, r'platform'),
-        accountSlot: json[r'accountSlot'] == null
-          ? null
-          : num.parse(json[r'accountSlot'].toString()),
-        marketplaceId: mapValueOfType<String>(json, r'marketplaceId'),
-        source_: mapValueOfType<String>(json, r'source'),
-        listingId: mapValueOfType<String>(json, r'listingId'),
+        id: mapValueOfType<String>(json, r'id')!,
+        platform: mapValueOfType<String>(json, r'platform')!,
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
+        updatedAt: mapDateTime(json, r'updatedAt', r'')!,
+        userId: mapValueOfType<String>(json, r'userId')!,
+        accountSlot: num.parse('${json[r'accountSlot']}'),
+        marketplaceId: mapValueOfType<String>(json, r'marketplaceId')!,
+        source_: mapValueOfType<String>(json, r'source')!,
+        field: mapValueOfType<String>(json, r'field')!,
+        listingId: mapValueOfType<String>(json, r'listingId')!,
         lastError: mapValueOfType<String>(json, r'lastError'),
-        field: mapValueOfType<String>(json, r'field'),
         ourValue: mapValueOfType<String>(json, r'ourValue'),
         remoteValue: mapValueOfType<String>(json, r'remoteValue'),
-        firstDetectedAt: mapDateTime(json, r'firstDetectedAt', ''),
-        lastDetectedAt: mapDateTime(json, r'lastDetectedAt', ''),
-        dismissedAt: mapDateTime(json, r'dismissedAt', ''),
+        firstDetectedAt: mapDateTime(json, r'firstDetectedAt', r'')!,
+        lastDetectedAt: mapDateTime(json, r'lastDetectedAt', r'')!,
+        dismissedAt: mapDateTime(json, r'dismissedAt', r''),
         dismissedRemoteValue: mapValueOfType<String>(json, r'dismissedRemoteValue'),
       );
     }
     return null;
   }
 
-  static List<ListListingDiscrepanciesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListListingDiscrepanciesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListListingDiscrepanciesItem>[];
+  static List<ListListingDiscrepanciesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListListingDiscrepanciesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListListingDiscrepanciesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListListingDiscrepanciesItem> mapFromJson(dynamic json) {
     final map = <String, ListListingDiscrepanciesItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListListingDiscrepanciesItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListListingDiscrepanciesItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListListingDiscrepanciesItem-objects as value to a dart map
-  static Map<String, List<ListListingDiscrepanciesItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListListingDiscrepanciesItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListListingDiscrepanciesItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListListingDiscrepanciesItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListListingDiscrepanciesItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'platform',
+    'createdAt',
+    'updatedAt',
+    'userId',
+    'accountSlot',
+    'marketplaceId',
+    'source',
+    'field',
+    'listingId',
+    'firstDetectedAt',
+    'lastDetectedAt',
+  };
 }
 

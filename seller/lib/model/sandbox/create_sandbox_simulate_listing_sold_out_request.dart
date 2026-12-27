@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateSandboxSimulateListingSoldOutRequest {
   /// Returns a new [CreateSandboxSimulateListingSoldOutRequest] instance.
   CreateSandboxSimulateListingSoldOutRequest({
-    @required this.listingId,
-    @required this.platform,
+    required this.listingId,
+    required this.platform,
   });
 
   String listingId;
@@ -23,69 +23,95 @@ class CreateSandboxSimulateListingSoldOutRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateSandboxSimulateListingSoldOutRequest &&
-     other.listingId == listingId &&
-     other.platform == platform;
+    other.listingId == listingId &&
+    other.platform == platform;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (listingId == null ? 0 : listingId.hashCode) +
-    (platform == null ? 0 : platform.hashCode);
+    // ignore: unnecessary_parenthesis
+    (listingId.hashCode) +
+    (platform.hashCode);
 
   @override
   String toString() => 'CreateSandboxSimulateListingSoldOutRequest[listingId=$listingId, platform=$platform]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'listingId'] = listingId;
-      json[r'platform'] = platform;
+      json[r'listingId'] = this.listingId;
+      json[r'platform'] = this.platform;
     return json;
   }
 
   /// Returns a new [CreateSandboxSimulateListingSoldOutRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateSandboxSimulateListingSoldOutRequest fromJson(dynamic value) {
+  static CreateSandboxSimulateListingSoldOutRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'listingId'), 'Required key "CreateSandboxSimulateListingSoldOutRequest[listingId]" is missing from JSON.');
+        assert(json[r'listingId'] != null, 'Required key "CreateSandboxSimulateListingSoldOutRequest[listingId]" has a null value in JSON.');
+        assert(json.containsKey(r'platform'), 'Required key "CreateSandboxSimulateListingSoldOutRequest[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "CreateSandboxSimulateListingSoldOutRequest[platform]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateSandboxSimulateListingSoldOutRequest(
-        listingId: mapValueOfType<String>(json, r'listingId'),
-        platform: mapValueOfType<String>(json, r'platform'),
+        listingId: mapValueOfType<String>(json, r'listingId')!,
+        platform: mapValueOfType<String>(json, r'platform')!,
       );
     }
     return null;
   }
 
-  static List<CreateSandboxSimulateListingSoldOutRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSandboxSimulateListingSoldOutRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSandboxSimulateListingSoldOutRequest>[];
+  static List<CreateSandboxSimulateListingSoldOutRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSandboxSimulateListingSoldOutRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSandboxSimulateListingSoldOutRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateSandboxSimulateListingSoldOutRequest> mapFromJson(dynamic json) {
     final map = <String, CreateSandboxSimulateListingSoldOutRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateSandboxSimulateListingSoldOutRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateSandboxSimulateListingSoldOutRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateSandboxSimulateListingSoldOutRequest-objects as value to a dart map
-  static Map<String, List<CreateSandboxSimulateListingSoldOutRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateSandboxSimulateListingSoldOutRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateSandboxSimulateListingSoldOutRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateSandboxSimulateListingSoldOutRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateSandboxSimulateListingSoldOutRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'listingId',
+    'platform',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,23 +13,23 @@ part of openapi.api;
 class GetAnalyticCompareResponseDataColumns {
   /// Returns a new [GetAnalyticCompareResponseDataColumns] instance.
   GetAnalyticCompareResponseDataColumns({
-    @required this.listingId,
-    @required this.title,
+    required this.listingId,
+    required this.title,
     this.imageUrl,
     this.priceCents,
-    @required this.status,
-    @required this.photoCount,
-    @required this.titleLength,
-    @required this.descriptionLength,
-    @required this.qualityScore,
+    required this.status,
+    required this.photoCount,
+    required this.titleLength,
+    required this.descriptionLength,
+    required this.qualityScore,
     this.channels = const [],
     this.daysListed,
     this.views,
     this.favorites,
-    @required this.offers,
+    required this.offers,
     this.favoriteRate,
     this.viewToOfferRate,
-    @required this.sold,
+    required this.sold,
     this.daysToSell,
     this.netProfitCents,
     this.viewsPerDay,
@@ -39,9 +39,9 @@ class GetAnalyticCompareResponseDataColumns {
 
   String title;
 
-  String imageUrl;
+  String? imageUrl;
 
-  num priceCents;
+  num? priceCents;
 
   String status;
 
@@ -55,117 +55,137 @@ class GetAnalyticCompareResponseDataColumns {
 
   List<String> channels;
 
-  num daysListed;
+  num? daysListed;
 
-  num views;
+  num? views;
 
-  num favorites;
+  num? favorites;
 
   num offers;
 
-  num favoriteRate;
+  num? favoriteRate;
 
-  num viewToOfferRate;
+  num? viewToOfferRate;
 
   bool sold;
 
-  num daysToSell;
+  num? daysToSell;
 
-  num netProfitCents;
+  num? netProfitCents;
 
-  num viewsPerDay;
+  num? viewsPerDay;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticCompareResponseDataColumns &&
-     other.listingId == listingId &&
-     other.title == title &&
-     other.imageUrl == imageUrl &&
-     other.priceCents == priceCents &&
-     other.status == status &&
-     other.photoCount == photoCount &&
-     other.titleLength == titleLength &&
-     other.descriptionLength == descriptionLength &&
-     other.qualityScore == qualityScore &&
-     other.channels == channels &&
-     other.daysListed == daysListed &&
-     other.views == views &&
-     other.favorites == favorites &&
-     other.offers == offers &&
-     other.favoriteRate == favoriteRate &&
-     other.viewToOfferRate == viewToOfferRate &&
-     other.sold == sold &&
-     other.daysToSell == daysToSell &&
-     other.netProfitCents == netProfitCents &&
-     other.viewsPerDay == viewsPerDay;
+    other.listingId == listingId &&
+    other.title == title &&
+    other.imageUrl == imageUrl &&
+    other.priceCents == priceCents &&
+    other.status == status &&
+    other.photoCount == photoCount &&
+    other.titleLength == titleLength &&
+    other.descriptionLength == descriptionLength &&
+    other.qualityScore == qualityScore &&
+    _deepEquality.equals(other.channels, channels) &&
+    other.daysListed == daysListed &&
+    other.views == views &&
+    other.favorites == favorites &&
+    other.offers == offers &&
+    other.favoriteRate == favoriteRate &&
+    other.viewToOfferRate == viewToOfferRate &&
+    other.sold == sold &&
+    other.daysToSell == daysToSell &&
+    other.netProfitCents == netProfitCents &&
+    other.viewsPerDay == viewsPerDay;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (listingId == null ? 0 : listingId.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (photoCount == null ? 0 : photoCount.hashCode) +
-    (titleLength == null ? 0 : titleLength.hashCode) +
-    (descriptionLength == null ? 0 : descriptionLength.hashCode) +
-    (qualityScore == null ? 0 : qualityScore.hashCode) +
-    (channels == null ? 0 : channels.hashCode) +
-    (daysListed == null ? 0 : daysListed.hashCode) +
-    (views == null ? 0 : views.hashCode) +
-    (favorites == null ? 0 : favorites.hashCode) +
-    (offers == null ? 0 : offers.hashCode) +
-    (favoriteRate == null ? 0 : favoriteRate.hashCode) +
-    (viewToOfferRate == null ? 0 : viewToOfferRate.hashCode) +
-    (sold == null ? 0 : sold.hashCode) +
-    (daysToSell == null ? 0 : daysToSell.hashCode) +
-    (netProfitCents == null ? 0 : netProfitCents.hashCode) +
-    (viewsPerDay == null ? 0 : viewsPerDay.hashCode);
+    // ignore: unnecessary_parenthesis
+    (listingId.hashCode) +
+    (title.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (priceCents == null ? 0 : priceCents!.hashCode) +
+    (status.hashCode) +
+    (photoCount.hashCode) +
+    (titleLength.hashCode) +
+    (descriptionLength.hashCode) +
+    (qualityScore.hashCode) +
+    (channels.hashCode) +
+    (daysListed == null ? 0 : daysListed!.hashCode) +
+    (views == null ? 0 : views!.hashCode) +
+    (favorites == null ? 0 : favorites!.hashCode) +
+    (offers.hashCode) +
+    (favoriteRate == null ? 0 : favoriteRate!.hashCode) +
+    (viewToOfferRate == null ? 0 : viewToOfferRate!.hashCode) +
+    (sold.hashCode) +
+    (daysToSell == null ? 0 : daysToSell!.hashCode) +
+    (netProfitCents == null ? 0 : netProfitCents!.hashCode) +
+    (viewsPerDay == null ? 0 : viewsPerDay!.hashCode);
 
   @override
   String toString() => 'GetAnalyticCompareResponseDataColumns[listingId=$listingId, title=$title, imageUrl=$imageUrl, priceCents=$priceCents, status=$status, photoCount=$photoCount, titleLength=$titleLength, descriptionLength=$descriptionLength, qualityScore=$qualityScore, channels=$channels, daysListed=$daysListed, views=$views, favorites=$favorites, offers=$offers, favoriteRate=$favoriteRate, viewToOfferRate=$viewToOfferRate, sold=$sold, daysToSell=$daysToSell, netProfitCents=$netProfitCents, viewsPerDay=$viewsPerDay]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'listingId'] = listingId;
-      json[r'title'] = title;
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+      json[r'listingId'] = this.listingId;
+      json[r'title'] = this.title;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-    if (priceCents != null) {
-      json[r'priceCents'] = priceCents;
+    if (this.priceCents != null) {
+      json[r'priceCents'] = this.priceCents;
+    } else {
+      json[r'priceCents'] = null;
     }
-      json[r'status'] = status;
-      json[r'photoCount'] = photoCount;
-      json[r'titleLength'] = titleLength;
-      json[r'descriptionLength'] = descriptionLength;
-      json[r'qualityScore'] = qualityScore;
-      json[r'channels'] = channels;
-    if (daysListed != null) {
-      json[r'daysListed'] = daysListed;
+      json[r'status'] = this.status;
+      json[r'photoCount'] = this.photoCount;
+      json[r'titleLength'] = this.titleLength;
+      json[r'descriptionLength'] = this.descriptionLength;
+      json[r'qualityScore'] = this.qualityScore;
+      json[r'channels'] = this.channels;
+    if (this.daysListed != null) {
+      json[r'daysListed'] = this.daysListed;
+    } else {
+      json[r'daysListed'] = null;
     }
-    if (views != null) {
-      json[r'views'] = views;
+    if (this.views != null) {
+      json[r'views'] = this.views;
+    } else {
+      json[r'views'] = null;
     }
-    if (favorites != null) {
-      json[r'favorites'] = favorites;
+    if (this.favorites != null) {
+      json[r'favorites'] = this.favorites;
+    } else {
+      json[r'favorites'] = null;
     }
-      json[r'offers'] = offers;
-    if (favoriteRate != null) {
-      json[r'favoriteRate'] = favoriteRate;
+      json[r'offers'] = this.offers;
+    if (this.favoriteRate != null) {
+      json[r'favoriteRate'] = this.favoriteRate;
+    } else {
+      json[r'favoriteRate'] = null;
     }
-    if (viewToOfferRate != null) {
-      json[r'viewToOfferRate'] = viewToOfferRate;
+    if (this.viewToOfferRate != null) {
+      json[r'viewToOfferRate'] = this.viewToOfferRate;
+    } else {
+      json[r'viewToOfferRate'] = null;
     }
-      json[r'sold'] = sold;
-    if (daysToSell != null) {
-      json[r'daysToSell'] = daysToSell;
+      json[r'sold'] = this.sold;
+    if (this.daysToSell != null) {
+      json[r'daysToSell'] = this.daysToSell;
+    } else {
+      json[r'daysToSell'] = null;
     }
-    if (netProfitCents != null) {
-      json[r'netProfitCents'] = netProfitCents;
+    if (this.netProfitCents != null) {
+      json[r'netProfitCents'] = this.netProfitCents;
+    } else {
+      json[r'netProfitCents'] = null;
     }
-    if (viewsPerDay != null) {
-      json[r'viewsPerDay'] = viewsPerDay;
+    if (this.viewsPerDay != null) {
+      json[r'viewsPerDay'] = this.viewsPerDay;
+    } else {
+      json[r'viewsPerDay'] = null;
     }
     return json;
   }
@@ -173,95 +193,135 @@ class GetAnalyticCompareResponseDataColumns {
   /// Returns a new [GetAnalyticCompareResponseDataColumns] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticCompareResponseDataColumns fromJson(dynamic value) {
+  static GetAnalyticCompareResponseDataColumns? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'listingId'), 'Required key "GetAnalyticCompareResponseDataColumns[listingId]" is missing from JSON.');
+        assert(json[r'listingId'] != null, 'Required key "GetAnalyticCompareResponseDataColumns[listingId]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "GetAnalyticCompareResponseDataColumns[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "GetAnalyticCompareResponseDataColumns[title]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetAnalyticCompareResponseDataColumns[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetAnalyticCompareResponseDataColumns[status]" has a null value in JSON.');
+        assert(json.containsKey(r'photoCount'), 'Required key "GetAnalyticCompareResponseDataColumns[photoCount]" is missing from JSON.');
+        assert(json[r'photoCount'] != null, 'Required key "GetAnalyticCompareResponseDataColumns[photoCount]" has a null value in JSON.');
+        assert(json.containsKey(r'titleLength'), 'Required key "GetAnalyticCompareResponseDataColumns[titleLength]" is missing from JSON.');
+        assert(json[r'titleLength'] != null, 'Required key "GetAnalyticCompareResponseDataColumns[titleLength]" has a null value in JSON.');
+        assert(json.containsKey(r'descriptionLength'), 'Required key "GetAnalyticCompareResponseDataColumns[descriptionLength]" is missing from JSON.');
+        assert(json[r'descriptionLength'] != null, 'Required key "GetAnalyticCompareResponseDataColumns[descriptionLength]" has a null value in JSON.');
+        assert(json.containsKey(r'qualityScore'), 'Required key "GetAnalyticCompareResponseDataColumns[qualityScore]" is missing from JSON.');
+        assert(json[r'qualityScore'] != null, 'Required key "GetAnalyticCompareResponseDataColumns[qualityScore]" has a null value in JSON.');
+        assert(json.containsKey(r'channels'), 'Required key "GetAnalyticCompareResponseDataColumns[channels]" is missing from JSON.');
+        assert(json[r'channels'] != null, 'Required key "GetAnalyticCompareResponseDataColumns[channels]" has a null value in JSON.');
+        assert(json.containsKey(r'offers'), 'Required key "GetAnalyticCompareResponseDataColumns[offers]" is missing from JSON.');
+        assert(json[r'offers'] != null, 'Required key "GetAnalyticCompareResponseDataColumns[offers]" has a null value in JSON.');
+        assert(json.containsKey(r'sold'), 'Required key "GetAnalyticCompareResponseDataColumns[sold]" is missing from JSON.');
+        assert(json[r'sold'] != null, 'Required key "GetAnalyticCompareResponseDataColumns[sold]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAnalyticCompareResponseDataColumns(
-        listingId: mapValueOfType<String>(json, r'listingId'),
-        title: mapValueOfType<String>(json, r'title'),
+        listingId: mapValueOfType<String>(json, r'listingId')!,
+        title: mapValueOfType<String>(json, r'title')!,
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
         priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
-        status: mapValueOfType<String>(json, r'status'),
-        photoCount: json[r'photoCount'] == null
-          ? null
-          : num.parse(json[r'photoCount'].toString()),
-        titleLength: json[r'titleLength'] == null
-          ? null
-          : num.parse(json[r'titleLength'].toString()),
-        descriptionLength: json[r'descriptionLength'] == null
-          ? null
-          : num.parse(json[r'descriptionLength'].toString()),
-        qualityScore: json[r'qualityScore'] == null
-          ? null
-          : num.parse(json[r'qualityScore'].toString()),
-        channels: json[r'channels'] is List
-          ? (json[r'channels'] as List).cast<String>()
-          : null,
+            ? null
+            : num.parse('${json[r'priceCents']}'),
+        status: mapValueOfType<String>(json, r'status')!,
+        photoCount: num.parse('${json[r'photoCount']}'),
+        titleLength: num.parse('${json[r'titleLength']}'),
+        descriptionLength: num.parse('${json[r'descriptionLength']}'),
+        qualityScore: num.parse('${json[r'qualityScore']}'),
+        channels: json[r'channels'] is Iterable
+            ? (json[r'channels'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         daysListed: json[r'daysListed'] == null
-          ? null
-          : num.parse(json[r'daysListed'].toString()),
+            ? null
+            : num.parse('${json[r'daysListed']}'),
         views: json[r'views'] == null
-          ? null
-          : num.parse(json[r'views'].toString()),
+            ? null
+            : num.parse('${json[r'views']}'),
         favorites: json[r'favorites'] == null
-          ? null
-          : num.parse(json[r'favorites'].toString()),
-        offers: json[r'offers'] == null
-          ? null
-          : num.parse(json[r'offers'].toString()),
+            ? null
+            : num.parse('${json[r'favorites']}'),
+        offers: num.parse('${json[r'offers']}'),
         favoriteRate: json[r'favoriteRate'] == null
-          ? null
-          : num.parse(json[r'favoriteRate'].toString()),
+            ? null
+            : num.parse('${json[r'favoriteRate']}'),
         viewToOfferRate: json[r'viewToOfferRate'] == null
-          ? null
-          : num.parse(json[r'viewToOfferRate'].toString()),
-        sold: mapValueOfType<bool>(json, r'sold'),
+            ? null
+            : num.parse('${json[r'viewToOfferRate']}'),
+        sold: mapValueOfType<bool>(json, r'sold')!,
         daysToSell: json[r'daysToSell'] == null
-          ? null
-          : num.parse(json[r'daysToSell'].toString()),
+            ? null
+            : num.parse('${json[r'daysToSell']}'),
         netProfitCents: json[r'netProfitCents'] == null
-          ? null
-          : num.parse(json[r'netProfitCents'].toString()),
+            ? null
+            : num.parse('${json[r'netProfitCents']}'),
         viewsPerDay: json[r'viewsPerDay'] == null
-          ? null
-          : num.parse(json[r'viewsPerDay'].toString()),
+            ? null
+            : num.parse('${json[r'viewsPerDay']}'),
       );
     }
     return null;
   }
 
-  static List<GetAnalyticCompareResponseDataColumns> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticCompareResponseDataColumns.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticCompareResponseDataColumns>[];
+  static List<GetAnalyticCompareResponseDataColumns> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticCompareResponseDataColumns>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticCompareResponseDataColumns.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticCompareResponseDataColumns> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticCompareResponseDataColumns>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticCompareResponseDataColumns.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticCompareResponseDataColumns.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticCompareResponseDataColumns-objects as value to a dart map
-  static Map<String, List<GetAnalyticCompareResponseDataColumns>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticCompareResponseDataColumns>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticCompareResponseDataColumns>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticCompareResponseDataColumns.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticCompareResponseDataColumns.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'listingId',
+    'title',
+    'status',
+    'photoCount',
+    'titleLength',
+    'descriptionLength',
+    'qualityScore',
+    'channels',
+    'offers',
+    'sold',
+  };
 }
 

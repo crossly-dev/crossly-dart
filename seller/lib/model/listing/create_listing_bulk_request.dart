@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,65 +20,90 @@ class CreateListingBulkRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingBulkRequest &&
-     other.items == items;
+    _deepEquality.equals(other.items, items);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (items == null ? 0 : items.hashCode);
+    // ignore: unnecessary_parenthesis
+    (items.hashCode);
 
   @override
   String toString() => 'CreateListingBulkRequest[items=$items]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'items'] = items;
+      json[r'items'] = this.items;
     return json;
   }
 
   /// Returns a new [CreateListingBulkRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingBulkRequest fromJson(dynamic value) {
+  static CreateListingBulkRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'items'), 'Required key "CreateListingBulkRequest[items]" is missing from JSON.');
+        assert(json[r'items'] != null, 'Required key "CreateListingBulkRequest[items]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateListingBulkRequest(
-        items: json[r'items'] is List ? (json[r'items'] as List).cast<Object>() : const [],
+        items: json[r'items'] is Iterable
+            ? (json[r'items'] as Iterable).cast<Object>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<CreateListingBulkRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkRequest>[];
+  static List<CreateListingBulkRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingBulkRequest> mapFromJson(dynamic json) {
     final map = <String, CreateListingBulkRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingBulkRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingBulkRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingBulkRequest-objects as value to a dart map
-  static Map<String, List<CreateListingBulkRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingBulkRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingBulkRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingBulkRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingBulkRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'items',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class GetWorldExperienceModerationAppealResponseDataTargets {
   /// Returns a new [GetWorldExperienceModerationAppealResponseDataTargets] instance.
   GetWorldExperienceModerationAppealResponseDataTargets({
-    @required this.kind,
-    @required this.targetId,
-    @required this.title,
-    @required this.detail,
-    @required this.decidedAt,
-    @required this.appealableUntil,
+    required this.kind,
+    required this.targetId,
+    required this.title,
+    required this.detail,
+    required this.decidedAt,
+    required this.appealableUntil,
     this.appeal,
   });
 
@@ -35,42 +35,44 @@ class GetWorldExperienceModerationAppealResponseDataTargets {
 
   String appealableUntil;
 
-  GetWorldExperienceModerationAppealResponseDataTargetsAppeal appeal;
+  GetWorldExperienceModerationAppealResponseDataTargetsAppeal? appeal;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldExperienceModerationAppealResponseDataTargets &&
-     other.kind == kind &&
-     other.targetId == targetId &&
-     other.title == title &&
-     other.detail == detail &&
-     other.decidedAt == decidedAt &&
-     other.appealableUntil == appealableUntil &&
-     other.appeal == appeal;
+    other.kind == kind &&
+    other.targetId == targetId &&
+    other.title == title &&
+    other.detail == detail &&
+    other.decidedAt == decidedAt &&
+    other.appealableUntil == appealableUntil &&
+    other.appeal == appeal;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (targetId == null ? 0 : targetId.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (detail == null ? 0 : detail.hashCode) +
-    (decidedAt == null ? 0 : decidedAt.hashCode) +
-    (appealableUntil == null ? 0 : appealableUntil.hashCode) +
-    (appeal == null ? 0 : appeal.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (targetId.hashCode) +
+    (title.hashCode) +
+    (detail.hashCode) +
+    (decidedAt.hashCode) +
+    (appealableUntil.hashCode) +
+    (appeal == null ? 0 : appeal!.hashCode);
 
   @override
   String toString() => 'GetWorldExperienceModerationAppealResponseDataTargets[kind=$kind, targetId=$targetId, title=$title, detail=$detail, decidedAt=$decidedAt, appealableUntil=$appealableUntil, appeal=$appeal]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'targetId'] = targetId;
-      json[r'title'] = title;
-      json[r'detail'] = detail;
-      json[r'decidedAt'] = decidedAt;
-      json[r'appealableUntil'] = appealableUntil;
-    if (appeal != null) {
-      json[r'appeal'] = appeal;
+      json[r'kind'] = this.kind;
+      json[r'targetId'] = this.targetId;
+      json[r'title'] = this.title;
+      json[r'detail'] = this.detail;
+      json[r'decidedAt'] = this.decidedAt;
+      json[r'appealableUntil'] = this.appealableUntil;
+    if (this.appeal != null) {
+      json[r'appeal'] = this.appeal;
+    } else {
+      json[r'appeal'] = null;
     }
     return json;
   }
@@ -78,88 +80,131 @@ class GetWorldExperienceModerationAppealResponseDataTargets {
   /// Returns a new [GetWorldExperienceModerationAppealResponseDataTargets] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldExperienceModerationAppealResponseDataTargets fromJson(dynamic value) {
+  static GetWorldExperienceModerationAppealResponseDataTargets? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "GetWorldExperienceModerationAppealResponseDataTargets[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetWorldExperienceModerationAppealResponseDataTargets[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'targetId'), 'Required key "GetWorldExperienceModerationAppealResponseDataTargets[targetId]" is missing from JSON.');
+        assert(json[r'targetId'] != null, 'Required key "GetWorldExperienceModerationAppealResponseDataTargets[targetId]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "GetWorldExperienceModerationAppealResponseDataTargets[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "GetWorldExperienceModerationAppealResponseDataTargets[title]" has a null value in JSON.');
+        assert(json.containsKey(r'detail'), 'Required key "GetWorldExperienceModerationAppealResponseDataTargets[detail]" is missing from JSON.');
+        assert(json[r'detail'] != null, 'Required key "GetWorldExperienceModerationAppealResponseDataTargets[detail]" has a null value in JSON.');
+        assert(json.containsKey(r'decidedAt'), 'Required key "GetWorldExperienceModerationAppealResponseDataTargets[decidedAt]" is missing from JSON.');
+        assert(json[r'decidedAt'] != null, 'Required key "GetWorldExperienceModerationAppealResponseDataTargets[decidedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'appealableUntil'), 'Required key "GetWorldExperienceModerationAppealResponseDataTargets[appealableUntil]" is missing from JSON.');
+        assert(json[r'appealableUntil'] != null, 'Required key "GetWorldExperienceModerationAppealResponseDataTargets[appealableUntil]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldExperienceModerationAppealResponseDataTargets(
-        kind: GetWorldExperienceModerationAppealResponseDataTargetsKindEnum.fromJson(json[r'kind']),
-        targetId: mapValueOfType<String>(json, r'targetId'),
-        title: mapValueOfType<String>(json, r'title'),
-        detail: mapValueOfType<String>(json, r'detail'),
-        decidedAt: mapValueOfType<String>(json, r'decidedAt'),
-        appealableUntil: mapValueOfType<String>(json, r'appealableUntil'),
+        kind: GetWorldExperienceModerationAppealResponseDataTargetsKindEnum.fromJson(json[r'kind'])!,
+        targetId: mapValueOfType<String>(json, r'targetId')!,
+        title: mapValueOfType<String>(json, r'title')!,
+        detail: mapValueOfType<String>(json, r'detail')!,
+        decidedAt: mapValueOfType<String>(json, r'decidedAt')!,
+        appealableUntil: mapValueOfType<String>(json, r'appealableUntil')!,
         appeal: GetWorldExperienceModerationAppealResponseDataTargetsAppeal.fromJson(json[r'appeal']),
       );
     }
     return null;
   }
 
-  static List<GetWorldExperienceModerationAppealResponseDataTargets> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldExperienceModerationAppealResponseDataTargets.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldExperienceModerationAppealResponseDataTargets>[];
+  static List<GetWorldExperienceModerationAppealResponseDataTargets> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldExperienceModerationAppealResponseDataTargets>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldExperienceModerationAppealResponseDataTargets.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldExperienceModerationAppealResponseDataTargets> mapFromJson(dynamic json) {
     final map = <String, GetWorldExperienceModerationAppealResponseDataTargets>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldExperienceModerationAppealResponseDataTargets.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldExperienceModerationAppealResponseDataTargets.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldExperienceModerationAppealResponseDataTargets-objects as value to a dart map
-  static Map<String, List<GetWorldExperienceModerationAppealResponseDataTargets>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldExperienceModerationAppealResponseDataTargets>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldExperienceModerationAppealResponseDataTargets>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldExperienceModerationAppealResponseDataTargets.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldExperienceModerationAppealResponseDataTargets.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'targetId',
+    'title',
+    'detail',
+    'decidedAt',
+    'appealableUntil',
+  };
 }
 
 
-class GetWorldExperienceModerationAppealResponseDataTargetsKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldExperienceModerationAppealResponseDataTargetsKindEnum._(this.value);
+enum GetWorldExperienceModerationAppealResponseDataTargetsKindEnum {
+  version._(r'version'),
+  action._(r'action'),
+  game._(r'game'),
+  asset._(r'asset'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldExperienceModerationAppealResponseDataTargetsKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const action = GetWorldExperienceModerationAppealResponseDataTargetsKindEnum._(r'action');
-  static const version = GetWorldExperienceModerationAppealResponseDataTargetsKindEnum._(r'version');
-  static const game = GetWorldExperienceModerationAppealResponseDataTargetsKindEnum._(r'game');
-  static const asset = GetWorldExperienceModerationAppealResponseDataTargetsKindEnum._(r'asset');
+  /// Returns the instance of [GetWorldExperienceModerationAppealResponseDataTargetsKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldExperienceModerationAppealResponseDataTargetsKindEnum? fromJson(dynamic value) => GetWorldExperienceModerationAppealResponseDataTargetsKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldExperienceModerationAppealResponseDataTargetsKindEnum].
-  static const values = <GetWorldExperienceModerationAppealResponseDataTargetsKindEnum>[
-    action,
-    version,
-    game,
-    asset,
-  ];
-
-  static GetWorldExperienceModerationAppealResponseDataTargetsKindEnum fromJson(dynamic value) =>
-    GetWorldExperienceModerationAppealResponseDataTargetsKindEnumTypeTransformer().decode(value);
-
-  static List<GetWorldExperienceModerationAppealResponseDataTargetsKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldExperienceModerationAppealResponseDataTargetsKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldExperienceModerationAppealResponseDataTargetsKindEnum>[];
+  /// Returns a [List] containing instances of [GetWorldExperienceModerationAppealResponseDataTargetsKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldExperienceModerationAppealResponseDataTargetsKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldExperienceModerationAppealResponseDataTargetsKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldExperienceModerationAppealResponseDataTargetsKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldExperienceModerationAppealResponseDataTargetsKindEnum] to String,
@@ -169,9 +214,10 @@ class GetWorldExperienceModerationAppealResponseDataTargetsKindEnumTypeTransform
 
   const GetWorldExperienceModerationAppealResponseDataTargetsKindEnumTypeTransformer._();
 
-  String encode(GetWorldExperienceModerationAppealResponseDataTargetsKindEnum data) => data.value;
+  String encode(GetWorldExperienceModerationAppealResponseDataTargetsKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldExperienceModerationAppealResponseDataTargetsKindEnum.
+  /// Returns the instance of [GetWorldExperienceModerationAppealResponseDataTargetsKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -179,15 +225,18 @@ class GetWorldExperienceModerationAppealResponseDataTargetsKindEnumTypeTransform
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldExperienceModerationAppealResponseDataTargetsKindEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldExperienceModerationAppealResponseDataTargetsKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldExperienceModerationAppealResponseDataTargetsKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'action': return GetWorldExperienceModerationAppealResponseDataTargetsKindEnum.action;
+      switch (data) {
         case r'version': return GetWorldExperienceModerationAppealResponseDataTargetsKindEnum.version;
+        case r'action': return GetWorldExperienceModerationAppealResponseDataTargetsKindEnum.action;
         case r'game': return GetWorldExperienceModerationAppealResponseDataTargetsKindEnum.game;
         case r'asset': return GetWorldExperienceModerationAppealResponseDataTargetsKindEnum.asset;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -195,8 +244,8 @@ class GetWorldExperienceModerationAppealResponseDataTargetsKindEnumTypeTransform
     return null;
   }
 
-  /// Singleton [GetWorldExperienceModerationAppealResponseDataTargetsKindEnumTypeTransformer] instance.
-  static GetWorldExperienceModerationAppealResponseDataTargetsKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldExperienceModerationAppealResponseDataTargetsKindEnumTypeTransformer? _instance;
 }
 
 

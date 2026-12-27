@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,28 +13,28 @@ part of openapi.api;
 class ListVaultMarketOptionOrdersItem {
   /// Returns a new [ListVaultMarketOptionOrdersItem] instance.
   ListVaultMarketOptionOrdersItem({
-    @required this.symbol,
-    @required this.id,
-    @required this.contractId,
-    @required this.venue,
-    @required this.side,
-    @required this.priceCents,
-    @required this.qtyMilli,
-    @required this.filledMilli,
-    @required this.tif,
-    @required this.postOnly,
+    required this.symbol,
+    required this.id,
+    required this.contractId,
+    required this.venue,
+    required this.side,
+    required this.priceCents,
+    required this.qtyMilli,
+    required this.filledMilli,
+    required this.tif,
+    required this.postOnly,
     this.expiresAt,
-    @required this.status,
+    required this.status,
     this.cancelReason,
-    @required this.quoteMode,
+    required this.quoteMode,
     this.iv,
-    @required this.source_,
-    @required this.forced,
+    required this.source_,
+    required this.forced,
     this.clientOrderId,
     this.partnerOrderRef,
     this.holderAccountId,
-    @required this.createdAt,
-    @required this.updatedAt,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
   String symbol;
@@ -57,25 +57,25 @@ class ListVaultMarketOptionOrdersItem {
 
   bool postOnly;
 
-  String expiresAt;
+  String? expiresAt;
 
   ListVaultMarketOptionOrdersItemStatusEnum status;
 
-  String cancelReason;
+  String? cancelReason;
 
   ListVaultMarketOptionOrdersItemQuoteModeEnum quoteMode;
 
-  num iv;
+  num? iv;
 
   String source_;
 
   bool forced;
 
-  String clientOrderId;
+  String? clientOrderId;
 
-  String partnerOrderRef;
+  String? partnerOrderRef;
 
-  String holderAccountId;
+  String? holderAccountId;
 
   String createdAt;
 
@@ -83,201 +83,282 @@ class ListVaultMarketOptionOrdersItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketOptionOrdersItem &&
-     other.symbol == symbol &&
-     other.id == id &&
-     other.contractId == contractId &&
-     other.venue == venue &&
-     other.side == side &&
-     other.priceCents == priceCents &&
-     other.qtyMilli == qtyMilli &&
-     other.filledMilli == filledMilli &&
-     other.tif == tif &&
-     other.postOnly == postOnly &&
-     other.expiresAt == expiresAt &&
-     other.status == status &&
-     other.cancelReason == cancelReason &&
-     other.quoteMode == quoteMode &&
-     other.iv == iv &&
-     other.source_ == source_ &&
-     other.forced == forced &&
-     other.clientOrderId == clientOrderId &&
-     other.partnerOrderRef == partnerOrderRef &&
-     other.holderAccountId == holderAccountId &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt;
+    other.symbol == symbol &&
+    other.id == id &&
+    other.contractId == contractId &&
+    other.venue == venue &&
+    other.side == side &&
+    other.priceCents == priceCents &&
+    other.qtyMilli == qtyMilli &&
+    other.filledMilli == filledMilli &&
+    other.tif == tif &&
+    other.postOnly == postOnly &&
+    other.expiresAt == expiresAt &&
+    other.status == status &&
+    other.cancelReason == cancelReason &&
+    other.quoteMode == quoteMode &&
+    other.iv == iv &&
+    other.source_ == source_ &&
+    other.forced == forced &&
+    other.clientOrderId == clientOrderId &&
+    other.partnerOrderRef == partnerOrderRef &&
+    other.holderAccountId == holderAccountId &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (symbol == null ? 0 : symbol.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (contractId == null ? 0 : contractId.hashCode) +
-    (venue == null ? 0 : venue.hashCode) +
-    (side == null ? 0 : side.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (qtyMilli == null ? 0 : qtyMilli.hashCode) +
-    (filledMilli == null ? 0 : filledMilli.hashCode) +
-    (tif == null ? 0 : tif.hashCode) +
-    (postOnly == null ? 0 : postOnly.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (cancelReason == null ? 0 : cancelReason.hashCode) +
-    (quoteMode == null ? 0 : quoteMode.hashCode) +
-    (iv == null ? 0 : iv.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (forced == null ? 0 : forced.hashCode) +
-    (clientOrderId == null ? 0 : clientOrderId.hashCode) +
-    (partnerOrderRef == null ? 0 : partnerOrderRef.hashCode) +
-    (holderAccountId == null ? 0 : holderAccountId.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (symbol.hashCode) +
+    (id.hashCode) +
+    (contractId.hashCode) +
+    (venue.hashCode) +
+    (side.hashCode) +
+    (priceCents.hashCode) +
+    (qtyMilli.hashCode) +
+    (filledMilli.hashCode) +
+    (tif.hashCode) +
+    (postOnly.hashCode) +
+    (expiresAt == null ? 0 : expiresAt!.hashCode) +
+    (status.hashCode) +
+    (cancelReason == null ? 0 : cancelReason!.hashCode) +
+    (quoteMode.hashCode) +
+    (iv == null ? 0 : iv!.hashCode) +
+    (source_.hashCode) +
+    (forced.hashCode) +
+    (clientOrderId == null ? 0 : clientOrderId!.hashCode) +
+    (partnerOrderRef == null ? 0 : partnerOrderRef!.hashCode) +
+    (holderAccountId == null ? 0 : holderAccountId!.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode);
 
   @override
   String toString() => 'ListVaultMarketOptionOrdersItem[symbol=$symbol, id=$id, contractId=$contractId, venue=$venue, side=$side, priceCents=$priceCents, qtyMilli=$qtyMilli, filledMilli=$filledMilli, tif=$tif, postOnly=$postOnly, expiresAt=$expiresAt, status=$status, cancelReason=$cancelReason, quoteMode=$quoteMode, iv=$iv, source_=$source_, forced=$forced, clientOrderId=$clientOrderId, partnerOrderRef=$partnerOrderRef, holderAccountId=$holderAccountId, createdAt=$createdAt, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'symbol'] = symbol;
-      json[r'id'] = id;
-      json[r'contractId'] = contractId;
-      json[r'venue'] = venue;
-      json[r'side'] = side;
-      json[r'priceCents'] = priceCents;
-      json[r'qtyMilli'] = qtyMilli;
-      json[r'filledMilli'] = filledMilli;
-      json[r'tif'] = tif;
-      json[r'postOnly'] = postOnly;
-    if (expiresAt != null) {
-      json[r'expiresAt'] = expiresAt;
+      json[r'symbol'] = this.symbol;
+      json[r'id'] = this.id;
+      json[r'contractId'] = this.contractId;
+      json[r'venue'] = this.venue;
+      json[r'side'] = this.side;
+      json[r'priceCents'] = this.priceCents;
+      json[r'qtyMilli'] = this.qtyMilli;
+      json[r'filledMilli'] = this.filledMilli;
+      json[r'tif'] = this.tif;
+      json[r'postOnly'] = this.postOnly;
+    if (this.expiresAt != null) {
+      json[r'expiresAt'] = this.expiresAt;
+    } else {
+      json[r'expiresAt'] = null;
     }
-      json[r'status'] = status;
-    if (cancelReason != null) {
-      json[r'cancelReason'] = cancelReason;
+      json[r'status'] = this.status;
+    if (this.cancelReason != null) {
+      json[r'cancelReason'] = this.cancelReason;
+    } else {
+      json[r'cancelReason'] = null;
     }
-      json[r'quoteMode'] = quoteMode;
-    if (iv != null) {
-      json[r'iv'] = iv;
+      json[r'quoteMode'] = this.quoteMode;
+    if (this.iv != null) {
+      json[r'iv'] = this.iv;
+    } else {
+      json[r'iv'] = null;
     }
-      json[r'source'] = source_;
-      json[r'forced'] = forced;
-    if (clientOrderId != null) {
-      json[r'clientOrderId'] = clientOrderId;
+      json[r'source'] = this.source_;
+      json[r'forced'] = this.forced;
+    if (this.clientOrderId != null) {
+      json[r'clientOrderId'] = this.clientOrderId;
+    } else {
+      json[r'clientOrderId'] = null;
     }
-    if (partnerOrderRef != null) {
-      json[r'partnerOrderRef'] = partnerOrderRef;
+    if (this.partnerOrderRef != null) {
+      json[r'partnerOrderRef'] = this.partnerOrderRef;
+    } else {
+      json[r'partnerOrderRef'] = null;
     }
-    if (holderAccountId != null) {
-      json[r'holderAccountId'] = holderAccountId;
+    if (this.holderAccountId != null) {
+      json[r'holderAccountId'] = this.holderAccountId;
+    } else {
+      json[r'holderAccountId'] = null;
     }
-      json[r'createdAt'] = createdAt;
-      json[r'updatedAt'] = updatedAt;
+      json[r'createdAt'] = this.createdAt;
+      json[r'updatedAt'] = this.updatedAt;
     return json;
   }
 
   /// Returns a new [ListVaultMarketOptionOrdersItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketOptionOrdersItem fromJson(dynamic value) {
+  static ListVaultMarketOptionOrdersItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'symbol'), 'Required key "ListVaultMarketOptionOrdersItem[symbol]" is missing from JSON.');
+        assert(json[r'symbol'] != null, 'Required key "ListVaultMarketOptionOrdersItem[symbol]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListVaultMarketOptionOrdersItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListVaultMarketOptionOrdersItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'contractId'), 'Required key "ListVaultMarketOptionOrdersItem[contractId]" is missing from JSON.');
+        assert(json[r'contractId'] != null, 'Required key "ListVaultMarketOptionOrdersItem[contractId]" has a null value in JSON.');
+        assert(json.containsKey(r'venue'), 'Required key "ListVaultMarketOptionOrdersItem[venue]" is missing from JSON.');
+        assert(json[r'venue'] != null, 'Required key "ListVaultMarketOptionOrdersItem[venue]" has a null value in JSON.');
+        assert(json.containsKey(r'side'), 'Required key "ListVaultMarketOptionOrdersItem[side]" is missing from JSON.');
+        assert(json[r'side'] != null, 'Required key "ListVaultMarketOptionOrdersItem[side]" has a null value in JSON.');
+        assert(json.containsKey(r'priceCents'), 'Required key "ListVaultMarketOptionOrdersItem[priceCents]" is missing from JSON.');
+        assert(json[r'priceCents'] != null, 'Required key "ListVaultMarketOptionOrdersItem[priceCents]" has a null value in JSON.');
+        assert(json.containsKey(r'qtyMilli'), 'Required key "ListVaultMarketOptionOrdersItem[qtyMilli]" is missing from JSON.');
+        assert(json[r'qtyMilli'] != null, 'Required key "ListVaultMarketOptionOrdersItem[qtyMilli]" has a null value in JSON.');
+        assert(json.containsKey(r'filledMilli'), 'Required key "ListVaultMarketOptionOrdersItem[filledMilli]" is missing from JSON.');
+        assert(json[r'filledMilli'] != null, 'Required key "ListVaultMarketOptionOrdersItem[filledMilli]" has a null value in JSON.');
+        assert(json.containsKey(r'tif'), 'Required key "ListVaultMarketOptionOrdersItem[tif]" is missing from JSON.');
+        assert(json[r'tif'] != null, 'Required key "ListVaultMarketOptionOrdersItem[tif]" has a null value in JSON.');
+        assert(json.containsKey(r'postOnly'), 'Required key "ListVaultMarketOptionOrdersItem[postOnly]" is missing from JSON.');
+        assert(json[r'postOnly'] != null, 'Required key "ListVaultMarketOptionOrdersItem[postOnly]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListVaultMarketOptionOrdersItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListVaultMarketOptionOrdersItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'quoteMode'), 'Required key "ListVaultMarketOptionOrdersItem[quoteMode]" is missing from JSON.');
+        assert(json[r'quoteMode'] != null, 'Required key "ListVaultMarketOptionOrdersItem[quoteMode]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "ListVaultMarketOptionOrdersItem[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "ListVaultMarketOptionOrdersItem[source]" has a null value in JSON.');
+        assert(json.containsKey(r'forced'), 'Required key "ListVaultMarketOptionOrdersItem[forced]" is missing from JSON.');
+        assert(json[r'forced'] != null, 'Required key "ListVaultMarketOptionOrdersItem[forced]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListVaultMarketOptionOrdersItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListVaultMarketOptionOrdersItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "ListVaultMarketOptionOrdersItem[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "ListVaultMarketOptionOrdersItem[updatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketOptionOrdersItem(
-        symbol: mapValueOfType<String>(json, r'symbol'),
-        id: mapValueOfType<String>(json, r'id'),
-        contractId: mapValueOfType<String>(json, r'contractId'),
-        venue: ListVaultMarketOptionOrdersItemVenueEnum.fromJson(json[r'venue']),
-        side: ListVaultMarketOptionOrdersItemSideEnum.fromJson(json[r'side']),
-        priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
-        qtyMilli: json[r'qtyMilli'] == null
-          ? null
-          : num.parse(json[r'qtyMilli'].toString()),
-        filledMilli: json[r'filledMilli'] == null
-          ? null
-          : num.parse(json[r'filledMilli'].toString()),
-        tif: ListVaultMarketOptionOrdersItemTifEnum.fromJson(json[r'tif']),
-        postOnly: mapValueOfType<bool>(json, r'postOnly'),
+        symbol: mapValueOfType<String>(json, r'symbol')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        contractId: mapValueOfType<String>(json, r'contractId')!,
+        venue: ListVaultMarketOptionOrdersItemVenueEnum.fromJson(json[r'venue'])!,
+        side: ListVaultMarketOptionOrdersItemSideEnum.fromJson(json[r'side'])!,
+        priceCents: num.parse('${json[r'priceCents']}'),
+        qtyMilli: num.parse('${json[r'qtyMilli']}'),
+        filledMilli: num.parse('${json[r'filledMilli']}'),
+        tif: ListVaultMarketOptionOrdersItemTifEnum.fromJson(json[r'tif'])!,
+        postOnly: mapValueOfType<bool>(json, r'postOnly')!,
         expiresAt: mapValueOfType<String>(json, r'expiresAt'),
-        status: ListVaultMarketOptionOrdersItemStatusEnum.fromJson(json[r'status']),
+        status: ListVaultMarketOptionOrdersItemStatusEnum.fromJson(json[r'status'])!,
         cancelReason: mapValueOfType<String>(json, r'cancelReason'),
-        quoteMode: ListVaultMarketOptionOrdersItemQuoteModeEnum.fromJson(json[r'quoteMode']),
+        quoteMode: ListVaultMarketOptionOrdersItemQuoteModeEnum.fromJson(json[r'quoteMode'])!,
         iv: json[r'iv'] == null
-          ? null
-          : num.parse(json[r'iv'].toString()),
-        source_: mapValueOfType<String>(json, r'source'),
-        forced: mapValueOfType<bool>(json, r'forced'),
+            ? null
+            : num.parse('${json[r'iv']}'),
+        source_: mapValueOfType<String>(json, r'source')!,
+        forced: mapValueOfType<bool>(json, r'forced')!,
         clientOrderId: mapValueOfType<String>(json, r'clientOrderId'),
         partnerOrderRef: mapValueOfType<String>(json, r'partnerOrderRef'),
         holderAccountId: mapValueOfType<String>(json, r'holderAccountId'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketOptionOrdersItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketOptionOrdersItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketOptionOrdersItem>[];
+  static List<ListVaultMarketOptionOrdersItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketOptionOrdersItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketOptionOrdersItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketOptionOrdersItem> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketOptionOrdersItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketOptionOrdersItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketOptionOrdersItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketOptionOrdersItem-objects as value to a dart map
-  static Map<String, List<ListVaultMarketOptionOrdersItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketOptionOrdersItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketOptionOrdersItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketOptionOrdersItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketOptionOrdersItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'symbol',
+    'id',
+    'contractId',
+    'venue',
+    'side',
+    'priceCents',
+    'qtyMilli',
+    'filledMilli',
+    'tif',
+    'postOnly',
+    'status',
+    'quoteMode',
+    'source',
+    'forced',
+    'createdAt',
+    'updatedAt',
+  };
 }
 
 
-class ListVaultMarketOptionOrdersItemVenueEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketOptionOrdersItemVenueEnum._(this.value);
+enum ListVaultMarketOptionOrdersItemVenueEnum {
+  self._(r'self'),
+  partner._(r'partner'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketOptionOrdersItemVenueEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const self = ListVaultMarketOptionOrdersItemVenueEnum._(r'self');
-  static const partner = ListVaultMarketOptionOrdersItemVenueEnum._(r'partner');
+  /// Returns the instance of [ListVaultMarketOptionOrdersItemVenueEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketOptionOrdersItemVenueEnum? fromJson(dynamic value) => ListVaultMarketOptionOrdersItemVenueEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketOptionOrdersItemVenueEnum].
-  static const values = <ListVaultMarketOptionOrdersItemVenueEnum>[
-    self,
-    partner,
-  ];
-
-  static ListVaultMarketOptionOrdersItemVenueEnum fromJson(dynamic value) =>
-    ListVaultMarketOptionOrdersItemVenueEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketOptionOrdersItemVenueEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketOptionOrdersItemVenueEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketOptionOrdersItemVenueEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketOptionOrdersItemVenueEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketOptionOrdersItemVenueEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketOptionOrdersItemVenueEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketOptionOrdersItemVenueEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketOptionOrdersItemVenueEnum] to String,
@@ -287,9 +368,10 @@ class ListVaultMarketOptionOrdersItemVenueEnumTypeTransformer {
 
   const ListVaultMarketOptionOrdersItemVenueEnumTypeTransformer._();
 
-  String encode(ListVaultMarketOptionOrdersItemVenueEnum data) => data.value;
+  String encode(ListVaultMarketOptionOrdersItemVenueEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketOptionOrdersItemVenueEnum.
+  /// Returns the instance of [ListVaultMarketOptionOrdersItemVenueEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -297,13 +379,16 @@ class ListVaultMarketOptionOrdersItemVenueEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketOptionOrdersItemVenueEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketOptionOrdersItemVenueEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketOptionOrdersItemVenueEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'self': return ListVaultMarketOptionOrdersItemVenueEnum.self;
         case r'partner': return ListVaultMarketOptionOrdersItemVenueEnum.partner;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -311,40 +396,47 @@ class ListVaultMarketOptionOrdersItemVenueEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketOptionOrdersItemVenueEnumTypeTransformer] instance.
-  static ListVaultMarketOptionOrdersItemVenueEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketOptionOrdersItemVenueEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketOptionOrdersItemSideEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketOptionOrdersItemSideEnum._(this.value);
+enum ListVaultMarketOptionOrdersItemSideEnum {
+  buy._(r'buy'),
+  sell._(r'sell'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketOptionOrdersItemSideEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const buy = ListVaultMarketOptionOrdersItemSideEnum._(r'buy');
-  static const sell = ListVaultMarketOptionOrdersItemSideEnum._(r'sell');
+  /// Returns the instance of [ListVaultMarketOptionOrdersItemSideEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketOptionOrdersItemSideEnum? fromJson(dynamic value) => ListVaultMarketOptionOrdersItemSideEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketOptionOrdersItemSideEnum].
-  static const values = <ListVaultMarketOptionOrdersItemSideEnum>[
-    buy,
-    sell,
-  ];
-
-  static ListVaultMarketOptionOrdersItemSideEnum fromJson(dynamic value) =>
-    ListVaultMarketOptionOrdersItemSideEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketOptionOrdersItemSideEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketOptionOrdersItemSideEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketOptionOrdersItemSideEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketOptionOrdersItemSideEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketOptionOrdersItemSideEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketOptionOrdersItemSideEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketOptionOrdersItemSideEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketOptionOrdersItemSideEnum] to String,
@@ -354,9 +446,10 @@ class ListVaultMarketOptionOrdersItemSideEnumTypeTransformer {
 
   const ListVaultMarketOptionOrdersItemSideEnumTypeTransformer._();
 
-  String encode(ListVaultMarketOptionOrdersItemSideEnum data) => data.value;
+  String encode(ListVaultMarketOptionOrdersItemSideEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketOptionOrdersItemSideEnum.
+  /// Returns the instance of [ListVaultMarketOptionOrdersItemSideEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -364,13 +457,16 @@ class ListVaultMarketOptionOrdersItemSideEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketOptionOrdersItemSideEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketOptionOrdersItemSideEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketOptionOrdersItemSideEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'buy': return ListVaultMarketOptionOrdersItemSideEnum.buy;
         case r'sell': return ListVaultMarketOptionOrdersItemSideEnum.sell;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -378,42 +474,48 @@ class ListVaultMarketOptionOrdersItemSideEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketOptionOrdersItemSideEnumTypeTransformer] instance.
-  static ListVaultMarketOptionOrdersItemSideEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketOptionOrdersItemSideEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketOptionOrdersItemTifEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketOptionOrdersItemTifEnum._(this.value);
+enum ListVaultMarketOptionOrdersItemTifEnum {
+  gtc._(r'gtc'),
+  gtd._(r'gtd'),
+  ioc._(r'ioc'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketOptionOrdersItemTifEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const gtc = ListVaultMarketOptionOrdersItemTifEnum._(r'gtc');
-  static const gtd = ListVaultMarketOptionOrdersItemTifEnum._(r'gtd');
-  static const ioc = ListVaultMarketOptionOrdersItemTifEnum._(r'ioc');
+  /// Returns the instance of [ListVaultMarketOptionOrdersItemTifEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketOptionOrdersItemTifEnum? fromJson(dynamic value) => ListVaultMarketOptionOrdersItemTifEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketOptionOrdersItemTifEnum].
-  static const values = <ListVaultMarketOptionOrdersItemTifEnum>[
-    gtc,
-    gtd,
-    ioc,
-  ];
-
-  static ListVaultMarketOptionOrdersItemTifEnum fromJson(dynamic value) =>
-    ListVaultMarketOptionOrdersItemTifEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketOptionOrdersItemTifEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketOptionOrdersItemTifEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketOptionOrdersItemTifEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketOptionOrdersItemTifEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketOptionOrdersItemTifEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketOptionOrdersItemTifEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketOptionOrdersItemTifEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketOptionOrdersItemTifEnum] to String,
@@ -423,9 +525,10 @@ class ListVaultMarketOptionOrdersItemTifEnumTypeTransformer {
 
   const ListVaultMarketOptionOrdersItemTifEnumTypeTransformer._();
 
-  String encode(ListVaultMarketOptionOrdersItemTifEnum data) => data.value;
+  String encode(ListVaultMarketOptionOrdersItemTifEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketOptionOrdersItemTifEnum.
+  /// Returns the instance of [ListVaultMarketOptionOrdersItemTifEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -433,14 +536,17 @@ class ListVaultMarketOptionOrdersItemTifEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketOptionOrdersItemTifEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketOptionOrdersItemTifEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketOptionOrdersItemTifEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'gtc': return ListVaultMarketOptionOrdersItemTifEnum.gtc;
         case r'gtd': return ListVaultMarketOptionOrdersItemTifEnum.gtd;
         case r'ioc': return ListVaultMarketOptionOrdersItemTifEnum.ioc;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -448,48 +554,51 @@ class ListVaultMarketOptionOrdersItemTifEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketOptionOrdersItemTifEnumTypeTransformer] instance.
-  static ListVaultMarketOptionOrdersItemTifEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketOptionOrdersItemTifEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketOptionOrdersItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketOptionOrdersItemStatusEnum._(this.value);
+enum ListVaultMarketOptionOrdersItemStatusEnum {
+  cancelled._(r'cancelled'),
+  rejected._(r'rejected'),
+  filled._(r'filled'),
+  working._(r'working'),
+  partiallyFilled._(r'partially_filled'),
+  routed._(r'routed'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketOptionOrdersItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cancelled = ListVaultMarketOptionOrdersItemStatusEnum._(r'cancelled');
-  static const rejected = ListVaultMarketOptionOrdersItemStatusEnum._(r'rejected');
-  static const filled = ListVaultMarketOptionOrdersItemStatusEnum._(r'filled');
-  static const working = ListVaultMarketOptionOrdersItemStatusEnum._(r'working');
-  static const partiallyFilled = ListVaultMarketOptionOrdersItemStatusEnum._(r'partially_filled');
-  static const routed = ListVaultMarketOptionOrdersItemStatusEnum._(r'routed');
+  /// Returns the instance of [ListVaultMarketOptionOrdersItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketOptionOrdersItemStatusEnum? fromJson(dynamic value) => ListVaultMarketOptionOrdersItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketOptionOrdersItemStatusEnum].
-  static const values = <ListVaultMarketOptionOrdersItemStatusEnum>[
-    cancelled,
-    rejected,
-    filled,
-    working,
-    partiallyFilled,
-    routed,
-  ];
-
-  static ListVaultMarketOptionOrdersItemStatusEnum fromJson(dynamic value) =>
-    ListVaultMarketOptionOrdersItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketOptionOrdersItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketOptionOrdersItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketOptionOrdersItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketOptionOrdersItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketOptionOrdersItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketOptionOrdersItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketOptionOrdersItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketOptionOrdersItemStatusEnum] to String,
@@ -499,9 +608,10 @@ class ListVaultMarketOptionOrdersItemStatusEnumTypeTransformer {
 
   const ListVaultMarketOptionOrdersItemStatusEnumTypeTransformer._();
 
-  String encode(ListVaultMarketOptionOrdersItemStatusEnum data) => data.value;
+  String encode(ListVaultMarketOptionOrdersItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketOptionOrdersItemStatusEnum.
+  /// Returns the instance of [ListVaultMarketOptionOrdersItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -509,9 +619,12 @@ class ListVaultMarketOptionOrdersItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketOptionOrdersItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketOptionOrdersItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketOptionOrdersItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cancelled': return ListVaultMarketOptionOrdersItemStatusEnum.cancelled;
         case r'rejected': return ListVaultMarketOptionOrdersItemStatusEnum.rejected;
         case r'filled': return ListVaultMarketOptionOrdersItemStatusEnum.filled;
@@ -519,7 +632,7 @@ class ListVaultMarketOptionOrdersItemStatusEnumTypeTransformer {
         case r'partially_filled': return ListVaultMarketOptionOrdersItemStatusEnum.partiallyFilled;
         case r'routed': return ListVaultMarketOptionOrdersItemStatusEnum.routed;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -527,40 +640,47 @@ class ListVaultMarketOptionOrdersItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketOptionOrdersItemStatusEnumTypeTransformer] instance.
-  static ListVaultMarketOptionOrdersItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketOptionOrdersItemStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketOptionOrdersItemQuoteModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketOptionOrdersItemQuoteModeEnum._(this.value);
+enum ListVaultMarketOptionOrdersItemQuoteModeEnum {
+  price._(r'price'),
+  iv._(r'iv'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketOptionOrdersItemQuoteModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const price = ListVaultMarketOptionOrdersItemQuoteModeEnum._(r'price');
-  static const iv = ListVaultMarketOptionOrdersItemQuoteModeEnum._(r'iv');
+  /// Returns the instance of [ListVaultMarketOptionOrdersItemQuoteModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketOptionOrdersItemQuoteModeEnum? fromJson(dynamic value) => ListVaultMarketOptionOrdersItemQuoteModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketOptionOrdersItemQuoteModeEnum].
-  static const values = <ListVaultMarketOptionOrdersItemQuoteModeEnum>[
-    price,
-    iv,
-  ];
-
-  static ListVaultMarketOptionOrdersItemQuoteModeEnum fromJson(dynamic value) =>
-    ListVaultMarketOptionOrdersItemQuoteModeEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketOptionOrdersItemQuoteModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketOptionOrdersItemQuoteModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketOptionOrdersItemQuoteModeEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketOptionOrdersItemQuoteModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketOptionOrdersItemQuoteModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketOptionOrdersItemQuoteModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketOptionOrdersItemQuoteModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketOptionOrdersItemQuoteModeEnum] to String,
@@ -570,9 +690,10 @@ class ListVaultMarketOptionOrdersItemQuoteModeEnumTypeTransformer {
 
   const ListVaultMarketOptionOrdersItemQuoteModeEnumTypeTransformer._();
 
-  String encode(ListVaultMarketOptionOrdersItemQuoteModeEnum data) => data.value;
+  String encode(ListVaultMarketOptionOrdersItemQuoteModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketOptionOrdersItemQuoteModeEnum.
+  /// Returns the instance of [ListVaultMarketOptionOrdersItemQuoteModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -580,13 +701,16 @@ class ListVaultMarketOptionOrdersItemQuoteModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketOptionOrdersItemQuoteModeEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketOptionOrdersItemQuoteModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketOptionOrdersItemQuoteModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'price': return ListVaultMarketOptionOrdersItemQuoteModeEnum.price;
         case r'iv': return ListVaultMarketOptionOrdersItemQuoteModeEnum.iv;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -594,8 +718,8 @@ class ListVaultMarketOptionOrdersItemQuoteModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketOptionOrdersItemQuoteModeEnumTypeTransformer] instance.
-  static ListVaultMarketOptionOrdersItemQuoteModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketOptionOrdersItemQuoteModeEnumTypeTransformer? _instance;
 }
 
 

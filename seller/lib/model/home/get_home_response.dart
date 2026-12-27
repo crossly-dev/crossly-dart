@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,24 +13,24 @@ part of openapi.api;
 class GetHomeResponse {
   /// Returns a new [GetHomeResponse] instance.
   GetHomeResponse({
-    @required this.slug,
-    @required this.presenceSlug,
-    @required this.owner,
-    @required this.privacy,
-    @required this.theme,
-    @required this.decor,
-    @required this.isOwner,
-    @required this.canBuild,
-    @required this.room,
+    required this.slug,
+    required this.presenceSlug,
+    required this.owner,
+    required this.privacy,
+    required this.theme,
+    required this.decor,
+    required this.isOwner,
+    required this.canBuild,
+    required this.room,
     this.layout = const [],
     this.guestbook = const [],
     this.giftShelf,
     this.pullsShelf,
-    this.pinCase,
+    this.pinCase = const [],
     this.vaultWall,
     this.setWall,
-    @required this.here,
-    @required this.updatedAt,
+    required this.here,
+    required this.updatedAt,
   });
 
   String slug;
@@ -56,16 +56,16 @@ class GetHomeResponse {
 
   List<GetHomeResponseGuestbook> guestbook;
 
-  GetHomeResponseGiftShelf giftShelf;
+  GetHomeResponseGiftShelf? giftShelf;
 
-  GetHomeResponsePullsShelf pullsShelf;
+  GetHomeResponsePullsShelf? pullsShelf;
 
   /// The owner's earned pins, rarest first, when a pin case stands here (pin-case.ts).
-  List<GetHomeResponsePinCase> pinCase;
+  List<GetHomeResponsePinCase>? pinCase;
 
-  GetHomeResponseVaultWall vaultWall;
+  GetHomeResponseVaultWall? vaultWall;
 
-  GetHomeResponseSetWall setWall;
+  GetHomeResponseSetWall? setWall;
 
   /// People in the home right now, every copy together.
   num here;
@@ -74,99 +74,143 @@ class GetHomeResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetHomeResponse &&
-     other.slug == slug &&
-     other.presenceSlug == presenceSlug &&
-     other.owner == owner &&
-     other.privacy == privacy &&
-     other.theme == theme &&
-     other.decor == decor &&
-     other.isOwner == isOwner &&
-     other.canBuild == canBuild &&
-     other.room == room &&
-     other.layout == layout &&
-     other.guestbook == guestbook &&
-     other.giftShelf == giftShelf &&
-     other.pullsShelf == pullsShelf &&
-     other.pinCase == pinCase &&
-     other.vaultWall == vaultWall &&
-     other.setWall == setWall &&
-     other.here == here &&
-     other.updatedAt == updatedAt;
+    other.slug == slug &&
+    other.presenceSlug == presenceSlug &&
+    other.owner == owner &&
+    other.privacy == privacy &&
+    other.theme == theme &&
+    other.decor == decor &&
+    other.isOwner == isOwner &&
+    other.canBuild == canBuild &&
+    other.room == room &&
+    _deepEquality.equals(other.layout, layout) &&
+    _deepEquality.equals(other.guestbook, guestbook) &&
+    other.giftShelf == giftShelf &&
+    other.pullsShelf == pullsShelf &&
+    _deepEquality.equals(other.pinCase, pinCase) &&
+    other.vaultWall == vaultWall &&
+    other.setWall == setWall &&
+    other.here == here &&
+    other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (slug == null ? 0 : slug.hashCode) +
-    (presenceSlug == null ? 0 : presenceSlug.hashCode) +
-    (owner == null ? 0 : owner.hashCode) +
-    (privacy == null ? 0 : privacy.hashCode) +
-    (theme == null ? 0 : theme.hashCode) +
-    (decor == null ? 0 : decor.hashCode) +
-    (isOwner == null ? 0 : isOwner.hashCode) +
-    (canBuild == null ? 0 : canBuild.hashCode) +
-    (room == null ? 0 : room.hashCode) +
-    (layout == null ? 0 : layout.hashCode) +
-    (guestbook == null ? 0 : guestbook.hashCode) +
-    (giftShelf == null ? 0 : giftShelf.hashCode) +
-    (pullsShelf == null ? 0 : pullsShelf.hashCode) +
-    (pinCase == null ? 0 : pinCase.hashCode) +
-    (vaultWall == null ? 0 : vaultWall.hashCode) +
-    (setWall == null ? 0 : setWall.hashCode) +
-    (here == null ? 0 : here.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (slug.hashCode) +
+    (presenceSlug.hashCode) +
+    (owner.hashCode) +
+    (privacy.hashCode) +
+    (theme.hashCode) +
+    (decor.hashCode) +
+    (isOwner.hashCode) +
+    (canBuild.hashCode) +
+    (room.hashCode) +
+    (layout.hashCode) +
+    (guestbook.hashCode) +
+    (giftShelf == null ? 0 : giftShelf!.hashCode) +
+    (pullsShelf == null ? 0 : pullsShelf!.hashCode) +
+    (pinCase == null ? 0 : pinCase!.hashCode) +
+    (vaultWall == null ? 0 : vaultWall!.hashCode) +
+    (setWall == null ? 0 : setWall!.hashCode) +
+    (here.hashCode) +
+    (updatedAt.hashCode);
 
   @override
   String toString() => 'GetHomeResponse[slug=$slug, presenceSlug=$presenceSlug, owner=$owner, privacy=$privacy, theme=$theme, decor=$decor, isOwner=$isOwner, canBuild=$canBuild, room=$room, layout=$layout, guestbook=$guestbook, giftShelf=$giftShelf, pullsShelf=$pullsShelf, pinCase=$pinCase, vaultWall=$vaultWall, setWall=$setWall, here=$here, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'slug'] = slug;
-      json[r'presenceSlug'] = presenceSlug;
-      json[r'owner'] = owner;
-      json[r'privacy'] = privacy;
-      json[r'theme'] = theme;
-      json[r'decor'] = decor;
-      json[r'isOwner'] = isOwner;
-      json[r'canBuild'] = canBuild;
-      json[r'room'] = room;
-      json[r'layout'] = layout;
-      json[r'guestbook'] = guestbook;
-    if (giftShelf != null) {
-      json[r'giftShelf'] = giftShelf;
+      json[r'slug'] = this.slug;
+      json[r'presenceSlug'] = this.presenceSlug;
+      json[r'owner'] = this.owner;
+      json[r'privacy'] = this.privacy;
+      json[r'theme'] = this.theme;
+      json[r'decor'] = this.decor;
+      json[r'isOwner'] = this.isOwner;
+      json[r'canBuild'] = this.canBuild;
+      json[r'room'] = this.room;
+      json[r'layout'] = this.layout;
+      json[r'guestbook'] = this.guestbook;
+    if (this.giftShelf != null) {
+      json[r'giftShelf'] = this.giftShelf;
+    } else {
+      json[r'giftShelf'] = null;
     }
-    if (pullsShelf != null) {
-      json[r'pullsShelf'] = pullsShelf;
+    if (this.pullsShelf != null) {
+      json[r'pullsShelf'] = this.pullsShelf;
+    } else {
+      json[r'pullsShelf'] = null;
     }
-    if (pinCase != null) {
-      json[r'pinCase'] = pinCase;
+    if (this.pinCase != null) {
+      json[r'pinCase'] = this.pinCase;
+    } else {
+      json[r'pinCase'] = null;
     }
-    if (vaultWall != null) {
-      json[r'vaultWall'] = vaultWall;
+    if (this.vaultWall != null) {
+      json[r'vaultWall'] = this.vaultWall;
+    } else {
+      json[r'vaultWall'] = null;
     }
-    if (setWall != null) {
-      json[r'setWall'] = setWall;
+    if (this.setWall != null) {
+      json[r'setWall'] = this.setWall;
+    } else {
+      json[r'setWall'] = null;
     }
-      json[r'here'] = here;
-      json[r'updatedAt'] = updatedAt;
+      json[r'here'] = this.here;
+      json[r'updatedAt'] = this.updatedAt;
     return json;
   }
 
   /// Returns a new [GetHomeResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetHomeResponse fromJson(dynamic value) {
+  static GetHomeResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'slug'), 'Required key "GetHomeResponse[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "GetHomeResponse[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'presenceSlug'), 'Required key "GetHomeResponse[presenceSlug]" is missing from JSON.');
+        assert(json[r'presenceSlug'] != null, 'Required key "GetHomeResponse[presenceSlug]" has a null value in JSON.');
+        assert(json.containsKey(r'owner'), 'Required key "GetHomeResponse[owner]" is missing from JSON.');
+        assert(json[r'owner'] != null, 'Required key "GetHomeResponse[owner]" has a null value in JSON.');
+        assert(json.containsKey(r'privacy'), 'Required key "GetHomeResponse[privacy]" is missing from JSON.');
+        assert(json[r'privacy'] != null, 'Required key "GetHomeResponse[privacy]" has a null value in JSON.');
+        assert(json.containsKey(r'theme'), 'Required key "GetHomeResponse[theme]" is missing from JSON.');
+        assert(json[r'theme'] != null, 'Required key "GetHomeResponse[theme]" has a null value in JSON.');
+        assert(json.containsKey(r'decor'), 'Required key "GetHomeResponse[decor]" is missing from JSON.');
+        assert(json[r'decor'] != null, 'Required key "GetHomeResponse[decor]" has a null value in JSON.');
+        assert(json.containsKey(r'isOwner'), 'Required key "GetHomeResponse[isOwner]" is missing from JSON.');
+        assert(json[r'isOwner'] != null, 'Required key "GetHomeResponse[isOwner]" has a null value in JSON.');
+        assert(json.containsKey(r'canBuild'), 'Required key "GetHomeResponse[canBuild]" is missing from JSON.');
+        assert(json[r'canBuild'] != null, 'Required key "GetHomeResponse[canBuild]" has a null value in JSON.');
+        assert(json.containsKey(r'room'), 'Required key "GetHomeResponse[room]" is missing from JSON.');
+        assert(json[r'room'] != null, 'Required key "GetHomeResponse[room]" has a null value in JSON.');
+        assert(json.containsKey(r'layout'), 'Required key "GetHomeResponse[layout]" is missing from JSON.');
+        assert(json[r'layout'] != null, 'Required key "GetHomeResponse[layout]" has a null value in JSON.');
+        assert(json.containsKey(r'guestbook'), 'Required key "GetHomeResponse[guestbook]" is missing from JSON.');
+        assert(json[r'guestbook'] != null, 'Required key "GetHomeResponse[guestbook]" has a null value in JSON.');
+        assert(json.containsKey(r'here'), 'Required key "GetHomeResponse[here]" is missing from JSON.');
+        assert(json[r'here'] != null, 'Required key "GetHomeResponse[here]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "GetHomeResponse[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "GetHomeResponse[updatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetHomeResponse(
-        slug: mapValueOfType<String>(json, r'slug'),
-        presenceSlug: mapValueOfType<String>(json, r'presenceSlug'),
-        owner: UserIdName.fromJson(json[r'owner']),
-        privacy: GetHomeResponsePrivacyEnum.fromJson(json[r'privacy']),
-        theme: GetHomeResponseThemeEnum.fromJson(json[r'theme']),
-        decor: GetHomeResponseDecor.fromJson(json[r'decor']),
-        isOwner: mapValueOfType<bool>(json, r'isOwner'),
-        canBuild: mapValueOfType<bool>(json, r'canBuild'),
-        room: GetHomeResponseRoom.fromJson(json[r'room']),
+        slug: mapValueOfType<String>(json, r'slug')!,
+        presenceSlug: mapValueOfType<String>(json, r'presenceSlug')!,
+        owner: UserIdName.fromJson(json[r'owner'])!,
+        privacy: GetHomeResponsePrivacyEnum.fromJson(json[r'privacy'])!,
+        theme: GetHomeResponseThemeEnum.fromJson(json[r'theme'])!,
+        decor: GetHomeResponseDecor.fromJson(json[r'decor'])!,
+        isOwner: mapValueOfType<bool>(json, r'isOwner')!,
+        canBuild: mapValueOfType<bool>(json, r'canBuild')!,
+        room: GetHomeResponseRoom.fromJson(json[r'room'])!,
         layout: GetHomeResponseLayout.listFromJson(json[r'layout']),
         guestbook: GetHomeResponseGuestbook.listFromJson(json[r'guestbook']),
         giftShelf: GetHomeResponseGiftShelf.fromJson(json[r'giftShelf']),
@@ -174,79 +218,108 @@ class GetHomeResponse {
         pinCase: GetHomeResponsePinCase.listFromJson(json[r'pinCase']),
         vaultWall: GetHomeResponseVaultWall.fromJson(json[r'vaultWall']),
         setWall: GetHomeResponseSetWall.fromJson(json[r'setWall']),
-        here: json[r'here'] == null
-          ? null
-          : num.parse(json[r'here'].toString()),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        here: num.parse('${json[r'here']}'),
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
       );
     }
     return null;
   }
 
-  static List<GetHomeResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetHomeResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetHomeResponse>[];
+  static List<GetHomeResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetHomeResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetHomeResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetHomeResponse> mapFromJson(dynamic json) {
     final map = <String, GetHomeResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetHomeResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetHomeResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetHomeResponse-objects as value to a dart map
-  static Map<String, List<GetHomeResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetHomeResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetHomeResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetHomeResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetHomeResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'slug',
+    'presenceSlug',
+    'owner',
+    'privacy',
+    'theme',
+    'decor',
+    'isOwner',
+    'canBuild',
+    'room',
+    'layout',
+    'guestbook',
+    'here',
+    'updatedAt',
+  };
 }
 
 
-class GetHomeResponsePrivacyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetHomeResponsePrivacyEnum._(this.value);
+enum GetHomeResponsePrivacyEnum {
+  open._(r'open'),
+  friends._(r'friends'),
+  locked._(r'locked'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetHomeResponsePrivacyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const open = GetHomeResponsePrivacyEnum._(r'open');
-  static const friends = GetHomeResponsePrivacyEnum._(r'friends');
-  static const locked = GetHomeResponsePrivacyEnum._(r'locked');
+  /// Returns the instance of [GetHomeResponsePrivacyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetHomeResponsePrivacyEnum? fromJson(dynamic value) => GetHomeResponsePrivacyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetHomeResponsePrivacyEnum].
-  static const values = <GetHomeResponsePrivacyEnum>[
-    open,
-    friends,
-    locked,
-  ];
-
-  static GetHomeResponsePrivacyEnum fromJson(dynamic value) =>
-    GetHomeResponsePrivacyEnumTypeTransformer().decode(value);
-
-  static List<GetHomeResponsePrivacyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetHomeResponsePrivacyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetHomeResponsePrivacyEnum>[];
+  /// Returns a [List] containing instances of [GetHomeResponsePrivacyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetHomeResponsePrivacyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetHomeResponsePrivacyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetHomeResponsePrivacyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetHomeResponsePrivacyEnum] to String,
@@ -256,9 +329,10 @@ class GetHomeResponsePrivacyEnumTypeTransformer {
 
   const GetHomeResponsePrivacyEnumTypeTransformer._();
 
-  String encode(GetHomeResponsePrivacyEnum data) => data.value;
+  String encode(GetHomeResponsePrivacyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetHomeResponsePrivacyEnum.
+  /// Returns the instance of [GetHomeResponsePrivacyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -266,14 +340,17 @@ class GetHomeResponsePrivacyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetHomeResponsePrivacyEnum decode(dynamic data, {bool allowNull}) {
+  GetHomeResponsePrivacyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetHomeResponsePrivacyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'open': return GetHomeResponsePrivacyEnum.open;
         case r'friends': return GetHomeResponsePrivacyEnum.friends;
         case r'locked': return GetHomeResponsePrivacyEnum.locked;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -281,46 +358,50 @@ class GetHomeResponsePrivacyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetHomeResponsePrivacyEnumTypeTransformer] instance.
-  static GetHomeResponsePrivacyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetHomeResponsePrivacyEnumTypeTransformer? _instance;
 }
 
 
 
-class GetHomeResponseThemeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetHomeResponseThemeEnum._(this.value);
+enum GetHomeResponseThemeEnum {
+  studio._(r'studio'),
+  noir._(r'noir'),
+  daylight._(r'daylight'),
+  vitrine._(r'vitrine'),
+  storybook._(r'storybook'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetHomeResponseThemeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const studio = GetHomeResponseThemeEnum._(r'studio');
-  static const noir = GetHomeResponseThemeEnum._(r'noir');
-  static const daylight = GetHomeResponseThemeEnum._(r'daylight');
-  static const vitrine = GetHomeResponseThemeEnum._(r'vitrine');
-  static const storybook = GetHomeResponseThemeEnum._(r'storybook');
+  /// Returns the instance of [GetHomeResponseThemeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetHomeResponseThemeEnum? fromJson(dynamic value) => GetHomeResponseThemeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetHomeResponseThemeEnum].
-  static const values = <GetHomeResponseThemeEnum>[
-    studio,
-    noir,
-    daylight,
-    vitrine,
-    storybook,
-  ];
-
-  static GetHomeResponseThemeEnum fromJson(dynamic value) =>
-    GetHomeResponseThemeEnumTypeTransformer().decode(value);
-
-  static List<GetHomeResponseThemeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetHomeResponseThemeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetHomeResponseThemeEnum>[];
+  /// Returns a [List] containing instances of [GetHomeResponseThemeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetHomeResponseThemeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetHomeResponseThemeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetHomeResponseThemeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetHomeResponseThemeEnum] to String,
@@ -330,9 +411,10 @@ class GetHomeResponseThemeEnumTypeTransformer {
 
   const GetHomeResponseThemeEnumTypeTransformer._();
 
-  String encode(GetHomeResponseThemeEnum data) => data.value;
+  String encode(GetHomeResponseThemeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetHomeResponseThemeEnum.
+  /// Returns the instance of [GetHomeResponseThemeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -340,16 +422,19 @@ class GetHomeResponseThemeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetHomeResponseThemeEnum decode(dynamic data, {bool allowNull}) {
+  GetHomeResponseThemeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetHomeResponseThemeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'studio': return GetHomeResponseThemeEnum.studio;
         case r'noir': return GetHomeResponseThemeEnum.noir;
         case r'daylight': return GetHomeResponseThemeEnum.daylight;
         case r'vitrine': return GetHomeResponseThemeEnum.vitrine;
         case r'storybook': return GetHomeResponseThemeEnum.storybook;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -357,8 +442,8 @@ class GetHomeResponseThemeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetHomeResponseThemeEnumTypeTransformer] instance.
-  static GetHomeResponseThemeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetHomeResponseThemeEnumTypeTransformer? _instance;
 }
 
 

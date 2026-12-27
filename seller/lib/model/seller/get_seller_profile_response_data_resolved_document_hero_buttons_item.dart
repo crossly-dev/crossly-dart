@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,38 +11,43 @@
 part of openapi.api;
 
 
-class GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem._(this.value);
+enum GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem {
+  message._(r'message'),
+  share._(r'share'),
+  follow._(r'follow'),
+  visitStore._(r'visit_store'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const message = GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem._(r'message');
-  static const share = GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem._(r'share');
-  static const follow = GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem._(r'follow');
-  static const visitStore = GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem._(r'visit_store');
+  /// Returns the instance of [GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem? fromJson(dynamic value) => GetSellerProfileResponseDataResolvedDocumentHeroButtonsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem].
-  static const values = <GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem>[
-    message,
-    share,
-    follow,
-    visitStore,
-  ];
-
-  static GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem fromJson(dynamic value) =>
-    GetSellerProfileResponseDataResolvedDocumentHeroButtonsItemTypeTransformer().decode(value);
-
-  static List<GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem>[];
+  /// Returns a [List] containing instances of [GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem] to String,
@@ -52,9 +57,11 @@ class GetSellerProfileResponseDataResolvedDocumentHeroButtonsItemTypeTransformer
 
   const GetSellerProfileResponseDataResolvedDocumentHeroButtonsItemTypeTransformer._();
 
-  String encode(GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem.
+  /// Returns the instance of [GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -62,15 +69,18 @@ class GetSellerProfileResponseDataResolvedDocumentHeroButtonsItemTypeTransformer
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem decode(dynamic data, {bool allowNull}) {
+  GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'message': return GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem.message;
         case r'share': return GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem.share;
         case r'follow': return GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem.follow;
         case r'visit_store': return GetSellerProfileResponseDataResolvedDocumentHeroButtonsItem.visitStore;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -78,7 +88,7 @@ class GetSellerProfileResponseDataResolvedDocumentHeroButtonsItemTypeTransformer
     return null;
   }
 
-  /// Singleton [GetSellerProfileResponseDataResolvedDocumentHeroButtonsItemTypeTransformer] instance.
-  static GetSellerProfileResponseDataResolvedDocumentHeroButtonsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSellerProfileResponseDataResolvedDocumentHeroButtonsItemTypeTransformer? _instance;
 }
 

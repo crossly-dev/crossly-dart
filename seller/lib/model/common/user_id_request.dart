@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class UserIdRequest {
   /// Returns a new [UserIdRequest] instance.
   UserIdRequest({
-    @required this.userId,
+    required this.userId,
   });
 
   String userId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UserIdRequest &&
-     other.userId == userId;
+    other.userId == userId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (userId == null ? 0 : userId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (userId.hashCode);
 
   @override
   String toString() => 'UserIdRequest[userId=$userId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'userId'] = userId;
+      json[r'userId'] = this.userId;
     return json;
   }
 
   /// Returns a new [UserIdRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UserIdRequest fromJson(dynamic value) {
+  static UserIdRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'userId'), 'Required key "UserIdRequest[userId]" is missing from JSON.');
+        assert(json[r'userId'] != null, 'Required key "UserIdRequest[userId]" has a null value in JSON.');
+        return true;
+      }());
+
       return UserIdRequest(
-        userId: mapValueOfType<String>(json, r'userId'),
+        userId: mapValueOfType<String>(json, r'userId')!,
       );
     }
     return null;
   }
 
-  static List<UserIdRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UserIdRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UserIdRequest>[];
+  static List<UserIdRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UserIdRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UserIdRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UserIdRequest> mapFromJson(dynamic json) {
     final map = <String, UserIdRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UserIdRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UserIdRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UserIdRequest-objects as value to a dart map
-  static Map<String, List<UserIdRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UserIdRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UserIdRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UserIdRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UserIdRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'userId',
+  };
 }
 

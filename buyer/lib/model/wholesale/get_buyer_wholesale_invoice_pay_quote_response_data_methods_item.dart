@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,34 +11,41 @@
 part of openapi.api;
 
 
-class GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem._(this.value);
+enum GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem {
+  card._(r'card'),
+  ach._(r'ach'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const card = GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem._(r'card');
-  static const ach = GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem._(r'ach');
+  /// Returns the instance of [GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem? fromJson(dynamic value) => GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem].
-  static const values = <GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem>[
-    card,
-    ach,
-  ];
-
-  static GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem fromJson(dynamic value) =>
-    GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItemTypeTransformer().decode(value);
-
-  static List<GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem>[];
+  /// Returns a [List] containing instances of [GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem] to String,
@@ -48,9 +55,11 @@ class GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItemTypeTransformer {
 
   const GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItemTypeTransformer._();
 
-  String encode(GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem.
+  /// Returns the instance of [GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -58,13 +67,16 @@ class GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem decode(dynamic data, {bool allowNull}) {
+  GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'card': return GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem.card;
         case r'ach': return GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItem.ach;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -72,7 +84,7 @@ class GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItemTypeTransformer] instance.
-  static GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerWholesaleInvoicePayQuoteResponseDataMethodsItemTypeTransformer? _instance;
 }
 

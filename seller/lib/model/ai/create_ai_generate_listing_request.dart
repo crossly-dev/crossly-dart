@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -24,62 +24,110 @@ class CreateAiGenerateListingRequest {
 
   List<String> imageUrls;
 
-  String brand;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? brand;
 
-  String category;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? category;
 
-  String condition;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? condition;
 
-  String notes;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? notes;
 
-  String model;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? model;
 
-  String templateId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? templateId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateAiGenerateListingRequest &&
-     other.imageUrls == imageUrls &&
-     other.brand == brand &&
-     other.category == category &&
-     other.condition == condition &&
-     other.notes == notes &&
-     other.model == model &&
-     other.templateId == templateId;
+    _deepEquality.equals(other.imageUrls, imageUrls) &&
+    other.brand == brand &&
+    other.category == category &&
+    other.condition == condition &&
+    other.notes == notes &&
+    other.model == model &&
+    other.templateId == templateId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (imageUrls == null ? 0 : imageUrls.hashCode) +
-    (brand == null ? 0 : brand.hashCode) +
-    (category == null ? 0 : category.hashCode) +
-    (condition == null ? 0 : condition.hashCode) +
-    (notes == null ? 0 : notes.hashCode) +
-    (model == null ? 0 : model.hashCode) +
-    (templateId == null ? 0 : templateId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (imageUrls.hashCode) +
+    (brand == null ? 0 : brand!.hashCode) +
+    (category == null ? 0 : category!.hashCode) +
+    (condition == null ? 0 : condition!.hashCode) +
+    (notes == null ? 0 : notes!.hashCode) +
+    (model == null ? 0 : model!.hashCode) +
+    (templateId == null ? 0 : templateId!.hashCode);
 
   @override
   String toString() => 'CreateAiGenerateListingRequest[imageUrls=$imageUrls, brand=$brand, category=$category, condition=$condition, notes=$notes, model=$model, templateId=$templateId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'imageUrls'] = imageUrls;
-    if (brand != null) {
-      json[r'brand'] = brand;
+      json[r'imageUrls'] = this.imageUrls;
+    if (this.brand != null) {
+      json[r'brand'] = this.brand;
+    } else {
+      json[r'brand'] = null;
     }
-    if (category != null) {
-      json[r'category'] = category;
+    if (this.category != null) {
+      json[r'category'] = this.category;
+    } else {
+      json[r'category'] = null;
     }
-    if (condition != null) {
-      json[r'condition'] = condition;
+    if (this.condition != null) {
+      json[r'condition'] = this.condition;
+    } else {
+      json[r'condition'] = null;
     }
-    if (notes != null) {
-      json[r'notes'] = notes;
+    if (this.notes != null) {
+      json[r'notes'] = this.notes;
+    } else {
+      json[r'notes'] = null;
     }
-    if (model != null) {
-      json[r'model'] = model;
+    if (this.model != null) {
+      json[r'model'] = this.model;
+    } else {
+      json[r'model'] = null;
     }
-    if (templateId != null) {
-      json[r'templateId'] = templateId;
+    if (this.templateId != null) {
+      json[r'templateId'] = this.templateId;
+    } else {
+      json[r'templateId'] = null;
     }
     return json;
   }
@@ -87,13 +135,23 @@ class CreateAiGenerateListingRequest {
   /// Returns a new [CreateAiGenerateListingRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateAiGenerateListingRequest fromJson(dynamic value) {
+  static CreateAiGenerateListingRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'imageUrls'), 'Required key "CreateAiGenerateListingRequest[imageUrls]" is missing from JSON.');
+        assert(json[r'imageUrls'] != null, 'Required key "CreateAiGenerateListingRequest[imageUrls]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateAiGenerateListingRequest(
-        imageUrls: json[r'imageUrls'] is List
-          ? (json[r'imageUrls'] as List).cast<String>()
-          : null,
+        imageUrls: json[r'imageUrls'] is Iterable
+            ? (json[r'imageUrls'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         brand: mapValueOfType<String>(json, r'brand'),
         category: mapValueOfType<String>(json, r'category'),
         condition: mapValueOfType<String>(json, r'condition'),
@@ -105,36 +163,49 @@ class CreateAiGenerateListingRequest {
     return null;
   }
 
-  static List<CreateAiGenerateListingRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateAiGenerateListingRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateAiGenerateListingRequest>[];
+  static List<CreateAiGenerateListingRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateAiGenerateListingRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateAiGenerateListingRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateAiGenerateListingRequest> mapFromJson(dynamic json) {
     final map = <String, CreateAiGenerateListingRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateAiGenerateListingRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateAiGenerateListingRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateAiGenerateListingRequest-objects as value to a dart map
-  static Map<String, List<CreateAiGenerateListingRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateAiGenerateListingRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateAiGenerateListingRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateAiGenerateListingRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateAiGenerateListingRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'imageUrls',
+  };
 }
 

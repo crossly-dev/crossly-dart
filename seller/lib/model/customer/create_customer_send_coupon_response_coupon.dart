@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateCustomerSendCouponResponseCoupon {
   /// Returns a new [CreateCustomerSendCouponResponseCoupon] instance.
   CreateCustomerSendCouponResponseCoupon({
-    @required this.codeId,
-    @required this.code,
+    required this.codeId,
+    required this.code,
     this.percentOff,
     this.amountOffCents,
     this.expiresAt,
@@ -25,45 +25,51 @@ class CreateCustomerSendCouponResponseCoupon {
   String code;
 
   /// Percent off (1-90) for a percent code; null for other kinds.
-  num percentOff;
+  num? percentOff;
 
   /// Amount off in cents for a fixed code; null for other kinds.
-  num amountOffCents;
+  num? amountOffCents;
 
-  String expiresAt;
+  String? expiresAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCustomerSendCouponResponseCoupon &&
-     other.codeId == codeId &&
-     other.code == code &&
-     other.percentOff == percentOff &&
-     other.amountOffCents == amountOffCents &&
-     other.expiresAt == expiresAt;
+    other.codeId == codeId &&
+    other.code == code &&
+    other.percentOff == percentOff &&
+    other.amountOffCents == amountOffCents &&
+    other.expiresAt == expiresAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (codeId == null ? 0 : codeId.hashCode) +
-    (code == null ? 0 : code.hashCode) +
-    (percentOff == null ? 0 : percentOff.hashCode) +
-    (amountOffCents == null ? 0 : amountOffCents.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (codeId.hashCode) +
+    (code.hashCode) +
+    (percentOff == null ? 0 : percentOff!.hashCode) +
+    (amountOffCents == null ? 0 : amountOffCents!.hashCode) +
+    (expiresAt == null ? 0 : expiresAt!.hashCode);
 
   @override
   String toString() => 'CreateCustomerSendCouponResponseCoupon[codeId=$codeId, code=$code, percentOff=$percentOff, amountOffCents=$amountOffCents, expiresAt=$expiresAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'codeId'] = codeId;
-      json[r'code'] = code;
-    if (percentOff != null) {
-      json[r'percentOff'] = percentOff;
+      json[r'codeId'] = this.codeId;
+      json[r'code'] = this.code;
+    if (this.percentOff != null) {
+      json[r'percentOff'] = this.percentOff;
+    } else {
+      json[r'percentOff'] = null;
     }
-    if (amountOffCents != null) {
-      json[r'amountOffCents'] = amountOffCents;
+    if (this.amountOffCents != null) {
+      json[r'amountOffCents'] = this.amountOffCents;
+    } else {
+      json[r'amountOffCents'] = null;
     }
-    if (expiresAt != null) {
-      json[r'expiresAt'] = expiresAt;
+    if (this.expiresAt != null) {
+      json[r'expiresAt'] = this.expiresAt;
+    } else {
+      json[r'expiresAt'] = null;
     }
     return json;
   }
@@ -71,54 +77,80 @@ class CreateCustomerSendCouponResponseCoupon {
   /// Returns a new [CreateCustomerSendCouponResponseCoupon] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateCustomerSendCouponResponseCoupon fromJson(dynamic value) {
+  static CreateCustomerSendCouponResponseCoupon? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'codeId'), 'Required key "CreateCustomerSendCouponResponseCoupon[codeId]" is missing from JSON.');
+        assert(json[r'codeId'] != null, 'Required key "CreateCustomerSendCouponResponseCoupon[codeId]" has a null value in JSON.');
+        assert(json.containsKey(r'code'), 'Required key "CreateCustomerSendCouponResponseCoupon[code]" is missing from JSON.');
+        assert(json[r'code'] != null, 'Required key "CreateCustomerSendCouponResponseCoupon[code]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateCustomerSendCouponResponseCoupon(
-        codeId: mapValueOfType<String>(json, r'codeId'),
-        code: mapValueOfType<String>(json, r'code'),
+        codeId: mapValueOfType<String>(json, r'codeId')!,
+        code: mapValueOfType<String>(json, r'code')!,
         percentOff: json[r'percentOff'] == null
-          ? null
-          : num.parse(json[r'percentOff'].toString()),
+            ? null
+            : num.parse('${json[r'percentOff']}'),
         amountOffCents: json[r'amountOffCents'] == null
-          ? null
-          : num.parse(json[r'amountOffCents'].toString()),
+            ? null
+            : num.parse('${json[r'amountOffCents']}'),
         expiresAt: mapValueOfType<String>(json, r'expiresAt'),
       );
     }
     return null;
   }
 
-  static List<CreateCustomerSendCouponResponseCoupon> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCustomerSendCouponResponseCoupon.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCustomerSendCouponResponseCoupon>[];
+  static List<CreateCustomerSendCouponResponseCoupon> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCustomerSendCouponResponseCoupon>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCustomerSendCouponResponseCoupon.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateCustomerSendCouponResponseCoupon> mapFromJson(dynamic json) {
     final map = <String, CreateCustomerSendCouponResponseCoupon>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateCustomerSendCouponResponseCoupon.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateCustomerSendCouponResponseCoupon.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateCustomerSendCouponResponseCoupon-objects as value to a dart map
-  static Map<String, List<CreateCustomerSendCouponResponseCoupon>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateCustomerSendCouponResponseCoupon>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateCustomerSendCouponResponseCoupon>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateCustomerSendCouponResponseCoupon.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateCustomerSendCouponResponseCoupon.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'codeId',
+    'code',
+  };
 }
 

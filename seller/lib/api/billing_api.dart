@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class BillingApi {
-  BillingApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  BillingApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,23 +25,17 @@ class BillingApi {
   /// Parameters:
   ///
   /// * [CreateBillingUpgradeRequest] createBillingUpgradeRequest (required):
-  Future<Response> createBillingUpgradeWithHttpInfo(CreateBillingUpgradeRequest createBillingUpgradeRequest,) async {
-    // Verify required params are set.
-    if (createBillingUpgradeRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBillingUpgradeRequest');
-    }
-
+  Future<Response> createBillingUpgradeWithHttpInfo(CreateBillingUpgradeRequest createBillingUpgradeRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/billing/upgrade';
 
     // ignore: prefer_final_locals
-    Object postBody = createBillingUpgradeRequest;
+    Object? postBody = createBillingUpgradeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -52,8 +46,8 @@ class BillingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -64,19 +58,19 @@ class BillingApi {
   /// Parameters:
   ///
   /// * [CreateBillingUpgradeRequest] createBillingUpgradeRequest (required):
-  Future<CreateBillingUpgradeResponse> createBillingUpgrade(CreateBillingUpgradeRequest createBillingUpgradeRequest,) async {
-    final response = await createBillingUpgradeWithHttpInfo(createBillingUpgradeRequest,);
+  Future<CreateBillingUpgradeResponse?> createBillingUpgrade(CreateBillingUpgradeRequest createBillingUpgradeRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createBillingUpgradeWithHttpInfo(createBillingUpgradeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBillingUpgradeResponse',) as CreateBillingUpgradeResponse;
     
     }
-    return Future<CreateBillingUpgradeResponse>.value();
+    return null;
   }
 
   /// A store's plan and its usage against the plan's limits (used of limit, per metered limit).
@@ -84,18 +78,17 @@ class BillingApi {
   /// The store is `X-Storefront-Id` (omitted: the default store). `pooled` is true when one plan covers several stores and its limits are shared by them; `used` is then the sum across those stores. A null `limit` means no cap. `upgradeTier` is the cheapest plan that raises a limit; `resetsAt` is when a monthly count starts again (null for a standing count). A teammate's token needs a billing grant on that store.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getBillingUsageWithHttpInfo() async {
+  Future<Response> getBillingUsageWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/billing/usage';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -106,27 +99,27 @@ class BillingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// A store's plan and its usage against the plan's limits (used of limit, per metered limit).
   ///
   /// The store is `X-Storefront-Id` (omitted: the default store). `pooled` is true when one plan covers several stores and its limits are shared by them; `used` is then the sum across those stores. A null `limit` means no cap. `upgradeTier` is the cheapest plan that raises a limit; `resetsAt` is when a monthly count starts again (null for a standing count). A teammate's token needs a billing grant on that store.
-  Future<GetBillingUsageResponse> getBillingUsage() async {
-    final response = await getBillingUsageWithHttpInfo();
+  Future<GetBillingUsageResponse?> getBillingUsage({ Future<void>? abortTrigger, }) async {
+    final response = await getBillingUsageWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBillingUsageResponse',) as GetBillingUsageResponse;
     
     }
-    return Future<GetBillingUsageResponse>.value();
+    return null;
   }
 
   /// A store's usage policy: what happens at 100% of a monthly plan limit.
@@ -134,18 +127,17 @@ class BillingApi {
   /// `atLimit` is `notify` (tell me only, the default) or `pause_low_priority` (workflows tagged `low-priority` wait until the monthly count resets or the limit goes up). `pausedUntil` is set while they are held, with the limit that caused it in `pausedBy`. The store is `X-Storefront-Id` (omitted: the default store).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getBillingUsagePolicyWithHttpInfo() async {
+  Future<Response> getBillingUsagePolicyWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/billing/usage-policy';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -156,27 +148,27 @@ class BillingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// A store's usage policy: what happens at 100% of a monthly plan limit.
   ///
   /// `atLimit` is `notify` (tell me only, the default) or `pause_low_priority` (workflows tagged `low-priority` wait until the monthly count resets or the limit goes up). `pausedUntil` is set while they are held, with the limit that caused it in `pausedBy`. The store is `X-Storefront-Id` (omitted: the default store).
-  Future<GetBillingUsagePolicyResponse> getBillingUsagePolicy() async {
-    final response = await getBillingUsagePolicyWithHttpInfo();
+  Future<GetBillingUsagePolicyResponse?> getBillingUsagePolicy({ Future<void>? abortTrigger, }) async {
+    final response = await getBillingUsagePolicyWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBillingUsagePolicyResponse',) as GetBillingUsagePolicyResponse;
     
     }
-    return Future<GetBillingUsagePolicyResponse>.value();
+    return null;
   }
 
   /// Your listing allowances through OAuth apps (used of limit, per app, with its platform scope).
@@ -184,18 +176,17 @@ class BillingApi {
   /// Staff can let an OAuth app list above a seller's plan, counted apart from the plan's itemsPerMonth and only on the allowance's platforms. `label` is the sentence to show (12 of 10,000 managed by Infinity; ... this month via Infinity (resets Dec 1); or counts toward your plan for limitMode shared).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listBillingAppAllowancesWithHttpInfo() async {
+  Future<Response> listBillingAppAllowancesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/billing/app-allowances';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -206,27 +197,27 @@ class BillingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your listing allowances through OAuth apps (used of limit, per app, with its platform scope).
   ///
   /// Staff can let an OAuth app list above a seller's plan, counted apart from the plan's itemsPerMonth and only on the allowance's platforms. `label` is the sentence to show (12 of 10,000 managed by Infinity; ... this month via Infinity (resets Dec 1); or counts toward your plan for limitMode shared).
-  Future<ListBillingAppAllowancesResponse> listBillingAppAllowances() async {
-    final response = await listBillingAppAllowancesWithHttpInfo();
+  Future<ListBillingAppAllowancesResponse?> listBillingAppAllowances({ Future<void>? abortTrigger, }) async {
+    final response = await listBillingAppAllowancesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBillingAppAllowancesResponse',) as ListBillingAppAllowancesResponse;
     
     }
-    return Future<ListBillingAppAllowancesResponse>.value();
+    return null;
   }
 
   /// List a store's plan invoices, newest first, with search and filters.
@@ -252,45 +243,42 @@ class BillingApi {
   /// * [String] q:
   ///
   /// * [int] limit:
-  Future<Response> listBillingInvoicesWithHttpInfo({ String cursor, String status, String from, String to, int min, int max, String q, int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listBillingInvoicesWithHttpInfo({ String? cursor, String? status, String? from, String? to, int? min, int? max, String? q, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/billing/invoices';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (cursor != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cursor', cursor));
+      queryParams.addAll(_queryParams('', 'cursor', cursor));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
     if (min != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'min', min));
+      queryParams.addAll(_queryParams('', 'min', min));
     }
     if (max != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'max', max));
+      queryParams.addAll(_queryParams('', 'max', max));
     }
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -301,8 +289,8 @@ class BillingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -327,19 +315,19 @@ class BillingApi {
   /// * [String] q:
   ///
   /// * [int] limit:
-  Future<ListBillingInvoicesResponse> listBillingInvoices({ String cursor, String status, String from, String to, int min, int max, String q, int limit, }) async {
-    final response = await listBillingInvoicesWithHttpInfo( cursor: cursor, status: status, from: from, to: to, min: min, max: max, q: q, limit: limit, );
+  Future<ListBillingInvoicesResponse?> listBillingInvoices({ String? cursor, String? status, String? from, String? to, int? min, int? max, String? q, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listBillingInvoicesWithHttpInfo(cursor: cursor, status: status, from: from, to: to, min: min, max: max, q: q, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBillingInvoicesResponse',) as ListBillingInvoicesResponse;
     
     }
-    return Future<ListBillingInvoicesResponse>.value();
+    return null;
   }
 
   /// List the plans with their prices, limits and features.
@@ -347,18 +335,17 @@ class BillingApi {
   /// Prices are the Stripe Prices checkout charges (whole USD). A null limit means no cap.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listBillingPlansWithHttpInfo() async {
+  Future<Response> listBillingPlansWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/billing/plans';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -369,27 +356,27 @@ class BillingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List the plans with their prices, limits and features.
   ///
   /// Prices are the Stripe Prices checkout charges (whole USD). A null limit means no cap.
-  Future<ListBillingPlansResponse> listBillingPlans() async {
-    final response = await listBillingPlansWithHttpInfo();
+  Future<ListBillingPlansResponse?> listBillingPlans({ Future<void>? abortTrigger, }) async {
+    final response = await listBillingPlansWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBillingPlansResponse',) as ListBillingPlansResponse;
     
     }
-    return Future<ListBillingPlansResponse>.value();
+    return null;
   }
 
   /// Set a store's usage policy: what happens at 100% of a monthly plan limit.
@@ -401,23 +388,17 @@ class BillingApi {
   /// Parameters:
   ///
   /// * [UpdateBillingUsagePolicyRequest] updateBillingUsagePolicyRequest (required):
-  Future<Response> updateBillingUsagePolicyWithHttpInfo(UpdateBillingUsagePolicyRequest updateBillingUsagePolicyRequest,) async {
-    // Verify required params are set.
-    if (updateBillingUsagePolicyRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBillingUsagePolicyRequest');
-    }
-
+  Future<Response> updateBillingUsagePolicyWithHttpInfo(UpdateBillingUsagePolicyRequest updateBillingUsagePolicyRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/billing/usage-policy';
 
     // ignore: prefer_final_locals
-    Object postBody = updateBillingUsagePolicyRequest;
+    Object? postBody = updateBillingUsagePolicyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -428,8 +409,8 @@ class BillingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -440,18 +421,18 @@ class BillingApi {
   /// Parameters:
   ///
   /// * [UpdateBillingUsagePolicyRequest] updateBillingUsagePolicyRequest (required):
-  Future<GetBillingUsagePolicyResponse> updateBillingUsagePolicy(UpdateBillingUsagePolicyRequest updateBillingUsagePolicyRequest,) async {
-    final response = await updateBillingUsagePolicyWithHttpInfo(updateBillingUsagePolicyRequest,);
+  Future<GetBillingUsagePolicyResponse?> updateBillingUsagePolicy(UpdateBillingUsagePolicyRequest updateBillingUsagePolicyRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateBillingUsagePolicyWithHttpInfo(updateBillingUsagePolicyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBillingUsagePolicyResponse',) as GetBillingUsagePolicyResponse;
     
     }
-    return Future<GetBillingUsagePolicyResponse>.value();
+    return null;
   }
 }

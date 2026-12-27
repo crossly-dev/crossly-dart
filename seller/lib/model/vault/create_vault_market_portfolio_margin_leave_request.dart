@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class CreateVaultMarketPortfolioMarginLeaveRequest {
   /// Returns a new [CreateVaultMarketPortfolioMarginLeaveRequest] instance.
   CreateVaultMarketPortfolioMarginLeaveRequest({
-    @required this.subaccountId,
+    required this.subaccountId,
   });
 
   String subaccountId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketPortfolioMarginLeaveRequest &&
-     other.subaccountId == subaccountId;
+    other.subaccountId == subaccountId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (subaccountId == null ? 0 : subaccountId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (subaccountId.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketPortfolioMarginLeaveRequest[subaccountId=$subaccountId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'subaccountId'] = subaccountId;
+      json[r'subaccountId'] = this.subaccountId;
     return json;
   }
 
   /// Returns a new [CreateVaultMarketPortfolioMarginLeaveRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketPortfolioMarginLeaveRequest fromJson(dynamic value) {
+  static CreateVaultMarketPortfolioMarginLeaveRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'subaccountId'), 'Required key "CreateVaultMarketPortfolioMarginLeaveRequest[subaccountId]" is missing from JSON.');
+        assert(json[r'subaccountId'] != null, 'Required key "CreateVaultMarketPortfolioMarginLeaveRequest[subaccountId]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketPortfolioMarginLeaveRequest(
-        subaccountId: mapValueOfType<String>(json, r'subaccountId'),
+        subaccountId: mapValueOfType<String>(json, r'subaccountId')!,
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketPortfolioMarginLeaveRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPortfolioMarginLeaveRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPortfolioMarginLeaveRequest>[];
+  static List<CreateVaultMarketPortfolioMarginLeaveRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPortfolioMarginLeaveRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPortfolioMarginLeaveRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketPortfolioMarginLeaveRequest> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketPortfolioMarginLeaveRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketPortfolioMarginLeaveRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketPortfolioMarginLeaveRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketPortfolioMarginLeaveRequest-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketPortfolioMarginLeaveRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketPortfolioMarginLeaveRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketPortfolioMarginLeaveRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketPortfolioMarginLeaveRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketPortfolioMarginLeaveRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'subaccountId',
+  };
 }
 

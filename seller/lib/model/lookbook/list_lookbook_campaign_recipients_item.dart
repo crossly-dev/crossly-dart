@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,155 +13,177 @@ part of openapi.api;
 class ListLookbookCampaignRecipientsItem {
   /// Returns a new [ListLookbookCampaignRecipientsItem] instance.
   ListLookbookCampaignRecipientsItem({
-    @required this.id,
-    this.name,
-    @required this.createdAt,
-    @required this.status,
     this.error,
+    required this.status,
+    required this.id,
+    this.name,
+    required this.createdAt,
     this.sentAt,
-    @required this.attempts,
-    @required this.emailLower,
+    required this.attempts,
+    required this.emailLower,
     this.handleLower,
-    @required this.campaignId,
+    required this.campaignId,
     this.skipReason,
     this.providerMessageId,
     this.firstOpenedAt,
-    @required this.openCount,
+    required this.openCount,
     this.firstClickedAt,
-    @required this.clickCount,
+    required this.clickCount,
     this.bouncedAt,
     this.complainedAt,
     this.unsubscribedAt,
   });
 
-  String id;
-
-  String name;
-
-  DateTime createdAt;
+  String? error;
 
   String status;
 
-  String error;
+  String id;
 
-  DateTime sentAt;
+  String? name;
+
+  DateTime createdAt;
+
+  DateTime? sentAt;
 
   num attempts;
 
   String emailLower;
 
-  String handleLower;
+  String? handleLower;
 
   String campaignId;
 
-  String skipReason;
+  String? skipReason;
 
-  String providerMessageId;
+  String? providerMessageId;
 
-  DateTime firstOpenedAt;
+  DateTime? firstOpenedAt;
 
   num openCount;
 
-  DateTime firstClickedAt;
+  DateTime? firstClickedAt;
 
   num clickCount;
 
-  DateTime bouncedAt;
+  DateTime? bouncedAt;
 
-  DateTime complainedAt;
+  DateTime? complainedAt;
 
-  DateTime unsubscribedAt;
+  DateTime? unsubscribedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListLookbookCampaignRecipientsItem &&
-     other.id == id &&
-     other.name == name &&
-     other.createdAt == createdAt &&
-     other.status == status &&
-     other.error == error &&
-     other.sentAt == sentAt &&
-     other.attempts == attempts &&
-     other.emailLower == emailLower &&
-     other.handleLower == handleLower &&
-     other.campaignId == campaignId &&
-     other.skipReason == skipReason &&
-     other.providerMessageId == providerMessageId &&
-     other.firstOpenedAt == firstOpenedAt &&
-     other.openCount == openCount &&
-     other.firstClickedAt == firstClickedAt &&
-     other.clickCount == clickCount &&
-     other.bouncedAt == bouncedAt &&
-     other.complainedAt == complainedAt &&
-     other.unsubscribedAt == unsubscribedAt;
+    other.error == error &&
+    other.status == status &&
+    other.id == id &&
+    other.name == name &&
+    other.createdAt == createdAt &&
+    other.sentAt == sentAt &&
+    other.attempts == attempts &&
+    other.emailLower == emailLower &&
+    other.handleLower == handleLower &&
+    other.campaignId == campaignId &&
+    other.skipReason == skipReason &&
+    other.providerMessageId == providerMessageId &&
+    other.firstOpenedAt == firstOpenedAt &&
+    other.openCount == openCount &&
+    other.firstClickedAt == firstClickedAt &&
+    other.clickCount == clickCount &&
+    other.bouncedAt == bouncedAt &&
+    other.complainedAt == complainedAt &&
+    other.unsubscribedAt == unsubscribedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (error == null ? 0 : error.hashCode) +
-    (sentAt == null ? 0 : sentAt.hashCode) +
-    (attempts == null ? 0 : attempts.hashCode) +
-    (emailLower == null ? 0 : emailLower.hashCode) +
-    (handleLower == null ? 0 : handleLower.hashCode) +
-    (campaignId == null ? 0 : campaignId.hashCode) +
-    (skipReason == null ? 0 : skipReason.hashCode) +
-    (providerMessageId == null ? 0 : providerMessageId.hashCode) +
-    (firstOpenedAt == null ? 0 : firstOpenedAt.hashCode) +
-    (openCount == null ? 0 : openCount.hashCode) +
-    (firstClickedAt == null ? 0 : firstClickedAt.hashCode) +
-    (clickCount == null ? 0 : clickCount.hashCode) +
-    (bouncedAt == null ? 0 : bouncedAt.hashCode) +
-    (complainedAt == null ? 0 : complainedAt.hashCode) +
-    (unsubscribedAt == null ? 0 : unsubscribedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (error == null ? 0 : error!.hashCode) +
+    (status.hashCode) +
+    (id.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (createdAt.hashCode) +
+    (sentAt == null ? 0 : sentAt!.hashCode) +
+    (attempts.hashCode) +
+    (emailLower.hashCode) +
+    (handleLower == null ? 0 : handleLower!.hashCode) +
+    (campaignId.hashCode) +
+    (skipReason == null ? 0 : skipReason!.hashCode) +
+    (providerMessageId == null ? 0 : providerMessageId!.hashCode) +
+    (firstOpenedAt == null ? 0 : firstOpenedAt!.hashCode) +
+    (openCount.hashCode) +
+    (firstClickedAt == null ? 0 : firstClickedAt!.hashCode) +
+    (clickCount.hashCode) +
+    (bouncedAt == null ? 0 : bouncedAt!.hashCode) +
+    (complainedAt == null ? 0 : complainedAt!.hashCode) +
+    (unsubscribedAt == null ? 0 : unsubscribedAt!.hashCode);
 
   @override
-  String toString() => 'ListLookbookCampaignRecipientsItem[id=$id, name=$name, createdAt=$createdAt, status=$status, error=$error, sentAt=$sentAt, attempts=$attempts, emailLower=$emailLower, handleLower=$handleLower, campaignId=$campaignId, skipReason=$skipReason, providerMessageId=$providerMessageId, firstOpenedAt=$firstOpenedAt, openCount=$openCount, firstClickedAt=$firstClickedAt, clickCount=$clickCount, bouncedAt=$bouncedAt, complainedAt=$complainedAt, unsubscribedAt=$unsubscribedAt]';
+  String toString() => 'ListLookbookCampaignRecipientsItem[error=$error, status=$status, id=$id, name=$name, createdAt=$createdAt, sentAt=$sentAt, attempts=$attempts, emailLower=$emailLower, handleLower=$handleLower, campaignId=$campaignId, skipReason=$skipReason, providerMessageId=$providerMessageId, firstOpenedAt=$firstOpenedAt, openCount=$openCount, firstClickedAt=$firstClickedAt, clickCount=$clickCount, bouncedAt=$bouncedAt, complainedAt=$complainedAt, unsubscribedAt=$unsubscribedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-    if (name != null) {
-      json[r'name'] = name;
+    if (this.error != null) {
+      json[r'error'] = this.error;
+    } else {
+      json[r'error'] = null;
     }
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'status'] = status;
-    if (error != null) {
-      json[r'error'] = error;
+      json[r'status'] = this.status;
+      json[r'id'] = this.id;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (sentAt != null) {
-      json[r'sentAt'] = sentAt.toUtc().toIso8601String();
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+    if (this.sentAt != null) {
+      json[r'sentAt'] = this.sentAt!.toUtc().toIso8601String();
+    } else {
+      json[r'sentAt'] = null;
     }
-      json[r'attempts'] = attempts;
-      json[r'emailLower'] = emailLower;
-    if (handleLower != null) {
-      json[r'handleLower'] = handleLower;
+      json[r'attempts'] = this.attempts;
+      json[r'emailLower'] = this.emailLower;
+    if (this.handleLower != null) {
+      json[r'handleLower'] = this.handleLower;
+    } else {
+      json[r'handleLower'] = null;
     }
-      json[r'campaignId'] = campaignId;
-    if (skipReason != null) {
-      json[r'skipReason'] = skipReason;
+      json[r'campaignId'] = this.campaignId;
+    if (this.skipReason != null) {
+      json[r'skipReason'] = this.skipReason;
+    } else {
+      json[r'skipReason'] = null;
     }
-    if (providerMessageId != null) {
-      json[r'providerMessageId'] = providerMessageId;
+    if (this.providerMessageId != null) {
+      json[r'providerMessageId'] = this.providerMessageId;
+    } else {
+      json[r'providerMessageId'] = null;
     }
-    if (firstOpenedAt != null) {
-      json[r'firstOpenedAt'] = firstOpenedAt.toUtc().toIso8601String();
+    if (this.firstOpenedAt != null) {
+      json[r'firstOpenedAt'] = this.firstOpenedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'firstOpenedAt'] = null;
     }
-      json[r'openCount'] = openCount;
-    if (firstClickedAt != null) {
-      json[r'firstClickedAt'] = firstClickedAt.toUtc().toIso8601String();
+      json[r'openCount'] = this.openCount;
+    if (this.firstClickedAt != null) {
+      json[r'firstClickedAt'] = this.firstClickedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'firstClickedAt'] = null;
     }
-      json[r'clickCount'] = clickCount;
-    if (bouncedAt != null) {
-      json[r'bouncedAt'] = bouncedAt.toUtc().toIso8601String();
+      json[r'clickCount'] = this.clickCount;
+    if (this.bouncedAt != null) {
+      json[r'bouncedAt'] = this.bouncedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'bouncedAt'] = null;
     }
-    if (complainedAt != null) {
-      json[r'complainedAt'] = complainedAt.toUtc().toIso8601String();
+    if (this.complainedAt != null) {
+      json[r'complainedAt'] = this.complainedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'complainedAt'] = null;
     }
-    if (unsubscribedAt != null) {
-      json[r'unsubscribedAt'] = unsubscribedAt.toUtc().toIso8601String();
+    if (this.unsubscribedAt != null) {
+      json[r'unsubscribedAt'] = this.unsubscribedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'unsubscribedAt'] = null;
     }
     return json;
   }
@@ -169,70 +191,108 @@ class ListLookbookCampaignRecipientsItem {
   /// Returns a new [ListLookbookCampaignRecipientsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListLookbookCampaignRecipientsItem fromJson(dynamic value) {
+  static ListLookbookCampaignRecipientsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "ListLookbookCampaignRecipientsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListLookbookCampaignRecipientsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListLookbookCampaignRecipientsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListLookbookCampaignRecipientsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListLookbookCampaignRecipientsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListLookbookCampaignRecipientsItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'attempts'), 'Required key "ListLookbookCampaignRecipientsItem[attempts]" is missing from JSON.');
+        assert(json[r'attempts'] != null, 'Required key "ListLookbookCampaignRecipientsItem[attempts]" has a null value in JSON.');
+        assert(json.containsKey(r'emailLower'), 'Required key "ListLookbookCampaignRecipientsItem[emailLower]" is missing from JSON.');
+        assert(json[r'emailLower'] != null, 'Required key "ListLookbookCampaignRecipientsItem[emailLower]" has a null value in JSON.');
+        assert(json.containsKey(r'campaignId'), 'Required key "ListLookbookCampaignRecipientsItem[campaignId]" is missing from JSON.');
+        assert(json[r'campaignId'] != null, 'Required key "ListLookbookCampaignRecipientsItem[campaignId]" has a null value in JSON.');
+        assert(json.containsKey(r'openCount'), 'Required key "ListLookbookCampaignRecipientsItem[openCount]" is missing from JSON.');
+        assert(json[r'openCount'] != null, 'Required key "ListLookbookCampaignRecipientsItem[openCount]" has a null value in JSON.');
+        assert(json.containsKey(r'clickCount'), 'Required key "ListLookbookCampaignRecipientsItem[clickCount]" is missing from JSON.');
+        assert(json[r'clickCount'] != null, 'Required key "ListLookbookCampaignRecipientsItem[clickCount]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListLookbookCampaignRecipientsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        status: mapValueOfType<String>(json, r'status'),
         error: mapValueOfType<String>(json, r'error'),
-        sentAt: mapDateTime(json, r'sentAt', ''),
-        attempts: json[r'attempts'] == null
-          ? null
-          : num.parse(json[r'attempts'].toString()),
-        emailLower: mapValueOfType<String>(json, r'emailLower'),
+        status: mapValueOfType<String>(json, r'status')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name'),
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
+        sentAt: mapDateTime(json, r'sentAt', r''),
+        attempts: num.parse('${json[r'attempts']}'),
+        emailLower: mapValueOfType<String>(json, r'emailLower')!,
         handleLower: mapValueOfType<String>(json, r'handleLower'),
-        campaignId: mapValueOfType<String>(json, r'campaignId'),
+        campaignId: mapValueOfType<String>(json, r'campaignId')!,
         skipReason: mapValueOfType<String>(json, r'skipReason'),
         providerMessageId: mapValueOfType<String>(json, r'providerMessageId'),
-        firstOpenedAt: mapDateTime(json, r'firstOpenedAt', ''),
-        openCount: json[r'openCount'] == null
-          ? null
-          : num.parse(json[r'openCount'].toString()),
-        firstClickedAt: mapDateTime(json, r'firstClickedAt', ''),
-        clickCount: json[r'clickCount'] == null
-          ? null
-          : num.parse(json[r'clickCount'].toString()),
-        bouncedAt: mapDateTime(json, r'bouncedAt', ''),
-        complainedAt: mapDateTime(json, r'complainedAt', ''),
-        unsubscribedAt: mapDateTime(json, r'unsubscribedAt', ''),
+        firstOpenedAt: mapDateTime(json, r'firstOpenedAt', r''),
+        openCount: num.parse('${json[r'openCount']}'),
+        firstClickedAt: mapDateTime(json, r'firstClickedAt', r''),
+        clickCount: num.parse('${json[r'clickCount']}'),
+        bouncedAt: mapDateTime(json, r'bouncedAt', r''),
+        complainedAt: mapDateTime(json, r'complainedAt', r''),
+        unsubscribedAt: mapDateTime(json, r'unsubscribedAt', r''),
       );
     }
     return null;
   }
 
-  static List<ListLookbookCampaignRecipientsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListLookbookCampaignRecipientsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListLookbookCampaignRecipientsItem>[];
+  static List<ListLookbookCampaignRecipientsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListLookbookCampaignRecipientsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListLookbookCampaignRecipientsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListLookbookCampaignRecipientsItem> mapFromJson(dynamic json) {
     final map = <String, ListLookbookCampaignRecipientsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListLookbookCampaignRecipientsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListLookbookCampaignRecipientsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListLookbookCampaignRecipientsItem-objects as value to a dart map
-  static Map<String, List<ListLookbookCampaignRecipientsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListLookbookCampaignRecipientsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListLookbookCampaignRecipientsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListLookbookCampaignRecipientsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListLookbookCampaignRecipientsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'id',
+    'createdAt',
+    'attempts',
+    'emailLower',
+    'campaignId',
+    'openCount',
+    'clickCount',
+  };
 }
 

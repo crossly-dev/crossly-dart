@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,41 +13,45 @@ part of openapi.api;
 class GetVaultMarketAdvanceQuoteResponseSale {
   /// Returns a new [GetVaultMarketAdvanceQuoteResponseSale] instance.
   GetVaultMarketAdvanceQuoteResponseSale({
-    @required this.ref,
+    required this.ref,
     this.askId,
     this.priceCents,
   });
 
   String ref;
 
-  String askId;
+  String? askId;
 
-  num priceCents;
+  num? priceCents;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketAdvanceQuoteResponseSale &&
-     other.ref == ref &&
-     other.askId == askId &&
-     other.priceCents == priceCents;
+    other.ref == ref &&
+    other.askId == askId &&
+    other.priceCents == priceCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (ref == null ? 0 : ref.hashCode) +
-    (askId == null ? 0 : askId.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (ref.hashCode) +
+    (askId == null ? 0 : askId!.hashCode) +
+    (priceCents == null ? 0 : priceCents!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketAdvanceQuoteResponseSale[ref=$ref, askId=$askId, priceCents=$priceCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'ref'] = ref;
-    if (askId != null) {
-      json[r'askId'] = askId;
+      json[r'ref'] = this.ref;
+    if (this.askId != null) {
+      json[r'askId'] = this.askId;
+    } else {
+      json[r'askId'] = null;
     }
-    if (priceCents != null) {
-      json[r'priceCents'] = priceCents;
+    if (this.priceCents != null) {
+      json[r'priceCents'] = this.priceCents;
+    } else {
+      json[r'priceCents'] = null;
     }
     return json;
   }
@@ -55,50 +59,73 @@ class GetVaultMarketAdvanceQuoteResponseSale {
   /// Returns a new [GetVaultMarketAdvanceQuoteResponseSale] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketAdvanceQuoteResponseSale fromJson(dynamic value) {
+  static GetVaultMarketAdvanceQuoteResponseSale? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'ref'), 'Required key "GetVaultMarketAdvanceQuoteResponseSale[ref]" is missing from JSON.');
+        assert(json[r'ref'] != null, 'Required key "GetVaultMarketAdvanceQuoteResponseSale[ref]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketAdvanceQuoteResponseSale(
-        ref: mapValueOfType<String>(json, r'ref'),
+        ref: mapValueOfType<String>(json, r'ref')!,
         askId: mapValueOfType<String>(json, r'askId'),
         priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
+            ? null
+            : num.parse('${json[r'priceCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketAdvanceQuoteResponseSale> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketAdvanceQuoteResponseSale.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketAdvanceQuoteResponseSale>[];
+  static List<GetVaultMarketAdvanceQuoteResponseSale> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketAdvanceQuoteResponseSale>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketAdvanceQuoteResponseSale.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketAdvanceQuoteResponseSale> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketAdvanceQuoteResponseSale>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketAdvanceQuoteResponseSale.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketAdvanceQuoteResponseSale.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketAdvanceQuoteResponseSale-objects as value to a dart map
-  static Map<String, List<GetVaultMarketAdvanceQuoteResponseSale>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketAdvanceQuoteResponseSale>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketAdvanceQuoteResponseSale>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketAdvanceQuoteResponseSale.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketAdvanceQuoteResponseSale.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'ref',
+  };
 }
 

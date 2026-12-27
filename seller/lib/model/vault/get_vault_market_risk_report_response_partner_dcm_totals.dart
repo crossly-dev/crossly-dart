@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetVaultMarketRiskReportResponsePartnerDcmTotals {
   /// Returns a new [GetVaultMarketRiskReportResponsePartnerDcmTotals] instance.
   GetVaultMarketRiskReportResponsePartnerDcmTotals({
-    @required this.grossNotionalCents,
-    @required this.netNotionalCents,
-    @required this.marginCents,
-    @required this.unrealizedPnlCents,
+    required this.grossNotionalCents,
+    required this.netNotionalCents,
+    required this.marginCents,
+    required this.unrealizedPnlCents,
   });
 
   num grossNotionalCents;
@@ -29,85 +29,109 @@ class GetVaultMarketRiskReportResponsePartnerDcmTotals {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketRiskReportResponsePartnerDcmTotals &&
-     other.grossNotionalCents == grossNotionalCents &&
-     other.netNotionalCents == netNotionalCents &&
-     other.marginCents == marginCents &&
-     other.unrealizedPnlCents == unrealizedPnlCents;
+    other.grossNotionalCents == grossNotionalCents &&
+    other.netNotionalCents == netNotionalCents &&
+    other.marginCents == marginCents &&
+    other.unrealizedPnlCents == unrealizedPnlCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (grossNotionalCents == null ? 0 : grossNotionalCents.hashCode) +
-    (netNotionalCents == null ? 0 : netNotionalCents.hashCode) +
-    (marginCents == null ? 0 : marginCents.hashCode) +
-    (unrealizedPnlCents == null ? 0 : unrealizedPnlCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (grossNotionalCents.hashCode) +
+    (netNotionalCents.hashCode) +
+    (marginCents.hashCode) +
+    (unrealizedPnlCents.hashCode);
 
   @override
   String toString() => 'GetVaultMarketRiskReportResponsePartnerDcmTotals[grossNotionalCents=$grossNotionalCents, netNotionalCents=$netNotionalCents, marginCents=$marginCents, unrealizedPnlCents=$unrealizedPnlCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'grossNotionalCents'] = grossNotionalCents;
-      json[r'netNotionalCents'] = netNotionalCents;
-      json[r'marginCents'] = marginCents;
-      json[r'unrealizedPnlCents'] = unrealizedPnlCents;
+      json[r'grossNotionalCents'] = this.grossNotionalCents;
+      json[r'netNotionalCents'] = this.netNotionalCents;
+      json[r'marginCents'] = this.marginCents;
+      json[r'unrealizedPnlCents'] = this.unrealizedPnlCents;
     return json;
   }
 
   /// Returns a new [GetVaultMarketRiskReportResponsePartnerDcmTotals] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketRiskReportResponsePartnerDcmTotals fromJson(dynamic value) {
+  static GetVaultMarketRiskReportResponsePartnerDcmTotals? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'grossNotionalCents'), 'Required key "GetVaultMarketRiskReportResponsePartnerDcmTotals[grossNotionalCents]" is missing from JSON.');
+        assert(json[r'grossNotionalCents'] != null, 'Required key "GetVaultMarketRiskReportResponsePartnerDcmTotals[grossNotionalCents]" has a null value in JSON.');
+        assert(json.containsKey(r'netNotionalCents'), 'Required key "GetVaultMarketRiskReportResponsePartnerDcmTotals[netNotionalCents]" is missing from JSON.');
+        assert(json[r'netNotionalCents'] != null, 'Required key "GetVaultMarketRiskReportResponsePartnerDcmTotals[netNotionalCents]" has a null value in JSON.');
+        assert(json.containsKey(r'marginCents'), 'Required key "GetVaultMarketRiskReportResponsePartnerDcmTotals[marginCents]" is missing from JSON.');
+        assert(json[r'marginCents'] != null, 'Required key "GetVaultMarketRiskReportResponsePartnerDcmTotals[marginCents]" has a null value in JSON.');
+        assert(json.containsKey(r'unrealizedPnlCents'), 'Required key "GetVaultMarketRiskReportResponsePartnerDcmTotals[unrealizedPnlCents]" is missing from JSON.');
+        assert(json[r'unrealizedPnlCents'] != null, 'Required key "GetVaultMarketRiskReportResponsePartnerDcmTotals[unrealizedPnlCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketRiskReportResponsePartnerDcmTotals(
-        grossNotionalCents: json[r'grossNotionalCents'] == null
-          ? null
-          : num.parse(json[r'grossNotionalCents'].toString()),
-        netNotionalCents: json[r'netNotionalCents'] == null
-          ? null
-          : num.parse(json[r'netNotionalCents'].toString()),
-        marginCents: json[r'marginCents'] == null
-          ? null
-          : num.parse(json[r'marginCents'].toString()),
-        unrealizedPnlCents: json[r'unrealizedPnlCents'] == null
-          ? null
-          : num.parse(json[r'unrealizedPnlCents'].toString()),
+        grossNotionalCents: num.parse('${json[r'grossNotionalCents']}'),
+        netNotionalCents: num.parse('${json[r'netNotionalCents']}'),
+        marginCents: num.parse('${json[r'marginCents']}'),
+        unrealizedPnlCents: num.parse('${json[r'unrealizedPnlCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketRiskReportResponsePartnerDcmTotals> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketRiskReportResponsePartnerDcmTotals.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketRiskReportResponsePartnerDcmTotals>[];
+  static List<GetVaultMarketRiskReportResponsePartnerDcmTotals> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketRiskReportResponsePartnerDcmTotals>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketRiskReportResponsePartnerDcmTotals.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketRiskReportResponsePartnerDcmTotals> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketRiskReportResponsePartnerDcmTotals>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketRiskReportResponsePartnerDcmTotals.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketRiskReportResponsePartnerDcmTotals.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketRiskReportResponsePartnerDcmTotals-objects as value to a dart map
-  static Map<String, List<GetVaultMarketRiskReportResponsePartnerDcmTotals>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketRiskReportResponsePartnerDcmTotals>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketRiskReportResponsePartnerDcmTotals>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketRiskReportResponsePartnerDcmTotals.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketRiskReportResponsePartnerDcmTotals.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'grossNotionalCents',
+    'netNotionalCents',
+    'marginCents',
+    'unrealizedPnlCents',
+  };
 }
 

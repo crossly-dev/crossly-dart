@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class DeleteBuyerWholesaleOrderSheetResponseData {
   /// Returns a new [DeleteBuyerWholesaleOrderSheetResponseData] instance.
   DeleteBuyerWholesaleOrderSheetResponseData({
-    @required this.deleted,
+    required this.deleted,
   });
 
   bool deleted;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is DeleteBuyerWholesaleOrderSheetResponseData &&
-     other.deleted == deleted;
+    other.deleted == deleted;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (deleted == null ? 0 : deleted.hashCode);
+    // ignore: unnecessary_parenthesis
+    (deleted.hashCode);
 
   @override
   String toString() => 'DeleteBuyerWholesaleOrderSheetResponseData[deleted=$deleted]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'deleted'] = deleted;
+      json[r'deleted'] = this.deleted;
     return json;
   }
 
   /// Returns a new [DeleteBuyerWholesaleOrderSheetResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static DeleteBuyerWholesaleOrderSheetResponseData fromJson(dynamic value) {
+  static DeleteBuyerWholesaleOrderSheetResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'deleted'), 'Required key "DeleteBuyerWholesaleOrderSheetResponseData[deleted]" is missing from JSON.');
+        assert(json[r'deleted'] != null, 'Required key "DeleteBuyerWholesaleOrderSheetResponseData[deleted]" has a null value in JSON.');
+        return true;
+      }());
+
       return DeleteBuyerWholesaleOrderSheetResponseData(
-        deleted: mapValueOfType<bool>(json, r'deleted'),
+        deleted: mapValueOfType<bool>(json, r'deleted')!,
       );
     }
     return null;
   }
 
-  static List<DeleteBuyerWholesaleOrderSheetResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(DeleteBuyerWholesaleOrderSheetResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <DeleteBuyerWholesaleOrderSheetResponseData>[];
+  static List<DeleteBuyerWholesaleOrderSheetResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <DeleteBuyerWholesaleOrderSheetResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = DeleteBuyerWholesaleOrderSheetResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, DeleteBuyerWholesaleOrderSheetResponseData> mapFromJson(dynamic json) {
     final map = <String, DeleteBuyerWholesaleOrderSheetResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = DeleteBuyerWholesaleOrderSheetResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = DeleteBuyerWholesaleOrderSheetResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of DeleteBuyerWholesaleOrderSheetResponseData-objects as value to a dart map
-  static Map<String, List<DeleteBuyerWholesaleOrderSheetResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<DeleteBuyerWholesaleOrderSheetResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<DeleteBuyerWholesaleOrderSheetResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = DeleteBuyerWholesaleOrderSheetResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = DeleteBuyerWholesaleOrderSheetResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'deleted',
+  };
 }
 

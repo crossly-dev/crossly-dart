@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,17 +13,17 @@ part of openapi.api;
 class CreateWorldStaffPostingRequest {
   /// Returns a new [CreateWorldStaffPostingRequest] instance.
   CreateWorldStaffPostingRequest({
-    @required this.targetKind,
-    @required this.targetId,
-    @required this.role,
-    @required this.title,
-    @required this.visibility,
-    @required this.pay,
-    @required this.timezone,
-    @required this.recurrence,
-    @required this.startsAt,
-    @required this.endsAt,
-    @required this.maxStaff,
+    required this.targetKind,
+    required this.targetId,
+    required this.role,
+    required this.title,
+    required this.visibility,
+    required this.pay,
+    required this.timezone,
+    required this.recurrence,
+    required this.startsAt,
+    required this.endsAt,
+    required this.maxStaff,
     this.description,
     this.whitelist,
     this.blacklist = const [],
@@ -58,120 +58,156 @@ class CreateWorldStaffPostingRequest {
 
   num maxStaff;
 
-  String description;
+  String? description;
 
-  CreateWorldStaffPostingRequestWhitelist whitelist;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateWorldStaffPostingRequestWhitelist? whitelist;
 
   List<String> blacklist;
 
-  num minWorkerRep;
+  num? minWorkerRep;
 
   List<String> requiredBadges;
 
-  CreateWorldStaffPostingRequestAutoApprove autoApprove;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateWorldStaffPostingRequestAutoApprove? autoApprove;
 
-  WorldStaffPostingResponseDataBreaks breaks;
+  WorldStaffPostingResponseDataBreaks? breaks;
 
-  WorldStaffPostingResponseDataCheckIn checkIn;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  WorldStaffPostingResponseDataCheckIn? checkIn;
 
-  PenaltyRepStrikesToBlock noShow;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  PenaltyRepStrikesToBlock? noShow;
 
-  String notes;
+  String? notes;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldStaffPostingRequest &&
-     other.targetKind == targetKind &&
-     other.targetId == targetId &&
-     other.role == role &&
-     other.title == title &&
-     other.visibility == visibility &&
-     other.pay == pay &&
-     other.timezone == timezone &&
-     other.recurrence == recurrence &&
-     other.startsAt == startsAt &&
-     other.endsAt == endsAt &&
-     other.maxStaff == maxStaff &&
-     other.description == description &&
-     other.whitelist == whitelist &&
-     other.blacklist == blacklist &&
-     other.minWorkerRep == minWorkerRep &&
-     other.requiredBadges == requiredBadges &&
-     other.autoApprove == autoApprove &&
-     other.breaks == breaks &&
-     other.checkIn == checkIn &&
-     other.noShow == noShow &&
-     other.notes == notes;
+    other.targetKind == targetKind &&
+    other.targetId == targetId &&
+    other.role == role &&
+    other.title == title &&
+    other.visibility == visibility &&
+    other.pay == pay &&
+    other.timezone == timezone &&
+    other.recurrence == recurrence &&
+    other.startsAt == startsAt &&
+    other.endsAt == endsAt &&
+    other.maxStaff == maxStaff &&
+    other.description == description &&
+    other.whitelist == whitelist &&
+    _deepEquality.equals(other.blacklist, blacklist) &&
+    other.minWorkerRep == minWorkerRep &&
+    _deepEquality.equals(other.requiredBadges, requiredBadges) &&
+    other.autoApprove == autoApprove &&
+    other.breaks == breaks &&
+    other.checkIn == checkIn &&
+    other.noShow == noShow &&
+    other.notes == notes;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (targetKind == null ? 0 : targetKind.hashCode) +
-    (targetId == null ? 0 : targetId.hashCode) +
-    (role == null ? 0 : role.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (visibility == null ? 0 : visibility.hashCode) +
-    (pay == null ? 0 : pay.hashCode) +
-    (timezone == null ? 0 : timezone.hashCode) +
-    (recurrence == null ? 0 : recurrence.hashCode) +
-    (startsAt == null ? 0 : startsAt.hashCode) +
-    (endsAt == null ? 0 : endsAt.hashCode) +
-    (maxStaff == null ? 0 : maxStaff.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (whitelist == null ? 0 : whitelist.hashCode) +
-    (blacklist == null ? 0 : blacklist.hashCode) +
-    (minWorkerRep == null ? 0 : minWorkerRep.hashCode) +
-    (requiredBadges == null ? 0 : requiredBadges.hashCode) +
-    (autoApprove == null ? 0 : autoApprove.hashCode) +
-    (breaks == null ? 0 : breaks.hashCode) +
-    (checkIn == null ? 0 : checkIn.hashCode) +
-    (noShow == null ? 0 : noShow.hashCode) +
-    (notes == null ? 0 : notes.hashCode);
+    // ignore: unnecessary_parenthesis
+    (targetKind.hashCode) +
+    (targetId.hashCode) +
+    (role.hashCode) +
+    (title.hashCode) +
+    (visibility.hashCode) +
+    (pay.hashCode) +
+    (timezone.hashCode) +
+    (recurrence.hashCode) +
+    (startsAt.hashCode) +
+    (endsAt.hashCode) +
+    (maxStaff.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (whitelist == null ? 0 : whitelist!.hashCode) +
+    (blacklist.hashCode) +
+    (minWorkerRep == null ? 0 : minWorkerRep!.hashCode) +
+    (requiredBadges.hashCode) +
+    (autoApprove == null ? 0 : autoApprove!.hashCode) +
+    (breaks == null ? 0 : breaks!.hashCode) +
+    (checkIn == null ? 0 : checkIn!.hashCode) +
+    (noShow == null ? 0 : noShow!.hashCode) +
+    (notes == null ? 0 : notes!.hashCode);
 
   @override
   String toString() => 'CreateWorldStaffPostingRequest[targetKind=$targetKind, targetId=$targetId, role=$role, title=$title, visibility=$visibility, pay=$pay, timezone=$timezone, recurrence=$recurrence, startsAt=$startsAt, endsAt=$endsAt, maxStaff=$maxStaff, description=$description, whitelist=$whitelist, blacklist=$blacklist, minWorkerRep=$minWorkerRep, requiredBadges=$requiredBadges, autoApprove=$autoApprove, breaks=$breaks, checkIn=$checkIn, noShow=$noShow, notes=$notes]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'targetKind'] = targetKind;
-      json[r'targetId'] = targetId;
-      json[r'role'] = role;
-      json[r'title'] = title;
-      json[r'visibility'] = visibility;
-      json[r'pay'] = pay;
-      json[r'timezone'] = timezone;
-      json[r'recurrence'] = recurrence;
-      json[r'startsAt'] = startsAt;
-      json[r'endsAt'] = endsAt;
-      json[r'maxStaff'] = maxStaff;
-    if (description != null) {
-      json[r'description'] = description;
+      json[r'targetKind'] = this.targetKind;
+      json[r'targetId'] = this.targetId;
+      json[r'role'] = this.role;
+      json[r'title'] = this.title;
+      json[r'visibility'] = this.visibility;
+      json[r'pay'] = this.pay;
+      json[r'timezone'] = this.timezone;
+      json[r'recurrence'] = this.recurrence;
+      json[r'startsAt'] = this.startsAt;
+      json[r'endsAt'] = this.endsAt;
+      json[r'maxStaff'] = this.maxStaff;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (whitelist != null) {
-      json[r'whitelist'] = whitelist;
+    if (this.whitelist != null) {
+      json[r'whitelist'] = this.whitelist;
+    } else {
+      json[r'whitelist'] = null;
     }
-    if (blacklist != null) {
-      json[r'blacklist'] = blacklist;
+      json[r'blacklist'] = this.blacklist;
+    if (this.minWorkerRep != null) {
+      json[r'minWorkerRep'] = this.minWorkerRep;
+    } else {
+      json[r'minWorkerRep'] = null;
     }
-    if (minWorkerRep != null) {
-      json[r'minWorkerRep'] = minWorkerRep;
+      json[r'requiredBadges'] = this.requiredBadges;
+    if (this.autoApprove != null) {
+      json[r'autoApprove'] = this.autoApprove;
+    } else {
+      json[r'autoApprove'] = null;
     }
-    if (requiredBadges != null) {
-      json[r'requiredBadges'] = requiredBadges;
+    if (this.breaks != null) {
+      json[r'breaks'] = this.breaks;
+    } else {
+      json[r'breaks'] = null;
     }
-    if (autoApprove != null) {
-      json[r'autoApprove'] = autoApprove;
+    if (this.checkIn != null) {
+      json[r'checkIn'] = this.checkIn;
+    } else {
+      json[r'checkIn'] = null;
     }
-    if (breaks != null) {
-      json[r'breaks'] = breaks;
+    if (this.noShow != null) {
+      json[r'noShow'] = this.noShow;
+    } else {
+      json[r'noShow'] = null;
     }
-    if (checkIn != null) {
-      json[r'checkIn'] = checkIn;
-    }
-    if (noShow != null) {
-      json[r'noShow'] = noShow;
-    }
-    if (notes != null) {
-      json[r'notes'] = notes;
+    if (this.notes != null) {
+      json[r'notes'] = this.notes;
+    } else {
+      json[r'notes'] = null;
     }
     return json;
   }
@@ -179,34 +215,62 @@ class CreateWorldStaffPostingRequest {
   /// Returns a new [CreateWorldStaffPostingRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldStaffPostingRequest fromJson(dynamic value) {
+  static CreateWorldStaffPostingRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'targetKind'), 'Required key "CreateWorldStaffPostingRequest[targetKind]" is missing from JSON.');
+        assert(json[r'targetKind'] != null, 'Required key "CreateWorldStaffPostingRequest[targetKind]" has a null value in JSON.');
+        assert(json.containsKey(r'targetId'), 'Required key "CreateWorldStaffPostingRequest[targetId]" is missing from JSON.');
+        assert(json[r'targetId'] != null, 'Required key "CreateWorldStaffPostingRequest[targetId]" has a null value in JSON.');
+        assert(json.containsKey(r'role'), 'Required key "CreateWorldStaffPostingRequest[role]" is missing from JSON.');
+        assert(json[r'role'] != null, 'Required key "CreateWorldStaffPostingRequest[role]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "CreateWorldStaffPostingRequest[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "CreateWorldStaffPostingRequest[title]" has a null value in JSON.');
+        assert(json.containsKey(r'visibility'), 'Required key "CreateWorldStaffPostingRequest[visibility]" is missing from JSON.');
+        assert(json[r'visibility'] != null, 'Required key "CreateWorldStaffPostingRequest[visibility]" has a null value in JSON.');
+        assert(json.containsKey(r'pay'), 'Required key "CreateWorldStaffPostingRequest[pay]" is missing from JSON.');
+        assert(json[r'pay'] != null, 'Required key "CreateWorldStaffPostingRequest[pay]" has a null value in JSON.');
+        assert(json.containsKey(r'timezone'), 'Required key "CreateWorldStaffPostingRequest[timezone]" is missing from JSON.');
+        assert(json[r'timezone'] != null, 'Required key "CreateWorldStaffPostingRequest[timezone]" has a null value in JSON.');
+        assert(json.containsKey(r'recurrence'), 'Required key "CreateWorldStaffPostingRequest[recurrence]" is missing from JSON.');
+        assert(json[r'recurrence'] != null, 'Required key "CreateWorldStaffPostingRequest[recurrence]" has a null value in JSON.');
+        assert(json.containsKey(r'startsAt'), 'Required key "CreateWorldStaffPostingRequest[startsAt]" is missing from JSON.');
+        assert(json[r'startsAt'] != null, 'Required key "CreateWorldStaffPostingRequest[startsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'endsAt'), 'Required key "CreateWorldStaffPostingRequest[endsAt]" is missing from JSON.');
+        assert(json[r'endsAt'] != null, 'Required key "CreateWorldStaffPostingRequest[endsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'maxStaff'), 'Required key "CreateWorldStaffPostingRequest[maxStaff]" is missing from JSON.');
+        assert(json[r'maxStaff'] != null, 'Required key "CreateWorldStaffPostingRequest[maxStaff]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldStaffPostingRequest(
-        targetKind: CreateWorldStaffPostingRequestTargetKindEnum.fromJson(json[r'targetKind']),
-        targetId: mapValueOfType<String>(json, r'targetId'),
-        role: CreateWorldStaffPostingRequestRoleEnum.fromJson(json[r'role']),
-        title: mapValueOfType<String>(json, r'title'),
-        visibility: CreateWorldStaffPostingRequestVisibilityEnum.fromJson(json[r'visibility']),
-        pay: CreateWorldStaffPostingRequestPay.fromJson(json[r'pay']),
-        timezone: mapValueOfType<String>(json, r'timezone'),
-        recurrence: CreateWorldStaffPostingRequestRecurrence.fromJson(json[r'recurrence']),
-        startsAt: mapValueOfType<String>(json, r'startsAt'),
-        endsAt: mapValueOfType<String>(json, r'endsAt'),
-        maxStaff: json[r'maxStaff'] == null
-          ? null
-          : num.parse(json[r'maxStaff'].toString()),
+        targetKind: CreateWorldStaffPostingRequestTargetKindEnum.fromJson(json[r'targetKind'])!,
+        targetId: mapValueOfType<String>(json, r'targetId')!,
+        role: CreateWorldStaffPostingRequestRoleEnum.fromJson(json[r'role'])!,
+        title: mapValueOfType<String>(json, r'title')!,
+        visibility: CreateWorldStaffPostingRequestVisibilityEnum.fromJson(json[r'visibility'])!,
+        pay: CreateWorldStaffPostingRequestPay.fromJson(json[r'pay'])!,
+        timezone: mapValueOfType<String>(json, r'timezone')!,
+        recurrence: CreateWorldStaffPostingRequestRecurrence.fromJson(json[r'recurrence'])!,
+        startsAt: mapValueOfType<String>(json, r'startsAt')!,
+        endsAt: mapValueOfType<String>(json, r'endsAt')!,
+        maxStaff: num.parse('${json[r'maxStaff']}'),
         description: mapValueOfType<String>(json, r'description'),
         whitelist: CreateWorldStaffPostingRequestWhitelist.fromJson(json[r'whitelist']),
-        blacklist: json[r'blacklist'] is List
-          ? (json[r'blacklist'] as List).cast<String>()
-          : null,
+        blacklist: json[r'blacklist'] is Iterable
+            ? (json[r'blacklist'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         minWorkerRep: json[r'minWorkerRep'] == null
-          ? null
-          : num.parse(json[r'minWorkerRep'].toString()),
-        requiredBadges: json[r'requiredBadges'] is List
-          ? (json[r'requiredBadges'] as List).cast<String>()
-          : null,
+            ? null
+            : num.parse('${json[r'minWorkerRep']}'),
+        requiredBadges: json[r'requiredBadges'] is Iterable
+            ? (json[r'requiredBadges'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         autoApprove: CreateWorldStaffPostingRequestAutoApprove.fromJson(json[r'autoApprove']),
         breaks: WorldStaffPostingResponseDataBreaks.fromJson(json[r'breaks']),
         checkIn: WorldStaffPostingResponseDataCheckIn.fromJson(json[r'checkIn']),
@@ -217,70 +281,99 @@ class CreateWorldStaffPostingRequest {
     return null;
   }
 
-  static List<CreateWorldStaffPostingRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldStaffPostingRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldStaffPostingRequest>[];
+  static List<CreateWorldStaffPostingRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldStaffPostingRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldStaffPostingRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldStaffPostingRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWorldStaffPostingRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldStaffPostingRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldStaffPostingRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldStaffPostingRequest-objects as value to a dart map
-  static Map<String, List<CreateWorldStaffPostingRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldStaffPostingRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldStaffPostingRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldStaffPostingRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldStaffPostingRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'targetKind',
+    'targetId',
+    'role',
+    'title',
+    'visibility',
+    'pay',
+    'timezone',
+    'recurrence',
+    'startsAt',
+    'endsAt',
+    'maxStaff',
+  };
 }
 
 
-class CreateWorldStaffPostingRequestTargetKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldStaffPostingRequestTargetKindEnum._(this.value);
+enum CreateWorldStaffPostingRequestTargetKindEnum {
+  showroom._(r'showroom'),
+  convention._(r'convention'),
+  stall._(r'stall'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldStaffPostingRequestTargetKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const showroom = CreateWorldStaffPostingRequestTargetKindEnum._(r'showroom');
-  static const convention = CreateWorldStaffPostingRequestTargetKindEnum._(r'convention');
-  static const stall = CreateWorldStaffPostingRequestTargetKindEnum._(r'stall');
+  /// Returns the instance of [CreateWorldStaffPostingRequestTargetKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldStaffPostingRequestTargetKindEnum? fromJson(dynamic value) => CreateWorldStaffPostingRequestTargetKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldStaffPostingRequestTargetKindEnum].
-  static const values = <CreateWorldStaffPostingRequestTargetKindEnum>[
-    showroom,
-    convention,
-    stall,
-  ];
-
-  static CreateWorldStaffPostingRequestTargetKindEnum fromJson(dynamic value) =>
-    CreateWorldStaffPostingRequestTargetKindEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldStaffPostingRequestTargetKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldStaffPostingRequestTargetKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldStaffPostingRequestTargetKindEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldStaffPostingRequestTargetKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldStaffPostingRequestTargetKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldStaffPostingRequestTargetKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldStaffPostingRequestTargetKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldStaffPostingRequestTargetKindEnum] to String,
@@ -290,9 +383,10 @@ class CreateWorldStaffPostingRequestTargetKindEnumTypeTransformer {
 
   const CreateWorldStaffPostingRequestTargetKindEnumTypeTransformer._();
 
-  String encode(CreateWorldStaffPostingRequestTargetKindEnum data) => data.value;
+  String encode(CreateWorldStaffPostingRequestTargetKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldStaffPostingRequestTargetKindEnum.
+  /// Returns the instance of [CreateWorldStaffPostingRequestTargetKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -300,14 +394,17 @@ class CreateWorldStaffPostingRequestTargetKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldStaffPostingRequestTargetKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldStaffPostingRequestTargetKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldStaffPostingRequestTargetKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'showroom': return CreateWorldStaffPostingRequestTargetKindEnum.showroom;
         case r'convention': return CreateWorldStaffPostingRequestTargetKindEnum.convention;
         case r'stall': return CreateWorldStaffPostingRequestTargetKindEnum.stall;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -315,52 +412,53 @@ class CreateWorldStaffPostingRequestTargetKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldStaffPostingRequestTargetKindEnumTypeTransformer] instance.
-  static CreateWorldStaffPostingRequestTargetKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldStaffPostingRequestTargetKindEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateWorldStaffPostingRequestRoleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldStaffPostingRequestRoleEnum._(this.value);
+enum CreateWorldStaffPostingRequestRoleEnum {
+  host._(r'host'),
+  stock._(r'stock'),
+  floor._(r'floor'),
+  appraiser._(r'appraiser'),
+  greeter._(r'greeter'),
+  cashier._(r'cashier'),
+  stylist._(r'stylist'),
+  security._(r'security'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldStaffPostingRequestRoleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const host = CreateWorldStaffPostingRequestRoleEnum._(r'host');
-  static const stock = CreateWorldStaffPostingRequestRoleEnum._(r'stock');
-  static const floor = CreateWorldStaffPostingRequestRoleEnum._(r'floor');
-  static const appraiser = CreateWorldStaffPostingRequestRoleEnum._(r'appraiser');
-  static const greeter = CreateWorldStaffPostingRequestRoleEnum._(r'greeter');
-  static const cashier = CreateWorldStaffPostingRequestRoleEnum._(r'cashier');
-  static const stylist = CreateWorldStaffPostingRequestRoleEnum._(r'stylist');
-  static const security = CreateWorldStaffPostingRequestRoleEnum._(r'security');
+  /// Returns the instance of [CreateWorldStaffPostingRequestRoleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldStaffPostingRequestRoleEnum? fromJson(dynamic value) => CreateWorldStaffPostingRequestRoleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldStaffPostingRequestRoleEnum].
-  static const values = <CreateWorldStaffPostingRequestRoleEnum>[
-    host,
-    stock,
-    floor,
-    appraiser,
-    greeter,
-    cashier,
-    stylist,
-    security,
-  ];
-
-  static CreateWorldStaffPostingRequestRoleEnum fromJson(dynamic value) =>
-    CreateWorldStaffPostingRequestRoleEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldStaffPostingRequestRoleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldStaffPostingRequestRoleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldStaffPostingRequestRoleEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldStaffPostingRequestRoleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldStaffPostingRequestRoleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldStaffPostingRequestRoleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldStaffPostingRequestRoleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldStaffPostingRequestRoleEnum] to String,
@@ -370,9 +468,10 @@ class CreateWorldStaffPostingRequestRoleEnumTypeTransformer {
 
   const CreateWorldStaffPostingRequestRoleEnumTypeTransformer._();
 
-  String encode(CreateWorldStaffPostingRequestRoleEnum data) => data.value;
+  String encode(CreateWorldStaffPostingRequestRoleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldStaffPostingRequestRoleEnum.
+  /// Returns the instance of [CreateWorldStaffPostingRequestRoleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -380,9 +479,12 @@ class CreateWorldStaffPostingRequestRoleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldStaffPostingRequestRoleEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldStaffPostingRequestRoleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldStaffPostingRequestRoleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'host': return CreateWorldStaffPostingRequestRoleEnum.host;
         case r'stock': return CreateWorldStaffPostingRequestRoleEnum.stock;
         case r'floor': return CreateWorldStaffPostingRequestRoleEnum.floor;
@@ -392,7 +494,7 @@ class CreateWorldStaffPostingRequestRoleEnumTypeTransformer {
         case r'stylist': return CreateWorldStaffPostingRequestRoleEnum.stylist;
         case r'security': return CreateWorldStaffPostingRequestRoleEnum.security;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -400,40 +502,47 @@ class CreateWorldStaffPostingRequestRoleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldStaffPostingRequestRoleEnumTypeTransformer] instance.
-  static CreateWorldStaffPostingRequestRoleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldStaffPostingRequestRoleEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateWorldStaffPostingRequestVisibilityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldStaffPostingRequestVisibilityEnum._(this.value);
+enum CreateWorldStaffPostingRequestVisibilityEnum {
+  private._(r'private'),
+  public._(r'public'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldStaffPostingRequestVisibilityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const private = CreateWorldStaffPostingRequestVisibilityEnum._(r'private');
-  static const public = CreateWorldStaffPostingRequestVisibilityEnum._(r'public');
+  /// Returns the instance of [CreateWorldStaffPostingRequestVisibilityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldStaffPostingRequestVisibilityEnum? fromJson(dynamic value) => CreateWorldStaffPostingRequestVisibilityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldStaffPostingRequestVisibilityEnum].
-  static const values = <CreateWorldStaffPostingRequestVisibilityEnum>[
-    private,
-    public,
-  ];
-
-  static CreateWorldStaffPostingRequestVisibilityEnum fromJson(dynamic value) =>
-    CreateWorldStaffPostingRequestVisibilityEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldStaffPostingRequestVisibilityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldStaffPostingRequestVisibilityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldStaffPostingRequestVisibilityEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldStaffPostingRequestVisibilityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldStaffPostingRequestVisibilityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldStaffPostingRequestVisibilityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldStaffPostingRequestVisibilityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldStaffPostingRequestVisibilityEnum] to String,
@@ -443,9 +552,10 @@ class CreateWorldStaffPostingRequestVisibilityEnumTypeTransformer {
 
   const CreateWorldStaffPostingRequestVisibilityEnumTypeTransformer._();
 
-  String encode(CreateWorldStaffPostingRequestVisibilityEnum data) => data.value;
+  String encode(CreateWorldStaffPostingRequestVisibilityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldStaffPostingRequestVisibilityEnum.
+  /// Returns the instance of [CreateWorldStaffPostingRequestVisibilityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -453,13 +563,16 @@ class CreateWorldStaffPostingRequestVisibilityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldStaffPostingRequestVisibilityEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldStaffPostingRequestVisibilityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldStaffPostingRequestVisibilityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'private': return CreateWorldStaffPostingRequestVisibilityEnum.private;
         case r'public': return CreateWorldStaffPostingRequestVisibilityEnum.public;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -467,8 +580,8 @@ class CreateWorldStaffPostingRequestVisibilityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldStaffPostingRequestVisibilityEnumTypeTransformer] instance.
-  static CreateWorldStaffPostingRequestVisibilityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldStaffPostingRequestVisibilityEnumTypeTransformer? _instance;
 }
 
 

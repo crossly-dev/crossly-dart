@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,34 +11,41 @@
 part of openapi.api;
 
 
-class ListWalletDefaultsItemFamiliesItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListWalletDefaultsItemFamiliesItem._(this.value);
+enum ListWalletDefaultsItemFamiliesItem {
+  solana._(r'solana'),
+  evm._(r'evm'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWalletDefaultsItemFamiliesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const solana = ListWalletDefaultsItemFamiliesItem._(r'solana');
-  static const evm = ListWalletDefaultsItemFamiliesItem._(r'evm');
+  /// Returns the instance of [ListWalletDefaultsItemFamiliesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWalletDefaultsItemFamiliesItem? fromJson(dynamic value) => ListWalletDefaultsItemFamiliesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWalletDefaultsItemFamiliesItem].
-  static const values = <ListWalletDefaultsItemFamiliesItem>[
-    solana,
-    evm,
-  ];
-
-  static ListWalletDefaultsItemFamiliesItem fromJson(dynamic value) =>
-    ListWalletDefaultsItemFamiliesItemTypeTransformer().decode(value);
-
-  static List<ListWalletDefaultsItemFamiliesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWalletDefaultsItemFamiliesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWalletDefaultsItemFamiliesItem>[];
+  /// Returns a [List] containing instances of [ListWalletDefaultsItemFamiliesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWalletDefaultsItemFamiliesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWalletDefaultsItemFamiliesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWalletDefaultsItemFamiliesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWalletDefaultsItemFamiliesItem] to String,
@@ -48,9 +55,11 @@ class ListWalletDefaultsItemFamiliesItemTypeTransformer {
 
   const ListWalletDefaultsItemFamiliesItemTypeTransformer._();
 
-  String encode(ListWalletDefaultsItemFamiliesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListWalletDefaultsItemFamiliesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWalletDefaultsItemFamiliesItem.
+  /// Returns the instance of [ListWalletDefaultsItemFamiliesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -58,13 +67,16 @@ class ListWalletDefaultsItemFamiliesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWalletDefaultsItemFamiliesItem decode(dynamic data, {bool allowNull}) {
+  ListWalletDefaultsItemFamiliesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWalletDefaultsItemFamiliesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'solana': return ListWalletDefaultsItemFamiliesItem.solana;
         case r'evm': return ListWalletDefaultsItemFamiliesItem.evm;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -72,7 +84,7 @@ class ListWalletDefaultsItemFamiliesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWalletDefaultsItemFamiliesItemTypeTransformer] instance.
-  static ListWalletDefaultsItemFamiliesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWalletDefaultsItemFamiliesItemTypeTransformer? _instance;
 }
 

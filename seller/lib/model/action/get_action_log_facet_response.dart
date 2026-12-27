@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -41,56 +41,78 @@ class GetActionLogFacetResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetActionLogFacetResponse &&
-     other.platforms == platforms &&
-     other.actions == actions &&
-     other.categories == categories &&
-     other.areas == areas &&
-     other.actors == actors &&
-     other.outcomes == outcomes &&
-     other.platformCounts == platformCounts;
+    _deepEquality.equals(other.platforms, platforms) &&
+    _deepEquality.equals(other.actions, actions) &&
+    _deepEquality.equals(other.categories, categories) &&
+    _deepEquality.equals(other.areas, areas) &&
+    _deepEquality.equals(other.actors, actors) &&
+    _deepEquality.equals(other.outcomes, outcomes) &&
+    _deepEquality.equals(other.platformCounts, platformCounts);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platforms == null ? 0 : platforms.hashCode) +
-    (actions == null ? 0 : actions.hashCode) +
-    (categories == null ? 0 : categories.hashCode) +
-    (areas == null ? 0 : areas.hashCode) +
-    (actors == null ? 0 : actors.hashCode) +
-    (outcomes == null ? 0 : outcomes.hashCode) +
-    (platformCounts == null ? 0 : platformCounts.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platforms.hashCode) +
+    (actions.hashCode) +
+    (categories.hashCode) +
+    (areas.hashCode) +
+    (actors.hashCode) +
+    (outcomes.hashCode) +
+    (platformCounts.hashCode);
 
   @override
   String toString() => 'GetActionLogFacetResponse[platforms=$platforms, actions=$actions, categories=$categories, areas=$areas, actors=$actors, outcomes=$outcomes, platformCounts=$platformCounts]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platforms'] = platforms;
-      json[r'actions'] = actions;
-      json[r'categories'] = categories;
-      json[r'areas'] = areas;
-      json[r'actors'] = actors;
-      json[r'outcomes'] = outcomes;
-      json[r'platformCounts'] = platformCounts;
+      json[r'platforms'] = this.platforms;
+      json[r'actions'] = this.actions;
+      json[r'categories'] = this.categories;
+      json[r'areas'] = this.areas;
+      json[r'actors'] = this.actors;
+      json[r'outcomes'] = this.outcomes;
+      json[r'platformCounts'] = this.platformCounts;
     return json;
   }
 
   /// Returns a new [GetActionLogFacetResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetActionLogFacetResponse fromJson(dynamic value) {
+  static GetActionLogFacetResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platforms'), 'Required key "GetActionLogFacetResponse[platforms]" is missing from JSON.');
+        assert(json[r'platforms'] != null, 'Required key "GetActionLogFacetResponse[platforms]" has a null value in JSON.');
+        assert(json.containsKey(r'actions'), 'Required key "GetActionLogFacetResponse[actions]" is missing from JSON.');
+        assert(json[r'actions'] != null, 'Required key "GetActionLogFacetResponse[actions]" has a null value in JSON.');
+        assert(json.containsKey(r'categories'), 'Required key "GetActionLogFacetResponse[categories]" is missing from JSON.');
+        assert(json[r'categories'] != null, 'Required key "GetActionLogFacetResponse[categories]" has a null value in JSON.');
+        assert(json.containsKey(r'areas'), 'Required key "GetActionLogFacetResponse[areas]" is missing from JSON.');
+        assert(json[r'areas'] != null, 'Required key "GetActionLogFacetResponse[areas]" has a null value in JSON.');
+        assert(json.containsKey(r'actors'), 'Required key "GetActionLogFacetResponse[actors]" is missing from JSON.');
+        assert(json[r'actors'] != null, 'Required key "GetActionLogFacetResponse[actors]" has a null value in JSON.');
+        assert(json.containsKey(r'outcomes'), 'Required key "GetActionLogFacetResponse[outcomes]" is missing from JSON.');
+        assert(json[r'outcomes'] != null, 'Required key "GetActionLogFacetResponse[outcomes]" has a null value in JSON.');
+        assert(json.containsKey(r'platformCounts'), 'Required key "GetActionLogFacetResponse[platformCounts]" is missing from JSON.');
+        assert(json[r'platformCounts'] != null, 'Required key "GetActionLogFacetResponse[platformCounts]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetActionLogFacetResponse(
-        platforms: json[r'platforms'] is List
-          ? (json[r'platforms'] as List).cast<String>()
-          : null,
-        actions: json[r'actions'] is List
-          ? (json[r'actions'] as List).cast<String>()
-          : null,
-        categories: json[r'categories'] is List
-          ? (json[r'categories'] as List).cast<String>()
-          : null,
+        platforms: json[r'platforms'] is Iterable
+            ? (json[r'platforms'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        actions: json[r'actions'] is Iterable
+            ? (json[r'actions'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        categories: json[r'categories'] is Iterable
+            ? (json[r'categories'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         areas: GetActionLogFacetResponseAreas.listFromJson(json[r'areas']),
         actors: GetActionLogFacetResponseActors.listFromJson(json[r'actors']),
         outcomes: GetActionLogFacetResponseOutcomes.listFromJson(json[r'outcomes']),
@@ -100,36 +122,55 @@ class GetActionLogFacetResponse {
     return null;
   }
 
-  static List<GetActionLogFacetResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetActionLogFacetResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetActionLogFacetResponse>[];
+  static List<GetActionLogFacetResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetActionLogFacetResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetActionLogFacetResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetActionLogFacetResponse> mapFromJson(dynamic json) {
     final map = <String, GetActionLogFacetResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetActionLogFacetResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetActionLogFacetResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetActionLogFacetResponse-objects as value to a dart map
-  static Map<String, List<GetActionLogFacetResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetActionLogFacetResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetActionLogFacetResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetActionLogFacetResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetActionLogFacetResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platforms',
+    'actions',
+    'categories',
+    'areas',
+    'actors',
+    'outcomes',
+    'platformCounts',
+  };
 }
 

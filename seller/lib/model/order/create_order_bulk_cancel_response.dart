@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class CreateOrderBulkCancelResponse {
   /// Returns a new [CreateOrderBulkCancelResponse] instance.
   CreateOrderBulkCancelResponse({
-    @required this.preview,
+    required this.preview,
     this.eligible = const [],
     this.ineligible = const [],
-    this.results,
-    @required this.summary,
+    this.results = const [],
+    required this.summary,
   });
 
   /// True when nothing was cancelled: the answer is the check alone.
@@ -28,89 +28,123 @@ class CreateOrderBulkCancelResponse {
   List<CreateOrderBulkCancelResponseIneligible> ineligible;
 
   /// confirm only: what happened to each eligible order.
-  List<CreateOrderBulkCancelResponseResults> results;
+  List<CreateOrderBulkCancelResponseResults>? results;
 
   CreateOrderBulkCancelResponseSummary summary;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateOrderBulkCancelResponse &&
-     other.preview == preview &&
-     other.eligible == eligible &&
-     other.ineligible == ineligible &&
-     other.results == results &&
-     other.summary == summary;
+    other.preview == preview &&
+    _deepEquality.equals(other.eligible, eligible) &&
+    _deepEquality.equals(other.ineligible, ineligible) &&
+    _deepEquality.equals(other.results, results) &&
+    other.summary == summary;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (preview == null ? 0 : preview.hashCode) +
-    (eligible == null ? 0 : eligible.hashCode) +
-    (ineligible == null ? 0 : ineligible.hashCode) +
-    (results == null ? 0 : results.hashCode) +
-    (summary == null ? 0 : summary.hashCode);
+    // ignore: unnecessary_parenthesis
+    (preview.hashCode) +
+    (eligible.hashCode) +
+    (ineligible.hashCode) +
+    (results == null ? 0 : results!.hashCode) +
+    (summary.hashCode);
 
   @override
   String toString() => 'CreateOrderBulkCancelResponse[preview=$preview, eligible=$eligible, ineligible=$ineligible, results=$results, summary=$summary]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'preview'] = preview;
-      json[r'eligible'] = eligible;
-      json[r'ineligible'] = ineligible;
-    if (results != null) {
-      json[r'results'] = results;
+      json[r'preview'] = this.preview;
+      json[r'eligible'] = this.eligible;
+      json[r'ineligible'] = this.ineligible;
+    if (this.results != null) {
+      json[r'results'] = this.results;
+    } else {
+      json[r'results'] = null;
     }
-      json[r'summary'] = summary;
+      json[r'summary'] = this.summary;
     return json;
   }
 
   /// Returns a new [CreateOrderBulkCancelResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateOrderBulkCancelResponse fromJson(dynamic value) {
+  static CreateOrderBulkCancelResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'preview'), 'Required key "CreateOrderBulkCancelResponse[preview]" is missing from JSON.');
+        assert(json[r'preview'] != null, 'Required key "CreateOrderBulkCancelResponse[preview]" has a null value in JSON.');
+        assert(json.containsKey(r'eligible'), 'Required key "CreateOrderBulkCancelResponse[eligible]" is missing from JSON.');
+        assert(json[r'eligible'] != null, 'Required key "CreateOrderBulkCancelResponse[eligible]" has a null value in JSON.');
+        assert(json.containsKey(r'ineligible'), 'Required key "CreateOrderBulkCancelResponse[ineligible]" is missing from JSON.');
+        assert(json[r'ineligible'] != null, 'Required key "CreateOrderBulkCancelResponse[ineligible]" has a null value in JSON.');
+        assert(json.containsKey(r'summary'), 'Required key "CreateOrderBulkCancelResponse[summary]" is missing from JSON.');
+        assert(json[r'summary'] != null, 'Required key "CreateOrderBulkCancelResponse[summary]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateOrderBulkCancelResponse(
-        preview: mapValueOfType<bool>(json, r'preview'),
+        preview: mapValueOfType<bool>(json, r'preview')!,
         eligible: CreateOrderBulkCancelResponseEligible.listFromJson(json[r'eligible']),
         ineligible: CreateOrderBulkCancelResponseIneligible.listFromJson(json[r'ineligible']),
         results: CreateOrderBulkCancelResponseResults.listFromJson(json[r'results']),
-        summary: CreateOrderBulkCancelResponseSummary.fromJson(json[r'summary']),
+        summary: CreateOrderBulkCancelResponseSummary.fromJson(json[r'summary'])!,
       );
     }
     return null;
   }
 
-  static List<CreateOrderBulkCancelResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateOrderBulkCancelResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateOrderBulkCancelResponse>[];
+  static List<CreateOrderBulkCancelResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateOrderBulkCancelResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateOrderBulkCancelResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateOrderBulkCancelResponse> mapFromJson(dynamic json) {
     final map = <String, CreateOrderBulkCancelResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateOrderBulkCancelResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateOrderBulkCancelResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateOrderBulkCancelResponse-objects as value to a dart map
-  static Map<String, List<CreateOrderBulkCancelResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateOrderBulkCancelResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateOrderBulkCancelResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateOrderBulkCancelResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateOrderBulkCancelResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'preview',
+    'eligible',
+    'ineligible',
+    'summary',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateWeb3StoreWalletSyncResponseDataChains {
   /// Returns a new [CreateWeb3StoreWalletSyncResponseDataChains] instance.
   CreateWeb3StoreWalletSyncResponseDataChains({
-    @required this.chain,
-    @required this.found,
-    @required this.complete,
+    required this.chain,
+    required this.found,
+    required this.complete,
     this.error,
   });
 
@@ -25,33 +25,35 @@ class CreateWeb3StoreWalletSyncResponseDataChains {
 
   bool complete;
 
-  String error;
+  String? error;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWeb3StoreWalletSyncResponseDataChains &&
-     other.chain == chain &&
-     other.found == found &&
-     other.complete == complete &&
-     other.error == error;
+    other.chain == chain &&
+    other.found == found &&
+    other.complete == complete &&
+    other.error == error;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (chain == null ? 0 : chain.hashCode) +
-    (found == null ? 0 : found.hashCode) +
-    (complete == null ? 0 : complete.hashCode) +
-    (error == null ? 0 : error.hashCode);
+    // ignore: unnecessary_parenthesis
+    (chain.hashCode) +
+    (found.hashCode) +
+    (complete.hashCode) +
+    (error == null ? 0 : error!.hashCode);
 
   @override
   String toString() => 'CreateWeb3StoreWalletSyncResponseDataChains[chain=$chain, found=$found, complete=$complete, error=$error]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'chain'] = chain;
-      json[r'found'] = found;
-      json[r'complete'] = complete;
-    if (error != null) {
-      json[r'error'] = error;
+      json[r'chain'] = this.chain;
+      json[r'found'] = this.found;
+      json[r'complete'] = this.complete;
+    if (this.error != null) {
+      json[r'error'] = this.error;
+    } else {
+      json[r'error'] = null;
     }
     return json;
   }
@@ -59,91 +61,121 @@ class CreateWeb3StoreWalletSyncResponseDataChains {
   /// Returns a new [CreateWeb3StoreWalletSyncResponseDataChains] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWeb3StoreWalletSyncResponseDataChains fromJson(dynamic value) {
+  static CreateWeb3StoreWalletSyncResponseDataChains? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'chain'), 'Required key "CreateWeb3StoreWalletSyncResponseDataChains[chain]" is missing from JSON.');
+        assert(json[r'chain'] != null, 'Required key "CreateWeb3StoreWalletSyncResponseDataChains[chain]" has a null value in JSON.');
+        assert(json.containsKey(r'found'), 'Required key "CreateWeb3StoreWalletSyncResponseDataChains[found]" is missing from JSON.');
+        assert(json[r'found'] != null, 'Required key "CreateWeb3StoreWalletSyncResponseDataChains[found]" has a null value in JSON.');
+        assert(json.containsKey(r'complete'), 'Required key "CreateWeb3StoreWalletSyncResponseDataChains[complete]" is missing from JSON.');
+        assert(json[r'complete'] != null, 'Required key "CreateWeb3StoreWalletSyncResponseDataChains[complete]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWeb3StoreWalletSyncResponseDataChains(
-        chain: CreateWeb3StoreWalletSyncResponseDataChainsChainEnum.fromJson(json[r'chain']),
-        found: json[r'found'] == null
-          ? null
-          : num.parse(json[r'found'].toString()),
-        complete: mapValueOfType<bool>(json, r'complete'),
+        chain: CreateWeb3StoreWalletSyncResponseDataChainsChainEnum.fromJson(json[r'chain'])!,
+        found: num.parse('${json[r'found']}'),
+        complete: mapValueOfType<bool>(json, r'complete')!,
         error: mapValueOfType<String>(json, r'error'),
       );
     }
     return null;
   }
 
-  static List<CreateWeb3StoreWalletSyncResponseDataChains> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWeb3StoreWalletSyncResponseDataChains.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWeb3StoreWalletSyncResponseDataChains>[];
+  static List<CreateWeb3StoreWalletSyncResponseDataChains> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWeb3StoreWalletSyncResponseDataChains>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWeb3StoreWalletSyncResponseDataChains.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWeb3StoreWalletSyncResponseDataChains> mapFromJson(dynamic json) {
     final map = <String, CreateWeb3StoreWalletSyncResponseDataChains>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWeb3StoreWalletSyncResponseDataChains.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWeb3StoreWalletSyncResponseDataChains.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWeb3StoreWalletSyncResponseDataChains-objects as value to a dart map
-  static Map<String, List<CreateWeb3StoreWalletSyncResponseDataChains>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWeb3StoreWalletSyncResponseDataChains>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWeb3StoreWalletSyncResponseDataChains>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWeb3StoreWalletSyncResponseDataChains.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWeb3StoreWalletSyncResponseDataChains.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'chain',
+    'found',
+    'complete',
+  };
 }
 
 
-class CreateWeb3StoreWalletSyncResponseDataChainsChainEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWeb3StoreWalletSyncResponseDataChainsChainEnum._(this.value);
+enum CreateWeb3StoreWalletSyncResponseDataChainsChainEnum {
+  ethereum._(r'ethereum'),
+  base_._(r'base'),
+  polygon._(r'polygon'),
+  arbitrum._(r'arbitrum'),
+  optimism._(r'optimism'),
+  solana._(r'solana'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWeb3StoreWalletSyncResponseDataChainsChainEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ethereum = CreateWeb3StoreWalletSyncResponseDataChainsChainEnum._(r'ethereum');
-  static const base = CreateWeb3StoreWalletSyncResponseDataChainsChainEnum._(r'base');
-  static const polygon = CreateWeb3StoreWalletSyncResponseDataChainsChainEnum._(r'polygon');
-  static const arbitrum = CreateWeb3StoreWalletSyncResponseDataChainsChainEnum._(r'arbitrum');
-  static const optimism = CreateWeb3StoreWalletSyncResponseDataChainsChainEnum._(r'optimism');
-  static const solana = CreateWeb3StoreWalletSyncResponseDataChainsChainEnum._(r'solana');
+  /// Returns the instance of [CreateWeb3StoreWalletSyncResponseDataChainsChainEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWeb3StoreWalletSyncResponseDataChainsChainEnum? fromJson(dynamic value) => CreateWeb3StoreWalletSyncResponseDataChainsChainEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWeb3StoreWalletSyncResponseDataChainsChainEnum].
-  static const values = <CreateWeb3StoreWalletSyncResponseDataChainsChainEnum>[
-    ethereum,
-    base,
-    polygon,
-    arbitrum,
-    optimism,
-    solana,
-  ];
-
-  static CreateWeb3StoreWalletSyncResponseDataChainsChainEnum fromJson(dynamic value) =>
-    CreateWeb3StoreWalletSyncResponseDataChainsChainEnumTypeTransformer().decode(value);
-
-  static List<CreateWeb3StoreWalletSyncResponseDataChainsChainEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWeb3StoreWalletSyncResponseDataChainsChainEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWeb3StoreWalletSyncResponseDataChainsChainEnum>[];
+  /// Returns a [List] containing instances of [CreateWeb3StoreWalletSyncResponseDataChainsChainEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWeb3StoreWalletSyncResponseDataChainsChainEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWeb3StoreWalletSyncResponseDataChainsChainEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWeb3StoreWalletSyncResponseDataChainsChainEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWeb3StoreWalletSyncResponseDataChainsChainEnum] to String,
@@ -153,9 +185,10 @@ class CreateWeb3StoreWalletSyncResponseDataChainsChainEnumTypeTransformer {
 
   const CreateWeb3StoreWalletSyncResponseDataChainsChainEnumTypeTransformer._();
 
-  String encode(CreateWeb3StoreWalletSyncResponseDataChainsChainEnum data) => data.value;
+  String encode(CreateWeb3StoreWalletSyncResponseDataChainsChainEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWeb3StoreWalletSyncResponseDataChainsChainEnum.
+  /// Returns the instance of [CreateWeb3StoreWalletSyncResponseDataChainsChainEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -163,17 +196,20 @@ class CreateWeb3StoreWalletSyncResponseDataChainsChainEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWeb3StoreWalletSyncResponseDataChainsChainEnum decode(dynamic data, {bool allowNull}) {
+  CreateWeb3StoreWalletSyncResponseDataChainsChainEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWeb3StoreWalletSyncResponseDataChainsChainEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ethereum': return CreateWeb3StoreWalletSyncResponseDataChainsChainEnum.ethereum;
-        case r'base': return CreateWeb3StoreWalletSyncResponseDataChainsChainEnum.base;
+        case r'base': return CreateWeb3StoreWalletSyncResponseDataChainsChainEnum.base_;
         case r'polygon': return CreateWeb3StoreWalletSyncResponseDataChainsChainEnum.polygon;
         case r'arbitrum': return CreateWeb3StoreWalletSyncResponseDataChainsChainEnum.arbitrum;
         case r'optimism': return CreateWeb3StoreWalletSyncResponseDataChainsChainEnum.optimism;
         case r'solana': return CreateWeb3StoreWalletSyncResponseDataChainsChainEnum.solana;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -181,8 +217,8 @@ class CreateWeb3StoreWalletSyncResponseDataChainsChainEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWeb3StoreWalletSyncResponseDataChainsChainEnumTypeTransformer] instance.
-  static CreateWeb3StoreWalletSyncResponseDataChainsChainEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWeb3StoreWalletSyncResponseDataChainsChainEnumTypeTransformer? _instance;
 }
 
 

@@ -1,4 +1,6 @@
 # Changelog
 
-Every release, with the operations and models it added, changed or removed, is in the repository changelog:
-https://github.com/crossly-dev/crossly-dart/blob/main/CHANGELOG.md
+## 0.4.0
+
+Generated from the Crossly API. The operations and models that each release added, changed or removed are listed in
+the repository changelog: https://github.com/crossly-dev/crossly-dart/blob/main/CHANGELOG.md

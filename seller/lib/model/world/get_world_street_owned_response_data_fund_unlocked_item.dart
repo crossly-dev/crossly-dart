@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,38 +11,43 @@
 part of openapi.api;
 
 
-class GetWorldStreetOwnedResponseDataFundUnlockedItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldStreetOwnedResponseDataFundUnlockedItem._(this.value);
+enum GetWorldStreetOwnedResponseDataFundUnlockedItem {
+  bunting._(r'bunting'),
+  lanterns._(r'lanterns'),
+  partyArch._(r'party-arch'),
+  festivalLights._(r'festival-lights'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldStreetOwnedResponseDataFundUnlockedItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const bunting = GetWorldStreetOwnedResponseDataFundUnlockedItem._(r'bunting');
-  static const lanterns = GetWorldStreetOwnedResponseDataFundUnlockedItem._(r'lanterns');
-  static const partyArch = GetWorldStreetOwnedResponseDataFundUnlockedItem._(r'party-arch');
-  static const festivalLights = GetWorldStreetOwnedResponseDataFundUnlockedItem._(r'festival-lights');
+  /// Returns the instance of [GetWorldStreetOwnedResponseDataFundUnlockedItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldStreetOwnedResponseDataFundUnlockedItem? fromJson(dynamic value) => GetWorldStreetOwnedResponseDataFundUnlockedItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldStreetOwnedResponseDataFundUnlockedItem].
-  static const values = <GetWorldStreetOwnedResponseDataFundUnlockedItem>[
-    bunting,
-    lanterns,
-    partyArch,
-    festivalLights,
-  ];
-
-  static GetWorldStreetOwnedResponseDataFundUnlockedItem fromJson(dynamic value) =>
-    GetWorldStreetOwnedResponseDataFundUnlockedItemTypeTransformer().decode(value);
-
-  static List<GetWorldStreetOwnedResponseDataFundUnlockedItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldStreetOwnedResponseDataFundUnlockedItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldStreetOwnedResponseDataFundUnlockedItem>[];
+  /// Returns a [List] containing instances of [GetWorldStreetOwnedResponseDataFundUnlockedItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldStreetOwnedResponseDataFundUnlockedItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldStreetOwnedResponseDataFundUnlockedItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldStreetOwnedResponseDataFundUnlockedItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldStreetOwnedResponseDataFundUnlockedItem] to String,
@@ -52,9 +57,11 @@ class GetWorldStreetOwnedResponseDataFundUnlockedItemTypeTransformer {
 
   const GetWorldStreetOwnedResponseDataFundUnlockedItemTypeTransformer._();
 
-  String encode(GetWorldStreetOwnedResponseDataFundUnlockedItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetWorldStreetOwnedResponseDataFundUnlockedItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldStreetOwnedResponseDataFundUnlockedItem.
+  /// Returns the instance of [GetWorldStreetOwnedResponseDataFundUnlockedItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -62,15 +69,18 @@ class GetWorldStreetOwnedResponseDataFundUnlockedItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldStreetOwnedResponseDataFundUnlockedItem decode(dynamic data, {bool allowNull}) {
+  GetWorldStreetOwnedResponseDataFundUnlockedItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldStreetOwnedResponseDataFundUnlockedItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'bunting': return GetWorldStreetOwnedResponseDataFundUnlockedItem.bunting;
         case r'lanterns': return GetWorldStreetOwnedResponseDataFundUnlockedItem.lanterns;
         case r'party-arch': return GetWorldStreetOwnedResponseDataFundUnlockedItem.partyArch;
         case r'festival-lights': return GetWorldStreetOwnedResponseDataFundUnlockedItem.festivalLights;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -78,7 +88,7 @@ class GetWorldStreetOwnedResponseDataFundUnlockedItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldStreetOwnedResponseDataFundUnlockedItemTypeTransformer] instance.
-  static GetWorldStreetOwnedResponseDataFundUnlockedItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldStreetOwnedResponseDataFundUnlockedItemTypeTransformer? _instance;
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -40,192 +40,242 @@ class WorldExperienceLocalizationResponseDataLocales {
     this.zhTW,
   });
 
-  WorldExperienceLocalizationResponseDataLocalesId id;
+  WorldExperienceLocalizationResponseDataLocalesId? id;
 
-  WorldExperienceLocalizationResponseDataLocalesId hi;
+  WorldExperienceLocalizationResponseDataLocalesId? hi;
 
-  WorldExperienceLocalizationResponseDataLocalesId pl;
+  WorldExperienceLocalizationResponseDataLocalesId? pl;
 
-  WorldExperienceLocalizationResponseDataLocalesId it;
+  WorldExperienceLocalizationResponseDataLocalesId? it;
 
-  WorldExperienceLocalizationResponseDataLocalesId en;
+  WorldExperienceLocalizationResponseDataLocalesId? en;
 
-  WorldExperienceLocalizationResponseDataLocalesId es;
+  WorldExperienceLocalizationResponseDataLocalesId? es;
 
-  WorldExperienceLocalizationResponseDataLocalesId fr;
+  WorldExperienceLocalizationResponseDataLocalesId? fr;
 
-  WorldExperienceLocalizationResponseDataLocalesId de;
+  WorldExperienceLocalizationResponseDataLocalesId? de;
 
-  WorldExperienceLocalizationResponseDataLocalesId pt;
+  WorldExperienceLocalizationResponseDataLocalesId? pt;
 
-  WorldExperienceLocalizationResponseDataLocalesId nl;
+  WorldExperienceLocalizationResponseDataLocalesId? nl;
 
-  WorldExperienceLocalizationResponseDataLocalesId ja;
+  WorldExperienceLocalizationResponseDataLocalesId? ja;
 
-  WorldExperienceLocalizationResponseDataLocalesId ko;
+  WorldExperienceLocalizationResponseDataLocalesId? ko;
 
-  WorldExperienceLocalizationResponseDataLocalesId esMX;
+  WorldExperienceLocalizationResponseDataLocalesId? esMX;
 
-  WorldExperienceLocalizationResponseDataLocalesId ptBR;
+  WorldExperienceLocalizationResponseDataLocalesId? ptBR;
 
-  WorldExperienceLocalizationResponseDataLocalesId sv;
+  WorldExperienceLocalizationResponseDataLocalesId? sv;
 
-  WorldExperienceLocalizationResponseDataLocalesId tr;
+  WorldExperienceLocalizationResponseDataLocalesId? tr;
 
-  WorldExperienceLocalizationResponseDataLocalesId ru;
+  WorldExperienceLocalizationResponseDataLocalesId? ru;
 
-  WorldExperienceLocalizationResponseDataLocalesId uk;
+  WorldExperienceLocalizationResponseDataLocalesId? uk;
 
-  WorldExperienceLocalizationResponseDataLocalesId ar;
+  WorldExperienceLocalizationResponseDataLocalesId? ar;
 
-  WorldExperienceLocalizationResponseDataLocalesId ms;
+  WorldExperienceLocalizationResponseDataLocalesId? ms;
 
-  WorldExperienceLocalizationResponseDataLocalesId th;
+  WorldExperienceLocalizationResponseDataLocalesId? th;
 
-  WorldExperienceLocalizationResponseDataLocalesId vi;
+  WorldExperienceLocalizationResponseDataLocalesId? vi;
 
-  WorldExperienceLocalizationResponseDataLocalesId fil;
+  WorldExperienceLocalizationResponseDataLocalesId? fil;
 
-  WorldExperienceLocalizationResponseDataLocalesId zhCN;
+  WorldExperienceLocalizationResponseDataLocalesId? zhCN;
 
-  WorldExperienceLocalizationResponseDataLocalesId zhTW;
+  WorldExperienceLocalizationResponseDataLocalesId? zhTW;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is WorldExperienceLocalizationResponseDataLocales &&
-     other.id == id &&
-     other.hi == hi &&
-     other.pl == pl &&
-     other.it == it &&
-     other.en == en &&
-     other.es == es &&
-     other.fr == fr &&
-     other.de == de &&
-     other.pt == pt &&
-     other.nl == nl &&
-     other.ja == ja &&
-     other.ko == ko &&
-     other.esMX == esMX &&
-     other.ptBR == ptBR &&
-     other.sv == sv &&
-     other.tr == tr &&
-     other.ru == ru &&
-     other.uk == uk &&
-     other.ar == ar &&
-     other.ms == ms &&
-     other.th == th &&
-     other.vi == vi &&
-     other.fil == fil &&
-     other.zhCN == zhCN &&
-     other.zhTW == zhTW;
+    other.id == id &&
+    other.hi == hi &&
+    other.pl == pl &&
+    other.it == it &&
+    other.en == en &&
+    other.es == es &&
+    other.fr == fr &&
+    other.de == de &&
+    other.pt == pt &&
+    other.nl == nl &&
+    other.ja == ja &&
+    other.ko == ko &&
+    other.esMX == esMX &&
+    other.ptBR == ptBR &&
+    other.sv == sv &&
+    other.tr == tr &&
+    other.ru == ru &&
+    other.uk == uk &&
+    other.ar == ar &&
+    other.ms == ms &&
+    other.th == th &&
+    other.vi == vi &&
+    other.fil == fil &&
+    other.zhCN == zhCN &&
+    other.zhTW == zhTW;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (hi == null ? 0 : hi.hashCode) +
-    (pl == null ? 0 : pl.hashCode) +
-    (it == null ? 0 : it.hashCode) +
-    (en == null ? 0 : en.hashCode) +
-    (es == null ? 0 : es.hashCode) +
-    (fr == null ? 0 : fr.hashCode) +
-    (de == null ? 0 : de.hashCode) +
-    (pt == null ? 0 : pt.hashCode) +
-    (nl == null ? 0 : nl.hashCode) +
-    (ja == null ? 0 : ja.hashCode) +
-    (ko == null ? 0 : ko.hashCode) +
-    (esMX == null ? 0 : esMX.hashCode) +
-    (ptBR == null ? 0 : ptBR.hashCode) +
-    (sv == null ? 0 : sv.hashCode) +
-    (tr == null ? 0 : tr.hashCode) +
-    (ru == null ? 0 : ru.hashCode) +
-    (uk == null ? 0 : uk.hashCode) +
-    (ar == null ? 0 : ar.hashCode) +
-    (ms == null ? 0 : ms.hashCode) +
-    (th == null ? 0 : th.hashCode) +
-    (vi == null ? 0 : vi.hashCode) +
-    (fil == null ? 0 : fil.hashCode) +
-    (zhCN == null ? 0 : zhCN.hashCode) +
-    (zhTW == null ? 0 : zhTW.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id == null ? 0 : id!.hashCode) +
+    (hi == null ? 0 : hi!.hashCode) +
+    (pl == null ? 0 : pl!.hashCode) +
+    (it == null ? 0 : it!.hashCode) +
+    (en == null ? 0 : en!.hashCode) +
+    (es == null ? 0 : es!.hashCode) +
+    (fr == null ? 0 : fr!.hashCode) +
+    (de == null ? 0 : de!.hashCode) +
+    (pt == null ? 0 : pt!.hashCode) +
+    (nl == null ? 0 : nl!.hashCode) +
+    (ja == null ? 0 : ja!.hashCode) +
+    (ko == null ? 0 : ko!.hashCode) +
+    (esMX == null ? 0 : esMX!.hashCode) +
+    (ptBR == null ? 0 : ptBR!.hashCode) +
+    (sv == null ? 0 : sv!.hashCode) +
+    (tr == null ? 0 : tr!.hashCode) +
+    (ru == null ? 0 : ru!.hashCode) +
+    (uk == null ? 0 : uk!.hashCode) +
+    (ar == null ? 0 : ar!.hashCode) +
+    (ms == null ? 0 : ms!.hashCode) +
+    (th == null ? 0 : th!.hashCode) +
+    (vi == null ? 0 : vi!.hashCode) +
+    (fil == null ? 0 : fil!.hashCode) +
+    (zhCN == null ? 0 : zhCN!.hashCode) +
+    (zhTW == null ? 0 : zhTW!.hashCode);
 
   @override
   String toString() => 'WorldExperienceLocalizationResponseDataLocales[id=$id, hi=$hi, pl=$pl, it=$it, en=$en, es=$es, fr=$fr, de=$de, pt=$pt, nl=$nl, ja=$ja, ko=$ko, esMX=$esMX, ptBR=$ptBR, sv=$sv, tr=$tr, ru=$ru, uk=$uk, ar=$ar, ms=$ms, th=$th, vi=$vi, fil=$fil, zhCN=$zhCN, zhTW=$zhTW]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) {
-      json[r'id'] = id;
+    if (this.id != null) {
+      json[r'id'] = this.id;
+    } else {
+      json[r'id'] = null;
     }
-    if (hi != null) {
-      json[r'hi'] = hi;
+    if (this.hi != null) {
+      json[r'hi'] = this.hi;
+    } else {
+      json[r'hi'] = null;
     }
-    if (pl != null) {
-      json[r'pl'] = pl;
+    if (this.pl != null) {
+      json[r'pl'] = this.pl;
+    } else {
+      json[r'pl'] = null;
     }
-    if (it != null) {
-      json[r'it'] = it;
+    if (this.it != null) {
+      json[r'it'] = this.it;
+    } else {
+      json[r'it'] = null;
     }
-    if (en != null) {
-      json[r'en'] = en;
+    if (this.en != null) {
+      json[r'en'] = this.en;
+    } else {
+      json[r'en'] = null;
     }
-    if (es != null) {
-      json[r'es'] = es;
+    if (this.es != null) {
+      json[r'es'] = this.es;
+    } else {
+      json[r'es'] = null;
     }
-    if (fr != null) {
-      json[r'fr'] = fr;
+    if (this.fr != null) {
+      json[r'fr'] = this.fr;
+    } else {
+      json[r'fr'] = null;
     }
-    if (de != null) {
-      json[r'de'] = de;
+    if (this.de != null) {
+      json[r'de'] = this.de;
+    } else {
+      json[r'de'] = null;
     }
-    if (pt != null) {
-      json[r'pt'] = pt;
+    if (this.pt != null) {
+      json[r'pt'] = this.pt;
+    } else {
+      json[r'pt'] = null;
     }
-    if (nl != null) {
-      json[r'nl'] = nl;
+    if (this.nl != null) {
+      json[r'nl'] = this.nl;
+    } else {
+      json[r'nl'] = null;
     }
-    if (ja != null) {
-      json[r'ja'] = ja;
+    if (this.ja != null) {
+      json[r'ja'] = this.ja;
+    } else {
+      json[r'ja'] = null;
     }
-    if (ko != null) {
-      json[r'ko'] = ko;
+    if (this.ko != null) {
+      json[r'ko'] = this.ko;
+    } else {
+      json[r'ko'] = null;
     }
-    if (esMX != null) {
-      json[r'es-MX'] = esMX;
+    if (this.esMX != null) {
+      json[r'es-MX'] = this.esMX;
+    } else {
+      json[r'es-MX'] = null;
     }
-    if (ptBR != null) {
-      json[r'pt-BR'] = ptBR;
+    if (this.ptBR != null) {
+      json[r'pt-BR'] = this.ptBR;
+    } else {
+      json[r'pt-BR'] = null;
     }
-    if (sv != null) {
-      json[r'sv'] = sv;
+    if (this.sv != null) {
+      json[r'sv'] = this.sv;
+    } else {
+      json[r'sv'] = null;
     }
-    if (tr != null) {
-      json[r'tr'] = tr;
+    if (this.tr != null) {
+      json[r'tr'] = this.tr;
+    } else {
+      json[r'tr'] = null;
     }
-    if (ru != null) {
-      json[r'ru'] = ru;
+    if (this.ru != null) {
+      json[r'ru'] = this.ru;
+    } else {
+      json[r'ru'] = null;
     }
-    if (uk != null) {
-      json[r'uk'] = uk;
+    if (this.uk != null) {
+      json[r'uk'] = this.uk;
+    } else {
+      json[r'uk'] = null;
     }
-    if (ar != null) {
-      json[r'ar'] = ar;
+    if (this.ar != null) {
+      json[r'ar'] = this.ar;
+    } else {
+      json[r'ar'] = null;
     }
-    if (ms != null) {
-      json[r'ms'] = ms;
+    if (this.ms != null) {
+      json[r'ms'] = this.ms;
+    } else {
+      json[r'ms'] = null;
     }
-    if (th != null) {
-      json[r'th'] = th;
+    if (this.th != null) {
+      json[r'th'] = this.th;
+    } else {
+      json[r'th'] = null;
     }
-    if (vi != null) {
-      json[r'vi'] = vi;
+    if (this.vi != null) {
+      json[r'vi'] = this.vi;
+    } else {
+      json[r'vi'] = null;
     }
-    if (fil != null) {
-      json[r'fil'] = fil;
+    if (this.fil != null) {
+      json[r'fil'] = this.fil;
+    } else {
+      json[r'fil'] = null;
     }
-    if (zhCN != null) {
-      json[r'zh-CN'] = zhCN;
+    if (this.zhCN != null) {
+      json[r'zh-CN'] = this.zhCN;
+    } else {
+      json[r'zh-CN'] = null;
     }
-    if (zhTW != null) {
-      json[r'zh-TW'] = zhTW;
+    if (this.zhTW != null) {
+      json[r'zh-TW'] = this.zhTW;
+    } else {
+      json[r'zh-TW'] = null;
     }
     return json;
   }
@@ -233,9 +283,17 @@ class WorldExperienceLocalizationResponseDataLocales {
   /// Returns a new [WorldExperienceLocalizationResponseDataLocales] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static WorldExperienceLocalizationResponseDataLocales fromJson(dynamic value) {
+  static WorldExperienceLocalizationResponseDataLocales? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return WorldExperienceLocalizationResponseDataLocales(
         id: WorldExperienceLocalizationResponseDataLocalesId.fromJson(json[r'id']),
         hi: WorldExperienceLocalizationResponseDataLocalesId.fromJson(json[r'hi']),
@@ -267,36 +325,48 @@ class WorldExperienceLocalizationResponseDataLocales {
     return null;
   }
 
-  static List<WorldExperienceLocalizationResponseDataLocales> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(WorldExperienceLocalizationResponseDataLocales.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <WorldExperienceLocalizationResponseDataLocales>[];
+  static List<WorldExperienceLocalizationResponseDataLocales> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <WorldExperienceLocalizationResponseDataLocales>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = WorldExperienceLocalizationResponseDataLocales.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, WorldExperienceLocalizationResponseDataLocales> mapFromJson(dynamic json) {
     final map = <String, WorldExperienceLocalizationResponseDataLocales>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = WorldExperienceLocalizationResponseDataLocales.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = WorldExperienceLocalizationResponseDataLocales.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of WorldExperienceLocalizationResponseDataLocales-objects as value to a dart map
-  static Map<String, List<WorldExperienceLocalizationResponseDataLocales>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<WorldExperienceLocalizationResponseDataLocales>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<WorldExperienceLocalizationResponseDataLocales>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = WorldExperienceLocalizationResponseDataLocales.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = WorldExperienceLocalizationResponseDataLocales.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

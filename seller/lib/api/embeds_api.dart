@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class EmbedsApi {
-  EmbedsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  EmbedsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class EmbedsApi {
   /// Parameters:
   ///
   /// * [CreateEmbedKeyRequest] createEmbedKeyRequest (required):
-  Future<Response> createEmbedKeyWithHttpInfo(CreateEmbedKeyRequest createEmbedKeyRequest,) async {
-    // Verify required params are set.
-    if (createEmbedKeyRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createEmbedKeyRequest');
-    }
-
+  Future<Response> createEmbedKeyWithHttpInfo(CreateEmbedKeyRequest createEmbedKeyRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/embeds/keys';
 
     // ignore: prefer_final_locals
-    Object postBody = createEmbedKeyRequest;
+    Object? postBody = createEmbedKeyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class EmbedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class EmbedsApi {
   /// Parameters:
   ///
   /// * [CreateEmbedKeyRequest] createEmbedKeyRequest (required):
-  Future<CreateEmbedKeyResponse> createEmbedKey(CreateEmbedKeyRequest createEmbedKeyRequest,) async {
-    final response = await createEmbedKeyWithHttpInfo(createEmbedKeyRequest,);
+  Future<CreateEmbedKeyResponse?> createEmbedKey(CreateEmbedKeyRequest createEmbedKeyRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createEmbedKeyWithHttpInfo(createEmbedKeyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateEmbedKeyResponse',) as CreateEmbedKeyResponse;
     
     }
-    return Future<CreateEmbedKeyResponse>.value();
+    return null;
   }
 
   /// Revoke a publishable key.
@@ -84,24 +78,18 @@ class EmbedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteEmbedKeyWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteEmbedKeyWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/embeds/keys/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -112,8 +100,8 @@ class EmbedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -124,8 +112,8 @@ class EmbedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<void> deleteEmbedKey(String id,) async {
-    final response = await deleteEmbedKeyWithHttpInfo(id,);
+  Future<void> deleteEmbedKey(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteEmbedKeyWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -136,18 +124,17 @@ class EmbedsApi {
   /// Publishable keys are safe to put in a public web page — they can read your own active listings and start a checkout, and nothing else. The key is shown in full because it is not a secret.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listEmbedKeysWithHttpInfo() async {
+  Future<Response> listEmbedKeysWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/embeds/keys';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -158,26 +145,26 @@ class EmbedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your publishable keys.
   ///
   /// Publishable keys are safe to put in a public web page — they can read your own active listings and start a checkout, and nothing else. The key is shown in full because it is not a secret.
-  Future<ListEmbedKeysResponse> listEmbedKeys() async {
-    final response = await listEmbedKeysWithHttpInfo();
+  Future<ListEmbedKeysResponse?> listEmbedKeys({ Future<void>? abortTrigger, }) async {
+    final response = await listEmbedKeysWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListEmbedKeysResponse',) as ListEmbedKeysResponse;
     
     }
-    return Future<ListEmbedKeysResponse>.value();
+    return null;
   }
 }

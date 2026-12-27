@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -30,122 +30,152 @@ class CreateAiCategorizeResponse {
     this.sizeSystem,
   });
 
-  ValueConfidence category;
+  ValueConfidence? category;
 
-  ValueConfidence subCategory;
+  ValueConfidence? subCategory;
 
-  ValueConfidence brand;
+  ValueConfidence? brand;
 
-  ValueConfidence condition;
+  ValueConfidence? condition;
 
-  CreateAiCategorizeResponseColors colors;
+  CreateAiCategorizeResponseColors? colors;
 
-  ValueConfidence size;
+  ValueConfidence? size;
 
-  CreateAiCategorizeResponseColors tags;
+  CreateAiCategorizeResponseColors? tags;
 
-  ValueConfidence suggestedTitle;
+  ValueConfidence? suggestedTitle;
 
-  ValueConfidence material;
+  ValueConfidence? material;
 
-  ValueConfidence style;
+  ValueConfidence? style;
 
-  ValueConfidence pattern;
+  ValueConfidence? pattern;
 
-  ValueConfidence department;
+  ValueConfidence? department;
 
-  ValueConfidence gender;
+  ValueConfidence? gender;
 
-  ValueConfidence itemType;
+  ValueConfidence? itemType;
 
-  ValueConfidence sizeSystem;
+  ValueConfidence? sizeSystem;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateAiCategorizeResponse &&
-     other.category == category &&
-     other.subCategory == subCategory &&
-     other.brand == brand &&
-     other.condition == condition &&
-     other.colors == colors &&
-     other.size == size &&
-     other.tags == tags &&
-     other.suggestedTitle == suggestedTitle &&
-     other.material == material &&
-     other.style == style &&
-     other.pattern == pattern &&
-     other.department == department &&
-     other.gender == gender &&
-     other.itemType == itemType &&
-     other.sizeSystem == sizeSystem;
+    other.category == category &&
+    other.subCategory == subCategory &&
+    other.brand == brand &&
+    other.condition == condition &&
+    other.colors == colors &&
+    other.size == size &&
+    other.tags == tags &&
+    other.suggestedTitle == suggestedTitle &&
+    other.material == material &&
+    other.style == style &&
+    other.pattern == pattern &&
+    other.department == department &&
+    other.gender == gender &&
+    other.itemType == itemType &&
+    other.sizeSystem == sizeSystem;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (category == null ? 0 : category.hashCode) +
-    (subCategory == null ? 0 : subCategory.hashCode) +
-    (brand == null ? 0 : brand.hashCode) +
-    (condition == null ? 0 : condition.hashCode) +
-    (colors == null ? 0 : colors.hashCode) +
-    (size == null ? 0 : size.hashCode) +
-    (tags == null ? 0 : tags.hashCode) +
-    (suggestedTitle == null ? 0 : suggestedTitle.hashCode) +
-    (material == null ? 0 : material.hashCode) +
-    (style == null ? 0 : style.hashCode) +
-    (pattern == null ? 0 : pattern.hashCode) +
-    (department == null ? 0 : department.hashCode) +
-    (gender == null ? 0 : gender.hashCode) +
-    (itemType == null ? 0 : itemType.hashCode) +
-    (sizeSystem == null ? 0 : sizeSystem.hashCode);
+    // ignore: unnecessary_parenthesis
+    (category == null ? 0 : category!.hashCode) +
+    (subCategory == null ? 0 : subCategory!.hashCode) +
+    (brand == null ? 0 : brand!.hashCode) +
+    (condition == null ? 0 : condition!.hashCode) +
+    (colors == null ? 0 : colors!.hashCode) +
+    (size == null ? 0 : size!.hashCode) +
+    (tags == null ? 0 : tags!.hashCode) +
+    (suggestedTitle == null ? 0 : suggestedTitle!.hashCode) +
+    (material == null ? 0 : material!.hashCode) +
+    (style == null ? 0 : style!.hashCode) +
+    (pattern == null ? 0 : pattern!.hashCode) +
+    (department == null ? 0 : department!.hashCode) +
+    (gender == null ? 0 : gender!.hashCode) +
+    (itemType == null ? 0 : itemType!.hashCode) +
+    (sizeSystem == null ? 0 : sizeSystem!.hashCode);
 
   @override
   String toString() => 'CreateAiCategorizeResponse[category=$category, subCategory=$subCategory, brand=$brand, condition=$condition, colors=$colors, size=$size, tags=$tags, suggestedTitle=$suggestedTitle, material=$material, style=$style, pattern=$pattern, department=$department, gender=$gender, itemType=$itemType, sizeSystem=$sizeSystem]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (category != null) {
-      json[r'category'] = category;
+    if (this.category != null) {
+      json[r'category'] = this.category;
+    } else {
+      json[r'category'] = null;
     }
-    if (subCategory != null) {
-      json[r'subCategory'] = subCategory;
+    if (this.subCategory != null) {
+      json[r'subCategory'] = this.subCategory;
+    } else {
+      json[r'subCategory'] = null;
     }
-    if (brand != null) {
-      json[r'brand'] = brand;
+    if (this.brand != null) {
+      json[r'brand'] = this.brand;
+    } else {
+      json[r'brand'] = null;
     }
-    if (condition != null) {
-      json[r'condition'] = condition;
+    if (this.condition != null) {
+      json[r'condition'] = this.condition;
+    } else {
+      json[r'condition'] = null;
     }
-    if (colors != null) {
-      json[r'colors'] = colors;
+    if (this.colors != null) {
+      json[r'colors'] = this.colors;
+    } else {
+      json[r'colors'] = null;
     }
-    if (size != null) {
-      json[r'size'] = size;
+    if (this.size != null) {
+      json[r'size'] = this.size;
+    } else {
+      json[r'size'] = null;
     }
-    if (tags != null) {
-      json[r'tags'] = tags;
+    if (this.tags != null) {
+      json[r'tags'] = this.tags;
+    } else {
+      json[r'tags'] = null;
     }
-    if (suggestedTitle != null) {
-      json[r'suggestedTitle'] = suggestedTitle;
+    if (this.suggestedTitle != null) {
+      json[r'suggestedTitle'] = this.suggestedTitle;
+    } else {
+      json[r'suggestedTitle'] = null;
     }
-    if (material != null) {
-      json[r'material'] = material;
+    if (this.material != null) {
+      json[r'material'] = this.material;
+    } else {
+      json[r'material'] = null;
     }
-    if (style != null) {
-      json[r'style'] = style;
+    if (this.style != null) {
+      json[r'style'] = this.style;
+    } else {
+      json[r'style'] = null;
     }
-    if (pattern != null) {
-      json[r'pattern'] = pattern;
+    if (this.pattern != null) {
+      json[r'pattern'] = this.pattern;
+    } else {
+      json[r'pattern'] = null;
     }
-    if (department != null) {
-      json[r'department'] = department;
+    if (this.department != null) {
+      json[r'department'] = this.department;
+    } else {
+      json[r'department'] = null;
     }
-    if (gender != null) {
-      json[r'gender'] = gender;
+    if (this.gender != null) {
+      json[r'gender'] = this.gender;
+    } else {
+      json[r'gender'] = null;
     }
-    if (itemType != null) {
-      json[r'itemType'] = itemType;
+    if (this.itemType != null) {
+      json[r'itemType'] = this.itemType;
+    } else {
+      json[r'itemType'] = null;
     }
-    if (sizeSystem != null) {
-      json[r'sizeSystem'] = sizeSystem;
+    if (this.sizeSystem != null) {
+      json[r'sizeSystem'] = this.sizeSystem;
+    } else {
+      json[r'sizeSystem'] = null;
     }
     return json;
   }
@@ -153,9 +183,17 @@ class CreateAiCategorizeResponse {
   /// Returns a new [CreateAiCategorizeResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateAiCategorizeResponse fromJson(dynamic value) {
+  static CreateAiCategorizeResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateAiCategorizeResponse(
         category: ValueConfidence.fromJson(json[r'category']),
         subCategory: ValueConfidence.fromJson(json[r'subCategory']),
@@ -177,36 +215,48 @@ class CreateAiCategorizeResponse {
     return null;
   }
 
-  static List<CreateAiCategorizeResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateAiCategorizeResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateAiCategorizeResponse>[];
+  static List<CreateAiCategorizeResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateAiCategorizeResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateAiCategorizeResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateAiCategorizeResponse> mapFromJson(dynamic json) {
     final map = <String, CreateAiCategorizeResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateAiCategorizeResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateAiCategorizeResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateAiCategorizeResponse-objects as value to a dart map
-  static Map<String, List<CreateAiCategorizeResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateAiCategorizeResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateAiCategorizeResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateAiCategorizeResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateAiCategorizeResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

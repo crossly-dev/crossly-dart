@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateProductFeedRequest {
   /// Returns a new [CreateProductFeedRequest] instance.
   CreateProductFeedRequest({
-    @required this.channel,
+    required this.channel,
     this.name,
     this.format,
     this.enabled,
@@ -23,55 +23,89 @@ class CreateProductFeedRequest {
 
   CreateProductFeedRequestChannelEnum channel;
 
-  String name;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? name;
 
-  CreateProductFeedRequestFormatEnum format;
+  CreateProductFeedRequestFormatEnum? format;
 
-  bool enabled;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? enabled;
 
-  CreateProductFeedRequestFilters filters;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateProductFeedRequestFilters? filters;
 
-  CreateProductFeedRequestSettings settings;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateProductFeedRequestSettings? settings;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateProductFeedRequest &&
-     other.channel == channel &&
-     other.name == name &&
-     other.format == format &&
-     other.enabled == enabled &&
-     other.filters == filters &&
-     other.settings == settings;
+    other.channel == channel &&
+    other.name == name &&
+    other.format == format &&
+    other.enabled == enabled &&
+    other.filters == filters &&
+    other.settings == settings;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (channel == null ? 0 : channel.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (format == null ? 0 : format.hashCode) +
-    (enabled == null ? 0 : enabled.hashCode) +
-    (filters == null ? 0 : filters.hashCode) +
-    (settings == null ? 0 : settings.hashCode);
+    // ignore: unnecessary_parenthesis
+    (channel.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (format == null ? 0 : format!.hashCode) +
+    (enabled == null ? 0 : enabled!.hashCode) +
+    (filters == null ? 0 : filters!.hashCode) +
+    (settings == null ? 0 : settings!.hashCode);
 
   @override
   String toString() => 'CreateProductFeedRequest[channel=$channel, name=$name, format=$format, enabled=$enabled, filters=$filters, settings=$settings]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'channel'] = channel;
-    if (name != null) {
-      json[r'name'] = name;
+      json[r'channel'] = this.channel;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (format != null) {
-      json[r'format'] = format;
+    if (this.format != null) {
+      json[r'format'] = this.format;
+    } else {
+      json[r'format'] = null;
     }
-    if (enabled != null) {
-      json[r'enabled'] = enabled;
+    if (this.enabled != null) {
+      json[r'enabled'] = this.enabled;
+    } else {
+      json[r'enabled'] = null;
     }
-    if (filters != null) {
-      json[r'filters'] = filters;
+    if (this.filters != null) {
+      json[r'filters'] = this.filters;
+    } else {
+      json[r'filters'] = null;
     }
-    if (settings != null) {
-      json[r'settings'] = settings;
+    if (this.settings != null) {
+      json[r'settings'] = this.settings;
+    } else {
+      json[r'settings'] = null;
     }
     return json;
   }
@@ -79,11 +113,21 @@ class CreateProductFeedRequest {
   /// Returns a new [CreateProductFeedRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateProductFeedRequest fromJson(dynamic value) {
+  static CreateProductFeedRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'channel'), 'Required key "CreateProductFeedRequest[channel]" is missing from JSON.');
+        assert(json[r'channel'] != null, 'Required key "CreateProductFeedRequest[channel]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateProductFeedRequest(
-        channel: CreateProductFeedRequestChannelEnum.fromJson(json[r'channel']),
+        channel: CreateProductFeedRequestChannelEnum.fromJson(json[r'channel'])!,
         name: mapValueOfType<String>(json, r'name'),
         format: CreateProductFeedRequestFormatEnum.fromJson(json[r'format']),
         enabled: mapValueOfType<bool>(json, r'enabled'),
@@ -94,82 +138,95 @@ class CreateProductFeedRequest {
     return null;
   }
 
-  static List<CreateProductFeedRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductFeedRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductFeedRequest>[];
+  static List<CreateProductFeedRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductFeedRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductFeedRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateProductFeedRequest> mapFromJson(dynamic json) {
     final map = <String, CreateProductFeedRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateProductFeedRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateProductFeedRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateProductFeedRequest-objects as value to a dart map
-  static Map<String, List<CreateProductFeedRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateProductFeedRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateProductFeedRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateProductFeedRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateProductFeedRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'channel',
+  };
 }
 
 
-class CreateProductFeedRequestChannelEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateProductFeedRequestChannelEnum._(this.value);
+enum CreateProductFeedRequestChannelEnum {
+  json._(r'json'),
+  google._(r'google'),
+  csv._(r'csv'),
+  tiktok._(r'tiktok'),
+  meta._(r'meta'),
+  pinterest._(r'pinterest'),
+  bing._(r'bing'),
+  snapchat._(r'snapchat'),
+  rss._(r'rss'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateProductFeedRequestChannelEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const json = CreateProductFeedRequestChannelEnum._(r'json');
-  static const google = CreateProductFeedRequestChannelEnum._(r'google');
-  static const csv = CreateProductFeedRequestChannelEnum._(r'csv');
-  static const tiktok = CreateProductFeedRequestChannelEnum._(r'tiktok');
-  static const meta = CreateProductFeedRequestChannelEnum._(r'meta');
-  static const pinterest = CreateProductFeedRequestChannelEnum._(r'pinterest');
-  static const bing = CreateProductFeedRequestChannelEnum._(r'bing');
-  static const snapchat = CreateProductFeedRequestChannelEnum._(r'snapchat');
-  static const rss = CreateProductFeedRequestChannelEnum._(r'rss');
+  /// Returns the instance of [CreateProductFeedRequestChannelEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateProductFeedRequestChannelEnum? fromJson(dynamic value) => CreateProductFeedRequestChannelEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateProductFeedRequestChannelEnum].
-  static const values = <CreateProductFeedRequestChannelEnum>[
-    json,
-    google,
-    csv,
-    tiktok,
-    meta,
-    pinterest,
-    bing,
-    snapchat,
-    rss,
-  ];
-
-  static CreateProductFeedRequestChannelEnum fromJson(dynamic value) =>
-    CreateProductFeedRequestChannelEnumTypeTransformer().decode(value);
-
-  static List<CreateProductFeedRequestChannelEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductFeedRequestChannelEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductFeedRequestChannelEnum>[];
+  /// Returns a [List] containing instances of [CreateProductFeedRequestChannelEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateProductFeedRequestChannelEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductFeedRequestChannelEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductFeedRequestChannelEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateProductFeedRequestChannelEnum] to String,
@@ -179,9 +236,10 @@ class CreateProductFeedRequestChannelEnumTypeTransformer {
 
   const CreateProductFeedRequestChannelEnumTypeTransformer._();
 
-  String encode(CreateProductFeedRequestChannelEnum data) => data.value;
+  String encode(CreateProductFeedRequestChannelEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateProductFeedRequestChannelEnum.
+  /// Returns the instance of [CreateProductFeedRequestChannelEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -189,9 +247,12 @@ class CreateProductFeedRequestChannelEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateProductFeedRequestChannelEnum decode(dynamic data, {bool allowNull}) {
+  CreateProductFeedRequestChannelEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateProductFeedRequestChannelEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'json': return CreateProductFeedRequestChannelEnum.json;
         case r'google': return CreateProductFeedRequestChannelEnum.google;
         case r'csv': return CreateProductFeedRequestChannelEnum.csv;
@@ -202,7 +263,7 @@ class CreateProductFeedRequestChannelEnumTypeTransformer {
         case r'snapchat': return CreateProductFeedRequestChannelEnum.snapchat;
         case r'rss': return CreateProductFeedRequestChannelEnum.rss;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -210,46 +271,50 @@ class CreateProductFeedRequestChannelEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateProductFeedRequestChannelEnumTypeTransformer] instance.
-  static CreateProductFeedRequestChannelEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateProductFeedRequestChannelEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateProductFeedRequestFormatEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateProductFeedRequestFormatEnum._(this.value);
+enum CreateProductFeedRequestFormatEnum {
+  json._(r'json'),
+  csv._(r'csv'),
+  xml._(r'xml'),
+  tsv._(r'tsv'),
+  atom._(r'atom'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateProductFeedRequestFormatEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const json = CreateProductFeedRequestFormatEnum._(r'json');
-  static const csv = CreateProductFeedRequestFormatEnum._(r'csv');
-  static const xml = CreateProductFeedRequestFormatEnum._(r'xml');
-  static const tsv = CreateProductFeedRequestFormatEnum._(r'tsv');
-  static const atom = CreateProductFeedRequestFormatEnum._(r'atom');
+  /// Returns the instance of [CreateProductFeedRequestFormatEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateProductFeedRequestFormatEnum? fromJson(dynamic value) => CreateProductFeedRequestFormatEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateProductFeedRequestFormatEnum].
-  static const values = <CreateProductFeedRequestFormatEnum>[
-    json,
-    csv,
-    xml,
-    tsv,
-    atom,
-  ];
-
-  static CreateProductFeedRequestFormatEnum fromJson(dynamic value) =>
-    CreateProductFeedRequestFormatEnumTypeTransformer().decode(value);
-
-  static List<CreateProductFeedRequestFormatEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductFeedRequestFormatEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductFeedRequestFormatEnum>[];
+  /// Returns a [List] containing instances of [CreateProductFeedRequestFormatEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateProductFeedRequestFormatEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductFeedRequestFormatEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductFeedRequestFormatEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateProductFeedRequestFormatEnum] to String,
@@ -259,9 +324,10 @@ class CreateProductFeedRequestFormatEnumTypeTransformer {
 
   const CreateProductFeedRequestFormatEnumTypeTransformer._();
 
-  String encode(CreateProductFeedRequestFormatEnum data) => data.value;
+  String encode(CreateProductFeedRequestFormatEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateProductFeedRequestFormatEnum.
+  /// Returns the instance of [CreateProductFeedRequestFormatEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -269,16 +335,19 @@ class CreateProductFeedRequestFormatEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateProductFeedRequestFormatEnum decode(dynamic data, {bool allowNull}) {
+  CreateProductFeedRequestFormatEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateProductFeedRequestFormatEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'json': return CreateProductFeedRequestFormatEnum.json;
         case r'csv': return CreateProductFeedRequestFormatEnum.csv;
         case r'xml': return CreateProductFeedRequestFormatEnum.xml;
         case r'tsv': return CreateProductFeedRequestFormatEnum.tsv;
         case r'atom': return CreateProductFeedRequestFormatEnum.atom;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -286,8 +355,8 @@ class CreateProductFeedRequestFormatEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateProductFeedRequestFormatEnumTypeTransformer] instance.
-  static CreateProductFeedRequestFormatEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateProductFeedRequestFormatEnumTypeTransformer? _instance;
 }
 
 

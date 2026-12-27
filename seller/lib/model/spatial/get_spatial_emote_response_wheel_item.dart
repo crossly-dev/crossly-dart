@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,134 +11,91 @@
 part of openapi.api;
 
 
-class GetSpatialEmoteResponseWheelItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetSpatialEmoteResponseWheelItem._(this.value);
+enum GetSpatialEmoteResponseWheelItem {
+  phone._(r'phone'),
+  spin._(r'spin'),
+  wave._(r'wave'),
+  point._(r'point'),
+  clap._(r'clap'),
+  cheer._(r'cheer'),
+  hype._(r'hype'),
+  shrug._(r'shrug'),
+  nod._(r'nod'),
+  sit._(r'sit'),
+  lean._(r'lean'),
+  reach._(r'reach'),
+  dance._(r'dance'),
+  bow._(r'bow'),
+  thumbs._(r'thumbs'),
+  loupe._(r'loupe'),
+  boxSpin._(r'box_spin'),
+  flex._(r'flex'),
+  hug._(r'hug'),
+  highFive._(r'high_five'),
+  handshake._(r'handshake'),
+  facepalm._(r'facepalm'),
+  think._(r'think'),
+  laugh._(r'laugh'),
+  sigh._(r'sigh'),
+  no._(r'no'),
+  fistPump._(r'fist_pump'),
+  victory._(r'victory'),
+  yawn._(r'yawn'),
+  salute._(r'salute'),
+  bigWave._(r'big_wave'),
+  beckon._(r'beckon'),
+  shush._(r'shush'),
+  kiss._(r'kiss'),
+  peace._(r'peace'),
+  heart._(r'heart'),
+  sway._(r'sway'),
+  vibe._(r'vibe'),
+  airGuitar._(r'air_guitar'),
+  robot._(r'robot'),
+  disco._(r'disco'),
+  gavel._(r'gavel'),
+  haggle._(r'haggle'),
+  armsCrossed._(r'arms_crossed'),
+  handsOnHips._(r'hands_on_hips'),
+  kneel._(r'kneel'),
+  fistBump._(r'fist_bump'),
+  danceOff._(r'dance_off'),
+  showoff._(r'showoff'),
+  momentColonHandshake._(r'moment:handshake'),
+  momentColonUnbox._(r'moment:unbox'),
+  momentColonSlabFlip._(r'moment:slab_flip'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSpatialEmoteResponseWheelItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const phone = GetSpatialEmoteResponseWheelItem._(r'phone');
-  static const spin = GetSpatialEmoteResponseWheelItem._(r'spin');
-  static const wave = GetSpatialEmoteResponseWheelItem._(r'wave');
-  static const point = GetSpatialEmoteResponseWheelItem._(r'point');
-  static const clap = GetSpatialEmoteResponseWheelItem._(r'clap');
-  static const cheer = GetSpatialEmoteResponseWheelItem._(r'cheer');
-  static const hype = GetSpatialEmoteResponseWheelItem._(r'hype');
-  static const shrug = GetSpatialEmoteResponseWheelItem._(r'shrug');
-  static const nod = GetSpatialEmoteResponseWheelItem._(r'nod');
-  static const sit = GetSpatialEmoteResponseWheelItem._(r'sit');
-  static const lean = GetSpatialEmoteResponseWheelItem._(r'lean');
-  static const reach = GetSpatialEmoteResponseWheelItem._(r'reach');
-  static const dance = GetSpatialEmoteResponseWheelItem._(r'dance');
-  static const bow = GetSpatialEmoteResponseWheelItem._(r'bow');
-  static const thumbs = GetSpatialEmoteResponseWheelItem._(r'thumbs');
-  static const loupe = GetSpatialEmoteResponseWheelItem._(r'loupe');
-  static const boxSpin = GetSpatialEmoteResponseWheelItem._(r'box_spin');
-  static const flex = GetSpatialEmoteResponseWheelItem._(r'flex');
-  static const hug = GetSpatialEmoteResponseWheelItem._(r'hug');
-  static const highFive = GetSpatialEmoteResponseWheelItem._(r'high_five');
-  static const handshake = GetSpatialEmoteResponseWheelItem._(r'handshake');
-  static const facepalm = GetSpatialEmoteResponseWheelItem._(r'facepalm');
-  static const think = GetSpatialEmoteResponseWheelItem._(r'think');
-  static const laugh = GetSpatialEmoteResponseWheelItem._(r'laugh');
-  static const sigh = GetSpatialEmoteResponseWheelItem._(r'sigh');
-  static const no = GetSpatialEmoteResponseWheelItem._(r'no');
-  static const fistPump = GetSpatialEmoteResponseWheelItem._(r'fist_pump');
-  static const victory = GetSpatialEmoteResponseWheelItem._(r'victory');
-  static const yawn = GetSpatialEmoteResponseWheelItem._(r'yawn');
-  static const salute = GetSpatialEmoteResponseWheelItem._(r'salute');
-  static const bigWave = GetSpatialEmoteResponseWheelItem._(r'big_wave');
-  static const beckon = GetSpatialEmoteResponseWheelItem._(r'beckon');
-  static const shush = GetSpatialEmoteResponseWheelItem._(r'shush');
-  static const kiss = GetSpatialEmoteResponseWheelItem._(r'kiss');
-  static const peace = GetSpatialEmoteResponseWheelItem._(r'peace');
-  static const heart = GetSpatialEmoteResponseWheelItem._(r'heart');
-  static const sway = GetSpatialEmoteResponseWheelItem._(r'sway');
-  static const vibe = GetSpatialEmoteResponseWheelItem._(r'vibe');
-  static const airGuitar = GetSpatialEmoteResponseWheelItem._(r'air_guitar');
-  static const robot = GetSpatialEmoteResponseWheelItem._(r'robot');
-  static const disco = GetSpatialEmoteResponseWheelItem._(r'disco');
-  static const gavel = GetSpatialEmoteResponseWheelItem._(r'gavel');
-  static const haggle = GetSpatialEmoteResponseWheelItem._(r'haggle');
-  static const armsCrossed = GetSpatialEmoteResponseWheelItem._(r'arms_crossed');
-  static const handsOnHips = GetSpatialEmoteResponseWheelItem._(r'hands_on_hips');
-  static const kneel = GetSpatialEmoteResponseWheelItem._(r'kneel');
-  static const fistBump = GetSpatialEmoteResponseWheelItem._(r'fist_bump');
-  static const danceOff = GetSpatialEmoteResponseWheelItem._(r'dance_off');
-  static const showoff = GetSpatialEmoteResponseWheelItem._(r'showoff');
-  static const momentColonHandshake = GetSpatialEmoteResponseWheelItem._(r'moment:handshake');
-  static const momentColonUnbox = GetSpatialEmoteResponseWheelItem._(r'moment:unbox');
-  static const momentColonSlabFlip = GetSpatialEmoteResponseWheelItem._(r'moment:slab_flip');
+  /// Returns the instance of [GetSpatialEmoteResponseWheelItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSpatialEmoteResponseWheelItem? fromJson(dynamic value) => GetSpatialEmoteResponseWheelItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSpatialEmoteResponseWheelItem].
-  static const values = <GetSpatialEmoteResponseWheelItem>[
-    phone,
-    spin,
-    wave,
-    point,
-    clap,
-    cheer,
-    hype,
-    shrug,
-    nod,
-    sit,
-    lean,
-    reach,
-    dance,
-    bow,
-    thumbs,
-    loupe,
-    boxSpin,
-    flex,
-    hug,
-    highFive,
-    handshake,
-    facepalm,
-    think,
-    laugh,
-    sigh,
-    no,
-    fistPump,
-    victory,
-    yawn,
-    salute,
-    bigWave,
-    beckon,
-    shush,
-    kiss,
-    peace,
-    heart,
-    sway,
-    vibe,
-    airGuitar,
-    robot,
-    disco,
-    gavel,
-    haggle,
-    armsCrossed,
-    handsOnHips,
-    kneel,
-    fistBump,
-    danceOff,
-    showoff,
-    momentColonHandshake,
-    momentColonUnbox,
-    momentColonSlabFlip,
-  ];
-
-  static GetSpatialEmoteResponseWheelItem fromJson(dynamic value) =>
-    GetSpatialEmoteResponseWheelItemTypeTransformer().decode(value);
-
-  static List<GetSpatialEmoteResponseWheelItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialEmoteResponseWheelItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialEmoteResponseWheelItem>[];
+  /// Returns a [List] containing instances of [GetSpatialEmoteResponseWheelItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSpatialEmoteResponseWheelItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialEmoteResponseWheelItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialEmoteResponseWheelItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSpatialEmoteResponseWheelItem] to String,
@@ -148,9 +105,11 @@ class GetSpatialEmoteResponseWheelItemTypeTransformer {
 
   const GetSpatialEmoteResponseWheelItemTypeTransformer._();
 
-  String encode(GetSpatialEmoteResponseWheelItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetSpatialEmoteResponseWheelItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSpatialEmoteResponseWheelItem.
+  /// Returns the instance of [GetSpatialEmoteResponseWheelItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -158,9 +117,12 @@ class GetSpatialEmoteResponseWheelItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSpatialEmoteResponseWheelItem decode(dynamic data, {bool allowNull}) {
+  GetSpatialEmoteResponseWheelItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSpatialEmoteResponseWheelItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'phone': return GetSpatialEmoteResponseWheelItem.phone;
         case r'spin': return GetSpatialEmoteResponseWheelItem.spin;
         case r'wave': return GetSpatialEmoteResponseWheelItem.wave;
@@ -214,7 +176,7 @@ class GetSpatialEmoteResponseWheelItemTypeTransformer {
         case r'moment:unbox': return GetSpatialEmoteResponseWheelItem.momentColonUnbox;
         case r'moment:slab_flip': return GetSpatialEmoteResponseWheelItem.momentColonSlabFlip;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -222,7 +184,7 @@ class GetSpatialEmoteResponseWheelItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSpatialEmoteResponseWheelItemTypeTransformer] instance.
-  static GetSpatialEmoteResponseWheelItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSpatialEmoteResponseWheelItemTypeTransformer? _instance;
 }
 

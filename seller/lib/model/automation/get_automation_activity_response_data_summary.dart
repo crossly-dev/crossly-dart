@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class GetAutomationActivityResponseDataSummary {
   /// Returns a new [GetAutomationActivityResponseDataSummary] instance.
   GetAutomationActivityResponseDataSummary({
-    @required this.range,
-    @required this.since,
-    @required this.until,
-    @required this.done,
-    @required this.failed,
-    @required this.skipped,
-    @required this.counts,
+    required this.range,
+    required this.since,
+    required this.until,
+    required this.done,
+    required this.failed,
+    required this.skipped,
+    required this.counts,
     this.platforms = const [],
-    @required this.partial,
+    required this.partial,
   });
 
   GetAutomationActivityResponseDataSummaryRangeEnum range;
@@ -45,137 +45,184 @@ class GetAutomationActivityResponseDataSummary {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAutomationActivityResponseDataSummary &&
-     other.range == range &&
-     other.since == since &&
-     other.until == until &&
-     other.done == done &&
-     other.failed == failed &&
-     other.skipped == skipped &&
-     other.counts == counts &&
-     other.platforms == platforms &&
-     other.partial == partial;
+    other.range == range &&
+    other.since == since &&
+    other.until == until &&
+    other.done == done &&
+    other.failed == failed &&
+    other.skipped == skipped &&
+    other.counts == counts &&
+    _deepEquality.equals(other.platforms, platforms) &&
+    other.partial == partial;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (range == null ? 0 : range.hashCode) +
-    (since == null ? 0 : since.hashCode) +
-    (until == null ? 0 : until.hashCode) +
-    (done == null ? 0 : done.hashCode) +
-    (failed == null ? 0 : failed.hashCode) +
-    (skipped == null ? 0 : skipped.hashCode) +
-    (counts == null ? 0 : counts.hashCode) +
-    (platforms == null ? 0 : platforms.hashCode) +
-    (partial == null ? 0 : partial.hashCode);
+    // ignore: unnecessary_parenthesis
+    (range.hashCode) +
+    (since.hashCode) +
+    (until.hashCode) +
+    (done.hashCode) +
+    (failed.hashCode) +
+    (skipped.hashCode) +
+    (counts.hashCode) +
+    (platforms.hashCode) +
+    (partial.hashCode);
 
   @override
   String toString() => 'GetAutomationActivityResponseDataSummary[range=$range, since=$since, until=$until, done=$done, failed=$failed, skipped=$skipped, counts=$counts, platforms=$platforms, partial=$partial]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'range'] = range;
-      json[r'since'] = since;
-      json[r'until'] = until;
-      json[r'done'] = done;
-      json[r'failed'] = failed;
-      json[r'skipped'] = skipped;
-      json[r'counts'] = counts;
-      json[r'platforms'] = platforms;
-      json[r'partial'] = partial;
+      json[r'range'] = this.range;
+      json[r'since'] = this.since;
+      json[r'until'] = this.until;
+      json[r'done'] = this.done;
+      json[r'failed'] = this.failed;
+      json[r'skipped'] = this.skipped;
+      json[r'counts'] = this.counts;
+      json[r'platforms'] = this.platforms;
+      json[r'partial'] = this.partial;
     return json;
   }
 
   /// Returns a new [GetAutomationActivityResponseDataSummary] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAutomationActivityResponseDataSummary fromJson(dynamic value) {
+  static GetAutomationActivityResponseDataSummary? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'range'), 'Required key "GetAutomationActivityResponseDataSummary[range]" is missing from JSON.');
+        assert(json[r'range'] != null, 'Required key "GetAutomationActivityResponseDataSummary[range]" has a null value in JSON.');
+        assert(json.containsKey(r'since'), 'Required key "GetAutomationActivityResponseDataSummary[since]" is missing from JSON.');
+        assert(json[r'since'] != null, 'Required key "GetAutomationActivityResponseDataSummary[since]" has a null value in JSON.');
+        assert(json.containsKey(r'until'), 'Required key "GetAutomationActivityResponseDataSummary[until]" is missing from JSON.');
+        assert(json[r'until'] != null, 'Required key "GetAutomationActivityResponseDataSummary[until]" has a null value in JSON.');
+        assert(json.containsKey(r'done'), 'Required key "GetAutomationActivityResponseDataSummary[done]" is missing from JSON.');
+        assert(json[r'done'] != null, 'Required key "GetAutomationActivityResponseDataSummary[done]" has a null value in JSON.');
+        assert(json.containsKey(r'failed'), 'Required key "GetAutomationActivityResponseDataSummary[failed]" is missing from JSON.');
+        assert(json[r'failed'] != null, 'Required key "GetAutomationActivityResponseDataSummary[failed]" has a null value in JSON.');
+        assert(json.containsKey(r'skipped'), 'Required key "GetAutomationActivityResponseDataSummary[skipped]" is missing from JSON.');
+        assert(json[r'skipped'] != null, 'Required key "GetAutomationActivityResponseDataSummary[skipped]" has a null value in JSON.');
+        assert(json.containsKey(r'counts'), 'Required key "GetAutomationActivityResponseDataSummary[counts]" is missing from JSON.');
+        assert(json[r'counts'] != null, 'Required key "GetAutomationActivityResponseDataSummary[counts]" has a null value in JSON.');
+        assert(json.containsKey(r'platforms'), 'Required key "GetAutomationActivityResponseDataSummary[platforms]" is missing from JSON.');
+        assert(json[r'platforms'] != null, 'Required key "GetAutomationActivityResponseDataSummary[platforms]" has a null value in JSON.');
+        assert(json.containsKey(r'partial'), 'Required key "GetAutomationActivityResponseDataSummary[partial]" is missing from JSON.');
+        assert(json[r'partial'] != null, 'Required key "GetAutomationActivityResponseDataSummary[partial]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAutomationActivityResponseDataSummary(
-        range: GetAutomationActivityResponseDataSummaryRangeEnum.fromJson(json[r'range']),
-        since: mapValueOfType<String>(json, r'since'),
-        until: mapValueOfType<String>(json, r'until'),
-        done: json[r'done'] == null
-          ? null
-          : num.parse(json[r'done'].toString()),
-        failed: json[r'failed'] == null
-          ? null
-          : num.parse(json[r'failed'].toString()),
-        skipped: json[r'skipped'] == null
-          ? null
-          : num.parse(json[r'skipped'].toString()),
-        counts: GetAutomationActivityResponseDataSummaryCounts.fromJson(json[r'counts']),
+        range: GetAutomationActivityResponseDataSummaryRangeEnum.fromJson(json[r'range'])!,
+        since: mapValueOfType<String>(json, r'since')!,
+        until: mapValueOfType<String>(json, r'until')!,
+        done: num.parse('${json[r'done']}'),
+        failed: num.parse('${json[r'failed']}'),
+        skipped: num.parse('${json[r'skipped']}'),
+        counts: GetAutomationActivityResponseDataSummaryCounts.fromJson(json[r'counts'])!,
         platforms: GetAutomationActivityResponseDataSummaryPlatforms.listFromJson(json[r'platforms']),
-        partial: mapValueOfType<bool>(json, r'partial'),
+        partial: mapValueOfType<bool>(json, r'partial')!,
       );
     }
     return null;
   }
 
-  static List<GetAutomationActivityResponseDataSummary> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAutomationActivityResponseDataSummary.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAutomationActivityResponseDataSummary>[];
+  static List<GetAutomationActivityResponseDataSummary> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAutomationActivityResponseDataSummary>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAutomationActivityResponseDataSummary.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAutomationActivityResponseDataSummary> mapFromJson(dynamic json) {
     final map = <String, GetAutomationActivityResponseDataSummary>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAutomationActivityResponseDataSummary.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAutomationActivityResponseDataSummary.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAutomationActivityResponseDataSummary-objects as value to a dart map
-  static Map<String, List<GetAutomationActivityResponseDataSummary>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAutomationActivityResponseDataSummary>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAutomationActivityResponseDataSummary>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAutomationActivityResponseDataSummary.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAutomationActivityResponseDataSummary.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'range',
+    'since',
+    'until',
+    'done',
+    'failed',
+    'skipped',
+    'counts',
+    'platforms',
+    'partial',
+  };
 }
 
 
-class GetAutomationActivityResponseDataSummaryRangeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetAutomationActivityResponseDataSummaryRangeEnum._(this.value);
+enum GetAutomationActivityResponseDataSummaryRangeEnum {
+  n24h._(r'24h'),
+  n7d._(r'7d'),
+  n30d._(r'30d'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetAutomationActivityResponseDataSummaryRangeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const n24h = GetAutomationActivityResponseDataSummaryRangeEnum._(r'24h');
-  static const n7d = GetAutomationActivityResponseDataSummaryRangeEnum._(r'7d');
-  static const n30d = GetAutomationActivityResponseDataSummaryRangeEnum._(r'30d');
+  /// Returns the instance of [GetAutomationActivityResponseDataSummaryRangeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetAutomationActivityResponseDataSummaryRangeEnum? fromJson(dynamic value) => GetAutomationActivityResponseDataSummaryRangeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetAutomationActivityResponseDataSummaryRangeEnum].
-  static const values = <GetAutomationActivityResponseDataSummaryRangeEnum>[
-    n24h,
-    n7d,
-    n30d,
-  ];
-
-  static GetAutomationActivityResponseDataSummaryRangeEnum fromJson(dynamic value) =>
-    GetAutomationActivityResponseDataSummaryRangeEnumTypeTransformer().decode(value);
-
-  static List<GetAutomationActivityResponseDataSummaryRangeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAutomationActivityResponseDataSummaryRangeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAutomationActivityResponseDataSummaryRangeEnum>[];
+  /// Returns a [List] containing instances of [GetAutomationActivityResponseDataSummaryRangeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetAutomationActivityResponseDataSummaryRangeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAutomationActivityResponseDataSummaryRangeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAutomationActivityResponseDataSummaryRangeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetAutomationActivityResponseDataSummaryRangeEnum] to String,
@@ -185,9 +232,10 @@ class GetAutomationActivityResponseDataSummaryRangeEnumTypeTransformer {
 
   const GetAutomationActivityResponseDataSummaryRangeEnumTypeTransformer._();
 
-  String encode(GetAutomationActivityResponseDataSummaryRangeEnum data) => data.value;
+  String encode(GetAutomationActivityResponseDataSummaryRangeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetAutomationActivityResponseDataSummaryRangeEnum.
+  /// Returns the instance of [GetAutomationActivityResponseDataSummaryRangeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -195,14 +243,17 @@ class GetAutomationActivityResponseDataSummaryRangeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetAutomationActivityResponseDataSummaryRangeEnum decode(dynamic data, {bool allowNull}) {
+  GetAutomationActivityResponseDataSummaryRangeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetAutomationActivityResponseDataSummaryRangeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'24h': return GetAutomationActivityResponseDataSummaryRangeEnum.n24h;
         case r'7d': return GetAutomationActivityResponseDataSummaryRangeEnum.n7d;
         case r'30d': return GetAutomationActivityResponseDataSummaryRangeEnum.n30d;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -210,8 +261,8 @@ class GetAutomationActivityResponseDataSummaryRangeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetAutomationActivityResponseDataSummaryRangeEnumTypeTransformer] instance.
-  static GetAutomationActivityResponseDataSummaryRangeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetAutomationActivityResponseDataSummaryRangeEnumTypeTransformer? _instance;
 }
 
 

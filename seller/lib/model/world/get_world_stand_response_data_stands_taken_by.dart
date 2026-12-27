@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetWorldStandResponseDataStandsTakenBy {
   /// Returns a new [GetWorldStandResponseDataStandsTakenBy] instance.
   GetWorldStandResponseDataStandsTakenBy({
-    @required this.dropId,
-    @required this.name,
+    required this.dropId,
+    required this.name,
   });
 
   String dropId;
@@ -23,69 +23,95 @@ class GetWorldStandResponseDataStandsTakenBy {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldStandResponseDataStandsTakenBy &&
-     other.dropId == dropId &&
-     other.name == name;
+    other.dropId == dropId &&
+    other.name == name;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (dropId == null ? 0 : dropId.hashCode) +
-    (name == null ? 0 : name.hashCode);
+    // ignore: unnecessary_parenthesis
+    (dropId.hashCode) +
+    (name.hashCode);
 
   @override
   String toString() => 'GetWorldStandResponseDataStandsTakenBy[dropId=$dropId, name=$name]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'dropId'] = dropId;
-      json[r'name'] = name;
+      json[r'dropId'] = this.dropId;
+      json[r'name'] = this.name;
     return json;
   }
 
   /// Returns a new [GetWorldStandResponseDataStandsTakenBy] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldStandResponseDataStandsTakenBy fromJson(dynamic value) {
+  static GetWorldStandResponseDataStandsTakenBy? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'dropId'), 'Required key "GetWorldStandResponseDataStandsTakenBy[dropId]" is missing from JSON.');
+        assert(json[r'dropId'] != null, 'Required key "GetWorldStandResponseDataStandsTakenBy[dropId]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetWorldStandResponseDataStandsTakenBy[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetWorldStandResponseDataStandsTakenBy[name]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldStandResponseDataStandsTakenBy(
-        dropId: mapValueOfType<String>(json, r'dropId'),
-        name: mapValueOfType<String>(json, r'name'),
+        dropId: mapValueOfType<String>(json, r'dropId')!,
+        name: mapValueOfType<String>(json, r'name')!,
       );
     }
     return null;
   }
 
-  static List<GetWorldStandResponseDataStandsTakenBy> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldStandResponseDataStandsTakenBy.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldStandResponseDataStandsTakenBy>[];
+  static List<GetWorldStandResponseDataStandsTakenBy> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldStandResponseDataStandsTakenBy>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldStandResponseDataStandsTakenBy.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldStandResponseDataStandsTakenBy> mapFromJson(dynamic json) {
     final map = <String, GetWorldStandResponseDataStandsTakenBy>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldStandResponseDataStandsTakenBy.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldStandResponseDataStandsTakenBy.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldStandResponseDataStandsTakenBy-objects as value to a dart map
-  static Map<String, List<GetWorldStandResponseDataStandsTakenBy>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldStandResponseDataStandsTakenBy>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldStandResponseDataStandsTakenBy>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldStandResponseDataStandsTakenBy.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldStandResponseDataStandsTakenBy.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'dropId',
+    'name',
+  };
 }
 

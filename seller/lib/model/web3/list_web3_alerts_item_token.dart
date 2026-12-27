@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,31 +17,35 @@ class ListWeb3AlertsItemToken {
     this.imageUrl,
   });
 
-  String name;
+  String? name;
 
-  String imageUrl;
+  String? imageUrl;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWeb3AlertsItemToken &&
-     other.name == name &&
-     other.imageUrl == imageUrl;
+    other.name == name &&
+    other.imageUrl == imageUrl;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name == null ? 0 : name!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode);
 
   @override
   String toString() => 'ListWeb3AlertsItemToken[name=$name, imageUrl=$imageUrl]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (name != null) {
-      json[r'name'] = name;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
     return json;
   }
@@ -49,9 +53,17 @@ class ListWeb3AlertsItemToken {
   /// Returns a new [ListWeb3AlertsItemToken] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWeb3AlertsItemToken fromJson(dynamic value) {
+  static ListWeb3AlertsItemToken? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return ListWeb3AlertsItemToken(
         name: mapValueOfType<String>(json, r'name'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
@@ -60,36 +72,48 @@ class ListWeb3AlertsItemToken {
     return null;
   }
 
-  static List<ListWeb3AlertsItemToken> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWeb3AlertsItemToken.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWeb3AlertsItemToken>[];
+  static List<ListWeb3AlertsItemToken> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWeb3AlertsItemToken>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWeb3AlertsItemToken.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWeb3AlertsItemToken> mapFromJson(dynamic json) {
     final map = <String, ListWeb3AlertsItemToken>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWeb3AlertsItemToken.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWeb3AlertsItemToken.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWeb3AlertsItemToken-objects as value to a dart map
-  static Map<String, List<ListWeb3AlertsItemToken>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWeb3AlertsItemToken>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWeb3AlertsItemToken>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWeb3AlertsItemToken.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWeb3AlertsItemToken.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

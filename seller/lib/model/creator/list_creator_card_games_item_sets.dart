@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class ListCreatorCardGamesItemSets {
   /// Returns a new [ListCreatorCardGamesItemSets] instance.
   ListCreatorCardGamesItemSets({
-    @required this.id,
-    @required this.name,
-    @required this.setCode,
-    @required this.cards,
+    required this.id,
+    required this.name,
+    required this.setCode,
+    required this.cards,
   });
 
   String id;
@@ -29,79 +29,109 @@ class ListCreatorCardGamesItemSets {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListCreatorCardGamesItemSets &&
-     other.id == id &&
-     other.name == name &&
-     other.setCode == setCode &&
-     other.cards == cards;
+    other.id == id &&
+    other.name == name &&
+    other.setCode == setCode &&
+    other.cards == cards;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (setCode == null ? 0 : setCode.hashCode) +
-    (cards == null ? 0 : cards.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (name.hashCode) +
+    (setCode.hashCode) +
+    (cards.hashCode);
 
   @override
   String toString() => 'ListCreatorCardGamesItemSets[id=$id, name=$name, setCode=$setCode, cards=$cards]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'name'] = name;
-      json[r'setCode'] = setCode;
-      json[r'cards'] = cards;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+      json[r'setCode'] = this.setCode;
+      json[r'cards'] = this.cards;
     return json;
   }
 
   /// Returns a new [ListCreatorCardGamesItemSets] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListCreatorCardGamesItemSets fromJson(dynamic value) {
+  static ListCreatorCardGamesItemSets? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListCreatorCardGamesItemSets[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListCreatorCardGamesItemSets[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListCreatorCardGamesItemSets[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListCreatorCardGamesItemSets[name]" has a null value in JSON.');
+        assert(json.containsKey(r'setCode'), 'Required key "ListCreatorCardGamesItemSets[setCode]" is missing from JSON.');
+        assert(json[r'setCode'] != null, 'Required key "ListCreatorCardGamesItemSets[setCode]" has a null value in JSON.');
+        assert(json.containsKey(r'cards'), 'Required key "ListCreatorCardGamesItemSets[cards]" is missing from JSON.');
+        assert(json[r'cards'] != null, 'Required key "ListCreatorCardGamesItemSets[cards]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListCreatorCardGamesItemSets(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
-        setCode: mapValueOfType<String>(json, r'setCode'),
-        cards: json[r'cards'] == null
-          ? null
-          : num.parse(json[r'cards'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        setCode: mapValueOfType<String>(json, r'setCode')!,
+        cards: num.parse('${json[r'cards']}'),
       );
     }
     return null;
   }
 
-  static List<ListCreatorCardGamesItemSets> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorCardGamesItemSets.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorCardGamesItemSets>[];
+  static List<ListCreatorCardGamesItemSets> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorCardGamesItemSets>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorCardGamesItemSets.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListCreatorCardGamesItemSets> mapFromJson(dynamic json) {
     final map = <String, ListCreatorCardGamesItemSets>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListCreatorCardGamesItemSets.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListCreatorCardGamesItemSets.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListCreatorCardGamesItemSets-objects as value to a dart map
-  static Map<String, List<ListCreatorCardGamesItemSets>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListCreatorCardGamesItemSets>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListCreatorCardGamesItemSets>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListCreatorCardGamesItemSets.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListCreatorCardGamesItemSets.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'name',
+    'setCode',
+    'cards',
+  };
 }
 

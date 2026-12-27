@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,66 +11,57 @@
 part of openapi.api;
 
 
-class GetSpatialSpaceResponseDataSpacesFacetsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetSpatialSpaceResponseDataSpacesFacetsItem._(this.value);
+enum GetSpatialSpaceResponseDataSpacesFacetsItem {
+  condition._(r'condition'),
+  age._(r'age'),
+  status._(r'status'),
+  valueOption._(r'value'),
+  brand._(r'brand'),
+  label._(r'label'),
+  title._(r'title'),
+  size._(r'size'),
+  set._(r'set'),
+  year._(r'year'),
+  grade._(r'grade'),
+  game._(r'game'),
+  team._(r'team'),
+  franchise._(r'franchise'),
+  era._(r'era'),
+  genre._(r'genre'),
+  colour._(r'colour'),
+  exhibitor._(r'exhibitor'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSpatialSpaceResponseDataSpacesFacetsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const brand = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'brand');
-  static const label = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'label');
-  static const status = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'status');
-  static const age = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'age');
-  static const condition = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'condition');
-  static const size = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'size');
-  static const title = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'title');
-  static const valueOption = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'value');
-  static const set = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'set');
-  static const year = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'year');
-  static const team = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'team');
-  static const grade = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'grade');
-  static const game = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'game');
-  static const franchise = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'franchise');
-  static const era = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'era');
-  static const genre = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'genre');
-  static const colour = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'colour');
-  static const exhibitor = GetSpatialSpaceResponseDataSpacesFacetsItem._(r'exhibitor');
+  /// Returns the instance of [GetSpatialSpaceResponseDataSpacesFacetsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSpatialSpaceResponseDataSpacesFacetsItem? fromJson(dynamic value) => GetSpatialSpaceResponseDataSpacesFacetsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSpatialSpaceResponseDataSpacesFacetsItem].
-  static const values = <GetSpatialSpaceResponseDataSpacesFacetsItem>[
-    brand,
-    label,
-    status,
-    age,
-    condition,
-    size,
-    title,
-    valueOption,
-    set,
-    year,
-    team,
-    grade,
-    game,
-    franchise,
-    era,
-    genre,
-    colour,
-    exhibitor,
-  ];
-
-  static GetSpatialSpaceResponseDataSpacesFacetsItem fromJson(dynamic value) =>
-    GetSpatialSpaceResponseDataSpacesFacetsItemTypeTransformer().decode(value);
-
-  static List<GetSpatialSpaceResponseDataSpacesFacetsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialSpaceResponseDataSpacesFacetsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialSpaceResponseDataSpacesFacetsItem>[];
+  /// Returns a [List] containing instances of [GetSpatialSpaceResponseDataSpacesFacetsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSpatialSpaceResponseDataSpacesFacetsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialSpaceResponseDataSpacesFacetsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialSpaceResponseDataSpacesFacetsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSpatialSpaceResponseDataSpacesFacetsItem] to String,
@@ -80,9 +71,11 @@ class GetSpatialSpaceResponseDataSpacesFacetsItemTypeTransformer {
 
   const GetSpatialSpaceResponseDataSpacesFacetsItemTypeTransformer._();
 
-  String encode(GetSpatialSpaceResponseDataSpacesFacetsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetSpatialSpaceResponseDataSpacesFacetsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSpatialSpaceResponseDataSpacesFacetsItem.
+  /// Returns the instance of [GetSpatialSpaceResponseDataSpacesFacetsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -90,29 +83,32 @@ class GetSpatialSpaceResponseDataSpacesFacetsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSpatialSpaceResponseDataSpacesFacetsItem decode(dynamic data, {bool allowNull}) {
+  GetSpatialSpaceResponseDataSpacesFacetsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSpatialSpaceResponseDataSpacesFacetsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'condition': return GetSpatialSpaceResponseDataSpacesFacetsItem.condition;
+        case r'age': return GetSpatialSpaceResponseDataSpacesFacetsItem.age;
+        case r'status': return GetSpatialSpaceResponseDataSpacesFacetsItem.status;
+        case r'value': return GetSpatialSpaceResponseDataSpacesFacetsItem.valueOption;
         case r'brand': return GetSpatialSpaceResponseDataSpacesFacetsItem.brand;
         case r'label': return GetSpatialSpaceResponseDataSpacesFacetsItem.label;
-        case r'status': return GetSpatialSpaceResponseDataSpacesFacetsItem.status;
-        case r'age': return GetSpatialSpaceResponseDataSpacesFacetsItem.age;
-        case r'condition': return GetSpatialSpaceResponseDataSpacesFacetsItem.condition;
-        case r'size': return GetSpatialSpaceResponseDataSpacesFacetsItem.size;
         case r'title': return GetSpatialSpaceResponseDataSpacesFacetsItem.title;
-        case r'value': return GetSpatialSpaceResponseDataSpacesFacetsItem.valueOption;
+        case r'size': return GetSpatialSpaceResponseDataSpacesFacetsItem.size;
         case r'set': return GetSpatialSpaceResponseDataSpacesFacetsItem.set;
         case r'year': return GetSpatialSpaceResponseDataSpacesFacetsItem.year;
-        case r'team': return GetSpatialSpaceResponseDataSpacesFacetsItem.team;
         case r'grade': return GetSpatialSpaceResponseDataSpacesFacetsItem.grade;
         case r'game': return GetSpatialSpaceResponseDataSpacesFacetsItem.game;
+        case r'team': return GetSpatialSpaceResponseDataSpacesFacetsItem.team;
         case r'franchise': return GetSpatialSpaceResponseDataSpacesFacetsItem.franchise;
         case r'era': return GetSpatialSpaceResponseDataSpacesFacetsItem.era;
         case r'genre': return GetSpatialSpaceResponseDataSpacesFacetsItem.genre;
         case r'colour': return GetSpatialSpaceResponseDataSpacesFacetsItem.colour;
         case r'exhibitor': return GetSpatialSpaceResponseDataSpacesFacetsItem.exhibitor;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -120,7 +116,7 @@ class GetSpatialSpaceResponseDataSpacesFacetsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSpatialSpaceResponseDataSpacesFacetsItemTypeTransformer] instance.
-  static GetSpatialSpaceResponseDataSpacesFacetsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSpatialSpaceResponseDataSpacesFacetsItemTypeTransformer? _instance;
 }
 

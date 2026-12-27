@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -23,31 +23,43 @@ class GetShowroomPlacementResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetShowroomPlacementResponseData &&
-     other.placements == placements &&
-     other.available == available;
+    _deepEquality.equals(other.placements, placements) &&
+    _deepEquality.equals(other.available, available);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (placements == null ? 0 : placements.hashCode) +
-    (available == null ? 0 : available.hashCode);
+    // ignore: unnecessary_parenthesis
+    (placements.hashCode) +
+    (available.hashCode);
 
   @override
   String toString() => 'GetShowroomPlacementResponseData[placements=$placements, available=$available]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'placements'] = placements;
-      json[r'available'] = available;
+      json[r'placements'] = this.placements;
+      json[r'available'] = this.available;
     return json;
   }
 
   /// Returns a new [GetShowroomPlacementResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetShowroomPlacementResponseData fromJson(dynamic value) {
+  static GetShowroomPlacementResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'placements'), 'Required key "GetShowroomPlacementResponseData[placements]" is missing from JSON.');
+        assert(json[r'placements'] != null, 'Required key "GetShowroomPlacementResponseData[placements]" has a null value in JSON.');
+        assert(json.containsKey(r'available'), 'Required key "GetShowroomPlacementResponseData[available]" is missing from JSON.');
+        assert(json[r'available'] != null, 'Required key "GetShowroomPlacementResponseData[available]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetShowroomPlacementResponseData(
         placements: CreateShowroomPlacementResponseDataPlacements.listFromJson(json[r'placements']),
         available: GetShowroomPlacementResponseDataAvailable.listFromJson(json[r'available']),
@@ -56,36 +68,50 @@ class GetShowroomPlacementResponseData {
     return null;
   }
 
-  static List<GetShowroomPlacementResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetShowroomPlacementResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetShowroomPlacementResponseData>[];
+  static List<GetShowroomPlacementResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetShowroomPlacementResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetShowroomPlacementResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetShowroomPlacementResponseData> mapFromJson(dynamic json) {
     final map = <String, GetShowroomPlacementResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetShowroomPlacementResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetShowroomPlacementResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetShowroomPlacementResponseData-objects as value to a dart map
-  static Map<String, List<GetShowroomPlacementResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetShowroomPlacementResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetShowroomPlacementResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetShowroomPlacementResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetShowroomPlacementResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'placements',
+    'available',
+  };
 }
 

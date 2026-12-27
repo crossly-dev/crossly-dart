@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class CreateBuyerAgentSessionActResponseQuote {
   /// Returns a new [CreateBuyerAgentSessionActResponseQuote] instance.
   CreateBuyerAgentSessionActResponseQuote({
-    @required this.kind,
-    @required this.slug,
-    @required this.title,
+    required this.kind,
+    required this.slug,
+    required this.title,
     this.thumbnail,
-    @required this.totalCents,
+    required this.totalCents,
     this.itemsCents,
     this.shippingCents,
     this.taxCents,
@@ -27,7 +27,7 @@ class CreateBuyerAgentSessionActResponseQuote {
     this.checkoutPath,
     this.bucksCents,
     this.priceProtectionDays,
-    this.protectionPlans,
+    this.protectionPlans = const [],
     this.layaway,
     this.gift,
     this.suggested,
@@ -40,144 +40,174 @@ class CreateBuyerAgentSessionActResponseQuote {
 
   String title;
 
-  String thumbnail;
+  String? thumbnail;
 
   /// Buy: the quoted delivered total; offer: the amount offered.
   num totalCents;
 
-  num itemsCents;
+  num? itemsCents;
 
-  num shippingCents;
+  num? shippingCents;
 
-  num taxCents;
+  num? taxCents;
 
   /// \"Visa •••• 4242\" — the saved card that will be charged.
-  String cardLabel;
+  String? cardLabel;
 
-  String paymentMethodId;
+  String? paymentMethodId;
 
   /// \"Jane Doe, Austin TX\" — where it ships.
-  String shipTo;
+  String? shipTo;
 
   /// No saved card / address: finish at the normal checkout instead.
-  String checkoutPath;
+  String? checkoutPath;
 
   /// Crossly Bucks this purchase earns (base rate plus the buyer's boosts; card-paid cents only).
-  num bucksCents;
+  num? bucksCents;
 
   /// Price protection: a drop within this many days comes back as Bucks, automatically.
-  num priceProtectionDays;
+  num? priceProtectionDays;
 
   /// Optional protection plans the insurer offers for this item (pick one at confirm).
-  List<CreateBuyerAgentSessionActResponseQuoteProtectionPlans> protectionPlans;
+  List<CreateBuyerAgentSessionActResponseQuoteProtectionPlans>? protectionPlans;
 
-  CreateBuyerAgentSessionActResponseQuoteLayaway layaway;
+  CreateBuyerAgentSessionActResponseQuoteLayaway? layaway;
 
-  ForOccasion gift;
+  ForOccasion? gift;
 
   /// Offer: the amount was suggested from real sales, not typed by the buyer.
-  bool suggested;
+  bool? suggested;
 
-  CreateBuyerAgentSessionActResponseQuotePriceCheck priceCheck;
+  CreateBuyerAgentSessionActResponseQuotePriceCheck? priceCheck;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerAgentSessionActResponseQuote &&
-     other.kind == kind &&
-     other.slug == slug &&
-     other.title == title &&
-     other.thumbnail == thumbnail &&
-     other.totalCents == totalCents &&
-     other.itemsCents == itemsCents &&
-     other.shippingCents == shippingCents &&
-     other.taxCents == taxCents &&
-     other.cardLabel == cardLabel &&
-     other.paymentMethodId == paymentMethodId &&
-     other.shipTo == shipTo &&
-     other.checkoutPath == checkoutPath &&
-     other.bucksCents == bucksCents &&
-     other.priceProtectionDays == priceProtectionDays &&
-     other.protectionPlans == protectionPlans &&
-     other.layaway == layaway &&
-     other.gift == gift &&
-     other.suggested == suggested &&
-     other.priceCheck == priceCheck;
+    other.kind == kind &&
+    other.slug == slug &&
+    other.title == title &&
+    other.thumbnail == thumbnail &&
+    other.totalCents == totalCents &&
+    other.itemsCents == itemsCents &&
+    other.shippingCents == shippingCents &&
+    other.taxCents == taxCents &&
+    other.cardLabel == cardLabel &&
+    other.paymentMethodId == paymentMethodId &&
+    other.shipTo == shipTo &&
+    other.checkoutPath == checkoutPath &&
+    other.bucksCents == bucksCents &&
+    other.priceProtectionDays == priceProtectionDays &&
+    _deepEquality.equals(other.protectionPlans, protectionPlans) &&
+    other.layaway == layaway &&
+    other.gift == gift &&
+    other.suggested == suggested &&
+    other.priceCheck == priceCheck;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (thumbnail == null ? 0 : thumbnail.hashCode) +
-    (totalCents == null ? 0 : totalCents.hashCode) +
-    (itemsCents == null ? 0 : itemsCents.hashCode) +
-    (shippingCents == null ? 0 : shippingCents.hashCode) +
-    (taxCents == null ? 0 : taxCents.hashCode) +
-    (cardLabel == null ? 0 : cardLabel.hashCode) +
-    (paymentMethodId == null ? 0 : paymentMethodId.hashCode) +
-    (shipTo == null ? 0 : shipTo.hashCode) +
-    (checkoutPath == null ? 0 : checkoutPath.hashCode) +
-    (bucksCents == null ? 0 : bucksCents.hashCode) +
-    (priceProtectionDays == null ? 0 : priceProtectionDays.hashCode) +
-    (protectionPlans == null ? 0 : protectionPlans.hashCode) +
-    (layaway == null ? 0 : layaway.hashCode) +
-    (gift == null ? 0 : gift.hashCode) +
-    (suggested == null ? 0 : suggested.hashCode) +
-    (priceCheck == null ? 0 : priceCheck.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (slug.hashCode) +
+    (title.hashCode) +
+    (thumbnail == null ? 0 : thumbnail!.hashCode) +
+    (totalCents.hashCode) +
+    (itemsCents == null ? 0 : itemsCents!.hashCode) +
+    (shippingCents == null ? 0 : shippingCents!.hashCode) +
+    (taxCents == null ? 0 : taxCents!.hashCode) +
+    (cardLabel == null ? 0 : cardLabel!.hashCode) +
+    (paymentMethodId == null ? 0 : paymentMethodId!.hashCode) +
+    (shipTo == null ? 0 : shipTo!.hashCode) +
+    (checkoutPath == null ? 0 : checkoutPath!.hashCode) +
+    (bucksCents == null ? 0 : bucksCents!.hashCode) +
+    (priceProtectionDays == null ? 0 : priceProtectionDays!.hashCode) +
+    (protectionPlans == null ? 0 : protectionPlans!.hashCode) +
+    (layaway == null ? 0 : layaway!.hashCode) +
+    (gift == null ? 0 : gift!.hashCode) +
+    (suggested == null ? 0 : suggested!.hashCode) +
+    (priceCheck == null ? 0 : priceCheck!.hashCode);
 
   @override
   String toString() => 'CreateBuyerAgentSessionActResponseQuote[kind=$kind, slug=$slug, title=$title, thumbnail=$thumbnail, totalCents=$totalCents, itemsCents=$itemsCents, shippingCents=$shippingCents, taxCents=$taxCents, cardLabel=$cardLabel, paymentMethodId=$paymentMethodId, shipTo=$shipTo, checkoutPath=$checkoutPath, bucksCents=$bucksCents, priceProtectionDays=$priceProtectionDays, protectionPlans=$protectionPlans, layaway=$layaway, gift=$gift, suggested=$suggested, priceCheck=$priceCheck]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'slug'] = slug;
-      json[r'title'] = title;
-    if (thumbnail != null) {
-      json[r'thumbnail'] = thumbnail;
+      json[r'kind'] = this.kind;
+      json[r'slug'] = this.slug;
+      json[r'title'] = this.title;
+    if (this.thumbnail != null) {
+      json[r'thumbnail'] = this.thumbnail;
+    } else {
+      json[r'thumbnail'] = null;
     }
-      json[r'totalCents'] = totalCents;
-    if (itemsCents != null) {
-      json[r'itemsCents'] = itemsCents;
+      json[r'totalCents'] = this.totalCents;
+    if (this.itemsCents != null) {
+      json[r'itemsCents'] = this.itemsCents;
+    } else {
+      json[r'itemsCents'] = null;
     }
-    if (shippingCents != null) {
-      json[r'shippingCents'] = shippingCents;
+    if (this.shippingCents != null) {
+      json[r'shippingCents'] = this.shippingCents;
+    } else {
+      json[r'shippingCents'] = null;
     }
-    if (taxCents != null) {
-      json[r'taxCents'] = taxCents;
+    if (this.taxCents != null) {
+      json[r'taxCents'] = this.taxCents;
+    } else {
+      json[r'taxCents'] = null;
     }
-    if (cardLabel != null) {
-      json[r'cardLabel'] = cardLabel;
+    if (this.cardLabel != null) {
+      json[r'cardLabel'] = this.cardLabel;
+    } else {
+      json[r'cardLabel'] = null;
     }
-    if (paymentMethodId != null) {
-      json[r'paymentMethodId'] = paymentMethodId;
+    if (this.paymentMethodId != null) {
+      json[r'paymentMethodId'] = this.paymentMethodId;
+    } else {
+      json[r'paymentMethodId'] = null;
     }
-    if (shipTo != null) {
-      json[r'shipTo'] = shipTo;
+    if (this.shipTo != null) {
+      json[r'shipTo'] = this.shipTo;
+    } else {
+      json[r'shipTo'] = null;
     }
-    if (checkoutPath != null) {
-      json[r'checkoutPath'] = checkoutPath;
+    if (this.checkoutPath != null) {
+      json[r'checkoutPath'] = this.checkoutPath;
+    } else {
+      json[r'checkoutPath'] = null;
     }
-    if (bucksCents != null) {
-      json[r'bucksCents'] = bucksCents;
+    if (this.bucksCents != null) {
+      json[r'bucksCents'] = this.bucksCents;
+    } else {
+      json[r'bucksCents'] = null;
     }
-    if (priceProtectionDays != null) {
-      json[r'priceProtectionDays'] = priceProtectionDays;
+    if (this.priceProtectionDays != null) {
+      json[r'priceProtectionDays'] = this.priceProtectionDays;
+    } else {
+      json[r'priceProtectionDays'] = null;
     }
-    if (protectionPlans != null) {
-      json[r'protectionPlans'] = protectionPlans;
+    if (this.protectionPlans != null) {
+      json[r'protectionPlans'] = this.protectionPlans;
+    } else {
+      json[r'protectionPlans'] = null;
     }
-    if (layaway != null) {
-      json[r'layaway'] = layaway;
+    if (this.layaway != null) {
+      json[r'layaway'] = this.layaway;
+    } else {
+      json[r'layaway'] = null;
     }
-    if (gift != null) {
-      json[r'gift'] = gift;
+    if (this.gift != null) {
+      json[r'gift'] = this.gift;
+    } else {
+      json[r'gift'] = null;
     }
-    if (suggested != null) {
-      json[r'suggested'] = suggested;
+    if (this.suggested != null) {
+      json[r'suggested'] = this.suggested;
+    } else {
+      json[r'suggested'] = null;
     }
-    if (priceCheck != null) {
-      json[r'priceCheck'] = priceCheck;
+    if (this.priceCheck != null) {
+      json[r'priceCheck'] = this.priceCheck;
+    } else {
+      json[r'priceCheck'] = null;
     }
     return json;
   }
@@ -185,36 +215,50 @@ class CreateBuyerAgentSessionActResponseQuote {
   /// Returns a new [CreateBuyerAgentSessionActResponseQuote] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerAgentSessionActResponseQuote fromJson(dynamic value) {
+  static CreateBuyerAgentSessionActResponseQuote? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "CreateBuyerAgentSessionActResponseQuote[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreateBuyerAgentSessionActResponseQuote[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'slug'), 'Required key "CreateBuyerAgentSessionActResponseQuote[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "CreateBuyerAgentSessionActResponseQuote[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "CreateBuyerAgentSessionActResponseQuote[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "CreateBuyerAgentSessionActResponseQuote[title]" has a null value in JSON.');
+        assert(json.containsKey(r'totalCents'), 'Required key "CreateBuyerAgentSessionActResponseQuote[totalCents]" is missing from JSON.');
+        assert(json[r'totalCents'] != null, 'Required key "CreateBuyerAgentSessionActResponseQuote[totalCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateBuyerAgentSessionActResponseQuote(
-        kind: CreateBuyerAgentSessionActResponseQuoteKindEnum.fromJson(json[r'kind']),
-        slug: mapValueOfType<String>(json, r'slug'),
-        title: mapValueOfType<String>(json, r'title'),
+        kind: CreateBuyerAgentSessionActResponseQuoteKindEnum.fromJson(json[r'kind'])!,
+        slug: mapValueOfType<String>(json, r'slug')!,
+        title: mapValueOfType<String>(json, r'title')!,
         thumbnail: mapValueOfType<String>(json, r'thumbnail'),
-        totalCents: json[r'totalCents'] == null
-          ? null
-          : num.parse(json[r'totalCents'].toString()),
+        totalCents: num.parse('${json[r'totalCents']}'),
         itemsCents: json[r'itemsCents'] == null
-          ? null
-          : num.parse(json[r'itemsCents'].toString()),
+            ? null
+            : num.parse('${json[r'itemsCents']}'),
         shippingCents: json[r'shippingCents'] == null
-          ? null
-          : num.parse(json[r'shippingCents'].toString()),
+            ? null
+            : num.parse('${json[r'shippingCents']}'),
         taxCents: json[r'taxCents'] == null
-          ? null
-          : num.parse(json[r'taxCents'].toString()),
+            ? null
+            : num.parse('${json[r'taxCents']}'),
         cardLabel: mapValueOfType<String>(json, r'cardLabel'),
         paymentMethodId: mapValueOfType<String>(json, r'paymentMethodId'),
         shipTo: mapValueOfType<String>(json, r'shipTo'),
         checkoutPath: mapValueOfType<String>(json, r'checkoutPath'),
         bucksCents: json[r'bucksCents'] == null
-          ? null
-          : num.parse(json[r'bucksCents'].toString()),
+            ? null
+            : num.parse('${json[r'bucksCents']}'),
         priceProtectionDays: json[r'priceProtectionDays'] == null
-          ? null
-          : num.parse(json[r'priceProtectionDays'].toString()),
+            ? null
+            : num.parse('${json[r'priceProtectionDays']}'),
         protectionPlans: CreateBuyerAgentSessionActResponseQuoteProtectionPlans.listFromJson(json[r'protectionPlans']),
         layaway: CreateBuyerAgentSessionActResponseQuoteLayaway.fromJson(json[r'layaway']),
         gift: ForOccasion.fromJson(json[r'gift']),
@@ -225,68 +269,91 @@ class CreateBuyerAgentSessionActResponseQuote {
     return null;
   }
 
-  static List<CreateBuyerAgentSessionActResponseQuote> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerAgentSessionActResponseQuote.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerAgentSessionActResponseQuote>[];
+  static List<CreateBuyerAgentSessionActResponseQuote> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerAgentSessionActResponseQuote>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerAgentSessionActResponseQuote.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerAgentSessionActResponseQuote> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerAgentSessionActResponseQuote>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerAgentSessionActResponseQuote.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerAgentSessionActResponseQuote.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerAgentSessionActResponseQuote-objects as value to a dart map
-  static Map<String, List<CreateBuyerAgentSessionActResponseQuote>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerAgentSessionActResponseQuote>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerAgentSessionActResponseQuote>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerAgentSessionActResponseQuote.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerAgentSessionActResponseQuote.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'slug',
+    'title',
+    'totalCents',
+  };
 }
 
 
-class CreateBuyerAgentSessionActResponseQuoteKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateBuyerAgentSessionActResponseQuoteKindEnum._(this.value);
+enum CreateBuyerAgentSessionActResponseQuoteKindEnum {
+  offer._(r'offer'),
+  buy._(r'buy'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateBuyerAgentSessionActResponseQuoteKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const offer = CreateBuyerAgentSessionActResponseQuoteKindEnum._(r'offer');
-  static const buy = CreateBuyerAgentSessionActResponseQuoteKindEnum._(r'buy');
+  /// Returns the instance of [CreateBuyerAgentSessionActResponseQuoteKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateBuyerAgentSessionActResponseQuoteKindEnum? fromJson(dynamic value) => CreateBuyerAgentSessionActResponseQuoteKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateBuyerAgentSessionActResponseQuoteKindEnum].
-  static const values = <CreateBuyerAgentSessionActResponseQuoteKindEnum>[
-    offer,
-    buy,
-  ];
-
-  static CreateBuyerAgentSessionActResponseQuoteKindEnum fromJson(dynamic value) =>
-    CreateBuyerAgentSessionActResponseQuoteKindEnumTypeTransformer().decode(value);
-
-  static List<CreateBuyerAgentSessionActResponseQuoteKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerAgentSessionActResponseQuoteKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerAgentSessionActResponseQuoteKindEnum>[];
+  /// Returns a [List] containing instances of [CreateBuyerAgentSessionActResponseQuoteKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateBuyerAgentSessionActResponseQuoteKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerAgentSessionActResponseQuoteKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerAgentSessionActResponseQuoteKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateBuyerAgentSessionActResponseQuoteKindEnum] to String,
@@ -296,9 +363,10 @@ class CreateBuyerAgentSessionActResponseQuoteKindEnumTypeTransformer {
 
   const CreateBuyerAgentSessionActResponseQuoteKindEnumTypeTransformer._();
 
-  String encode(CreateBuyerAgentSessionActResponseQuoteKindEnum data) => data.value;
+  String encode(CreateBuyerAgentSessionActResponseQuoteKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateBuyerAgentSessionActResponseQuoteKindEnum.
+  /// Returns the instance of [CreateBuyerAgentSessionActResponseQuoteKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -306,13 +374,16 @@ class CreateBuyerAgentSessionActResponseQuoteKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateBuyerAgentSessionActResponseQuoteKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateBuyerAgentSessionActResponseQuoteKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateBuyerAgentSessionActResponseQuoteKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'offer': return CreateBuyerAgentSessionActResponseQuoteKindEnum.offer;
         case r'buy': return CreateBuyerAgentSessionActResponseQuoteKindEnum.buy;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -320,8 +391,8 @@ class CreateBuyerAgentSessionActResponseQuoteKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateBuyerAgentSessionActResponseQuoteKindEnumTypeTransformer] instance.
-  static CreateBuyerAgentSessionActResponseQuoteKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateBuyerAgentSessionActResponseQuoteKindEnumTypeTransformer? _instance;
 }
 
 

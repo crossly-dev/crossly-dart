@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,41 +20,41 @@ class GetBuyerVaultMarketOptionChainResponseRowsCall {
     this.theoCents,
     this.iv,
     this.ivSource,
-    this.greeks,
-    @required this.tradable,
-    @required this.id,
-    @required this.symbol,
-    @required this.type,
-    @required this.strikeCents,
-    @required this.expiryDay,
-    @required this.expiresAt,
-    @required this.cycle,
-    @required this.status,
+    this.greeks = const {},
+    required this.tradable,
+    required this.id,
+    required this.symbol,
+    required this.type,
+    required this.strikeCents,
+    required this.expiryDay,
+    required this.expiresAt,
+    required this.cycle,
+    required this.status,
     this.lastPriceCents,
-    @required this.openInterestMilli,
+    required this.openInterestMilli,
     this.partnerSymbol,
-    @required this.seriesId,
-    @required this.underlyingKind,
-    @required this.underlying,
-    @required this.underlyingName,
-    @required this.code,
+    required this.seriesId,
+    required this.underlyingKind,
+    required this.underlying,
+    required this.underlyingName,
+    required this.code,
   });
 
-  num bidCents;
+  num? bidCents;
 
-  num askCents;
+  num? askCents;
 
-  num bidQtyMilli;
+  num? bidQtyMilli;
 
-  num askQtyMilli;
+  num? askQtyMilli;
 
-  num theoCents;
+  num? theoCents;
 
-  num iv;
+  num? iv;
 
-  String ivSource;
+  String? ivSource;
 
-  Map<String, Object> greeks;
+  Map<String, Object>? greeks;
 
   bool tradable;
 
@@ -74,11 +74,11 @@ class GetBuyerVaultMarketOptionChainResponseRowsCall {
 
   GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum status;
 
-  num lastPriceCents;
+  num? lastPriceCents;
 
   num openInterestMilli;
 
-  String partnerSymbol;
+  String? partnerSymbol;
 
   String seriesId;
 
@@ -92,231 +92,319 @@ class GetBuyerVaultMarketOptionChainResponseRowsCall {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerVaultMarketOptionChainResponseRowsCall &&
-     other.bidCents == bidCents &&
-     other.askCents == askCents &&
-     other.bidQtyMilli == bidQtyMilli &&
-     other.askQtyMilli == askQtyMilli &&
-     other.theoCents == theoCents &&
-     other.iv == iv &&
-     other.ivSource == ivSource &&
-     other.greeks == greeks &&
-     other.tradable == tradable &&
-     other.id == id &&
-     other.symbol == symbol &&
-     other.type == type &&
-     other.strikeCents == strikeCents &&
-     other.expiryDay == expiryDay &&
-     other.expiresAt == expiresAt &&
-     other.cycle == cycle &&
-     other.status == status &&
-     other.lastPriceCents == lastPriceCents &&
-     other.openInterestMilli == openInterestMilli &&
-     other.partnerSymbol == partnerSymbol &&
-     other.seriesId == seriesId &&
-     other.underlyingKind == underlyingKind &&
-     other.underlying == underlying &&
-     other.underlyingName == underlyingName &&
-     other.code == code;
+    other.bidCents == bidCents &&
+    other.askCents == askCents &&
+    other.bidQtyMilli == bidQtyMilli &&
+    other.askQtyMilli == askQtyMilli &&
+    other.theoCents == theoCents &&
+    other.iv == iv &&
+    other.ivSource == ivSource &&
+    _deepEquality.equals(other.greeks, greeks) &&
+    other.tradable == tradable &&
+    other.id == id &&
+    other.symbol == symbol &&
+    other.type == type &&
+    other.strikeCents == strikeCents &&
+    other.expiryDay == expiryDay &&
+    other.expiresAt == expiresAt &&
+    other.cycle == cycle &&
+    other.status == status &&
+    other.lastPriceCents == lastPriceCents &&
+    other.openInterestMilli == openInterestMilli &&
+    other.partnerSymbol == partnerSymbol &&
+    other.seriesId == seriesId &&
+    other.underlyingKind == underlyingKind &&
+    other.underlying == underlying &&
+    other.underlyingName == underlyingName &&
+    other.code == code;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (bidCents == null ? 0 : bidCents.hashCode) +
-    (askCents == null ? 0 : askCents.hashCode) +
-    (bidQtyMilli == null ? 0 : bidQtyMilli.hashCode) +
-    (askQtyMilli == null ? 0 : askQtyMilli.hashCode) +
-    (theoCents == null ? 0 : theoCents.hashCode) +
-    (iv == null ? 0 : iv.hashCode) +
-    (ivSource == null ? 0 : ivSource.hashCode) +
-    (greeks == null ? 0 : greeks.hashCode) +
-    (tradable == null ? 0 : tradable.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (symbol == null ? 0 : symbol.hashCode) +
-    (type == null ? 0 : type.hashCode) +
-    (strikeCents == null ? 0 : strikeCents.hashCode) +
-    (expiryDay == null ? 0 : expiryDay.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (cycle == null ? 0 : cycle.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (lastPriceCents == null ? 0 : lastPriceCents.hashCode) +
-    (openInterestMilli == null ? 0 : openInterestMilli.hashCode) +
-    (partnerSymbol == null ? 0 : partnerSymbol.hashCode) +
-    (seriesId == null ? 0 : seriesId.hashCode) +
-    (underlyingKind == null ? 0 : underlyingKind.hashCode) +
-    (underlying == null ? 0 : underlying.hashCode) +
-    (underlyingName == null ? 0 : underlyingName.hashCode) +
-    (code == null ? 0 : code.hashCode);
+    // ignore: unnecessary_parenthesis
+    (bidCents == null ? 0 : bidCents!.hashCode) +
+    (askCents == null ? 0 : askCents!.hashCode) +
+    (bidQtyMilli == null ? 0 : bidQtyMilli!.hashCode) +
+    (askQtyMilli == null ? 0 : askQtyMilli!.hashCode) +
+    (theoCents == null ? 0 : theoCents!.hashCode) +
+    (iv == null ? 0 : iv!.hashCode) +
+    (ivSource == null ? 0 : ivSource!.hashCode) +
+    (greeks == null ? 0 : greeks!.hashCode) +
+    (tradable.hashCode) +
+    (id.hashCode) +
+    (symbol.hashCode) +
+    (type.hashCode) +
+    (strikeCents.hashCode) +
+    (expiryDay.hashCode) +
+    (expiresAt.hashCode) +
+    (cycle.hashCode) +
+    (status.hashCode) +
+    (lastPriceCents == null ? 0 : lastPriceCents!.hashCode) +
+    (openInterestMilli.hashCode) +
+    (partnerSymbol == null ? 0 : partnerSymbol!.hashCode) +
+    (seriesId.hashCode) +
+    (underlyingKind.hashCode) +
+    (underlying.hashCode) +
+    (underlyingName.hashCode) +
+    (code.hashCode);
 
   @override
   String toString() => 'GetBuyerVaultMarketOptionChainResponseRowsCall[bidCents=$bidCents, askCents=$askCents, bidQtyMilli=$bidQtyMilli, askQtyMilli=$askQtyMilli, theoCents=$theoCents, iv=$iv, ivSource=$ivSource, greeks=$greeks, tradable=$tradable, id=$id, symbol=$symbol, type=$type, strikeCents=$strikeCents, expiryDay=$expiryDay, expiresAt=$expiresAt, cycle=$cycle, status=$status, lastPriceCents=$lastPriceCents, openInterestMilli=$openInterestMilli, partnerSymbol=$partnerSymbol, seriesId=$seriesId, underlyingKind=$underlyingKind, underlying=$underlying, underlyingName=$underlyingName, code=$code]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (bidCents != null) {
-      json[r'bidCents'] = bidCents;
+    if (this.bidCents != null) {
+      json[r'bidCents'] = this.bidCents;
+    } else {
+      json[r'bidCents'] = null;
     }
-    if (askCents != null) {
-      json[r'askCents'] = askCents;
+    if (this.askCents != null) {
+      json[r'askCents'] = this.askCents;
+    } else {
+      json[r'askCents'] = null;
     }
-    if (bidQtyMilli != null) {
-      json[r'bidQtyMilli'] = bidQtyMilli;
+    if (this.bidQtyMilli != null) {
+      json[r'bidQtyMilli'] = this.bidQtyMilli;
+    } else {
+      json[r'bidQtyMilli'] = null;
     }
-    if (askQtyMilli != null) {
-      json[r'askQtyMilli'] = askQtyMilli;
+    if (this.askQtyMilli != null) {
+      json[r'askQtyMilli'] = this.askQtyMilli;
+    } else {
+      json[r'askQtyMilli'] = null;
     }
-    if (theoCents != null) {
-      json[r'theoCents'] = theoCents;
+    if (this.theoCents != null) {
+      json[r'theoCents'] = this.theoCents;
+    } else {
+      json[r'theoCents'] = null;
     }
-    if (iv != null) {
-      json[r'iv'] = iv;
+    if (this.iv != null) {
+      json[r'iv'] = this.iv;
+    } else {
+      json[r'iv'] = null;
     }
-    if (ivSource != null) {
-      json[r'ivSource'] = ivSource;
+    if (this.ivSource != null) {
+      json[r'ivSource'] = this.ivSource;
+    } else {
+      json[r'ivSource'] = null;
     }
-    if (greeks != null) {
-      json[r'greeks'] = greeks;
+    if (this.greeks != null) {
+      json[r'greeks'] = this.greeks;
+    } else {
+      json[r'greeks'] = null;
     }
-      json[r'tradable'] = tradable;
-      json[r'id'] = id;
-      json[r'symbol'] = symbol;
-      json[r'type'] = type;
-      json[r'strikeCents'] = strikeCents;
-      json[r'expiryDay'] = expiryDay;
-      json[r'expiresAt'] = expiresAt;
-      json[r'cycle'] = cycle;
-      json[r'status'] = status;
-    if (lastPriceCents != null) {
-      json[r'lastPriceCents'] = lastPriceCents;
+      json[r'tradable'] = this.tradable;
+      json[r'id'] = this.id;
+      json[r'symbol'] = this.symbol;
+      json[r'type'] = this.type;
+      json[r'strikeCents'] = this.strikeCents;
+      json[r'expiryDay'] = this.expiryDay;
+      json[r'expiresAt'] = this.expiresAt;
+      json[r'cycle'] = this.cycle;
+      json[r'status'] = this.status;
+    if (this.lastPriceCents != null) {
+      json[r'lastPriceCents'] = this.lastPriceCents;
+    } else {
+      json[r'lastPriceCents'] = null;
     }
-      json[r'openInterestMilli'] = openInterestMilli;
-    if (partnerSymbol != null) {
-      json[r'partnerSymbol'] = partnerSymbol;
+      json[r'openInterestMilli'] = this.openInterestMilli;
+    if (this.partnerSymbol != null) {
+      json[r'partnerSymbol'] = this.partnerSymbol;
+    } else {
+      json[r'partnerSymbol'] = null;
     }
-      json[r'seriesId'] = seriesId;
-      json[r'underlyingKind'] = underlyingKind;
-      json[r'underlying'] = underlying;
-      json[r'underlyingName'] = underlyingName;
-      json[r'code'] = code;
+      json[r'seriesId'] = this.seriesId;
+      json[r'underlyingKind'] = this.underlyingKind;
+      json[r'underlying'] = this.underlying;
+      json[r'underlyingName'] = this.underlyingName;
+      json[r'code'] = this.code;
     return json;
   }
 
   /// Returns a new [GetBuyerVaultMarketOptionChainResponseRowsCall] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerVaultMarketOptionChainResponseRowsCall fromJson(dynamic value) {
+  static GetBuyerVaultMarketOptionChainResponseRowsCall? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'tradable'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[tradable]" is missing from JSON.');
+        assert(json[r'tradable'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[tradable]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[id]" has a null value in JSON.');
+        assert(json.containsKey(r'symbol'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[symbol]" is missing from JSON.');
+        assert(json[r'symbol'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[symbol]" has a null value in JSON.');
+        assert(json.containsKey(r'type'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[type]" has a null value in JSON.');
+        assert(json.containsKey(r'strikeCents'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[strikeCents]" is missing from JSON.');
+        assert(json[r'strikeCents'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[strikeCents]" has a null value in JSON.');
+        assert(json.containsKey(r'expiryDay'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[expiryDay]" is missing from JSON.');
+        assert(json[r'expiryDay'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[expiryDay]" has a null value in JSON.');
+        assert(json.containsKey(r'expiresAt'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[expiresAt]" is missing from JSON.');
+        assert(json[r'expiresAt'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[expiresAt]" has a null value in JSON.');
+        assert(json.containsKey(r'cycle'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[cycle]" is missing from JSON.');
+        assert(json[r'cycle'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[cycle]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[status]" has a null value in JSON.');
+        assert(json.containsKey(r'openInterestMilli'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[openInterestMilli]" is missing from JSON.');
+        assert(json[r'openInterestMilli'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[openInterestMilli]" has a null value in JSON.');
+        assert(json.containsKey(r'seriesId'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[seriesId]" is missing from JSON.');
+        assert(json[r'seriesId'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[seriesId]" has a null value in JSON.');
+        assert(json.containsKey(r'underlyingKind'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[underlyingKind]" is missing from JSON.');
+        assert(json[r'underlyingKind'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[underlyingKind]" has a null value in JSON.');
+        assert(json.containsKey(r'underlying'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[underlying]" is missing from JSON.');
+        assert(json[r'underlying'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[underlying]" has a null value in JSON.');
+        assert(json.containsKey(r'underlyingName'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[underlyingName]" is missing from JSON.');
+        assert(json[r'underlyingName'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[underlyingName]" has a null value in JSON.');
+        assert(json.containsKey(r'code'), 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[code]" is missing from JSON.');
+        assert(json[r'code'] != null, 'Required key "GetBuyerVaultMarketOptionChainResponseRowsCall[code]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerVaultMarketOptionChainResponseRowsCall(
         bidCents: json[r'bidCents'] == null
-          ? null
-          : num.parse(json[r'bidCents'].toString()),
+            ? null
+            : num.parse('${json[r'bidCents']}'),
         askCents: json[r'askCents'] == null
-          ? null
-          : num.parse(json[r'askCents'].toString()),
+            ? null
+            : num.parse('${json[r'askCents']}'),
         bidQtyMilli: json[r'bidQtyMilli'] == null
-          ? null
-          : num.parse(json[r'bidQtyMilli'].toString()),
+            ? null
+            : num.parse('${json[r'bidQtyMilli']}'),
         askQtyMilli: json[r'askQtyMilli'] == null
-          ? null
-          : num.parse(json[r'askQtyMilli'].toString()),
+            ? null
+            : num.parse('${json[r'askQtyMilli']}'),
         theoCents: json[r'theoCents'] == null
-          ? null
-          : num.parse(json[r'theoCents'].toString()),
+            ? null
+            : num.parse('${json[r'theoCents']}'),
         iv: json[r'iv'] == null
-          ? null
-          : num.parse(json[r'iv'].toString()),
+            ? null
+            : num.parse('${json[r'iv']}'),
         ivSource: mapValueOfType<String>(json, r'ivSource'),
-        greeks: mapValueOfType<Map<String, Object>>(json, r'greeks'),
-        tradable: mapValueOfType<bool>(json, r'tradable'),
-        id: mapValueOfType<String>(json, r'id'),
-        symbol: mapValueOfType<String>(json, r'symbol'),
-        type: GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum.fromJson(json[r'type']),
-        strikeCents: json[r'strikeCents'] == null
-          ? null
-          : num.parse(json[r'strikeCents'].toString()),
-        expiryDay: mapValueOfType<String>(json, r'expiryDay'),
-        expiresAt: mapValueOfType<String>(json, r'expiresAt'),
-        cycle: GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum.fromJson(json[r'cycle']),
-        status: GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.fromJson(json[r'status']),
+        greeks: mapCastOfType<String, Object>(json, r'greeks') ?? const {},
+        tradable: mapValueOfType<bool>(json, r'tradable')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        symbol: mapValueOfType<String>(json, r'symbol')!,
+        type: GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum.fromJson(json[r'type'])!,
+        strikeCents: num.parse('${json[r'strikeCents']}'),
+        expiryDay: mapValueOfType<String>(json, r'expiryDay')!,
+        expiresAt: mapValueOfType<String>(json, r'expiresAt')!,
+        cycle: GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum.fromJson(json[r'cycle'])!,
+        status: GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.fromJson(json[r'status'])!,
         lastPriceCents: json[r'lastPriceCents'] == null
-          ? null
-          : num.parse(json[r'lastPriceCents'].toString()),
-        openInterestMilli: json[r'openInterestMilli'] == null
-          ? null
-          : num.parse(json[r'openInterestMilli'].toString()),
+            ? null
+            : num.parse('${json[r'lastPriceCents']}'),
+        openInterestMilli: num.parse('${json[r'openInterestMilli']}'),
         partnerSymbol: mapValueOfType<String>(json, r'partnerSymbol'),
-        seriesId: mapValueOfType<String>(json, r'seriesId'),
-        underlyingKind: GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum.fromJson(json[r'underlyingKind']),
-        underlying: mapValueOfType<String>(json, r'underlying'),
-        underlyingName: mapValueOfType<String>(json, r'underlyingName'),
-        code: mapValueOfType<String>(json, r'code'),
+        seriesId: mapValueOfType<String>(json, r'seriesId')!,
+        underlyingKind: GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum.fromJson(json[r'underlyingKind'])!,
+        underlying: mapValueOfType<String>(json, r'underlying')!,
+        underlyingName: mapValueOfType<String>(json, r'underlyingName')!,
+        code: mapValueOfType<String>(json, r'code')!,
       );
     }
     return null;
   }
 
-  static List<GetBuyerVaultMarketOptionChainResponseRowsCall> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketOptionChainResponseRowsCall.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketOptionChainResponseRowsCall>[];
+  static List<GetBuyerVaultMarketOptionChainResponseRowsCall> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketOptionChainResponseRowsCall>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketOptionChainResponseRowsCall.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerVaultMarketOptionChainResponseRowsCall> mapFromJson(dynamic json) {
     final map = <String, GetBuyerVaultMarketOptionChainResponseRowsCall>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerVaultMarketOptionChainResponseRowsCall.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerVaultMarketOptionChainResponseRowsCall.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerVaultMarketOptionChainResponseRowsCall-objects as value to a dart map
-  static Map<String, List<GetBuyerVaultMarketOptionChainResponseRowsCall>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerVaultMarketOptionChainResponseRowsCall>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerVaultMarketOptionChainResponseRowsCall>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerVaultMarketOptionChainResponseRowsCall.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerVaultMarketOptionChainResponseRowsCall.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'tradable',
+    'id',
+    'symbol',
+    'type',
+    'strikeCents',
+    'expiryDay',
+    'expiresAt',
+    'cycle',
+    'status',
+    'openInterestMilli',
+    'seriesId',
+    'underlyingKind',
+    'underlying',
+    'underlyingName',
+    'code',
+  };
 }
 
 
-class GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum._(this.value);
+enum GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum {
+  put._(r'put'),
+  call._(r'call'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const put = GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum._(r'put');
-  static const call = GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum._(r'call');
+  /// Returns the instance of [GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum? fromJson(dynamic value) => GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum].
-  static const values = <GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum>[
-    put,
-    call,
-  ];
-
-  static GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum fromJson(dynamic value) =>
-    GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum] to String,
@@ -326,9 +414,10 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnumTypeTransformer {
 
   const GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnumTypeTransformer._();
 
-  String encode(GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum data) => data.value;
+  String encode(GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum.
+  /// Returns the instance of [GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -336,13 +425,16 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'put': return GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum.put;
         case r'call': return GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnum.call;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -350,40 +442,47 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnumTypeTransformer] instance.
-  static GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerVaultMarketOptionChainResponseRowsCallTypeEnumTypeTransformer? _instance;
 }
 
 
 
-class GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum._(this.value);
+enum GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum {
+  weekly._(r'weekly'),
+  monthly._(r'monthly'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const weekly = GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum._(r'weekly');
-  static const monthly = GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum._(r'monthly');
+  /// Returns the instance of [GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum? fromJson(dynamic value) => GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum].
-  static const values = <GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum>[
-    weekly,
-    monthly,
-  ];
-
-  static GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum fromJson(dynamic value) =>
-    GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum] to String,
@@ -393,9 +492,10 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnumTypeTransformer {
 
   const GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnumTypeTransformer._();
 
-  String encode(GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum data) => data.value;
+  String encode(GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum.
+  /// Returns the instance of [GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -403,13 +503,16 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'weekly': return GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum.weekly;
         case r'monthly': return GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnum.monthly;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -417,46 +520,50 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnumTypeTransformer] instance.
-  static GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerVaultMarketOptionChainResponseRowsCallCycleEnumTypeTransformer? _instance;
 }
 
 
 
-class GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum._(this.value);
+enum GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum {
+  expired._(r'expired'),
+  open._(r'open'),
+  delisted._(r'delisted'),
+  settled._(r'settled'),
+  frozen._(r'frozen'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const expired = GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum._(r'expired');
-  static const open = GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum._(r'open');
-  static const delisted = GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum._(r'delisted');
-  static const settled = GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum._(r'settled');
-  static const frozen = GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum._(r'frozen');
+  /// Returns the instance of [GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum? fromJson(dynamic value) => GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum].
-  static const values = <GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum>[
-    expired,
-    open,
-    delisted,
-    settled,
-    frozen,
-  ];
-
-  static GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum fromJson(dynamic value) =>
-    GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum] to String,
@@ -466,9 +573,10 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnumTypeTransformer {
 
   const GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnumTypeTransformer._();
 
-  String encode(GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum data) => data.value;
+  String encode(GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.
+  /// Returns the instance of [GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -476,16 +584,19 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'expired': return GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.expired;
         case r'open': return GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.open;
         case r'delisted': return GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.delisted;
         case r'settled': return GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.settled;
         case r'frozen': return GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnum.frozen;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -493,42 +604,48 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnumTypeTransformer] instance.
-  static GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerVaultMarketOptionChainResponseRowsCallStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum._(this.value);
+enum GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum {
+  key._(r'key'),
+  share._(r'share'),
+  index_._(r'index'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const key = GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum._(r'key');
-  static const share = GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum._(r'share');
-  static const index = GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum._(r'index');
+  /// Returns the instance of [GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum? fromJson(dynamic value) => GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum].
-  static const values = <GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum>[
-    key,
-    share,
-    index,
-  ];
-
-  static GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum fromJson(dynamic value) =>
-    GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum] to String,
@@ -538,9 +655,10 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnumTypeTransf
 
   const GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnumTypeTransformer._();
 
-  String encode(GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum data) => data.value;
+  String encode(GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum.
+  /// Returns the instance of [GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -548,14 +666,17 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnumTypeTransf
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'key': return GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum.key;
         case r'share': return GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum.share;
-        case r'index': return GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum.index;
+        case r'index': return GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnum.index_;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -563,8 +684,8 @@ class GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnumTypeTransf
     return null;
   }
 
-  /// Singleton [GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnumTypeTransformer] instance.
-  static GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerVaultMarketOptionChainResponseRowsCallUnderlyingKindEnumTypeTransformer? _instance;
 }
 
 

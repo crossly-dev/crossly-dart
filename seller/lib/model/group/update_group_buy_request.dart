@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -29,115 +29,163 @@ class UpdateGroupBuyRequest {
     this.shareImageUrl,
   });
 
-  String title;
+  String? title;
 
-  String description;
+  String? description;
 
   List<MinQtyPriceCents> tiers;
 
-  num goalQty;
+  num? goalQty;
 
-  num minQtyToProceed;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? minQtyToProceed;
 
-  num perBuyerMax;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? perBuyerMax;
 
-  UpdateGroupBuyRequestPaymentModeEnum paymentMode;
+  UpdateGroupBuyRequestPaymentModeEnum? paymentMode;
 
-  UpdateGroupBuyRequestGoalMissEnum goalMiss;
+  UpdateGroupBuyRequestGoalMissEnum? goalMiss;
 
-  num extendDays;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? extendDays;
 
-  UpdateGroupBuyRequestVisibilityEnum visibility;
+  UpdateGroupBuyRequestVisibilityEnum? visibility;
 
-  String visibilityTierId;
+  String? visibilityTierId;
 
-  GetGroupBuyResponseDataPlacement placement;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  GetGroupBuyResponseDataPlacement? placement;
 
-  String shareCopy;
+  String? shareCopy;
 
-  String shareImageUrl;
+  String? shareImageUrl;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateGroupBuyRequest &&
-     other.title == title &&
-     other.description == description &&
-     other.tiers == tiers &&
-     other.goalQty == goalQty &&
-     other.minQtyToProceed == minQtyToProceed &&
-     other.perBuyerMax == perBuyerMax &&
-     other.paymentMode == paymentMode &&
-     other.goalMiss == goalMiss &&
-     other.extendDays == extendDays &&
-     other.visibility == visibility &&
-     other.visibilityTierId == visibilityTierId &&
-     other.placement == placement &&
-     other.shareCopy == shareCopy &&
-     other.shareImageUrl == shareImageUrl;
+    other.title == title &&
+    other.description == description &&
+    _deepEquality.equals(other.tiers, tiers) &&
+    other.goalQty == goalQty &&
+    other.minQtyToProceed == minQtyToProceed &&
+    other.perBuyerMax == perBuyerMax &&
+    other.paymentMode == paymentMode &&
+    other.goalMiss == goalMiss &&
+    other.extendDays == extendDays &&
+    other.visibility == visibility &&
+    other.visibilityTierId == visibilityTierId &&
+    other.placement == placement &&
+    other.shareCopy == shareCopy &&
+    other.shareImageUrl == shareImageUrl;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (title == null ? 0 : title.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (tiers == null ? 0 : tiers.hashCode) +
-    (goalQty == null ? 0 : goalQty.hashCode) +
-    (minQtyToProceed == null ? 0 : minQtyToProceed.hashCode) +
-    (perBuyerMax == null ? 0 : perBuyerMax.hashCode) +
-    (paymentMode == null ? 0 : paymentMode.hashCode) +
-    (goalMiss == null ? 0 : goalMiss.hashCode) +
-    (extendDays == null ? 0 : extendDays.hashCode) +
-    (visibility == null ? 0 : visibility.hashCode) +
-    (visibilityTierId == null ? 0 : visibilityTierId.hashCode) +
-    (placement == null ? 0 : placement.hashCode) +
-    (shareCopy == null ? 0 : shareCopy.hashCode) +
-    (shareImageUrl == null ? 0 : shareImageUrl.hashCode);
+    // ignore: unnecessary_parenthesis
+    (title == null ? 0 : title!.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (tiers.hashCode) +
+    (goalQty == null ? 0 : goalQty!.hashCode) +
+    (minQtyToProceed == null ? 0 : minQtyToProceed!.hashCode) +
+    (perBuyerMax == null ? 0 : perBuyerMax!.hashCode) +
+    (paymentMode == null ? 0 : paymentMode!.hashCode) +
+    (goalMiss == null ? 0 : goalMiss!.hashCode) +
+    (extendDays == null ? 0 : extendDays!.hashCode) +
+    (visibility == null ? 0 : visibility!.hashCode) +
+    (visibilityTierId == null ? 0 : visibilityTierId!.hashCode) +
+    (placement == null ? 0 : placement!.hashCode) +
+    (shareCopy == null ? 0 : shareCopy!.hashCode) +
+    (shareImageUrl == null ? 0 : shareImageUrl!.hashCode);
 
   @override
   String toString() => 'UpdateGroupBuyRequest[title=$title, description=$description, tiers=$tiers, goalQty=$goalQty, minQtyToProceed=$minQtyToProceed, perBuyerMax=$perBuyerMax, paymentMode=$paymentMode, goalMiss=$goalMiss, extendDays=$extendDays, visibility=$visibility, visibilityTierId=$visibilityTierId, placement=$placement, shareCopy=$shareCopy, shareImageUrl=$shareImageUrl]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (title != null) {
-      json[r'title'] = title;
+    if (this.title != null) {
+      json[r'title'] = this.title;
+    } else {
+      json[r'title'] = null;
     }
-    if (description != null) {
-      json[r'description'] = description;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (tiers != null) {
-      json[r'tiers'] = tiers;
+      json[r'tiers'] = this.tiers;
+    if (this.goalQty != null) {
+      json[r'goalQty'] = this.goalQty;
+    } else {
+      json[r'goalQty'] = null;
     }
-    if (goalQty != null) {
-      json[r'goalQty'] = goalQty;
+    if (this.minQtyToProceed != null) {
+      json[r'minQtyToProceed'] = this.minQtyToProceed;
+    } else {
+      json[r'minQtyToProceed'] = null;
     }
-    if (minQtyToProceed != null) {
-      json[r'minQtyToProceed'] = minQtyToProceed;
+    if (this.perBuyerMax != null) {
+      json[r'perBuyerMax'] = this.perBuyerMax;
+    } else {
+      json[r'perBuyerMax'] = null;
     }
-    if (perBuyerMax != null) {
-      json[r'perBuyerMax'] = perBuyerMax;
+    if (this.paymentMode != null) {
+      json[r'paymentMode'] = this.paymentMode;
+    } else {
+      json[r'paymentMode'] = null;
     }
-    if (paymentMode != null) {
-      json[r'paymentMode'] = paymentMode;
+    if (this.goalMiss != null) {
+      json[r'goalMiss'] = this.goalMiss;
+    } else {
+      json[r'goalMiss'] = null;
     }
-    if (goalMiss != null) {
-      json[r'goalMiss'] = goalMiss;
+    if (this.extendDays != null) {
+      json[r'extendDays'] = this.extendDays;
+    } else {
+      json[r'extendDays'] = null;
     }
-    if (extendDays != null) {
-      json[r'extendDays'] = extendDays;
+    if (this.visibility != null) {
+      json[r'visibility'] = this.visibility;
+    } else {
+      json[r'visibility'] = null;
     }
-    if (visibility != null) {
-      json[r'visibility'] = visibility;
+    if (this.visibilityTierId != null) {
+      json[r'visibilityTierId'] = this.visibilityTierId;
+    } else {
+      json[r'visibilityTierId'] = null;
     }
-    if (visibilityTierId != null) {
-      json[r'visibilityTierId'] = visibilityTierId;
+    if (this.placement != null) {
+      json[r'placement'] = this.placement;
+    } else {
+      json[r'placement'] = null;
     }
-    if (placement != null) {
-      json[r'placement'] = placement;
+    if (this.shareCopy != null) {
+      json[r'shareCopy'] = this.shareCopy;
+    } else {
+      json[r'shareCopy'] = null;
     }
-    if (shareCopy != null) {
-      json[r'shareCopy'] = shareCopy;
-    }
-    if (shareImageUrl != null) {
-      json[r'shareImageUrl'] = shareImageUrl;
+    if (this.shareImageUrl != null) {
+      json[r'shareImageUrl'] = this.shareImageUrl;
+    } else {
+      json[r'shareImageUrl'] = null;
     }
     return json;
   }
@@ -145,27 +193,35 @@ class UpdateGroupBuyRequest {
   /// Returns a new [UpdateGroupBuyRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateGroupBuyRequest fromJson(dynamic value) {
+  static UpdateGroupBuyRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateGroupBuyRequest(
         title: mapValueOfType<String>(json, r'title'),
         description: mapValueOfType<String>(json, r'description'),
         tiers: MinQtyPriceCents.listFromJson(json[r'tiers']),
         goalQty: json[r'goalQty'] == null
-          ? null
-          : num.parse(json[r'goalQty'].toString()),
+            ? null
+            : num.parse('${json[r'goalQty']}'),
         minQtyToProceed: json[r'minQtyToProceed'] == null
-          ? null
-          : num.parse(json[r'minQtyToProceed'].toString()),
+            ? null
+            : num.parse('${json[r'minQtyToProceed']}'),
         perBuyerMax: json[r'perBuyerMax'] == null
-          ? null
-          : num.parse(json[r'perBuyerMax'].toString()),
+            ? null
+            : num.parse('${json[r'perBuyerMax']}'),
         paymentMode: UpdateGroupBuyRequestPaymentModeEnum.fromJson(json[r'paymentMode']),
         goalMiss: UpdateGroupBuyRequestGoalMissEnum.fromJson(json[r'goalMiss']),
         extendDays: json[r'extendDays'] == null
-          ? null
-          : num.parse(json[r'extendDays'].toString()),
+            ? null
+            : num.parse('${json[r'extendDays']}'),
         visibility: UpdateGroupBuyRequestVisibilityEnum.fromJson(json[r'visibility']),
         visibilityTierId: mapValueOfType<String>(json, r'visibilityTierId'),
         placement: GetGroupBuyResponseDataPlacement.fromJson(json[r'placement']),
@@ -176,68 +232,87 @@ class UpdateGroupBuyRequest {
     return null;
   }
 
-  static List<UpdateGroupBuyRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateGroupBuyRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateGroupBuyRequest>[];
+  static List<UpdateGroupBuyRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateGroupBuyRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateGroupBuyRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateGroupBuyRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateGroupBuyRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateGroupBuyRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateGroupBuyRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateGroupBuyRequest-objects as value to a dart map
-  static Map<String, List<UpdateGroupBuyRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateGroupBuyRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateGroupBuyRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateGroupBuyRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateGroupBuyRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class UpdateGroupBuyRequestPaymentModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateGroupBuyRequestPaymentModeEnum._(this.value);
+enum UpdateGroupBuyRequestPaymentModeEnum {
+  authorize._(r'authorize'),
+  payRefund._(r'pay_refund'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateGroupBuyRequestPaymentModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const authorize = UpdateGroupBuyRequestPaymentModeEnum._(r'authorize');
-  static const payRefund = UpdateGroupBuyRequestPaymentModeEnum._(r'pay_refund');
+  /// Returns the instance of [UpdateGroupBuyRequestPaymentModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateGroupBuyRequestPaymentModeEnum? fromJson(dynamic value) => UpdateGroupBuyRequestPaymentModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateGroupBuyRequestPaymentModeEnum].
-  static const values = <UpdateGroupBuyRequestPaymentModeEnum>[
-    authorize,
-    payRefund,
-  ];
-
-  static UpdateGroupBuyRequestPaymentModeEnum fromJson(dynamic value) =>
-    UpdateGroupBuyRequestPaymentModeEnumTypeTransformer().decode(value);
-
-  static List<UpdateGroupBuyRequestPaymentModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateGroupBuyRequestPaymentModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateGroupBuyRequestPaymentModeEnum>[];
+  /// Returns a [List] containing instances of [UpdateGroupBuyRequestPaymentModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateGroupBuyRequestPaymentModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateGroupBuyRequestPaymentModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateGroupBuyRequestPaymentModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateGroupBuyRequestPaymentModeEnum] to String,
@@ -247,9 +322,10 @@ class UpdateGroupBuyRequestPaymentModeEnumTypeTransformer {
 
   const UpdateGroupBuyRequestPaymentModeEnumTypeTransformer._();
 
-  String encode(UpdateGroupBuyRequestPaymentModeEnum data) => data.value;
+  String encode(UpdateGroupBuyRequestPaymentModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateGroupBuyRequestPaymentModeEnum.
+  /// Returns the instance of [UpdateGroupBuyRequestPaymentModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -257,13 +333,16 @@ class UpdateGroupBuyRequestPaymentModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateGroupBuyRequestPaymentModeEnum decode(dynamic data, {bool allowNull}) {
+  UpdateGroupBuyRequestPaymentModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateGroupBuyRequestPaymentModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'authorize': return UpdateGroupBuyRequestPaymentModeEnum.authorize;
         case r'pay_refund': return UpdateGroupBuyRequestPaymentModeEnum.payRefund;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -271,42 +350,48 @@ class UpdateGroupBuyRequestPaymentModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateGroupBuyRequestPaymentModeEnumTypeTransformer] instance.
-  static UpdateGroupBuyRequestPaymentModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateGroupBuyRequestPaymentModeEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateGroupBuyRequestGoalMissEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateGroupBuyRequestGoalMissEnum._(this.value);
+enum UpdateGroupBuyRequestGoalMissEnum {
+  cancel._(r'cancel'),
+  proceed._(r'proceed'),
+  extendOnce._(r'extend_once'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateGroupBuyRequestGoalMissEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cancel = UpdateGroupBuyRequestGoalMissEnum._(r'cancel');
-  static const proceed = UpdateGroupBuyRequestGoalMissEnum._(r'proceed');
-  static const extendOnce = UpdateGroupBuyRequestGoalMissEnum._(r'extend_once');
+  /// Returns the instance of [UpdateGroupBuyRequestGoalMissEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateGroupBuyRequestGoalMissEnum? fromJson(dynamic value) => UpdateGroupBuyRequestGoalMissEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateGroupBuyRequestGoalMissEnum].
-  static const values = <UpdateGroupBuyRequestGoalMissEnum>[
-    cancel,
-    proceed,
-    extendOnce,
-  ];
-
-  static UpdateGroupBuyRequestGoalMissEnum fromJson(dynamic value) =>
-    UpdateGroupBuyRequestGoalMissEnumTypeTransformer().decode(value);
-
-  static List<UpdateGroupBuyRequestGoalMissEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateGroupBuyRequestGoalMissEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateGroupBuyRequestGoalMissEnum>[];
+  /// Returns a [List] containing instances of [UpdateGroupBuyRequestGoalMissEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateGroupBuyRequestGoalMissEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateGroupBuyRequestGoalMissEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateGroupBuyRequestGoalMissEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateGroupBuyRequestGoalMissEnum] to String,
@@ -316,9 +401,10 @@ class UpdateGroupBuyRequestGoalMissEnumTypeTransformer {
 
   const UpdateGroupBuyRequestGoalMissEnumTypeTransformer._();
 
-  String encode(UpdateGroupBuyRequestGoalMissEnum data) => data.value;
+  String encode(UpdateGroupBuyRequestGoalMissEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateGroupBuyRequestGoalMissEnum.
+  /// Returns the instance of [UpdateGroupBuyRequestGoalMissEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -326,14 +412,17 @@ class UpdateGroupBuyRequestGoalMissEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateGroupBuyRequestGoalMissEnum decode(dynamic data, {bool allowNull}) {
+  UpdateGroupBuyRequestGoalMissEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateGroupBuyRequestGoalMissEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cancel': return UpdateGroupBuyRequestGoalMissEnum.cancel;
         case r'proceed': return UpdateGroupBuyRequestGoalMissEnum.proceed;
         case r'extend_once': return UpdateGroupBuyRequestGoalMissEnum.extendOnce;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -341,44 +430,49 @@ class UpdateGroupBuyRequestGoalMissEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateGroupBuyRequestGoalMissEnumTypeTransformer] instance.
-  static UpdateGroupBuyRequestGoalMissEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateGroupBuyRequestGoalMissEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateGroupBuyRequestVisibilityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateGroupBuyRequestVisibilityEnum._(this.value);
+enum UpdateGroupBuyRequestVisibilityEnum {
+  link._(r'link'),
+  public._(r'public'),
+  loyaltyTier._(r'loyalty_tier'),
+  followers._(r'followers'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateGroupBuyRequestVisibilityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const link = UpdateGroupBuyRequestVisibilityEnum._(r'link');
-  static const public = UpdateGroupBuyRequestVisibilityEnum._(r'public');
-  static const followers = UpdateGroupBuyRequestVisibilityEnum._(r'followers');
-  static const loyaltyTier = UpdateGroupBuyRequestVisibilityEnum._(r'loyalty_tier');
+  /// Returns the instance of [UpdateGroupBuyRequestVisibilityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateGroupBuyRequestVisibilityEnum? fromJson(dynamic value) => UpdateGroupBuyRequestVisibilityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateGroupBuyRequestVisibilityEnum].
-  static const values = <UpdateGroupBuyRequestVisibilityEnum>[
-    link,
-    public,
-    followers,
-    loyaltyTier,
-  ];
-
-  static UpdateGroupBuyRequestVisibilityEnum fromJson(dynamic value) =>
-    UpdateGroupBuyRequestVisibilityEnumTypeTransformer().decode(value);
-
-  static List<UpdateGroupBuyRequestVisibilityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateGroupBuyRequestVisibilityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateGroupBuyRequestVisibilityEnum>[];
+  /// Returns a [List] containing instances of [UpdateGroupBuyRequestVisibilityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateGroupBuyRequestVisibilityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateGroupBuyRequestVisibilityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateGroupBuyRequestVisibilityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateGroupBuyRequestVisibilityEnum] to String,
@@ -388,9 +482,10 @@ class UpdateGroupBuyRequestVisibilityEnumTypeTransformer {
 
   const UpdateGroupBuyRequestVisibilityEnumTypeTransformer._();
 
-  String encode(UpdateGroupBuyRequestVisibilityEnum data) => data.value;
+  String encode(UpdateGroupBuyRequestVisibilityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateGroupBuyRequestVisibilityEnum.
+  /// Returns the instance of [UpdateGroupBuyRequestVisibilityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -398,15 +493,18 @@ class UpdateGroupBuyRequestVisibilityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateGroupBuyRequestVisibilityEnum decode(dynamic data, {bool allowNull}) {
+  UpdateGroupBuyRequestVisibilityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateGroupBuyRequestVisibilityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'link': return UpdateGroupBuyRequestVisibilityEnum.link;
         case r'public': return UpdateGroupBuyRequestVisibilityEnum.public;
-        case r'followers': return UpdateGroupBuyRequestVisibilityEnum.followers;
         case r'loyalty_tier': return UpdateGroupBuyRequestVisibilityEnum.loyaltyTier;
+        case r'followers': return UpdateGroupBuyRequestVisibilityEnum.followers;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -414,8 +512,8 @@ class UpdateGroupBuyRequestVisibilityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateGroupBuyRequestVisibilityEnumTypeTransformer] instance.
-  static UpdateGroupBuyRequestVisibilityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateGroupBuyRequestVisibilityEnumTypeTransformer? _instance;
 }
 
 

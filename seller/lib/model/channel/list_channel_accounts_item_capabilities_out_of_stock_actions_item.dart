@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,36 +11,42 @@
 part of openapi.api;
 
 
-class ListChannelAccountsItemCapabilitiesOutOfStockActionsItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListChannelAccountsItemCapabilitiesOutOfStockActionsItem._(this.value);
+enum ListChannelAccountsItemCapabilitiesOutOfStockActionsItem {
+  delete._(r'delete'),
+  endOption._(r'end'),
+  zero._(r'zero'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListChannelAccountsItemCapabilitiesOutOfStockActionsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const delete = ListChannelAccountsItemCapabilitiesOutOfStockActionsItem._(r'delete');
-  static const endOption = ListChannelAccountsItemCapabilitiesOutOfStockActionsItem._(r'end');
-  static const zero = ListChannelAccountsItemCapabilitiesOutOfStockActionsItem._(r'zero');
+  /// Returns the instance of [ListChannelAccountsItemCapabilitiesOutOfStockActionsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListChannelAccountsItemCapabilitiesOutOfStockActionsItem? fromJson(dynamic value) => ListChannelAccountsItemCapabilitiesOutOfStockActionsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListChannelAccountsItemCapabilitiesOutOfStockActionsItem].
-  static const values = <ListChannelAccountsItemCapabilitiesOutOfStockActionsItem>[
-    delete,
-    endOption,
-    zero,
-  ];
-
-  static ListChannelAccountsItemCapabilitiesOutOfStockActionsItem fromJson(dynamic value) =>
-    ListChannelAccountsItemCapabilitiesOutOfStockActionsItemTypeTransformer().decode(value);
-
-  static List<ListChannelAccountsItemCapabilitiesOutOfStockActionsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListChannelAccountsItemCapabilitiesOutOfStockActionsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListChannelAccountsItemCapabilitiesOutOfStockActionsItem>[];
+  /// Returns a [List] containing instances of [ListChannelAccountsItemCapabilitiesOutOfStockActionsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListChannelAccountsItemCapabilitiesOutOfStockActionsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListChannelAccountsItemCapabilitiesOutOfStockActionsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListChannelAccountsItemCapabilitiesOutOfStockActionsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListChannelAccountsItemCapabilitiesOutOfStockActionsItem] to String,
@@ -50,9 +56,11 @@ class ListChannelAccountsItemCapabilitiesOutOfStockActionsItemTypeTransformer {
 
   const ListChannelAccountsItemCapabilitiesOutOfStockActionsItemTypeTransformer._();
 
-  String encode(ListChannelAccountsItemCapabilitiesOutOfStockActionsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListChannelAccountsItemCapabilitiesOutOfStockActionsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListChannelAccountsItemCapabilitiesOutOfStockActionsItem.
+  /// Returns the instance of [ListChannelAccountsItemCapabilitiesOutOfStockActionsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -60,14 +68,17 @@ class ListChannelAccountsItemCapabilitiesOutOfStockActionsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListChannelAccountsItemCapabilitiesOutOfStockActionsItem decode(dynamic data, {bool allowNull}) {
+  ListChannelAccountsItemCapabilitiesOutOfStockActionsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListChannelAccountsItemCapabilitiesOutOfStockActionsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'delete': return ListChannelAccountsItemCapabilitiesOutOfStockActionsItem.delete;
         case r'end': return ListChannelAccountsItemCapabilitiesOutOfStockActionsItem.endOption;
         case r'zero': return ListChannelAccountsItemCapabilitiesOutOfStockActionsItem.zero;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -75,7 +86,7 @@ class ListChannelAccountsItemCapabilitiesOutOfStockActionsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListChannelAccountsItemCapabilitiesOutOfStockActionsItemTypeTransformer] instance.
-  static ListChannelAccountsItemCapabilitiesOutOfStockActionsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListChannelAccountsItemCapabilitiesOutOfStockActionsItemTypeTransformer? _instance;
 }
 

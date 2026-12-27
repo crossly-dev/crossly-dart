@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateCosmDesignerTermRequestSplits {
   /// Returns a new [CreateCosmDesignerTermRequestSplits] instance.
   CreateCosmDesignerTermRequestSplits({
-    @required this.recipientSubjectId,
-    @required this.shareBps,
+    required this.recipientSubjectId,
+    required this.shareBps,
     this.memo,
   });
 
@@ -22,30 +22,32 @@ class CreateCosmDesignerTermRequestSplits {
 
   num shareBps;
 
-  String memo;
+  String? memo;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCosmDesignerTermRequestSplits &&
-     other.recipientSubjectId == recipientSubjectId &&
-     other.shareBps == shareBps &&
-     other.memo == memo;
+    other.recipientSubjectId == recipientSubjectId &&
+    other.shareBps == shareBps &&
+    other.memo == memo;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (recipientSubjectId == null ? 0 : recipientSubjectId.hashCode) +
-    (shareBps == null ? 0 : shareBps.hashCode) +
-    (memo == null ? 0 : memo.hashCode);
+    // ignore: unnecessary_parenthesis
+    (recipientSubjectId.hashCode) +
+    (shareBps.hashCode) +
+    (memo == null ? 0 : memo!.hashCode);
 
   @override
   String toString() => 'CreateCosmDesignerTermRequestSplits[recipientSubjectId=$recipientSubjectId, shareBps=$shareBps, memo=$memo]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'recipientSubjectId'] = recipientSubjectId;
-      json[r'shareBps'] = shareBps;
-    if (memo != null) {
-      json[r'memo'] = memo;
+      json[r'recipientSubjectId'] = this.recipientSubjectId;
+      json[r'shareBps'] = this.shareBps;
+    if (this.memo != null) {
+      json[r'memo'] = this.memo;
+    } else {
+      json[r'memo'] = null;
     }
     return json;
   }
@@ -53,50 +55,74 @@ class CreateCosmDesignerTermRequestSplits {
   /// Returns a new [CreateCosmDesignerTermRequestSplits] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateCosmDesignerTermRequestSplits fromJson(dynamic value) {
+  static CreateCosmDesignerTermRequestSplits? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'recipientSubjectId'), 'Required key "CreateCosmDesignerTermRequestSplits[recipientSubjectId]" is missing from JSON.');
+        assert(json[r'recipientSubjectId'] != null, 'Required key "CreateCosmDesignerTermRequestSplits[recipientSubjectId]" has a null value in JSON.');
+        assert(json.containsKey(r'shareBps'), 'Required key "CreateCosmDesignerTermRequestSplits[shareBps]" is missing from JSON.');
+        assert(json[r'shareBps'] != null, 'Required key "CreateCosmDesignerTermRequestSplits[shareBps]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateCosmDesignerTermRequestSplits(
-        recipientSubjectId: mapValueOfType<String>(json, r'recipientSubjectId'),
-        shareBps: json[r'shareBps'] == null
-          ? null
-          : num.parse(json[r'shareBps'].toString()),
+        recipientSubjectId: mapValueOfType<String>(json, r'recipientSubjectId')!,
+        shareBps: num.parse('${json[r'shareBps']}'),
         memo: mapValueOfType<String>(json, r'memo'),
       );
     }
     return null;
   }
 
-  static List<CreateCosmDesignerTermRequestSplits> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCosmDesignerTermRequestSplits.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCosmDesignerTermRequestSplits>[];
+  static List<CreateCosmDesignerTermRequestSplits> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCosmDesignerTermRequestSplits>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCosmDesignerTermRequestSplits.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateCosmDesignerTermRequestSplits> mapFromJson(dynamic json) {
     final map = <String, CreateCosmDesignerTermRequestSplits>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateCosmDesignerTermRequestSplits.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateCosmDesignerTermRequestSplits.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateCosmDesignerTermRequestSplits-objects as value to a dart map
-  static Map<String, List<CreateCosmDesignerTermRequestSplits>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateCosmDesignerTermRequestSplits>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateCosmDesignerTermRequestSplits>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateCosmDesignerTermRequestSplits.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateCosmDesignerTermRequestSplits.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'recipientSubjectId',
+    'shareBps',
+  };
 }
 

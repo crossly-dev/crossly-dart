@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,33 +13,35 @@ part of openapi.api;
 class CreateVaultMarketShareSeryBuyoutRequest {
   /// Returns a new [CreateVaultMarketShareSeryBuyoutRequest] instance.
   CreateVaultMarketShareSeryBuyoutRequest({
-    @required this.offerCents,
+    required this.offerCents,
     this.requestId,
   });
 
   num offerCents;
 
-  Object requestId;
+  Object? requestId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketShareSeryBuyoutRequest &&
-     other.offerCents == offerCents &&
-     other.requestId == requestId;
+    other.offerCents == offerCents &&
+    other.requestId == requestId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (offerCents == null ? 0 : offerCents.hashCode) +
-    (requestId == null ? 0 : requestId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (offerCents.hashCode) +
+    (requestId == null ? 0 : requestId!.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketShareSeryBuyoutRequest[offerCents=$offerCents, requestId=$requestId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'offerCents'] = offerCents;
-    if (requestId != null) {
-      json[r'requestId'] = requestId;
+      json[r'offerCents'] = this.offerCents;
+    if (this.requestId != null) {
+      json[r'requestId'] = this.requestId;
+    } else {
+      json[r'requestId'] = null;
     }
     return json;
   }
@@ -47,49 +49,70 @@ class CreateVaultMarketShareSeryBuyoutRequest {
   /// Returns a new [CreateVaultMarketShareSeryBuyoutRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketShareSeryBuyoutRequest fromJson(dynamic value) {
+  static CreateVaultMarketShareSeryBuyoutRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'offerCents'), 'Required key "CreateVaultMarketShareSeryBuyoutRequest[offerCents]" is missing from JSON.');
+        assert(json[r'offerCents'] != null, 'Required key "CreateVaultMarketShareSeryBuyoutRequest[offerCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketShareSeryBuyoutRequest(
-        offerCents: json[r'offerCents'] == null
-          ? null
-          : num.parse(json[r'offerCents'].toString()),
+        offerCents: num.parse('${json[r'offerCents']}'),
         requestId: mapValueOfType<Object>(json, r'requestId'),
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketShareSeryBuyoutRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketShareSeryBuyoutRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketShareSeryBuyoutRequest>[];
+  static List<CreateVaultMarketShareSeryBuyoutRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketShareSeryBuyoutRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketShareSeryBuyoutRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketShareSeryBuyoutRequest> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketShareSeryBuyoutRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketShareSeryBuyoutRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketShareSeryBuyoutRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketShareSeryBuyoutRequest-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketShareSeryBuyoutRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketShareSeryBuyoutRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketShareSeryBuyoutRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketShareSeryBuyoutRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketShareSeryBuyoutRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'offerCents',
+  };
 }
 

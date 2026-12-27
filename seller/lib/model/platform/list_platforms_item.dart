@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class ListPlatformsItem {
   /// Returns a new [ListPlatformsItem] instance.
   ListPlatformsItem({
-    @required this.id,
-    @required this.name,
-    @required this.track,
-    @required this.availability,
-    @required this.action,
+    required this.id,
+    required this.name,
+    required this.track,
+    required this.availability,
+    required this.action,
     this.chips = const [],
-    @required this.multiAccount,
+    required this.multiAccount,
     this.ownApp,
-    @required this.connectFlow,
+    required this.connectFlow,
   });
 
   String id;
@@ -38,137 +38,190 @@ class ListPlatformsItem {
 
   bool multiAccount;
 
-  String ownApp;
+  String? ownApp;
 
   ListPlatformsItemConnectFlowEnum connectFlow;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListPlatformsItem &&
-     other.id == id &&
-     other.name == name &&
-     other.track == track &&
-     other.availability == availability &&
-     other.action == action &&
-     other.chips == chips &&
-     other.multiAccount == multiAccount &&
-     other.ownApp == ownApp &&
-     other.connectFlow == connectFlow;
+    other.id == id &&
+    other.name == name &&
+    other.track == track &&
+    other.availability == availability &&
+    other.action == action &&
+    _deepEquality.equals(other.chips, chips) &&
+    other.multiAccount == multiAccount &&
+    other.ownApp == ownApp &&
+    other.connectFlow == connectFlow;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (track == null ? 0 : track.hashCode) +
-    (availability == null ? 0 : availability.hashCode) +
-    (action == null ? 0 : action.hashCode) +
-    (chips == null ? 0 : chips.hashCode) +
-    (multiAccount == null ? 0 : multiAccount.hashCode) +
-    (ownApp == null ? 0 : ownApp.hashCode) +
-    (connectFlow == null ? 0 : connectFlow.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (name.hashCode) +
+    (track.hashCode) +
+    (availability.hashCode) +
+    (action.hashCode) +
+    (chips.hashCode) +
+    (multiAccount.hashCode) +
+    (ownApp == null ? 0 : ownApp!.hashCode) +
+    (connectFlow.hashCode);
 
   @override
   String toString() => 'ListPlatformsItem[id=$id, name=$name, track=$track, availability=$availability, action=$action, chips=$chips, multiAccount=$multiAccount, ownApp=$ownApp, connectFlow=$connectFlow]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'name'] = name;
-      json[r'track'] = track;
-      json[r'availability'] = availability;
-      json[r'action'] = action;
-      json[r'chips'] = chips;
-      json[r'multiAccount'] = multiAccount;
-    if (ownApp != null) {
-      json[r'ownApp'] = ownApp;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+      json[r'track'] = this.track;
+      json[r'availability'] = this.availability;
+      json[r'action'] = this.action;
+      json[r'chips'] = this.chips;
+      json[r'multiAccount'] = this.multiAccount;
+    if (this.ownApp != null) {
+      json[r'ownApp'] = this.ownApp;
+    } else {
+      json[r'ownApp'] = null;
     }
-      json[r'connectFlow'] = connectFlow;
+      json[r'connectFlow'] = this.connectFlow;
     return json;
   }
 
   /// Returns a new [ListPlatformsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListPlatformsItem fromJson(dynamic value) {
+  static ListPlatformsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListPlatformsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListPlatformsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListPlatformsItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListPlatformsItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'track'), 'Required key "ListPlatformsItem[track]" is missing from JSON.');
+        assert(json[r'track'] != null, 'Required key "ListPlatformsItem[track]" has a null value in JSON.');
+        assert(json.containsKey(r'availability'), 'Required key "ListPlatformsItem[availability]" is missing from JSON.');
+        assert(json[r'availability'] != null, 'Required key "ListPlatformsItem[availability]" has a null value in JSON.');
+        assert(json.containsKey(r'action'), 'Required key "ListPlatformsItem[action]" is missing from JSON.');
+        assert(json[r'action'] != null, 'Required key "ListPlatformsItem[action]" has a null value in JSON.');
+        assert(json.containsKey(r'chips'), 'Required key "ListPlatformsItem[chips]" is missing from JSON.');
+        assert(json[r'chips'] != null, 'Required key "ListPlatformsItem[chips]" has a null value in JSON.');
+        assert(json.containsKey(r'multiAccount'), 'Required key "ListPlatformsItem[multiAccount]" is missing from JSON.');
+        assert(json[r'multiAccount'] != null, 'Required key "ListPlatformsItem[multiAccount]" has a null value in JSON.');
+        assert(json.containsKey(r'connectFlow'), 'Required key "ListPlatformsItem[connectFlow]" is missing from JSON.');
+        assert(json[r'connectFlow'] != null, 'Required key "ListPlatformsItem[connectFlow]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListPlatformsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
-        track: ListPlatformsItemTrackEnum.fromJson(json[r'track']),
-        availability: ListPlatformsItemAvailabilityEnum.fromJson(json[r'availability']),
-        action: mapValueOfType<String>(json, r'action'),
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        track: ListPlatformsItemTrackEnum.fromJson(json[r'track'])!,
+        availability: ListPlatformsItemAvailabilityEnum.fromJson(json[r'availability'])!,
+        action: mapValueOfType<String>(json, r'action')!,
         chips: ListPlatformsItemChips.listFromJson(json[r'chips']),
-        multiAccount: mapValueOfType<bool>(json, r'multiAccount'),
+        multiAccount: mapValueOfType<bool>(json, r'multiAccount')!,
         ownApp: mapValueOfType<String>(json, r'ownApp'),
-        connectFlow: ListPlatformsItemConnectFlowEnum.fromJson(json[r'connectFlow']),
+        connectFlow: ListPlatformsItemConnectFlowEnum.fromJson(json[r'connectFlow'])!,
       );
     }
     return null;
   }
 
-  static List<ListPlatformsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListPlatformsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListPlatformsItem>[];
+  static List<ListPlatformsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListPlatformsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListPlatformsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListPlatformsItem> mapFromJson(dynamic json) {
     final map = <String, ListPlatformsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListPlatformsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListPlatformsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListPlatformsItem-objects as value to a dart map
-  static Map<String, List<ListPlatformsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListPlatformsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListPlatformsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListPlatformsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListPlatformsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'name',
+    'track',
+    'availability',
+    'action',
+    'chips',
+    'multiAccount',
+    'connectFlow',
+  };
 }
 
 
-class ListPlatformsItemTrackEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListPlatformsItemTrackEnum._(this.value);
+enum ListPlatformsItemTrackEnum {
+  cookie._(r'cookie'),
+  api._(r'api'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListPlatformsItemTrackEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const api = ListPlatformsItemTrackEnum._(r'api');
-  static const cookie = ListPlatformsItemTrackEnum._(r'cookie');
+  /// Returns the instance of [ListPlatformsItemTrackEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListPlatformsItemTrackEnum? fromJson(dynamic value) => ListPlatformsItemTrackEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListPlatformsItemTrackEnum].
-  static const values = <ListPlatformsItemTrackEnum>[
-    api,
-    cookie,
-  ];
-
-  static ListPlatformsItemTrackEnum fromJson(dynamic value) =>
-    ListPlatformsItemTrackEnumTypeTransformer().decode(value);
-
-  static List<ListPlatformsItemTrackEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListPlatformsItemTrackEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListPlatformsItemTrackEnum>[];
+  /// Returns a [List] containing instances of [ListPlatformsItemTrackEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListPlatformsItemTrackEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListPlatformsItemTrackEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListPlatformsItemTrackEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListPlatformsItemTrackEnum] to String,
@@ -178,9 +231,10 @@ class ListPlatformsItemTrackEnumTypeTransformer {
 
   const ListPlatformsItemTrackEnumTypeTransformer._();
 
-  String encode(ListPlatformsItemTrackEnum data) => data.value;
+  String encode(ListPlatformsItemTrackEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListPlatformsItemTrackEnum.
+  /// Returns the instance of [ListPlatformsItemTrackEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -188,13 +242,16 @@ class ListPlatformsItemTrackEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListPlatformsItemTrackEnum decode(dynamic data, {bool allowNull}) {
+  ListPlatformsItemTrackEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListPlatformsItemTrackEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'api': return ListPlatformsItemTrackEnum.api;
+      switch (data) {
         case r'cookie': return ListPlatformsItemTrackEnum.cookie;
+        case r'api': return ListPlatformsItemTrackEnum.api;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -202,42 +259,48 @@ class ListPlatformsItemTrackEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListPlatformsItemTrackEnumTypeTransformer] instance.
-  static ListPlatformsItemTrackEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListPlatformsItemTrackEnumTypeTransformer? _instance;
 }
 
 
 
-class ListPlatformsItemAvailabilityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListPlatformsItemAvailabilityEnum._(this.value);
+enum ListPlatformsItemAvailabilityEnum {
+  connect._(r'connect'),
+  ownApp._(r'own_app'),
+  comingSoon._(r'coming_soon'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListPlatformsItemAvailabilityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const connect = ListPlatformsItemAvailabilityEnum._(r'connect');
-  static const ownApp = ListPlatformsItemAvailabilityEnum._(r'own_app');
-  static const comingSoon = ListPlatformsItemAvailabilityEnum._(r'coming_soon');
+  /// Returns the instance of [ListPlatformsItemAvailabilityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListPlatformsItemAvailabilityEnum? fromJson(dynamic value) => ListPlatformsItemAvailabilityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListPlatformsItemAvailabilityEnum].
-  static const values = <ListPlatformsItemAvailabilityEnum>[
-    connect,
-    ownApp,
-    comingSoon,
-  ];
-
-  static ListPlatformsItemAvailabilityEnum fromJson(dynamic value) =>
-    ListPlatformsItemAvailabilityEnumTypeTransformer().decode(value);
-
-  static List<ListPlatformsItemAvailabilityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListPlatformsItemAvailabilityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListPlatformsItemAvailabilityEnum>[];
+  /// Returns a [List] containing instances of [ListPlatformsItemAvailabilityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListPlatformsItemAvailabilityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListPlatformsItemAvailabilityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListPlatformsItemAvailabilityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListPlatformsItemAvailabilityEnum] to String,
@@ -247,9 +310,10 @@ class ListPlatformsItemAvailabilityEnumTypeTransformer {
 
   const ListPlatformsItemAvailabilityEnumTypeTransformer._();
 
-  String encode(ListPlatformsItemAvailabilityEnum data) => data.value;
+  String encode(ListPlatformsItemAvailabilityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListPlatformsItemAvailabilityEnum.
+  /// Returns the instance of [ListPlatformsItemAvailabilityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -257,14 +321,17 @@ class ListPlatformsItemAvailabilityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListPlatformsItemAvailabilityEnum decode(dynamic data, {bool allowNull}) {
+  ListPlatformsItemAvailabilityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListPlatformsItemAvailabilityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'connect': return ListPlatformsItemAvailabilityEnum.connect;
         case r'own_app': return ListPlatformsItemAvailabilityEnum.ownApp;
         case r'coming_soon': return ListPlatformsItemAvailabilityEnum.comingSoon;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -272,44 +339,49 @@ class ListPlatformsItemAvailabilityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListPlatformsItemAvailabilityEnumTypeTransformer] instance.
-  static ListPlatformsItemAvailabilityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListPlatformsItemAvailabilityEnumTypeTransformer? _instance;
 }
 
 
 
-class ListPlatformsItemConnectFlowEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListPlatformsItemConnectFlowEnum._(this.value);
+enum ListPlatformsItemConnectFlowEnum {
+  cookie._(r'cookie'),
+  oauth._(r'oauth'),
+  credentials._(r'credentials'),
+  dialog._(r'dialog'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListPlatformsItemConnectFlowEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cookie = ListPlatformsItemConnectFlowEnum._(r'cookie');
-  static const oauth = ListPlatformsItemConnectFlowEnum._(r'oauth');
-  static const credentials = ListPlatformsItemConnectFlowEnum._(r'credentials');
-  static const dialog = ListPlatformsItemConnectFlowEnum._(r'dialog');
+  /// Returns the instance of [ListPlatformsItemConnectFlowEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListPlatformsItemConnectFlowEnum? fromJson(dynamic value) => ListPlatformsItemConnectFlowEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListPlatformsItemConnectFlowEnum].
-  static const values = <ListPlatformsItemConnectFlowEnum>[
-    cookie,
-    oauth,
-    credentials,
-    dialog,
-  ];
-
-  static ListPlatformsItemConnectFlowEnum fromJson(dynamic value) =>
-    ListPlatformsItemConnectFlowEnumTypeTransformer().decode(value);
-
-  static List<ListPlatformsItemConnectFlowEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListPlatformsItemConnectFlowEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListPlatformsItemConnectFlowEnum>[];
+  /// Returns a [List] containing instances of [ListPlatformsItemConnectFlowEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListPlatformsItemConnectFlowEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListPlatformsItemConnectFlowEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListPlatformsItemConnectFlowEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListPlatformsItemConnectFlowEnum] to String,
@@ -319,9 +391,10 @@ class ListPlatformsItemConnectFlowEnumTypeTransformer {
 
   const ListPlatformsItemConnectFlowEnumTypeTransformer._();
 
-  String encode(ListPlatformsItemConnectFlowEnum data) => data.value;
+  String encode(ListPlatformsItemConnectFlowEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListPlatformsItemConnectFlowEnum.
+  /// Returns the instance of [ListPlatformsItemConnectFlowEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -329,15 +402,18 @@ class ListPlatformsItemConnectFlowEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListPlatformsItemConnectFlowEnum decode(dynamic data, {bool allowNull}) {
+  ListPlatformsItemConnectFlowEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListPlatformsItemConnectFlowEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cookie': return ListPlatformsItemConnectFlowEnum.cookie;
         case r'oauth': return ListPlatformsItemConnectFlowEnum.oauth;
         case r'credentials': return ListPlatformsItemConnectFlowEnum.credentials;
         case r'dialog': return ListPlatformsItemConnectFlowEnum.dialog;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -345,8 +421,8 @@ class ListPlatformsItemConnectFlowEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListPlatformsItemConnectFlowEnumTypeTransformer] instance.
-  static ListPlatformsItemConnectFlowEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListPlatformsItemConnectFlowEnumTypeTransformer? _instance;
 }
 
 

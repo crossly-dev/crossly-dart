@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class CreateCbxEarnTierResponse {
   /// Returns a new [CreateCbxEarnTierResponse] instance.
   CreateCbxEarnTierResponse({
-    @required this.data,
+    required this.data,
   });
 
   CreateCbxEarnTierResponseData data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCbxEarnTierResponse &&
-     other.data == data;
+    other.data == data;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (data == null ? 0 : data.hashCode);
+    // ignore: unnecessary_parenthesis
+    (data.hashCode);
 
   @override
   String toString() => 'CreateCbxEarnTierResponse[data=$data]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'data'] = data;
+      json[r'data'] = this.data;
     return json;
   }
 
   /// Returns a new [CreateCbxEarnTierResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateCbxEarnTierResponse fromJson(dynamic value) {
+  static CreateCbxEarnTierResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'data'), 'Required key "CreateCbxEarnTierResponse[data]" is missing from JSON.');
+        assert(json[r'data'] != null, 'Required key "CreateCbxEarnTierResponse[data]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateCbxEarnTierResponse(
-        data: CreateCbxEarnTierResponseData.fromJson(json[r'data']),
+        data: CreateCbxEarnTierResponseData.fromJson(json[r'data'])!,
       );
     }
     return null;
   }
 
-  static List<CreateCbxEarnTierResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCbxEarnTierResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCbxEarnTierResponse>[];
+  static List<CreateCbxEarnTierResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCbxEarnTierResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCbxEarnTierResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateCbxEarnTierResponse> mapFromJson(dynamic json) {
     final map = <String, CreateCbxEarnTierResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateCbxEarnTierResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateCbxEarnTierResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateCbxEarnTierResponse-objects as value to a dart map
-  static Map<String, List<CreateCbxEarnTierResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateCbxEarnTierResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateCbxEarnTierResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateCbxEarnTierResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateCbxEarnTierResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'data',
+  };
 }
 

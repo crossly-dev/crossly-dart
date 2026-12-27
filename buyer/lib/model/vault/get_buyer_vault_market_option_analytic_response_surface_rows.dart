@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows {
   /// Returns a new [GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows] instance.
   GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows({
-    @required this.day,
-    @required this.years,
+    required this.day,
+    required this.years,
     this.atmIv,
     this.ivs = const [],
   });
@@ -23,91 +23,120 @@ class GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows {
 
   num years;
 
-  num atmIv;
+  num? atmIv;
 
-  List<num> ivs;
+  List<num?> ivs;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows &&
-     other.day == day &&
-     other.years == years &&
-     other.atmIv == atmIv &&
-     other.ivs == ivs;
+    other.day == day &&
+    other.years == years &&
+    other.atmIv == atmIv &&
+    _deepEquality.equals(other.ivs, ivs);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (day == null ? 0 : day.hashCode) +
-    (years == null ? 0 : years.hashCode) +
-    (atmIv == null ? 0 : atmIv.hashCode) +
-    (ivs == null ? 0 : ivs.hashCode);
+    // ignore: unnecessary_parenthesis
+    (day.hashCode) +
+    (years.hashCode) +
+    (atmIv == null ? 0 : atmIv!.hashCode) +
+    (ivs.hashCode);
 
   @override
   String toString() => 'GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows[day=$day, years=$years, atmIv=$atmIv, ivs=$ivs]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'day'] = day;
-      json[r'years'] = years;
-    if (atmIv != null) {
-      json[r'atmIv'] = atmIv;
+      json[r'day'] = this.day;
+      json[r'years'] = this.years;
+    if (this.atmIv != null) {
+      json[r'atmIv'] = this.atmIv;
+    } else {
+      json[r'atmIv'] = null;
     }
-      json[r'ivs'] = ivs;
+      json[r'ivs'] = this.ivs;
     return json;
   }
 
   /// Returns a new [GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows fromJson(dynamic value) {
+  static GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'day'), 'Required key "GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows[day]" is missing from JSON.');
+        assert(json[r'day'] != null, 'Required key "GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows[day]" has a null value in JSON.');
+        assert(json.containsKey(r'years'), 'Required key "GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows[years]" is missing from JSON.');
+        assert(json[r'years'] != null, 'Required key "GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows[years]" has a null value in JSON.');
+        assert(json.containsKey(r'ivs'), 'Required key "GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows[ivs]" is missing from JSON.');
+        assert(json[r'ivs'] != null, 'Required key "GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows[ivs]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows(
-        day: mapValueOfType<String>(json, r'day'),
-        years: json[r'years'] == null
-          ? null
-          : num.parse(json[r'years'].toString()),
+        day: mapValueOfType<String>(json, r'day')!,
+        years: num.parse('${json[r'years']}'),
         atmIv: json[r'atmIv'] == null
-          ? null
-          : num.parse(json[r'atmIv'].toString()),
-        ivs: json[r'ivs'] is List
-          ? (json[r'ivs'] as List).cast<num>()
-          : null,
+            ? null
+            : num.parse('${json[r'atmIv']}'),
+        ivs: json[r'ivs'] is Iterable
+            ? (json[r'ivs'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows>[];
+  static List<GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows> mapFromJson(dynamic json) {
     final map = <String, GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows-objects as value to a dart map
-  static Map<String, List<GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerVaultMarketOptionAnalyticResponseSurfaceRows.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'day',
+    'years',
+    'ivs',
+  };
 }
 

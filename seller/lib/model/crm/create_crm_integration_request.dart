@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateCrmIntegrationRequest {
   /// Returns a new [CreateCrmIntegrationRequest] instance.
   CreateCrmIntegrationRequest({
-    @required this.provider,
-    @required this.name,
+    required this.provider,
+    required this.name,
     this.enabled,
     this.config = const {},
     this.sync_,
@@ -24,44 +24,58 @@ class CreateCrmIntegrationRequest {
 
   String name;
 
-  bool enabled;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? enabled;
 
   Map<String, Object> config;
 
-  CreateCrmIntegrationRequestSync sync_;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateCrmIntegrationRequestSync? sync_;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCrmIntegrationRequest &&
-     other.provider == provider &&
-     other.name == name &&
-     other.enabled == enabled &&
-     other.config == config &&
-     other.sync_ == sync_;
+    other.provider == provider &&
+    other.name == name &&
+    other.enabled == enabled &&
+    _deepEquality.equals(other.config, config) &&
+    other.sync_ == sync_;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (provider == null ? 0 : provider.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (enabled == null ? 0 : enabled.hashCode) +
-    (config == null ? 0 : config.hashCode) +
-    (sync_ == null ? 0 : sync_.hashCode);
+    // ignore: unnecessary_parenthesis
+    (provider.hashCode) +
+    (name.hashCode) +
+    (enabled == null ? 0 : enabled!.hashCode) +
+    (config.hashCode) +
+    (sync_ == null ? 0 : sync_!.hashCode);
 
   @override
   String toString() => 'CreateCrmIntegrationRequest[provider=$provider, name=$name, enabled=$enabled, config=$config, sync_=$sync_]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'provider'] = provider;
-      json[r'name'] = name;
-    if (enabled != null) {
-      json[r'enabled'] = enabled;
+      json[r'provider'] = this.provider;
+      json[r'name'] = this.name;
+    if (this.enabled != null) {
+      json[r'enabled'] = this.enabled;
+    } else {
+      json[r'enabled'] = null;
     }
-    if (config != null) {
-      json[r'config'] = config;
-    }
-    if (sync_ != null) {
-      json[r'sync'] = sync_;
+      json[r'config'] = this.config;
+    if (this.sync_ != null) {
+      json[r'sync'] = this.sync_;
+    } else {
+      json[r'sync'] = null;
     }
     return json;
   }
@@ -69,90 +83,119 @@ class CreateCrmIntegrationRequest {
   /// Returns a new [CreateCrmIntegrationRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateCrmIntegrationRequest fromJson(dynamic value) {
+  static CreateCrmIntegrationRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'provider'), 'Required key "CreateCrmIntegrationRequest[provider]" is missing from JSON.');
+        assert(json[r'provider'] != null, 'Required key "CreateCrmIntegrationRequest[provider]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "CreateCrmIntegrationRequest[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreateCrmIntegrationRequest[name]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateCrmIntegrationRequest(
-        provider: CreateCrmIntegrationRequestProviderEnum.fromJson(json[r'provider']),
-        name: mapValueOfType<String>(json, r'name'),
+        provider: CreateCrmIntegrationRequestProviderEnum.fromJson(json[r'provider'])!,
+        name: mapValueOfType<String>(json, r'name')!,
         enabled: mapValueOfType<bool>(json, r'enabled'),
-        config: mapValueOfType<Map<String, Object>>(json, r'config'),
+        config: mapCastOfType<String, Object>(json, r'config') ?? const {},
         sync_: CreateCrmIntegrationRequestSync.fromJson(json[r'sync']),
       );
     }
     return null;
   }
 
-  static List<CreateCrmIntegrationRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCrmIntegrationRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCrmIntegrationRequest>[];
+  static List<CreateCrmIntegrationRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCrmIntegrationRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCrmIntegrationRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateCrmIntegrationRequest> mapFromJson(dynamic json) {
     final map = <String, CreateCrmIntegrationRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateCrmIntegrationRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateCrmIntegrationRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateCrmIntegrationRequest-objects as value to a dart map
-  static Map<String, List<CreateCrmIntegrationRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateCrmIntegrationRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateCrmIntegrationRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateCrmIntegrationRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateCrmIntegrationRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'provider',
+    'name',
+  };
 }
 
 
-class CreateCrmIntegrationRequestProviderEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateCrmIntegrationRequestProviderEnum._(this.value);
+enum CreateCrmIntegrationRequestProviderEnum {
+  custom._(r'custom'),
+  hubspot._(r'hubspot'),
+  salesforce._(r'salesforce'),
+  pipedrive._(r'pipedrive'),
+  zoho._(r'zoho'),
+  mailchimp._(r'mailchimp'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateCrmIntegrationRequestProviderEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const custom = CreateCrmIntegrationRequestProviderEnum._(r'custom');
-  static const hubspot = CreateCrmIntegrationRequestProviderEnum._(r'hubspot');
-  static const salesforce = CreateCrmIntegrationRequestProviderEnum._(r'salesforce');
-  static const pipedrive = CreateCrmIntegrationRequestProviderEnum._(r'pipedrive');
-  static const zoho = CreateCrmIntegrationRequestProviderEnum._(r'zoho');
-  static const mailchimp = CreateCrmIntegrationRequestProviderEnum._(r'mailchimp');
+  /// Returns the instance of [CreateCrmIntegrationRequestProviderEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateCrmIntegrationRequestProviderEnum? fromJson(dynamic value) => CreateCrmIntegrationRequestProviderEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateCrmIntegrationRequestProviderEnum].
-  static const values = <CreateCrmIntegrationRequestProviderEnum>[
-    custom,
-    hubspot,
-    salesforce,
-    pipedrive,
-    zoho,
-    mailchimp,
-  ];
-
-  static CreateCrmIntegrationRequestProviderEnum fromJson(dynamic value) =>
-    CreateCrmIntegrationRequestProviderEnumTypeTransformer().decode(value);
-
-  static List<CreateCrmIntegrationRequestProviderEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCrmIntegrationRequestProviderEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCrmIntegrationRequestProviderEnum>[];
+  /// Returns a [List] containing instances of [CreateCrmIntegrationRequestProviderEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateCrmIntegrationRequestProviderEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCrmIntegrationRequestProviderEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCrmIntegrationRequestProviderEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateCrmIntegrationRequestProviderEnum] to String,
@@ -162,9 +205,10 @@ class CreateCrmIntegrationRequestProviderEnumTypeTransformer {
 
   const CreateCrmIntegrationRequestProviderEnumTypeTransformer._();
 
-  String encode(CreateCrmIntegrationRequestProviderEnum data) => data.value;
+  String encode(CreateCrmIntegrationRequestProviderEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateCrmIntegrationRequestProviderEnum.
+  /// Returns the instance of [CreateCrmIntegrationRequestProviderEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -172,9 +216,12 @@ class CreateCrmIntegrationRequestProviderEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateCrmIntegrationRequestProviderEnum decode(dynamic data, {bool allowNull}) {
+  CreateCrmIntegrationRequestProviderEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateCrmIntegrationRequestProviderEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'custom': return CreateCrmIntegrationRequestProviderEnum.custom;
         case r'hubspot': return CreateCrmIntegrationRequestProviderEnum.hubspot;
         case r'salesforce': return CreateCrmIntegrationRequestProviderEnum.salesforce;
@@ -182,7 +229,7 @@ class CreateCrmIntegrationRequestProviderEnumTypeTransformer {
         case r'zoho': return CreateCrmIntegrationRequestProviderEnum.zoho;
         case r'mailchimp': return CreateCrmIntegrationRequestProviderEnum.mailchimp;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -190,8 +237,8 @@ class CreateCrmIntegrationRequestProviderEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateCrmIntegrationRequestProviderEnumTypeTransformer] instance.
-  static CreateCrmIntegrationRequestProviderEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateCrmIntegrationRequestProviderEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class DiscountsApi {
-  DiscountsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  DiscountsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [CreateAutomaticDiscountRequest] createAutomaticDiscountRequest (required):
-  Future<Response> createAutomaticDiscountWithHttpInfo(CreateAutomaticDiscountRequest createAutomaticDiscountRequest,) async {
-    // Verify required params are set.
-    if (createAutomaticDiscountRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAutomaticDiscountRequest');
-    }
-
+  Future<Response> createAutomaticDiscountWithHttpInfo(CreateAutomaticDiscountRequest createAutomaticDiscountRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automatic-discounts';
 
     // ignore: prefer_final_locals
-    Object postBody = createAutomaticDiscountRequest;
+    Object? postBody = createAutomaticDiscountRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [CreateAutomaticDiscountRequest] createAutomaticDiscountRequest (required):
-  Future<CreateAutomaticDiscountResponse> createAutomaticDiscount(CreateAutomaticDiscountRequest createAutomaticDiscountRequest,) async {
-    final response = await createAutomaticDiscountWithHttpInfo(createAutomaticDiscountRequest,);
+  Future<CreateAutomaticDiscountResponse?> createAutomaticDiscount(CreateAutomaticDiscountRequest createAutomaticDiscountRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAutomaticDiscountWithHttpInfo(createAutomaticDiscountRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAutomaticDiscountResponse',) as CreateAutomaticDiscountResponse;
     
     }
-    return Future<CreateAutomaticDiscountResponse>.value();
+    return null;
   }
 
   /// Preview a hypothetical cart of your listings against your automatic discounts (or an unsaved draft): what each line gets.
@@ -82,23 +76,17 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [CreateAutomaticDiscountPreviewRequest] createAutomaticDiscountPreviewRequest (required):
-  Future<Response> createAutomaticDiscountPreviewWithHttpInfo(CreateAutomaticDiscountPreviewRequest createAutomaticDiscountPreviewRequest,) async {
-    // Verify required params are set.
-    if (createAutomaticDiscountPreviewRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAutomaticDiscountPreviewRequest');
-    }
-
+  Future<Response> createAutomaticDiscountPreviewWithHttpInfo(CreateAutomaticDiscountPreviewRequest createAutomaticDiscountPreviewRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automatic-discounts/preview';
 
     // ignore: prefer_final_locals
-    Object postBody = createAutomaticDiscountPreviewRequest;
+    Object? postBody = createAutomaticDiscountPreviewRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -109,8 +97,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -119,19 +107,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [CreateAutomaticDiscountPreviewRequest] createAutomaticDiscountPreviewRequest (required):
-  Future<CreateAutomaticDiscountPreviewResponse> createAutomaticDiscountPreview(CreateAutomaticDiscountPreviewRequest createAutomaticDiscountPreviewRequest,) async {
-    final response = await createAutomaticDiscountPreviewWithHttpInfo(createAutomaticDiscountPreviewRequest,);
+  Future<CreateAutomaticDiscountPreviewResponse?> createAutomaticDiscountPreview(CreateAutomaticDiscountPreviewRequest createAutomaticDiscountPreviewRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAutomaticDiscountPreviewWithHttpInfo(createAutomaticDiscountPreviewRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAutomaticDiscountPreviewResponse',) as CreateAutomaticDiscountPreviewResponse;
     
     }
-    return Future<CreateAutomaticDiscountPreviewResponse>.value();
+    return null;
   }
 
   /// Create a discount code: percent, fixed, free shipping, buy X get Y, spend tiers or a set price, with requirements, item scope, limits (total, per buyer, per day, budget, regions), schedule and stacking.
@@ -141,23 +129,17 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [CreateDiscountCodeRequest] createDiscountCodeRequest (required):
-  Future<Response> createDiscountCodeWithHttpInfo(CreateDiscountCodeRequest createDiscountCodeRequest,) async {
-    // Verify required params are set.
-    if (createDiscountCodeRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDiscountCodeRequest');
-    }
-
+  Future<Response> createDiscountCodeWithHttpInfo(CreateDiscountCodeRequest createDiscountCodeRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discount-codes';
 
     // ignore: prefer_final_locals
-    Object postBody = createDiscountCodeRequest;
+    Object? postBody = createDiscountCodeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -168,8 +150,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -178,19 +160,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [CreateDiscountCodeRequest] createDiscountCodeRequest (required):
-  Future<DiscountCodeResponse> createDiscountCode(CreateDiscountCodeRequest createDiscountCodeRequest,) async {
-    final response = await createDiscountCodeWithHttpInfo(createDiscountCodeRequest,);
+  Future<DiscountCodeResponse?> createDiscountCode(CreateDiscountCodeRequest createDiscountCodeRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createDiscountCodeWithHttpInfo(createDiscountCodeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DiscountCodeResponse',) as DiscountCodeResponse;
     
     }
-    return Future<DiscountCodeResponse>.value();
+    return null;
   }
 
   /// Generate up to 5,000 unique single-use codes with this code’s rules (their uses count toward its limits).
@@ -202,27 +184,18 @@ class DiscountsApi {
   /// * [String] id (required):
   ///
   /// * [CreateDiscountCodeGenerateRequest] createDiscountCodeGenerateRequest (required):
-  Future<Response> createDiscountCodeGenerateWithHttpInfo(String id, CreateDiscountCodeGenerateRequest createDiscountCodeGenerateRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createDiscountCodeGenerateRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDiscountCodeGenerateRequest');
-    }
-
+  Future<Response> createDiscountCodeGenerateWithHttpInfo(String id, CreateDiscountCodeGenerateRequest createDiscountCodeGenerateRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discount-codes/{id}/generate'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createDiscountCodeGenerateRequest;
+    Object? postBody = createDiscountCodeGenerateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -233,8 +206,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -245,19 +218,19 @@ class DiscountsApi {
   /// * [String] id (required):
   ///
   /// * [CreateDiscountCodeGenerateRequest] createDiscountCodeGenerateRequest (required):
-  Future<CreateDiscountCodeGenerateResponse> createDiscountCodeGenerate(String id, CreateDiscountCodeGenerateRequest createDiscountCodeGenerateRequest,) async {
-    final response = await createDiscountCodeGenerateWithHttpInfo(id, createDiscountCodeGenerateRequest,);
+  Future<CreateDiscountCodeGenerateResponse?> createDiscountCodeGenerate(String id, CreateDiscountCodeGenerateRequest createDiscountCodeGenerateRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createDiscountCodeGenerateWithHttpInfo(id, createDiscountCodeGenerateRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDiscountCodeGenerateResponse',) as CreateDiscountCodeGenerateResponse;
     
     }
-    return Future<CreateDiscountCodeGenerateResponse>.value();
+    return null;
   }
 
   /// Pause every active discount code of the store at once (paused: true), or resume every paused one (paused: false). Archived codes are left alone; returns how many changed.
@@ -267,23 +240,17 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [CreateDiscountCodePauseAllRequest] createDiscountCodePauseAllRequest (required):
-  Future<Response> createDiscountCodePauseAllWithHttpInfo(CreateDiscountCodePauseAllRequest createDiscountCodePauseAllRequest,) async {
-    // Verify required params are set.
-    if (createDiscountCodePauseAllRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDiscountCodePauseAllRequest');
-    }
-
+  Future<Response> createDiscountCodePauseAllWithHttpInfo(CreateDiscountCodePauseAllRequest createDiscountCodePauseAllRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discount-codes/pause-all';
 
     // ignore: prefer_final_locals
-    Object postBody = createDiscountCodePauseAllRequest;
+    Object? postBody = createDiscountCodePauseAllRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -294,8 +261,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -304,19 +271,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [CreateDiscountCodePauseAllRequest] createDiscountCodePauseAllRequest (required):
-  Future<CreateDiscountCodePauseAllResponse> createDiscountCodePauseAll(CreateDiscountCodePauseAllRequest createDiscountCodePauseAllRequest,) async {
-    final response = await createDiscountCodePauseAllWithHttpInfo(createDiscountCodePauseAllRequest,);
+  Future<CreateDiscountCodePauseAllResponse?> createDiscountCodePauseAll(CreateDiscountCodePauseAllRequest createDiscountCodePauseAllRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createDiscountCodePauseAllWithHttpInfo(createDiscountCodePauseAllRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDiscountCodePauseAllResponse',) as CreateDiscountCodePauseAllResponse;
     
     }
-    return Future<CreateDiscountCodePauseAllResponse>.value();
+    return null;
   }
 
   /// Pause, resume (active) or archive a discount code.
@@ -328,27 +295,18 @@ class DiscountsApi {
   /// * [String] id (required):
   ///
   /// * [CreatePromoRuleStatusRequest] createPromoRuleStatusRequest (required):
-  Future<Response> createDiscountCodeStatusWithHttpInfo(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createPromoRuleStatusRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createPromoRuleStatusRequest');
-    }
-
+  Future<Response> createDiscountCodeStatusWithHttpInfo(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discount-codes/{id}/status'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createPromoRuleStatusRequest;
+    Object? postBody = createPromoRuleStatusRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -359,8 +317,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -371,36 +329,35 @@ class DiscountsApi {
   /// * [String] id (required):
   ///
   /// * [CreatePromoRuleStatusRequest] createPromoRuleStatusRequest (required):
-  Future<DiscountCodeResponse> createDiscountCodeStatus(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest,) async {
-    final response = await createDiscountCodeStatusWithHttpInfo(id, createPromoRuleStatusRequest,);
+  Future<DiscountCodeResponse?> createDiscountCodeStatus(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createDiscountCodeStatusWithHttpInfo(id, createPromoRuleStatusRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DiscountCodeResponse',) as DiscountCodeResponse;
     
     }
-    return Future<DiscountCodeResponse>.value();
+    return null;
   }
 
   /// Issue a store gift card (no payment): `{ amountCents, recipientEmail, recipientName?, message?, deliverAt? }`. The code is emailed to the recipient and redeems to credit at the store.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createDiscountGiftCardWithHttpInfo() async {
+  Future<Response> createDiscountGiftCardWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/gift-cards';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -411,25 +368,25 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Issue a store gift card (no payment): `{ amountCents, recipientEmail, recipientName?, message?, deliverAt? }`. The code is emailed to the recipient and redeems to credit at the store.
-  Future<DiscountGiftCardResponse> createDiscountGiftCard() async {
-    final response = await createDiscountGiftCardWithHttpInfo();
+  Future<DiscountGiftCardResponse?> createDiscountGiftCard({ Future<void>? abortTrigger, }) async {
+    final response = await createDiscountGiftCardWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DiscountGiftCardResponse',) as DiscountGiftCardResponse;
     
     }
-    return Future<DiscountGiftCardResponse>.value();
+    return null;
   }
 
   /// Re-send a delivered, unredeemed store gift card to its recipient with a NEW code; the old code stops working.
@@ -439,24 +396,18 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createDiscountGiftCardResendWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createDiscountGiftCardResendWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/gift-cards/{id}/resend'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -467,8 +418,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -477,19 +428,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DiscountGiftCardResponse> createDiscountGiftCardResend(String id,) async {
-    final response = await createDiscountGiftCardResendWithHttpInfo(id,);
+  Future<DiscountGiftCardResponse?> createDiscountGiftCardResend(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createDiscountGiftCardResendWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DiscountGiftCardResponse',) as DiscountGiftCardResponse;
     
     }
-    return Future<DiscountGiftCardResponse>.value();
+    return null;
   }
 
   /// Void an unredeemed store gift card: its code stops working. A redeemed card cannot be voided.
@@ -499,24 +450,18 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createDiscountGiftCardVoidWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createDiscountGiftCardVoidWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/gift-cards/{id}/void'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -527,8 +472,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -537,36 +482,35 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DiscountGiftCardResponse> createDiscountGiftCardVoid(String id,) async {
-    final response = await createDiscountGiftCardVoidWithHttpInfo(id,);
+  Future<DiscountGiftCardResponse?> createDiscountGiftCardVoid(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createDiscountGiftCardVoidWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DiscountGiftCardResponse',) as DiscountGiftCardResponse;
     
     }
-    return Future<DiscountGiftCardResponse>.value();
+    return null;
   }
 
   /// Create a Collection holders deal in the store (X-Storefront-Id; default store when omitted).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createDiscountHolderWithHttpInfo() async {
+  Future<Response> createDiscountHolderWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/holders';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -577,25 +521,25 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Create a Collection holders deal in the store (X-Storefront-Id; default store when omitted).
-  Future<CreateDiscountHolderResponse> createDiscountHolder() async {
-    final response = await createDiscountHolderWithHttpInfo();
+  Future<CreateDiscountHolderResponse?> createDiscountHolder({ Future<void>? abortTrigger, }) async {
+    final response = await createDiscountHolderWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDiscountHolderResponse',) as CreateDiscountHolderResponse;
     
     }
-    return Future<CreateDiscountHolderResponse>.value();
+    return null;
   }
 
   /// Crossly shop: send a percent-off offer to the watchers of every watched live listing (or `listingIds`).
@@ -603,18 +547,17 @@ class DiscountsApi {
   /// Body `{ percentOff (1-50), expiresInHours? (1-168, default 48), message?, listingIds? }`. A listing whose offer would be under the seller's offer floor is skipped (`skipped`).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createDiscountOfferRuleSendNowWithHttpInfo() async {
+  Future<Response> createDiscountOfferRuleSendNowWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/offer-rules/send-now';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -625,27 +568,27 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Crossly shop: send a percent-off offer to the watchers of every watched live listing (or `listingIds`).
   ///
   /// Body `{ percentOff (1-50), expiresInHours? (1-168, default 48), message?, listingIds? }`. A listing whose offer would be under the seller's offer floor is skipped (`skipped`).
-  Future<CreateDiscountOfferRuleSendNowResponse> createDiscountOfferRuleSendNow() async {
-    final response = await createDiscountOfferRuleSendNowWithHttpInfo();
+  Future<CreateDiscountOfferRuleSendNowResponse?> createDiscountOfferRuleSendNow({ Future<void>? abortTrigger, }) async {
+    final response = await createDiscountOfferRuleSendNowWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDiscountOfferRuleSendNowResponse',) as CreateDiscountOfferRuleSendNowResponse;
     
     }
-    return Future<CreateDiscountOfferRuleSendNowResponse>.value();
+    return null;
   }
 
   /// Start a timed sale: percent off or one sale price, a window, marketplaces, a listing filter and a floor.
@@ -653,18 +596,17 @@ class DiscountsApi {
   /// Body `{ name, discountType: \"percent\" | \"fixed_price\", percentOff? (1-75), fixedPriceCents?, startsAt?, endsAt, platforms?, filter?: { tagsAny?, labelsAny?, category?, minAgeDays?, maxAgeDays? }, floorCents? }`. Runs the store's sale workflow once (`runId`); the sale appears in GET /v1/discounts/sales a moment later and its prices go back when it ends. Only marketplaces whose prices can be put back take part.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createDiscountSaleWithHttpInfo() async {
+  Future<Response> createDiscountSaleWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/sales';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -675,27 +617,27 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Start a timed sale: percent off or one sale price, a window, marketplaces, a listing filter and a floor.
   ///
   /// Body `{ name, discountType: \"percent\" | \"fixed_price\", percentOff? (1-75), fixedPriceCents?, startsAt?, endsAt, platforms?, filter?: { tagsAny?, labelsAny?, category?, minAgeDays?, maxAgeDays? }, floorCents? }`. Runs the store's sale workflow once (`runId`); the sale appears in GET /v1/discounts/sales a moment later and its prices go back when it ends. Only marketplaces whose prices can be put back take part.
-  Future<CreateDiscountSaleResponse> createDiscountSale() async {
-    final response = await createDiscountSaleWithHttpInfo();
+  Future<CreateDiscountSaleResponse?> createDiscountSale({ Future<void>? abortTrigger, }) async {
+    final response = await createDiscountSaleWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDiscountSaleResponse',) as CreateDiscountSaleResponse;
     
     }
-    return Future<CreateDiscountSaleResponse>.value();
+    return null;
   }
 
   /// End a sale now: a scheduled one is cancelled, a live one has every price put back on the spot.
@@ -705,24 +647,18 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createDiscountSaleEndWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createDiscountSaleEndWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/sales/{id}/end'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -733,8 +669,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -743,19 +679,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateDiscountSaleEndResponse> createDiscountSaleEnd(String id,) async {
-    final response = await createDiscountSaleEndWithHttpInfo(id,);
+  Future<CreateDiscountSaleEndResponse?> createDiscountSaleEnd(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createDiscountSaleEndWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDiscountSaleEndResponse',) as CreateDiscountSaleEndResponse;
     
     }
-    return Future<CreateDiscountSaleEndResponse>.value();
+    return null;
   }
 
   /// Create a store promo rule.
@@ -765,23 +701,17 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [CreatePromoRuleRequest] createPromoRuleRequest (required):
-  Future<Response> createPromoRuleWithHttpInfo(CreatePromoRuleRequest createPromoRuleRequest,) async {
-    // Verify required params are set.
-    if (createPromoRuleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createPromoRuleRequest');
-    }
-
+  Future<Response> createPromoRuleWithHttpInfo(CreatePromoRuleRequest createPromoRuleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/promo-rules';
 
     // ignore: prefer_final_locals
-    Object postBody = createPromoRuleRequest;
+    Object? postBody = createPromoRuleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -792,8 +722,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -802,19 +732,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [CreatePromoRuleRequest] createPromoRuleRequest (required):
-  Future<PromoRuleResponse> createPromoRule(CreatePromoRuleRequest createPromoRuleRequest,) async {
-    final response = await createPromoRuleWithHttpInfo(createPromoRuleRequest,);
+  Future<PromoRuleResponse?> createPromoRule(CreatePromoRuleRequest createPromoRuleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createPromoRuleWithHttpInfo(createPromoRuleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'PromoRuleResponse',) as PromoRuleResponse;
     
     }
-    return Future<PromoRuleResponse>.value();
+    return null;
   }
 
   /// Preview a hypothetical cart of your listings against your promo rules (or one unsaved draft): what each line gets, free shipping, and why each rule did or did not apply.
@@ -824,23 +754,17 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [CreatePromoRulePreviewRequest] createPromoRulePreviewRequest (required):
-  Future<Response> createPromoRulePreviewWithHttpInfo(CreatePromoRulePreviewRequest createPromoRulePreviewRequest,) async {
-    // Verify required params are set.
-    if (createPromoRulePreviewRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createPromoRulePreviewRequest');
-    }
-
+  Future<Response> createPromoRulePreviewWithHttpInfo(CreatePromoRulePreviewRequest createPromoRulePreviewRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/promo-rules/preview';
 
     // ignore: prefer_final_locals
-    Object postBody = createPromoRulePreviewRequest;
+    Object? postBody = createPromoRulePreviewRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -851,8 +775,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -861,19 +785,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [CreatePromoRulePreviewRequest] createPromoRulePreviewRequest (required):
-  Future<CreatePromoRulePreviewResponse> createPromoRulePreview(CreatePromoRulePreviewRequest createPromoRulePreviewRequest,) async {
-    final response = await createPromoRulePreviewWithHttpInfo(createPromoRulePreviewRequest,);
+  Future<CreatePromoRulePreviewResponse?> createPromoRulePreview(CreatePromoRulePreviewRequest createPromoRulePreviewRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createPromoRulePreviewWithHttpInfo(createPromoRulePreviewRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePromoRulePreviewResponse',) as CreatePromoRulePreviewResponse;
     
     }
-    return Future<CreatePromoRulePreviewResponse>.value();
+    return null;
   }
 
   /// Pause, resume or archive a store promo rule.
@@ -885,27 +809,18 @@ class DiscountsApi {
   /// * [String] id (required):
   ///
   /// * [CreatePromoRuleStatusRequest] createPromoRuleStatusRequest (required):
-  Future<Response> createPromoRuleStatusWithHttpInfo(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createPromoRuleStatusRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createPromoRuleStatusRequest');
-    }
-
+  Future<Response> createPromoRuleStatusWithHttpInfo(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/promo-rules/{id}/status'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createPromoRuleStatusRequest;
+    Object? postBody = createPromoRuleStatusRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -916,8 +831,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -928,19 +843,19 @@ class DiscountsApi {
   /// * [String] id (required):
   ///
   /// * [CreatePromoRuleStatusRequest] createPromoRuleStatusRequest (required):
-  Future<PromoRuleResponse> createPromoRuleStatus(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest,) async {
-    final response = await createPromoRuleStatusWithHttpInfo(id, createPromoRuleStatusRequest,);
+  Future<PromoRuleResponse?> createPromoRuleStatus(String id, CreatePromoRuleStatusRequest createPromoRuleStatusRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createPromoRuleStatusWithHttpInfo(id, createPromoRuleStatusRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'PromoRuleResponse',) as PromoRuleResponse;
     
     }
-    return Future<PromoRuleResponse>.value();
+    return null;
   }
 
   /// Delete an automatic discount.
@@ -950,24 +865,18 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteAutomaticDiscountWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteAutomaticDiscountWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automatic-discounts/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -978,8 +887,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -988,19 +897,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteLiveClipResponse> deleteAutomaticDiscount(String id,) async {
-    final response = await deleteAutomaticDiscountWithHttpInfo(id,);
+  Future<DeleteLiveClipResponse?> deleteAutomaticDiscount(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteAutomaticDiscountWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<DeleteLiveClipResponse>.value();
+    return null;
   }
 
   /// Delete a Collection holders deal. Returns `{ ok }`.
@@ -1010,24 +919,18 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteDiscountHolderWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteDiscountHolderWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/holders/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1038,8 +941,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1048,19 +951,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteDiscountHolder(String id,) async {
-    final response = await deleteDiscountHolderWithHttpInfo(id,);
+  Future<OkResponse?> deleteDiscountHolder(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteDiscountHolderWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Delete a store promo rule; carts stop getting it at once.
@@ -1070,24 +973,18 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deletePromoRuleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deletePromoRuleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/promo-rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1098,8 +995,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1108,19 +1005,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteLiveClipResponse> deletePromoRule(String id,) async {
-    final response = await deletePromoRuleWithHttpInfo(id,);
+  Future<DeleteLiveClipResponse?> deletePromoRule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deletePromoRuleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<DeleteLiveClipResponse>.value();
+    return null;
   }
 
   /// One discount code with its rules and usage.
@@ -1130,24 +1027,18 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getDiscountCodeWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getDiscountCodeWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discount-codes/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1158,8 +1049,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1168,19 +1059,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetDiscountCodeResponse> getDiscountCode(String id,) async {
-    final response = await getDiscountCodeWithHttpInfo(id,);
+  Future<GetDiscountCodeResponse?> getDiscountCode(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getDiscountCodeWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDiscountCodeResponse',) as GetDiscountCodeResponse;
     
     }
-    return Future<GetDiscountCodeResponse>.value();
+    return null;
   }
 
   /// The share link that pre-applies the code at checkout (the store page with ?code=) and a QR code of it as a PNG data URL.
@@ -1190,24 +1081,18 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getDiscountCodeShareWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getDiscountCodeShareWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discount-codes/{id}/share'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1218,8 +1103,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1228,36 +1113,35 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetDiscountCodeShareResponse> getDiscountCodeShare(String id,) async {
-    final response = await getDiscountCodeShareWithHttpInfo(id,);
+  Future<GetDiscountCodeShareResponse?> getDiscountCodeShare(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getDiscountCodeShareWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDiscountCodeShareResponse',) as GetDiscountCodeShareResponse;
     
     }
-    return Future<GetDiscountCodeShareResponse>.value();
+    return null;
   }
 
   /// The store’s gift card settings: whether it sells them, preset amounts, custom min/max and expiry (null = never).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getDiscountGiftCardSettingWithHttpInfo() async {
+  Future<Response> getDiscountGiftCardSettingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/gift-cards/settings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1268,25 +1152,25 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store’s gift card settings: whether it sells them, preset amounts, custom min/max and expiry (null = never).
-  Future<GetDiscountGiftCardSettingResponse> getDiscountGiftCardSetting() async {
-    final response = await getDiscountGiftCardSettingWithHttpInfo();
+  Future<GetDiscountGiftCardSettingResponse?> getDiscountGiftCardSetting({ Future<void>? abortTrigger, }) async {
+    final response = await getDiscountGiftCardSettingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDiscountGiftCardSettingResponse',) as GetDiscountGiftCardSettingResponse;
     
     }
-    return Future<GetDiscountGiftCardSettingResponse>.value();
+    return null;
   }
 
   /// One Collection holders deal with its usage (uses, cents given).
@@ -1296,24 +1180,18 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getDiscountHolderWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getDiscountHolderWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/holders/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1324,8 +1202,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1334,36 +1212,35 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetDiscountHolderResponse> getDiscountHolder(String id,) async {
-    final response = await getDiscountHolderWithHttpInfo(id,);
+  Future<GetDiscountHolderResponse?> getDiscountHolder(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getDiscountHolderWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDiscountHolderResponse',) as GetDiscountHolderResponse;
     
     }
-    return Future<GetDiscountHolderResponse>.value();
+    return null;
   }
 
   /// Your \"send offers to interested buyers\" rules: price bands, exclusions, per-marketplace switches and minimums, follow-ups.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getDiscountOfferRuleWithHttpInfo() async {
+  Future<Response> getDiscountOfferRuleWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/offer-rules';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1374,25 +1251,25 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your \"send offers to interested buyers\" rules: price bands, exclusions, per-marketplace switches and minimums, follow-ups.
-  Future<GetDiscountOfferRuleResponse> getDiscountOfferRule() async {
-    final response = await getDiscountOfferRuleWithHttpInfo();
+  Future<GetDiscountOfferRuleResponse?> getDiscountOfferRule({ Future<void>? abortTrigger, }) async {
+    final response = await getDiscountOfferRuleWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDiscountOfferRuleResponse',) as GetDiscountOfferRuleResponse;
     
     }
-    return Future<GetDiscountOfferRuleResponse>.value();
+    return null;
   }
 
   /// One store promo rule.
@@ -1402,24 +1279,18 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getPromoRuleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getPromoRuleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/promo-rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1430,8 +1301,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1440,19 +1311,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<PromoRuleResponse> getPromoRule(String id,) async {
-    final response = await getPromoRuleWithHttpInfo(id,);
+  Future<PromoRuleResponse?> getPromoRule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getPromoRuleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'PromoRuleResponse',) as PromoRuleResponse;
     
     }
-    return Future<PromoRuleResponse>.value();
+    return null;
   }
 
   /// Your automatic discounts (buy more, save more): quantity and mixed-item tiers, scope, channels and schedule.
@@ -1468,33 +1339,30 @@ class DiscountsApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<Response> listAutomaticDiscountsWithHttpInfo({ String q, String status, num page, num pageSize, }) async {
-    // Verify required params are set.
-
+  Future<Response> listAutomaticDiscountsWithHttpInfo({ String? q, String? status, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automatic-discounts';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (pageSize != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+      queryParams.addAll(_queryParams('', 'pageSize', pageSize));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1505,8 +1373,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1521,19 +1389,19 @@ class DiscountsApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<ListAutomaticDiscountsResponse> listAutomaticDiscounts({ String q, String status, num page, num pageSize, }) async {
-    final response = await listAutomaticDiscountsWithHttpInfo( q: q, status: status, page: page, pageSize: pageSize, );
+  Future<ListAutomaticDiscountsResponse?> listAutomaticDiscounts({ String? q, String? status, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
+    final response = await listAutomaticDiscountsWithHttpInfo(q: q, status: status, page: page, pageSize: pageSize, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListAutomaticDiscountsResponse',) as ListAutomaticDiscountsResponse;
     
     }
-    return Future<ListAutomaticDiscountsResponse>.value();
+    return null;
   }
 
   /// A code’s usage history: orders, masked buyers, region, channel and the amount given, newest first.
@@ -1547,31 +1415,25 @@ class DiscountsApi {
   /// * [num] limit:
   ///
   /// * [num] offset:
-  Future<Response> listDiscountCodeRedemptionsWithHttpInfo(String id, { num limit, num offset, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listDiscountCodeRedemptionsWithHttpInfo(String id, { num? limit, num? offset, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discount-codes/{id}/redemptions'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (offset != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'offset', offset));
+      queryParams.addAll(_queryParams('', 'offset', offset));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1582,8 +1444,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1596,19 +1458,19 @@ class DiscountsApi {
   /// * [num] limit:
   ///
   /// * [num] offset:
-  Future<ListDiscountCodeRedemptionsResponse> listDiscountCodeRedemptions(String id, { num limit, num offset, }) async {
-    final response = await listDiscountCodeRedemptionsWithHttpInfo(id,  limit: limit, offset: offset, );
+  Future<ListDiscountCodeRedemptionsResponse?> listDiscountCodeRedemptions(String id, { num? limit, num? offset, Future<void>? abortTrigger, }) async {
+    final response = await listDiscountCodeRedemptionsWithHttpInfo(id, limit: limit, offset: offset, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListDiscountCodeRedemptionsResponse',) as ListDiscountCodeRedemptionsResponse;
     
     }
-    return Future<ListDiscountCodeRedemptionsResponse>.value();
+    return null;
   }
 
   /// Your discount codes: kind, status (active, scheduled, paused, expired, exhausted, archived), every rule, and usage.
@@ -1624,33 +1486,30 @@ class DiscountsApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<Response> listDiscountCodesWithHttpInfo({ String q, String status, num page, num pageSize, }) async {
-    // Verify required params are set.
-
+  Future<Response> listDiscountCodesWithHttpInfo({ String? q, String? status, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discount-codes';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (pageSize != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+      queryParams.addAll(_queryParams('', 'pageSize', pageSize));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1661,8 +1520,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1677,36 +1536,35 @@ class DiscountsApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<ListDiscountCodesResponse> listDiscountCodes({ String q, String status, num page, num pageSize, }) async {
-    final response = await listDiscountCodesWithHttpInfo( q: q, status: status, page: page, pageSize: pageSize, );
+  Future<ListDiscountCodesResponse?> listDiscountCodes({ String? q, String? status, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
+    final response = await listDiscountCodesWithHttpInfo(q: q, status: status, page: page, pageSize: pageSize, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListDiscountCodesResponse',) as ListDiscountCodesResponse;
     
     }
-    return Future<ListDiscountCodesResponse>.value();
+    return null;
   }
 
   /// The store’s own gift cards (sold on its site, issued, or live-show prizes), newest first, with `meta.summary`: sold, issued, redeemed and the balance outstanding. Codes are never returned.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listDiscountGiftCardsWithHttpInfo() async {
+  Future<Response> listDiscountGiftCardsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/gift-cards';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1717,25 +1575,25 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store’s own gift cards (sold on its site, issued, or live-show prizes), newest first, with `meta.summary`: sold, issued, redeemed and the balance outstanding. Codes are never returned.
-  Future<ListDiscountGiftCardsResponse> listDiscountGiftCards() async {
-    final response = await listDiscountGiftCardsWithHttpInfo();
+  Future<ListDiscountGiftCardsResponse?> listDiscountGiftCards({ Future<void>? abortTrigger, }) async {
+    final response = await listDiscountGiftCardsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListDiscountGiftCardsResponse',) as ListDiscountGiftCardsResponse;
     
     }
-    return Future<ListDiscountGiftCardsResponse>.value();
+    return null;
   }
 
   /// The store’s Collection holders deals: a percent off for buyers holding any token of a collection (by chain + contract), with scope, channels, schedule, stacking and limits.
@@ -1751,33 +1609,30 @@ class DiscountsApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<Response> listDiscountHoldersWithHttpInfo({ String q, String status, num page, num pageSize, }) async {
-    // Verify required params are set.
-
+  Future<Response> listDiscountHoldersWithHttpInfo({ String? q, String? status, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/holders';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (pageSize != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+      queryParams.addAll(_queryParams('', 'pageSize', pageSize));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1788,8 +1643,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1804,36 +1659,35 @@ class DiscountsApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<ListDiscountHoldersResponse> listDiscountHolders({ String q, String status, num page, num pageSize, }) async {
-    final response = await listDiscountHoldersWithHttpInfo( q: q, status: status, page: page, pageSize: pageSize, );
+  Future<ListDiscountHoldersResponse?> listDiscountHolders({ String? q, String? status, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
+    final response = await listDiscountHoldersWithHttpInfo(q: q, status: status, page: page, pageSize: pageSize, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListDiscountHoldersResponse',) as ListDiscountHoldersResponse;
     
     }
-    return Future<ListDiscountHoldersResponse>.value();
+    return null;
   }
 
   /// Run history of the offer-rule workflows (`page`, `pageSize`).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listDiscountOfferRuleActivityWithHttpInfo() async {
+  Future<Response> listDiscountOfferRuleActivityWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/offer-rules/activity';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1844,25 +1698,25 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Run history of the offer-rule workflows (`page`, `pageSize`).
-  Future<ListWorkflowRunsResponse> listDiscountOfferRuleActivity() async {
-    final response = await listDiscountOfferRuleActivityWithHttpInfo();
+  Future<ListWorkflowRunsResponse?> listDiscountOfferRuleActivity({ Future<void>? abortTrigger, }) async {
+    final response = await listDiscountOfferRuleActivityWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWorkflowRunsResponse',) as ListWorkflowRunsResponse;
     
     }
-    return Future<ListWorkflowRunsResponse>.value();
+    return null;
   }
 
   /// Your timed sales, newest first: live, scheduled or ended (`status` filters), with the workflow that runs each.
@@ -1872,24 +1726,21 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] status:
-  Future<Response> listDiscountSalesWithHttpInfo({ String status, }) async {
-    // Verify required params are set.
-
+  Future<Response> listDiscountSalesWithHttpInfo({ String? status, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/sales';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1900,8 +1751,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1910,19 +1761,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] status:
-  Future<ListDiscountSalesResponse> listDiscountSales({ String status, }) async {
-    final response = await listDiscountSalesWithHttpInfo( status: status, );
+  Future<ListDiscountSalesResponse?> listDiscountSales({ String? status, Future<void>? abortTrigger, }) async {
+    final response = await listDiscountSalesWithHttpInfo(status: status, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListDiscountSalesResponse',) as ListDiscountSalesResponse;
     
     }
-    return Future<ListDiscountSalesResponse>.value();
+    return null;
   }
 
   /// Your store promo rules: tiered bundles, buy one get one, free gifts, spend thresholds and free shipping over a threshold, with conditions, reward, schedule, priority and stacking.
@@ -1932,24 +1783,21 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [bool] archived:
-  Future<Response> listPromoRulesWithHttpInfo({ bool archived, }) async {
-    // Verify required params are set.
-
+  Future<Response> listPromoRulesWithHttpInfo({ bool? archived, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/promo-rules';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (archived != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'archived', archived));
+      queryParams.addAll(_queryParams('', 'archived', archived));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1960,8 +1808,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1970,19 +1818,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [bool] archived:
-  Future<ListPromoRulesResponse> listPromoRules({ bool archived, }) async {
-    final response = await listPromoRulesWithHttpInfo( archived: archived, );
+  Future<ListPromoRulesResponse?> listPromoRules({ bool? archived, Future<void>? abortTrigger, }) async {
+    final response = await listPromoRulesWithHttpInfo(archived: archived, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListPromoRulesResponse',) as ListPromoRulesResponse;
     
     }
-    return Future<ListPromoRulesResponse>.value();
+    return null;
   }
 
   /// Replace an automatic discount.
@@ -1994,27 +1842,18 @@ class DiscountsApi {
   /// * [String] id (required):
   ///
   /// * [CreateAutomaticDiscountRequest] createAutomaticDiscountRequest (required):
-  Future<Response> updateAutomaticDiscountWithHttpInfo(String id, CreateAutomaticDiscountRequest createAutomaticDiscountRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createAutomaticDiscountRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAutomaticDiscountRequest');
-    }
-
+  Future<Response> updateAutomaticDiscountWithHttpInfo(String id, CreateAutomaticDiscountRequest createAutomaticDiscountRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automatic-discounts/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createAutomaticDiscountRequest;
+    Object? postBody = createAutomaticDiscountRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2025,8 +1864,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2037,19 +1876,19 @@ class DiscountsApi {
   /// * [String] id (required):
   ///
   /// * [CreateAutomaticDiscountRequest] createAutomaticDiscountRequest (required):
-  Future<CreateAutomaticDiscountResponse> updateAutomaticDiscount(String id, CreateAutomaticDiscountRequest createAutomaticDiscountRequest,) async {
-    final response = await updateAutomaticDiscountWithHttpInfo(id, createAutomaticDiscountRequest,);
+  Future<CreateAutomaticDiscountResponse?> updateAutomaticDiscount(String id, CreateAutomaticDiscountRequest createAutomaticDiscountRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateAutomaticDiscountWithHttpInfo(id, createAutomaticDiscountRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAutomaticDiscountResponse',) as CreateAutomaticDiscountResponse;
     
     }
-    return Future<CreateAutomaticDiscountResponse>.value();
+    return null;
   }
 
   /// Update a discount code. The code itself can be renamed only until it is first used.
@@ -2061,27 +1900,18 @@ class DiscountsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateDiscountCodeRequest] updateDiscountCodeRequest (required):
-  Future<Response> updateDiscountCodeWithHttpInfo(String id, UpdateDiscountCodeRequest updateDiscountCodeRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateDiscountCodeRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateDiscountCodeRequest');
-    }
-
+  Future<Response> updateDiscountCodeWithHttpInfo(String id, UpdateDiscountCodeRequest updateDiscountCodeRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discount-codes/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateDiscountCodeRequest;
+    Object? postBody = updateDiscountCodeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2092,8 +1922,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2104,36 +1934,35 @@ class DiscountsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateDiscountCodeRequest] updateDiscountCodeRequest (required):
-  Future<DiscountCodeResponse> updateDiscountCode(String id, UpdateDiscountCodeRequest updateDiscountCodeRequest,) async {
-    final response = await updateDiscountCodeWithHttpInfo(id, updateDiscountCodeRequest,);
+  Future<DiscountCodeResponse?> updateDiscountCode(String id, UpdateDiscountCodeRequest updateDiscountCodeRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateDiscountCodeWithHttpInfo(id, updateDiscountCodeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DiscountCodeResponse',) as DiscountCodeResponse;
     
     }
-    return Future<DiscountCodeResponse>.value();
+    return null;
   }
 
   /// Patch the store’s gift card settings: `{ enabled?, presetsCents?, allowCustom?, minCents?, maxCents?, expiryMonths? (60|84|120|null), headline? }`.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateDiscountGiftCardSettingWithHttpInfo() async {
+  Future<Response> updateDiscountGiftCardSettingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/gift-cards/settings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2144,25 +1973,25 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Patch the store’s gift card settings: `{ enabled?, presetsCents?, allowCustom?, minCents?, maxCents?, expiryMonths? (60|84|120|null), headline? }`.
-  Future<GetDiscountGiftCardSettingResponse> updateDiscountGiftCardSetting() async {
-    final response = await updateDiscountGiftCardSettingWithHttpInfo();
+  Future<GetDiscountGiftCardSettingResponse?> updateDiscountGiftCardSetting({ Future<void>? abortTrigger, }) async {
+    final response = await updateDiscountGiftCardSettingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDiscountGiftCardSettingResponse',) as GetDiscountGiftCardSettingResponse;
     
     }
-    return Future<GetDiscountGiftCardSettingResponse>.value();
+    return null;
   }
 
   /// Replace a Collection holders deal.
@@ -2172,24 +2001,18 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateDiscountHolderWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updateDiscountHolderWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/holders/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2200,8 +2023,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2210,19 +2033,19 @@ class DiscountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateDiscountHolderResponse> updateDiscountHolder(String id,) async {
-    final response = await updateDiscountHolderWithHttpInfo(id,);
+  Future<CreateDiscountHolderResponse?> updateDiscountHolder(String id, { Future<void>? abortTrigger, }) async {
+    final response = await updateDiscountHolderWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDiscountHolderResponse',) as CreateDiscountHolderResponse;
     
     }
-    return Future<CreateDiscountHolderResponse>.value();
+    return null;
   }
 
   /// Save the offer rules.
@@ -2230,18 +2053,17 @@ class DiscountsApi {
   /// Body `{ bands: [{ minCents, maxCents|null, percentOff }], exclusions?: { nwt?, categories?, listedUnderHours?, labels?, skus? }, platforms: [{ platform, enabled, minPercent? }], followUps?: [{ afterDays, extraPercent }] (up to 2, within 7 days), minInterested? }`. Each marketplace's own minimum applies (Poshmark and Mercari 10%, eBay 5% to 50%, Crossly 1% to 50%); no offer goes under the seller's offer floor (net payout floor and break-even). Saved as one workflow per marketplace, active when enabled; their runs are in Automation run history.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateDiscountOfferRuleWithHttpInfo() async {
+  Future<Response> updateDiscountOfferRuleWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discounts/offer-rules';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2252,27 +2074,27 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Save the offer rules.
   ///
   /// Body `{ bands: [{ minCents, maxCents|null, percentOff }], exclusions?: { nwt?, categories?, listedUnderHours?, labels?, skus? }, platforms: [{ platform, enabled, minPercent? }], followUps?: [{ afterDays, extraPercent }] (up to 2, within 7 days), minInterested? }`. Each marketplace's own minimum applies (Poshmark and Mercari 10%, eBay 5% to 50%, Crossly 1% to 50%); no offer goes under the seller's offer floor (net payout floor and break-even). Saved as one workflow per marketplace, active when enabled; their runs are in Automation run history.
-  Future<GetDiscountOfferRuleResponse> updateDiscountOfferRule() async {
-    final response = await updateDiscountOfferRuleWithHttpInfo();
+  Future<GetDiscountOfferRuleResponse?> updateDiscountOfferRule({ Future<void>? abortTrigger, }) async {
+    final response = await updateDiscountOfferRuleWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDiscountOfferRuleResponse',) as GetDiscountOfferRuleResponse;
     
     }
-    return Future<GetDiscountOfferRuleResponse>.value();
+    return null;
   }
 
   /// Replace a store promo rule.
@@ -2284,27 +2106,18 @@ class DiscountsApi {
   /// * [String] id (required):
   ///
   /// * [CreatePromoRuleRequest] createPromoRuleRequest (required):
-  Future<Response> updatePromoRuleWithHttpInfo(String id, CreatePromoRuleRequest createPromoRuleRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createPromoRuleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createPromoRuleRequest');
-    }
-
+  Future<Response> updatePromoRuleWithHttpInfo(String id, CreatePromoRuleRequest createPromoRuleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/promo-rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createPromoRuleRequest;
+    Object? postBody = createPromoRuleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2315,8 +2128,8 @@ class DiscountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2327,18 +2140,18 @@ class DiscountsApi {
   /// * [String] id (required):
   ///
   /// * [CreatePromoRuleRequest] createPromoRuleRequest (required):
-  Future<PromoRuleResponse> updatePromoRule(String id, CreatePromoRuleRequest createPromoRuleRequest,) async {
-    final response = await updatePromoRuleWithHttpInfo(id, createPromoRuleRequest,);
+  Future<PromoRuleResponse?> updatePromoRule(String id, CreatePromoRuleRequest createPromoRuleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updatePromoRuleWithHttpInfo(id, createPromoRuleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'PromoRuleResponse',) as PromoRuleResponse;
     
     }
-    return Future<PromoRuleResponse>.value();
+    return null;
   }
 }

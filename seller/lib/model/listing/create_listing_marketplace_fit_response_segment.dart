@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -16,100 +16,127 @@ class CreateListingMarketplaceFitResponseSegment {
     this.category,
     this.brand,
     this.priceCents,
-    @required this.listings,
+    required this.listings,
   });
 
-  String category;
+  String? category;
 
-  String brand;
+  String? brand;
 
-  num priceCents;
+  num? priceCents;
 
   num listings;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingMarketplaceFitResponseSegment &&
-     other.category == category &&
-     other.brand == brand &&
-     other.priceCents == priceCents &&
-     other.listings == listings;
+    other.category == category &&
+    other.brand == brand &&
+    other.priceCents == priceCents &&
+    other.listings == listings;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (category == null ? 0 : category.hashCode) +
-    (brand == null ? 0 : brand.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (listings == null ? 0 : listings.hashCode);
+    // ignore: unnecessary_parenthesis
+    (category == null ? 0 : category!.hashCode) +
+    (brand == null ? 0 : brand!.hashCode) +
+    (priceCents == null ? 0 : priceCents!.hashCode) +
+    (listings.hashCode);
 
   @override
   String toString() => 'CreateListingMarketplaceFitResponseSegment[category=$category, brand=$brand, priceCents=$priceCents, listings=$listings]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (category != null) {
-      json[r'category'] = category;
+    if (this.category != null) {
+      json[r'category'] = this.category;
+    } else {
+      json[r'category'] = null;
     }
-    if (brand != null) {
-      json[r'brand'] = brand;
+    if (this.brand != null) {
+      json[r'brand'] = this.brand;
+    } else {
+      json[r'brand'] = null;
     }
-    if (priceCents != null) {
-      json[r'priceCents'] = priceCents;
+    if (this.priceCents != null) {
+      json[r'priceCents'] = this.priceCents;
+    } else {
+      json[r'priceCents'] = null;
     }
-      json[r'listings'] = listings;
+      json[r'listings'] = this.listings;
     return json;
   }
 
   /// Returns a new [CreateListingMarketplaceFitResponseSegment] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingMarketplaceFitResponseSegment fromJson(dynamic value) {
+  static CreateListingMarketplaceFitResponseSegment? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'listings'), 'Required key "CreateListingMarketplaceFitResponseSegment[listings]" is missing from JSON.');
+        assert(json[r'listings'] != null, 'Required key "CreateListingMarketplaceFitResponseSegment[listings]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateListingMarketplaceFitResponseSegment(
         category: mapValueOfType<String>(json, r'category'),
         brand: mapValueOfType<String>(json, r'brand'),
         priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
-        listings: json[r'listings'] == null
-          ? null
-          : num.parse(json[r'listings'].toString()),
+            ? null
+            : num.parse('${json[r'priceCents']}'),
+        listings: num.parse('${json[r'listings']}'),
       );
     }
     return null;
   }
 
-  static List<CreateListingMarketplaceFitResponseSegment> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingMarketplaceFitResponseSegment.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingMarketplaceFitResponseSegment>[];
+  static List<CreateListingMarketplaceFitResponseSegment> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingMarketplaceFitResponseSegment>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingMarketplaceFitResponseSegment.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingMarketplaceFitResponseSegment> mapFromJson(dynamic json) {
     final map = <String, CreateListingMarketplaceFitResponseSegment>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingMarketplaceFitResponseSegment.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingMarketplaceFitResponseSegment.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingMarketplaceFitResponseSegment-objects as value to a dart map
-  static Map<String, List<CreateListingMarketplaceFitResponseSegment>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingMarketplaceFitResponseSegment>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingMarketplaceFitResponseSegment>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingMarketplaceFitResponseSegment.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingMarketplaceFitResponseSegment.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'listings',
+  };
 }
 

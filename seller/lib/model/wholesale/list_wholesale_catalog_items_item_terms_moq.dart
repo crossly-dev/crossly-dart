@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class ListWholesaleCatalogItemsItemTermsMoq {
   /// Returns a new [ListWholesaleCatalogItemsItemTermsMoq] instance.
   ListWholesaleCatalogItemsItemTermsMoq({
-    @required this.value,
-    @required this.source_,
+    required this.value,
+    required this.source_,
   });
 
   num value;
@@ -23,107 +23,136 @@ class ListWholesaleCatalogItemsItemTermsMoq {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWholesaleCatalogItemsItemTermsMoq &&
-     other.value == value &&
-     other.source_ == source_;
+    other.value == value &&
+    other.source_ == source_;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (value == null ? 0 : value.hashCode) +
-    (source_ == null ? 0 : source_.hashCode);
+    // ignore: unnecessary_parenthesis
+    (value.hashCode) +
+    (source_.hashCode);
 
   @override
   String toString() => 'ListWholesaleCatalogItemsItemTermsMoq[value=$value, source_=$source_]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'value'] = value;
-      json[r'source'] = source_;
+      json[r'value'] = this.value;
+      json[r'source'] = this.source_;
     return json;
   }
 
   /// Returns a new [ListWholesaleCatalogItemsItemTermsMoq] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWholesaleCatalogItemsItemTermsMoq fromJson(dynamic value) {
+  static ListWholesaleCatalogItemsItemTermsMoq? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'value'), 'Required key "ListWholesaleCatalogItemsItemTermsMoq[value]" is missing from JSON.');
+        assert(json[r'value'] != null, 'Required key "ListWholesaleCatalogItemsItemTermsMoq[value]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "ListWholesaleCatalogItemsItemTermsMoq[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "ListWholesaleCatalogItemsItemTermsMoq[source]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWholesaleCatalogItemsItemTermsMoq(
-        value: json[r'value'] == null
-          ? null
-          : num.parse(json[r'value'].toString()),
-        source_: ListWholesaleCatalogItemsItemTermsMoqSource_Enum.fromJson(json[r'source']),
+        value: num.parse('${json[r'value']}'),
+        source_: ListWholesaleCatalogItemsItemTermsMoqSource_Enum.fromJson(json[r'source'])!,
       );
     }
     return null;
   }
 
-  static List<ListWholesaleCatalogItemsItemTermsMoq> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWholesaleCatalogItemsItemTermsMoq.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWholesaleCatalogItemsItemTermsMoq>[];
+  static List<ListWholesaleCatalogItemsItemTermsMoq> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWholesaleCatalogItemsItemTermsMoq>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWholesaleCatalogItemsItemTermsMoq.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWholesaleCatalogItemsItemTermsMoq> mapFromJson(dynamic json) {
     final map = <String, ListWholesaleCatalogItemsItemTermsMoq>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWholesaleCatalogItemsItemTermsMoq.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWholesaleCatalogItemsItemTermsMoq.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWholesaleCatalogItemsItemTermsMoq-objects as value to a dart map
-  static Map<String, List<ListWholesaleCatalogItemsItemTermsMoq>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWholesaleCatalogItemsItemTermsMoq>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWholesaleCatalogItemsItemTermsMoq>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWholesaleCatalogItemsItemTermsMoq.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWholesaleCatalogItemsItemTermsMoq.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'value',
+    'source',
+  };
 }
 
 
-class ListWholesaleCatalogItemsItemTermsMoqSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWholesaleCatalogItemsItemTermsMoqSource_Enum._(this.value);
+enum ListWholesaleCatalogItemsItemTermsMoqSource_Enum {
+  default_._(r'default'),
+  item._(r'item'),
+  catalog._(r'catalog'),
+  profile._(r'profile'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWholesaleCatalogItemsItemTermsMoqSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const default_ = ListWholesaleCatalogItemsItemTermsMoqSource_Enum._(r'default');
-  static const item = ListWholesaleCatalogItemsItemTermsMoqSource_Enum._(r'item');
-  static const catalog = ListWholesaleCatalogItemsItemTermsMoqSource_Enum._(r'catalog');
-  static const profile = ListWholesaleCatalogItemsItemTermsMoqSource_Enum._(r'profile');
+  /// Returns the instance of [ListWholesaleCatalogItemsItemTermsMoqSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWholesaleCatalogItemsItemTermsMoqSource_Enum? fromJson(dynamic value) => ListWholesaleCatalogItemsItemTermsMoqSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWholesaleCatalogItemsItemTermsMoqSource_Enum].
-  static const values = <ListWholesaleCatalogItemsItemTermsMoqSource_Enum>[
-    default_,
-    item,
-    catalog,
-    profile,
-  ];
-
-  static ListWholesaleCatalogItemsItemTermsMoqSource_Enum fromJson(dynamic value) =>
-    ListWholesaleCatalogItemsItemTermsMoqSource_EnumTypeTransformer().decode(value);
-
-  static List<ListWholesaleCatalogItemsItemTermsMoqSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWholesaleCatalogItemsItemTermsMoqSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWholesaleCatalogItemsItemTermsMoqSource_Enum>[];
+  /// Returns a [List] containing instances of [ListWholesaleCatalogItemsItemTermsMoqSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWholesaleCatalogItemsItemTermsMoqSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWholesaleCatalogItemsItemTermsMoqSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWholesaleCatalogItemsItemTermsMoqSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWholesaleCatalogItemsItemTermsMoqSource_Enum] to String,
@@ -133,9 +162,10 @@ class ListWholesaleCatalogItemsItemTermsMoqSource_EnumTypeTransformer {
 
   const ListWholesaleCatalogItemsItemTermsMoqSource_EnumTypeTransformer._();
 
-  String encode(ListWholesaleCatalogItemsItemTermsMoqSource_Enum data) => data.value;
+  String encode(ListWholesaleCatalogItemsItemTermsMoqSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWholesaleCatalogItemsItemTermsMoqSource_Enum.
+  /// Returns the instance of [ListWholesaleCatalogItemsItemTermsMoqSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -143,15 +173,18 @@ class ListWholesaleCatalogItemsItemTermsMoqSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWholesaleCatalogItemsItemTermsMoqSource_Enum decode(dynamic data, {bool allowNull}) {
+  ListWholesaleCatalogItemsItemTermsMoqSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWholesaleCatalogItemsItemTermsMoqSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'default': return ListWholesaleCatalogItemsItemTermsMoqSource_Enum.default_;
         case r'item': return ListWholesaleCatalogItemsItemTermsMoqSource_Enum.item;
         case r'catalog': return ListWholesaleCatalogItemsItemTermsMoqSource_Enum.catalog;
         case r'profile': return ListWholesaleCatalogItemsItemTermsMoqSource_Enum.profile;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -159,8 +192,8 @@ class ListWholesaleCatalogItemsItemTermsMoqSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWholesaleCatalogItemsItemTermsMoqSource_EnumTypeTransformer] instance.
-  static ListWholesaleCatalogItemsItemTermsMoqSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWholesaleCatalogItemsItemTermsMoqSource_EnumTypeTransformer? _instance;
 }
 
 

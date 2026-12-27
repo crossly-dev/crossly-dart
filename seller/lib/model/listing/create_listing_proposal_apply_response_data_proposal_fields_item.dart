@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,38 +11,43 @@
 part of openapi.api;
 
 
-class CreateListingProposalApplyResponseDataProposalFieldsItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingProposalApplyResponseDataProposalFieldsItem._(this.value);
+enum CreateListingProposalApplyResponseDataProposalFieldsItem {
+  tags._(r'tags'),
+  description._(r'description'),
+  title._(r'title'),
+  specifics._(r'specifics'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingProposalApplyResponseDataProposalFieldsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const description = CreateListingProposalApplyResponseDataProposalFieldsItem._(r'description');
-  static const tags = CreateListingProposalApplyResponseDataProposalFieldsItem._(r'tags');
-  static const title = CreateListingProposalApplyResponseDataProposalFieldsItem._(r'title');
-  static const specifics = CreateListingProposalApplyResponseDataProposalFieldsItem._(r'specifics');
+  /// Returns the instance of [CreateListingProposalApplyResponseDataProposalFieldsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingProposalApplyResponseDataProposalFieldsItem? fromJson(dynamic value) => CreateListingProposalApplyResponseDataProposalFieldsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingProposalApplyResponseDataProposalFieldsItem].
-  static const values = <CreateListingProposalApplyResponseDataProposalFieldsItem>[
-    description,
-    tags,
-    title,
-    specifics,
-  ];
-
-  static CreateListingProposalApplyResponseDataProposalFieldsItem fromJson(dynamic value) =>
-    CreateListingProposalApplyResponseDataProposalFieldsItemTypeTransformer().decode(value);
-
-  static List<CreateListingProposalApplyResponseDataProposalFieldsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingProposalApplyResponseDataProposalFieldsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingProposalApplyResponseDataProposalFieldsItem>[];
+  /// Returns a [List] containing instances of [CreateListingProposalApplyResponseDataProposalFieldsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingProposalApplyResponseDataProposalFieldsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingProposalApplyResponseDataProposalFieldsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingProposalApplyResponseDataProposalFieldsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingProposalApplyResponseDataProposalFieldsItem] to String,
@@ -52,9 +57,11 @@ class CreateListingProposalApplyResponseDataProposalFieldsItemTypeTransformer {
 
   const CreateListingProposalApplyResponseDataProposalFieldsItemTypeTransformer._();
 
-  String encode(CreateListingProposalApplyResponseDataProposalFieldsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateListingProposalApplyResponseDataProposalFieldsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingProposalApplyResponseDataProposalFieldsItem.
+  /// Returns the instance of [CreateListingProposalApplyResponseDataProposalFieldsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -62,15 +69,18 @@ class CreateListingProposalApplyResponseDataProposalFieldsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingProposalApplyResponseDataProposalFieldsItem decode(dynamic data, {bool allowNull}) {
+  CreateListingProposalApplyResponseDataProposalFieldsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingProposalApplyResponseDataProposalFieldsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'description': return CreateListingProposalApplyResponseDataProposalFieldsItem.description;
+      switch (data) {
         case r'tags': return CreateListingProposalApplyResponseDataProposalFieldsItem.tags;
+        case r'description': return CreateListingProposalApplyResponseDataProposalFieldsItem.description;
         case r'title': return CreateListingProposalApplyResponseDataProposalFieldsItem.title;
         case r'specifics': return CreateListingProposalApplyResponseDataProposalFieldsItem.specifics;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -78,7 +88,7 @@ class CreateListingProposalApplyResponseDataProposalFieldsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateListingProposalApplyResponseDataProposalFieldsItemTypeTransformer] instance.
-  static CreateListingProposalApplyResponseDataProposalFieldsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingProposalApplyResponseDataProposalFieldsItemTypeTransformer? _instance;
 }
 

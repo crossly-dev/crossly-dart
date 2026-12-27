@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class ListVaultMarketBlocksItemOrder {
   /// Returns a new [ListVaultMarketBlocksItemOrder] instance.
   ListVaultMarketBlocksItemOrder({
-    @required this.bookKey,
-    @required this.side,
-    @required this.quantity,
-    @required this.filledQuantity,
+    required this.bookKey,
+    required this.side,
+    required this.quantity,
+    required this.filledQuantity,
     this.avgFillCents,
-    @required this.status,
+    required this.status,
     this.limitCents,
   });
 
@@ -30,48 +30,52 @@ class ListVaultMarketBlocksItemOrder {
 
   num filledQuantity;
 
-  num avgFillCents;
+  num? avgFillCents;
 
   String status;
 
-  num limitCents;
+  num? limitCents;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketBlocksItemOrder &&
-     other.bookKey == bookKey &&
-     other.side == side &&
-     other.quantity == quantity &&
-     other.filledQuantity == filledQuantity &&
-     other.avgFillCents == avgFillCents &&
-     other.status == status &&
-     other.limitCents == limitCents;
+    other.bookKey == bookKey &&
+    other.side == side &&
+    other.quantity == quantity &&
+    other.filledQuantity == filledQuantity &&
+    other.avgFillCents == avgFillCents &&
+    other.status == status &&
+    other.limitCents == limitCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (side == null ? 0 : side.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (filledQuantity == null ? 0 : filledQuantity.hashCode) +
-    (avgFillCents == null ? 0 : avgFillCents.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (limitCents == null ? 0 : limitCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (bookKey.hashCode) +
+    (side.hashCode) +
+    (quantity.hashCode) +
+    (filledQuantity.hashCode) +
+    (avgFillCents == null ? 0 : avgFillCents!.hashCode) +
+    (status.hashCode) +
+    (limitCents == null ? 0 : limitCents!.hashCode);
 
   @override
   String toString() => 'ListVaultMarketBlocksItemOrder[bookKey=$bookKey, side=$side, quantity=$quantity, filledQuantity=$filledQuantity, avgFillCents=$avgFillCents, status=$status, limitCents=$limitCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'bookKey'] = bookKey;
-      json[r'side'] = side;
-      json[r'quantity'] = quantity;
-      json[r'filledQuantity'] = filledQuantity;
-    if (avgFillCents != null) {
-      json[r'avgFillCents'] = avgFillCents;
+      json[r'bookKey'] = this.bookKey;
+      json[r'side'] = this.side;
+      json[r'quantity'] = this.quantity;
+      json[r'filledQuantity'] = this.filledQuantity;
+    if (this.avgFillCents != null) {
+      json[r'avgFillCents'] = this.avgFillCents;
+    } else {
+      json[r'avgFillCents'] = null;
     }
-      json[r'status'] = status;
-    if (limitCents != null) {
-      json[r'limitCents'] = limitCents;
+      json[r'status'] = this.status;
+    if (this.limitCents != null) {
+      json[r'limitCents'] = this.limitCents;
+    } else {
+      json[r'limitCents'] = null;
     }
     return json;
   }
@@ -79,92 +83,130 @@ class ListVaultMarketBlocksItemOrder {
   /// Returns a new [ListVaultMarketBlocksItemOrder] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketBlocksItemOrder fromJson(dynamic value) {
+  static ListVaultMarketBlocksItemOrder? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'bookKey'), 'Required key "ListVaultMarketBlocksItemOrder[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "ListVaultMarketBlocksItemOrder[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'side'), 'Required key "ListVaultMarketBlocksItemOrder[side]" is missing from JSON.');
+        assert(json[r'side'] != null, 'Required key "ListVaultMarketBlocksItemOrder[side]" has a null value in JSON.');
+        assert(json.containsKey(r'quantity'), 'Required key "ListVaultMarketBlocksItemOrder[quantity]" is missing from JSON.');
+        assert(json[r'quantity'] != null, 'Required key "ListVaultMarketBlocksItemOrder[quantity]" has a null value in JSON.');
+        assert(json.containsKey(r'filledQuantity'), 'Required key "ListVaultMarketBlocksItemOrder[filledQuantity]" is missing from JSON.');
+        assert(json[r'filledQuantity'] != null, 'Required key "ListVaultMarketBlocksItemOrder[filledQuantity]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListVaultMarketBlocksItemOrder[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListVaultMarketBlocksItemOrder[status]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketBlocksItemOrder(
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
-        side: ListVaultMarketBlocksItemOrderSideEnum.fromJson(json[r'side']),
-        quantity: json[r'quantity'] == null
-          ? null
-          : num.parse(json[r'quantity'].toString()),
-        filledQuantity: json[r'filledQuantity'] == null
-          ? null
-          : num.parse(json[r'filledQuantity'].toString()),
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
+        side: ListVaultMarketBlocksItemOrderSideEnum.fromJson(json[r'side'])!,
+        quantity: num.parse('${json[r'quantity']}'),
+        filledQuantity: num.parse('${json[r'filledQuantity']}'),
         avgFillCents: json[r'avgFillCents'] == null
-          ? null
-          : num.parse(json[r'avgFillCents'].toString()),
-        status: mapValueOfType<String>(json, r'status'),
+            ? null
+            : num.parse('${json[r'avgFillCents']}'),
+        status: mapValueOfType<String>(json, r'status')!,
         limitCents: json[r'limitCents'] == null
-          ? null
-          : num.parse(json[r'limitCents'].toString()),
+            ? null
+            : num.parse('${json[r'limitCents']}'),
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketBlocksItemOrder> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketBlocksItemOrder.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketBlocksItemOrder>[];
+  static List<ListVaultMarketBlocksItemOrder> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketBlocksItemOrder>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketBlocksItemOrder.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketBlocksItemOrder> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketBlocksItemOrder>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketBlocksItemOrder.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketBlocksItemOrder.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketBlocksItemOrder-objects as value to a dart map
-  static Map<String, List<ListVaultMarketBlocksItemOrder>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketBlocksItemOrder>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketBlocksItemOrder>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketBlocksItemOrder.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketBlocksItemOrder.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'bookKey',
+    'side',
+    'quantity',
+    'filledQuantity',
+    'status',
+  };
 }
 
 
-class ListVaultMarketBlocksItemOrderSideEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketBlocksItemOrderSideEnum._(this.value);
+enum ListVaultMarketBlocksItemOrderSideEnum {
+  buy._(r'buy'),
+  sell._(r'sell'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketBlocksItemOrderSideEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const buy = ListVaultMarketBlocksItemOrderSideEnum._(r'buy');
-  static const sell = ListVaultMarketBlocksItemOrderSideEnum._(r'sell');
+  /// Returns the instance of [ListVaultMarketBlocksItemOrderSideEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketBlocksItemOrderSideEnum? fromJson(dynamic value) => ListVaultMarketBlocksItemOrderSideEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketBlocksItemOrderSideEnum].
-  static const values = <ListVaultMarketBlocksItemOrderSideEnum>[
-    buy,
-    sell,
-  ];
-
-  static ListVaultMarketBlocksItemOrderSideEnum fromJson(dynamic value) =>
-    ListVaultMarketBlocksItemOrderSideEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketBlocksItemOrderSideEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketBlocksItemOrderSideEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketBlocksItemOrderSideEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketBlocksItemOrderSideEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketBlocksItemOrderSideEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketBlocksItemOrderSideEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketBlocksItemOrderSideEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketBlocksItemOrderSideEnum] to String,
@@ -174,9 +216,10 @@ class ListVaultMarketBlocksItemOrderSideEnumTypeTransformer {
 
   const ListVaultMarketBlocksItemOrderSideEnumTypeTransformer._();
 
-  String encode(ListVaultMarketBlocksItemOrderSideEnum data) => data.value;
+  String encode(ListVaultMarketBlocksItemOrderSideEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketBlocksItemOrderSideEnum.
+  /// Returns the instance of [ListVaultMarketBlocksItemOrderSideEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -184,13 +227,16 @@ class ListVaultMarketBlocksItemOrderSideEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketBlocksItemOrderSideEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketBlocksItemOrderSideEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketBlocksItemOrderSideEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'buy': return ListVaultMarketBlocksItemOrderSideEnum.buy;
         case r'sell': return ListVaultMarketBlocksItemOrderSideEnum.sell;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -198,8 +244,8 @@ class ListVaultMarketBlocksItemOrderSideEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketBlocksItemOrderSideEnumTypeTransformer] instance.
-  static ListVaultMarketBlocksItemOrderSideEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketBlocksItemOrderSideEnumTypeTransformer? _instance;
 }
 
 

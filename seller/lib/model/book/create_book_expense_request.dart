@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateBookExpenseRequest {
   /// Returns a new [CreateBookExpenseRequest] instance.
   CreateBookExpenseRequest({
-    @required this.date,
-    @required this.amountCents,
-    @required this.category,
+    required this.date,
+    required this.amountCents,
+    required this.category,
     this.vendor,
     this.description,
     this.receiptUrl,
@@ -25,67 +25,77 @@ class CreateBookExpenseRequest {
 
   String date;
 
-  // minimum: 0
-  // maximum: 100000000
+  /// Minimum value: 0
+  /// Maximum value: 100000000
   int amountCents;
 
   String category;
 
-  String vendor;
+  String? vendor;
 
-  String description;
+  String? description;
 
-  String receiptUrl;
+  String? receiptUrl;
 
-  CreateBookExpenseRequestRecurringEnum recurring;
+  CreateBookExpenseRequestRecurringEnum? recurring;
 
-  String recurringUntil;
+  String? recurringUntil;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBookExpenseRequest &&
-     other.date == date &&
-     other.amountCents == amountCents &&
-     other.category == category &&
-     other.vendor == vendor &&
-     other.description == description &&
-     other.receiptUrl == receiptUrl &&
-     other.recurring == recurring &&
-     other.recurringUntil == recurringUntil;
+    other.date == date &&
+    other.amountCents == amountCents &&
+    other.category == category &&
+    other.vendor == vendor &&
+    other.description == description &&
+    other.receiptUrl == receiptUrl &&
+    other.recurring == recurring &&
+    other.recurringUntil == recurringUntil;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (date == null ? 0 : date.hashCode) +
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (category == null ? 0 : category.hashCode) +
-    (vendor == null ? 0 : vendor.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (receiptUrl == null ? 0 : receiptUrl.hashCode) +
-    (recurring == null ? 0 : recurring.hashCode) +
-    (recurringUntil == null ? 0 : recurringUntil.hashCode);
+    // ignore: unnecessary_parenthesis
+    (date.hashCode) +
+    (amountCents.hashCode) +
+    (category.hashCode) +
+    (vendor == null ? 0 : vendor!.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (receiptUrl == null ? 0 : receiptUrl!.hashCode) +
+    (recurring == null ? 0 : recurring!.hashCode) +
+    (recurringUntil == null ? 0 : recurringUntil!.hashCode);
 
   @override
   String toString() => 'CreateBookExpenseRequest[date=$date, amountCents=$amountCents, category=$category, vendor=$vendor, description=$description, receiptUrl=$receiptUrl, recurring=$recurring, recurringUntil=$recurringUntil]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'date'] = date;
-      json[r'amountCents'] = amountCents;
-      json[r'category'] = category;
-    if (vendor != null) {
-      json[r'vendor'] = vendor;
+      json[r'date'] = this.date;
+      json[r'amountCents'] = this.amountCents;
+      json[r'category'] = this.category;
+    if (this.vendor != null) {
+      json[r'vendor'] = this.vendor;
+    } else {
+      json[r'vendor'] = null;
     }
-    if (description != null) {
-      json[r'description'] = description;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (receiptUrl != null) {
-      json[r'receiptUrl'] = receiptUrl;
+    if (this.receiptUrl != null) {
+      json[r'receiptUrl'] = this.receiptUrl;
+    } else {
+      json[r'receiptUrl'] = null;
     }
-    if (recurring != null) {
-      json[r'recurring'] = recurring;
+    if (this.recurring != null) {
+      json[r'recurring'] = this.recurring;
+    } else {
+      json[r'recurring'] = null;
     }
-    if (recurringUntil != null) {
-      json[r'recurringUntil'] = recurringUntil;
+    if (this.recurringUntil != null) {
+      json[r'recurringUntil'] = this.recurringUntil;
+    } else {
+      json[r'recurringUntil'] = null;
     }
     return json;
   }
@@ -93,13 +103,27 @@ class CreateBookExpenseRequest {
   /// Returns a new [CreateBookExpenseRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBookExpenseRequest fromJson(dynamic value) {
+  static CreateBookExpenseRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'date'), 'Required key "CreateBookExpenseRequest[date]" is missing from JSON.');
+        assert(json[r'date'] != null, 'Required key "CreateBookExpenseRequest[date]" has a null value in JSON.');
+        assert(json.containsKey(r'amountCents'), 'Required key "CreateBookExpenseRequest[amountCents]" is missing from JSON.');
+        assert(json[r'amountCents'] != null, 'Required key "CreateBookExpenseRequest[amountCents]" has a null value in JSON.');
+        assert(json.containsKey(r'category'), 'Required key "CreateBookExpenseRequest[category]" is missing from JSON.');
+        assert(json[r'category'] != null, 'Required key "CreateBookExpenseRequest[category]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateBookExpenseRequest(
-        date: mapValueOfType<String>(json, r'date'),
-        amountCents: mapValueOfType<int>(json, r'amountCents'),
-        category: mapValueOfType<String>(json, r'category'),
+        date: mapValueOfType<String>(json, r'date')!,
+        amountCents: mapValueOfType<int>(json, r'amountCents')!,
+        category: mapValueOfType<String>(json, r'category')!,
         vendor: mapValueOfType<String>(json, r'vendor'),
         description: mapValueOfType<String>(json, r'description'),
         receiptUrl: mapValueOfType<String>(json, r'receiptUrl'),
@@ -110,68 +134,90 @@ class CreateBookExpenseRequest {
     return null;
   }
 
-  static List<CreateBookExpenseRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBookExpenseRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBookExpenseRequest>[];
+  static List<CreateBookExpenseRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBookExpenseRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBookExpenseRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBookExpenseRequest> mapFromJson(dynamic json) {
     final map = <String, CreateBookExpenseRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBookExpenseRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBookExpenseRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBookExpenseRequest-objects as value to a dart map
-  static Map<String, List<CreateBookExpenseRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBookExpenseRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBookExpenseRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBookExpenseRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBookExpenseRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'date',
+    'amountCents',
+    'category',
+  };
 }
 
 
-class CreateBookExpenseRequestRecurringEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateBookExpenseRequestRecurringEnum._(this.value);
+enum CreateBookExpenseRequestRecurringEnum {
+  monthly._(r'monthly'),
+  yearly._(r'yearly'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateBookExpenseRequestRecurringEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const monthly = CreateBookExpenseRequestRecurringEnum._(r'monthly');
-  static const yearly = CreateBookExpenseRequestRecurringEnum._(r'yearly');
+  /// Returns the instance of [CreateBookExpenseRequestRecurringEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateBookExpenseRequestRecurringEnum? fromJson(dynamic value) => CreateBookExpenseRequestRecurringEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateBookExpenseRequestRecurringEnum].
-  static const values = <CreateBookExpenseRequestRecurringEnum>[
-    monthly,
-    yearly,
-  ];
-
-  static CreateBookExpenseRequestRecurringEnum fromJson(dynamic value) =>
-    CreateBookExpenseRequestRecurringEnumTypeTransformer().decode(value);
-
-  static List<CreateBookExpenseRequestRecurringEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBookExpenseRequestRecurringEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBookExpenseRequestRecurringEnum>[];
+  /// Returns a [List] containing instances of [CreateBookExpenseRequestRecurringEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateBookExpenseRequestRecurringEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBookExpenseRequestRecurringEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBookExpenseRequestRecurringEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateBookExpenseRequestRecurringEnum] to String,
@@ -181,9 +227,10 @@ class CreateBookExpenseRequestRecurringEnumTypeTransformer {
 
   const CreateBookExpenseRequestRecurringEnumTypeTransformer._();
 
-  String encode(CreateBookExpenseRequestRecurringEnum data) => data.value;
+  String encode(CreateBookExpenseRequestRecurringEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateBookExpenseRequestRecurringEnum.
+  /// Returns the instance of [CreateBookExpenseRequestRecurringEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -191,13 +238,16 @@ class CreateBookExpenseRequestRecurringEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateBookExpenseRequestRecurringEnum decode(dynamic data, {bool allowNull}) {
+  CreateBookExpenseRequestRecurringEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateBookExpenseRequestRecurringEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'monthly': return CreateBookExpenseRequestRecurringEnum.monthly;
         case r'yearly': return CreateBookExpenseRequestRecurringEnum.yearly;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -205,8 +255,8 @@ class CreateBookExpenseRequestRecurringEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateBookExpenseRequestRecurringEnumTypeTransformer] instance.
-  static CreateBookExpenseRequestRecurringEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateBookExpenseRequestRecurringEnumTypeTransformer? _instance;
 }
 
 

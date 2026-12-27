@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,108 +13,136 @@ part of openapi.api;
 class GetDetectedEventStartingPointResponseData {
   /// Returns a new [GetDetectedEventStartingPointResponseData] instance.
   GetDetectedEventStartingPointResponseData({
-    @required this.startingPoint,
+    required this.startingPoint,
   });
 
   GetDetectedEventStartingPointResponseDataStartingPointEnum startingPoint;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetDetectedEventStartingPointResponseData &&
-     other.startingPoint == startingPoint;
+    other.startingPoint == startingPoint;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (startingPoint == null ? 0 : startingPoint.hashCode);
+    // ignore: unnecessary_parenthesis
+    (startingPoint.hashCode);
 
   @override
   String toString() => 'GetDetectedEventStartingPointResponseData[startingPoint=$startingPoint]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'startingPoint'] = startingPoint;
+      json[r'startingPoint'] = this.startingPoint;
     return json;
   }
 
   /// Returns a new [GetDetectedEventStartingPointResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetDetectedEventStartingPointResponseData fromJson(dynamic value) {
+  static GetDetectedEventStartingPointResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'startingPoint'), 'Required key "GetDetectedEventStartingPointResponseData[startingPoint]" is missing from JSON.');
+        assert(json[r'startingPoint'] != null, 'Required key "GetDetectedEventStartingPointResponseData[startingPoint]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetDetectedEventStartingPointResponseData(
-        startingPoint: GetDetectedEventStartingPointResponseDataStartingPointEnum.fromJson(json[r'startingPoint']),
+        startingPoint: GetDetectedEventStartingPointResponseDataStartingPointEnum.fromJson(json[r'startingPoint'])!,
       );
     }
     return null;
   }
 
-  static List<GetDetectedEventStartingPointResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDetectedEventStartingPointResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDetectedEventStartingPointResponseData>[];
+  static List<GetDetectedEventStartingPointResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDetectedEventStartingPointResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDetectedEventStartingPointResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetDetectedEventStartingPointResponseData> mapFromJson(dynamic json) {
     final map = <String, GetDetectedEventStartingPointResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetDetectedEventStartingPointResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetDetectedEventStartingPointResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetDetectedEventStartingPointResponseData-objects as value to a dart map
-  static Map<String, List<GetDetectedEventStartingPointResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetDetectedEventStartingPointResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetDetectedEventStartingPointResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetDetectedEventStartingPointResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetDetectedEventStartingPointResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'startingPoint',
+  };
 }
 
 
-class GetDetectedEventStartingPointResponseDataStartingPointEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetDetectedEventStartingPointResponseDataStartingPointEnum._(this.value);
+enum GetDetectedEventStartingPointResponseDataStartingPointEnum {
+  custom._(r'custom'),
+  handsOn._(r'hands_on'),
+  balanced._(r'balanced'),
+  handsOff._(r'hands_off'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetDetectedEventStartingPointResponseDataStartingPointEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const custom = GetDetectedEventStartingPointResponseDataStartingPointEnum._(r'custom');
-  static const handsOn = GetDetectedEventStartingPointResponseDataStartingPointEnum._(r'hands_on');
-  static const balanced = GetDetectedEventStartingPointResponseDataStartingPointEnum._(r'balanced');
-  static const handsOff = GetDetectedEventStartingPointResponseDataStartingPointEnum._(r'hands_off');
+  /// Returns the instance of [GetDetectedEventStartingPointResponseDataStartingPointEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetDetectedEventStartingPointResponseDataStartingPointEnum? fromJson(dynamic value) => GetDetectedEventStartingPointResponseDataStartingPointEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetDetectedEventStartingPointResponseDataStartingPointEnum].
-  static const values = <GetDetectedEventStartingPointResponseDataStartingPointEnum>[
-    custom,
-    handsOn,
-    balanced,
-    handsOff,
-  ];
-
-  static GetDetectedEventStartingPointResponseDataStartingPointEnum fromJson(dynamic value) =>
-    GetDetectedEventStartingPointResponseDataStartingPointEnumTypeTransformer().decode(value);
-
-  static List<GetDetectedEventStartingPointResponseDataStartingPointEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDetectedEventStartingPointResponseDataStartingPointEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDetectedEventStartingPointResponseDataStartingPointEnum>[];
+  /// Returns a [List] containing instances of [GetDetectedEventStartingPointResponseDataStartingPointEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetDetectedEventStartingPointResponseDataStartingPointEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDetectedEventStartingPointResponseDataStartingPointEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDetectedEventStartingPointResponseDataStartingPointEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetDetectedEventStartingPointResponseDataStartingPointEnum] to String,
@@ -124,9 +152,10 @@ class GetDetectedEventStartingPointResponseDataStartingPointEnumTypeTransformer 
 
   const GetDetectedEventStartingPointResponseDataStartingPointEnumTypeTransformer._();
 
-  String encode(GetDetectedEventStartingPointResponseDataStartingPointEnum data) => data.value;
+  String encode(GetDetectedEventStartingPointResponseDataStartingPointEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetDetectedEventStartingPointResponseDataStartingPointEnum.
+  /// Returns the instance of [GetDetectedEventStartingPointResponseDataStartingPointEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -134,15 +163,18 @@ class GetDetectedEventStartingPointResponseDataStartingPointEnumTypeTransformer 
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetDetectedEventStartingPointResponseDataStartingPointEnum decode(dynamic data, {bool allowNull}) {
+  GetDetectedEventStartingPointResponseDataStartingPointEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetDetectedEventStartingPointResponseDataStartingPointEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'custom': return GetDetectedEventStartingPointResponseDataStartingPointEnum.custom;
         case r'hands_on': return GetDetectedEventStartingPointResponseDataStartingPointEnum.handsOn;
         case r'balanced': return GetDetectedEventStartingPointResponseDataStartingPointEnum.balanced;
         case r'hands_off': return GetDetectedEventStartingPointResponseDataStartingPointEnum.handsOff;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -150,8 +182,8 @@ class GetDetectedEventStartingPointResponseDataStartingPointEnumTypeTransformer 
     return null;
   }
 
-  /// Singleton [GetDetectedEventStartingPointResponseDataStartingPointEnumTypeTransformer] instance.
-  static GetDetectedEventStartingPointResponseDataStartingPointEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetDetectedEventStartingPointResponseDataStartingPointEnumTypeTransformer? _instance;
 }
 
 

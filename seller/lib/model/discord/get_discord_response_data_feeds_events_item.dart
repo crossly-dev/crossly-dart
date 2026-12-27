@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,34 +11,41 @@
 part of openapi.api;
 
 
-class GetDiscordResponseDataFeedsEventsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetDiscordResponseDataFeedsEventsItem._(this.value);
+enum GetDiscordResponseDataFeedsEventsItem {
+  sales._(r'sales'),
+  listings._(r'listings'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetDiscordResponseDataFeedsEventsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sales = GetDiscordResponseDataFeedsEventsItem._(r'sales');
-  static const listings = GetDiscordResponseDataFeedsEventsItem._(r'listings');
+  /// Returns the instance of [GetDiscordResponseDataFeedsEventsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetDiscordResponseDataFeedsEventsItem? fromJson(dynamic value) => GetDiscordResponseDataFeedsEventsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetDiscordResponseDataFeedsEventsItem].
-  static const values = <GetDiscordResponseDataFeedsEventsItem>[
-    sales,
-    listings,
-  ];
-
-  static GetDiscordResponseDataFeedsEventsItem fromJson(dynamic value) =>
-    GetDiscordResponseDataFeedsEventsItemTypeTransformer().decode(value);
-
-  static List<GetDiscordResponseDataFeedsEventsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDiscordResponseDataFeedsEventsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDiscordResponseDataFeedsEventsItem>[];
+  /// Returns a [List] containing instances of [GetDiscordResponseDataFeedsEventsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetDiscordResponseDataFeedsEventsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDiscordResponseDataFeedsEventsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDiscordResponseDataFeedsEventsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetDiscordResponseDataFeedsEventsItem] to String,
@@ -48,9 +55,11 @@ class GetDiscordResponseDataFeedsEventsItemTypeTransformer {
 
   const GetDiscordResponseDataFeedsEventsItemTypeTransformer._();
 
-  String encode(GetDiscordResponseDataFeedsEventsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetDiscordResponseDataFeedsEventsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetDiscordResponseDataFeedsEventsItem.
+  /// Returns the instance of [GetDiscordResponseDataFeedsEventsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -58,13 +67,16 @@ class GetDiscordResponseDataFeedsEventsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetDiscordResponseDataFeedsEventsItem decode(dynamic data, {bool allowNull}) {
+  GetDiscordResponseDataFeedsEventsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetDiscordResponseDataFeedsEventsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'sales': return GetDiscordResponseDataFeedsEventsItem.sales;
         case r'listings': return GetDiscordResponseDataFeedsEventsItem.listings;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -72,7 +84,7 @@ class GetDiscordResponseDataFeedsEventsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetDiscordResponseDataFeedsEventsItemTypeTransformer] instance.
-  static GetDiscordResponseDataFeedsEventsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetDiscordResponseDataFeedsEventsItemTypeTransformer? _instance;
 }
 

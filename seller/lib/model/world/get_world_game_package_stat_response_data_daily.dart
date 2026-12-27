@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,19 +13,19 @@ part of openapi.api;
 class GetWorldGamePackageStatResponseDataDaily {
   /// Returns a new [GetWorldGamePackageStatResponseDataDaily] instance.
   GetWorldGamePackageStatResponseDataDaily({
-    @required this.day,
-    @required this.uniques,
-    @required this.sessions,
-    @required this.newPlayers,
-    @required this.playtimeSeconds,
-    @required this.firstPlayBounces,
-    @required this.d1Retained,
-    @required this.d7Retained,
-    @required this.d28Retained,
-    @required this.votes,
-    @required this.reports,
-    @required this.crashes,
-    @required this.spendCents,
+    required this.day,
+    required this.uniques,
+    required this.sessions,
+    required this.newPlayers,
+    required this.playtimeSeconds,
+    required this.firstPlayBounces,
+    required this.d1Retained,
+    required this.d7Retained,
+    required this.d28Retained,
+    required this.votes,
+    required this.reports,
+    required this.crashes,
+    required this.spendCents,
   });
 
   String day;
@@ -56,137 +56,172 @@ class GetWorldGamePackageStatResponseDataDaily {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldGamePackageStatResponseDataDaily &&
-     other.day == day &&
-     other.uniques == uniques &&
-     other.sessions == sessions &&
-     other.newPlayers == newPlayers &&
-     other.playtimeSeconds == playtimeSeconds &&
-     other.firstPlayBounces == firstPlayBounces &&
-     other.d1Retained == d1Retained &&
-     other.d7Retained == d7Retained &&
-     other.d28Retained == d28Retained &&
-     other.votes == votes &&
-     other.reports == reports &&
-     other.crashes == crashes &&
-     other.spendCents == spendCents;
+    other.day == day &&
+    other.uniques == uniques &&
+    other.sessions == sessions &&
+    other.newPlayers == newPlayers &&
+    other.playtimeSeconds == playtimeSeconds &&
+    other.firstPlayBounces == firstPlayBounces &&
+    other.d1Retained == d1Retained &&
+    other.d7Retained == d7Retained &&
+    other.d28Retained == d28Retained &&
+    other.votes == votes &&
+    other.reports == reports &&
+    other.crashes == crashes &&
+    other.spendCents == spendCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (day == null ? 0 : day.hashCode) +
-    (uniques == null ? 0 : uniques.hashCode) +
-    (sessions == null ? 0 : sessions.hashCode) +
-    (newPlayers == null ? 0 : newPlayers.hashCode) +
-    (playtimeSeconds == null ? 0 : playtimeSeconds.hashCode) +
-    (firstPlayBounces == null ? 0 : firstPlayBounces.hashCode) +
-    (d1Retained == null ? 0 : d1Retained.hashCode) +
-    (d7Retained == null ? 0 : d7Retained.hashCode) +
-    (d28Retained == null ? 0 : d28Retained.hashCode) +
-    (votes == null ? 0 : votes.hashCode) +
-    (reports == null ? 0 : reports.hashCode) +
-    (crashes == null ? 0 : crashes.hashCode) +
-    (spendCents == null ? 0 : spendCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (day.hashCode) +
+    (uniques.hashCode) +
+    (sessions.hashCode) +
+    (newPlayers.hashCode) +
+    (playtimeSeconds.hashCode) +
+    (firstPlayBounces.hashCode) +
+    (d1Retained.hashCode) +
+    (d7Retained.hashCode) +
+    (d28Retained.hashCode) +
+    (votes.hashCode) +
+    (reports.hashCode) +
+    (crashes.hashCode) +
+    (spendCents.hashCode);
 
   @override
   String toString() => 'GetWorldGamePackageStatResponseDataDaily[day=$day, uniques=$uniques, sessions=$sessions, newPlayers=$newPlayers, playtimeSeconds=$playtimeSeconds, firstPlayBounces=$firstPlayBounces, d1Retained=$d1Retained, d7Retained=$d7Retained, d28Retained=$d28Retained, votes=$votes, reports=$reports, crashes=$crashes, spendCents=$spendCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'day'] = day;
-      json[r'uniques'] = uniques;
-      json[r'sessions'] = sessions;
-      json[r'newPlayers'] = newPlayers;
-      json[r'playtimeSeconds'] = playtimeSeconds;
-      json[r'firstPlayBounces'] = firstPlayBounces;
-      json[r'd1Retained'] = d1Retained;
-      json[r'd7Retained'] = d7Retained;
-      json[r'd28Retained'] = d28Retained;
-      json[r'votes'] = votes;
-      json[r'reports'] = reports;
-      json[r'crashes'] = crashes;
-      json[r'spendCents'] = spendCents;
+      json[r'day'] = this.day;
+      json[r'uniques'] = this.uniques;
+      json[r'sessions'] = this.sessions;
+      json[r'newPlayers'] = this.newPlayers;
+      json[r'playtimeSeconds'] = this.playtimeSeconds;
+      json[r'firstPlayBounces'] = this.firstPlayBounces;
+      json[r'd1Retained'] = this.d1Retained;
+      json[r'd7Retained'] = this.d7Retained;
+      json[r'd28Retained'] = this.d28Retained;
+      json[r'votes'] = this.votes;
+      json[r'reports'] = this.reports;
+      json[r'crashes'] = this.crashes;
+      json[r'spendCents'] = this.spendCents;
     return json;
   }
 
   /// Returns a new [GetWorldGamePackageStatResponseDataDaily] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldGamePackageStatResponseDataDaily fromJson(dynamic value) {
+  static GetWorldGamePackageStatResponseDataDaily? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'day'), 'Required key "GetWorldGamePackageStatResponseDataDaily[day]" is missing from JSON.');
+        assert(json[r'day'] != null, 'Required key "GetWorldGamePackageStatResponseDataDaily[day]" has a null value in JSON.');
+        assert(json.containsKey(r'uniques'), 'Required key "GetWorldGamePackageStatResponseDataDaily[uniques]" is missing from JSON.');
+        assert(json[r'uniques'] != null, 'Required key "GetWorldGamePackageStatResponseDataDaily[uniques]" has a null value in JSON.');
+        assert(json.containsKey(r'sessions'), 'Required key "GetWorldGamePackageStatResponseDataDaily[sessions]" is missing from JSON.');
+        assert(json[r'sessions'] != null, 'Required key "GetWorldGamePackageStatResponseDataDaily[sessions]" has a null value in JSON.');
+        assert(json.containsKey(r'newPlayers'), 'Required key "GetWorldGamePackageStatResponseDataDaily[newPlayers]" is missing from JSON.');
+        assert(json[r'newPlayers'] != null, 'Required key "GetWorldGamePackageStatResponseDataDaily[newPlayers]" has a null value in JSON.');
+        assert(json.containsKey(r'playtimeSeconds'), 'Required key "GetWorldGamePackageStatResponseDataDaily[playtimeSeconds]" is missing from JSON.');
+        assert(json[r'playtimeSeconds'] != null, 'Required key "GetWorldGamePackageStatResponseDataDaily[playtimeSeconds]" has a null value in JSON.');
+        assert(json.containsKey(r'firstPlayBounces'), 'Required key "GetWorldGamePackageStatResponseDataDaily[firstPlayBounces]" is missing from JSON.');
+        assert(json[r'firstPlayBounces'] != null, 'Required key "GetWorldGamePackageStatResponseDataDaily[firstPlayBounces]" has a null value in JSON.');
+        assert(json.containsKey(r'd1Retained'), 'Required key "GetWorldGamePackageStatResponseDataDaily[d1Retained]" is missing from JSON.');
+        assert(json[r'd1Retained'] != null, 'Required key "GetWorldGamePackageStatResponseDataDaily[d1Retained]" has a null value in JSON.');
+        assert(json.containsKey(r'd7Retained'), 'Required key "GetWorldGamePackageStatResponseDataDaily[d7Retained]" is missing from JSON.');
+        assert(json[r'd7Retained'] != null, 'Required key "GetWorldGamePackageStatResponseDataDaily[d7Retained]" has a null value in JSON.');
+        assert(json.containsKey(r'd28Retained'), 'Required key "GetWorldGamePackageStatResponseDataDaily[d28Retained]" is missing from JSON.');
+        assert(json[r'd28Retained'] != null, 'Required key "GetWorldGamePackageStatResponseDataDaily[d28Retained]" has a null value in JSON.');
+        assert(json.containsKey(r'votes'), 'Required key "GetWorldGamePackageStatResponseDataDaily[votes]" is missing from JSON.');
+        assert(json[r'votes'] != null, 'Required key "GetWorldGamePackageStatResponseDataDaily[votes]" has a null value in JSON.');
+        assert(json.containsKey(r'reports'), 'Required key "GetWorldGamePackageStatResponseDataDaily[reports]" is missing from JSON.');
+        assert(json[r'reports'] != null, 'Required key "GetWorldGamePackageStatResponseDataDaily[reports]" has a null value in JSON.');
+        assert(json.containsKey(r'crashes'), 'Required key "GetWorldGamePackageStatResponseDataDaily[crashes]" is missing from JSON.');
+        assert(json[r'crashes'] != null, 'Required key "GetWorldGamePackageStatResponseDataDaily[crashes]" has a null value in JSON.');
+        assert(json.containsKey(r'spendCents'), 'Required key "GetWorldGamePackageStatResponseDataDaily[spendCents]" is missing from JSON.');
+        assert(json[r'spendCents'] != null, 'Required key "GetWorldGamePackageStatResponseDataDaily[spendCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldGamePackageStatResponseDataDaily(
-        day: mapValueOfType<String>(json, r'day'),
-        uniques: json[r'uniques'] == null
-          ? null
-          : num.parse(json[r'uniques'].toString()),
-        sessions: json[r'sessions'] == null
-          ? null
-          : num.parse(json[r'sessions'].toString()),
-        newPlayers: json[r'newPlayers'] == null
-          ? null
-          : num.parse(json[r'newPlayers'].toString()),
-        playtimeSeconds: json[r'playtimeSeconds'] == null
-          ? null
-          : num.parse(json[r'playtimeSeconds'].toString()),
-        firstPlayBounces: json[r'firstPlayBounces'] == null
-          ? null
-          : num.parse(json[r'firstPlayBounces'].toString()),
-        d1Retained: json[r'd1Retained'] == null
-          ? null
-          : num.parse(json[r'd1Retained'].toString()),
-        d7Retained: json[r'd7Retained'] == null
-          ? null
-          : num.parse(json[r'd7Retained'].toString()),
-        d28Retained: json[r'd28Retained'] == null
-          ? null
-          : num.parse(json[r'd28Retained'].toString()),
-        votes: json[r'votes'] == null
-          ? null
-          : num.parse(json[r'votes'].toString()),
-        reports: json[r'reports'] == null
-          ? null
-          : num.parse(json[r'reports'].toString()),
-        crashes: json[r'crashes'] == null
-          ? null
-          : num.parse(json[r'crashes'].toString()),
-        spendCents: json[r'spendCents'] == null
-          ? null
-          : num.parse(json[r'spendCents'].toString()),
+        day: mapValueOfType<String>(json, r'day')!,
+        uniques: num.parse('${json[r'uniques']}'),
+        sessions: num.parse('${json[r'sessions']}'),
+        newPlayers: num.parse('${json[r'newPlayers']}'),
+        playtimeSeconds: num.parse('${json[r'playtimeSeconds']}'),
+        firstPlayBounces: num.parse('${json[r'firstPlayBounces']}'),
+        d1Retained: num.parse('${json[r'd1Retained']}'),
+        d7Retained: num.parse('${json[r'd7Retained']}'),
+        d28Retained: num.parse('${json[r'd28Retained']}'),
+        votes: num.parse('${json[r'votes']}'),
+        reports: num.parse('${json[r'reports']}'),
+        crashes: num.parse('${json[r'crashes']}'),
+        spendCents: num.parse('${json[r'spendCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetWorldGamePackageStatResponseDataDaily> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGamePackageStatResponseDataDaily.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGamePackageStatResponseDataDaily>[];
+  static List<GetWorldGamePackageStatResponseDataDaily> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGamePackageStatResponseDataDaily>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGamePackageStatResponseDataDaily.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldGamePackageStatResponseDataDaily> mapFromJson(dynamic json) {
     final map = <String, GetWorldGamePackageStatResponseDataDaily>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldGamePackageStatResponseDataDaily.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldGamePackageStatResponseDataDaily.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldGamePackageStatResponseDataDaily-objects as value to a dart map
-  static Map<String, List<GetWorldGamePackageStatResponseDataDaily>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldGamePackageStatResponseDataDaily>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldGamePackageStatResponseDataDaily>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldGamePackageStatResponseDataDaily.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldGamePackageStatResponseDataDaily.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'day',
+    'uniques',
+    'sessions',
+    'newPlayers',
+    'playtimeSeconds',
+    'firstPlayBounces',
+    'd1Retained',
+    'd7Retained',
+    'd28Retained',
+    'votes',
+    'reports',
+    'crashes',
+    'spendCents',
+  };
 }
 

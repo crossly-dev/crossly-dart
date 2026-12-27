@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class CreateWorldExperiencePlaceCheckResponseDataBudgets {
   /// Returns a new [CreateWorldExperiencePlaceCheckResponseDataBudgets] instance.
   CreateWorldExperiencePlaceCheckResponseDataBudgets({
-    @required this.instances,
-    @required this.parts,
-    @required this.meshParts,
-    @required this.tris,
-    @required this.draws,
-    @required this.lights,
-    @required this.scripts,
-    @required this.sounds,
-    @required this.guiObjects,
+    required this.instances,
+    required this.parts,
+    required this.meshParts,
+    required this.tris,
+    required this.draws,
+    required this.lights,
+    required this.scripts,
+    required this.sounds,
+    required this.guiObjects,
     this.terrainChunks,
   });
 
@@ -44,51 +44,53 @@ class CreateWorldExperiencePlaceCheckResponseDataBudgets {
   num guiObjects;
 
   /// TerrainChunks (their triangles and region draws are in tris/draws).
-  num terrainChunks;
+  num? terrainChunks;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldExperiencePlaceCheckResponseDataBudgets &&
-     other.instances == instances &&
-     other.parts == parts &&
-     other.meshParts == meshParts &&
-     other.tris == tris &&
-     other.draws == draws &&
-     other.lights == lights &&
-     other.scripts == scripts &&
-     other.sounds == sounds &&
-     other.guiObjects == guiObjects &&
-     other.terrainChunks == terrainChunks;
+    other.instances == instances &&
+    other.parts == parts &&
+    other.meshParts == meshParts &&
+    other.tris == tris &&
+    other.draws == draws &&
+    other.lights == lights &&
+    other.scripts == scripts &&
+    other.sounds == sounds &&
+    other.guiObjects == guiObjects &&
+    other.terrainChunks == terrainChunks;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (instances == null ? 0 : instances.hashCode) +
-    (parts == null ? 0 : parts.hashCode) +
-    (meshParts == null ? 0 : meshParts.hashCode) +
-    (tris == null ? 0 : tris.hashCode) +
-    (draws == null ? 0 : draws.hashCode) +
-    (lights == null ? 0 : lights.hashCode) +
-    (scripts == null ? 0 : scripts.hashCode) +
-    (sounds == null ? 0 : sounds.hashCode) +
-    (guiObjects == null ? 0 : guiObjects.hashCode) +
-    (terrainChunks == null ? 0 : terrainChunks.hashCode);
+    // ignore: unnecessary_parenthesis
+    (instances.hashCode) +
+    (parts.hashCode) +
+    (meshParts.hashCode) +
+    (tris.hashCode) +
+    (draws.hashCode) +
+    (lights.hashCode) +
+    (scripts.hashCode) +
+    (sounds.hashCode) +
+    (guiObjects.hashCode) +
+    (terrainChunks == null ? 0 : terrainChunks!.hashCode);
 
   @override
   String toString() => 'CreateWorldExperiencePlaceCheckResponseDataBudgets[instances=$instances, parts=$parts, meshParts=$meshParts, tris=$tris, draws=$draws, lights=$lights, scripts=$scripts, sounds=$sounds, guiObjects=$guiObjects, terrainChunks=$terrainChunks]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'instances'] = instances;
-      json[r'parts'] = parts;
-      json[r'meshParts'] = meshParts;
-      json[r'tris'] = tris;
-      json[r'draws'] = draws;
-      json[r'lights'] = lights;
-      json[r'scripts'] = scripts;
-      json[r'sounds'] = sounds;
-      json[r'guiObjects'] = guiObjects;
-    if (terrainChunks != null) {
-      json[r'terrainChunks'] = terrainChunks;
+      json[r'instances'] = this.instances;
+      json[r'parts'] = this.parts;
+      json[r'meshParts'] = this.meshParts;
+      json[r'tris'] = this.tris;
+      json[r'draws'] = this.draws;
+      json[r'lights'] = this.lights;
+      json[r'scripts'] = this.scripts;
+      json[r'sounds'] = this.sounds;
+      json[r'guiObjects'] = this.guiObjects;
+    if (this.terrainChunks != null) {
+      json[r'terrainChunks'] = this.terrainChunks;
+    } else {
+      json[r'terrainChunks'] = null;
     }
     return json;
   }
@@ -96,75 +98,104 @@ class CreateWorldExperiencePlaceCheckResponseDataBudgets {
   /// Returns a new [CreateWorldExperiencePlaceCheckResponseDataBudgets] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldExperiencePlaceCheckResponseDataBudgets fromJson(dynamic value) {
+  static CreateWorldExperiencePlaceCheckResponseDataBudgets? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'instances'), 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[instances]" is missing from JSON.');
+        assert(json[r'instances'] != null, 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[instances]" has a null value in JSON.');
+        assert(json.containsKey(r'parts'), 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[parts]" is missing from JSON.');
+        assert(json[r'parts'] != null, 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[parts]" has a null value in JSON.');
+        assert(json.containsKey(r'meshParts'), 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[meshParts]" is missing from JSON.');
+        assert(json[r'meshParts'] != null, 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[meshParts]" has a null value in JSON.');
+        assert(json.containsKey(r'tris'), 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[tris]" is missing from JSON.');
+        assert(json[r'tris'] != null, 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[tris]" has a null value in JSON.');
+        assert(json.containsKey(r'draws'), 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[draws]" is missing from JSON.');
+        assert(json[r'draws'] != null, 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[draws]" has a null value in JSON.');
+        assert(json.containsKey(r'lights'), 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[lights]" is missing from JSON.');
+        assert(json[r'lights'] != null, 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[lights]" has a null value in JSON.');
+        assert(json.containsKey(r'scripts'), 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[scripts]" is missing from JSON.');
+        assert(json[r'scripts'] != null, 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[scripts]" has a null value in JSON.');
+        assert(json.containsKey(r'sounds'), 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[sounds]" is missing from JSON.');
+        assert(json[r'sounds'] != null, 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[sounds]" has a null value in JSON.');
+        assert(json.containsKey(r'guiObjects'), 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[guiObjects]" is missing from JSON.');
+        assert(json[r'guiObjects'] != null, 'Required key "CreateWorldExperiencePlaceCheckResponseDataBudgets[guiObjects]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldExperiencePlaceCheckResponseDataBudgets(
-        instances: json[r'instances'] == null
-          ? null
-          : num.parse(json[r'instances'].toString()),
-        parts: json[r'parts'] == null
-          ? null
-          : num.parse(json[r'parts'].toString()),
-        meshParts: json[r'meshParts'] == null
-          ? null
-          : num.parse(json[r'meshParts'].toString()),
-        tris: json[r'tris'] == null
-          ? null
-          : num.parse(json[r'tris'].toString()),
-        draws: json[r'draws'] == null
-          ? null
-          : num.parse(json[r'draws'].toString()),
-        lights: json[r'lights'] == null
-          ? null
-          : num.parse(json[r'lights'].toString()),
-        scripts: json[r'scripts'] == null
-          ? null
-          : num.parse(json[r'scripts'].toString()),
-        sounds: json[r'sounds'] == null
-          ? null
-          : num.parse(json[r'sounds'].toString()),
-        guiObjects: json[r'guiObjects'] == null
-          ? null
-          : num.parse(json[r'guiObjects'].toString()),
+        instances: num.parse('${json[r'instances']}'),
+        parts: num.parse('${json[r'parts']}'),
+        meshParts: num.parse('${json[r'meshParts']}'),
+        tris: num.parse('${json[r'tris']}'),
+        draws: num.parse('${json[r'draws']}'),
+        lights: num.parse('${json[r'lights']}'),
+        scripts: num.parse('${json[r'scripts']}'),
+        sounds: num.parse('${json[r'sounds']}'),
+        guiObjects: num.parse('${json[r'guiObjects']}'),
         terrainChunks: json[r'terrainChunks'] == null
-          ? null
-          : num.parse(json[r'terrainChunks'].toString()),
+            ? null
+            : num.parse('${json[r'terrainChunks']}'),
       );
     }
     return null;
   }
 
-  static List<CreateWorldExperiencePlaceCheckResponseDataBudgets> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperiencePlaceCheckResponseDataBudgets.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperiencePlaceCheckResponseDataBudgets>[];
+  static List<CreateWorldExperiencePlaceCheckResponseDataBudgets> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperiencePlaceCheckResponseDataBudgets>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperiencePlaceCheckResponseDataBudgets.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldExperiencePlaceCheckResponseDataBudgets> mapFromJson(dynamic json) {
     final map = <String, CreateWorldExperiencePlaceCheckResponseDataBudgets>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldExperiencePlaceCheckResponseDataBudgets.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldExperiencePlaceCheckResponseDataBudgets.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldExperiencePlaceCheckResponseDataBudgets-objects as value to a dart map
-  static Map<String, List<CreateWorldExperiencePlaceCheckResponseDataBudgets>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldExperiencePlaceCheckResponseDataBudgets>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldExperiencePlaceCheckResponseDataBudgets>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldExperiencePlaceCheckResponseDataBudgets.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldExperiencePlaceCheckResponseDataBudgets.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'instances',
+    'parts',
+    'meshParts',
+    'tris',
+    'draws',
+    'lights',
+    'scripts',
+    'sounds',
+    'guiObjects',
+  };
 }
 

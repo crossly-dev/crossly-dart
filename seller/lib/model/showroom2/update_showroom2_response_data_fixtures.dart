@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,17 +13,17 @@ part of openapi.api;
 class UpdateShowroom2ResponseDataFixtures {
   /// Returns a new [UpdateShowroom2ResponseDataFixtures] instance.
   UpdateShowroom2ResponseDataFixtures({
-    @required this.type,
-    @required this.displayLabel,
-    @required this.slotsPerUnit,
-    @required this.unitsInEffect,
-    @required this.capacity,
-    @required this.auto,
-    @required this.id,
-    @required this.display,
+    required this.type,
+    required this.displayLabel,
+    required this.slotsPerUnit,
+    required this.unitsInEffect,
+    required this.capacity,
+    required this.auto,
+    required this.id,
+    required this.display,
     this.label,
-    @required this.hidden,
-    this.position,
+    required this.hidden,
+    this.position = const [],
     this.rotation,
     this.units,
     this.holder,
@@ -49,85 +49,95 @@ class UpdateShowroom2ResponseDataFixtures {
   String display;
 
   /// The sign over it, at most 40 characters. Null = the display's own label.
-  String label;
+  String? label;
 
   bool hidden;
 
   /// Where it stands on the floor, metres [x, z] (back wall z = 0). Null = laid out automatically.
-  List<num> position;
+  List<num>? position;
 
   /// Yaw in radians. Null = automatic.
-  num rotation;
+  num? rotation;
 
   /// How many units (cases, bays, pages) it has. Null = as many as its stock needs.
-  num units;
+  num? units;
 
   /// The holder it stands as (fixtures.ts FIXTURE_HOLDERS; premium ones bought in the cosmetics market). Null = free.
-  String holder;
+  String? holder;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateShowroom2ResponseDataFixtures &&
-     other.type == type &&
-     other.displayLabel == displayLabel &&
-     other.slotsPerUnit == slotsPerUnit &&
-     other.unitsInEffect == unitsInEffect &&
-     other.capacity == capacity &&
-     other.auto == auto &&
-     other.id == id &&
-     other.display == display &&
-     other.label == label &&
-     other.hidden == hidden &&
-     other.position == position &&
-     other.rotation == rotation &&
-     other.units == units &&
-     other.holder == holder;
+    other.type == type &&
+    other.displayLabel == displayLabel &&
+    other.slotsPerUnit == slotsPerUnit &&
+    other.unitsInEffect == unitsInEffect &&
+    other.capacity == capacity &&
+    other.auto == auto &&
+    other.id == id &&
+    other.display == display &&
+    other.label == label &&
+    other.hidden == hidden &&
+    _deepEquality.equals(other.position, position) &&
+    other.rotation == rotation &&
+    other.units == units &&
+    other.holder == holder;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (type == null ? 0 : type.hashCode) +
-    (displayLabel == null ? 0 : displayLabel.hashCode) +
-    (slotsPerUnit == null ? 0 : slotsPerUnit.hashCode) +
-    (unitsInEffect == null ? 0 : unitsInEffect.hashCode) +
-    (capacity == null ? 0 : capacity.hashCode) +
-    (auto == null ? 0 : auto.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (display == null ? 0 : display.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (hidden == null ? 0 : hidden.hashCode) +
-    (position == null ? 0 : position.hashCode) +
-    (rotation == null ? 0 : rotation.hashCode) +
-    (units == null ? 0 : units.hashCode) +
-    (holder == null ? 0 : holder.hashCode);
+    // ignore: unnecessary_parenthesis
+    (type.hashCode) +
+    (displayLabel.hashCode) +
+    (slotsPerUnit.hashCode) +
+    (unitsInEffect.hashCode) +
+    (capacity.hashCode) +
+    (auto.hashCode) +
+    (id.hashCode) +
+    (display.hashCode) +
+    (label == null ? 0 : label!.hashCode) +
+    (hidden.hashCode) +
+    (position == null ? 0 : position!.hashCode) +
+    (rotation == null ? 0 : rotation!.hashCode) +
+    (units == null ? 0 : units!.hashCode) +
+    (holder == null ? 0 : holder!.hashCode);
 
   @override
   String toString() => 'UpdateShowroom2ResponseDataFixtures[type=$type, displayLabel=$displayLabel, slotsPerUnit=$slotsPerUnit, unitsInEffect=$unitsInEffect, capacity=$capacity, auto=$auto, id=$id, display=$display, label=$label, hidden=$hidden, position=$position, rotation=$rotation, units=$units, holder=$holder]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'type'] = type;
-      json[r'displayLabel'] = displayLabel;
-      json[r'slotsPerUnit'] = slotsPerUnit;
-      json[r'unitsInEffect'] = unitsInEffect;
-      json[r'capacity'] = capacity;
-      json[r'auto'] = auto;
-      json[r'id'] = id;
-      json[r'display'] = display;
-    if (label != null) {
-      json[r'label'] = label;
+      json[r'type'] = this.type;
+      json[r'displayLabel'] = this.displayLabel;
+      json[r'slotsPerUnit'] = this.slotsPerUnit;
+      json[r'unitsInEffect'] = this.unitsInEffect;
+      json[r'capacity'] = this.capacity;
+      json[r'auto'] = this.auto;
+      json[r'id'] = this.id;
+      json[r'display'] = this.display;
+    if (this.label != null) {
+      json[r'label'] = this.label;
+    } else {
+      json[r'label'] = null;
     }
-      json[r'hidden'] = hidden;
-    if (position != null) {
-      json[r'position'] = position;
+      json[r'hidden'] = this.hidden;
+    if (this.position != null) {
+      json[r'position'] = this.position;
+    } else {
+      json[r'position'] = null;
     }
-    if (rotation != null) {
-      json[r'rotation'] = rotation;
+    if (this.rotation != null) {
+      json[r'rotation'] = this.rotation;
+    } else {
+      json[r'rotation'] = null;
     }
-    if (units != null) {
-      json[r'units'] = units;
+    if (this.units != null) {
+      json[r'units'] = this.units;
+    } else {
+      json[r'units'] = null;
     }
-    if (holder != null) {
-      json[r'holder'] = holder;
+    if (this.holder != null) {
+      json[r'holder'] = this.holder;
+    } else {
+      json[r'holder'] = null;
     }
     return json;
   }
@@ -135,111 +145,155 @@ class UpdateShowroom2ResponseDataFixtures {
   /// Returns a new [UpdateShowroom2ResponseDataFixtures] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateShowroom2ResponseDataFixtures fromJson(dynamic value) {
+  static UpdateShowroom2ResponseDataFixtures? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'type'), 'Required key "UpdateShowroom2ResponseDataFixtures[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "UpdateShowroom2ResponseDataFixtures[type]" has a null value in JSON.');
+        assert(json.containsKey(r'displayLabel'), 'Required key "UpdateShowroom2ResponseDataFixtures[displayLabel]" is missing from JSON.');
+        assert(json[r'displayLabel'] != null, 'Required key "UpdateShowroom2ResponseDataFixtures[displayLabel]" has a null value in JSON.');
+        assert(json.containsKey(r'slotsPerUnit'), 'Required key "UpdateShowroom2ResponseDataFixtures[slotsPerUnit]" is missing from JSON.');
+        assert(json[r'slotsPerUnit'] != null, 'Required key "UpdateShowroom2ResponseDataFixtures[slotsPerUnit]" has a null value in JSON.');
+        assert(json.containsKey(r'unitsInEffect'), 'Required key "UpdateShowroom2ResponseDataFixtures[unitsInEffect]" is missing from JSON.');
+        assert(json[r'unitsInEffect'] != null, 'Required key "UpdateShowroom2ResponseDataFixtures[unitsInEffect]" has a null value in JSON.');
+        assert(json.containsKey(r'capacity'), 'Required key "UpdateShowroom2ResponseDataFixtures[capacity]" is missing from JSON.');
+        assert(json[r'capacity'] != null, 'Required key "UpdateShowroom2ResponseDataFixtures[capacity]" has a null value in JSON.');
+        assert(json.containsKey(r'auto'), 'Required key "UpdateShowroom2ResponseDataFixtures[auto]" is missing from JSON.');
+        assert(json[r'auto'] != null, 'Required key "UpdateShowroom2ResponseDataFixtures[auto]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "UpdateShowroom2ResponseDataFixtures[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "UpdateShowroom2ResponseDataFixtures[id]" has a null value in JSON.');
+        assert(json.containsKey(r'display'), 'Required key "UpdateShowroom2ResponseDataFixtures[display]" is missing from JSON.');
+        assert(json[r'display'] != null, 'Required key "UpdateShowroom2ResponseDataFixtures[display]" has a null value in JSON.');
+        assert(json.containsKey(r'hidden'), 'Required key "UpdateShowroom2ResponseDataFixtures[hidden]" is missing from JSON.');
+        assert(json[r'hidden'] != null, 'Required key "UpdateShowroom2ResponseDataFixtures[hidden]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateShowroom2ResponseDataFixtures(
-        type: UpdateShowroom2ResponseDataFixturesTypeEnum.fromJson(json[r'type']),
-        displayLabel: mapValueOfType<String>(json, r'displayLabel'),
-        slotsPerUnit: json[r'slotsPerUnit'] == null
-          ? null
-          : num.parse(json[r'slotsPerUnit'].toString()),
-        unitsInEffect: json[r'unitsInEffect'] == null
-          ? null
-          : num.parse(json[r'unitsInEffect'].toString()),
-        capacity: json[r'capacity'] == null
-          ? null
-          : num.parse(json[r'capacity'].toString()),
-        auto: mapValueOfType<bool>(json, r'auto'),
-        id: mapValueOfType<String>(json, r'id'),
-        display: mapValueOfType<String>(json, r'display'),
+        type: UpdateShowroom2ResponseDataFixturesTypeEnum.fromJson(json[r'type'])!,
+        displayLabel: mapValueOfType<String>(json, r'displayLabel')!,
+        slotsPerUnit: num.parse('${json[r'slotsPerUnit']}'),
+        unitsInEffect: num.parse('${json[r'unitsInEffect']}'),
+        capacity: num.parse('${json[r'capacity']}'),
+        auto: mapValueOfType<bool>(json, r'auto')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        display: mapValueOfType<String>(json, r'display')!,
         label: mapValueOfType<String>(json, r'label'),
-        hidden: mapValueOfType<bool>(json, r'hidden'),
-        position: json[r'position'] is List
-          ? (json[r'position'] as List).cast<num>()
-          : null,
+        hidden: mapValueOfType<bool>(json, r'hidden')!,
+        position: json[r'position'] is Iterable
+            ? (json[r'position'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
         rotation: json[r'rotation'] == null
-          ? null
-          : num.parse(json[r'rotation'].toString()),
+            ? null
+            : num.parse('${json[r'rotation']}'),
         units: json[r'units'] == null
-          ? null
-          : num.parse(json[r'units'].toString()),
+            ? null
+            : num.parse('${json[r'units']}'),
         holder: mapValueOfType<String>(json, r'holder'),
       );
     }
     return null;
   }
 
-  static List<UpdateShowroom2ResponseDataFixtures> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroom2ResponseDataFixtures.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroom2ResponseDataFixtures>[];
+  static List<UpdateShowroom2ResponseDataFixtures> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroom2ResponseDataFixtures>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroom2ResponseDataFixtures.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateShowroom2ResponseDataFixtures> mapFromJson(dynamic json) {
     final map = <String, UpdateShowroom2ResponseDataFixtures>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateShowroom2ResponseDataFixtures.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateShowroom2ResponseDataFixtures.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateShowroom2ResponseDataFixtures-objects as value to a dart map
-  static Map<String, List<UpdateShowroom2ResponseDataFixtures>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateShowroom2ResponseDataFixtures>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateShowroom2ResponseDataFixtures>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateShowroom2ResponseDataFixtures.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateShowroom2ResponseDataFixtures.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'type',
+    'displayLabel',
+    'slotsPerUnit',
+    'unitsInEffect',
+    'capacity',
+    'auto',
+    'id',
+    'display',
+    'hidden',
+  };
 }
 
 
-class UpdateShowroom2ResponseDataFixturesTypeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroom2ResponseDataFixturesTypeEnum._(this.value);
+enum UpdateShowroom2ResponseDataFixturesTypeEnum {
+  table._(r'table'),
+  bin._(r'bin'),
+  case_._(r'case'),
+  shelf._(r'shelf'),
+  wall._(r'wall'),
+  rack._(r'rack'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroom2ResponseDataFixturesTypeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const table = UpdateShowroom2ResponseDataFixturesTypeEnum._(r'table');
-  static const bin = UpdateShowroom2ResponseDataFixturesTypeEnum._(r'bin');
-  static const case_ = UpdateShowroom2ResponseDataFixturesTypeEnum._(r'case');
-  static const shelf = UpdateShowroom2ResponseDataFixturesTypeEnum._(r'shelf');
-  static const wall = UpdateShowroom2ResponseDataFixturesTypeEnum._(r'wall');
-  static const rack = UpdateShowroom2ResponseDataFixturesTypeEnum._(r'rack');
+  /// Returns the instance of [UpdateShowroom2ResponseDataFixturesTypeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroom2ResponseDataFixturesTypeEnum? fromJson(dynamic value) => UpdateShowroom2ResponseDataFixturesTypeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroom2ResponseDataFixturesTypeEnum].
-  static const values = <UpdateShowroom2ResponseDataFixturesTypeEnum>[
-    table,
-    bin,
-    case_,
-    shelf,
-    wall,
-    rack,
-  ];
-
-  static UpdateShowroom2ResponseDataFixturesTypeEnum fromJson(dynamic value) =>
-    UpdateShowroom2ResponseDataFixturesTypeEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroom2ResponseDataFixturesTypeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroom2ResponseDataFixturesTypeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroom2ResponseDataFixturesTypeEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroom2ResponseDataFixturesTypeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroom2ResponseDataFixturesTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroom2ResponseDataFixturesTypeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroom2ResponseDataFixturesTypeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroom2ResponseDataFixturesTypeEnum] to String,
@@ -249,9 +303,10 @@ class UpdateShowroom2ResponseDataFixturesTypeEnumTypeTransformer {
 
   const UpdateShowroom2ResponseDataFixturesTypeEnumTypeTransformer._();
 
-  String encode(UpdateShowroom2ResponseDataFixturesTypeEnum data) => data.value;
+  String encode(UpdateShowroom2ResponseDataFixturesTypeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroom2ResponseDataFixturesTypeEnum.
+  /// Returns the instance of [UpdateShowroom2ResponseDataFixturesTypeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -259,9 +314,12 @@ class UpdateShowroom2ResponseDataFixturesTypeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroom2ResponseDataFixturesTypeEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroom2ResponseDataFixturesTypeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroom2ResponseDataFixturesTypeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'table': return UpdateShowroom2ResponseDataFixturesTypeEnum.table;
         case r'bin': return UpdateShowroom2ResponseDataFixturesTypeEnum.bin;
         case r'case': return UpdateShowroom2ResponseDataFixturesTypeEnum.case_;
@@ -269,7 +327,7 @@ class UpdateShowroom2ResponseDataFixturesTypeEnumTypeTransformer {
         case r'wall': return UpdateShowroom2ResponseDataFixturesTypeEnum.wall;
         case r'rack': return UpdateShowroom2ResponseDataFixturesTypeEnum.rack;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -277,8 +335,8 @@ class UpdateShowroom2ResponseDataFixturesTypeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroom2ResponseDataFixturesTypeEnumTypeTransformer] instance.
-  static UpdateShowroom2ResponseDataFixturesTypeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroom2ResponseDataFixturesTypeEnumTypeTransformer? _instance;
 }
 
 

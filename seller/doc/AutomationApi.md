@@ -26,6 +26,7 @@ Method | HTTP request | Description
 [**deleteRepricingAssignment**](AutomationApi.md#deleterepricingassignment) | **DELETE** /v1/repricing/assignments/{id} | Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
 [**getAutomationActivity**](AutomationApi.md#getautomationactivity) | **GET** /v1/automation/activity | What your sharing and engagement bots did, what runs next, and today's cap usage.
 [**getAutomationActivityOutcome**](AutomationApi.md#getautomationactivityoutcome) | **GET** /v1/automation/activity/outcomes | What sharing and relisting earned: likes, offers and sales in the 72 hours after.
+[**getAutomationAutoPrint**](AutomationApi.md#getautomationautoprint) | **GET** /v1/automation/auto-print | Whether labels print automatically: enabled, workflowId, lastPrintedAt, printedToday.
 [**getAutomationCatalog**](AutomationApi.md#getautomationcatalog) | **GET** /v1/automation/catalog | Supported triggerType / actionType / conditionType values for automation rules.
 [**getAutomationGuardrail**](AutomationApi.md#getautomationguardrail) | **GET** /v1/automation/guardrails | Get the store's automation guardrails.
 [**getAutomationGuardrailUsage**](AutomationApi.md#getautomationguardrailusage) | **GET** /v1/automation/guardrails/usage | Get today's automation usage against the daily limits.
@@ -41,6 +42,7 @@ Method | HTTP request | Description
 [**listAutomationSharingSchedules**](AutomationApi.md#listautomationsharingschedules) | **GET** /v1/automation/sharing-schedules | Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
 [**listRepriceEvents**](AutomationApi.md#listrepriceevents) | **GET** /v1/reprice-events | Reprice decisions, newest first: applied, held at a floor, or pending approval (pending=true for only those waiting).
 [**listRepricingAssignments**](AutomationApi.md#listrepricingassignments) | **GET** /v1/repricing/assignments | Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
+[**updateAutomationAutoPrint**](AutomationApi.md#updateautomationautoprint) | **PUT** /v1/automation/auto-print | Turn auto-print labels on or off. On creates the one \"Auto-print labels\" workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
 [**updateAutomationGuardrail**](AutomationApi.md#updateautomationguardrail) | **PUT** /v1/automation/guardrails | Update the store's automation guardrails.
 [**updateAutomationRule**](AutomationApi.md#updateautomationrule) | **PUT** /v1/automation/rules/{id} | Update an automation rule (full replace).
 [**updateAutomationSharingSchedule**](AutomationApi.md#updateautomationsharingschedule) | **PATCH** /v1/automation/sharing-schedules/{id} | Change a sharing schedule (any setting; the marketplace is fixed), or pause / resume it with enabled.
@@ -860,6 +862,49 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getAutomationAutoPrint**
+> GetAutomationAutoPrintResponse getAutomationAutoPrint()
+
+Whether labels print automatically: enabled, workflowId, lastPrintedAt, printedToday.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AutomationApi();
+
+try {
+    final result = api_instance.getAutomationAutoPrint();
+    print(result);
+} catch (e) {
+    print('Exception when calling AutomationApi->getAutomationAutoPrint: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAutomationAutoPrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getAutomationCatalog**
 > GetAutomationCatalogResponse getAutomationCatalog()
 
@@ -953,7 +998,7 @@ This endpoint does not need any parameter.
 
 Get today's automation usage against the daily limits.
 
-One row per marketplace and action (`shares`, `follows`, `relists`, `offers`, `price_changes`) with `used` today, the `cap` in force and the `recommended` value. `day` is the local day in `timezone`; counters reset at local midnight.
+One row per marketplace and action (`shares`, `follows`, `relists`, `offers`, `price_changes`, `likes`) with `used` today, the `cap` in force and the `recommended` value. `day` is the local day in `timezone`; counters reset at local midnight.
 
 ### Example
 ```dart
@@ -1563,6 +1608,53 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateAutomationAutoPrint**
+> GetAutomationAutoPrintResponse updateAutomationAutoPrint(enabledRequest)
+
+Turn auto-print labels on or off. On creates the one \"Auto-print labels\" workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AutomationApi();
+final enabledRequest = EnabledRequest(); // EnabledRequest | 
+
+try {
+    final result = api_instance.updateAutomationAutoPrint(enabledRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling AutomationApi->updateAutomationAutoPrint: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **enabledRequest** | **EnabledRequest**|  | [optional] 
+
+### Return type
+
+**GetAutomationAutoPrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

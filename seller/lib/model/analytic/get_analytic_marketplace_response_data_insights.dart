@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetAnalyticMarketplaceResponseDataInsights {
   /// Returns a new [GetAnalyticMarketplaceResponseDataInsights] instance.
   GetAnalyticMarketplaceResponseDataInsights({
-    @required this.id,
-    @required this.severity,
-    @required this.title,
-    @required this.body,
+    required this.id,
+    required this.severity,
+    required this.title,
+    required this.body,
     this.metricId,
     this.action,
     this.subject,
@@ -30,50 +30,56 @@ class GetAnalyticMarketplaceResponseDataInsights {
 
   String body;
 
-  GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum metricId;
+  GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum? metricId;
 
-  GetAnalyticMarketplaceResponseDataInsightsAction action;
+  GetAnalyticMarketplaceResponseDataInsightsAction? action;
 
-  GetAnalyticMarketplaceResponseDataInsightsSubject subject;
+  GetAnalyticMarketplaceResponseDataInsightsSubject? subject;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticMarketplaceResponseDataInsights &&
-     other.id == id &&
-     other.severity == severity &&
-     other.title == title &&
-     other.body == body &&
-     other.metricId == metricId &&
-     other.action == action &&
-     other.subject == subject;
+    other.id == id &&
+    other.severity == severity &&
+    other.title == title &&
+    other.body == body &&
+    other.metricId == metricId &&
+    other.action == action &&
+    other.subject == subject;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (severity == null ? 0 : severity.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (body == null ? 0 : body.hashCode) +
-    (metricId == null ? 0 : metricId.hashCode) +
-    (action == null ? 0 : action.hashCode) +
-    (subject == null ? 0 : subject.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (severity.hashCode) +
+    (title.hashCode) +
+    (body.hashCode) +
+    (metricId == null ? 0 : metricId!.hashCode) +
+    (action == null ? 0 : action!.hashCode) +
+    (subject == null ? 0 : subject!.hashCode);
 
   @override
   String toString() => 'GetAnalyticMarketplaceResponseDataInsights[id=$id, severity=$severity, title=$title, body=$body, metricId=$metricId, action=$action, subject=$subject]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'severity'] = severity;
-      json[r'title'] = title;
-      json[r'body'] = body;
-    if (metricId != null) {
-      json[r'metricId'] = metricId;
+      json[r'id'] = this.id;
+      json[r'severity'] = this.severity;
+      json[r'title'] = this.title;
+      json[r'body'] = this.body;
+    if (this.metricId != null) {
+      json[r'metricId'] = this.metricId;
+    } else {
+      json[r'metricId'] = null;
     }
-    if (action != null) {
-      json[r'action'] = action;
+    if (this.action != null) {
+      json[r'action'] = this.action;
+    } else {
+      json[r'action'] = null;
     }
-    if (subject != null) {
-      json[r'subject'] = subject;
+    if (this.subject != null) {
+      json[r'subject'] = this.subject;
+    } else {
+      json[r'subject'] = null;
     }
     return json;
   }
@@ -81,14 +87,30 @@ class GetAnalyticMarketplaceResponseDataInsights {
   /// Returns a new [GetAnalyticMarketplaceResponseDataInsights] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticMarketplaceResponseDataInsights fromJson(dynamic value) {
+  static GetAnalyticMarketplaceResponseDataInsights? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetAnalyticMarketplaceResponseDataInsights[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetAnalyticMarketplaceResponseDataInsights[id]" has a null value in JSON.');
+        assert(json.containsKey(r'severity'), 'Required key "GetAnalyticMarketplaceResponseDataInsights[severity]" is missing from JSON.');
+        assert(json[r'severity'] != null, 'Required key "GetAnalyticMarketplaceResponseDataInsights[severity]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "GetAnalyticMarketplaceResponseDataInsights[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "GetAnalyticMarketplaceResponseDataInsights[title]" has a null value in JSON.');
+        assert(json.containsKey(r'body'), 'Required key "GetAnalyticMarketplaceResponseDataInsights[body]" is missing from JSON.');
+        assert(json[r'body'] != null, 'Required key "GetAnalyticMarketplaceResponseDataInsights[body]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAnalyticMarketplaceResponseDataInsights(
-        id: mapValueOfType<String>(json, r'id'),
-        severity: GetAnalyticMarketplaceResponseDataInsightsSeverityEnum.fromJson(json[r'severity']),
-        title: mapValueOfType<String>(json, r'title'),
-        body: mapValueOfType<String>(json, r'body'),
+        id: mapValueOfType<String>(json, r'id')!,
+        severity: GetAnalyticMarketplaceResponseDataInsightsSeverityEnum.fromJson(json[r'severity'])!,
+        title: mapValueOfType<String>(json, r'title')!,
+        body: mapValueOfType<String>(json, r'body')!,
         metricId: GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.fromJson(json[r'metricId']),
         action: GetAnalyticMarketplaceResponseDataInsightsAction.fromJson(json[r'action']),
         subject: GetAnalyticMarketplaceResponseDataInsightsSubject.fromJson(json[r'subject']),
@@ -97,70 +119,92 @@ class GetAnalyticMarketplaceResponseDataInsights {
     return null;
   }
 
-  static List<GetAnalyticMarketplaceResponseDataInsights> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticMarketplaceResponseDataInsights.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticMarketplaceResponseDataInsights>[];
+  static List<GetAnalyticMarketplaceResponseDataInsights> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticMarketplaceResponseDataInsights>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticMarketplaceResponseDataInsights.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticMarketplaceResponseDataInsights> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticMarketplaceResponseDataInsights>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticMarketplaceResponseDataInsights.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticMarketplaceResponseDataInsights.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticMarketplaceResponseDataInsights-objects as value to a dart map
-  static Map<String, List<GetAnalyticMarketplaceResponseDataInsights>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticMarketplaceResponseDataInsights>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticMarketplaceResponseDataInsights>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticMarketplaceResponseDataInsights.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticMarketplaceResponseDataInsights.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'severity',
+    'title',
+    'body',
+  };
 }
 
 
-class GetAnalyticMarketplaceResponseDataInsightsSeverityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetAnalyticMarketplaceResponseDataInsightsSeverityEnum._(this.value);
+enum GetAnalyticMarketplaceResponseDataInsightsSeverityEnum {
+  warn._(r'warn'),
+  info._(r'info'),
+  opportunity._(r'opportunity'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetAnalyticMarketplaceResponseDataInsightsSeverityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const info = GetAnalyticMarketplaceResponseDataInsightsSeverityEnum._(r'info');
-  static const warn = GetAnalyticMarketplaceResponseDataInsightsSeverityEnum._(r'warn');
-  static const opportunity = GetAnalyticMarketplaceResponseDataInsightsSeverityEnum._(r'opportunity');
+  /// Returns the instance of [GetAnalyticMarketplaceResponseDataInsightsSeverityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetAnalyticMarketplaceResponseDataInsightsSeverityEnum? fromJson(dynamic value) => GetAnalyticMarketplaceResponseDataInsightsSeverityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetAnalyticMarketplaceResponseDataInsightsSeverityEnum].
-  static const values = <GetAnalyticMarketplaceResponseDataInsightsSeverityEnum>[
-    info,
-    warn,
-    opportunity,
-  ];
-
-  static GetAnalyticMarketplaceResponseDataInsightsSeverityEnum fromJson(dynamic value) =>
-    GetAnalyticMarketplaceResponseDataInsightsSeverityEnumTypeTransformer().decode(value);
-
-  static List<GetAnalyticMarketplaceResponseDataInsightsSeverityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticMarketplaceResponseDataInsightsSeverityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticMarketplaceResponseDataInsightsSeverityEnum>[];
+  /// Returns a [List] containing instances of [GetAnalyticMarketplaceResponseDataInsightsSeverityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetAnalyticMarketplaceResponseDataInsightsSeverityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticMarketplaceResponseDataInsightsSeverityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticMarketplaceResponseDataInsightsSeverityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetAnalyticMarketplaceResponseDataInsightsSeverityEnum] to String,
@@ -170,9 +214,10 @@ class GetAnalyticMarketplaceResponseDataInsightsSeverityEnumTypeTransformer {
 
   const GetAnalyticMarketplaceResponseDataInsightsSeverityEnumTypeTransformer._();
 
-  String encode(GetAnalyticMarketplaceResponseDataInsightsSeverityEnum data) => data.value;
+  String encode(GetAnalyticMarketplaceResponseDataInsightsSeverityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetAnalyticMarketplaceResponseDataInsightsSeverityEnum.
+  /// Returns the instance of [GetAnalyticMarketplaceResponseDataInsightsSeverityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -180,14 +225,17 @@ class GetAnalyticMarketplaceResponseDataInsightsSeverityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetAnalyticMarketplaceResponseDataInsightsSeverityEnum decode(dynamic data, {bool allowNull}) {
+  GetAnalyticMarketplaceResponseDataInsightsSeverityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetAnalyticMarketplaceResponseDataInsightsSeverityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'info': return GetAnalyticMarketplaceResponseDataInsightsSeverityEnum.info;
+      switch (data) {
         case r'warn': return GetAnalyticMarketplaceResponseDataInsightsSeverityEnum.warn;
+        case r'info': return GetAnalyticMarketplaceResponseDataInsightsSeverityEnum.info;
         case r'opportunity': return GetAnalyticMarketplaceResponseDataInsightsSeverityEnum.opportunity;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -195,112 +243,83 @@ class GetAnalyticMarketplaceResponseDataInsightsSeverityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetAnalyticMarketplaceResponseDataInsightsSeverityEnumTypeTransformer] instance.
-  static GetAnalyticMarketplaceResponseDataInsightsSeverityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetAnalyticMarketplaceResponseDataInsightsSeverityEnumTypeTransformer? _instance;
 }
 
 
 
-class GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(this.value);
+enum GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum {
+  orders._(r'orders'),
+  netSales._(r'netSales'),
+  netProfit._(r'netProfit'),
+  unitsSold._(r'unitsSold'),
+  asp._(r'asp'),
+  marginRate._(r'marginRate'),
+  sellThroughRate._(r'sellThroughRate'),
+  medianDaysToSell._(r'medianDaysToSell'),
+  activeListings._(r'activeListings'),
+  takeRate._(r'takeRate'),
+  favoriteRate._(r'favoriteRate'),
+  viewToOfferRate._(r'viewToOfferRate'),
+  shippingSubsidy._(r'shippingSubsidy'),
+  cancelRate._(r'cancelRate'),
+  returnRate._(r'returnRate'),
+  offerAcceptRate._(r'offerAcceptRate'),
+  avgOfferPctOfAsk._(r'avgOfferPctOfAsk'),
+  viewsPerListingDay._(r'viewsPerListingDay'),
+  grossSales._(r'grossSales'),
+  refunds._(r'refunds'),
+  fees._(r'fees'),
+  shippingCost._(r'shippingCost'),
+  shippingCharged._(r'shippingCharged'),
+  cogs._(r'cogs'),
+  roi._(r'roi'),
+  listedCount._(r'listedCount'),
+  p75DaysToSell._(r'p75DaysToSell'),
+  offers._(r'offers'),
+  offersSent._(r'offersSent'),
+  offerConvertRate._(r'offerConvertRate'),
+  offerGrossSales._(r'offerGrossSales'),
+  offerNetProfit._(r'offerNetProfit'),
+  offerDiscountGiven._(r'offerDiscountGiven'),
+  views._(r'views'),
+  favorites._(r'favorites'),
+  crosspostCoverage._(r'crosspostCoverage'),
+  staleShare._(r'staleShare'),
+  costCoverage._(r'costCoverage'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const orders = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'orders');
-  static const netSales = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'netSales');
-  static const netProfit = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'netProfit');
-  static const unitsSold = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'unitsSold');
-  static const asp = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'asp');
-  static const marginRate = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'marginRate');
-  static const sellThroughRate = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'sellThroughRate');
-  static const medianDaysToSell = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'medianDaysToSell');
-  static const activeListings = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'activeListings');
-  static const takeRate = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'takeRate');
-  static const grossSales = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'grossSales');
-  static const refunds = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'refunds');
-  static const fees = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'fees');
-  static const shippingCost = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'shippingCost');
-  static const shippingCharged = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'shippingCharged');
-  static const shippingSubsidy = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'shippingSubsidy');
-  static const cogs = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'cogs');
-  static const roi = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'roi');
-  static const listedCount = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'listedCount');
-  static const p75DaysToSell = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'p75DaysToSell');
-  static const cancelRate = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'cancelRate');
-  static const returnRate = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'returnRate');
-  static const offers = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offers');
-  static const offerAcceptRate = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offerAcceptRate');
-  static const avgOfferPctOfAsk = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'avgOfferPctOfAsk');
-  static const offersSent = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offersSent');
-  static const offerConvertRate = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offerConvertRate');
-  static const offerGrossSales = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offerGrossSales');
-  static const offerNetProfit = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offerNetProfit');
-  static const offerDiscountGiven = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'offerDiscountGiven');
-  static const views = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'views');
-  static const favorites = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'favorites');
-  static const favoriteRate = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'favoriteRate');
-  static const viewToOfferRate = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'viewToOfferRate');
-  static const viewsPerListingDay = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'viewsPerListingDay');
-  static const crosspostCoverage = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'crosspostCoverage');
-  static const staleShare = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'staleShare');
-  static const costCoverage = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum._(r'costCoverage');
+  /// Returns the instance of [GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum? fromJson(dynamic value) => GetAnalyticMarketplaceResponseDataInsightsMetricIdEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum].
-  static const values = <GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum>[
-    orders,
-    netSales,
-    netProfit,
-    unitsSold,
-    asp,
-    marginRate,
-    sellThroughRate,
-    medianDaysToSell,
-    activeListings,
-    takeRate,
-    grossSales,
-    refunds,
-    fees,
-    shippingCost,
-    shippingCharged,
-    shippingSubsidy,
-    cogs,
-    roi,
-    listedCount,
-    p75DaysToSell,
-    cancelRate,
-    returnRate,
-    offers,
-    offerAcceptRate,
-    avgOfferPctOfAsk,
-    offersSent,
-    offerConvertRate,
-    offerGrossSales,
-    offerNetProfit,
-    offerDiscountGiven,
-    views,
-    favorites,
-    favoriteRate,
-    viewToOfferRate,
-    viewsPerListingDay,
-    crosspostCoverage,
-    staleShare,
-    costCoverage,
-  ];
-
-  static GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum fromJson(dynamic value) =>
-    GetAnalyticMarketplaceResponseDataInsightsMetricIdEnumTypeTransformer().decode(value);
-
-  static List<GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum>[];
+  /// Returns a [List] containing instances of [GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum] to String,
@@ -310,9 +329,10 @@ class GetAnalyticMarketplaceResponseDataInsightsMetricIdEnumTypeTransformer {
 
   const GetAnalyticMarketplaceResponseDataInsightsMetricIdEnumTypeTransformer._();
 
-  String encode(GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum data) => data.value;
+  String encode(GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.
+  /// Returns the instance of [GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -320,9 +340,12 @@ class GetAnalyticMarketplaceResponseDataInsightsMetricIdEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum decode(dynamic data, {bool allowNull}) {
+  GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'orders': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.orders;
         case r'netSales': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.netSales;
         case r'netProfit': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.netProfit;
@@ -333,21 +356,24 @@ class GetAnalyticMarketplaceResponseDataInsightsMetricIdEnumTypeTransformer {
         case r'medianDaysToSell': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.medianDaysToSell;
         case r'activeListings': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.activeListings;
         case r'takeRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.takeRate;
+        case r'favoriteRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.favoriteRate;
+        case r'viewToOfferRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.viewToOfferRate;
+        case r'shippingSubsidy': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.shippingSubsidy;
+        case r'cancelRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.cancelRate;
+        case r'returnRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.returnRate;
+        case r'offerAcceptRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offerAcceptRate;
+        case r'avgOfferPctOfAsk': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.avgOfferPctOfAsk;
+        case r'viewsPerListingDay': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.viewsPerListingDay;
         case r'grossSales': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.grossSales;
         case r'refunds': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.refunds;
         case r'fees': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.fees;
         case r'shippingCost': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.shippingCost;
         case r'shippingCharged': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.shippingCharged;
-        case r'shippingSubsidy': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.shippingSubsidy;
         case r'cogs': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.cogs;
         case r'roi': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.roi;
         case r'listedCount': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.listedCount;
         case r'p75DaysToSell': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.p75DaysToSell;
-        case r'cancelRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.cancelRate;
-        case r'returnRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.returnRate;
         case r'offers': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offers;
-        case r'offerAcceptRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offerAcceptRate;
-        case r'avgOfferPctOfAsk': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.avgOfferPctOfAsk;
         case r'offersSent': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offersSent;
         case r'offerConvertRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offerConvertRate;
         case r'offerGrossSales': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offerGrossSales;
@@ -355,14 +381,11 @@ class GetAnalyticMarketplaceResponseDataInsightsMetricIdEnumTypeTransformer {
         case r'offerDiscountGiven': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.offerDiscountGiven;
         case r'views': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.views;
         case r'favorites': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.favorites;
-        case r'favoriteRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.favoriteRate;
-        case r'viewToOfferRate': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.viewToOfferRate;
-        case r'viewsPerListingDay': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.viewsPerListingDay;
         case r'crosspostCoverage': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.crosspostCoverage;
         case r'staleShare': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.staleShare;
         case r'costCoverage': return GetAnalyticMarketplaceResponseDataInsightsMetricIdEnum.costCoverage;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -370,8 +393,8 @@ class GetAnalyticMarketplaceResponseDataInsightsMetricIdEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetAnalyticMarketplaceResponseDataInsightsMetricIdEnumTypeTransformer] instance.
-  static GetAnalyticMarketplaceResponseDataInsightsMetricIdEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetAnalyticMarketplaceResponseDataInsightsMetricIdEnumTypeTransformer? _instance;
 }
 
 

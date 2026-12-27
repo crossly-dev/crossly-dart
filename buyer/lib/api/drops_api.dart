@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class DropsApi {
-  DropsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  DropsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,24 +23,18 @@ class DropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerDropJoinWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createBuyerDropJoinWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/drops/{id}/join'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -51,8 +45,8 @@ class DropsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -61,19 +55,19 @@ class DropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBuyerDropJoinResponse> createBuyerDropJoin(String id,) async {
-    final response = await createBuyerDropJoinWithHttpInfo(id,);
+  Future<CreateBuyerDropJoinResponse?> createBuyerDropJoin(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createBuyerDropJoinWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBuyerDropJoinResponse',) as CreateBuyerDropJoinResponse;
     
     }
-    return Future<CreateBuyerDropJoinResponse>.value();
+    return null;
   }
 
   /// Leave a drop's line before the draw.
@@ -83,24 +77,18 @@ class DropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteBuyerDropJoinWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteBuyerDropJoinWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/drops/{id}/join'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -111,8 +99,8 @@ class DropsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -121,19 +109,19 @@ class DropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteBuyerDropJoinResponse> deleteBuyerDropJoin(String id,) async {
-    final response = await deleteBuyerDropJoinWithHttpInfo(id,);
+  Future<DeleteBuyerDropJoinResponse?> deleteBuyerDropJoin(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteBuyerDropJoinWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteBuyerDropJoinResponse',) as DeleteBuyerDropJoinResponse;
     
     }
-    return Future<DeleteBuyerDropJoinResponse>.value();
+    return null;
   }
 
   /// Your entry in a drop: in line or not, your draw rank and outcome, and the checkout path while your 15-minute hold is live.
@@ -143,24 +131,18 @@ class DropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getBuyerDropMeWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getBuyerDropMeWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/drops/{id}/me'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -171,8 +153,8 @@ class DropsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -181,18 +163,18 @@ class DropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetBuyerDropMeResponse> getBuyerDropMe(String id,) async {
-    final response = await getBuyerDropMeWithHttpInfo(id,);
+  Future<GetBuyerDropMeResponse?> getBuyerDropMe(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getBuyerDropMeWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerDropMeResponse',) as GetBuyerDropMeResponse;
     
     }
-    return Future<GetBuyerDropMeResponse>.value();
+    return null;
   }
 }

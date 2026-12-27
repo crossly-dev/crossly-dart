@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateSavedViewRequest {
   /// Returns a new [CreateSavedViewRequest] instance.
   CreateSavedViewRequest({
-    @required this.resource,
-    @required this.name,
+    required this.resource,
+    required this.name,
     this.filters = const {},
     this.viewMode,
     this.layout,
@@ -29,63 +29,83 @@ class CreateSavedViewRequest {
 
   Map<String, Object> filters;
 
-  String viewMode;
+  String? viewMode;
 
-  CreateSavedViewRequestLayout layout;
+  CreateSavedViewRequestLayout? layout;
 
-  bool isDefault;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? isDefault;
 
-  CreateSavedViewRequestVisibilityEnum visibility;
+  CreateSavedViewRequestVisibilityEnum? visibility;
 
-  bool pinned;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? pinned;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateSavedViewRequest &&
-     other.resource == resource &&
-     other.name == name &&
-     other.filters == filters &&
-     other.viewMode == viewMode &&
-     other.layout == layout &&
-     other.isDefault == isDefault &&
-     other.visibility == visibility &&
-     other.pinned == pinned;
+    other.resource == resource &&
+    other.name == name &&
+    _deepEquality.equals(other.filters, filters) &&
+    other.viewMode == viewMode &&
+    other.layout == layout &&
+    other.isDefault == isDefault &&
+    other.visibility == visibility &&
+    other.pinned == pinned;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (resource == null ? 0 : resource.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (filters == null ? 0 : filters.hashCode) +
-    (viewMode == null ? 0 : viewMode.hashCode) +
-    (layout == null ? 0 : layout.hashCode) +
-    (isDefault == null ? 0 : isDefault.hashCode) +
-    (visibility == null ? 0 : visibility.hashCode) +
-    (pinned == null ? 0 : pinned.hashCode);
+    // ignore: unnecessary_parenthesis
+    (resource.hashCode) +
+    (name.hashCode) +
+    (filters.hashCode) +
+    (viewMode == null ? 0 : viewMode!.hashCode) +
+    (layout == null ? 0 : layout!.hashCode) +
+    (isDefault == null ? 0 : isDefault!.hashCode) +
+    (visibility == null ? 0 : visibility!.hashCode) +
+    (pinned == null ? 0 : pinned!.hashCode);
 
   @override
   String toString() => 'CreateSavedViewRequest[resource=$resource, name=$name, filters=$filters, viewMode=$viewMode, layout=$layout, isDefault=$isDefault, visibility=$visibility, pinned=$pinned]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'resource'] = resource;
-      json[r'name'] = name;
-    if (filters != null) {
-      json[r'filters'] = filters;
+      json[r'resource'] = this.resource;
+      json[r'name'] = this.name;
+      json[r'filters'] = this.filters;
+    if (this.viewMode != null) {
+      json[r'viewMode'] = this.viewMode;
+    } else {
+      json[r'viewMode'] = null;
     }
-    if (viewMode != null) {
-      json[r'viewMode'] = viewMode;
+    if (this.layout != null) {
+      json[r'layout'] = this.layout;
+    } else {
+      json[r'layout'] = null;
     }
-    if (layout != null) {
-      json[r'layout'] = layout;
+    if (this.isDefault != null) {
+      json[r'isDefault'] = this.isDefault;
+    } else {
+      json[r'isDefault'] = null;
     }
-    if (isDefault != null) {
-      json[r'isDefault'] = isDefault;
+    if (this.visibility != null) {
+      json[r'visibility'] = this.visibility;
+    } else {
+      json[r'visibility'] = null;
     }
-    if (visibility != null) {
-      json[r'visibility'] = visibility;
-    }
-    if (pinned != null) {
-      json[r'pinned'] = pinned;
+    if (this.pinned != null) {
+      json[r'pinned'] = this.pinned;
+    } else {
+      json[r'pinned'] = null;
     }
     return json;
   }
@@ -93,13 +113,25 @@ class CreateSavedViewRequest {
   /// Returns a new [CreateSavedViewRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateSavedViewRequest fromJson(dynamic value) {
+  static CreateSavedViewRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'resource'), 'Required key "CreateSavedViewRequest[resource]" is missing from JSON.');
+        assert(json[r'resource'] != null, 'Required key "CreateSavedViewRequest[resource]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "CreateSavedViewRequest[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreateSavedViewRequest[name]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateSavedViewRequest(
-        resource: CreateSavedViewRequestResourceEnum.fromJson(json[r'resource']),
-        name: mapValueOfType<String>(json, r'name'),
-        filters: mapValueOfType<Map<String, Object>>(json, r'filters'),
+        resource: CreateSavedViewRequestResourceEnum.fromJson(json[r'resource'])!,
+        name: mapValueOfType<String>(json, r'name')!,
+        filters: mapCastOfType<String, Object>(json, r'filters') ?? const {},
         viewMode: mapValueOfType<String>(json, r'viewMode'),
         layout: CreateSavedViewRequestLayout.fromJson(json[r'layout']),
         isDefault: mapValueOfType<bool>(json, r'isDefault'),
@@ -110,86 +142,98 @@ class CreateSavedViewRequest {
     return null;
   }
 
-  static List<CreateSavedViewRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSavedViewRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSavedViewRequest>[];
+  static List<CreateSavedViewRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSavedViewRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSavedViewRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateSavedViewRequest> mapFromJson(dynamic json) {
     final map = <String, CreateSavedViewRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateSavedViewRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateSavedViewRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateSavedViewRequest-objects as value to a dart map
-  static Map<String, List<CreateSavedViewRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateSavedViewRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateSavedViewRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateSavedViewRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateSavedViewRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'resource',
+    'name',
+  };
 }
 
 
-class CreateSavedViewRequestResourceEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateSavedViewRequestResourceEnum._(this.value);
+enum CreateSavedViewRequestResourceEnum {
+  sales._(r'sales'),
+  listings._(r'listings'),
+  inventory._(r'inventory'),
+  orders._(r'orders'),
+  offers._(r'offers'),
+  inbox._(r'inbox'),
+  returns._(r'returns'),
+  issues._(r'issues'),
+  publishing._(r'publishing'),
+  customers._(r'customers'),
+  automationRuns._(r'automation_runs'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateSavedViewRequestResourceEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sales = CreateSavedViewRequestResourceEnum._(r'sales');
-  static const listings = CreateSavedViewRequestResourceEnum._(r'listings');
-  static const inventory = CreateSavedViewRequestResourceEnum._(r'inventory');
-  static const orders = CreateSavedViewRequestResourceEnum._(r'orders');
-  static const offers = CreateSavedViewRequestResourceEnum._(r'offers');
-  static const inbox = CreateSavedViewRequestResourceEnum._(r'inbox');
-  static const returns = CreateSavedViewRequestResourceEnum._(r'returns');
-  static const issues = CreateSavedViewRequestResourceEnum._(r'issues');
-  static const publishing = CreateSavedViewRequestResourceEnum._(r'publishing');
-  static const customers = CreateSavedViewRequestResourceEnum._(r'customers');
-  static const automationRuns = CreateSavedViewRequestResourceEnum._(r'automation_runs');
+  /// Returns the instance of [CreateSavedViewRequestResourceEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateSavedViewRequestResourceEnum? fromJson(dynamic value) => CreateSavedViewRequestResourceEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateSavedViewRequestResourceEnum].
-  static const values = <CreateSavedViewRequestResourceEnum>[
-    sales,
-    listings,
-    inventory,
-    orders,
-    offers,
-    inbox,
-    returns,
-    issues,
-    publishing,
-    customers,
-    automationRuns,
-  ];
-
-  static CreateSavedViewRequestResourceEnum fromJson(dynamic value) =>
-    CreateSavedViewRequestResourceEnumTypeTransformer().decode(value);
-
-  static List<CreateSavedViewRequestResourceEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSavedViewRequestResourceEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSavedViewRequestResourceEnum>[];
+  /// Returns a [List] containing instances of [CreateSavedViewRequestResourceEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateSavedViewRequestResourceEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSavedViewRequestResourceEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSavedViewRequestResourceEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateSavedViewRequestResourceEnum] to String,
@@ -199,9 +243,10 @@ class CreateSavedViewRequestResourceEnumTypeTransformer {
 
   const CreateSavedViewRequestResourceEnumTypeTransformer._();
 
-  String encode(CreateSavedViewRequestResourceEnum data) => data.value;
+  String encode(CreateSavedViewRequestResourceEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateSavedViewRequestResourceEnum.
+  /// Returns the instance of [CreateSavedViewRequestResourceEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -209,9 +254,12 @@ class CreateSavedViewRequestResourceEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateSavedViewRequestResourceEnum decode(dynamic data, {bool allowNull}) {
+  CreateSavedViewRequestResourceEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateSavedViewRequestResourceEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'sales': return CreateSavedViewRequestResourceEnum.sales;
         case r'listings': return CreateSavedViewRequestResourceEnum.listings;
         case r'inventory': return CreateSavedViewRequestResourceEnum.inventory;
@@ -224,7 +272,7 @@ class CreateSavedViewRequestResourceEnumTypeTransformer {
         case r'customers': return CreateSavedViewRequestResourceEnum.customers;
         case r'automation_runs': return CreateSavedViewRequestResourceEnum.automationRuns;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -232,40 +280,47 @@ class CreateSavedViewRequestResourceEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateSavedViewRequestResourceEnumTypeTransformer] instance.
-  static CreateSavedViewRequestResourceEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateSavedViewRequestResourceEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateSavedViewRequestVisibilityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateSavedViewRequestVisibilityEnum._(this.value);
+enum CreateSavedViewRequestVisibilityEnum {
+  store._(r'store'),
+  private._(r'private'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateSavedViewRequestVisibilityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const private = CreateSavedViewRequestVisibilityEnum._(r'private');
-  static const store = CreateSavedViewRequestVisibilityEnum._(r'store');
+  /// Returns the instance of [CreateSavedViewRequestVisibilityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateSavedViewRequestVisibilityEnum? fromJson(dynamic value) => CreateSavedViewRequestVisibilityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateSavedViewRequestVisibilityEnum].
-  static const values = <CreateSavedViewRequestVisibilityEnum>[
-    private,
-    store,
-  ];
-
-  static CreateSavedViewRequestVisibilityEnum fromJson(dynamic value) =>
-    CreateSavedViewRequestVisibilityEnumTypeTransformer().decode(value);
-
-  static List<CreateSavedViewRequestVisibilityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSavedViewRequestVisibilityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSavedViewRequestVisibilityEnum>[];
+  /// Returns a [List] containing instances of [CreateSavedViewRequestVisibilityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateSavedViewRequestVisibilityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSavedViewRequestVisibilityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSavedViewRequestVisibilityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateSavedViewRequestVisibilityEnum] to String,
@@ -275,9 +330,10 @@ class CreateSavedViewRequestVisibilityEnumTypeTransformer {
 
   const CreateSavedViewRequestVisibilityEnumTypeTransformer._();
 
-  String encode(CreateSavedViewRequestVisibilityEnum data) => data.value;
+  String encode(CreateSavedViewRequestVisibilityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateSavedViewRequestVisibilityEnum.
+  /// Returns the instance of [CreateSavedViewRequestVisibilityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -285,13 +341,16 @@ class CreateSavedViewRequestVisibilityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateSavedViewRequestVisibilityEnum decode(dynamic data, {bool allowNull}) {
+  CreateSavedViewRequestVisibilityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateSavedViewRequestVisibilityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'private': return CreateSavedViewRequestVisibilityEnum.private;
+      switch (data) {
         case r'store': return CreateSavedViewRequestVisibilityEnum.store;
+        case r'private': return CreateSavedViewRequestVisibilityEnum.private;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -299,8 +358,8 @@ class CreateSavedViewRequestVisibilityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateSavedViewRequestVisibilityEnumTypeTransformer] instance.
-  static CreateSavedViewRequestVisibilityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateSavedViewRequestVisibilityEnumTypeTransformer? _instance;
 }
 
 

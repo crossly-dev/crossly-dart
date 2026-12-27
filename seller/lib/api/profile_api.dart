@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class ProfileApi {
-  ProfileApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  ProfileApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,27 +25,18 @@ class ProfileApi {
   /// * [String] key (required):
   ///
   /// * [CreateProfileMilestoneCelebrateRequest] createProfileMilestoneCelebrateRequest (required):
-  Future<Response> createProfileMilestoneCelebrateWithHttpInfo(String key, CreateProfileMilestoneCelebrateRequest createProfileMilestoneCelebrateRequest,) async {
-    // Verify required params are set.
-    if (key == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: key');
-    }
-    if (createProfileMilestoneCelebrateRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProfileMilestoneCelebrateRequest');
-    }
-
+  Future<Response> createProfileMilestoneCelebrateWithHttpInfo(String key, CreateProfileMilestoneCelebrateRequest createProfileMilestoneCelebrateRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/profile/milestones/{key}/celebrate'
       .replaceAll('{key}', key);
 
     // ignore: prefer_final_locals
-    Object postBody = createProfileMilestoneCelebrateRequest;
+    Object? postBody = createProfileMilestoneCelebrateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -56,8 +47,8 @@ class ProfileApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -68,19 +59,19 @@ class ProfileApi {
   /// * [String] key (required):
   ///
   /// * [CreateProfileMilestoneCelebrateRequest] createProfileMilestoneCelebrateRequest (required):
-  Future<CreateProfileMilestoneCelebrateResponse> createProfileMilestoneCelebrate(String key, CreateProfileMilestoneCelebrateRequest createProfileMilestoneCelebrateRequest,) async {
-    final response = await createProfileMilestoneCelebrateWithHttpInfo(key, createProfileMilestoneCelebrateRequest,);
+  Future<CreateProfileMilestoneCelebrateResponse?> createProfileMilestoneCelebrate(String key, CreateProfileMilestoneCelebrateRequest createProfileMilestoneCelebrateRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createProfileMilestoneCelebrateWithHttpInfo(key, createProfileMilestoneCelebrateRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateProfileMilestoneCelebrateResponse',) as CreateProfileMilestoneCelebrateResponse;
     
     }
-    return Future<CreateProfileMilestoneCelebrateResponse>.value();
+    return null;
   }
 
   /// Publish the draft: crossly.net/seller/<handle>, its share cards and link previews switch to it, and a version is kept (label optional, up to 80 characters).
@@ -90,23 +81,17 @@ class ProfileApi {
   /// Parameters:
   ///
   /// * [CreateProfilePublishRequest] createProfilePublishRequest (required):
-  Future<Response> createProfilePublishWithHttpInfo(CreateProfilePublishRequest createProfilePublishRequest,) async {
-    // Verify required params are set.
-    if (createProfilePublishRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProfilePublishRequest');
-    }
-
+  Future<Response> createProfilePublishWithHttpInfo(CreateProfilePublishRequest createProfilePublishRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/profile/publish';
 
     // ignore: prefer_final_locals
-    Object postBody = createProfilePublishRequest;
+    Object? postBody = createProfilePublishRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -117,8 +102,8 @@ class ProfileApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -127,19 +112,19 @@ class ProfileApi {
   /// Parameters:
   ///
   /// * [CreateProfilePublishRequest] createProfilePublishRequest (required):
-  Future<CreateProfilePublishResponse> createProfilePublish(CreateProfilePublishRequest createProfilePublishRequest,) async {
-    final response = await createProfilePublishWithHttpInfo(createProfilePublishRequest,);
+  Future<CreateProfilePublishResponse?> createProfilePublish(CreateProfilePublishRequest createProfilePublishRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createProfilePublishWithHttpInfo(createProfilePublishRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateProfilePublishResponse',) as CreateProfilePublishResponse;
     
     }
-    return Future<CreateProfilePublishResponse>.value();
+    return null;
   }
 
   /// Make a share card for your profile, one stat (ref.key + ref.timeframe) or one earned milestone (ref.key). Returns pageUrl (the link to post: Discord, X and iMessage unfurl it with the card), imageUrl (the 1200x630 PNG) and discordText (a ready line ending in the link). A stat you do not show, or a milestone you have not earned, is a 404. settings overrides the card design (template, background, accent…).
@@ -149,23 +134,17 @@ class ProfileApi {
   /// Parameters:
   ///
   /// * [CreateProfileShareCardRequest] createProfileShareCardRequest (required):
-  Future<Response> createProfileShareCardWithHttpInfo(CreateProfileShareCardRequest createProfileShareCardRequest,) async {
-    // Verify required params are set.
-    if (createProfileShareCardRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProfileShareCardRequest');
-    }
-
+  Future<Response> createProfileShareCardWithHttpInfo(CreateProfileShareCardRequest createProfileShareCardRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/profile/share-cards';
 
     // ignore: prefer_final_locals
-    Object postBody = createProfileShareCardRequest;
+    Object? postBody = createProfileShareCardRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -176,8 +155,8 @@ class ProfileApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -186,36 +165,35 @@ class ProfileApi {
   /// Parameters:
   ///
   /// * [CreateProfileShareCardRequest] createProfileShareCardRequest (required):
-  Future<CreateProfileShareCardResponse> createProfileShareCard(CreateProfileShareCardRequest createProfileShareCardRequest,) async {
-    final response = await createProfileShareCardWithHttpInfo(createProfileShareCardRequest,);
+  Future<CreateProfileShareCardResponse?> createProfileShareCard(CreateProfileShareCardRequest createProfileShareCardRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createProfileShareCardWithHttpInfo(createProfileShareCardRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateProfileShareCardResponse',) as CreateProfileShareCardResponse;
     
     }
-    return Future<CreateProfileShareCardResponse>.value();
+    return null;
   }
 
   /// Your seller profile: the @handle, the PUBLISHED document (what crossly.net/seller/<handle> shows), the DRAFT the editor is working on, when it was last published and whether the draft has unpublished changes. A profile never edited reads as the default profile built from your account.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getProfileWithHttpInfo() async {
+  Future<Response> getProfileWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/profile';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -226,25 +204,25 @@ class ProfileApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your seller profile: the @handle, the PUBLISHED document (what crossly.net/seller/<handle> shows), the DRAFT the editor is working on, when it was last published and whether the draft has unpublished changes. A profile never edited reads as the default profile built from your account.
-  Future<GetProfileResponse> getProfile() async {
-    final response = await getProfileWithHttpInfo();
+  Future<GetProfileResponse?> getProfile({ Future<void>? abortTrigger, }) async {
+    final response = await getProfileWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProfileResponse',) as GetProfileResponse;
     
     }
-    return Future<GetProfileResponse>.value();
+    return null;
   }
 
   /// Any seller's public profile: the person, the published document, resolved stats (a rounded or tier stat never carries its exact value), shown marketplaces, stores, milestones and the share card URLs. 404 when the handle does not exist or the profile is private.
@@ -254,24 +232,18 @@ class ProfileApi {
   /// Parameters:
   ///
   /// * [String] handle (required):
-  Future<Response> getSellerProfileWithHttpInfo(String handle,) async {
-    // Verify required params are set.
-    if (handle == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: handle');
-    }
-
+  Future<Response> getSellerProfileWithHttpInfo(String handle, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sellers/{handle}/profile'
       .replaceAll('{handle}', handle);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -282,8 +254,8 @@ class ProfileApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -292,36 +264,35 @@ class ProfileApi {
   /// Parameters:
   ///
   /// * [String] handle (required):
-  Future<GetSellerProfileResponse> getSellerProfile(String handle,) async {
-    final response = await getSellerProfileWithHttpInfo(handle,);
+  Future<GetSellerProfileResponse?> getSellerProfile(String handle, { Future<void>? abortTrigger, }) async {
+    final response = await getSellerProfileWithHttpInfo(handle, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSellerProfileResponse',) as GetSellerProfileResponse;
     
     }
-    return Future<GetSellerProfileResponse>.value();
+    return null;
   }
 
   /// Milestones you earned (first sale, $100k verified sales, 1-year streak, 10 countries…) with when, and whether each is verified. Earned only from verified data; each has its own share page and card.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listProfileMilestonesWithHttpInfo() async {
+  Future<Response> listProfileMilestonesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/profile/milestones';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -332,42 +303,41 @@ class ProfileApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Milestones you earned (first sale, $100k verified sales, 1-year streak, 10 countries…) with when, and whether each is verified. Earned only from verified data; each has its own share page and card.
-  Future<ListProfileMilestonesResponse> listProfileMilestones() async {
-    final response = await listProfileMilestonesWithHttpInfo();
+  Future<ListProfileMilestonesResponse?> listProfileMilestones({ Future<void>? abortTrigger, }) async {
+    final response = await listProfileMilestonesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProfileMilestonesResponse',) as ListProfileMilestonesResponse;
     
     }
-    return Future<ListProfileMilestonesResponse>.value();
+    return null;
   }
 
   /// The accounts, stores and marketplace connections your profile may show: your own account, plus every team you belong to whose owner granted you profile:showcase. Toggle them in document.sources.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listProfileSourcesWithHttpInfo() async {
+  Future<Response> listProfileSourcesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/profile/sources';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -378,25 +348,25 @@ class ProfileApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The accounts, stores and marketplace connections your profile may show: your own account, plus every team you belong to whose owner granted you profile:showcase. Toggle them in document.sources.
-  Future<ListProfileSourcesResponse> listProfileSources() async {
-    final response = await listProfileSourcesWithHttpInfo();
+  Future<ListProfileSourcesResponse?> listProfileSources({ Future<void>? abortTrigger, }) async {
+    final response = await listProfileSourcesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProfileSourcesResponse',) as ListProfileSourcesResponse;
     
     }
-    return Future<ListProfileSourcesResponse>.value();
+    return null;
   }
 
   /// Profile stats in the OWNER view: exact values and coverage, whatever display mode the public page uses. keys is a comma list (gmv, items_sold, orders, avg_sale_price, best_sale, sell_through_rate, median_days_to_sale, rating, vault_value, …); timeframe is a rolling token (7d 30d 90d 6mo 12mo ytd all) or a custom range cYYYYMMDD-YYYYMMDD in your time zone. Money is USD cents, rates bps, durations days. verified is true only for numbers backed by marketplace-reported or Crossly-checkout sales.
@@ -413,34 +383,28 @@ class ProfileApi {
   /// * [String] display:
   ///
   /// * [String] basis:
-  Future<Response> listProfileStatsWithHttpInfo(String keys, { String timeframe, String display, String basis, }) async {
-    // Verify required params are set.
-    if (keys == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: keys');
-    }
-
+  Future<Response> listProfileStatsWithHttpInfo(String keys, { String? timeframe, String? display, String? basis, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/profile/stats';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'keys', keys));
+      queryParams.addAll(_queryParams('', 'keys', keys));
     if (timeframe != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'timeframe', timeframe));
+      queryParams.addAll(_queryParams('', 'timeframe', timeframe));
     }
     if (display != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'display', display));
+      queryParams.addAll(_queryParams('', 'display', display));
     }
     if (basis != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'basis', basis));
+      queryParams.addAll(_queryParams('', 'basis', basis));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -451,8 +415,8 @@ class ProfileApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -468,19 +432,19 @@ class ProfileApi {
   /// * [String] display:
   ///
   /// * [String] basis:
-  Future<ListProfileStatsResponse> listProfileStats(String keys, { String timeframe, String display, String basis, }) async {
-    final response = await listProfileStatsWithHttpInfo(keys,  timeframe: timeframe, display: display, basis: basis, );
+  Future<ListProfileStatsResponse?> listProfileStats(String keys, { String? timeframe, String? display, String? basis, Future<void>? abortTrigger, }) async {
+    final response = await listProfileStatsWithHttpInfo(keys, timeframe: timeframe, display: display, basis: basis, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProfileStatsResponse',) as ListProfileStatsResponse;
     
     }
-    return Future<ListProfileStatsResponse>.value();
+    return null;
   }
 
   /// Update the authenticated user's profile (display name, etc).
@@ -490,23 +454,17 @@ class ProfileApi {
   /// Parameters:
   ///
   /// * [UpdateMeRequest] updateMeRequest (required):
-  Future<Response> updateMeWithHttpInfo(UpdateMeRequest updateMeRequest,) async {
-    // Verify required params are set.
-    if (updateMeRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateMeRequest');
-    }
-
+  Future<Response> updateMeWithHttpInfo(UpdateMeRequest updateMeRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/me';
 
     // ignore: prefer_final_locals
-    Object postBody = updateMeRequest;
+    Object? postBody = updateMeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -517,8 +475,8 @@ class ProfileApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -527,19 +485,19 @@ class ProfileApi {
   /// Parameters:
   ///
   /// * [UpdateMeRequest] updateMeRequest (required):
-  Future<OkResponse> updateMe(UpdateMeRequest updateMeRequest,) async {
-    final response = await updateMeWithHttpInfo(updateMeRequest,);
+  Future<OkResponse?> updateMe(UpdateMeRequest updateMeRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateMeWithHttpInfo(updateMeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Replace your profile DRAFT with a whole ProfileDocument (theme, hero, ordered sections, socials, sources, share card, privacy). Nothing public changes until you publish. Read the current draft from GET /v1/profile, change it, and send it back. A 400 lists every invalid field.
@@ -549,23 +507,17 @@ class ProfileApi {
   /// Parameters:
   ///
   /// * [UpdateProfileDocumentRequest] updateProfileDocumentRequest (required):
-  Future<Response> updateProfileDocumentWithHttpInfo(UpdateProfileDocumentRequest updateProfileDocumentRequest,) async {
-    // Verify required params are set.
-    if (updateProfileDocumentRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateProfileDocumentRequest');
-    }
-
+  Future<Response> updateProfileDocumentWithHttpInfo(UpdateProfileDocumentRequest updateProfileDocumentRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/profile/document';
 
     // ignore: prefer_final_locals
-    Object postBody = updateProfileDocumentRequest;
+    Object? postBody = updateProfileDocumentRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -576,8 +528,8 @@ class ProfileApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -586,18 +538,18 @@ class ProfileApi {
   /// Parameters:
   ///
   /// * [UpdateProfileDocumentRequest] updateProfileDocumentRequest (required):
-  Future<UpdateProfileDocumentResponse> updateProfileDocument(UpdateProfileDocumentRequest updateProfileDocumentRequest,) async {
-    final response = await updateProfileDocumentWithHttpInfo(updateProfileDocumentRequest,);
+  Future<UpdateProfileDocumentResponse?> updateProfileDocument(UpdateProfileDocumentRequest updateProfileDocumentRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateProfileDocumentWithHttpInfo(updateProfileDocumentRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateProfileDocumentResponse',) as UpdateProfileDocumentResponse;
     
     }
-    return Future<UpdateProfileDocumentResponse>.value();
+    return null;
   }
 }

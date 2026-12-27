@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class AutomationApi {
-  AutomationApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  AutomationApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,20 +25,17 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [CreateAutomationPauseRequest] createAutomationPauseRequest:
-  Future<Response> createAutomationPauseWithHttpInfo({ CreateAutomationPauseRequest createAutomationPauseRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createAutomationPauseWithHttpInfo({ CreateAutomationPauseRequest? createAutomationPauseRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/pause';
 
     // ignore: prefer_final_locals
-    Object postBody = createAutomationPauseRequest;
+    Object? postBody = createAutomationPauseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -49,8 +46,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -61,19 +58,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [CreateAutomationPauseRequest] createAutomationPauseRequest:
-  Future<AutomationResponse> createAutomationPause({ CreateAutomationPauseRequest createAutomationPauseRequest, }) async {
-    final response = await createAutomationPauseWithHttpInfo( createAutomationPauseRequest: createAutomationPauseRequest, );
+  Future<AutomationResponse?> createAutomationPause({ CreateAutomationPauseRequest? createAutomationPauseRequest, Future<void>? abortTrigger, }) async {
+    final response = await createAutomationPauseWithHttpInfo(createAutomationPauseRequest: createAutomationPauseRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'AutomationResponse',) as AutomationResponse;
     
     }
-    return Future<AutomationResponse>.value();
+    return null;
   }
 
   /// Resume the store's automations.
@@ -81,18 +78,17 @@ class AutomationApi {
   /// Lifts the pause.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAutomationResumeWithHttpInfo() async {
+  Future<Response> createAutomationResumeWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/resume';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -103,27 +99,27 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Resume the store's automations.
   ///
   /// Lifts the pause.
-  Future<AutomationResponse> createAutomationResume() async {
-    final response = await createAutomationResumeWithHttpInfo();
+  Future<AutomationResponse?> createAutomationResume({ Future<void>? abortTrigger, }) async {
+    final response = await createAutomationResumeWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'AutomationResponse',) as AutomationResponse;
     
     }
-    return Future<AutomationResponse>.value();
+    return null;
   }
 
   /// Create an automation rule.
@@ -131,18 +127,17 @@ class AutomationApi {
   /// Deprecated: automation rules are workflows now. Use /v1/workflows.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAutomationRuleWithHttpInfo() async {
+  Future<Response> createAutomationRuleWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/rules';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -153,27 +148,27 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Create an automation rule.
   ///
   /// Deprecated: automation rules are workflows now. Use /v1/workflows.
-  Future<ListAutomationRulesItem> createAutomationRule() async {
-    final response = await createAutomationRuleWithHttpInfo();
+  Future<ListAutomationRulesItem?> createAutomationRule({ Future<void>? abortTrigger, }) async {
+    final response = await createAutomationRuleWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListAutomationRulesItem',) as ListAutomationRulesItem;
     
     }
-    return Future<ListAutomationRulesItem>.value();
+    return null;
   }
 
   /// Import one or more rules from recipe JSON (single or bundle).
@@ -187,27 +182,21 @@ class AutomationApi {
   /// * [CreateAutomationRuleImportRequest] createAutomationRuleImportRequest (required):
   ///
   /// * [bool] activate:
-  Future<Response> createAutomationRuleImportWithHttpInfo(CreateAutomationRuleImportRequest createAutomationRuleImportRequest, { bool activate, }) async {
-    // Verify required params are set.
-    if (createAutomationRuleImportRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAutomationRuleImportRequest');
-    }
-
+  Future<Response> createAutomationRuleImportWithHttpInfo(CreateAutomationRuleImportRequest createAutomationRuleImportRequest, { bool? activate, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/rules/import';
 
     // ignore: prefer_final_locals
-    Object postBody = createAutomationRuleImportRequest;
+    Object? postBody = createAutomationRuleImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (activate != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'activate', activate));
+      queryParams.addAll(_queryParams('', 'activate', activate));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -218,8 +207,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -232,19 +221,19 @@ class AutomationApi {
   /// * [CreateAutomationRuleImportRequest] createAutomationRuleImportRequest (required):
   ///
   /// * [bool] activate:
-  Future<CreateAutomationRuleImportResponse> createAutomationRuleImport(CreateAutomationRuleImportRequest createAutomationRuleImportRequest, { bool activate, }) async {
-    final response = await createAutomationRuleImportWithHttpInfo(createAutomationRuleImportRequest,  activate: activate, );
+  Future<CreateAutomationRuleImportResponse?> createAutomationRuleImport(CreateAutomationRuleImportRequest createAutomationRuleImportRequest, { bool? activate, Future<void>? abortTrigger, }) async {
+    final response = await createAutomationRuleImportWithHttpInfo(createAutomationRuleImportRequest, activate: activate, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAutomationRuleImportResponse',) as CreateAutomationRuleImportResponse;
     
     }
-    return Future<CreateAutomationRuleImportResponse>.value();
+    return null;
   }
 
   /// Fire an automation rule immediately.
@@ -256,24 +245,18 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createAutomationRuleRunNowWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createAutomationRuleRunNowWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/rules/{id}/run-now'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -284,8 +267,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -296,19 +279,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateAutomationRuleRunNowResponse> createAutomationRuleRunNow(String id,) async {
-    final response = await createAutomationRuleRunNowWithHttpInfo(id,);
+  Future<CreateAutomationRuleRunNowResponse?> createAutomationRuleRunNow(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createAutomationRuleRunNowWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAutomationRuleRunNowResponse',) as CreateAutomationRuleRunNowResponse;
     
     }
-    return Future<CreateAutomationRuleRunNowResponse>.value();
+    return null;
   }
 
   /// Flip an automation rule between active and inactive.
@@ -320,24 +303,18 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createAutomationRuleToggleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createAutomationRuleToggleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/rules/{id}/toggle'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -348,8 +325,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -360,19 +337,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetAutomationRuleResponse> createAutomationRuleToggle(String id,) async {
-    final response = await createAutomationRuleToggleWithHttpInfo(id,);
+  Future<GetAutomationRuleResponse?> createAutomationRuleToggle(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createAutomationRuleToggleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAutomationRuleResponse',) as GetAutomationRuleResponse;
     
     }
-    return Future<GetAutomationRuleResponse>.value();
+    return null;
   }
 
   /// Dry-run validate one or more recipes against the live catalog.
@@ -384,23 +361,17 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [CreateAutomationRuleValidateRecipeRequest] createAutomationRuleValidateRecipeRequest (required):
-  Future<Response> createAutomationRuleValidateRecipeWithHttpInfo(CreateAutomationRuleValidateRecipeRequest createAutomationRuleValidateRecipeRequest,) async {
-    // Verify required params are set.
-    if (createAutomationRuleValidateRecipeRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAutomationRuleValidateRecipeRequest');
-    }
-
+  Future<Response> createAutomationRuleValidateRecipeWithHttpInfo(CreateAutomationRuleValidateRecipeRequest createAutomationRuleValidateRecipeRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/rules/validate-recipe';
 
     // ignore: prefer_final_locals
-    Object postBody = createAutomationRuleValidateRecipeRequest;
+    Object? postBody = createAutomationRuleValidateRecipeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -411,8 +382,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -423,19 +394,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [CreateAutomationRuleValidateRecipeRequest] createAutomationRuleValidateRecipeRequest (required):
-  Future<CreateAutomationRuleValidateRecipeResponse> createAutomationRuleValidateRecipe(CreateAutomationRuleValidateRecipeRequest createAutomationRuleValidateRecipeRequest,) async {
-    final response = await createAutomationRuleValidateRecipeWithHttpInfo(createAutomationRuleValidateRecipeRequest,);
+  Future<CreateAutomationRuleValidateRecipeResponse?> createAutomationRuleValidateRecipe(CreateAutomationRuleValidateRecipeRequest createAutomationRuleValidateRecipeRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAutomationRuleValidateRecipeWithHttpInfo(createAutomationRuleValidateRecipeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAutomationRuleValidateRecipeResponse',) as CreateAutomationRuleValidateRecipeResponse;
     
     }
-    return Future<CreateAutomationRuleValidateRecipeResponse>.value();
+    return null;
   }
 
   /// Create a sharing schedule for one marketplace: action (share | bump), source (closet | party with partyIds), order, pace, perRunCap, dailyCap, window { start, end }, days (0 = Sunday), roundsPerDay, timezone, filters, followBack, returnShare. Unsent settings default; it starts on unless enabled is false.
@@ -445,20 +416,17 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [CreateAutomationSharingScheduleRequest] createAutomationSharingScheduleRequest:
-  Future<Response> createAutomationSharingScheduleWithHttpInfo({ CreateAutomationSharingScheduleRequest createAutomationSharingScheduleRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createAutomationSharingScheduleWithHttpInfo({ CreateAutomationSharingScheduleRequest? createAutomationSharingScheduleRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/sharing-schedules';
 
     // ignore: prefer_final_locals
-    Object postBody = createAutomationSharingScheduleRequest;
+    Object? postBody = createAutomationSharingScheduleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -469,8 +437,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -479,19 +447,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [CreateAutomationSharingScheduleRequest] createAutomationSharingScheduleRequest:
-  Future<AutomationSharingScheduleResponse> createAutomationSharingSchedule({ CreateAutomationSharingScheduleRequest createAutomationSharingScheduleRequest, }) async {
-    final response = await createAutomationSharingScheduleWithHttpInfo( createAutomationSharingScheduleRequest: createAutomationSharingScheduleRequest, );
+  Future<AutomationSharingScheduleResponse?> createAutomationSharingSchedule({ CreateAutomationSharingScheduleRequest? createAutomationSharingScheduleRequest, Future<void>? abortTrigger, }) async {
+    final response = await createAutomationSharingScheduleWithHttpInfo(createAutomationSharingScheduleRequest: createAutomationSharingScheduleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'AutomationSharingScheduleResponse',) as AutomationSharingScheduleResponse;
     
     }
-    return Future<AutomationSharingScheduleResponse>.value();
+    return null;
   }
 
   /// Share now: run one round of the schedule right away (the store's automation guardrails still apply).
@@ -501,24 +469,18 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createAutomationSharingScheduleRunWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createAutomationSharingScheduleRunWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/sharing-schedules/{id}/run'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -529,8 +491,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -539,19 +501,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateAutomationSharingScheduleRunResponse> createAutomationSharingScheduleRun(String id,) async {
-    final response = await createAutomationSharingScheduleRunWithHttpInfo(id,);
+  Future<CreateAutomationSharingScheduleRunResponse?> createAutomationSharingScheduleRun(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createAutomationSharingScheduleRunWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAutomationSharingScheduleRunResponse',) as CreateAutomationSharingScheduleRunResponse;
     
     }
-    return Future<CreateAutomationSharingScheduleRunResponse>.value();
+    return null;
   }
 
   /// Apply a pending reprice proposal: the recorded price goes to the recorded platform listing. Proposals older than three days expire instead.
@@ -561,24 +523,18 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createRepriceEventApproveWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createRepriceEventApproveWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/reprice-events/{id}/approve'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -589,8 +545,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -599,19 +555,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateRepriceEventSkipResponse> createRepriceEventApprove(String id,) async {
-    final response = await createRepriceEventApproveWithHttpInfo(id,);
+  Future<CreateRepriceEventSkipResponse?> createRepriceEventApprove(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createRepriceEventApproveWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateRepriceEventSkipResponse',) as CreateRepriceEventSkipResponse;
     
     }
-    return Future<CreateRepriceEventSkipResponse>.value();
+    return null;
   }
 
   /// Skip a pending reprice proposal; the price stays as it is.
@@ -621,24 +577,18 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createRepriceEventSkipWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createRepriceEventSkipWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/reprice-events/{id}/skip'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -649,8 +599,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -659,19 +609,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateRepriceEventSkipResponse> createRepriceEventSkip(String id,) async {
-    final response = await createRepriceEventSkipWithHttpInfo(id,);
+  Future<CreateRepriceEventSkipResponse?> createRepriceEventSkip(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createRepriceEventSkipWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateRepriceEventSkipResponse',) as CreateRepriceEventSkipResponse;
     
     }
-    return Future<CreateRepriceEventSkipResponse>.value();
+    return null;
   }
 
   /// Reprice a listing set, a saved listings view or a category with one strategy. The floor is never breached (breakEvenFloor raises it to cover cost); approvalMode \"ask\" records each change for approval instead of applying it.
@@ -681,20 +631,17 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [CreateRepricingAssignmentRequest] createRepricingAssignmentRequest:
-  Future<Response> createRepricingAssignmentWithHttpInfo({ CreateRepricingAssignmentRequest createRepricingAssignmentRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createRepricingAssignmentWithHttpInfo({ CreateRepricingAssignmentRequest? createRepricingAssignmentRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/repricing/assignments';
 
     // ignore: prefer_final_locals
-    Object postBody = createRepricingAssignmentRequest;
+    Object? postBody = createRepricingAssignmentRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -705,8 +652,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -715,19 +662,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [CreateRepricingAssignmentRequest] createRepricingAssignmentRequest:
-  Future<CreateRepricingAssignmentResponse> createRepricingAssignment({ CreateRepricingAssignmentRequest createRepricingAssignmentRequest, }) async {
-    final response = await createRepricingAssignmentWithHttpInfo( createRepricingAssignmentRequest: createRepricingAssignmentRequest, );
+  Future<CreateRepricingAssignmentResponse?> createRepricingAssignment({ CreateRepricingAssignmentRequest? createRepricingAssignmentRequest, Future<void>? abortTrigger, }) async {
+    final response = await createRepricingAssignmentWithHttpInfo(createRepricingAssignmentRequest: createRepricingAssignmentRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateRepricingAssignmentResponse',) as CreateRepricingAssignmentResponse;
     
     }
-    return Future<CreateRepricingAssignmentResponse>.value();
+    return null;
   }
 
   /// Delete an automation rule.
@@ -739,24 +686,18 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteAutomationRuleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteAutomationRuleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -767,8 +708,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -779,19 +720,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteAutomationRule(String id,) async {
-    final response = await deleteAutomationRuleWithHttpInfo(id,);
+  Future<OkResponse?> deleteAutomationRule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteAutomationRuleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Remove a sharing schedule. Its workflow is archived; its runs stay readable.
@@ -801,24 +742,18 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteAutomationSharingScheduleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteAutomationSharingScheduleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/sharing-schedules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -829,8 +764,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -839,19 +774,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteStoryResponse> deleteAutomationSharingSchedule(String id,) async {
-    final response = await deleteAutomationSharingScheduleWithHttpInfo(id,);
+  Future<DeleteStoryResponse?> deleteAutomationSharingSchedule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteAutomationSharingScheduleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteStoryResponse',) as DeleteStoryResponse;
     
     }
-    return Future<DeleteStoryResponse>.value();
+    return null;
   }
 
   /// Stop a repricing assignment. Its past decisions stay in /v1/reprice-events.
@@ -861,24 +796,18 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteRepricingAssignmentWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteRepricingAssignmentWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/repricing/assignments/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -889,8 +818,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -899,19 +828,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteStoryResponse> deleteRepricingAssignment(String id,) async {
-    final response = await deleteRepricingAssignmentWithHttpInfo(id,);
+  Future<DeleteStoryResponse?> deleteRepricingAssignment(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteRepricingAssignmentWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteStoryResponse',) as DeleteStoryResponse;
     
     }
-    return Future<DeleteStoryResponse>.value();
+    return null;
   }
 
   /// What your sharing and engagement bots did, what runs next, and today's cap usage.
@@ -924,24 +853,21 @@ class AutomationApi {
   ///
   /// * [String] range:
   ///   The window: last 24 hours, 7 days or 30 days.
-  Future<Response> getAutomationActivityWithHttpInfo({ String range, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAutomationActivityWithHttpInfo({ String? range, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/activity';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (range != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+      queryParams.addAll(_queryParams('', 'range', range));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -952,8 +878,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -965,19 +891,19 @@ class AutomationApi {
   ///
   /// * [String] range:
   ///   The window: last 24 hours, 7 days or 30 days.
-  Future<GetAutomationActivityResponse> getAutomationActivity({ String range, }) async {
-    final response = await getAutomationActivityWithHttpInfo( range: range, );
+  Future<GetAutomationActivityResponse?> getAutomationActivity({ String? range, Future<void>? abortTrigger, }) async {
+    final response = await getAutomationActivityWithHttpInfo(range: range, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAutomationActivityResponse',) as GetAutomationActivityResponse;
     
     }
-    return Future<GetAutomationActivityResponse>.value();
+    return null;
   }
 
   /// What sharing and relisting earned: likes, offers and sales in the 72 hours after.
@@ -990,24 +916,21 @@ class AutomationApi {
   ///
   /// * [String] range:
   ///   The window: last 24 hours, 7 days or 30 days.
-  Future<Response> getAutomationActivityOutcomeWithHttpInfo({ String range, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAutomationActivityOutcomeWithHttpInfo({ String? range, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/activity/outcomes';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (range != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+      queryParams.addAll(_queryParams('', 'range', range));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1018,8 +941,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1031,36 +954,80 @@ class AutomationApi {
   ///
   /// * [String] range:
   ///   The window: last 24 hours, 7 days or 30 days.
-  Future<GetAutomationActivityOutcomeResponse> getAutomationActivityOutcome({ String range, }) async {
-    final response = await getAutomationActivityOutcomeWithHttpInfo( range: range, );
+  Future<GetAutomationActivityOutcomeResponse?> getAutomationActivityOutcome({ String? range, Future<void>? abortTrigger, }) async {
+    final response = await getAutomationActivityOutcomeWithHttpInfo(range: range, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAutomationActivityOutcomeResponse',) as GetAutomationActivityOutcomeResponse;
     
     }
-    return Future<GetAutomationActivityOutcomeResponse>.value();
+    return null;
+  }
+
+  /// Whether labels print automatically: enabled, workflowId, lastPrintedAt, printedToday.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  Future<Response> getAutomationAutoPrintWithHttpInfo({ Future<void>? abortTrigger, }) async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/automation/auto-print';
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
+    );
+  }
+
+  /// Whether labels print automatically: enabled, workflowId, lastPrintedAt, printedToday.
+  Future<GetAutomationAutoPrintResponse?> getAutomationAutoPrint({ Future<void>? abortTrigger, }) async {
+    final response = await getAutomationAutoPrintWithHttpInfo(abortTrigger: abortTrigger,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAutomationAutoPrintResponse',) as GetAutomationAutoPrintResponse;
+    
+    }
+    return null;
   }
 
   /// Supported triggerType / actionType / conditionType values for automation rules.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAutomationCatalogWithHttpInfo() async {
+  Future<Response> getAutomationCatalogWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/catalog';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1071,25 +1038,25 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Supported triggerType / actionType / conditionType values for automation rules.
-  Future<GetAutomationCatalogResponse> getAutomationCatalog() async {
-    final response = await getAutomationCatalogWithHttpInfo();
+  Future<GetAutomationCatalogResponse?> getAutomationCatalog({ Future<void>? abortTrigger, }) async {
+    final response = await getAutomationCatalogWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAutomationCatalogResponse',) as GetAutomationCatalogResponse;
     
     }
-    return Future<GetAutomationCatalogResponse>.value();
+    return null;
   }
 
   /// Get the store's automation guardrails.
@@ -1097,18 +1064,17 @@ class AutomationApi {
   /// `paused` / `pausedUntil` (and `pausedNow`, whether the pause is in force), `quietHours` ({ start, end, tz, days }), `platformCaps` (the seller's own daily limits; missing = recommended), `limits` (every daily limit in force with its recommended value), and price safety: `maxSingleDropBps`, `maxDropPer30dBps`, `protectedTags`, `minMarginBps` (basis points; null = off). `timezone` is the zone days and quiet hours are counted in.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAutomationGuardrailWithHttpInfo() async {
+  Future<Response> getAutomationGuardrailWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/guardrails';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1119,46 +1085,45 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Get the store's automation guardrails.
   ///
   /// `paused` / `pausedUntil` (and `pausedNow`, whether the pause is in force), `quietHours` ({ start, end, tz, days }), `platformCaps` (the seller's own daily limits; missing = recommended), `limits` (every daily limit in force with its recommended value), and price safety: `maxSingleDropBps`, `maxDropPer30dBps`, `protectedTags`, `minMarginBps` (basis points; null = off). `timezone` is the zone days and quiet hours are counted in.
-  Future<AutomationResponse> getAutomationGuardrail() async {
-    final response = await getAutomationGuardrailWithHttpInfo();
+  Future<AutomationResponse?> getAutomationGuardrail({ Future<void>? abortTrigger, }) async {
+    final response = await getAutomationGuardrailWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'AutomationResponse',) as AutomationResponse;
     
     }
-    return Future<AutomationResponse>.value();
+    return null;
   }
 
   /// Get today's automation usage against the daily limits.
   ///
-  /// One row per marketplace and action (`shares`, `follows`, `relists`, `offers`, `price_changes`) with `used` today, the `cap` in force and the `recommended` value. `day` is the local day in `timezone`; counters reset at local midnight.
+  /// One row per marketplace and action (`shares`, `follows`, `relists`, `offers`, `price_changes`, `likes`) with `used` today, the `cap` in force and the `recommended` value. `day` is the local day in `timezone`; counters reset at local midnight.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAutomationGuardrailUsageWithHttpInfo() async {
+  Future<Response> getAutomationGuardrailUsageWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/guardrails/usage';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1169,27 +1134,27 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Get today's automation usage against the daily limits.
   ///
-  /// One row per marketplace and action (`shares`, `follows`, `relists`, `offers`, `price_changes`) with `used` today, the `cap` in force and the `recommended` value. `day` is the local day in `timezone`; counters reset at local midnight.
-  Future<GetAutomationGuardrailUsageResponse> getAutomationGuardrailUsage() async {
-    final response = await getAutomationGuardrailUsageWithHttpInfo();
+  /// One row per marketplace and action (`shares`, `follows`, `relists`, `offers`, `price_changes`, `likes`) with `used` today, the `cap` in force and the `recommended` value. `day` is the local day in `timezone`; counters reset at local midnight.
+  Future<GetAutomationGuardrailUsageResponse?> getAutomationGuardrailUsage({ Future<void>? abortTrigger, }) async {
+    final response = await getAutomationGuardrailUsageWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAutomationGuardrailUsageResponse',) as GetAutomationGuardrailUsageResponse;
     
     }
-    return Future<GetAutomationGuardrailUsageResponse>.value();
+    return null;
   }
 
   /// Get a single automation rule.
@@ -1201,24 +1166,18 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getAutomationRuleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getAutomationRuleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1229,8 +1188,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1241,19 +1200,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetAutomationRuleResponse> getAutomationRule(String id,) async {
-    final response = await getAutomationRuleWithHttpInfo(id,);
+  Future<GetAutomationRuleResponse?> getAutomationRule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getAutomationRuleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAutomationRuleResponse',) as GetAutomationRuleResponse;
     
     }
-    return Future<GetAutomationRuleResponse>.value();
+    return null;
   }
 
   /// Export the user's full rule library as a portable recipe bundle.
@@ -1261,18 +1220,17 @@ class AutomationApi {
   /// Deprecated: automation rules are workflows now. Use /v1/workflows.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAutomationRuleExportWithHttpInfo() async {
+  Future<Response> getAutomationRuleExportWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/rules/export';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1283,27 +1241,27 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Export the user's full rule library as a portable recipe bundle.
   ///
   /// Deprecated: automation rules are workflows now. Use /v1/workflows.
-  Future<GetAutomationRuleExportResponse> getAutomationRuleExport() async {
-    final response = await getAutomationRuleExportWithHttpInfo();
+  Future<GetAutomationRuleExportResponse?> getAutomationRuleExport({ Future<void>? abortTrigger, }) async {
+    final response = await getAutomationRuleExportWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAutomationRuleExportResponse',) as GetAutomationRuleExportResponse;
     
     }
-    return Future<GetAutomationRuleExportResponse>.value();
+    return null;
   }
 
   /// Export a single automation rule as a portable recipe.
@@ -1315,24 +1273,18 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getAutomationRuleExportByIdWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getAutomationRuleExportByIdWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/rules/{id}/export'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1343,8 +1295,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1355,19 +1307,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetAutomationRuleExportByIdResponse> getAutomationRuleExportById(String id,) async {
-    final response = await getAutomationRuleExportByIdWithHttpInfo(id,);
+  Future<GetAutomationRuleExportByIdResponse?> getAutomationRuleExportById(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getAutomationRuleExportByIdWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAutomationRuleExportByIdResponse',) as GetAutomationRuleExportByIdResponse;
     
     }
-    return Future<GetAutomationRuleExportByIdResponse>.value();
+    return null;
   }
 
   /// One sharing schedule.
@@ -1377,24 +1329,18 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getAutomationSharingScheduleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getAutomationSharingScheduleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/sharing-schedules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1405,8 +1351,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1415,36 +1361,35 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<AutomationSharingScheduleResponse> getAutomationSharingSchedule(String id,) async {
-    final response = await getAutomationSharingScheduleWithHttpInfo(id,);
+  Future<AutomationSharingScheduleResponse?> getAutomationSharingSchedule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getAutomationSharingScheduleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'AutomationSharingScheduleResponse',) as AutomationSharingScheduleResponse;
     
     }
-    return Future<AutomationSharingScheduleResponse>.value();
+    return null;
   }
 
   /// The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getRepricingStrategyWithHttpInfo() async {
+  Future<Response> getRepricingStrategyWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/repricing/strategies';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1455,25 +1400,25 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The repricing strategies with the settings each takes, the settings every strategy takes, how often an assignment can check, and the approval modes.
-  Future<GetRepricingStrategyResponse> getRepricingStrategy() async {
-    final response = await getRepricingStrategyWithHttpInfo();
+  Future<GetRepricingStrategyResponse?> getRepricingStrategy({ Future<void>? abortTrigger, }) async {
+    final response = await getRepricingStrategyWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetRepricingStrategyResponse',) as GetRepricingStrategyResponse;
     
     }
-    return Future<GetRepricingStrategyResponse>.value();
+    return null;
   }
 
   /// The activity tracker: every share, relist, bump, offer and follow your automations made.
@@ -1502,45 +1447,42 @@ class AutomationApi {
   /// * [int] page:
   ///
   /// * [int] limit:
-  Future<Response> listAutomationActivityEventsWithHttpInfo({ String range, String view, String action, String platform, String status, String workflowId, int page, int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listAutomationActivityEventsWithHttpInfo({ String? range, String? view, String? action, String? platform, String? status, String? workflowId, int? page, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/activity/events';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (range != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+      queryParams.addAll(_queryParams('', 'range', range));
     }
     if (view != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'view', view));
+      queryParams.addAll(_queryParams('', 'view', view));
     }
     if (action != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'action', action));
+      queryParams.addAll(_queryParams('', 'action', action));
     }
     if (platform != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+      queryParams.addAll(_queryParams('', 'platform', platform));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (workflowId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'workflowId', workflowId));
+      queryParams.addAll(_queryParams('', 'workflowId', workflowId));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1551,8 +1493,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1580,19 +1522,19 @@ class AutomationApi {
   /// * [int] page:
   ///
   /// * [int] limit:
-  Future<ListAutomationActivityEventsResponse> listAutomationActivityEvents({ String range, String view, String action, String platform, String status, String workflowId, int page, int limit, }) async {
-    final response = await listAutomationActivityEventsWithHttpInfo( range: range, view: view, action: action, platform: platform, status: status, workflowId: workflowId, page: page, limit: limit, );
+  Future<ListAutomationActivityEventsResponse?> listAutomationActivityEvents({ String? range, String? view, String? action, String? platform, String? status, String? workflowId, int? page, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listAutomationActivityEventsWithHttpInfo(range: range, view: view, action: action, platform: platform, status: status, workflowId: workflowId, page: page, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListAutomationActivityEventsResponse',) as ListAutomationActivityEventsResponse;
     
     }
-    return Future<ListAutomationActivityEventsResponse>.value();
+    return null;
   }
 
   /// List automation rules.
@@ -1600,18 +1542,17 @@ class AutomationApi {
   /// Deprecated: automation rules are workflows now. Use /v1/workflows.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listAutomationRulesWithHttpInfo() async {
+  Future<Response> listAutomationRulesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/rules';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1622,27 +1563,27 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List automation rules.
   ///
   /// Deprecated: automation rules are workflows now. Use /v1/workflows.
-  Future<ListAutomationRulesResponse> listAutomationRules() async {
-    final response = await listAutomationRulesWithHttpInfo();
+  Future<ListAutomationRulesResponse?> listAutomationRules({ Future<void>? abortTrigger, }) async {
+    final response = await listAutomationRulesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListAutomationRulesResponse',) as ListAutomationRulesResponse;
     
     }
-    return Future<ListAutomationRulesResponse>.value();
+    return null;
   }
 
   /// Per-fire history for automation rules and workflow chain runs.
@@ -1658,30 +1599,27 @@ class AutomationApi {
   /// * [String] chainId:
   ///
   /// * [int] limit:
-  Future<Response> listAutomationRunsWithHttpInfo({ String ruleId, String chainId, int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listAutomationRunsWithHttpInfo({ String? ruleId, String? chainId, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/runs';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (ruleId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'ruleId', ruleId));
+      queryParams.addAll(_queryParams('', 'ruleId', ruleId));
     }
     if (chainId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'chainId', chainId));
+      queryParams.addAll(_queryParams('', 'chainId', chainId));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1692,8 +1630,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1708,36 +1646,35 @@ class AutomationApi {
   /// * [String] chainId:
   ///
   /// * [int] limit:
-  Future<ListAutomationRunsResponse> listAutomationRuns({ String ruleId, String chainId, int limit, }) async {
-    final response = await listAutomationRunsWithHttpInfo( ruleId: ruleId, chainId: chainId, limit: limit, );
+  Future<ListAutomationRunsResponse?> listAutomationRuns({ String? ruleId, String? chainId, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listAutomationRunsWithHttpInfo(ruleId: ruleId, chainId: chainId, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListAutomationRunsResponse',) as ListAutomationRunsResponse;
     
     }
-    return Future<ListAutomationRunsResponse>.value();
+    return null;
   }
 
   /// Every marketplace a sharing schedule can run on, with what it supports: share and/or bump, parties, follow-back and return shares.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listAutomationSharingScheduleOptionsWithHttpInfo() async {
+  Future<Response> listAutomationSharingScheduleOptionsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/sharing-schedules/options';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1748,42 +1685,41 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Every marketplace a sharing schedule can run on, with what it supports: share and/or bump, parties, follow-back and return shares.
-  Future<ListAutomationSharingScheduleOptionsResponse> listAutomationSharingScheduleOptions() async {
-    final response = await listAutomationSharingScheduleOptionsWithHttpInfo();
+  Future<ListAutomationSharingScheduleOptionsResponse?> listAutomationSharingScheduleOptions({ Future<void>? abortTrigger, }) async {
+    final response = await listAutomationSharingScheduleOptionsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListAutomationSharingScheduleOptionsResponse',) as ListAutomationSharingScheduleOptionsResponse;
     
     }
-    return Future<ListAutomationSharingScheduleOptionsResponse>.value();
+    return null;
   }
 
   /// Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listAutomationSharingSchedulesWithHttpInfo() async {
+  Future<Response> listAutomationSharingSchedulesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/sharing-schedules';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1794,25 +1730,25 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Sharing schedules: per marketplace, what is shared or bumped, in which order and pace, in which active window, how many rounds a day, with on/off, the last and the next run.
-  Future<ListAutomationSharingSchedulesResponse> listAutomationSharingSchedules() async {
-    final response = await listAutomationSharingSchedulesWithHttpInfo();
+  Future<ListAutomationSharingSchedulesResponse?> listAutomationSharingSchedules({ Future<void>? abortTrigger, }) async {
+    final response = await listAutomationSharingSchedulesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListAutomationSharingSchedulesResponse',) as ListAutomationSharingSchedulesResponse;
     
     }
-    return Future<ListAutomationSharingSchedulesResponse>.value();
+    return null;
   }
 
   /// Reprice decisions, newest first: applied, held at a floor, or pending approval (pending=true for only those waiting).
@@ -1826,30 +1762,27 @@ class AutomationApi {
   /// * [String] listingId:
   ///
   /// * [num] limit:
-  Future<Response> listRepriceEventsWithHttpInfo({ String pending, String listingId, num limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listRepriceEventsWithHttpInfo({ String? pending, String? listingId, num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/reprice-events';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (pending != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pending', pending));
+      queryParams.addAll(_queryParams('', 'pending', pending));
     }
     if (listingId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'listingId', listingId));
+      queryParams.addAll(_queryParams('', 'listingId', listingId));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1860,8 +1793,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1874,36 +1807,35 @@ class AutomationApi {
   /// * [String] listingId:
   ///
   /// * [num] limit:
-  Future<ListRepriceEventsResponse> listRepriceEvents({ String pending, String listingId, num limit, }) async {
-    final response = await listRepriceEventsWithHttpInfo( pending: pending, listingId: listingId, limit: limit, );
+  Future<ListRepriceEventsResponse?> listRepriceEvents({ String? pending, String? listingId, num? limit, Future<void>? abortTrigger, }) async {
+    final response = await listRepriceEventsWithHttpInfo(pending: pending, listingId: listingId, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListRepriceEventsResponse',) as ListRepriceEventsResponse;
     
     }
-    return Future<ListRepriceEventsResponse>.value();
+    return null;
   }
 
   /// Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listRepricingAssignmentsWithHttpInfo() async {
+  Future<Response> listRepricingAssignmentsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/repricing/assignments';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1914,25 +1846,78 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Repricing assignments: which listings are repriced with which strategy, floor and approval mode, with the last price moved, the next check and how many changes wait for approval.
-  Future<ListRepricingAssignmentsResponse> listRepricingAssignments() async {
-    final response = await listRepricingAssignmentsWithHttpInfo();
+  Future<ListRepricingAssignmentsResponse?> listRepricingAssignments({ Future<void>? abortTrigger, }) async {
+    final response = await listRepricingAssignmentsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListRepricingAssignmentsResponse',) as ListRepricingAssignmentsResponse;
     
     }
-    return Future<ListRepricingAssignmentsResponse>.value();
+    return null;
+  }
+
+  /// Turn auto-print labels on or off. On creates the one \"Auto-print labels\" workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [EnabledRequest] enabledRequest:
+  Future<Response> updateAutomationAutoPrintWithHttpInfo({ EnabledRequest? enabledRequest, Future<void>? abortTrigger, }) async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/automation/auto-print';
+
+    // ignore: prefer_final_locals
+    Object? postBody = enabledRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'PUT',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
+    );
+  }
+
+  /// Turn auto-print labels on or off. On creates the one \"Auto-print labels\" workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
+  ///
+  /// Parameters:
+  ///
+  /// * [EnabledRequest] enabledRequest:
+  Future<GetAutomationAutoPrintResponse?> updateAutomationAutoPrint({ EnabledRequest? enabledRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateAutomationAutoPrintWithHttpInfo(enabledRequest: enabledRequest, abortTrigger: abortTrigger,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAutomationAutoPrintResponse',) as GetAutomationAutoPrintResponse;
+    
+    }
+    return null;
   }
 
   /// Update the store's automation guardrails.
@@ -1944,20 +1929,17 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [UpdateAutomationGuardrailRequest] updateAutomationGuardrailRequest:
-  Future<Response> updateAutomationGuardrailWithHttpInfo({ UpdateAutomationGuardrailRequest updateAutomationGuardrailRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> updateAutomationGuardrailWithHttpInfo({ UpdateAutomationGuardrailRequest? updateAutomationGuardrailRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/guardrails';
 
     // ignore: prefer_final_locals
-    Object postBody = updateAutomationGuardrailRequest;
+    Object? postBody = updateAutomationGuardrailRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1968,8 +1950,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1980,19 +1962,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [UpdateAutomationGuardrailRequest] updateAutomationGuardrailRequest:
-  Future<AutomationResponse> updateAutomationGuardrail({ UpdateAutomationGuardrailRequest updateAutomationGuardrailRequest, }) async {
-    final response = await updateAutomationGuardrailWithHttpInfo( updateAutomationGuardrailRequest: updateAutomationGuardrailRequest, );
+  Future<AutomationResponse?> updateAutomationGuardrail({ UpdateAutomationGuardrailRequest? updateAutomationGuardrailRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateAutomationGuardrailWithHttpInfo(updateAutomationGuardrailRequest: updateAutomationGuardrailRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'AutomationResponse',) as AutomationResponse;
     
     }
-    return Future<AutomationResponse>.value();
+    return null;
   }
 
   /// Update an automation rule (full replace).
@@ -2004,24 +1986,18 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateAutomationRuleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updateAutomationRuleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2032,8 +2008,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2044,19 +2020,19 @@ class AutomationApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetAutomationRuleResponse> updateAutomationRule(String id,) async {
-    final response = await updateAutomationRuleWithHttpInfo(id,);
+  Future<GetAutomationRuleResponse?> updateAutomationRule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await updateAutomationRuleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAutomationRuleResponse',) as GetAutomationRuleResponse;
     
     }
-    return Future<GetAutomationRuleResponse>.value();
+    return null;
   }
 
   /// Change a sharing schedule (any setting; the marketplace is fixed), or pause / resume it with enabled.
@@ -2068,24 +2044,18 @@ class AutomationApi {
   /// * [String] id (required):
   ///
   /// * [UpdateAutomationSharingScheduleRequest] updateAutomationSharingScheduleRequest:
-  Future<Response> updateAutomationSharingScheduleWithHttpInfo(String id, { UpdateAutomationSharingScheduleRequest updateAutomationSharingScheduleRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updateAutomationSharingScheduleWithHttpInfo(String id, { UpdateAutomationSharingScheduleRequest? updateAutomationSharingScheduleRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/automation/sharing-schedules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateAutomationSharingScheduleRequest;
+    Object? postBody = updateAutomationSharingScheduleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2096,8 +2066,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2108,19 +2078,19 @@ class AutomationApi {
   /// * [String] id (required):
   ///
   /// * [UpdateAutomationSharingScheduleRequest] updateAutomationSharingScheduleRequest:
-  Future<AutomationSharingScheduleResponse> updateAutomationSharingSchedule(String id, { UpdateAutomationSharingScheduleRequest updateAutomationSharingScheduleRequest, }) async {
-    final response = await updateAutomationSharingScheduleWithHttpInfo(id,  updateAutomationSharingScheduleRequest: updateAutomationSharingScheduleRequest, );
+  Future<AutomationSharingScheduleResponse?> updateAutomationSharingSchedule(String id, { UpdateAutomationSharingScheduleRequest? updateAutomationSharingScheduleRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateAutomationSharingScheduleWithHttpInfo(id, updateAutomationSharingScheduleRequest: updateAutomationSharingScheduleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'AutomationSharingScheduleResponse',) as AutomationSharingScheduleResponse;
     
     }
-    return Future<AutomationSharingScheduleResponse>.value();
+    return null;
   }
 
   /// Change a repricing assignment (any field; a new strategy starts from the params sent with it), or pause / resume it with enabled.
@@ -2132,24 +2102,18 @@ class AutomationApi {
   /// * [String] id (required):
   ///
   /// * [UpdateRepricingAssignmentRequest] updateRepricingAssignmentRequest:
-  Future<Response> updateRepricingAssignmentWithHttpInfo(String id, { UpdateRepricingAssignmentRequest updateRepricingAssignmentRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updateRepricingAssignmentWithHttpInfo(String id, { UpdateRepricingAssignmentRequest? updateRepricingAssignmentRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/repricing/assignments/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateRepricingAssignmentRequest;
+    Object? postBody = updateRepricingAssignmentRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2160,8 +2124,8 @@ class AutomationApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2172,18 +2136,18 @@ class AutomationApi {
   /// * [String] id (required):
   ///
   /// * [UpdateRepricingAssignmentRequest] updateRepricingAssignmentRequest:
-  Future<CreateRepricingAssignmentResponse> updateRepricingAssignment(String id, { UpdateRepricingAssignmentRequest updateRepricingAssignmentRequest, }) async {
-    final response = await updateRepricingAssignmentWithHttpInfo(id,  updateRepricingAssignmentRequest: updateRepricingAssignmentRequest, );
+  Future<CreateRepricingAssignmentResponse?> updateRepricingAssignment(String id, { UpdateRepricingAssignmentRequest? updateRepricingAssignmentRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateRepricingAssignmentWithHttpInfo(id, updateRepricingAssignmentRequest: updateRepricingAssignmentRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateRepricingAssignmentResponse',) as CreateRepricingAssignmentResponse;
     
     }
-    return Future<CreateRepricingAssignmentResponse>.value();
+    return null;
   }
 }

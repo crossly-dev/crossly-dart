@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,24 +13,24 @@ part of openapi.api;
 class ListSpatialAuctionRoomLotsItem {
   /// Returns a new [ListSpatialAuctionRoomLotsItem] instance.
   ListSpatialAuctionRoomLotsItem({
-    @required this.id,
-    @required this.lotNumber,
+    required this.id,
+    required this.lotNumber,
     this.title,
-    @required this.startingCents,
-    @required this.currentBidCents,
-    @required this.bidIncrementCents,
-    @required this.minimumNextBidCents,
-    @required this.reserveMet,
+    required this.startingCents,
+    required this.currentBidCents,
+    required this.bidIncrementCents,
+    required this.minimumNextBidCents,
+    required this.reserveMet,
     this.hammerAt,
-    @required this.skipped,
-    @required this.isDigital,
+    required this.skipped,
+    required this.isDigital,
   });
 
   String id;
 
   num lotNumber;
 
-  String title;
+  String? title;
 
   num startingCents;
 
@@ -43,7 +43,7 @@ class ListSpatialAuctionRoomLotsItem {
 
   bool reserveMet;
 
-  DateTime hammerAt;
+  DateTime? hammerAt;
 
   bool skipped;
 
@@ -52,119 +52,160 @@ class ListSpatialAuctionRoomLotsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListSpatialAuctionRoomLotsItem &&
-     other.id == id &&
-     other.lotNumber == lotNumber &&
-     other.title == title &&
-     other.startingCents == startingCents &&
-     other.currentBidCents == currentBidCents &&
-     other.bidIncrementCents == bidIncrementCents &&
-     other.minimumNextBidCents == minimumNextBidCents &&
-     other.reserveMet == reserveMet &&
-     other.hammerAt == hammerAt &&
-     other.skipped == skipped &&
-     other.isDigital == isDigital;
+    other.id == id &&
+    other.lotNumber == lotNumber &&
+    other.title == title &&
+    other.startingCents == startingCents &&
+    other.currentBidCents == currentBidCents &&
+    other.bidIncrementCents == bidIncrementCents &&
+    other.minimumNextBidCents == minimumNextBidCents &&
+    other.reserveMet == reserveMet &&
+    other.hammerAt == hammerAt &&
+    other.skipped == skipped &&
+    other.isDigital == isDigital;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (lotNumber == null ? 0 : lotNumber.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (startingCents == null ? 0 : startingCents.hashCode) +
-    (currentBidCents == null ? 0 : currentBidCents.hashCode) +
-    (bidIncrementCents == null ? 0 : bidIncrementCents.hashCode) +
-    (minimumNextBidCents == null ? 0 : minimumNextBidCents.hashCode) +
-    (reserveMet == null ? 0 : reserveMet.hashCode) +
-    (hammerAt == null ? 0 : hammerAt.hashCode) +
-    (skipped == null ? 0 : skipped.hashCode) +
-    (isDigital == null ? 0 : isDigital.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (lotNumber.hashCode) +
+    (title == null ? 0 : title!.hashCode) +
+    (startingCents.hashCode) +
+    (currentBidCents.hashCode) +
+    (bidIncrementCents.hashCode) +
+    (minimumNextBidCents.hashCode) +
+    (reserveMet.hashCode) +
+    (hammerAt == null ? 0 : hammerAt!.hashCode) +
+    (skipped.hashCode) +
+    (isDigital.hashCode);
 
   @override
   String toString() => 'ListSpatialAuctionRoomLotsItem[id=$id, lotNumber=$lotNumber, title=$title, startingCents=$startingCents, currentBidCents=$currentBidCents, bidIncrementCents=$bidIncrementCents, minimumNextBidCents=$minimumNextBidCents, reserveMet=$reserveMet, hammerAt=$hammerAt, skipped=$skipped, isDigital=$isDigital]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'lotNumber'] = lotNumber;
-    if (title != null) {
-      json[r'title'] = title;
+      json[r'id'] = this.id;
+      json[r'lotNumber'] = this.lotNumber;
+    if (this.title != null) {
+      json[r'title'] = this.title;
+    } else {
+      json[r'title'] = null;
     }
-      json[r'startingCents'] = startingCents;
-      json[r'currentBidCents'] = currentBidCents;
-      json[r'bidIncrementCents'] = bidIncrementCents;
-      json[r'minimumNextBidCents'] = minimumNextBidCents;
-      json[r'reserveMet'] = reserveMet;
-    if (hammerAt != null) {
-      json[r'hammerAt'] = hammerAt.toUtc().toIso8601String();
+      json[r'startingCents'] = this.startingCents;
+      json[r'currentBidCents'] = this.currentBidCents;
+      json[r'bidIncrementCents'] = this.bidIncrementCents;
+      json[r'minimumNextBidCents'] = this.minimumNextBidCents;
+      json[r'reserveMet'] = this.reserveMet;
+    if (this.hammerAt != null) {
+      json[r'hammerAt'] = this.hammerAt!.toUtc().toIso8601String();
+    } else {
+      json[r'hammerAt'] = null;
     }
-      json[r'skipped'] = skipped;
-      json[r'isDigital'] = isDigital;
+      json[r'skipped'] = this.skipped;
+      json[r'isDigital'] = this.isDigital;
     return json;
   }
 
   /// Returns a new [ListSpatialAuctionRoomLotsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListSpatialAuctionRoomLotsItem fromJson(dynamic value) {
+  static ListSpatialAuctionRoomLotsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListSpatialAuctionRoomLotsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListSpatialAuctionRoomLotsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'lotNumber'), 'Required key "ListSpatialAuctionRoomLotsItem[lotNumber]" is missing from JSON.');
+        assert(json[r'lotNumber'] != null, 'Required key "ListSpatialAuctionRoomLotsItem[lotNumber]" has a null value in JSON.');
+        assert(json.containsKey(r'startingCents'), 'Required key "ListSpatialAuctionRoomLotsItem[startingCents]" is missing from JSON.');
+        assert(json[r'startingCents'] != null, 'Required key "ListSpatialAuctionRoomLotsItem[startingCents]" has a null value in JSON.');
+        assert(json.containsKey(r'currentBidCents'), 'Required key "ListSpatialAuctionRoomLotsItem[currentBidCents]" is missing from JSON.');
+        assert(json[r'currentBidCents'] != null, 'Required key "ListSpatialAuctionRoomLotsItem[currentBidCents]" has a null value in JSON.');
+        assert(json.containsKey(r'bidIncrementCents'), 'Required key "ListSpatialAuctionRoomLotsItem[bidIncrementCents]" is missing from JSON.');
+        assert(json[r'bidIncrementCents'] != null, 'Required key "ListSpatialAuctionRoomLotsItem[bidIncrementCents]" has a null value in JSON.');
+        assert(json.containsKey(r'minimumNextBidCents'), 'Required key "ListSpatialAuctionRoomLotsItem[minimumNextBidCents]" is missing from JSON.');
+        assert(json[r'minimumNextBidCents'] != null, 'Required key "ListSpatialAuctionRoomLotsItem[minimumNextBidCents]" has a null value in JSON.');
+        assert(json.containsKey(r'reserveMet'), 'Required key "ListSpatialAuctionRoomLotsItem[reserveMet]" is missing from JSON.');
+        assert(json[r'reserveMet'] != null, 'Required key "ListSpatialAuctionRoomLotsItem[reserveMet]" has a null value in JSON.');
+        assert(json.containsKey(r'skipped'), 'Required key "ListSpatialAuctionRoomLotsItem[skipped]" is missing from JSON.');
+        assert(json[r'skipped'] != null, 'Required key "ListSpatialAuctionRoomLotsItem[skipped]" has a null value in JSON.');
+        assert(json.containsKey(r'isDigital'), 'Required key "ListSpatialAuctionRoomLotsItem[isDigital]" is missing from JSON.');
+        assert(json[r'isDigital'] != null, 'Required key "ListSpatialAuctionRoomLotsItem[isDigital]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListSpatialAuctionRoomLotsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        lotNumber: json[r'lotNumber'] == null
-          ? null
-          : num.parse(json[r'lotNumber'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        lotNumber: num.parse('${json[r'lotNumber']}'),
         title: mapValueOfType<String>(json, r'title'),
-        startingCents: json[r'startingCents'] == null
-          ? null
-          : num.parse(json[r'startingCents'].toString()),
-        currentBidCents: json[r'currentBidCents'] == null
-          ? null
-          : num.parse(json[r'currentBidCents'].toString()),
-        bidIncrementCents: json[r'bidIncrementCents'] == null
-          ? null
-          : num.parse(json[r'bidIncrementCents'].toString()),
-        minimumNextBidCents: json[r'minimumNextBidCents'] == null
-          ? null
-          : num.parse(json[r'minimumNextBidCents'].toString()),
-        reserveMet: mapValueOfType<bool>(json, r'reserveMet'),
-        hammerAt: mapDateTime(json, r'hammerAt', ''),
-        skipped: mapValueOfType<bool>(json, r'skipped'),
-        isDigital: mapValueOfType<bool>(json, r'isDigital'),
+        startingCents: num.parse('${json[r'startingCents']}'),
+        currentBidCents: num.parse('${json[r'currentBidCents']}'),
+        bidIncrementCents: num.parse('${json[r'bidIncrementCents']}'),
+        minimumNextBidCents: num.parse('${json[r'minimumNextBidCents']}'),
+        reserveMet: mapValueOfType<bool>(json, r'reserveMet')!,
+        hammerAt: mapDateTime(json, r'hammerAt', r''),
+        skipped: mapValueOfType<bool>(json, r'skipped')!,
+        isDigital: mapValueOfType<bool>(json, r'isDigital')!,
       );
     }
     return null;
   }
 
-  static List<ListSpatialAuctionRoomLotsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListSpatialAuctionRoomLotsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListSpatialAuctionRoomLotsItem>[];
+  static List<ListSpatialAuctionRoomLotsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListSpatialAuctionRoomLotsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListSpatialAuctionRoomLotsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListSpatialAuctionRoomLotsItem> mapFromJson(dynamic json) {
     final map = <String, ListSpatialAuctionRoomLotsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListSpatialAuctionRoomLotsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListSpatialAuctionRoomLotsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListSpatialAuctionRoomLotsItem-objects as value to a dart map
-  static Map<String, List<ListSpatialAuctionRoomLotsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListSpatialAuctionRoomLotsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListSpatialAuctionRoomLotsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListSpatialAuctionRoomLotsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListSpatialAuctionRoomLotsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'lotNumber',
+    'startingCents',
+    'currentBidCents',
+    'bidIncrementCents',
+    'minimumNextBidCents',
+    'reserveMet',
+    'skipped',
+    'isDigital',
+  };
 }
 

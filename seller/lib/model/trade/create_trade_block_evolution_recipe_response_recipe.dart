@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,18 +13,18 @@ part of openapi.api;
 class CreateTradeBlockEvolutionRecipeResponseRecipe {
   /// Returns a new [CreateTradeBlockEvolutionRecipeResponseRecipe] instance.
   CreateTradeBlockEvolutionRecipeResponseRecipe({
-    @required this.id,
-    @required this.name,
-    @required this.active,
-    @required this.createdAt,
-    @required this.updatedAt,
+    required this.version,
     this.note,
-    @required this.merchantId,
-    @required this.version,
+    required this.id,
+    required this.active,
+    required this.name,
+    required this.createdAt,
+    required this.updatedAt,
     this.reviewedAt,
-    @required this.creatorSubjectId,
-    @required this.outputCosmeticId,
-    @required this.inputAVariantId,
+    required this.merchantId,
+    required this.creatorSubjectId,
+    required this.outputCosmeticId,
+    required this.inputAVariantId,
     this.inputACondition,
     this.inputAGradeKey,
     this.inputBVariantId,
@@ -33,23 +33,23 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe {
     this.frozenAt,
   });
 
+  num version;
+
+  String? note;
+
   String id;
 
-  String name;
-
   bool active;
+
+  String name;
 
   DateTime createdAt;
 
   DateTime updatedAt;
 
-  String note;
+  DateTime? reviewedAt;
 
   String merchantId;
-
-  num version;
-
-  DateTime reviewedAt;
 
   String creatorSubjectId;
 
@@ -57,99 +57,115 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe {
 
   String inputAVariantId;
 
-  String inputACondition;
+  String? inputACondition;
 
-  String inputAGradeKey;
+  String? inputAGradeKey;
 
-  String inputBVariantId;
+  String? inputBVariantId;
 
-  String inputBCondition;
+  String? inputBCondition;
 
-  String inputBGradeKey;
+  String? inputBGradeKey;
 
-  DateTime frozenAt;
+  DateTime? frozenAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateTradeBlockEvolutionRecipeResponseRecipe &&
-     other.id == id &&
-     other.name == name &&
-     other.active == active &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt &&
-     other.note == note &&
-     other.merchantId == merchantId &&
-     other.version == version &&
-     other.reviewedAt == reviewedAt &&
-     other.creatorSubjectId == creatorSubjectId &&
-     other.outputCosmeticId == outputCosmeticId &&
-     other.inputAVariantId == inputAVariantId &&
-     other.inputACondition == inputACondition &&
-     other.inputAGradeKey == inputAGradeKey &&
-     other.inputBVariantId == inputBVariantId &&
-     other.inputBCondition == inputBCondition &&
-     other.inputBGradeKey == inputBGradeKey &&
-     other.frozenAt == frozenAt;
+    other.version == version &&
+    other.note == note &&
+    other.id == id &&
+    other.active == active &&
+    other.name == name &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt &&
+    other.reviewedAt == reviewedAt &&
+    other.merchantId == merchantId &&
+    other.creatorSubjectId == creatorSubjectId &&
+    other.outputCosmeticId == outputCosmeticId &&
+    other.inputAVariantId == inputAVariantId &&
+    other.inputACondition == inputACondition &&
+    other.inputAGradeKey == inputAGradeKey &&
+    other.inputBVariantId == inputBVariantId &&
+    other.inputBCondition == inputBCondition &&
+    other.inputBGradeKey == inputBGradeKey &&
+    other.frozenAt == frozenAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (active == null ? 0 : active.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (merchantId == null ? 0 : merchantId.hashCode) +
-    (version == null ? 0 : version.hashCode) +
-    (reviewedAt == null ? 0 : reviewedAt.hashCode) +
-    (creatorSubjectId == null ? 0 : creatorSubjectId.hashCode) +
-    (outputCosmeticId == null ? 0 : outputCosmeticId.hashCode) +
-    (inputAVariantId == null ? 0 : inputAVariantId.hashCode) +
-    (inputACondition == null ? 0 : inputACondition.hashCode) +
-    (inputAGradeKey == null ? 0 : inputAGradeKey.hashCode) +
-    (inputBVariantId == null ? 0 : inputBVariantId.hashCode) +
-    (inputBCondition == null ? 0 : inputBCondition.hashCode) +
-    (inputBGradeKey == null ? 0 : inputBGradeKey.hashCode) +
-    (frozenAt == null ? 0 : frozenAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (version.hashCode) +
+    (note == null ? 0 : note!.hashCode) +
+    (id.hashCode) +
+    (active.hashCode) +
+    (name.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode) +
+    (reviewedAt == null ? 0 : reviewedAt!.hashCode) +
+    (merchantId.hashCode) +
+    (creatorSubjectId.hashCode) +
+    (outputCosmeticId.hashCode) +
+    (inputAVariantId.hashCode) +
+    (inputACondition == null ? 0 : inputACondition!.hashCode) +
+    (inputAGradeKey == null ? 0 : inputAGradeKey!.hashCode) +
+    (inputBVariantId == null ? 0 : inputBVariantId!.hashCode) +
+    (inputBCondition == null ? 0 : inputBCondition!.hashCode) +
+    (inputBGradeKey == null ? 0 : inputBGradeKey!.hashCode) +
+    (frozenAt == null ? 0 : frozenAt!.hashCode);
 
   @override
-  String toString() => 'CreateTradeBlockEvolutionRecipeResponseRecipe[id=$id, name=$name, active=$active, createdAt=$createdAt, updatedAt=$updatedAt, note=$note, merchantId=$merchantId, version=$version, reviewedAt=$reviewedAt, creatorSubjectId=$creatorSubjectId, outputCosmeticId=$outputCosmeticId, inputAVariantId=$inputAVariantId, inputACondition=$inputACondition, inputAGradeKey=$inputAGradeKey, inputBVariantId=$inputBVariantId, inputBCondition=$inputBCondition, inputBGradeKey=$inputBGradeKey, frozenAt=$frozenAt]';
+  String toString() => 'CreateTradeBlockEvolutionRecipeResponseRecipe[version=$version, note=$note, id=$id, active=$active, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, reviewedAt=$reviewedAt, merchantId=$merchantId, creatorSubjectId=$creatorSubjectId, outputCosmeticId=$outputCosmeticId, inputAVariantId=$inputAVariantId, inputACondition=$inputACondition, inputAGradeKey=$inputAGradeKey, inputBVariantId=$inputBVariantId, inputBCondition=$inputBCondition, inputBGradeKey=$inputBGradeKey, frozenAt=$frozenAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'name'] = name;
-      json[r'active'] = active;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
-    if (note != null) {
-      json[r'note'] = note;
+      json[r'version'] = this.version;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
-      json[r'merchantId'] = merchantId;
-      json[r'version'] = version;
-    if (reviewedAt != null) {
-      json[r'reviewedAt'] = reviewedAt.toUtc().toIso8601String();
+      json[r'id'] = this.id;
+      json[r'active'] = this.active;
+      json[r'name'] = this.name;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+      json[r'updatedAt'] = this.updatedAt.toUtc().toIso8601String();
+    if (this.reviewedAt != null) {
+      json[r'reviewedAt'] = this.reviewedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'reviewedAt'] = null;
     }
-      json[r'creatorSubjectId'] = creatorSubjectId;
-      json[r'outputCosmeticId'] = outputCosmeticId;
-      json[r'inputAVariantId'] = inputAVariantId;
-    if (inputACondition != null) {
-      json[r'inputACondition'] = inputACondition;
+      json[r'merchantId'] = this.merchantId;
+      json[r'creatorSubjectId'] = this.creatorSubjectId;
+      json[r'outputCosmeticId'] = this.outputCosmeticId;
+      json[r'inputAVariantId'] = this.inputAVariantId;
+    if (this.inputACondition != null) {
+      json[r'inputACondition'] = this.inputACondition;
+    } else {
+      json[r'inputACondition'] = null;
     }
-    if (inputAGradeKey != null) {
-      json[r'inputAGradeKey'] = inputAGradeKey;
+    if (this.inputAGradeKey != null) {
+      json[r'inputAGradeKey'] = this.inputAGradeKey;
+    } else {
+      json[r'inputAGradeKey'] = null;
     }
-    if (inputBVariantId != null) {
-      json[r'inputBVariantId'] = inputBVariantId;
+    if (this.inputBVariantId != null) {
+      json[r'inputBVariantId'] = this.inputBVariantId;
+    } else {
+      json[r'inputBVariantId'] = null;
     }
-    if (inputBCondition != null) {
-      json[r'inputBCondition'] = inputBCondition;
+    if (this.inputBCondition != null) {
+      json[r'inputBCondition'] = this.inputBCondition;
+    } else {
+      json[r'inputBCondition'] = null;
     }
-    if (inputBGradeKey != null) {
-      json[r'inputBGradeKey'] = inputBGradeKey;
+    if (this.inputBGradeKey != null) {
+      json[r'inputBGradeKey'] = this.inputBGradeKey;
+    } else {
+      json[r'inputBGradeKey'] = null;
     }
-    if (frozenAt != null) {
-      json[r'frozenAt'] = frozenAt.toUtc().toIso8601String();
+    if (this.frozenAt != null) {
+      json[r'frozenAt'] = this.frozenAt!.toUtc().toIso8601String();
+    } else {
+      json[r'frozenAt'] = null;
     }
     return json;
   }
@@ -157,65 +173,113 @@ class CreateTradeBlockEvolutionRecipeResponseRecipe {
   /// Returns a new [CreateTradeBlockEvolutionRecipeResponseRecipe] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateTradeBlockEvolutionRecipeResponseRecipe fromJson(dynamic value) {
+  static CreateTradeBlockEvolutionRecipeResponseRecipe? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'version'), 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[version]" is missing from JSON.');
+        assert(json[r'version'] != null, 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[version]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[id]" has a null value in JSON.');
+        assert(json.containsKey(r'active'), 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[active]" is missing from JSON.');
+        assert(json[r'active'] != null, 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[active]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[name]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[updatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'merchantId'), 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[merchantId]" is missing from JSON.');
+        assert(json[r'merchantId'] != null, 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[merchantId]" has a null value in JSON.');
+        assert(json.containsKey(r'creatorSubjectId'), 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[creatorSubjectId]" is missing from JSON.');
+        assert(json[r'creatorSubjectId'] != null, 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[creatorSubjectId]" has a null value in JSON.');
+        assert(json.containsKey(r'outputCosmeticId'), 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[outputCosmeticId]" is missing from JSON.');
+        assert(json[r'outputCosmeticId'] != null, 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[outputCosmeticId]" has a null value in JSON.');
+        assert(json.containsKey(r'inputAVariantId'), 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[inputAVariantId]" is missing from JSON.');
+        assert(json[r'inputAVariantId'] != null, 'Required key "CreateTradeBlockEvolutionRecipeResponseRecipe[inputAVariantId]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateTradeBlockEvolutionRecipeResponseRecipe(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
-        active: mapValueOfType<bool>(json, r'active'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        updatedAt: mapDateTime(json, r'updatedAt', ''),
+        version: num.parse('${json[r'version']}'),
         note: mapValueOfType<String>(json, r'note'),
-        merchantId: mapValueOfType<String>(json, r'merchantId'),
-        version: json[r'version'] == null
-          ? null
-          : num.parse(json[r'version'].toString()),
-        reviewedAt: mapDateTime(json, r'reviewedAt', ''),
-        creatorSubjectId: mapValueOfType<String>(json, r'creatorSubjectId'),
-        outputCosmeticId: mapValueOfType<String>(json, r'outputCosmeticId'),
-        inputAVariantId: mapValueOfType<String>(json, r'inputAVariantId'),
+        id: mapValueOfType<String>(json, r'id')!,
+        active: mapValueOfType<bool>(json, r'active')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
+        updatedAt: mapDateTime(json, r'updatedAt', r'')!,
+        reviewedAt: mapDateTime(json, r'reviewedAt', r''),
+        merchantId: mapValueOfType<String>(json, r'merchantId')!,
+        creatorSubjectId: mapValueOfType<String>(json, r'creatorSubjectId')!,
+        outputCosmeticId: mapValueOfType<String>(json, r'outputCosmeticId')!,
+        inputAVariantId: mapValueOfType<String>(json, r'inputAVariantId')!,
         inputACondition: mapValueOfType<String>(json, r'inputACondition'),
         inputAGradeKey: mapValueOfType<String>(json, r'inputAGradeKey'),
         inputBVariantId: mapValueOfType<String>(json, r'inputBVariantId'),
         inputBCondition: mapValueOfType<String>(json, r'inputBCondition'),
         inputBGradeKey: mapValueOfType<String>(json, r'inputBGradeKey'),
-        frozenAt: mapDateTime(json, r'frozenAt', ''),
+        frozenAt: mapDateTime(json, r'frozenAt', r''),
       );
     }
     return null;
   }
 
-  static List<CreateTradeBlockEvolutionRecipeResponseRecipe> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateTradeBlockEvolutionRecipeResponseRecipe.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateTradeBlockEvolutionRecipeResponseRecipe>[];
+  static List<CreateTradeBlockEvolutionRecipeResponseRecipe> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateTradeBlockEvolutionRecipeResponseRecipe>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateTradeBlockEvolutionRecipeResponseRecipe.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateTradeBlockEvolutionRecipeResponseRecipe> mapFromJson(dynamic json) {
     final map = <String, CreateTradeBlockEvolutionRecipeResponseRecipe>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateTradeBlockEvolutionRecipeResponseRecipe.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateTradeBlockEvolutionRecipeResponseRecipe.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateTradeBlockEvolutionRecipeResponseRecipe-objects as value to a dart map
-  static Map<String, List<CreateTradeBlockEvolutionRecipeResponseRecipe>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateTradeBlockEvolutionRecipeResponseRecipe>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateTradeBlockEvolutionRecipeResponseRecipe>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateTradeBlockEvolutionRecipeResponseRecipe.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateTradeBlockEvolutionRecipeResponseRecipe.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'version',
+    'id',
+    'active',
+    'name',
+    'createdAt',
+    'updatedAt',
+    'merchantId',
+    'creatorSubjectId',
+    'outputCosmeticId',
+    'inputAVariantId',
+  };
 }
 

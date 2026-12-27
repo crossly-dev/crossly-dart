@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,17 +13,17 @@ part of openapi.api;
 class ListInventoryStockCountsItem {
   /// Returns a new [ListInventoryStockCountsItem] instance.
   ListInventoryStockCountsItem({
-    @required this.id,
+    required this.id,
     this.storeId,
-    @required this.scope,
+    required this.scope,
     this.scopeValue,
-    @required this.name,
-    @required this.status,
+    required this.name,
+    required this.status,
     this.note,
-    @required this.itemLines,
-    @required this.countedLines,
-    @required this.createdAt,
-    @required this.updatedAt,
+    required this.itemLines,
+    required this.countedLines,
+    required this.createdAt,
+    required this.updatedAt,
     this.appliedAt,
     this.cancelledAt,
     this.applySummary,
@@ -31,18 +31,18 @@ class ListInventoryStockCountsItem {
 
   String id;
 
-  String storeId;
+  String? storeId;
 
   ListInventoryStockCountsItemScopeEnum scope;
 
   /// The location or label; null for `all`.
-  String scopeValue;
+  String? scopeValue;
 
   String name;
 
   ListInventoryStockCountsItemStatusEnum status;
 
-  String note;
+  String? note;
 
   /// Item lines (unit lines are not counted here).
   num itemLines;
@@ -54,77 +54,89 @@ class ListInventoryStockCountsItem {
 
   String updatedAt;
 
-  String appliedAt;
+  String? appliedAt;
 
-  String cancelledAt;
+  String? cancelledAt;
 
-  ListInventoryStockCountsItemApplySummary applySummary;
+  ListInventoryStockCountsItemApplySummary? applySummary;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListInventoryStockCountsItem &&
-     other.id == id &&
-     other.storeId == storeId &&
-     other.scope == scope &&
-     other.scopeValue == scopeValue &&
-     other.name == name &&
-     other.status == status &&
-     other.note == note &&
-     other.itemLines == itemLines &&
-     other.countedLines == countedLines &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt &&
-     other.appliedAt == appliedAt &&
-     other.cancelledAt == cancelledAt &&
-     other.applySummary == applySummary;
+    other.id == id &&
+    other.storeId == storeId &&
+    other.scope == scope &&
+    other.scopeValue == scopeValue &&
+    other.name == name &&
+    other.status == status &&
+    other.note == note &&
+    other.itemLines == itemLines &&
+    other.countedLines == countedLines &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt &&
+    other.appliedAt == appliedAt &&
+    other.cancelledAt == cancelledAt &&
+    other.applySummary == applySummary;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (storeId == null ? 0 : storeId.hashCode) +
-    (scope == null ? 0 : scope.hashCode) +
-    (scopeValue == null ? 0 : scopeValue.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (itemLines == null ? 0 : itemLines.hashCode) +
-    (countedLines == null ? 0 : countedLines.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (appliedAt == null ? 0 : appliedAt.hashCode) +
-    (cancelledAt == null ? 0 : cancelledAt.hashCode) +
-    (applySummary == null ? 0 : applySummary.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (storeId == null ? 0 : storeId!.hashCode) +
+    (scope.hashCode) +
+    (scopeValue == null ? 0 : scopeValue!.hashCode) +
+    (name.hashCode) +
+    (status.hashCode) +
+    (note == null ? 0 : note!.hashCode) +
+    (itemLines.hashCode) +
+    (countedLines.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode) +
+    (appliedAt == null ? 0 : appliedAt!.hashCode) +
+    (cancelledAt == null ? 0 : cancelledAt!.hashCode) +
+    (applySummary == null ? 0 : applySummary!.hashCode);
 
   @override
   String toString() => 'ListInventoryStockCountsItem[id=$id, storeId=$storeId, scope=$scope, scopeValue=$scopeValue, name=$name, status=$status, note=$note, itemLines=$itemLines, countedLines=$countedLines, createdAt=$createdAt, updatedAt=$updatedAt, appliedAt=$appliedAt, cancelledAt=$cancelledAt, applySummary=$applySummary]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-    if (storeId != null) {
-      json[r'storeId'] = storeId;
+      json[r'id'] = this.id;
+    if (this.storeId != null) {
+      json[r'storeId'] = this.storeId;
+    } else {
+      json[r'storeId'] = null;
     }
-      json[r'scope'] = scope;
-    if (scopeValue != null) {
-      json[r'scopeValue'] = scopeValue;
+      json[r'scope'] = this.scope;
+    if (this.scopeValue != null) {
+      json[r'scopeValue'] = this.scopeValue;
+    } else {
+      json[r'scopeValue'] = null;
     }
-      json[r'name'] = name;
-      json[r'status'] = status;
-    if (note != null) {
-      json[r'note'] = note;
+      json[r'name'] = this.name;
+      json[r'status'] = this.status;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
-      json[r'itemLines'] = itemLines;
-      json[r'countedLines'] = countedLines;
-      json[r'createdAt'] = createdAt;
-      json[r'updatedAt'] = updatedAt;
-    if (appliedAt != null) {
-      json[r'appliedAt'] = appliedAt;
+      json[r'itemLines'] = this.itemLines;
+      json[r'countedLines'] = this.countedLines;
+      json[r'createdAt'] = this.createdAt;
+      json[r'updatedAt'] = this.updatedAt;
+    if (this.appliedAt != null) {
+      json[r'appliedAt'] = this.appliedAt;
+    } else {
+      json[r'appliedAt'] = null;
     }
-    if (cancelledAt != null) {
-      json[r'cancelledAt'] = cancelledAt;
+    if (this.cancelledAt != null) {
+      json[r'cancelledAt'] = this.cancelledAt;
+    } else {
+      json[r'cancelledAt'] = null;
     }
-    if (applySummary != null) {
-      json[r'applySummary'] = applySummary;
+    if (this.applySummary != null) {
+      json[r'applySummary'] = this.applySummary;
+    } else {
+      json[r'applySummary'] = null;
     }
     return json;
   }
@@ -132,25 +144,45 @@ class ListInventoryStockCountsItem {
   /// Returns a new [ListInventoryStockCountsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListInventoryStockCountsItem fromJson(dynamic value) {
+  static ListInventoryStockCountsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListInventoryStockCountsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListInventoryStockCountsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'scope'), 'Required key "ListInventoryStockCountsItem[scope]" is missing from JSON.');
+        assert(json[r'scope'] != null, 'Required key "ListInventoryStockCountsItem[scope]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListInventoryStockCountsItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListInventoryStockCountsItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListInventoryStockCountsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListInventoryStockCountsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'itemLines'), 'Required key "ListInventoryStockCountsItem[itemLines]" is missing from JSON.');
+        assert(json[r'itemLines'] != null, 'Required key "ListInventoryStockCountsItem[itemLines]" has a null value in JSON.');
+        assert(json.containsKey(r'countedLines'), 'Required key "ListInventoryStockCountsItem[countedLines]" is missing from JSON.');
+        assert(json[r'countedLines'] != null, 'Required key "ListInventoryStockCountsItem[countedLines]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListInventoryStockCountsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListInventoryStockCountsItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "ListInventoryStockCountsItem[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "ListInventoryStockCountsItem[updatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListInventoryStockCountsItem(
-        id: mapValueOfType<String>(json, r'id'),
+        id: mapValueOfType<String>(json, r'id')!,
         storeId: mapValueOfType<String>(json, r'storeId'),
-        scope: ListInventoryStockCountsItemScopeEnum.fromJson(json[r'scope']),
+        scope: ListInventoryStockCountsItemScopeEnum.fromJson(json[r'scope'])!,
         scopeValue: mapValueOfType<String>(json, r'scopeValue'),
-        name: mapValueOfType<String>(json, r'name'),
-        status: ListInventoryStockCountsItemStatusEnum.fromJson(json[r'status']),
+        name: mapValueOfType<String>(json, r'name')!,
+        status: ListInventoryStockCountsItemStatusEnum.fromJson(json[r'status'])!,
         note: mapValueOfType<String>(json, r'note'),
-        itemLines: json[r'itemLines'] == null
-          ? null
-          : num.parse(json[r'itemLines'].toString()),
-        countedLines: json[r'countedLines'] == null
-          ? null
-          : num.parse(json[r'countedLines'].toString()),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        itemLines: num.parse('${json[r'itemLines']}'),
+        countedLines: num.parse('${json[r'countedLines']}'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
         appliedAt: mapValueOfType<String>(json, r'appliedAt'),
         cancelledAt: mapValueOfType<String>(json, r'cancelledAt'),
         applySummary: ListInventoryStockCountsItemApplySummary.fromJson(json[r'applySummary']),
@@ -159,70 +191,96 @@ class ListInventoryStockCountsItem {
     return null;
   }
 
-  static List<ListInventoryStockCountsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListInventoryStockCountsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListInventoryStockCountsItem>[];
+  static List<ListInventoryStockCountsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListInventoryStockCountsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListInventoryStockCountsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListInventoryStockCountsItem> mapFromJson(dynamic json) {
     final map = <String, ListInventoryStockCountsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListInventoryStockCountsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListInventoryStockCountsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListInventoryStockCountsItem-objects as value to a dart map
-  static Map<String, List<ListInventoryStockCountsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListInventoryStockCountsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListInventoryStockCountsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListInventoryStockCountsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListInventoryStockCountsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'scope',
+    'name',
+    'status',
+    'itemLines',
+    'countedLines',
+    'createdAt',
+    'updatedAt',
+  };
 }
 
 
-class ListInventoryStockCountsItemScopeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListInventoryStockCountsItemScopeEnum._(this.value);
+enum ListInventoryStockCountsItemScopeEnum {
+  location._(r'location'),
+  all._(r'all'),
+  label._(r'label'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListInventoryStockCountsItemScopeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const all = ListInventoryStockCountsItemScopeEnum._(r'all');
-  static const label = ListInventoryStockCountsItemScopeEnum._(r'label');
-  static const location = ListInventoryStockCountsItemScopeEnum._(r'location');
+  /// Returns the instance of [ListInventoryStockCountsItemScopeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListInventoryStockCountsItemScopeEnum? fromJson(dynamic value) => ListInventoryStockCountsItemScopeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListInventoryStockCountsItemScopeEnum].
-  static const values = <ListInventoryStockCountsItemScopeEnum>[
-    all,
-    label,
-    location,
-  ];
-
-  static ListInventoryStockCountsItemScopeEnum fromJson(dynamic value) =>
-    ListInventoryStockCountsItemScopeEnumTypeTransformer().decode(value);
-
-  static List<ListInventoryStockCountsItemScopeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListInventoryStockCountsItemScopeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListInventoryStockCountsItemScopeEnum>[];
+  /// Returns a [List] containing instances of [ListInventoryStockCountsItemScopeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListInventoryStockCountsItemScopeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListInventoryStockCountsItemScopeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListInventoryStockCountsItemScopeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListInventoryStockCountsItemScopeEnum] to String,
@@ -232,9 +290,10 @@ class ListInventoryStockCountsItemScopeEnumTypeTransformer {
 
   const ListInventoryStockCountsItemScopeEnumTypeTransformer._();
 
-  String encode(ListInventoryStockCountsItemScopeEnum data) => data.value;
+  String encode(ListInventoryStockCountsItemScopeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListInventoryStockCountsItemScopeEnum.
+  /// Returns the instance of [ListInventoryStockCountsItemScopeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -242,14 +301,17 @@ class ListInventoryStockCountsItemScopeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListInventoryStockCountsItemScopeEnum decode(dynamic data, {bool allowNull}) {
+  ListInventoryStockCountsItemScopeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListInventoryStockCountsItemScopeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'location': return ListInventoryStockCountsItemScopeEnum.location;
         case r'all': return ListInventoryStockCountsItemScopeEnum.all;
         case r'label': return ListInventoryStockCountsItemScopeEnum.label;
-        case r'location': return ListInventoryStockCountsItemScopeEnum.location;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -257,44 +319,49 @@ class ListInventoryStockCountsItemScopeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListInventoryStockCountsItemScopeEnumTypeTransformer] instance.
-  static ListInventoryStockCountsItemScopeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListInventoryStockCountsItemScopeEnumTypeTransformer? _instance;
 }
 
 
 
-class ListInventoryStockCountsItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListInventoryStockCountsItemStatusEnum._(this.value);
+enum ListInventoryStockCountsItemStatusEnum {
+  open._(r'open'),
+  cancelled._(r'cancelled'),
+  applied._(r'applied'),
+  reviewing._(r'reviewing'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListInventoryStockCountsItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cancelled = ListInventoryStockCountsItemStatusEnum._(r'cancelled');
-  static const open = ListInventoryStockCountsItemStatusEnum._(r'open');
-  static const applied = ListInventoryStockCountsItemStatusEnum._(r'applied');
-  static const reviewing = ListInventoryStockCountsItemStatusEnum._(r'reviewing');
+  /// Returns the instance of [ListInventoryStockCountsItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListInventoryStockCountsItemStatusEnum? fromJson(dynamic value) => ListInventoryStockCountsItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListInventoryStockCountsItemStatusEnum].
-  static const values = <ListInventoryStockCountsItemStatusEnum>[
-    cancelled,
-    open,
-    applied,
-    reviewing,
-  ];
-
-  static ListInventoryStockCountsItemStatusEnum fromJson(dynamic value) =>
-    ListInventoryStockCountsItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListInventoryStockCountsItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListInventoryStockCountsItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListInventoryStockCountsItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListInventoryStockCountsItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListInventoryStockCountsItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListInventoryStockCountsItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListInventoryStockCountsItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListInventoryStockCountsItemStatusEnum] to String,
@@ -304,9 +371,10 @@ class ListInventoryStockCountsItemStatusEnumTypeTransformer {
 
   const ListInventoryStockCountsItemStatusEnumTypeTransformer._();
 
-  String encode(ListInventoryStockCountsItemStatusEnum data) => data.value;
+  String encode(ListInventoryStockCountsItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListInventoryStockCountsItemStatusEnum.
+  /// Returns the instance of [ListInventoryStockCountsItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -314,15 +382,18 @@ class ListInventoryStockCountsItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListInventoryStockCountsItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListInventoryStockCountsItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListInventoryStockCountsItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'cancelled': return ListInventoryStockCountsItemStatusEnum.cancelled;
+      switch (data) {
         case r'open': return ListInventoryStockCountsItemStatusEnum.open;
+        case r'cancelled': return ListInventoryStockCountsItemStatusEnum.cancelled;
         case r'applied': return ListInventoryStockCountsItemStatusEnum.applied;
         case r'reviewing': return ListInventoryStockCountsItemStatusEnum.reviewing;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -330,8 +401,8 @@ class ListInventoryStockCountsItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListInventoryStockCountsItemStatusEnumTypeTransformer] instance.
-  static ListInventoryStockCountsItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListInventoryStockCountsItemStatusEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class GetTradeBlockPostByIdResponse {
   /// Returns a new [GetTradeBlockPostByIdResponse] instance.
   GetTradeBlockPostByIdResponse({
-    @required this.post,
+    required this.post,
   });
 
   GetTradeBlockPostByIdResponsePost post;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetTradeBlockPostByIdResponse &&
-     other.post == post;
+    other.post == post;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (post == null ? 0 : post.hashCode);
+    // ignore: unnecessary_parenthesis
+    (post.hashCode);
 
   @override
   String toString() => 'GetTradeBlockPostByIdResponse[post=$post]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'post'] = post;
+      json[r'post'] = this.post;
     return json;
   }
 
   /// Returns a new [GetTradeBlockPostByIdResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetTradeBlockPostByIdResponse fromJson(dynamic value) {
+  static GetTradeBlockPostByIdResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'post'), 'Required key "GetTradeBlockPostByIdResponse[post]" is missing from JSON.');
+        assert(json[r'post'] != null, 'Required key "GetTradeBlockPostByIdResponse[post]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetTradeBlockPostByIdResponse(
-        post: GetTradeBlockPostByIdResponsePost.fromJson(json[r'post']),
+        post: GetTradeBlockPostByIdResponsePost.fromJson(json[r'post'])!,
       );
     }
     return null;
   }
 
-  static List<GetTradeBlockPostByIdResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetTradeBlockPostByIdResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetTradeBlockPostByIdResponse>[];
+  static List<GetTradeBlockPostByIdResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetTradeBlockPostByIdResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetTradeBlockPostByIdResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetTradeBlockPostByIdResponse> mapFromJson(dynamic json) {
     final map = <String, GetTradeBlockPostByIdResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetTradeBlockPostByIdResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetTradeBlockPostByIdResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetTradeBlockPostByIdResponse-objects as value to a dart map
-  static Map<String, List<GetTradeBlockPostByIdResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetTradeBlockPostByIdResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetTradeBlockPostByIdResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetTradeBlockPostByIdResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetTradeBlockPostByIdResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'post',
+  };
 }
 

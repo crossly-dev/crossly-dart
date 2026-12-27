@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class CreateWorldGameStoreCheckoutResponseData {
   /// Returns a new [CreateWorldGameStoreCheckoutResponseData] instance.
   CreateWorldGameStoreCheckoutResponseData({
-    @required this.clientSecret,
-    @required this.paymentIntentId,
-    @required this.priceCents,
-    @required this.currency,
+    required this.clientSecret,
+    required this.paymentIntentId,
+    required this.priceCents,
+    required this.currency,
   });
 
   String clientSecret;
@@ -30,79 +30,109 @@ class CreateWorldGameStoreCheckoutResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldGameStoreCheckoutResponseData &&
-     other.clientSecret == clientSecret &&
-     other.paymentIntentId == paymentIntentId &&
-     other.priceCents == priceCents &&
-     other.currency == currency;
+    other.clientSecret == clientSecret &&
+    other.paymentIntentId == paymentIntentId &&
+    other.priceCents == priceCents &&
+    other.currency == currency;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (clientSecret == null ? 0 : clientSecret.hashCode) +
-    (paymentIntentId == null ? 0 : paymentIntentId.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (currency == null ? 0 : currency.hashCode);
+    // ignore: unnecessary_parenthesis
+    (clientSecret.hashCode) +
+    (paymentIntentId.hashCode) +
+    (priceCents.hashCode) +
+    (currency.hashCode);
 
   @override
   String toString() => 'CreateWorldGameStoreCheckoutResponseData[clientSecret=$clientSecret, paymentIntentId=$paymentIntentId, priceCents=$priceCents, currency=$currency]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'clientSecret'] = clientSecret;
-      json[r'paymentIntentId'] = paymentIntentId;
-      json[r'priceCents'] = priceCents;
-      json[r'currency'] = currency;
+      json[r'clientSecret'] = this.clientSecret;
+      json[r'paymentIntentId'] = this.paymentIntentId;
+      json[r'priceCents'] = this.priceCents;
+      json[r'currency'] = this.currency;
     return json;
   }
 
   /// Returns a new [CreateWorldGameStoreCheckoutResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldGameStoreCheckoutResponseData fromJson(dynamic value) {
+  static CreateWorldGameStoreCheckoutResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'clientSecret'), 'Required key "CreateWorldGameStoreCheckoutResponseData[clientSecret]" is missing from JSON.');
+        assert(json[r'clientSecret'] != null, 'Required key "CreateWorldGameStoreCheckoutResponseData[clientSecret]" has a null value in JSON.');
+        assert(json.containsKey(r'paymentIntentId'), 'Required key "CreateWorldGameStoreCheckoutResponseData[paymentIntentId]" is missing from JSON.');
+        assert(json[r'paymentIntentId'] != null, 'Required key "CreateWorldGameStoreCheckoutResponseData[paymentIntentId]" has a null value in JSON.');
+        assert(json.containsKey(r'priceCents'), 'Required key "CreateWorldGameStoreCheckoutResponseData[priceCents]" is missing from JSON.');
+        assert(json[r'priceCents'] != null, 'Required key "CreateWorldGameStoreCheckoutResponseData[priceCents]" has a null value in JSON.');
+        assert(json.containsKey(r'currency'), 'Required key "CreateWorldGameStoreCheckoutResponseData[currency]" is missing from JSON.');
+        assert(json[r'currency'] != null, 'Required key "CreateWorldGameStoreCheckoutResponseData[currency]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldGameStoreCheckoutResponseData(
-        clientSecret: mapValueOfType<String>(json, r'clientSecret'),
-        paymentIntentId: mapValueOfType<String>(json, r'paymentIntentId'),
-        priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
-        currency: mapValueOfType<String>(json, r'currency'),
+        clientSecret: mapValueOfType<String>(json, r'clientSecret')!,
+        paymentIntentId: mapValueOfType<String>(json, r'paymentIntentId')!,
+        priceCents: num.parse('${json[r'priceCents']}'),
+        currency: mapValueOfType<String>(json, r'currency')!,
       );
     }
     return null;
   }
 
-  static List<CreateWorldGameStoreCheckoutResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldGameStoreCheckoutResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldGameStoreCheckoutResponseData>[];
+  static List<CreateWorldGameStoreCheckoutResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldGameStoreCheckoutResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldGameStoreCheckoutResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldGameStoreCheckoutResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateWorldGameStoreCheckoutResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldGameStoreCheckoutResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldGameStoreCheckoutResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldGameStoreCheckoutResponseData-objects as value to a dart map
-  static Map<String, List<CreateWorldGameStoreCheckoutResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldGameStoreCheckoutResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldGameStoreCheckoutResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldGameStoreCheckoutResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldGameStoreCheckoutResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'clientSecret',
+    'paymentIntentId',
+    'priceCents',
+    'currency',
+  };
 }
 

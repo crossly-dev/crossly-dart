@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,25 +13,27 @@ part of openapi.api;
 class UpdateRentalOfferResponseData {
   /// Returns a new [UpdateRentalOfferResponseData] instance.
   UpdateRentalOfferResponseData({
-    @required this.active,
-    @required this.createdAt,
-    @required this.updatedAt,
-    this.storefrontId,
-    @required this.quantity,
-    @required this.platformListingId,
     this.options = const {},
-    @required this.sellerUserId,
-    @required this.depositCents,
-    @required this.minDays,
-    @required this.maxDays,
-    @required this.dailyCents,
+    required this.active,
+    required this.createdAt,
+    required this.updatedAt,
+    this.storefrontId,
+    required this.quantity,
+    required this.platformListingId,
+    required this.sellerUserId,
+    required this.depositCents,
+    required this.minDays,
+    required this.maxDays,
+    required this.dailyCents,
     this.weeklyCents,
-    @required this.bufferDays,
-    @required this.rentOnly,
-    @required this.requireApproval,
+    required this.bufferDays,
+    required this.rentOnly,
+    required this.requireApproval,
     this.blackoutRanges = const [],
     this.returnPolicy,
   });
+
+  Map<String, Object> options;
 
   bool active;
 
@@ -39,13 +41,11 @@ class UpdateRentalOfferResponseData {
 
   DateTime updatedAt;
 
-  String storefrontId;
+  String? storefrontId;
 
   num quantity;
 
   String platformListingId;
-
-  Map<String, Object> options;
 
   String sellerUserId;
 
@@ -57,7 +57,7 @@ class UpdateRentalOfferResponseData {
 
   num dailyCents;
 
-  num weeklyCents;
+  num? weeklyCents;
 
   num bufferDays;
 
@@ -67,79 +67,85 @@ class UpdateRentalOfferResponseData {
 
   List<StartEnd> blackoutRanges;
 
-  String returnPolicy;
+  String? returnPolicy;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateRentalOfferResponseData &&
-     other.active == active &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt &&
-     other.storefrontId == storefrontId &&
-     other.quantity == quantity &&
-     other.platformListingId == platformListingId &&
-     other.options == options &&
-     other.sellerUserId == sellerUserId &&
-     other.depositCents == depositCents &&
-     other.minDays == minDays &&
-     other.maxDays == maxDays &&
-     other.dailyCents == dailyCents &&
-     other.weeklyCents == weeklyCents &&
-     other.bufferDays == bufferDays &&
-     other.rentOnly == rentOnly &&
-     other.requireApproval == requireApproval &&
-     other.blackoutRanges == blackoutRanges &&
-     other.returnPolicy == returnPolicy;
+    _deepEquality.equals(other.options, options) &&
+    other.active == active &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt &&
+    other.storefrontId == storefrontId &&
+    other.quantity == quantity &&
+    other.platformListingId == platformListingId &&
+    other.sellerUserId == sellerUserId &&
+    other.depositCents == depositCents &&
+    other.minDays == minDays &&
+    other.maxDays == maxDays &&
+    other.dailyCents == dailyCents &&
+    other.weeklyCents == weeklyCents &&
+    other.bufferDays == bufferDays &&
+    other.rentOnly == rentOnly &&
+    other.requireApproval == requireApproval &&
+    _deepEquality.equals(other.blackoutRanges, blackoutRanges) &&
+    other.returnPolicy == returnPolicy;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (active == null ? 0 : active.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (options == null ? 0 : options.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (depositCents == null ? 0 : depositCents.hashCode) +
-    (minDays == null ? 0 : minDays.hashCode) +
-    (maxDays == null ? 0 : maxDays.hashCode) +
-    (dailyCents == null ? 0 : dailyCents.hashCode) +
-    (weeklyCents == null ? 0 : weeklyCents.hashCode) +
-    (bufferDays == null ? 0 : bufferDays.hashCode) +
-    (rentOnly == null ? 0 : rentOnly.hashCode) +
-    (requireApproval == null ? 0 : requireApproval.hashCode) +
-    (blackoutRanges == null ? 0 : blackoutRanges.hashCode) +
-    (returnPolicy == null ? 0 : returnPolicy.hashCode);
+    // ignore: unnecessary_parenthesis
+    (options.hashCode) +
+    (active.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (quantity.hashCode) +
+    (platformListingId.hashCode) +
+    (sellerUserId.hashCode) +
+    (depositCents.hashCode) +
+    (minDays.hashCode) +
+    (maxDays.hashCode) +
+    (dailyCents.hashCode) +
+    (weeklyCents == null ? 0 : weeklyCents!.hashCode) +
+    (bufferDays.hashCode) +
+    (rentOnly.hashCode) +
+    (requireApproval.hashCode) +
+    (blackoutRanges.hashCode) +
+    (returnPolicy == null ? 0 : returnPolicy!.hashCode);
 
   @override
-  String toString() => 'UpdateRentalOfferResponseData[active=$active, createdAt=$createdAt, updatedAt=$updatedAt, storefrontId=$storefrontId, quantity=$quantity, platformListingId=$platformListingId, options=$options, sellerUserId=$sellerUserId, depositCents=$depositCents, minDays=$minDays, maxDays=$maxDays, dailyCents=$dailyCents, weeklyCents=$weeklyCents, bufferDays=$bufferDays, rentOnly=$rentOnly, requireApproval=$requireApproval, blackoutRanges=$blackoutRanges, returnPolicy=$returnPolicy]';
+  String toString() => 'UpdateRentalOfferResponseData[options=$options, active=$active, createdAt=$createdAt, updatedAt=$updatedAt, storefrontId=$storefrontId, quantity=$quantity, platformListingId=$platformListingId, sellerUserId=$sellerUserId, depositCents=$depositCents, minDays=$minDays, maxDays=$maxDays, dailyCents=$dailyCents, weeklyCents=$weeklyCents, bufferDays=$bufferDays, rentOnly=$rentOnly, requireApproval=$requireApproval, blackoutRanges=$blackoutRanges, returnPolicy=$returnPolicy]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'active'] = active;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+      json[r'options'] = this.options;
+      json[r'active'] = this.active;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+      json[r'updatedAt'] = this.updatedAt.toUtc().toIso8601String();
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-      json[r'quantity'] = quantity;
-      json[r'platformListingId'] = platformListingId;
-      json[r'options'] = options;
-      json[r'sellerUserId'] = sellerUserId;
-      json[r'depositCents'] = depositCents;
-      json[r'minDays'] = minDays;
-      json[r'maxDays'] = maxDays;
-      json[r'dailyCents'] = dailyCents;
-    if (weeklyCents != null) {
-      json[r'weeklyCents'] = weeklyCents;
+      json[r'quantity'] = this.quantity;
+      json[r'platformListingId'] = this.platformListingId;
+      json[r'sellerUserId'] = this.sellerUserId;
+      json[r'depositCents'] = this.depositCents;
+      json[r'minDays'] = this.minDays;
+      json[r'maxDays'] = this.maxDays;
+      json[r'dailyCents'] = this.dailyCents;
+    if (this.weeklyCents != null) {
+      json[r'weeklyCents'] = this.weeklyCents;
+    } else {
+      json[r'weeklyCents'] = null;
     }
-      json[r'bufferDays'] = bufferDays;
-      json[r'rentOnly'] = rentOnly;
-      json[r'requireApproval'] = requireApproval;
-      json[r'blackoutRanges'] = blackoutRanges;
-    if (returnPolicy != null) {
-      json[r'returnPolicy'] = returnPolicy;
+      json[r'bufferDays'] = this.bufferDays;
+      json[r'rentOnly'] = this.rentOnly;
+      json[r'requireApproval'] = this.requireApproval;
+      json[r'blackoutRanges'] = this.blackoutRanges;
+    if (this.returnPolicy != null) {
+      json[r'returnPolicy'] = this.returnPolicy;
+    } else {
+      json[r'returnPolicy'] = null;
     }
     return json;
   }
@@ -147,40 +153,66 @@ class UpdateRentalOfferResponseData {
   /// Returns a new [UpdateRentalOfferResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateRentalOfferResponseData fromJson(dynamic value) {
+  static UpdateRentalOfferResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'options'), 'Required key "UpdateRentalOfferResponseData[options]" is missing from JSON.');
+        assert(json[r'options'] != null, 'Required key "UpdateRentalOfferResponseData[options]" has a null value in JSON.');
+        assert(json.containsKey(r'active'), 'Required key "UpdateRentalOfferResponseData[active]" is missing from JSON.');
+        assert(json[r'active'] != null, 'Required key "UpdateRentalOfferResponseData[active]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "UpdateRentalOfferResponseData[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "UpdateRentalOfferResponseData[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "UpdateRentalOfferResponseData[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "UpdateRentalOfferResponseData[updatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'quantity'), 'Required key "UpdateRentalOfferResponseData[quantity]" is missing from JSON.');
+        assert(json[r'quantity'] != null, 'Required key "UpdateRentalOfferResponseData[quantity]" has a null value in JSON.');
+        assert(json.containsKey(r'platformListingId'), 'Required key "UpdateRentalOfferResponseData[platformListingId]" is missing from JSON.');
+        assert(json[r'platformListingId'] != null, 'Required key "UpdateRentalOfferResponseData[platformListingId]" has a null value in JSON.');
+        assert(json.containsKey(r'sellerUserId'), 'Required key "UpdateRentalOfferResponseData[sellerUserId]" is missing from JSON.');
+        assert(json[r'sellerUserId'] != null, 'Required key "UpdateRentalOfferResponseData[sellerUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'depositCents'), 'Required key "UpdateRentalOfferResponseData[depositCents]" is missing from JSON.');
+        assert(json[r'depositCents'] != null, 'Required key "UpdateRentalOfferResponseData[depositCents]" has a null value in JSON.');
+        assert(json.containsKey(r'minDays'), 'Required key "UpdateRentalOfferResponseData[minDays]" is missing from JSON.');
+        assert(json[r'minDays'] != null, 'Required key "UpdateRentalOfferResponseData[minDays]" has a null value in JSON.');
+        assert(json.containsKey(r'maxDays'), 'Required key "UpdateRentalOfferResponseData[maxDays]" is missing from JSON.');
+        assert(json[r'maxDays'] != null, 'Required key "UpdateRentalOfferResponseData[maxDays]" has a null value in JSON.');
+        assert(json.containsKey(r'dailyCents'), 'Required key "UpdateRentalOfferResponseData[dailyCents]" is missing from JSON.');
+        assert(json[r'dailyCents'] != null, 'Required key "UpdateRentalOfferResponseData[dailyCents]" has a null value in JSON.');
+        assert(json.containsKey(r'bufferDays'), 'Required key "UpdateRentalOfferResponseData[bufferDays]" is missing from JSON.');
+        assert(json[r'bufferDays'] != null, 'Required key "UpdateRentalOfferResponseData[bufferDays]" has a null value in JSON.');
+        assert(json.containsKey(r'rentOnly'), 'Required key "UpdateRentalOfferResponseData[rentOnly]" is missing from JSON.');
+        assert(json[r'rentOnly'] != null, 'Required key "UpdateRentalOfferResponseData[rentOnly]" has a null value in JSON.');
+        assert(json.containsKey(r'requireApproval'), 'Required key "UpdateRentalOfferResponseData[requireApproval]" is missing from JSON.');
+        assert(json[r'requireApproval'] != null, 'Required key "UpdateRentalOfferResponseData[requireApproval]" has a null value in JSON.');
+        assert(json.containsKey(r'blackoutRanges'), 'Required key "UpdateRentalOfferResponseData[blackoutRanges]" is missing from JSON.');
+        assert(json[r'blackoutRanges'] != null, 'Required key "UpdateRentalOfferResponseData[blackoutRanges]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateRentalOfferResponseData(
-        active: mapValueOfType<bool>(json, r'active'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        updatedAt: mapDateTime(json, r'updatedAt', ''),
+        options: mapCastOfType<String, Object>(json, r'options')!,
+        active: mapValueOfType<bool>(json, r'active')!,
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
+        updatedAt: mapDateTime(json, r'updatedAt', r'')!,
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        quantity: json[r'quantity'] == null
-          ? null
-          : num.parse(json[r'quantity'].toString()),
-        platformListingId: mapValueOfType<String>(json, r'platformListingId'),
-        options: mapValueOfType<Map<String, Object>>(json, r'options'),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
-        depositCents: json[r'depositCents'] == null
-          ? null
-          : num.parse(json[r'depositCents'].toString()),
-        minDays: json[r'minDays'] == null
-          ? null
-          : num.parse(json[r'minDays'].toString()),
-        maxDays: json[r'maxDays'] == null
-          ? null
-          : num.parse(json[r'maxDays'].toString()),
-        dailyCents: json[r'dailyCents'] == null
-          ? null
-          : num.parse(json[r'dailyCents'].toString()),
+        quantity: num.parse('${json[r'quantity']}'),
+        platformListingId: mapValueOfType<String>(json, r'platformListingId')!,
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId')!,
+        depositCents: num.parse('${json[r'depositCents']}'),
+        minDays: num.parse('${json[r'minDays']}'),
+        maxDays: num.parse('${json[r'maxDays']}'),
+        dailyCents: num.parse('${json[r'dailyCents']}'),
         weeklyCents: json[r'weeklyCents'] == null
-          ? null
-          : num.parse(json[r'weeklyCents'].toString()),
-        bufferDays: json[r'bufferDays'] == null
-          ? null
-          : num.parse(json[r'bufferDays'].toString()),
-        rentOnly: mapValueOfType<bool>(json, r'rentOnly'),
-        requireApproval: mapValueOfType<bool>(json, r'requireApproval'),
+            ? null
+            : num.parse('${json[r'weeklyCents']}'),
+        bufferDays: num.parse('${json[r'bufferDays']}'),
+        rentOnly: mapValueOfType<bool>(json, r'rentOnly')!,
+        requireApproval: mapValueOfType<bool>(json, r'requireApproval')!,
         blackoutRanges: StartEnd.listFromJson(json[r'blackoutRanges']),
         returnPolicy: mapValueOfType<String>(json, r'returnPolicy'),
       );
@@ -188,36 +220,63 @@ class UpdateRentalOfferResponseData {
     return null;
   }
 
-  static List<UpdateRentalOfferResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateRentalOfferResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateRentalOfferResponseData>[];
+  static List<UpdateRentalOfferResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateRentalOfferResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateRentalOfferResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateRentalOfferResponseData> mapFromJson(dynamic json) {
     final map = <String, UpdateRentalOfferResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateRentalOfferResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateRentalOfferResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateRentalOfferResponseData-objects as value to a dart map
-  static Map<String, List<UpdateRentalOfferResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateRentalOfferResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateRentalOfferResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateRentalOfferResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateRentalOfferResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'options',
+    'active',
+    'createdAt',
+    'updatedAt',
+    'quantity',
+    'platformListingId',
+    'sellerUserId',
+    'depositCents',
+    'minDays',
+    'maxDays',
+    'dailyCents',
+    'bufferDays',
+    'rentOnly',
+    'requireApproval',
+    'blackoutRanges',
+  };
 }
 

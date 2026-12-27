@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,24 +17,32 @@ class CreatePlatformAccountConnectRequest {
   });
 
   /// Reconnect this EXACT row instead of \"whichever archived/needs_reauth row on this platform comes first\" — see the parity note on the internal /api/platform-accounts/:platform/connect handler.
-  String accountId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? accountId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreatePlatformAccountConnectRequest &&
-     other.accountId == accountId;
+    other.accountId == accountId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (accountId == null ? 0 : accountId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (accountId == null ? 0 : accountId!.hashCode);
 
   @override
   String toString() => 'CreatePlatformAccountConnectRequest[accountId=$accountId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (accountId != null) {
-      json[r'accountId'] = accountId;
+    if (this.accountId != null) {
+      json[r'accountId'] = this.accountId;
+    } else {
+      json[r'accountId'] = null;
     }
     return json;
   }
@@ -42,9 +50,17 @@ class CreatePlatformAccountConnectRequest {
   /// Returns a new [CreatePlatformAccountConnectRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreatePlatformAccountConnectRequest fromJson(dynamic value) {
+  static CreatePlatformAccountConnectRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreatePlatformAccountConnectRequest(
         accountId: mapValueOfType<String>(json, r'accountId'),
       );
@@ -52,36 +68,48 @@ class CreatePlatformAccountConnectRequest {
     return null;
   }
 
-  static List<CreatePlatformAccountConnectRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePlatformAccountConnectRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePlatformAccountConnectRequest>[];
+  static List<CreatePlatformAccountConnectRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePlatformAccountConnectRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePlatformAccountConnectRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreatePlatformAccountConnectRequest> mapFromJson(dynamic json) {
     final map = <String, CreatePlatformAccountConnectRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreatePlatformAccountConnectRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreatePlatformAccountConnectRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreatePlatformAccountConnectRequest-objects as value to a dart map
-  static Map<String, List<CreatePlatformAccountConnectRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreatePlatformAccountConnectRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreatePlatformAccountConnectRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreatePlatformAccountConnectRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreatePlatformAccountConnectRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

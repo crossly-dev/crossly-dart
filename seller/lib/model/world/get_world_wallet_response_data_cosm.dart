@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,41 +13,57 @@ part of openapi.api;
 class GetWorldWalletResponseDataCosm {
   /// Returns a new [GetWorldWalletResponseDataCosm] instance.
   GetWorldWalletResponseDataCosm({
-    @required this.available,
+    required this.available,
     this.decimals,
     this.baseUnits,
   });
 
   bool available;
 
-  num decimals;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? decimals;
 
-  String baseUnits;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? baseUnits;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldWalletResponseDataCosm &&
-     other.available == available &&
-     other.decimals == decimals &&
-     other.baseUnits == baseUnits;
+    other.available == available &&
+    other.decimals == decimals &&
+    other.baseUnits == baseUnits;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (available == null ? 0 : available.hashCode) +
-    (decimals == null ? 0 : decimals.hashCode) +
-    (baseUnits == null ? 0 : baseUnits.hashCode);
+    // ignore: unnecessary_parenthesis
+    (available.hashCode) +
+    (decimals == null ? 0 : decimals!.hashCode) +
+    (baseUnits == null ? 0 : baseUnits!.hashCode);
 
   @override
   String toString() => 'GetWorldWalletResponseDataCosm[available=$available, decimals=$decimals, baseUnits=$baseUnits]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'available'] = available;
-    if (decimals != null) {
-      json[r'decimals'] = decimals;
+      json[r'available'] = this.available;
+    if (this.decimals != null) {
+      json[r'decimals'] = this.decimals;
+    } else {
+      json[r'decimals'] = null;
     }
-    if (baseUnits != null) {
-      json[r'baseUnits'] = baseUnits;
+    if (this.baseUnits != null) {
+      json[r'baseUnits'] = this.baseUnits;
+    } else {
+      json[r'baseUnits'] = null;
     }
     return json;
   }
@@ -55,50 +71,73 @@ class GetWorldWalletResponseDataCosm {
   /// Returns a new [GetWorldWalletResponseDataCosm] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldWalletResponseDataCosm fromJson(dynamic value) {
+  static GetWorldWalletResponseDataCosm? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'available'), 'Required key "GetWorldWalletResponseDataCosm[available]" is missing from JSON.');
+        assert(json[r'available'] != null, 'Required key "GetWorldWalletResponseDataCosm[available]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldWalletResponseDataCosm(
-        available: mapValueOfType<bool>(json, r'available'),
+        available: mapValueOfType<bool>(json, r'available')!,
         decimals: json[r'decimals'] == null
-          ? null
-          : num.parse(json[r'decimals'].toString()),
+            ? null
+            : num.parse('${json[r'decimals']}'),
         baseUnits: mapValueOfType<String>(json, r'baseUnits'),
       );
     }
     return null;
   }
 
-  static List<GetWorldWalletResponseDataCosm> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldWalletResponseDataCosm.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldWalletResponseDataCosm>[];
+  static List<GetWorldWalletResponseDataCosm> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldWalletResponseDataCosm>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldWalletResponseDataCosm.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldWalletResponseDataCosm> mapFromJson(dynamic json) {
     final map = <String, GetWorldWalletResponseDataCosm>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldWalletResponseDataCosm.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldWalletResponseDataCosm.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldWalletResponseDataCosm-objects as value to a dart map
-  static Map<String, List<GetWorldWalletResponseDataCosm>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldWalletResponseDataCosm>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldWalletResponseDataCosm>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldWalletResponseDataCosm.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldWalletResponseDataCosm.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'available',
+  };
 }
 

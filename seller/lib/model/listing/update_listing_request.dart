@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -36,6 +36,7 @@ class UpdateListingRequest {
     this.shippingDetails,
     this.dispatchTimeMax,
     this.shippingPackageDetails,
+    this.clientReferenceId,
     this.data = const {},
   });
 
@@ -43,11 +44,23 @@ class UpdateListingRequest {
 
   List<String> aiMediaUrls;
 
-  bool aiMediaDeclared;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? aiMediaDeclared;
 
   List<String> platforms;
 
-  String storefrontId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? storefrontId;
 
   List<String> automationAssignedRuleIds;
 
@@ -61,203 +74,244 @@ class UpdateListingRequest {
 
   List<String> workflowBlockedIds;
 
-  String categoryId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? categoryId;
 
   Map<String, Object> itemSpecifics;
 
-  bool strictItemSpecifics;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? strictItemSpecifics;
 
-  UpdateListingRequestConditionEnum condition;
+  UpdateListingRequestConditionEnum? condition;
 
-  String brand;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? brand;
 
   Map<String, Map<String, UpdateListingRequestOverridesValueValue>> overrides;
 
-  UpdateListingRequestPolicies policies;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  UpdateListingRequestPolicies? policies;
 
-  Object packageWeightAndSize;
+  Object? packageWeightAndSize;
 
-  Object listingPolicies;
+  Object? listingPolicies;
 
-  Object shippingDetails;
+  Object? shippingDetails;
 
-  Object dispatchTimeMax;
+  Object? dispatchTimeMax;
 
-  Object shippingPackageDetails;
+  Object? shippingPackageDetails;
+
+  String? clientReferenceId;
 
   Map<String, Object> data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateListingRequest &&
-     other.changes == changes &&
-     other.aiMediaUrls == aiMediaUrls &&
-     other.aiMediaDeclared == aiMediaDeclared &&
-     other.platforms == platforms &&
-     other.storefrontId == storefrontId &&
-     other.automationAssignedRuleIds == automationAssignedRuleIds &&
-     other.automationBlockedRuleIds == automationBlockedRuleIds &&
-     other.automationAssignedChainIds == automationAssignedChainIds &&
-     other.automationBlockedChainIds == automationBlockedChainIds &&
-     other.workflowAssignedIds == workflowAssignedIds &&
-     other.workflowBlockedIds == workflowBlockedIds &&
-     other.categoryId == categoryId &&
-     other.itemSpecifics == itemSpecifics &&
-     other.strictItemSpecifics == strictItemSpecifics &&
-     other.condition == condition &&
-     other.brand == brand &&
-     other.overrides == overrides &&
-     other.policies == policies &&
-     other.packageWeightAndSize == packageWeightAndSize &&
-     other.listingPolicies == listingPolicies &&
-     other.shippingDetails == shippingDetails &&
-     other.dispatchTimeMax == dispatchTimeMax &&
-     other.shippingPackageDetails == shippingPackageDetails &&
-     other.data == data;
+    _deepEquality.equals(other.changes, changes) &&
+    _deepEquality.equals(other.aiMediaUrls, aiMediaUrls) &&
+    other.aiMediaDeclared == aiMediaDeclared &&
+    _deepEquality.equals(other.platforms, platforms) &&
+    other.storefrontId == storefrontId &&
+    _deepEquality.equals(other.automationAssignedRuleIds, automationAssignedRuleIds) &&
+    _deepEquality.equals(other.automationBlockedRuleIds, automationBlockedRuleIds) &&
+    _deepEquality.equals(other.automationAssignedChainIds, automationAssignedChainIds) &&
+    _deepEquality.equals(other.automationBlockedChainIds, automationBlockedChainIds) &&
+    _deepEquality.equals(other.workflowAssignedIds, workflowAssignedIds) &&
+    _deepEquality.equals(other.workflowBlockedIds, workflowBlockedIds) &&
+    other.categoryId == categoryId &&
+    _deepEquality.equals(other.itemSpecifics, itemSpecifics) &&
+    other.strictItemSpecifics == strictItemSpecifics &&
+    other.condition == condition &&
+    other.brand == brand &&
+    _deepEquality.equals(other.overrides, overrides) &&
+    other.policies == policies &&
+    other.packageWeightAndSize == packageWeightAndSize &&
+    other.listingPolicies == listingPolicies &&
+    other.shippingDetails == shippingDetails &&
+    other.dispatchTimeMax == dispatchTimeMax &&
+    other.shippingPackageDetails == shippingPackageDetails &&
+    other.clientReferenceId == clientReferenceId &&
+    _deepEquality.equals(other.data, data);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (changes == null ? 0 : changes.hashCode) +
-    (aiMediaUrls == null ? 0 : aiMediaUrls.hashCode) +
-    (aiMediaDeclared == null ? 0 : aiMediaDeclared.hashCode) +
-    (platforms == null ? 0 : platforms.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (automationAssignedRuleIds == null ? 0 : automationAssignedRuleIds.hashCode) +
-    (automationBlockedRuleIds == null ? 0 : automationBlockedRuleIds.hashCode) +
-    (automationAssignedChainIds == null ? 0 : automationAssignedChainIds.hashCode) +
-    (automationBlockedChainIds == null ? 0 : automationBlockedChainIds.hashCode) +
-    (workflowAssignedIds == null ? 0 : workflowAssignedIds.hashCode) +
-    (workflowBlockedIds == null ? 0 : workflowBlockedIds.hashCode) +
-    (categoryId == null ? 0 : categoryId.hashCode) +
-    (itemSpecifics == null ? 0 : itemSpecifics.hashCode) +
-    (strictItemSpecifics == null ? 0 : strictItemSpecifics.hashCode) +
-    (condition == null ? 0 : condition.hashCode) +
-    (brand == null ? 0 : brand.hashCode) +
-    (overrides == null ? 0 : overrides.hashCode) +
-    (policies == null ? 0 : policies.hashCode) +
-    (packageWeightAndSize == null ? 0 : packageWeightAndSize.hashCode) +
-    (listingPolicies == null ? 0 : listingPolicies.hashCode) +
-    (shippingDetails == null ? 0 : shippingDetails.hashCode) +
-    (dispatchTimeMax == null ? 0 : dispatchTimeMax.hashCode) +
-    (shippingPackageDetails == null ? 0 : shippingPackageDetails.hashCode) +
-    (data == null ? 0 : data.hashCode);
+    // ignore: unnecessary_parenthesis
+    (changes.hashCode) +
+    (aiMediaUrls.hashCode) +
+    (aiMediaDeclared == null ? 0 : aiMediaDeclared!.hashCode) +
+    (platforms.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (automationAssignedRuleIds.hashCode) +
+    (automationBlockedRuleIds.hashCode) +
+    (automationAssignedChainIds.hashCode) +
+    (automationBlockedChainIds.hashCode) +
+    (workflowAssignedIds.hashCode) +
+    (workflowBlockedIds.hashCode) +
+    (categoryId == null ? 0 : categoryId!.hashCode) +
+    (itemSpecifics.hashCode) +
+    (strictItemSpecifics == null ? 0 : strictItemSpecifics!.hashCode) +
+    (condition == null ? 0 : condition!.hashCode) +
+    (brand == null ? 0 : brand!.hashCode) +
+    (overrides.hashCode) +
+    (policies == null ? 0 : policies!.hashCode) +
+    (packageWeightAndSize == null ? 0 : packageWeightAndSize!.hashCode) +
+    (listingPolicies == null ? 0 : listingPolicies!.hashCode) +
+    (shippingDetails == null ? 0 : shippingDetails!.hashCode) +
+    (dispatchTimeMax == null ? 0 : dispatchTimeMax!.hashCode) +
+    (shippingPackageDetails == null ? 0 : shippingPackageDetails!.hashCode) +
+    (clientReferenceId == null ? 0 : clientReferenceId!.hashCode) +
+    (data.hashCode);
 
   @override
-  String toString() => 'UpdateListingRequest[changes=$changes, aiMediaUrls=$aiMediaUrls, aiMediaDeclared=$aiMediaDeclared, platforms=$platforms, storefrontId=$storefrontId, automationAssignedRuleIds=$automationAssignedRuleIds, automationBlockedRuleIds=$automationBlockedRuleIds, automationAssignedChainIds=$automationAssignedChainIds, automationBlockedChainIds=$automationBlockedChainIds, workflowAssignedIds=$workflowAssignedIds, workflowBlockedIds=$workflowBlockedIds, categoryId=$categoryId, itemSpecifics=$itemSpecifics, strictItemSpecifics=$strictItemSpecifics, condition=$condition, brand=$brand, overrides=$overrides, policies=$policies, packageWeightAndSize=$packageWeightAndSize, listingPolicies=$listingPolicies, shippingDetails=$shippingDetails, dispatchTimeMax=$dispatchTimeMax, shippingPackageDetails=$shippingPackageDetails, data=$data]';
+  String toString() => 'UpdateListingRequest[changes=$changes, aiMediaUrls=$aiMediaUrls, aiMediaDeclared=$aiMediaDeclared, platforms=$platforms, storefrontId=$storefrontId, automationAssignedRuleIds=$automationAssignedRuleIds, automationBlockedRuleIds=$automationBlockedRuleIds, automationAssignedChainIds=$automationAssignedChainIds, automationBlockedChainIds=$automationBlockedChainIds, workflowAssignedIds=$workflowAssignedIds, workflowBlockedIds=$workflowBlockedIds, categoryId=$categoryId, itemSpecifics=$itemSpecifics, strictItemSpecifics=$strictItemSpecifics, condition=$condition, brand=$brand, overrides=$overrides, policies=$policies, packageWeightAndSize=$packageWeightAndSize, listingPolicies=$listingPolicies, shippingDetails=$shippingDetails, dispatchTimeMax=$dispatchTimeMax, shippingPackageDetails=$shippingPackageDetails, clientReferenceId=$clientReferenceId, data=$data]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (changes != null) {
-      json[r'changes'] = changes;
+      json[r'changes'] = this.changes;
+      json[r'aiMediaUrls'] = this.aiMediaUrls;
+    if (this.aiMediaDeclared != null) {
+      json[r'aiMediaDeclared'] = this.aiMediaDeclared;
+    } else {
+      json[r'aiMediaDeclared'] = null;
     }
-    if (aiMediaUrls != null) {
-      json[r'aiMediaUrls'] = aiMediaUrls;
+      json[r'platforms'] = this.platforms;
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-    if (aiMediaDeclared != null) {
-      json[r'aiMediaDeclared'] = aiMediaDeclared;
+      json[r'automationAssignedRuleIds'] = this.automationAssignedRuleIds;
+      json[r'automationBlockedRuleIds'] = this.automationBlockedRuleIds;
+      json[r'automationAssignedChainIds'] = this.automationAssignedChainIds;
+      json[r'automationBlockedChainIds'] = this.automationBlockedChainIds;
+      json[r'workflowAssignedIds'] = this.workflowAssignedIds;
+      json[r'workflowBlockedIds'] = this.workflowBlockedIds;
+    if (this.categoryId != null) {
+      json[r'categoryId'] = this.categoryId;
+    } else {
+      json[r'categoryId'] = null;
     }
-    if (platforms != null) {
-      json[r'platforms'] = platforms;
+      json[r'itemSpecifics'] = this.itemSpecifics;
+    if (this.strictItemSpecifics != null) {
+      json[r'strictItemSpecifics'] = this.strictItemSpecifics;
+    } else {
+      json[r'strictItemSpecifics'] = null;
     }
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+    if (this.condition != null) {
+      json[r'condition'] = this.condition;
+    } else {
+      json[r'condition'] = null;
     }
-    if (automationAssignedRuleIds != null) {
-      json[r'automationAssignedRuleIds'] = automationAssignedRuleIds;
+    if (this.brand != null) {
+      json[r'brand'] = this.brand;
+    } else {
+      json[r'brand'] = null;
     }
-    if (automationBlockedRuleIds != null) {
-      json[r'automationBlockedRuleIds'] = automationBlockedRuleIds;
+      json[r'overrides'] = this.overrides;
+    if (this.policies != null) {
+      json[r'policies'] = this.policies;
+    } else {
+      json[r'policies'] = null;
     }
-    if (automationAssignedChainIds != null) {
-      json[r'automationAssignedChainIds'] = automationAssignedChainIds;
+    if (this.packageWeightAndSize != null) {
+      json[r'packageWeightAndSize'] = this.packageWeightAndSize;
+    } else {
+      json[r'packageWeightAndSize'] = null;
     }
-    if (automationBlockedChainIds != null) {
-      json[r'automationBlockedChainIds'] = automationBlockedChainIds;
+    if (this.listingPolicies != null) {
+      json[r'listingPolicies'] = this.listingPolicies;
+    } else {
+      json[r'listingPolicies'] = null;
     }
-    if (workflowAssignedIds != null) {
-      json[r'workflowAssignedIds'] = workflowAssignedIds;
+    if (this.shippingDetails != null) {
+      json[r'shippingDetails'] = this.shippingDetails;
+    } else {
+      json[r'shippingDetails'] = null;
     }
-    if (workflowBlockedIds != null) {
-      json[r'workflowBlockedIds'] = workflowBlockedIds;
+    if (this.dispatchTimeMax != null) {
+      json[r'dispatchTimeMax'] = this.dispatchTimeMax;
+    } else {
+      json[r'dispatchTimeMax'] = null;
     }
-    if (categoryId != null) {
-      json[r'categoryId'] = categoryId;
+    if (this.shippingPackageDetails != null) {
+      json[r'shippingPackageDetails'] = this.shippingPackageDetails;
+    } else {
+      json[r'shippingPackageDetails'] = null;
     }
-    if (itemSpecifics != null) {
-      json[r'itemSpecifics'] = itemSpecifics;
+    if (this.clientReferenceId != null) {
+      json[r'clientReferenceId'] = this.clientReferenceId;
+    } else {
+      json[r'clientReferenceId'] = null;
     }
-    if (strictItemSpecifics != null) {
-      json[r'strictItemSpecifics'] = strictItemSpecifics;
-    }
-    if (condition != null) {
-      json[r'condition'] = condition;
-    }
-    if (brand != null) {
-      json[r'brand'] = brand;
-    }
-    if (overrides != null) {
-      json[r'overrides'] = overrides;
-    }
-    if (policies != null) {
-      json[r'policies'] = policies;
-    }
-    if (packageWeightAndSize != null) {
-      json[r'packageWeightAndSize'] = packageWeightAndSize;
-    }
-    if (listingPolicies != null) {
-      json[r'listingPolicies'] = listingPolicies;
-    }
-    if (shippingDetails != null) {
-      json[r'shippingDetails'] = shippingDetails;
-    }
-    if (dispatchTimeMax != null) {
-      json[r'dispatchTimeMax'] = dispatchTimeMax;
-    }
-    if (shippingPackageDetails != null) {
-      json[r'shippingPackageDetails'] = shippingPackageDetails;
-    }
-    if (data != null) {
-      json[r'data'] = data;
-    }
+      json[r'data'] = this.data;
     return json;
   }
 
   /// Returns a new [UpdateListingRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateListingRequest fromJson(dynamic value) {
+  static UpdateListingRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateListingRequest(
-        changes: mapValueOfType<Map<String, Object>>(json, r'changes'),
-        aiMediaUrls: json[r'aiMediaUrls'] is List
-          ? (json[r'aiMediaUrls'] as List).cast<String>()
-          : null,
+        changes: mapCastOfType<String, Object>(json, r'changes') ?? const {},
+        aiMediaUrls: json[r'aiMediaUrls'] is Iterable
+            ? (json[r'aiMediaUrls'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         aiMediaDeclared: mapValueOfType<bool>(json, r'aiMediaDeclared'),
-        platforms: json[r'platforms'] is List
-          ? (json[r'platforms'] as List).cast<String>()
-          : null,
+        platforms: json[r'platforms'] is Iterable
+            ? (json[r'platforms'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        automationAssignedRuleIds: json[r'automationAssignedRuleIds'] is List
-          ? (json[r'automationAssignedRuleIds'] as List).cast<String>()
-          : null,
-        automationBlockedRuleIds: json[r'automationBlockedRuleIds'] is List
-          ? (json[r'automationBlockedRuleIds'] as List).cast<String>()
-          : null,
-        automationAssignedChainIds: json[r'automationAssignedChainIds'] is List
-          ? (json[r'automationAssignedChainIds'] as List).cast<String>()
-          : null,
-        automationBlockedChainIds: json[r'automationBlockedChainIds'] is List
-          ? (json[r'automationBlockedChainIds'] as List).cast<String>()
-          : null,
-        workflowAssignedIds: json[r'workflowAssignedIds'] is List
-          ? (json[r'workflowAssignedIds'] as List).cast<String>()
-          : null,
-        workflowBlockedIds: json[r'workflowBlockedIds'] is List
-          ? (json[r'workflowBlockedIds'] as List).cast<String>()
-          : null,
+        automationAssignedRuleIds: json[r'automationAssignedRuleIds'] is Iterable
+            ? (json[r'automationAssignedRuleIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        automationBlockedRuleIds: json[r'automationBlockedRuleIds'] is Iterable
+            ? (json[r'automationBlockedRuleIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        automationAssignedChainIds: json[r'automationAssignedChainIds'] is Iterable
+            ? (json[r'automationAssignedChainIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        automationBlockedChainIds: json[r'automationBlockedChainIds'] is Iterable
+            ? (json[r'automationBlockedChainIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        workflowAssignedIds: json[r'workflowAssignedIds'] is Iterable
+            ? (json[r'workflowAssignedIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        workflowBlockedIds: json[r'workflowBlockedIds'] is Iterable
+            ? (json[r'workflowBlockedIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         categoryId: mapValueOfType<String>(json, r'categoryId'),
-        itemSpecifics: mapValueOfType<Map<String, Object>>(json, r'itemSpecifics'),
+        itemSpecifics: mapCastOfType<String, Object>(json, r'itemSpecifics') ?? const {},
         strictItemSpecifics: mapValueOfType<bool>(json, r'strictItemSpecifics'),
         condition: UpdateListingRequestConditionEnum.fromJson(json[r'condition']),
         brand: mapValueOfType<String>(json, r'brand'),
@@ -268,82 +322,98 @@ class UpdateListingRequest {
         shippingDetails: mapValueOfType<Object>(json, r'shippingDetails'),
         dispatchTimeMax: mapValueOfType<Object>(json, r'dispatchTimeMax'),
         shippingPackageDetails: mapValueOfType<Object>(json, r'shippingPackageDetails'),
-        data: mapValueOfType<Map<String, Object>>(json, r'data'),
+        clientReferenceId: mapValueOfType<String>(json, r'clientReferenceId'),
+        data: mapCastOfType<String, Object>(json, r'data') ?? const {},
       );
     }
     return null;
   }
 
-  static List<UpdateListingRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateListingRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateListingRequest>[];
+  static List<UpdateListingRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateListingRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateListingRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateListingRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateListingRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateListingRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateListingRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateListingRequest-objects as value to a dart map
-  static Map<String, List<UpdateListingRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateListingRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateListingRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateListingRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateListingRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class UpdateListingRequestConditionEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateListingRequestConditionEnum._(this.value);
+enum UpdateListingRequestConditionEnum {
+  new_._(r'new'),
+  likeNew._(r'like_new'),
+  good._(r'good'),
+  fair._(r'fair'),
+  poor._(r'poor'),
+  refurbished._(r'refurbished'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateListingRequestConditionEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const new_ = UpdateListingRequestConditionEnum._(r'new');
-  static const likeNew = UpdateListingRequestConditionEnum._(r'like_new');
-  static const good = UpdateListingRequestConditionEnum._(r'good');
-  static const fair = UpdateListingRequestConditionEnum._(r'fair');
-  static const poor = UpdateListingRequestConditionEnum._(r'poor');
-  static const refurbished = UpdateListingRequestConditionEnum._(r'refurbished');
+  /// Returns the instance of [UpdateListingRequestConditionEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateListingRequestConditionEnum? fromJson(dynamic value) => UpdateListingRequestConditionEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateListingRequestConditionEnum].
-  static const values = <UpdateListingRequestConditionEnum>[
-    new_,
-    likeNew,
-    good,
-    fair,
-    poor,
-    refurbished,
-  ];
-
-  static UpdateListingRequestConditionEnum fromJson(dynamic value) =>
-    UpdateListingRequestConditionEnumTypeTransformer().decode(value);
-
-  static List<UpdateListingRequestConditionEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateListingRequestConditionEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateListingRequestConditionEnum>[];
+  /// Returns a [List] containing instances of [UpdateListingRequestConditionEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateListingRequestConditionEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateListingRequestConditionEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateListingRequestConditionEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateListingRequestConditionEnum] to String,
@@ -353,9 +423,10 @@ class UpdateListingRequestConditionEnumTypeTransformer {
 
   const UpdateListingRequestConditionEnumTypeTransformer._();
 
-  String encode(UpdateListingRequestConditionEnum data) => data.value;
+  String encode(UpdateListingRequestConditionEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateListingRequestConditionEnum.
+  /// Returns the instance of [UpdateListingRequestConditionEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -363,9 +434,12 @@ class UpdateListingRequestConditionEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateListingRequestConditionEnum decode(dynamic data, {bool allowNull}) {
+  UpdateListingRequestConditionEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateListingRequestConditionEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'new': return UpdateListingRequestConditionEnum.new_;
         case r'like_new': return UpdateListingRequestConditionEnum.likeNew;
         case r'good': return UpdateListingRequestConditionEnum.good;
@@ -373,7 +447,7 @@ class UpdateListingRequestConditionEnumTypeTransformer {
         case r'poor': return UpdateListingRequestConditionEnum.poor;
         case r'refurbished': return UpdateListingRequestConditionEnum.refurbished;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -381,8 +455,8 @@ class UpdateListingRequestConditionEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateListingRequestConditionEnumTypeTransformer] instance.
-  static UpdateListingRequestConditionEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateListingRequestConditionEnumTypeTransformer? _instance;
 }
 
 

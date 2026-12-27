@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class CreateBuyerCartOptimizerResponseDataLinesPick {
   /// Returns a new [CreateBuyerCartOptimizerResponseDataLinesPick] instance.
   CreateBuyerCartOptimizerResponseDataLinesPick({
-    @required this.slug,
-    @required this.title,
-    @required this.sellerUserId,
+    required this.slug,
+    required this.title,
+    required this.sellerUserId,
     this.sellerName,
-    @required this.unitCents,
-    @required this.shipCents,
+    required this.unitCents,
+    required this.shipCents,
   });
 
   String slug;
@@ -27,7 +27,7 @@ class CreateBuyerCartOptimizerResponseDataLinesPick {
 
   String sellerUserId;
 
-  String sellerName;
+  String? sellerName;
 
   num unitCents;
 
@@ -35,91 +35,124 @@ class CreateBuyerCartOptimizerResponseDataLinesPick {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerCartOptimizerResponseDataLinesPick &&
-     other.slug == slug &&
-     other.title == title &&
-     other.sellerUserId == sellerUserId &&
-     other.sellerName == sellerName &&
-     other.unitCents == unitCents &&
-     other.shipCents == shipCents;
+    other.slug == slug &&
+    other.title == title &&
+    other.sellerUserId == sellerUserId &&
+    other.sellerName == sellerName &&
+    other.unitCents == unitCents &&
+    other.shipCents == shipCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (slug == null ? 0 : slug.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (sellerName == null ? 0 : sellerName.hashCode) +
-    (unitCents == null ? 0 : unitCents.hashCode) +
-    (shipCents == null ? 0 : shipCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (slug.hashCode) +
+    (title.hashCode) +
+    (sellerUserId.hashCode) +
+    (sellerName == null ? 0 : sellerName!.hashCode) +
+    (unitCents.hashCode) +
+    (shipCents.hashCode);
 
   @override
   String toString() => 'CreateBuyerCartOptimizerResponseDataLinesPick[slug=$slug, title=$title, sellerUserId=$sellerUserId, sellerName=$sellerName, unitCents=$unitCents, shipCents=$shipCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'slug'] = slug;
-      json[r'title'] = title;
-      json[r'sellerUserId'] = sellerUserId;
-    if (sellerName != null) {
-      json[r'sellerName'] = sellerName;
+      json[r'slug'] = this.slug;
+      json[r'title'] = this.title;
+      json[r'sellerUserId'] = this.sellerUserId;
+    if (this.sellerName != null) {
+      json[r'sellerName'] = this.sellerName;
+    } else {
+      json[r'sellerName'] = null;
     }
-      json[r'unitCents'] = unitCents;
-      json[r'shipCents'] = shipCents;
+      json[r'unitCents'] = this.unitCents;
+      json[r'shipCents'] = this.shipCents;
     return json;
   }
 
   /// Returns a new [CreateBuyerCartOptimizerResponseDataLinesPick] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerCartOptimizerResponseDataLinesPick fromJson(dynamic value) {
+  static CreateBuyerCartOptimizerResponseDataLinesPick? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'slug'), 'Required key "CreateBuyerCartOptimizerResponseDataLinesPick[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "CreateBuyerCartOptimizerResponseDataLinesPick[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "CreateBuyerCartOptimizerResponseDataLinesPick[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "CreateBuyerCartOptimizerResponseDataLinesPick[title]" has a null value in JSON.');
+        assert(json.containsKey(r'sellerUserId'), 'Required key "CreateBuyerCartOptimizerResponseDataLinesPick[sellerUserId]" is missing from JSON.');
+        assert(json[r'sellerUserId'] != null, 'Required key "CreateBuyerCartOptimizerResponseDataLinesPick[sellerUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'unitCents'), 'Required key "CreateBuyerCartOptimizerResponseDataLinesPick[unitCents]" is missing from JSON.');
+        assert(json[r'unitCents'] != null, 'Required key "CreateBuyerCartOptimizerResponseDataLinesPick[unitCents]" has a null value in JSON.');
+        assert(json.containsKey(r'shipCents'), 'Required key "CreateBuyerCartOptimizerResponseDataLinesPick[shipCents]" is missing from JSON.');
+        assert(json[r'shipCents'] != null, 'Required key "CreateBuyerCartOptimizerResponseDataLinesPick[shipCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateBuyerCartOptimizerResponseDataLinesPick(
-        slug: mapValueOfType<String>(json, r'slug'),
-        title: mapValueOfType<String>(json, r'title'),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
+        slug: mapValueOfType<String>(json, r'slug')!,
+        title: mapValueOfType<String>(json, r'title')!,
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId')!,
         sellerName: mapValueOfType<String>(json, r'sellerName'),
-        unitCents: json[r'unitCents'] == null
-          ? null
-          : num.parse(json[r'unitCents'].toString()),
-        shipCents: json[r'shipCents'] == null
-          ? null
-          : num.parse(json[r'shipCents'].toString()),
+        unitCents: num.parse('${json[r'unitCents']}'),
+        shipCents: num.parse('${json[r'shipCents']}'),
       );
     }
     return null;
   }
 
-  static List<CreateBuyerCartOptimizerResponseDataLinesPick> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerCartOptimizerResponseDataLinesPick.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerCartOptimizerResponseDataLinesPick>[];
+  static List<CreateBuyerCartOptimizerResponseDataLinesPick> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerCartOptimizerResponseDataLinesPick>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerCartOptimizerResponseDataLinesPick.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerCartOptimizerResponseDataLinesPick> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerCartOptimizerResponseDataLinesPick>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerCartOptimizerResponseDataLinesPick.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerCartOptimizerResponseDataLinesPick.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerCartOptimizerResponseDataLinesPick-objects as value to a dart map
-  static Map<String, List<CreateBuyerCartOptimizerResponseDataLinesPick>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerCartOptimizerResponseDataLinesPick>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerCartOptimizerResponseDataLinesPick>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerCartOptimizerResponseDataLinesPick.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerCartOptimizerResponseDataLinesPick.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'slug',
+    'title',
+    'sellerUserId',
+    'unitCents',
+    'shipCents',
+  };
 }
 

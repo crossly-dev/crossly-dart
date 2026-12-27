@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,65 +20,88 @@ class UpdateWorldExperienceLocalizationRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWorldExperienceLocalizationRequest &&
-     other.locales == locales;
+    _deepEquality.equals(other.locales, locales);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (locales == null ? 0 : locales.hashCode);
+    // ignore: unnecessary_parenthesis
+    (locales.hashCode);
 
   @override
   String toString() => 'UpdateWorldExperienceLocalizationRequest[locales=$locales]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'locales'] = locales;
+      json[r'locales'] = this.locales;
     return json;
   }
 
   /// Returns a new [UpdateWorldExperienceLocalizationRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateWorldExperienceLocalizationRequest fromJson(dynamic value) {
+  static UpdateWorldExperienceLocalizationRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'locales'), 'Required key "UpdateWorldExperienceLocalizationRequest[locales]" is missing from JSON.');
+        assert(json[r'locales'] != null, 'Required key "UpdateWorldExperienceLocalizationRequest[locales]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateWorldExperienceLocalizationRequest(
-        locales: mapValueOfType<Map<String, Object>>(json, r'locales'),
+        locales: mapCastOfType<String, Object>(json, r'locales')!,
       );
     }
     return null;
   }
 
-  static List<UpdateWorldExperienceLocalizationRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldExperienceLocalizationRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldExperienceLocalizationRequest>[];
+  static List<UpdateWorldExperienceLocalizationRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldExperienceLocalizationRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldExperienceLocalizationRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateWorldExperienceLocalizationRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateWorldExperienceLocalizationRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateWorldExperienceLocalizationRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateWorldExperienceLocalizationRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateWorldExperienceLocalizationRequest-objects as value to a dart map
-  static Map<String, List<UpdateWorldExperienceLocalizationRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateWorldExperienceLocalizationRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateWorldExperienceLocalizationRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateWorldExperienceLocalizationRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateWorldExperienceLocalizationRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'locales',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,16 +13,16 @@ part of openapi.api;
 class GetAnalyticByPlatformResponseBreakdown {
   /// Returns a new [GetAnalyticByPlatformResponseBreakdown] instance.
   GetAnalyticByPlatformResponseBreakdown({
-    @required this.platform,
-    @required this.sales,
-    @required this.revenue,
-    @required this.fees,
-    @required this.netProfit,
-    @required this.pendingDetailsCount,
-    @required this.netSalesCents,
-    @required this.feesCents,
-    @required this.netProfitCents,
-    @required this.share,
+    required this.platform,
+    required this.sales,
+    required this.revenue,
+    required this.fees,
+    required this.netProfit,
+    required this.pendingDetailsCount,
+    required this.netSalesCents,
+    required this.feesCents,
+    required this.netProfitCents,
+    required this.share,
   });
 
   String platform;
@@ -47,119 +47,151 @@ class GetAnalyticByPlatformResponseBreakdown {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticByPlatformResponseBreakdown &&
-     other.platform == platform &&
-     other.sales == sales &&
-     other.revenue == revenue &&
-     other.fees == fees &&
-     other.netProfit == netProfit &&
-     other.pendingDetailsCount == pendingDetailsCount &&
-     other.netSalesCents == netSalesCents &&
-     other.feesCents == feesCents &&
-     other.netProfitCents == netProfitCents &&
-     other.share == share;
+    other.platform == platform &&
+    other.sales == sales &&
+    other.revenue == revenue &&
+    other.fees == fees &&
+    other.netProfit == netProfit &&
+    other.pendingDetailsCount == pendingDetailsCount &&
+    other.netSalesCents == netSalesCents &&
+    other.feesCents == feesCents &&
+    other.netProfitCents == netProfitCents &&
+    other.share == share;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platform == null ? 0 : platform.hashCode) +
-    (sales == null ? 0 : sales.hashCode) +
-    (revenue == null ? 0 : revenue.hashCode) +
-    (fees == null ? 0 : fees.hashCode) +
-    (netProfit == null ? 0 : netProfit.hashCode) +
-    (pendingDetailsCount == null ? 0 : pendingDetailsCount.hashCode) +
-    (netSalesCents == null ? 0 : netSalesCents.hashCode) +
-    (feesCents == null ? 0 : feesCents.hashCode) +
-    (netProfitCents == null ? 0 : netProfitCents.hashCode) +
-    (share == null ? 0 : share.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platform.hashCode) +
+    (sales.hashCode) +
+    (revenue.hashCode) +
+    (fees.hashCode) +
+    (netProfit.hashCode) +
+    (pendingDetailsCount.hashCode) +
+    (netSalesCents.hashCode) +
+    (feesCents.hashCode) +
+    (netProfitCents.hashCode) +
+    (share.hashCode);
 
   @override
   String toString() => 'GetAnalyticByPlatformResponseBreakdown[platform=$platform, sales=$sales, revenue=$revenue, fees=$fees, netProfit=$netProfit, pendingDetailsCount=$pendingDetailsCount, netSalesCents=$netSalesCents, feesCents=$feesCents, netProfitCents=$netProfitCents, share=$share]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platform'] = platform;
-      json[r'sales'] = sales;
-      json[r'revenue'] = revenue;
-      json[r'fees'] = fees;
-      json[r'netProfit'] = netProfit;
-      json[r'pendingDetailsCount'] = pendingDetailsCount;
-      json[r'netSalesCents'] = netSalesCents;
-      json[r'feesCents'] = feesCents;
-      json[r'netProfitCents'] = netProfitCents;
-      json[r'share'] = share;
+      json[r'platform'] = this.platform;
+      json[r'sales'] = this.sales;
+      json[r'revenue'] = this.revenue;
+      json[r'fees'] = this.fees;
+      json[r'netProfit'] = this.netProfit;
+      json[r'pendingDetailsCount'] = this.pendingDetailsCount;
+      json[r'netSalesCents'] = this.netSalesCents;
+      json[r'feesCents'] = this.feesCents;
+      json[r'netProfitCents'] = this.netProfitCents;
+      json[r'share'] = this.share;
     return json;
   }
 
   /// Returns a new [GetAnalyticByPlatformResponseBreakdown] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticByPlatformResponseBreakdown fromJson(dynamic value) {
+  static GetAnalyticByPlatformResponseBreakdown? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platform'), 'Required key "GetAnalyticByPlatformResponseBreakdown[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "GetAnalyticByPlatformResponseBreakdown[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'sales'), 'Required key "GetAnalyticByPlatformResponseBreakdown[sales]" is missing from JSON.');
+        assert(json[r'sales'] != null, 'Required key "GetAnalyticByPlatformResponseBreakdown[sales]" has a null value in JSON.');
+        assert(json.containsKey(r'revenue'), 'Required key "GetAnalyticByPlatformResponseBreakdown[revenue]" is missing from JSON.');
+        assert(json[r'revenue'] != null, 'Required key "GetAnalyticByPlatformResponseBreakdown[revenue]" has a null value in JSON.');
+        assert(json.containsKey(r'fees'), 'Required key "GetAnalyticByPlatformResponseBreakdown[fees]" is missing from JSON.');
+        assert(json[r'fees'] != null, 'Required key "GetAnalyticByPlatformResponseBreakdown[fees]" has a null value in JSON.');
+        assert(json.containsKey(r'netProfit'), 'Required key "GetAnalyticByPlatformResponseBreakdown[netProfit]" is missing from JSON.');
+        assert(json[r'netProfit'] != null, 'Required key "GetAnalyticByPlatformResponseBreakdown[netProfit]" has a null value in JSON.');
+        assert(json.containsKey(r'pendingDetailsCount'), 'Required key "GetAnalyticByPlatformResponseBreakdown[pendingDetailsCount]" is missing from JSON.');
+        assert(json[r'pendingDetailsCount'] != null, 'Required key "GetAnalyticByPlatformResponseBreakdown[pendingDetailsCount]" has a null value in JSON.');
+        assert(json.containsKey(r'netSalesCents'), 'Required key "GetAnalyticByPlatformResponseBreakdown[netSalesCents]" is missing from JSON.');
+        assert(json[r'netSalesCents'] != null, 'Required key "GetAnalyticByPlatformResponseBreakdown[netSalesCents]" has a null value in JSON.');
+        assert(json.containsKey(r'feesCents'), 'Required key "GetAnalyticByPlatformResponseBreakdown[feesCents]" is missing from JSON.');
+        assert(json[r'feesCents'] != null, 'Required key "GetAnalyticByPlatformResponseBreakdown[feesCents]" has a null value in JSON.');
+        assert(json.containsKey(r'netProfitCents'), 'Required key "GetAnalyticByPlatformResponseBreakdown[netProfitCents]" is missing from JSON.');
+        assert(json[r'netProfitCents'] != null, 'Required key "GetAnalyticByPlatformResponseBreakdown[netProfitCents]" has a null value in JSON.');
+        assert(json.containsKey(r'share'), 'Required key "GetAnalyticByPlatformResponseBreakdown[share]" is missing from JSON.');
+        assert(json[r'share'] != null, 'Required key "GetAnalyticByPlatformResponseBreakdown[share]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAnalyticByPlatformResponseBreakdown(
-        platform: mapValueOfType<String>(json, r'platform'),
-        sales: json[r'sales'] == null
-          ? null
-          : num.parse(json[r'sales'].toString()),
-        revenue: json[r'revenue'] == null
-          ? null
-          : num.parse(json[r'revenue'].toString()),
-        fees: json[r'fees'] == null
-          ? null
-          : num.parse(json[r'fees'].toString()),
-        netProfit: json[r'netProfit'] == null
-          ? null
-          : num.parse(json[r'netProfit'].toString()),
-        pendingDetailsCount: json[r'pendingDetailsCount'] == null
-          ? null
-          : num.parse(json[r'pendingDetailsCount'].toString()),
-        netSalesCents: json[r'netSalesCents'] == null
-          ? null
-          : num.parse(json[r'netSalesCents'].toString()),
-        feesCents: json[r'feesCents'] == null
-          ? null
-          : num.parse(json[r'feesCents'].toString()),
-        netProfitCents: json[r'netProfitCents'] == null
-          ? null
-          : num.parse(json[r'netProfitCents'].toString()),
-        share: json[r'share'] == null
-          ? null
-          : num.parse(json[r'share'].toString()),
+        platform: mapValueOfType<String>(json, r'platform')!,
+        sales: num.parse('${json[r'sales']}'),
+        revenue: num.parse('${json[r'revenue']}'),
+        fees: num.parse('${json[r'fees']}'),
+        netProfit: num.parse('${json[r'netProfit']}'),
+        pendingDetailsCount: num.parse('${json[r'pendingDetailsCount']}'),
+        netSalesCents: num.parse('${json[r'netSalesCents']}'),
+        feesCents: num.parse('${json[r'feesCents']}'),
+        netProfitCents: num.parse('${json[r'netProfitCents']}'),
+        share: num.parse('${json[r'share']}'),
       );
     }
     return null;
   }
 
-  static List<GetAnalyticByPlatformResponseBreakdown> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticByPlatformResponseBreakdown.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticByPlatformResponseBreakdown>[];
+  static List<GetAnalyticByPlatformResponseBreakdown> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticByPlatformResponseBreakdown>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticByPlatformResponseBreakdown.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticByPlatformResponseBreakdown> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticByPlatformResponseBreakdown>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticByPlatformResponseBreakdown.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticByPlatformResponseBreakdown.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticByPlatformResponseBreakdown-objects as value to a dart map
-  static Map<String, List<GetAnalyticByPlatformResponseBreakdown>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticByPlatformResponseBreakdown>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticByPlatformResponseBreakdown>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticByPlatformResponseBreakdown.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticByPlatformResponseBreakdown.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platform',
+    'sales',
+    'revenue',
+    'fees',
+    'netProfit',
+    'pendingDetailsCount',
+    'netSalesCents',
+    'feesCents',
+    'netProfitCents',
+    'share',
+  };
 }
 

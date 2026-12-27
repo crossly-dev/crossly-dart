@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetListingCsvColumnResponseDataPresets {
   /// Returns a new [GetListingCsvColumnResponseDataPresets] instance.
   GetListingCsvColumnResponseDataPresets({
-    @required this.id,
-    @required this.name,
+    required this.id,
+    required this.name,
     this.columns = const [],
   });
 
@@ -26,73 +26,102 @@ class GetListingCsvColumnResponseDataPresets {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetListingCsvColumnResponseDataPresets &&
-     other.id == id &&
-     other.name == name &&
-     other.columns == columns;
+    other.id == id &&
+    other.name == name &&
+    _deepEquality.equals(other.columns, columns);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (columns == null ? 0 : columns.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (name.hashCode) +
+    (columns.hashCode);
 
   @override
   String toString() => 'GetListingCsvColumnResponseDataPresets[id=$id, name=$name, columns=$columns]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'name'] = name;
-      json[r'columns'] = columns;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+      json[r'columns'] = this.columns;
     return json;
   }
 
   /// Returns a new [GetListingCsvColumnResponseDataPresets] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetListingCsvColumnResponseDataPresets fromJson(dynamic value) {
+  static GetListingCsvColumnResponseDataPresets? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetListingCsvColumnResponseDataPresets[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetListingCsvColumnResponseDataPresets[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetListingCsvColumnResponseDataPresets[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetListingCsvColumnResponseDataPresets[name]" has a null value in JSON.');
+        assert(json.containsKey(r'columns'), 'Required key "GetListingCsvColumnResponseDataPresets[columns]" is missing from JSON.');
+        assert(json[r'columns'] != null, 'Required key "GetListingCsvColumnResponseDataPresets[columns]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetListingCsvColumnResponseDataPresets(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
-        columns: json[r'columns'] is List ? (json[r'columns'] as List).cast<Map<String, Object>>() : const [],
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        columns: json[r'columns'] is List ? (json[r'columns'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
       );
     }
     return null;
   }
 
-  static List<GetListingCsvColumnResponseDataPresets> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetListingCsvColumnResponseDataPresets.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetListingCsvColumnResponseDataPresets>[];
+  static List<GetListingCsvColumnResponseDataPresets> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetListingCsvColumnResponseDataPresets>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetListingCsvColumnResponseDataPresets.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetListingCsvColumnResponseDataPresets> mapFromJson(dynamic json) {
     final map = <String, GetListingCsvColumnResponseDataPresets>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetListingCsvColumnResponseDataPresets.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetListingCsvColumnResponseDataPresets.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetListingCsvColumnResponseDataPresets-objects as value to a dart map
-  static Map<String, List<GetListingCsvColumnResponseDataPresets>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetListingCsvColumnResponseDataPresets>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetListingCsvColumnResponseDataPresets>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetListingCsvColumnResponseDataPresets.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetListingCsvColumnResponseDataPresets.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'name',
+    'columns',
+  };
 }
 

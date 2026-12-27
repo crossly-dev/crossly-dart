@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,39 +13,39 @@ part of openapi.api;
 class GetCreatorCollectionResponseDataLaunch {
   /// Returns a new [GetCreatorCollectionResponseDataLaunch] instance.
   GetCreatorCollectionResponseDataLaunch({
-    @required this.id,
-    @required this.chain,
+    required this.id,
+    required this.chain,
     this.contract,
-    @required this.status,
-    @required this.name,
-    @required this.symbol,
+    required this.status,
+    required this.name,
+    required this.symbol,
     this.description,
     this.imageUrl,
-    @required this.maxSupply,
-    @required this.minted,
-    @required this.priceWei,
+    required this.maxSupply,
+    required this.minted,
+    required this.priceWei,
     this.holderStart,
-    @required this.publicStart,
+    required this.publicStart,
     this.endTime,
     this.holderGate,
-    @required this.maxPerWallet,
-    @required this.royaltyBps,
-    @required this.platformBps,
-    @required this.phase,
-    @required this.creator,
-    @required this.card,
-    @required this.allowlist,
-    @required this.revealed,
+    required this.maxPerWallet,
+    required this.royaltyBps,
+    required this.platformBps,
+    required this.phase,
+    required this.creator,
+    required this.card,
+    required this.allowlist,
+    required this.revealed,
     this.cardSetId,
-    this.creationRefs,
-    this.holderPerks,
+    this.creationRefs = const [],
+    this.holderPerks = const [],
   });
 
   String id;
 
   GetCreatorCollectionResponseDataLaunchChainEnum chain;
 
-  String contract;
+  String? contract;
 
   GetCreatorCollectionResponseDataLaunchStatusEnum status;
 
@@ -53,9 +53,9 @@ class GetCreatorCollectionResponseDataLaunch {
 
   String symbol;
 
-  String description;
+  String? description;
 
-  String imageUrl;
+  String? imageUrl;
 
   num maxSupply;
 
@@ -63,13 +63,13 @@ class GetCreatorCollectionResponseDataLaunch {
 
   String priceWei;
 
-  String holderStart;
+  String? holderStart;
 
   String publicStart;
 
-  String endTime;
+  String? endTime;
 
-  ContractName holderGate;
+  ContractName? holderGate;
 
   num maxPerWallet;
 
@@ -79,7 +79,7 @@ class GetCreatorCollectionResponseDataLaunch {
 
   GetCreatorCollectionResponseDataLaunchPhaseEnum phase;
 
-  NameObject2 creator;
+  NameObject creator;
 
   /// Card checkout (Crossmint) is set up and the collection is verified there.
   bool card;
@@ -91,120 +91,138 @@ class GetCreatorCollectionResponseDataLaunch {
   bool revealed;
 
   /// Creator Studio (migration 1163): the card set this collection takes on chain, and the creations it mints.
-  String cardSetId;
+  String? cardSetId;
 
-  List<String> creationRefs;
+  List<String>? creationRefs;
 
   /// Migration 1178 (R-studio-15): what holding a token gets you, decided at mint (shared/creator/holder-perks).
-  List<Object> holderPerks;
+  List<Object>? holderPerks;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCreatorCollectionResponseDataLaunch &&
-     other.id == id &&
-     other.chain == chain &&
-     other.contract == contract &&
-     other.status == status &&
-     other.name == name &&
-     other.symbol == symbol &&
-     other.description == description &&
-     other.imageUrl == imageUrl &&
-     other.maxSupply == maxSupply &&
-     other.minted == minted &&
-     other.priceWei == priceWei &&
-     other.holderStart == holderStart &&
-     other.publicStart == publicStart &&
-     other.endTime == endTime &&
-     other.holderGate == holderGate &&
-     other.maxPerWallet == maxPerWallet &&
-     other.royaltyBps == royaltyBps &&
-     other.platformBps == platformBps &&
-     other.phase == phase &&
-     other.creator == creator &&
-     other.card == card &&
-     other.allowlist == allowlist &&
-     other.revealed == revealed &&
-     other.cardSetId == cardSetId &&
-     other.creationRefs == creationRefs &&
-     other.holderPerks == holderPerks;
+    other.id == id &&
+    other.chain == chain &&
+    other.contract == contract &&
+    other.status == status &&
+    other.name == name &&
+    other.symbol == symbol &&
+    other.description == description &&
+    other.imageUrl == imageUrl &&
+    other.maxSupply == maxSupply &&
+    other.minted == minted &&
+    other.priceWei == priceWei &&
+    other.holderStart == holderStart &&
+    other.publicStart == publicStart &&
+    other.endTime == endTime &&
+    other.holderGate == holderGate &&
+    other.maxPerWallet == maxPerWallet &&
+    other.royaltyBps == royaltyBps &&
+    other.platformBps == platformBps &&
+    other.phase == phase &&
+    other.creator == creator &&
+    other.card == card &&
+    other.allowlist == allowlist &&
+    other.revealed == revealed &&
+    other.cardSetId == cardSetId &&
+    _deepEquality.equals(other.creationRefs, creationRefs) &&
+    _deepEquality.equals(other.holderPerks, holderPerks);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (chain == null ? 0 : chain.hashCode) +
-    (contract == null ? 0 : contract.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (symbol == null ? 0 : symbol.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (maxSupply == null ? 0 : maxSupply.hashCode) +
-    (minted == null ? 0 : minted.hashCode) +
-    (priceWei == null ? 0 : priceWei.hashCode) +
-    (holderStart == null ? 0 : holderStart.hashCode) +
-    (publicStart == null ? 0 : publicStart.hashCode) +
-    (endTime == null ? 0 : endTime.hashCode) +
-    (holderGate == null ? 0 : holderGate.hashCode) +
-    (maxPerWallet == null ? 0 : maxPerWallet.hashCode) +
-    (royaltyBps == null ? 0 : royaltyBps.hashCode) +
-    (platformBps == null ? 0 : platformBps.hashCode) +
-    (phase == null ? 0 : phase.hashCode) +
-    (creator == null ? 0 : creator.hashCode) +
-    (card == null ? 0 : card.hashCode) +
-    (allowlist == null ? 0 : allowlist.hashCode) +
-    (revealed == null ? 0 : revealed.hashCode) +
-    (cardSetId == null ? 0 : cardSetId.hashCode) +
-    (creationRefs == null ? 0 : creationRefs.hashCode) +
-    (holderPerks == null ? 0 : holderPerks.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (chain.hashCode) +
+    (contract == null ? 0 : contract!.hashCode) +
+    (status.hashCode) +
+    (name.hashCode) +
+    (symbol.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (maxSupply.hashCode) +
+    (minted.hashCode) +
+    (priceWei.hashCode) +
+    (holderStart == null ? 0 : holderStart!.hashCode) +
+    (publicStart.hashCode) +
+    (endTime == null ? 0 : endTime!.hashCode) +
+    (holderGate == null ? 0 : holderGate!.hashCode) +
+    (maxPerWallet.hashCode) +
+    (royaltyBps.hashCode) +
+    (platformBps.hashCode) +
+    (phase.hashCode) +
+    (creator.hashCode) +
+    (card.hashCode) +
+    (allowlist.hashCode) +
+    (revealed.hashCode) +
+    (cardSetId == null ? 0 : cardSetId!.hashCode) +
+    (creationRefs == null ? 0 : creationRefs!.hashCode) +
+    (holderPerks == null ? 0 : holderPerks!.hashCode);
 
   @override
   String toString() => 'GetCreatorCollectionResponseDataLaunch[id=$id, chain=$chain, contract=$contract, status=$status, name=$name, symbol=$symbol, description=$description, imageUrl=$imageUrl, maxSupply=$maxSupply, minted=$minted, priceWei=$priceWei, holderStart=$holderStart, publicStart=$publicStart, endTime=$endTime, holderGate=$holderGate, maxPerWallet=$maxPerWallet, royaltyBps=$royaltyBps, platformBps=$platformBps, phase=$phase, creator=$creator, card=$card, allowlist=$allowlist, revealed=$revealed, cardSetId=$cardSetId, creationRefs=$creationRefs, holderPerks=$holderPerks]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'chain'] = chain;
-    if (contract != null) {
-      json[r'contract'] = contract;
+      json[r'id'] = this.id;
+      json[r'chain'] = this.chain;
+    if (this.contract != null) {
+      json[r'contract'] = this.contract;
+    } else {
+      json[r'contract'] = null;
     }
-      json[r'status'] = status;
-      json[r'name'] = name;
-      json[r'symbol'] = symbol;
-    if (description != null) {
-      json[r'description'] = description;
+      json[r'status'] = this.status;
+      json[r'name'] = this.name;
+      json[r'symbol'] = this.symbol;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-      json[r'maxSupply'] = maxSupply;
-      json[r'minted'] = minted;
-      json[r'priceWei'] = priceWei;
-    if (holderStart != null) {
-      json[r'holderStart'] = holderStart;
+      json[r'maxSupply'] = this.maxSupply;
+      json[r'minted'] = this.minted;
+      json[r'priceWei'] = this.priceWei;
+    if (this.holderStart != null) {
+      json[r'holderStart'] = this.holderStart;
+    } else {
+      json[r'holderStart'] = null;
     }
-      json[r'publicStart'] = publicStart;
-    if (endTime != null) {
-      json[r'endTime'] = endTime;
+      json[r'publicStart'] = this.publicStart;
+    if (this.endTime != null) {
+      json[r'endTime'] = this.endTime;
+    } else {
+      json[r'endTime'] = null;
     }
-    if (holderGate != null) {
-      json[r'holderGate'] = holderGate;
+    if (this.holderGate != null) {
+      json[r'holderGate'] = this.holderGate;
+    } else {
+      json[r'holderGate'] = null;
     }
-      json[r'maxPerWallet'] = maxPerWallet;
-      json[r'royaltyBps'] = royaltyBps;
-      json[r'platformBps'] = platformBps;
-      json[r'phase'] = phase;
-      json[r'creator'] = creator;
-      json[r'card'] = card;
-      json[r'allowlist'] = allowlist;
-      json[r'revealed'] = revealed;
-    if (cardSetId != null) {
-      json[r'cardSetId'] = cardSetId;
+      json[r'maxPerWallet'] = this.maxPerWallet;
+      json[r'royaltyBps'] = this.royaltyBps;
+      json[r'platformBps'] = this.platformBps;
+      json[r'phase'] = this.phase;
+      json[r'creator'] = this.creator;
+      json[r'card'] = this.card;
+      json[r'allowlist'] = this.allowlist;
+      json[r'revealed'] = this.revealed;
+    if (this.cardSetId != null) {
+      json[r'cardSetId'] = this.cardSetId;
+    } else {
+      json[r'cardSetId'] = null;
     }
-    if (creationRefs != null) {
-      json[r'creationRefs'] = creationRefs;
+    if (this.creationRefs != null) {
+      json[r'creationRefs'] = this.creationRefs;
+    } else {
+      json[r'creationRefs'] = null;
     }
-    if (holderPerks != null) {
-      json[r'holderPerks'] = holderPerks;
+    if (this.holderPerks != null) {
+      json[r'holderPerks'] = this.holderPerks;
+    } else {
+      json[r'holderPerks'] = null;
     }
     return json;
   }
@@ -212,123 +230,189 @@ class GetCreatorCollectionResponseDataLaunch {
   /// Returns a new [GetCreatorCollectionResponseDataLaunch] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetCreatorCollectionResponseDataLaunch fromJson(dynamic value) {
+  static GetCreatorCollectionResponseDataLaunch? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetCreatorCollectionResponseDataLaunch[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[id]" has a null value in JSON.');
+        assert(json.containsKey(r'chain'), 'Required key "GetCreatorCollectionResponseDataLaunch[chain]" is missing from JSON.');
+        assert(json[r'chain'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[chain]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetCreatorCollectionResponseDataLaunch[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[status]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetCreatorCollectionResponseDataLaunch[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[name]" has a null value in JSON.');
+        assert(json.containsKey(r'symbol'), 'Required key "GetCreatorCollectionResponseDataLaunch[symbol]" is missing from JSON.');
+        assert(json[r'symbol'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[symbol]" has a null value in JSON.');
+        assert(json.containsKey(r'maxSupply'), 'Required key "GetCreatorCollectionResponseDataLaunch[maxSupply]" is missing from JSON.');
+        assert(json[r'maxSupply'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[maxSupply]" has a null value in JSON.');
+        assert(json.containsKey(r'minted'), 'Required key "GetCreatorCollectionResponseDataLaunch[minted]" is missing from JSON.');
+        assert(json[r'minted'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[minted]" has a null value in JSON.');
+        assert(json.containsKey(r'priceWei'), 'Required key "GetCreatorCollectionResponseDataLaunch[priceWei]" is missing from JSON.');
+        assert(json[r'priceWei'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[priceWei]" has a null value in JSON.');
+        assert(json.containsKey(r'publicStart'), 'Required key "GetCreatorCollectionResponseDataLaunch[publicStart]" is missing from JSON.');
+        assert(json[r'publicStart'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[publicStart]" has a null value in JSON.');
+        assert(json.containsKey(r'maxPerWallet'), 'Required key "GetCreatorCollectionResponseDataLaunch[maxPerWallet]" is missing from JSON.');
+        assert(json[r'maxPerWallet'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[maxPerWallet]" has a null value in JSON.');
+        assert(json.containsKey(r'royaltyBps'), 'Required key "GetCreatorCollectionResponseDataLaunch[royaltyBps]" is missing from JSON.');
+        assert(json[r'royaltyBps'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[royaltyBps]" has a null value in JSON.');
+        assert(json.containsKey(r'platformBps'), 'Required key "GetCreatorCollectionResponseDataLaunch[platformBps]" is missing from JSON.');
+        assert(json[r'platformBps'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[platformBps]" has a null value in JSON.');
+        assert(json.containsKey(r'phase'), 'Required key "GetCreatorCollectionResponseDataLaunch[phase]" is missing from JSON.');
+        assert(json[r'phase'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[phase]" has a null value in JSON.');
+        assert(json.containsKey(r'creator'), 'Required key "GetCreatorCollectionResponseDataLaunch[creator]" is missing from JSON.');
+        assert(json[r'creator'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[creator]" has a null value in JSON.');
+        assert(json.containsKey(r'card'), 'Required key "GetCreatorCollectionResponseDataLaunch[card]" is missing from JSON.');
+        assert(json[r'card'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[card]" has a null value in JSON.');
+        assert(json.containsKey(r'allowlist'), 'Required key "GetCreatorCollectionResponseDataLaunch[allowlist]" is missing from JSON.');
+        assert(json[r'allowlist'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[allowlist]" has a null value in JSON.');
+        assert(json.containsKey(r'revealed'), 'Required key "GetCreatorCollectionResponseDataLaunch[revealed]" is missing from JSON.');
+        assert(json[r'revealed'] != null, 'Required key "GetCreatorCollectionResponseDataLaunch[revealed]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetCreatorCollectionResponseDataLaunch(
-        id: mapValueOfType<String>(json, r'id'),
-        chain: GetCreatorCollectionResponseDataLaunchChainEnum.fromJson(json[r'chain']),
+        id: mapValueOfType<String>(json, r'id')!,
+        chain: GetCreatorCollectionResponseDataLaunchChainEnum.fromJson(json[r'chain'])!,
         contract: mapValueOfType<String>(json, r'contract'),
-        status: GetCreatorCollectionResponseDataLaunchStatusEnum.fromJson(json[r'status']),
-        name: mapValueOfType<String>(json, r'name'),
-        symbol: mapValueOfType<String>(json, r'symbol'),
+        status: GetCreatorCollectionResponseDataLaunchStatusEnum.fromJson(json[r'status'])!,
+        name: mapValueOfType<String>(json, r'name')!,
+        symbol: mapValueOfType<String>(json, r'symbol')!,
         description: mapValueOfType<String>(json, r'description'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
-        maxSupply: json[r'maxSupply'] == null
-          ? null
-          : num.parse(json[r'maxSupply'].toString()),
-        minted: json[r'minted'] == null
-          ? null
-          : num.parse(json[r'minted'].toString()),
-        priceWei: mapValueOfType<String>(json, r'priceWei'),
+        maxSupply: num.parse('${json[r'maxSupply']}'),
+        minted: num.parse('${json[r'minted']}'),
+        priceWei: mapValueOfType<String>(json, r'priceWei')!,
         holderStart: mapValueOfType<String>(json, r'holderStart'),
-        publicStart: mapValueOfType<String>(json, r'publicStart'),
+        publicStart: mapValueOfType<String>(json, r'publicStart')!,
         endTime: mapValueOfType<String>(json, r'endTime'),
         holderGate: ContractName.fromJson(json[r'holderGate']),
-        maxPerWallet: json[r'maxPerWallet'] == null
-          ? null
-          : num.parse(json[r'maxPerWallet'].toString()),
-        royaltyBps: json[r'royaltyBps'] == null
-          ? null
-          : num.parse(json[r'royaltyBps'].toString()),
-        platformBps: json[r'platformBps'] == null
-          ? null
-          : num.parse(json[r'platformBps'].toString()),
-        phase: GetCreatorCollectionResponseDataLaunchPhaseEnum.fromJson(json[r'phase']),
-        creator: NameObject2.fromJson(json[r'creator']),
-        card: mapValueOfType<bool>(json, r'card'),
-        allowlist: mapValueOfType<bool>(json, r'allowlist'),
-        revealed: mapValueOfType<bool>(json, r'revealed'),
+        maxPerWallet: num.parse('${json[r'maxPerWallet']}'),
+        royaltyBps: num.parse('${json[r'royaltyBps']}'),
+        platformBps: num.parse('${json[r'platformBps']}'),
+        phase: GetCreatorCollectionResponseDataLaunchPhaseEnum.fromJson(json[r'phase'])!,
+        creator: NameObject.fromJson(json[r'creator'])!,
+        card: mapValueOfType<bool>(json, r'card')!,
+        allowlist: mapValueOfType<bool>(json, r'allowlist')!,
+        revealed: mapValueOfType<bool>(json, r'revealed')!,
         cardSetId: mapValueOfType<String>(json, r'cardSetId'),
-        creationRefs: json[r'creationRefs'] is List
-          ? (json[r'creationRefs'] as List).cast<String>()
-          : null,
-        holderPerks: json[r'holderPerks'] is List ? (json[r'holderPerks'] as List).cast<Object>() : const [],
+        creationRefs: json[r'creationRefs'] is Iterable
+            ? (json[r'creationRefs'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        holderPerks: json[r'holderPerks'] is Iterable
+            ? (json[r'holderPerks'] as Iterable).cast<Object>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<GetCreatorCollectionResponseDataLaunch> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCreatorCollectionResponseDataLaunch.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCreatorCollectionResponseDataLaunch>[];
+  static List<GetCreatorCollectionResponseDataLaunch> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCreatorCollectionResponseDataLaunch>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCreatorCollectionResponseDataLaunch.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetCreatorCollectionResponseDataLaunch> mapFromJson(dynamic json) {
     final map = <String, GetCreatorCollectionResponseDataLaunch>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetCreatorCollectionResponseDataLaunch.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetCreatorCollectionResponseDataLaunch.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetCreatorCollectionResponseDataLaunch-objects as value to a dart map
-  static Map<String, List<GetCreatorCollectionResponseDataLaunch>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetCreatorCollectionResponseDataLaunch>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetCreatorCollectionResponseDataLaunch>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetCreatorCollectionResponseDataLaunch.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetCreatorCollectionResponseDataLaunch.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'chain',
+    'status',
+    'name',
+    'symbol',
+    'maxSupply',
+    'minted',
+    'priceWei',
+    'publicStart',
+    'maxPerWallet',
+    'royaltyBps',
+    'platformBps',
+    'phase',
+    'creator',
+    'card',
+    'allowlist',
+    'revealed',
+  };
 }
 
 
-class GetCreatorCollectionResponseDataLaunchChainEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetCreatorCollectionResponseDataLaunchChainEnum._(this.value);
+enum GetCreatorCollectionResponseDataLaunchChainEnum {
+  ethereum._(r'ethereum'),
+  base_._(r'base'),
+  polygon._(r'polygon'),
+  arbitrum._(r'arbitrum'),
+  optimism._(r'optimism'),
+  solana._(r'solana'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetCreatorCollectionResponseDataLaunchChainEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ethereum = GetCreatorCollectionResponseDataLaunchChainEnum._(r'ethereum');
-  static const base = GetCreatorCollectionResponseDataLaunchChainEnum._(r'base');
-  static const polygon = GetCreatorCollectionResponseDataLaunchChainEnum._(r'polygon');
-  static const arbitrum = GetCreatorCollectionResponseDataLaunchChainEnum._(r'arbitrum');
-  static const optimism = GetCreatorCollectionResponseDataLaunchChainEnum._(r'optimism');
-  static const solana = GetCreatorCollectionResponseDataLaunchChainEnum._(r'solana');
+  /// Returns the instance of [GetCreatorCollectionResponseDataLaunchChainEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetCreatorCollectionResponseDataLaunchChainEnum? fromJson(dynamic value) => GetCreatorCollectionResponseDataLaunchChainEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetCreatorCollectionResponseDataLaunchChainEnum].
-  static const values = <GetCreatorCollectionResponseDataLaunchChainEnum>[
-    ethereum,
-    base,
-    polygon,
-    arbitrum,
-    optimism,
-    solana,
-  ];
-
-  static GetCreatorCollectionResponseDataLaunchChainEnum fromJson(dynamic value) =>
-    GetCreatorCollectionResponseDataLaunchChainEnumTypeTransformer().decode(value);
-
-  static List<GetCreatorCollectionResponseDataLaunchChainEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCreatorCollectionResponseDataLaunchChainEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCreatorCollectionResponseDataLaunchChainEnum>[];
+  /// Returns a [List] containing instances of [GetCreatorCollectionResponseDataLaunchChainEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetCreatorCollectionResponseDataLaunchChainEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCreatorCollectionResponseDataLaunchChainEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCreatorCollectionResponseDataLaunchChainEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetCreatorCollectionResponseDataLaunchChainEnum] to String,
@@ -338,9 +422,10 @@ class GetCreatorCollectionResponseDataLaunchChainEnumTypeTransformer {
 
   const GetCreatorCollectionResponseDataLaunchChainEnumTypeTransformer._();
 
-  String encode(GetCreatorCollectionResponseDataLaunchChainEnum data) => data.value;
+  String encode(GetCreatorCollectionResponseDataLaunchChainEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetCreatorCollectionResponseDataLaunchChainEnum.
+  /// Returns the instance of [GetCreatorCollectionResponseDataLaunchChainEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -348,17 +433,20 @@ class GetCreatorCollectionResponseDataLaunchChainEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetCreatorCollectionResponseDataLaunchChainEnum decode(dynamic data, {bool allowNull}) {
+  GetCreatorCollectionResponseDataLaunchChainEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetCreatorCollectionResponseDataLaunchChainEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ethereum': return GetCreatorCollectionResponseDataLaunchChainEnum.ethereum;
-        case r'base': return GetCreatorCollectionResponseDataLaunchChainEnum.base;
+        case r'base': return GetCreatorCollectionResponseDataLaunchChainEnum.base_;
         case r'polygon': return GetCreatorCollectionResponseDataLaunchChainEnum.polygon;
         case r'arbitrum': return GetCreatorCollectionResponseDataLaunchChainEnum.arbitrum;
         case r'optimism': return GetCreatorCollectionResponseDataLaunchChainEnum.optimism;
         case r'solana': return GetCreatorCollectionResponseDataLaunchChainEnum.solana;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -366,44 +454,49 @@ class GetCreatorCollectionResponseDataLaunchChainEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetCreatorCollectionResponseDataLaunchChainEnumTypeTransformer] instance.
-  static GetCreatorCollectionResponseDataLaunchChainEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetCreatorCollectionResponseDataLaunchChainEnumTypeTransformer? _instance;
 }
 
 
 
-class GetCreatorCollectionResponseDataLaunchStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetCreatorCollectionResponseDataLaunchStatusEnum._(this.value);
+enum GetCreatorCollectionResponseDataLaunchStatusEnum {
+  draft._(r'draft'),
+  live._(r'live'),
+  failed._(r'failed'),
+  deploying._(r'deploying'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetCreatorCollectionResponseDataLaunchStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const draft = GetCreatorCollectionResponseDataLaunchStatusEnum._(r'draft');
-  static const live = GetCreatorCollectionResponseDataLaunchStatusEnum._(r'live');
-  static const failed = GetCreatorCollectionResponseDataLaunchStatusEnum._(r'failed');
-  static const deploying = GetCreatorCollectionResponseDataLaunchStatusEnum._(r'deploying');
+  /// Returns the instance of [GetCreatorCollectionResponseDataLaunchStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetCreatorCollectionResponseDataLaunchStatusEnum? fromJson(dynamic value) => GetCreatorCollectionResponseDataLaunchStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetCreatorCollectionResponseDataLaunchStatusEnum].
-  static const values = <GetCreatorCollectionResponseDataLaunchStatusEnum>[
-    draft,
-    live,
-    failed,
-    deploying,
-  ];
-
-  static GetCreatorCollectionResponseDataLaunchStatusEnum fromJson(dynamic value) =>
-    GetCreatorCollectionResponseDataLaunchStatusEnumTypeTransformer().decode(value);
-
-  static List<GetCreatorCollectionResponseDataLaunchStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCreatorCollectionResponseDataLaunchStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCreatorCollectionResponseDataLaunchStatusEnum>[];
+  /// Returns a [List] containing instances of [GetCreatorCollectionResponseDataLaunchStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetCreatorCollectionResponseDataLaunchStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCreatorCollectionResponseDataLaunchStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCreatorCollectionResponseDataLaunchStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetCreatorCollectionResponseDataLaunchStatusEnum] to String,
@@ -413,9 +506,10 @@ class GetCreatorCollectionResponseDataLaunchStatusEnumTypeTransformer {
 
   const GetCreatorCollectionResponseDataLaunchStatusEnumTypeTransformer._();
 
-  String encode(GetCreatorCollectionResponseDataLaunchStatusEnum data) => data.value;
+  String encode(GetCreatorCollectionResponseDataLaunchStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetCreatorCollectionResponseDataLaunchStatusEnum.
+  /// Returns the instance of [GetCreatorCollectionResponseDataLaunchStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -423,15 +517,18 @@ class GetCreatorCollectionResponseDataLaunchStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetCreatorCollectionResponseDataLaunchStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetCreatorCollectionResponseDataLaunchStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetCreatorCollectionResponseDataLaunchStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'draft': return GetCreatorCollectionResponseDataLaunchStatusEnum.draft;
         case r'live': return GetCreatorCollectionResponseDataLaunchStatusEnum.live;
         case r'failed': return GetCreatorCollectionResponseDataLaunchStatusEnum.failed;
         case r'deploying': return GetCreatorCollectionResponseDataLaunchStatusEnum.deploying;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -439,46 +536,50 @@ class GetCreatorCollectionResponseDataLaunchStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetCreatorCollectionResponseDataLaunchStatusEnumTypeTransformer] instance.
-  static GetCreatorCollectionResponseDataLaunchStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetCreatorCollectionResponseDataLaunchStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class GetCreatorCollectionResponseDataLaunchPhaseEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetCreatorCollectionResponseDataLaunchPhaseEnum._(this.value);
+enum GetCreatorCollectionResponseDataLaunchPhaseEnum {
+  upcoming._(r'upcoming'),
+  public._(r'public'),
+  ended._(r'ended'),
+  holder._(r'holder'),
+  soldOut._(r'sold_out'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetCreatorCollectionResponseDataLaunchPhaseEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const upcoming = GetCreatorCollectionResponseDataLaunchPhaseEnum._(r'upcoming');
-  static const public = GetCreatorCollectionResponseDataLaunchPhaseEnum._(r'public');
-  static const ended = GetCreatorCollectionResponseDataLaunchPhaseEnum._(r'ended');
-  static const holder = GetCreatorCollectionResponseDataLaunchPhaseEnum._(r'holder');
-  static const soldOut = GetCreatorCollectionResponseDataLaunchPhaseEnum._(r'sold_out');
+  /// Returns the instance of [GetCreatorCollectionResponseDataLaunchPhaseEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetCreatorCollectionResponseDataLaunchPhaseEnum? fromJson(dynamic value) => GetCreatorCollectionResponseDataLaunchPhaseEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetCreatorCollectionResponseDataLaunchPhaseEnum].
-  static const values = <GetCreatorCollectionResponseDataLaunchPhaseEnum>[
-    upcoming,
-    public,
-    ended,
-    holder,
-    soldOut,
-  ];
-
-  static GetCreatorCollectionResponseDataLaunchPhaseEnum fromJson(dynamic value) =>
-    GetCreatorCollectionResponseDataLaunchPhaseEnumTypeTransformer().decode(value);
-
-  static List<GetCreatorCollectionResponseDataLaunchPhaseEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCreatorCollectionResponseDataLaunchPhaseEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCreatorCollectionResponseDataLaunchPhaseEnum>[];
+  /// Returns a [List] containing instances of [GetCreatorCollectionResponseDataLaunchPhaseEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetCreatorCollectionResponseDataLaunchPhaseEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCreatorCollectionResponseDataLaunchPhaseEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCreatorCollectionResponseDataLaunchPhaseEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetCreatorCollectionResponseDataLaunchPhaseEnum] to String,
@@ -488,9 +589,10 @@ class GetCreatorCollectionResponseDataLaunchPhaseEnumTypeTransformer {
 
   const GetCreatorCollectionResponseDataLaunchPhaseEnumTypeTransformer._();
 
-  String encode(GetCreatorCollectionResponseDataLaunchPhaseEnum data) => data.value;
+  String encode(GetCreatorCollectionResponseDataLaunchPhaseEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetCreatorCollectionResponseDataLaunchPhaseEnum.
+  /// Returns the instance of [GetCreatorCollectionResponseDataLaunchPhaseEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -498,16 +600,19 @@ class GetCreatorCollectionResponseDataLaunchPhaseEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetCreatorCollectionResponseDataLaunchPhaseEnum decode(dynamic data, {bool allowNull}) {
+  GetCreatorCollectionResponseDataLaunchPhaseEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetCreatorCollectionResponseDataLaunchPhaseEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'upcoming': return GetCreatorCollectionResponseDataLaunchPhaseEnum.upcoming;
         case r'public': return GetCreatorCollectionResponseDataLaunchPhaseEnum.public;
         case r'ended': return GetCreatorCollectionResponseDataLaunchPhaseEnum.ended;
         case r'holder': return GetCreatorCollectionResponseDataLaunchPhaseEnum.holder;
         case r'sold_out': return GetCreatorCollectionResponseDataLaunchPhaseEnum.soldOut;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -515,8 +620,8 @@ class GetCreatorCollectionResponseDataLaunchPhaseEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetCreatorCollectionResponseDataLaunchPhaseEnumTypeTransformer] instance.
-  static GetCreatorCollectionResponseDataLaunchPhaseEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetCreatorCollectionResponseDataLaunchPhaseEnumTypeTransformer? _instance;
 }
 
 

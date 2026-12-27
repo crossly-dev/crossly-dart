@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetProductFeedPreviewResponse {
   /// Returns a new [GetProductFeedPreviewResponse] instance.
   GetProductFeedPreviewResponse({
-    @required this.format,
+    required this.format,
     this.columns = const [],
     this.rows = const [],
-    @required this.raw,
+    required this.raw,
     this.nextCursor,
   });
 
@@ -29,36 +29,38 @@ class GetProductFeedPreviewResponse {
   /// The included rows exactly as the channel receives them, in `format`.
   String raw;
 
-  String nextCursor;
+  String? nextCursor;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetProductFeedPreviewResponse &&
-     other.format == format &&
-     other.columns == columns &&
-     other.rows == rows &&
-     other.raw == raw &&
-     other.nextCursor == nextCursor;
+    other.format == format &&
+    _deepEquality.equals(other.columns, columns) &&
+    _deepEquality.equals(other.rows, rows) &&
+    other.raw == raw &&
+    other.nextCursor == nextCursor;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (format == null ? 0 : format.hashCode) +
-    (columns == null ? 0 : columns.hashCode) +
-    (rows == null ? 0 : rows.hashCode) +
-    (raw == null ? 0 : raw.hashCode) +
-    (nextCursor == null ? 0 : nextCursor.hashCode);
+    // ignore: unnecessary_parenthesis
+    (format.hashCode) +
+    (columns.hashCode) +
+    (rows.hashCode) +
+    (raw.hashCode) +
+    (nextCursor == null ? 0 : nextCursor!.hashCode);
 
   @override
   String toString() => 'GetProductFeedPreviewResponse[format=$format, columns=$columns, rows=$rows, raw=$raw, nextCursor=$nextCursor]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'format'] = format;
-      json[r'columns'] = columns;
-      json[r'rows'] = rows;
-      json[r'raw'] = raw;
-    if (nextCursor != null) {
-      json[r'nextCursor'] = nextCursor;
+      json[r'format'] = this.format;
+      json[r'columns'] = this.columns;
+      json[r'rows'] = this.rows;
+      json[r'raw'] = this.raw;
+    if (this.nextCursor != null) {
+      json[r'nextCursor'] = this.nextCursor;
+    } else {
+      json[r'nextCursor'] = null;
     }
     return json;
   }
@@ -66,90 +68,126 @@ class GetProductFeedPreviewResponse {
   /// Returns a new [GetProductFeedPreviewResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetProductFeedPreviewResponse fromJson(dynamic value) {
+  static GetProductFeedPreviewResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'format'), 'Required key "GetProductFeedPreviewResponse[format]" is missing from JSON.');
+        assert(json[r'format'] != null, 'Required key "GetProductFeedPreviewResponse[format]" has a null value in JSON.');
+        assert(json.containsKey(r'columns'), 'Required key "GetProductFeedPreviewResponse[columns]" is missing from JSON.');
+        assert(json[r'columns'] != null, 'Required key "GetProductFeedPreviewResponse[columns]" has a null value in JSON.');
+        assert(json.containsKey(r'rows'), 'Required key "GetProductFeedPreviewResponse[rows]" is missing from JSON.');
+        assert(json[r'rows'] != null, 'Required key "GetProductFeedPreviewResponse[rows]" has a null value in JSON.');
+        assert(json.containsKey(r'raw'), 'Required key "GetProductFeedPreviewResponse[raw]" is missing from JSON.');
+        assert(json[r'raw'] != null, 'Required key "GetProductFeedPreviewResponse[raw]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetProductFeedPreviewResponse(
-        format: GetProductFeedPreviewResponseFormatEnum.fromJson(json[r'format']),
-        columns: json[r'columns'] is List
-          ? (json[r'columns'] as List).cast<String>()
-          : null,
+        format: GetProductFeedPreviewResponseFormatEnum.fromJson(json[r'format'])!,
+        columns: json[r'columns'] is Iterable
+            ? (json[r'columns'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         rows: GetProductFeedPreviewResponseRows.listFromJson(json[r'rows']),
-        raw: mapValueOfType<String>(json, r'raw'),
+        raw: mapValueOfType<String>(json, r'raw')!,
         nextCursor: mapValueOfType<String>(json, r'nextCursor'),
       );
     }
     return null;
   }
 
-  static List<GetProductFeedPreviewResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetProductFeedPreviewResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetProductFeedPreviewResponse>[];
+  static List<GetProductFeedPreviewResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetProductFeedPreviewResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetProductFeedPreviewResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetProductFeedPreviewResponse> mapFromJson(dynamic json) {
     final map = <String, GetProductFeedPreviewResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetProductFeedPreviewResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetProductFeedPreviewResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetProductFeedPreviewResponse-objects as value to a dart map
-  static Map<String, List<GetProductFeedPreviewResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetProductFeedPreviewResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetProductFeedPreviewResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetProductFeedPreviewResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetProductFeedPreviewResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'format',
+    'columns',
+    'rows',
+    'raw',
+  };
 }
 
 
-class GetProductFeedPreviewResponseFormatEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetProductFeedPreviewResponseFormatEnum._(this.value);
+enum GetProductFeedPreviewResponseFormatEnum {
+  json._(r'json'),
+  csv._(r'csv'),
+  xml._(r'xml'),
+  tsv._(r'tsv'),
+  atom._(r'atom'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetProductFeedPreviewResponseFormatEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const json = GetProductFeedPreviewResponseFormatEnum._(r'json');
-  static const csv = GetProductFeedPreviewResponseFormatEnum._(r'csv');
-  static const xml = GetProductFeedPreviewResponseFormatEnum._(r'xml');
-  static const tsv = GetProductFeedPreviewResponseFormatEnum._(r'tsv');
-  static const atom = GetProductFeedPreviewResponseFormatEnum._(r'atom');
+  /// Returns the instance of [GetProductFeedPreviewResponseFormatEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetProductFeedPreviewResponseFormatEnum? fromJson(dynamic value) => GetProductFeedPreviewResponseFormatEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetProductFeedPreviewResponseFormatEnum].
-  static const values = <GetProductFeedPreviewResponseFormatEnum>[
-    json,
-    csv,
-    xml,
-    tsv,
-    atom,
-  ];
-
-  static GetProductFeedPreviewResponseFormatEnum fromJson(dynamic value) =>
-    GetProductFeedPreviewResponseFormatEnumTypeTransformer().decode(value);
-
-  static List<GetProductFeedPreviewResponseFormatEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetProductFeedPreviewResponseFormatEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetProductFeedPreviewResponseFormatEnum>[];
+  /// Returns a [List] containing instances of [GetProductFeedPreviewResponseFormatEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetProductFeedPreviewResponseFormatEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetProductFeedPreviewResponseFormatEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetProductFeedPreviewResponseFormatEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetProductFeedPreviewResponseFormatEnum] to String,
@@ -159,9 +197,10 @@ class GetProductFeedPreviewResponseFormatEnumTypeTransformer {
 
   const GetProductFeedPreviewResponseFormatEnumTypeTransformer._();
 
-  String encode(GetProductFeedPreviewResponseFormatEnum data) => data.value;
+  String encode(GetProductFeedPreviewResponseFormatEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetProductFeedPreviewResponseFormatEnum.
+  /// Returns the instance of [GetProductFeedPreviewResponseFormatEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -169,16 +208,19 @@ class GetProductFeedPreviewResponseFormatEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetProductFeedPreviewResponseFormatEnum decode(dynamic data, {bool allowNull}) {
+  GetProductFeedPreviewResponseFormatEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetProductFeedPreviewResponseFormatEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'json': return GetProductFeedPreviewResponseFormatEnum.json;
         case r'csv': return GetProductFeedPreviewResponseFormatEnum.csv;
         case r'xml': return GetProductFeedPreviewResponseFormatEnum.xml;
         case r'tsv': return GetProductFeedPreviewResponseFormatEnum.tsv;
         case r'atom': return GetProductFeedPreviewResponseFormatEnum.atom;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -186,8 +228,8 @@ class GetProductFeedPreviewResponseFormatEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetProductFeedPreviewResponseFormatEnumTypeTransformer] instance.
-  static GetProductFeedPreviewResponseFormatEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetProductFeedPreviewResponseFormatEnumTypeTransformer? _instance;
 }
 
 

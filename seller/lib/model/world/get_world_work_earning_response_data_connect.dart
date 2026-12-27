@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetWorldWorkEarningResponseDataConnect {
   /// Returns a new [GetWorldWorkEarningResponseDataConnect] instance.
   GetWorldWorkEarningResponseDataConnect({
-    @required this.status,
-    @required this.needsOnboarding,
+    required this.status,
+    required this.needsOnboarding,
   });
 
   String status;
@@ -23,69 +23,95 @@ class GetWorldWorkEarningResponseDataConnect {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldWorkEarningResponseDataConnect &&
-     other.status == status &&
-     other.needsOnboarding == needsOnboarding;
+    other.status == status &&
+    other.needsOnboarding == needsOnboarding;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (status == null ? 0 : status.hashCode) +
-    (needsOnboarding == null ? 0 : needsOnboarding.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status.hashCode) +
+    (needsOnboarding.hashCode);
 
   @override
   String toString() => 'GetWorldWorkEarningResponseDataConnect[status=$status, needsOnboarding=$needsOnboarding]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'status'] = status;
-      json[r'needsOnboarding'] = needsOnboarding;
+      json[r'status'] = this.status;
+      json[r'needsOnboarding'] = this.needsOnboarding;
     return json;
   }
 
   /// Returns a new [GetWorldWorkEarningResponseDataConnect] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldWorkEarningResponseDataConnect fromJson(dynamic value) {
+  static GetWorldWorkEarningResponseDataConnect? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "GetWorldWorkEarningResponseDataConnect[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetWorldWorkEarningResponseDataConnect[status]" has a null value in JSON.');
+        assert(json.containsKey(r'needsOnboarding'), 'Required key "GetWorldWorkEarningResponseDataConnect[needsOnboarding]" is missing from JSON.');
+        assert(json[r'needsOnboarding'] != null, 'Required key "GetWorldWorkEarningResponseDataConnect[needsOnboarding]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldWorkEarningResponseDataConnect(
-        status: mapValueOfType<String>(json, r'status'),
-        needsOnboarding: mapValueOfType<bool>(json, r'needsOnboarding'),
+        status: mapValueOfType<String>(json, r'status')!,
+        needsOnboarding: mapValueOfType<bool>(json, r'needsOnboarding')!,
       );
     }
     return null;
   }
 
-  static List<GetWorldWorkEarningResponseDataConnect> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldWorkEarningResponseDataConnect.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldWorkEarningResponseDataConnect>[];
+  static List<GetWorldWorkEarningResponseDataConnect> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldWorkEarningResponseDataConnect>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldWorkEarningResponseDataConnect.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldWorkEarningResponseDataConnect> mapFromJson(dynamic json) {
     final map = <String, GetWorldWorkEarningResponseDataConnect>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldWorkEarningResponseDataConnect.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldWorkEarningResponseDataConnect.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldWorkEarningResponseDataConnect-objects as value to a dart map
-  static Map<String, List<GetWorldWorkEarningResponseDataConnect>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldWorkEarningResponseDataConnect>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldWorkEarningResponseDataConnect>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldWorkEarningResponseDataConnect.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldWorkEarningResponseDataConnect.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'needsOnboarding',
+  };
 }
 

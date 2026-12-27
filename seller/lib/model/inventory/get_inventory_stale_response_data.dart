@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,11 +14,11 @@ class GetInventoryStaleResponseData {
   /// Returns a new [GetInventoryStaleResponseData] instance.
   GetInventoryStaleResponseData({
     this.items = const [],
-    @required this.total,
-    @required this.page,
-    @required this.pageSize,
-    @required this.costTiedUpCents,
-    @required this.costUnknownCount,
+    required this.total,
+    required this.page,
+    required this.pageSize,
+    required this.costTiedUpCents,
+    required this.costUnknownCount,
   });
 
   List<GetInventoryStaleResponseDataItems> items;
@@ -37,95 +37,123 @@ class GetInventoryStaleResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetInventoryStaleResponseData &&
-     other.items == items &&
-     other.total == total &&
-     other.page == page &&
-     other.pageSize == pageSize &&
-     other.costTiedUpCents == costTiedUpCents &&
-     other.costUnknownCount == costUnknownCount;
+    _deepEquality.equals(other.items, items) &&
+    other.total == total &&
+    other.page == page &&
+    other.pageSize == pageSize &&
+    other.costTiedUpCents == costTiedUpCents &&
+    other.costUnknownCount == costUnknownCount;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (items == null ? 0 : items.hashCode) +
-    (total == null ? 0 : total.hashCode) +
-    (page == null ? 0 : page.hashCode) +
-    (pageSize == null ? 0 : pageSize.hashCode) +
-    (costTiedUpCents == null ? 0 : costTiedUpCents.hashCode) +
-    (costUnknownCount == null ? 0 : costUnknownCount.hashCode);
+    // ignore: unnecessary_parenthesis
+    (items.hashCode) +
+    (total.hashCode) +
+    (page.hashCode) +
+    (pageSize.hashCode) +
+    (costTiedUpCents.hashCode) +
+    (costUnknownCount.hashCode);
 
   @override
   String toString() => 'GetInventoryStaleResponseData[items=$items, total=$total, page=$page, pageSize=$pageSize, costTiedUpCents=$costTiedUpCents, costUnknownCount=$costUnknownCount]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'items'] = items;
-      json[r'total'] = total;
-      json[r'page'] = page;
-      json[r'pageSize'] = pageSize;
-      json[r'costTiedUpCents'] = costTiedUpCents;
-      json[r'costUnknownCount'] = costUnknownCount;
+      json[r'items'] = this.items;
+      json[r'total'] = this.total;
+      json[r'page'] = this.page;
+      json[r'pageSize'] = this.pageSize;
+      json[r'costTiedUpCents'] = this.costTiedUpCents;
+      json[r'costUnknownCount'] = this.costUnknownCount;
     return json;
   }
 
   /// Returns a new [GetInventoryStaleResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetInventoryStaleResponseData fromJson(dynamic value) {
+  static GetInventoryStaleResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'items'), 'Required key "GetInventoryStaleResponseData[items]" is missing from JSON.');
+        assert(json[r'items'] != null, 'Required key "GetInventoryStaleResponseData[items]" has a null value in JSON.');
+        assert(json.containsKey(r'total'), 'Required key "GetInventoryStaleResponseData[total]" is missing from JSON.');
+        assert(json[r'total'] != null, 'Required key "GetInventoryStaleResponseData[total]" has a null value in JSON.');
+        assert(json.containsKey(r'page'), 'Required key "GetInventoryStaleResponseData[page]" is missing from JSON.');
+        assert(json[r'page'] != null, 'Required key "GetInventoryStaleResponseData[page]" has a null value in JSON.');
+        assert(json.containsKey(r'pageSize'), 'Required key "GetInventoryStaleResponseData[pageSize]" is missing from JSON.');
+        assert(json[r'pageSize'] != null, 'Required key "GetInventoryStaleResponseData[pageSize]" has a null value in JSON.');
+        assert(json.containsKey(r'costTiedUpCents'), 'Required key "GetInventoryStaleResponseData[costTiedUpCents]" is missing from JSON.');
+        assert(json[r'costTiedUpCents'] != null, 'Required key "GetInventoryStaleResponseData[costTiedUpCents]" has a null value in JSON.');
+        assert(json.containsKey(r'costUnknownCount'), 'Required key "GetInventoryStaleResponseData[costUnknownCount]" is missing from JSON.');
+        assert(json[r'costUnknownCount'] != null, 'Required key "GetInventoryStaleResponseData[costUnknownCount]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetInventoryStaleResponseData(
         items: GetInventoryStaleResponseDataItems.listFromJson(json[r'items']),
-        total: json[r'total'] == null
-          ? null
-          : num.parse(json[r'total'].toString()),
-        page: json[r'page'] == null
-          ? null
-          : num.parse(json[r'page'].toString()),
-        pageSize: json[r'pageSize'] == null
-          ? null
-          : num.parse(json[r'pageSize'].toString()),
-        costTiedUpCents: json[r'costTiedUpCents'] == null
-          ? null
-          : num.parse(json[r'costTiedUpCents'].toString()),
-        costUnknownCount: json[r'costUnknownCount'] == null
-          ? null
-          : num.parse(json[r'costUnknownCount'].toString()),
+        total: num.parse('${json[r'total']}'),
+        page: num.parse('${json[r'page']}'),
+        pageSize: num.parse('${json[r'pageSize']}'),
+        costTiedUpCents: num.parse('${json[r'costTiedUpCents']}'),
+        costUnknownCount: num.parse('${json[r'costUnknownCount']}'),
       );
     }
     return null;
   }
 
-  static List<GetInventoryStaleResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetInventoryStaleResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetInventoryStaleResponseData>[];
+  static List<GetInventoryStaleResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetInventoryStaleResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetInventoryStaleResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetInventoryStaleResponseData> mapFromJson(dynamic json) {
     final map = <String, GetInventoryStaleResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetInventoryStaleResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetInventoryStaleResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetInventoryStaleResponseData-objects as value to a dart map
-  static Map<String, List<GetInventoryStaleResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetInventoryStaleResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetInventoryStaleResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetInventoryStaleResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetInventoryStaleResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'items',
+    'total',
+    'page',
+    'pageSize',
+    'costTiedUpCents',
+    'costUnknownCount',
+  };
 }
 

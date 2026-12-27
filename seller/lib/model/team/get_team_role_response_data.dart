@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,15 +14,15 @@ class GetTeamRoleResponseData {
   /// Returns a new [GetTeamRoleResponseData] instance.
   GetTeamRoleResponseData({
     this.following = const [],
-    @required this.canEdit,
-    @required this.id,
-    @required this.name,
+    required this.canEdit,
+    required this.id,
+    required this.name,
     this.description,
     this.permissions = const [],
-    @required this.followers,
-    @required this.summary,
-    @required this.createdAt,
-    @required this.updatedAt,
+    required this.followers,
+    required this.summary,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
   /// The grants following it that the caller may see (every one for the owner).
@@ -34,7 +34,7 @@ class GetTeamRoleResponseData {
 
   String name;
 
-  String description;
+  String? description;
 
   List<String> permissions;
 
@@ -49,107 +49,154 @@ class GetTeamRoleResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetTeamRoleResponseData &&
-     other.following == following &&
-     other.canEdit == canEdit &&
-     other.id == id &&
-     other.name == name &&
-     other.description == description &&
-     other.permissions == permissions &&
-     other.followers == followers &&
-     other.summary == summary &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt;
+    _deepEquality.equals(other.following, following) &&
+    other.canEdit == canEdit &&
+    other.id == id &&
+    other.name == name &&
+    other.description == description &&
+    _deepEquality.equals(other.permissions, permissions) &&
+    other.followers == followers &&
+    other.summary == summary &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (following == null ? 0 : following.hashCode) +
-    (canEdit == null ? 0 : canEdit.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (permissions == null ? 0 : permissions.hashCode) +
-    (followers == null ? 0 : followers.hashCode) +
-    (summary == null ? 0 : summary.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (following.hashCode) +
+    (canEdit.hashCode) +
+    (id.hashCode) +
+    (name.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (permissions.hashCode) +
+    (followers.hashCode) +
+    (summary.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode);
 
   @override
   String toString() => 'GetTeamRoleResponseData[following=$following, canEdit=$canEdit, id=$id, name=$name, description=$description, permissions=$permissions, followers=$followers, summary=$summary, createdAt=$createdAt, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'following'] = following;
-      json[r'canEdit'] = canEdit;
-      json[r'id'] = id;
-      json[r'name'] = name;
-    if (description != null) {
-      json[r'description'] = description;
+      json[r'following'] = this.following;
+      json[r'canEdit'] = this.canEdit;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-      json[r'permissions'] = permissions;
-      json[r'followers'] = followers;
-      json[r'summary'] = summary;
-      json[r'createdAt'] = createdAt;
-      json[r'updatedAt'] = updatedAt;
+      json[r'permissions'] = this.permissions;
+      json[r'followers'] = this.followers;
+      json[r'summary'] = this.summary;
+      json[r'createdAt'] = this.createdAt;
+      json[r'updatedAt'] = this.updatedAt;
     return json;
   }
 
   /// Returns a new [GetTeamRoleResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetTeamRoleResponseData fromJson(dynamic value) {
+  static GetTeamRoleResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'following'), 'Required key "GetTeamRoleResponseData[following]" is missing from JSON.');
+        assert(json[r'following'] != null, 'Required key "GetTeamRoleResponseData[following]" has a null value in JSON.');
+        assert(json.containsKey(r'canEdit'), 'Required key "GetTeamRoleResponseData[canEdit]" is missing from JSON.');
+        assert(json[r'canEdit'] != null, 'Required key "GetTeamRoleResponseData[canEdit]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "GetTeamRoleResponseData[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetTeamRoleResponseData[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetTeamRoleResponseData[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetTeamRoleResponseData[name]" has a null value in JSON.');
+        assert(json.containsKey(r'permissions'), 'Required key "GetTeamRoleResponseData[permissions]" is missing from JSON.');
+        assert(json[r'permissions'] != null, 'Required key "GetTeamRoleResponseData[permissions]" has a null value in JSON.');
+        assert(json.containsKey(r'followers'), 'Required key "GetTeamRoleResponseData[followers]" is missing from JSON.');
+        assert(json[r'followers'] != null, 'Required key "GetTeamRoleResponseData[followers]" has a null value in JSON.');
+        assert(json.containsKey(r'summary'), 'Required key "GetTeamRoleResponseData[summary]" is missing from JSON.');
+        assert(json[r'summary'] != null, 'Required key "GetTeamRoleResponseData[summary]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "GetTeamRoleResponseData[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "GetTeamRoleResponseData[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "GetTeamRoleResponseData[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "GetTeamRoleResponseData[updatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetTeamRoleResponseData(
         following: CreateTeamRoleResponseDataFollowing.listFromJson(json[r'following']),
-        canEdit: mapValueOfType<bool>(json, r'canEdit'),
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
+        canEdit: mapValueOfType<bool>(json, r'canEdit')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
         description: mapValueOfType<String>(json, r'description'),
-        permissions: json[r'permissions'] is List
-          ? (json[r'permissions'] as List).cast<String>()
-          : null,
-        followers: json[r'followers'] == null
-          ? null
-          : num.parse(json[r'followers'].toString()),
-        summary: mapValueOfType<String>(json, r'summary'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        permissions: json[r'permissions'] is Iterable
+            ? (json[r'permissions'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        followers: num.parse('${json[r'followers']}'),
+        summary: mapValueOfType<String>(json, r'summary')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
       );
     }
     return null;
   }
 
-  static List<GetTeamRoleResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetTeamRoleResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetTeamRoleResponseData>[];
+  static List<GetTeamRoleResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetTeamRoleResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetTeamRoleResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetTeamRoleResponseData> mapFromJson(dynamic json) {
     final map = <String, GetTeamRoleResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetTeamRoleResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetTeamRoleResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetTeamRoleResponseData-objects as value to a dart map
-  static Map<String, List<GetTeamRoleResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetTeamRoleResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetTeamRoleResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetTeamRoleResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetTeamRoleResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'following',
+    'canEdit',
+    'id',
+    'name',
+    'permissions',
+    'followers',
+    'summary',
+    'createdAt',
+    'updatedAt',
+  };
 }
 

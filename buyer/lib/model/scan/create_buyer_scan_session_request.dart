@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,31 +17,41 @@ class CreateBuyerScanSessionRequest {
     this.label,
   });
 
-  CreateBuyerScanSessionRequestDeviceEnum device;
+  CreateBuyerScanSessionRequestDeviceEnum? device;
 
-  String label;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? label;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerScanSessionRequest &&
-     other.device == device &&
-     other.label == label;
+    other.device == device &&
+    other.label == label;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (device == null ? 0 : device.hashCode) +
-    (label == null ? 0 : label.hashCode);
+    // ignore: unnecessary_parenthesis
+    (device == null ? 0 : device!.hashCode) +
+    (label == null ? 0 : label!.hashCode);
 
   @override
   String toString() => 'CreateBuyerScanSessionRequest[device=$device, label=$label]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (device != null) {
-      json[r'device'] = device;
+    if (this.device != null) {
+      json[r'device'] = this.device;
+    } else {
+      json[r'device'] = null;
     }
-    if (label != null) {
-      json[r'label'] = label;
+    if (this.label != null) {
+      json[r'label'] = this.label;
+    } else {
+      json[r'label'] = null;
     }
     return json;
   }
@@ -49,9 +59,17 @@ class CreateBuyerScanSessionRequest {
   /// Returns a new [CreateBuyerScanSessionRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerScanSessionRequest fromJson(dynamic value) {
+  static CreateBuyerScanSessionRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateBuyerScanSessionRequest(
         device: CreateBuyerScanSessionRequestDeviceEnum.fromJson(json[r'device']),
         label: mapValueOfType<String>(json, r'label'),
@@ -60,68 +78,87 @@ class CreateBuyerScanSessionRequest {
     return null;
   }
 
-  static List<CreateBuyerScanSessionRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerScanSessionRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerScanSessionRequest>[];
+  static List<CreateBuyerScanSessionRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerScanSessionRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerScanSessionRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerScanSessionRequest> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerScanSessionRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerScanSessionRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerScanSessionRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerScanSessionRequest-objects as value to a dart map
-  static Map<String, List<CreateBuyerScanSessionRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerScanSessionRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerScanSessionRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerScanSessionRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerScanSessionRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class CreateBuyerScanSessionRequestDeviceEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateBuyerScanSessionRequestDeviceEnum._(this.value);
+enum CreateBuyerScanSessionRequestDeviceEnum {
+  phone._(r'phone'),
+  glasses._(r'glasses'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateBuyerScanSessionRequestDeviceEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const phone = CreateBuyerScanSessionRequestDeviceEnum._(r'phone');
-  static const glasses = CreateBuyerScanSessionRequestDeviceEnum._(r'glasses');
+  /// Returns the instance of [CreateBuyerScanSessionRequestDeviceEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateBuyerScanSessionRequestDeviceEnum? fromJson(dynamic value) => CreateBuyerScanSessionRequestDeviceEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateBuyerScanSessionRequestDeviceEnum].
-  static const values = <CreateBuyerScanSessionRequestDeviceEnum>[
-    phone,
-    glasses,
-  ];
-
-  static CreateBuyerScanSessionRequestDeviceEnum fromJson(dynamic value) =>
-    CreateBuyerScanSessionRequestDeviceEnumTypeTransformer().decode(value);
-
-  static List<CreateBuyerScanSessionRequestDeviceEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerScanSessionRequestDeviceEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerScanSessionRequestDeviceEnum>[];
+  /// Returns a [List] containing instances of [CreateBuyerScanSessionRequestDeviceEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateBuyerScanSessionRequestDeviceEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerScanSessionRequestDeviceEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerScanSessionRequestDeviceEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateBuyerScanSessionRequestDeviceEnum] to String,
@@ -131,9 +168,10 @@ class CreateBuyerScanSessionRequestDeviceEnumTypeTransformer {
 
   const CreateBuyerScanSessionRequestDeviceEnumTypeTransformer._();
 
-  String encode(CreateBuyerScanSessionRequestDeviceEnum data) => data.value;
+  String encode(CreateBuyerScanSessionRequestDeviceEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateBuyerScanSessionRequestDeviceEnum.
+  /// Returns the instance of [CreateBuyerScanSessionRequestDeviceEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -141,13 +179,16 @@ class CreateBuyerScanSessionRequestDeviceEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateBuyerScanSessionRequestDeviceEnum decode(dynamic data, {bool allowNull}) {
+  CreateBuyerScanSessionRequestDeviceEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateBuyerScanSessionRequestDeviceEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'phone': return CreateBuyerScanSessionRequestDeviceEnum.phone;
         case r'glasses': return CreateBuyerScanSessionRequestDeviceEnum.glasses;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -155,8 +196,8 @@ class CreateBuyerScanSessionRequestDeviceEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateBuyerScanSessionRequestDeviceEnumTypeTransformer] instance.
-  static CreateBuyerScanSessionRequestDeviceEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateBuyerScanSessionRequestDeviceEnumTypeTransformer? _instance;
 }
 
 

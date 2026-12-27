@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -30,7 +30,13 @@ class CreateProductSetRequestFilters {
     this.maxAgeDays,
   });
 
-  String search;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? search;
 
   List<CreateProductSetRequestFiltersStatusesItem> statuses;
 
@@ -40,112 +46,154 @@ class CreateProductSetRequestFilters {
 
   List<String> tags;
 
-  CreateProductSetRequestFiltersTagsMatchEnum tagsMatch;
+  CreateProductSetRequestFiltersTagsMatchEnum? tagsMatch;
 
-  num minPrice;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? minPrice;
 
-  num maxPrice;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? maxPrice;
 
   List<String> listedOn;
 
   List<String> notListedOn;
 
-  CreateProductSetRequestFiltersStockEnum stock;
+  CreateProductSetRequestFiltersStockEnum? stock;
 
-  num minQuantity;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? minQuantity;
 
-  num maxQuantity;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? maxQuantity;
 
-  num minAgeDays;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? minAgeDays;
 
-  num maxAgeDays;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? maxAgeDays;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateProductSetRequestFilters &&
-     other.search == search &&
-     other.statuses == statuses &&
-     other.categories == categories &&
-     other.brands == brands &&
-     other.tags == tags &&
-     other.tagsMatch == tagsMatch &&
-     other.minPrice == minPrice &&
-     other.maxPrice == maxPrice &&
-     other.listedOn == listedOn &&
-     other.notListedOn == notListedOn &&
-     other.stock == stock &&
-     other.minQuantity == minQuantity &&
-     other.maxQuantity == maxQuantity &&
-     other.minAgeDays == minAgeDays &&
-     other.maxAgeDays == maxAgeDays;
+    other.search == search &&
+    _deepEquality.equals(other.statuses, statuses) &&
+    _deepEquality.equals(other.categories, categories) &&
+    _deepEquality.equals(other.brands, brands) &&
+    _deepEquality.equals(other.tags, tags) &&
+    other.tagsMatch == tagsMatch &&
+    other.minPrice == minPrice &&
+    other.maxPrice == maxPrice &&
+    _deepEquality.equals(other.listedOn, listedOn) &&
+    _deepEquality.equals(other.notListedOn, notListedOn) &&
+    other.stock == stock &&
+    other.minQuantity == minQuantity &&
+    other.maxQuantity == maxQuantity &&
+    other.minAgeDays == minAgeDays &&
+    other.maxAgeDays == maxAgeDays;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (search == null ? 0 : search.hashCode) +
-    (statuses == null ? 0 : statuses.hashCode) +
-    (categories == null ? 0 : categories.hashCode) +
-    (brands == null ? 0 : brands.hashCode) +
-    (tags == null ? 0 : tags.hashCode) +
-    (tagsMatch == null ? 0 : tagsMatch.hashCode) +
-    (minPrice == null ? 0 : minPrice.hashCode) +
-    (maxPrice == null ? 0 : maxPrice.hashCode) +
-    (listedOn == null ? 0 : listedOn.hashCode) +
-    (notListedOn == null ? 0 : notListedOn.hashCode) +
-    (stock == null ? 0 : stock.hashCode) +
-    (minQuantity == null ? 0 : minQuantity.hashCode) +
-    (maxQuantity == null ? 0 : maxQuantity.hashCode) +
-    (minAgeDays == null ? 0 : minAgeDays.hashCode) +
-    (maxAgeDays == null ? 0 : maxAgeDays.hashCode);
+    // ignore: unnecessary_parenthesis
+    (search == null ? 0 : search!.hashCode) +
+    (statuses.hashCode) +
+    (categories.hashCode) +
+    (brands.hashCode) +
+    (tags.hashCode) +
+    (tagsMatch == null ? 0 : tagsMatch!.hashCode) +
+    (minPrice == null ? 0 : minPrice!.hashCode) +
+    (maxPrice == null ? 0 : maxPrice!.hashCode) +
+    (listedOn.hashCode) +
+    (notListedOn.hashCode) +
+    (stock == null ? 0 : stock!.hashCode) +
+    (minQuantity == null ? 0 : minQuantity!.hashCode) +
+    (maxQuantity == null ? 0 : maxQuantity!.hashCode) +
+    (minAgeDays == null ? 0 : minAgeDays!.hashCode) +
+    (maxAgeDays == null ? 0 : maxAgeDays!.hashCode);
 
   @override
   String toString() => 'CreateProductSetRequestFilters[search=$search, statuses=$statuses, categories=$categories, brands=$brands, tags=$tags, tagsMatch=$tagsMatch, minPrice=$minPrice, maxPrice=$maxPrice, listedOn=$listedOn, notListedOn=$notListedOn, stock=$stock, minQuantity=$minQuantity, maxQuantity=$maxQuantity, minAgeDays=$minAgeDays, maxAgeDays=$maxAgeDays]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (search != null) {
-      json[r'search'] = search;
+    if (this.search != null) {
+      json[r'search'] = this.search;
+    } else {
+      json[r'search'] = null;
     }
-    if (statuses != null) {
-      json[r'statuses'] = statuses;
+      json[r'statuses'] = this.statuses;
+      json[r'categories'] = this.categories;
+      json[r'brands'] = this.brands;
+      json[r'tags'] = this.tags;
+    if (this.tagsMatch != null) {
+      json[r'tagsMatch'] = this.tagsMatch;
+    } else {
+      json[r'tagsMatch'] = null;
     }
-    if (categories != null) {
-      json[r'categories'] = categories;
+    if (this.minPrice != null) {
+      json[r'minPrice'] = this.minPrice;
+    } else {
+      json[r'minPrice'] = null;
     }
-    if (brands != null) {
-      json[r'brands'] = brands;
+    if (this.maxPrice != null) {
+      json[r'maxPrice'] = this.maxPrice;
+    } else {
+      json[r'maxPrice'] = null;
     }
-    if (tags != null) {
-      json[r'tags'] = tags;
+      json[r'listedOn'] = this.listedOn;
+      json[r'notListedOn'] = this.notListedOn;
+    if (this.stock != null) {
+      json[r'stock'] = this.stock;
+    } else {
+      json[r'stock'] = null;
     }
-    if (tagsMatch != null) {
-      json[r'tagsMatch'] = tagsMatch;
+    if (this.minQuantity != null) {
+      json[r'minQuantity'] = this.minQuantity;
+    } else {
+      json[r'minQuantity'] = null;
     }
-    if (minPrice != null) {
-      json[r'minPrice'] = minPrice;
+    if (this.maxQuantity != null) {
+      json[r'maxQuantity'] = this.maxQuantity;
+    } else {
+      json[r'maxQuantity'] = null;
     }
-    if (maxPrice != null) {
-      json[r'maxPrice'] = maxPrice;
+    if (this.minAgeDays != null) {
+      json[r'minAgeDays'] = this.minAgeDays;
+    } else {
+      json[r'minAgeDays'] = null;
     }
-    if (listedOn != null) {
-      json[r'listedOn'] = listedOn;
-    }
-    if (notListedOn != null) {
-      json[r'notListedOn'] = notListedOn;
-    }
-    if (stock != null) {
-      json[r'stock'] = stock;
-    }
-    if (minQuantity != null) {
-      json[r'minQuantity'] = minQuantity;
-    }
-    if (maxQuantity != null) {
-      json[r'maxQuantity'] = maxQuantity;
-    }
-    if (minAgeDays != null) {
-      json[r'minAgeDays'] = minAgeDays;
-    }
-    if (maxAgeDays != null) {
-      json[r'maxAgeDays'] = maxAgeDays;
+    if (this.maxAgeDays != null) {
+      json[r'maxAgeDays'] = this.maxAgeDays;
+    } else {
+      json[r'maxAgeDays'] = null;
     }
     return json;
   }
@@ -153,114 +201,141 @@ class CreateProductSetRequestFilters {
   /// Returns a new [CreateProductSetRequestFilters] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateProductSetRequestFilters fromJson(dynamic value) {
+  static CreateProductSetRequestFilters? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateProductSetRequestFilters(
         search: mapValueOfType<String>(json, r'search'),
         statuses: CreateProductSetRequestFiltersStatusesItem.listFromJson(json[r'statuses']),
-        categories: json[r'categories'] is List
-          ? (json[r'categories'] as List).cast<String>()
-          : null,
-        brands: json[r'brands'] is List
-          ? (json[r'brands'] as List).cast<String>()
-          : null,
-        tags: json[r'tags'] is List
-          ? (json[r'tags'] as List).cast<String>()
-          : null,
+        categories: json[r'categories'] is Iterable
+            ? (json[r'categories'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        brands: json[r'brands'] is Iterable
+            ? (json[r'brands'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        tags: json[r'tags'] is Iterable
+            ? (json[r'tags'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         tagsMatch: CreateProductSetRequestFiltersTagsMatchEnum.fromJson(json[r'tagsMatch']),
         minPrice: json[r'minPrice'] == null
-          ? null
-          : num.parse(json[r'minPrice'].toString()),
+            ? null
+            : num.parse('${json[r'minPrice']}'),
         maxPrice: json[r'maxPrice'] == null
-          ? null
-          : num.parse(json[r'maxPrice'].toString()),
-        listedOn: json[r'listedOn'] is List
-          ? (json[r'listedOn'] as List).cast<String>()
-          : null,
-        notListedOn: json[r'notListedOn'] is List
-          ? (json[r'notListedOn'] as List).cast<String>()
-          : null,
+            ? null
+            : num.parse('${json[r'maxPrice']}'),
+        listedOn: json[r'listedOn'] is Iterable
+            ? (json[r'listedOn'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        notListedOn: json[r'notListedOn'] is Iterable
+            ? (json[r'notListedOn'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         stock: CreateProductSetRequestFiltersStockEnum.fromJson(json[r'stock']),
         minQuantity: json[r'minQuantity'] == null
-          ? null
-          : num.parse(json[r'minQuantity'].toString()),
+            ? null
+            : num.parse('${json[r'minQuantity']}'),
         maxQuantity: json[r'maxQuantity'] == null
-          ? null
-          : num.parse(json[r'maxQuantity'].toString()),
+            ? null
+            : num.parse('${json[r'maxQuantity']}'),
         minAgeDays: json[r'minAgeDays'] == null
-          ? null
-          : num.parse(json[r'minAgeDays'].toString()),
+            ? null
+            : num.parse('${json[r'minAgeDays']}'),
         maxAgeDays: json[r'maxAgeDays'] == null
-          ? null
-          : num.parse(json[r'maxAgeDays'].toString()),
+            ? null
+            : num.parse('${json[r'maxAgeDays']}'),
       );
     }
     return null;
   }
 
-  static List<CreateProductSetRequestFilters> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductSetRequestFilters.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductSetRequestFilters>[];
+  static List<CreateProductSetRequestFilters> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductSetRequestFilters>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductSetRequestFilters.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateProductSetRequestFilters> mapFromJson(dynamic json) {
     final map = <String, CreateProductSetRequestFilters>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateProductSetRequestFilters.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateProductSetRequestFilters.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateProductSetRequestFilters-objects as value to a dart map
-  static Map<String, List<CreateProductSetRequestFilters>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateProductSetRequestFilters>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateProductSetRequestFilters>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateProductSetRequestFilters.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateProductSetRequestFilters.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class CreateProductSetRequestFiltersTagsMatchEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateProductSetRequestFiltersTagsMatchEnum._(this.value);
+enum CreateProductSetRequestFiltersTagsMatchEnum {
+  all._(r'all'),
+  any._(r'any'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateProductSetRequestFiltersTagsMatchEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const all = CreateProductSetRequestFiltersTagsMatchEnum._(r'all');
-  static const any = CreateProductSetRequestFiltersTagsMatchEnum._(r'any');
+  /// Returns the instance of [CreateProductSetRequestFiltersTagsMatchEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateProductSetRequestFiltersTagsMatchEnum? fromJson(dynamic value) => CreateProductSetRequestFiltersTagsMatchEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateProductSetRequestFiltersTagsMatchEnum].
-  static const values = <CreateProductSetRequestFiltersTagsMatchEnum>[
-    all,
-    any,
-  ];
-
-  static CreateProductSetRequestFiltersTagsMatchEnum fromJson(dynamic value) =>
-    CreateProductSetRequestFiltersTagsMatchEnumTypeTransformer().decode(value);
-
-  static List<CreateProductSetRequestFiltersTagsMatchEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductSetRequestFiltersTagsMatchEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductSetRequestFiltersTagsMatchEnum>[];
+  /// Returns a [List] containing instances of [CreateProductSetRequestFiltersTagsMatchEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateProductSetRequestFiltersTagsMatchEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductSetRequestFiltersTagsMatchEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductSetRequestFiltersTagsMatchEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateProductSetRequestFiltersTagsMatchEnum] to String,
@@ -270,9 +345,10 @@ class CreateProductSetRequestFiltersTagsMatchEnumTypeTransformer {
 
   const CreateProductSetRequestFiltersTagsMatchEnumTypeTransformer._();
 
-  String encode(CreateProductSetRequestFiltersTagsMatchEnum data) => data.value;
+  String encode(CreateProductSetRequestFiltersTagsMatchEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateProductSetRequestFiltersTagsMatchEnum.
+  /// Returns the instance of [CreateProductSetRequestFiltersTagsMatchEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -280,13 +356,16 @@ class CreateProductSetRequestFiltersTagsMatchEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateProductSetRequestFiltersTagsMatchEnum decode(dynamic data, {bool allowNull}) {
+  CreateProductSetRequestFiltersTagsMatchEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateProductSetRequestFiltersTagsMatchEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'all': return CreateProductSetRequestFiltersTagsMatchEnum.all;
         case r'any': return CreateProductSetRequestFiltersTagsMatchEnum.any;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -294,40 +373,47 @@ class CreateProductSetRequestFiltersTagsMatchEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateProductSetRequestFiltersTagsMatchEnumTypeTransformer] instance.
-  static CreateProductSetRequestFiltersTagsMatchEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateProductSetRequestFiltersTagsMatchEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateProductSetRequestFiltersStockEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateProductSetRequestFiltersStockEnum._(this.value);
+enum CreateProductSetRequestFiltersStockEnum {
+  outOfStock._(r'out_of_stock'),
+  inStock._(r'in_stock'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateProductSetRequestFiltersStockEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const inStock = CreateProductSetRequestFiltersStockEnum._(r'in_stock');
-  static const outOfStock = CreateProductSetRequestFiltersStockEnum._(r'out_of_stock');
+  /// Returns the instance of [CreateProductSetRequestFiltersStockEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateProductSetRequestFiltersStockEnum? fromJson(dynamic value) => CreateProductSetRequestFiltersStockEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateProductSetRequestFiltersStockEnum].
-  static const values = <CreateProductSetRequestFiltersStockEnum>[
-    inStock,
-    outOfStock,
-  ];
-
-  static CreateProductSetRequestFiltersStockEnum fromJson(dynamic value) =>
-    CreateProductSetRequestFiltersStockEnumTypeTransformer().decode(value);
-
-  static List<CreateProductSetRequestFiltersStockEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductSetRequestFiltersStockEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductSetRequestFiltersStockEnum>[];
+  /// Returns a [List] containing instances of [CreateProductSetRequestFiltersStockEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateProductSetRequestFiltersStockEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductSetRequestFiltersStockEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductSetRequestFiltersStockEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateProductSetRequestFiltersStockEnum] to String,
@@ -337,9 +423,10 @@ class CreateProductSetRequestFiltersStockEnumTypeTransformer {
 
   const CreateProductSetRequestFiltersStockEnumTypeTransformer._();
 
-  String encode(CreateProductSetRequestFiltersStockEnum data) => data.value;
+  String encode(CreateProductSetRequestFiltersStockEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateProductSetRequestFiltersStockEnum.
+  /// Returns the instance of [CreateProductSetRequestFiltersStockEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -347,13 +434,16 @@ class CreateProductSetRequestFiltersStockEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateProductSetRequestFiltersStockEnum decode(dynamic data, {bool allowNull}) {
+  CreateProductSetRequestFiltersStockEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateProductSetRequestFiltersStockEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'in_stock': return CreateProductSetRequestFiltersStockEnum.inStock;
+      switch (data) {
         case r'out_of_stock': return CreateProductSetRequestFiltersStockEnum.outOfStock;
+        case r'in_stock': return CreateProductSetRequestFiltersStockEnum.inStock;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -361,8 +451,8 @@ class CreateProductSetRequestFiltersStockEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateProductSetRequestFiltersStockEnumTypeTransformer] instance.
-  static CreateProductSetRequestFiltersStockEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateProductSetRequestFiltersStockEnumTypeTransformer? _instance;
 }
 
 

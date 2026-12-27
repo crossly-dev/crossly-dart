@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -19,29 +19,37 @@ class CreateDetectedEventSimulateImpactRequest {
 
   List<Map<String, Object>> rules;
 
-  // minimum: 1
-  // maximum: 30
-  int days;
+  /// Minimum value: 1
+  /// Maximum value: 30
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  int? days;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateDetectedEventSimulateImpactRequest &&
-     other.rules == rules &&
-     other.days == days;
+    _deepEquality.equals(other.rules, rules) &&
+    other.days == days;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (rules == null ? 0 : rules.hashCode) +
-    (days == null ? 0 : days.hashCode);
+    // ignore: unnecessary_parenthesis
+    (rules.hashCode) +
+    (days == null ? 0 : days!.hashCode);
 
   @override
   String toString() => 'CreateDetectedEventSimulateImpactRequest[rules=$rules, days=$days]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'rules'] = rules;
-    if (days != null) {
-      json[r'days'] = days;
+      json[r'rules'] = this.rules;
+    if (this.days != null) {
+      json[r'days'] = this.days;
+    } else {
+      json[r'days'] = null;
     }
     return json;
   }
@@ -49,47 +57,70 @@ class CreateDetectedEventSimulateImpactRequest {
   /// Returns a new [CreateDetectedEventSimulateImpactRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateDetectedEventSimulateImpactRequest fromJson(dynamic value) {
+  static CreateDetectedEventSimulateImpactRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'rules'), 'Required key "CreateDetectedEventSimulateImpactRequest[rules]" is missing from JSON.');
+        assert(json[r'rules'] != null, 'Required key "CreateDetectedEventSimulateImpactRequest[rules]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateDetectedEventSimulateImpactRequest(
-        rules: json[r'rules'] is List ? (json[r'rules'] as List).cast<Map<String, Object>>() : const [],
+        rules: json[r'rules'] is List ? (json[r'rules'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
         days: mapValueOfType<int>(json, r'days'),
       );
     }
     return null;
   }
 
-  static List<CreateDetectedEventSimulateImpactRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDetectedEventSimulateImpactRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDetectedEventSimulateImpactRequest>[];
+  static List<CreateDetectedEventSimulateImpactRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDetectedEventSimulateImpactRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDetectedEventSimulateImpactRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateDetectedEventSimulateImpactRequest> mapFromJson(dynamic json) {
     final map = <String, CreateDetectedEventSimulateImpactRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateDetectedEventSimulateImpactRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateDetectedEventSimulateImpactRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateDetectedEventSimulateImpactRequest-objects as value to a dart map
-  static Map<String, List<CreateDetectedEventSimulateImpactRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateDetectedEventSimulateImpactRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateDetectedEventSimulateImpactRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateDetectedEventSimulateImpactRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateDetectedEventSimulateImpactRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'rules',
+  };
 }
 

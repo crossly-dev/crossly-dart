@@ -99,6 +99,7 @@ lib/model/create_buyer_agent_session_turn_response_action.dart
 lib/model/create_buyer_agent_session_turn_response_action_quote.dart
 lib/model/create_buyer_agent_session_turn_response_brief.dart
 lib/model/create_buyer_agent_session_turn_response_options.dart
+lib/model/create_buyer_appointment_cancel_request.dart
 lib/model/create_buyer_auction_bid_request.dart
 lib/model/create_buyer_auction_bid_response.dart
 lib/model/create_buyer_auction_bid_response_data.dart
@@ -312,6 +313,10 @@ lib/model/for_occasion.dart
 lib/model/get_buyer_agent_session_response.dart
 lib/model/get_buyer_agent_session_response_turns.dart
 lib/model/get_buyer_anywhere_response.dart
+lib/model/get_buyer_appointment_response.dart
+lib/model/get_buyer_appointment_response_data.dart
+lib/model/get_buyer_appointment_response_data_upcoming.dart
+lib/model/get_buyer_appointment_response_data_upcoming_location.dart
 lib/model/get_buyer_auction_me_response.dart
 lib/model/get_buyer_auction_me_response_data.dart
 lib/model/get_buyer_badge_response.dart
@@ -391,6 +396,7 @@ lib/model/get_buyer_event_response_data_host.dart
 lib/model/get_buyer_event_response_data_host_store.dart
 lib/model/get_buyer_event_response_data_listings.dart
 lib/model/get_buyer_event_response_data_live_show.dart
+lib/model/get_buyer_event_response_data_occurrences.dart
 lib/model/get_buyer_event_response_data_promo.dart
 lib/model/get_buyer_fit_vocabulary_response.dart
 lib/model/get_buyer_fit_vocabulary_response_data.dart

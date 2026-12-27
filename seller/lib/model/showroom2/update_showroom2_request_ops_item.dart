@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,7 +17,7 @@ class UpdateShowroom2RequestOpsItem {
     this.unit,
     this.slot,
     this.itemId,
-    @required this.op,
+    required this.op,
     this.replace,
     this.unitId,
     this.filter = const {},
@@ -31,29 +31,59 @@ class UpdateShowroom2RequestOpsItem {
     this.settings = const {},
   });
 
-  String fixtureId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? fixtureId;
 
-  num unit;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? unit;
 
-  num slot;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? slot;
 
-  String itemId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? itemId;
 
   String op;
 
-  bool replace;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? replace;
 
-  String unitId;
+  String? unitId;
 
   Map<String, Object> filter;
 
   Map<String, Object> sort;
 
-  UpdateShowroom2RequestOpsItemModeEnum mode;
+  UpdateShowroom2RequestOpsItemModeEnum? mode;
 
-  UpdateShowroom2RequestOpsItemByEnum by;
+  UpdateShowroom2RequestOpsItemByEnum? by;
 
-  UpdateShowroom2RequestOpsItemDirEnum dir;
+  UpdateShowroom2RequestOpsItemDirEnum? dir;
 
   Map<String, Object> fixture;
 
@@ -65,191 +95,227 @@ class UpdateShowroom2RequestOpsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateShowroom2RequestOpsItem &&
-     other.fixtureId == fixtureId &&
-     other.unit == unit &&
-     other.slot == slot &&
-     other.itemId == itemId &&
-     other.op == op &&
-     other.replace == replace &&
-     other.unitId == unitId &&
-     other.filter == filter &&
-     other.sort == sort &&
-     other.mode == mode &&
-     other.by == by &&
-     other.dir == dir &&
-     other.fixture == fixture &&
-     other.patch_ == patch_ &&
-     other.room == room &&
-     other.settings == settings;
+    other.fixtureId == fixtureId &&
+    other.unit == unit &&
+    other.slot == slot &&
+    other.itemId == itemId &&
+    other.op == op &&
+    other.replace == replace &&
+    other.unitId == unitId &&
+    _deepEquality.equals(other.filter, filter) &&
+    _deepEquality.equals(other.sort, sort) &&
+    other.mode == mode &&
+    other.by == by &&
+    other.dir == dir &&
+    _deepEquality.equals(other.fixture, fixture) &&
+    _deepEquality.equals(other.patch_, patch_) &&
+    _deepEquality.equals(other.room, room) &&
+    _deepEquality.equals(other.settings, settings);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (fixtureId == null ? 0 : fixtureId.hashCode) +
-    (unit == null ? 0 : unit.hashCode) +
-    (slot == null ? 0 : slot.hashCode) +
-    (itemId == null ? 0 : itemId.hashCode) +
-    (op == null ? 0 : op.hashCode) +
-    (replace == null ? 0 : replace.hashCode) +
-    (unitId == null ? 0 : unitId.hashCode) +
-    (filter == null ? 0 : filter.hashCode) +
-    (sort == null ? 0 : sort.hashCode) +
-    (mode == null ? 0 : mode.hashCode) +
-    (by == null ? 0 : by.hashCode) +
-    (dir == null ? 0 : dir.hashCode) +
-    (fixture == null ? 0 : fixture.hashCode) +
-    (patch_ == null ? 0 : patch_.hashCode) +
-    (room == null ? 0 : room.hashCode) +
-    (settings == null ? 0 : settings.hashCode);
+    // ignore: unnecessary_parenthesis
+    (fixtureId == null ? 0 : fixtureId!.hashCode) +
+    (unit == null ? 0 : unit!.hashCode) +
+    (slot == null ? 0 : slot!.hashCode) +
+    (itemId == null ? 0 : itemId!.hashCode) +
+    (op.hashCode) +
+    (replace == null ? 0 : replace!.hashCode) +
+    (unitId == null ? 0 : unitId!.hashCode) +
+    (filter.hashCode) +
+    (sort.hashCode) +
+    (mode == null ? 0 : mode!.hashCode) +
+    (by == null ? 0 : by!.hashCode) +
+    (dir == null ? 0 : dir!.hashCode) +
+    (fixture.hashCode) +
+    (patch_.hashCode) +
+    (room.hashCode) +
+    (settings.hashCode);
 
   @override
   String toString() => 'UpdateShowroom2RequestOpsItem[fixtureId=$fixtureId, unit=$unit, slot=$slot, itemId=$itemId, op=$op, replace=$replace, unitId=$unitId, filter=$filter, sort=$sort, mode=$mode, by=$by, dir=$dir, fixture=$fixture, patch_=$patch_, room=$room, settings=$settings]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (fixtureId != null) {
-      json[r'fixtureId'] = fixtureId;
+    if (this.fixtureId != null) {
+      json[r'fixtureId'] = this.fixtureId;
+    } else {
+      json[r'fixtureId'] = null;
     }
-    if (unit != null) {
-      json[r'unit'] = unit;
+    if (this.unit != null) {
+      json[r'unit'] = this.unit;
+    } else {
+      json[r'unit'] = null;
     }
-    if (slot != null) {
-      json[r'slot'] = slot;
+    if (this.slot != null) {
+      json[r'slot'] = this.slot;
+    } else {
+      json[r'slot'] = null;
     }
-    if (itemId != null) {
-      json[r'itemId'] = itemId;
+    if (this.itemId != null) {
+      json[r'itemId'] = this.itemId;
+    } else {
+      json[r'itemId'] = null;
     }
-      json[r'op'] = op;
-    if (replace != null) {
-      json[r'replace'] = replace;
+      json[r'op'] = this.op;
+    if (this.replace != null) {
+      json[r'replace'] = this.replace;
+    } else {
+      json[r'replace'] = null;
     }
-    if (unitId != null) {
-      json[r'unitId'] = unitId;
+    if (this.unitId != null) {
+      json[r'unitId'] = this.unitId;
+    } else {
+      json[r'unitId'] = null;
     }
-    if (filter != null) {
-      json[r'filter'] = filter;
+      json[r'filter'] = this.filter;
+      json[r'sort'] = this.sort;
+    if (this.mode != null) {
+      json[r'mode'] = this.mode;
+    } else {
+      json[r'mode'] = null;
     }
-    if (sort != null) {
-      json[r'sort'] = sort;
+    if (this.by != null) {
+      json[r'by'] = this.by;
+    } else {
+      json[r'by'] = null;
     }
-    if (mode != null) {
-      json[r'mode'] = mode;
+    if (this.dir != null) {
+      json[r'dir'] = this.dir;
+    } else {
+      json[r'dir'] = null;
     }
-    if (by != null) {
-      json[r'by'] = by;
-    }
-    if (dir != null) {
-      json[r'dir'] = dir;
-    }
-    if (fixture != null) {
-      json[r'fixture'] = fixture;
-    }
-    if (patch_ != null) {
-      json[r'patch'] = patch_;
-    }
-    if (room != null) {
-      json[r'room'] = room;
-    }
-    if (settings != null) {
-      json[r'settings'] = settings;
-    }
+      json[r'fixture'] = this.fixture;
+      json[r'patch'] = this.patch_;
+      json[r'room'] = this.room;
+      json[r'settings'] = this.settings;
     return json;
   }
 
   /// Returns a new [UpdateShowroom2RequestOpsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateShowroom2RequestOpsItem fromJson(dynamic value) {
+  static UpdateShowroom2RequestOpsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'op'), 'Required key "UpdateShowroom2RequestOpsItem[op]" is missing from JSON.');
+        assert(json[r'op'] != null, 'Required key "UpdateShowroom2RequestOpsItem[op]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateShowroom2RequestOpsItem(
         fixtureId: mapValueOfType<String>(json, r'fixtureId'),
         unit: json[r'unit'] == null
-          ? null
-          : num.parse(json[r'unit'].toString()),
+            ? null
+            : num.parse('${json[r'unit']}'),
         slot: json[r'slot'] == null
-          ? null
-          : num.parse(json[r'slot'].toString()),
+            ? null
+            : num.parse('${json[r'slot']}'),
         itemId: mapValueOfType<String>(json, r'itemId'),
-        op: mapValueOfType<String>(json, r'op'),
+        op: mapValueOfType<String>(json, r'op')!,
         replace: mapValueOfType<bool>(json, r'replace'),
         unitId: mapValueOfType<String>(json, r'unitId'),
-        filter: mapValueOfType<Map<String, Object>>(json, r'filter'),
-        sort: mapValueOfType<Map<String, Object>>(json, r'sort'),
+        filter: mapCastOfType<String, Object>(json, r'filter') ?? const {},
+        sort: mapCastOfType<String, Object>(json, r'sort') ?? const {},
         mode: UpdateShowroom2RequestOpsItemModeEnum.fromJson(json[r'mode']),
         by: UpdateShowroom2RequestOpsItemByEnum.fromJson(json[r'by']),
         dir: UpdateShowroom2RequestOpsItemDirEnum.fromJson(json[r'dir']),
-        fixture: mapValueOfType<Map<String, Object>>(json, r'fixture'),
-        patch_: mapValueOfType<Map<String, Object>>(json, r'patch'),
-        room: mapValueOfType<Map<String, Object>>(json, r'room'),
-        settings: mapValueOfType<Map<String, Object>>(json, r'settings'),
+        fixture: mapCastOfType<String, Object>(json, r'fixture') ?? const {},
+        patch_: mapCastOfType<String, Object>(json, r'patch') ?? const {},
+        room: mapCastOfType<String, Object>(json, r'room') ?? const {},
+        settings: mapCastOfType<String, Object>(json, r'settings') ?? const {},
       );
     }
     return null;
   }
 
-  static List<UpdateShowroom2RequestOpsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroom2RequestOpsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroom2RequestOpsItem>[];
+  static List<UpdateShowroom2RequestOpsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroom2RequestOpsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroom2RequestOpsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateShowroom2RequestOpsItem> mapFromJson(dynamic json) {
     final map = <String, UpdateShowroom2RequestOpsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateShowroom2RequestOpsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateShowroom2RequestOpsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateShowroom2RequestOpsItem-objects as value to a dart map
-  static Map<String, List<UpdateShowroom2RequestOpsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateShowroom2RequestOpsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateShowroom2RequestOpsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateShowroom2RequestOpsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateShowroom2RequestOpsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'op',
+  };
 }
 
 
-class UpdateShowroom2RequestOpsItemModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroom2RequestOpsItemModeEnum._(this.value);
+enum UpdateShowroom2RequestOpsItemModeEnum {
+  replace._(r'replace'),
+  append._(r'append'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroom2RequestOpsItemModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const replace = UpdateShowroom2RequestOpsItemModeEnum._(r'replace');
-  static const append = UpdateShowroom2RequestOpsItemModeEnum._(r'append');
+  /// Returns the instance of [UpdateShowroom2RequestOpsItemModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroom2RequestOpsItemModeEnum? fromJson(dynamic value) => UpdateShowroom2RequestOpsItemModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroom2RequestOpsItemModeEnum].
-  static const values = <UpdateShowroom2RequestOpsItemModeEnum>[
-    replace,
-    append,
-  ];
-
-  static UpdateShowroom2RequestOpsItemModeEnum fromJson(dynamic value) =>
-    UpdateShowroom2RequestOpsItemModeEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroom2RequestOpsItemModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroom2RequestOpsItemModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroom2RequestOpsItemModeEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroom2RequestOpsItemModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroom2RequestOpsItemModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroom2RequestOpsItemModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroom2RequestOpsItemModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroom2RequestOpsItemModeEnum] to String,
@@ -259,9 +325,10 @@ class UpdateShowroom2RequestOpsItemModeEnumTypeTransformer {
 
   const UpdateShowroom2RequestOpsItemModeEnumTypeTransformer._();
 
-  String encode(UpdateShowroom2RequestOpsItemModeEnum data) => data.value;
+  String encode(UpdateShowroom2RequestOpsItemModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroom2RequestOpsItemModeEnum.
+  /// Returns the instance of [UpdateShowroom2RequestOpsItemModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -269,13 +336,16 @@ class UpdateShowroom2RequestOpsItemModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroom2RequestOpsItemModeEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroom2RequestOpsItemModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroom2RequestOpsItemModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'replace': return UpdateShowroom2RequestOpsItemModeEnum.replace;
         case r'append': return UpdateShowroom2RequestOpsItemModeEnum.append;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -283,44 +353,49 @@ class UpdateShowroom2RequestOpsItemModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroom2RequestOpsItemModeEnumTypeTransformer] instance.
-  static UpdateShowroom2RequestOpsItemModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroom2RequestOpsItemModeEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateShowroom2RequestOpsItemByEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroom2RequestOpsItemByEnum._(this.value);
+enum UpdateShowroom2RequestOpsItemByEnum {
+  age._(r'age'),
+  valueOption._(r'value'),
+  title._(r'title'),
+  price._(r'price'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroom2RequestOpsItemByEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const age = UpdateShowroom2RequestOpsItemByEnum._(r'age');
-  static const title = UpdateShowroom2RequestOpsItemByEnum._(r'title');
-  static const price = UpdateShowroom2RequestOpsItemByEnum._(r'price');
-  static const valueOption = UpdateShowroom2RequestOpsItemByEnum._(r'value');
+  /// Returns the instance of [UpdateShowroom2RequestOpsItemByEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroom2RequestOpsItemByEnum? fromJson(dynamic value) => UpdateShowroom2RequestOpsItemByEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroom2RequestOpsItemByEnum].
-  static const values = <UpdateShowroom2RequestOpsItemByEnum>[
-    age,
-    title,
-    price,
-    valueOption,
-  ];
-
-  static UpdateShowroom2RequestOpsItemByEnum fromJson(dynamic value) =>
-    UpdateShowroom2RequestOpsItemByEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroom2RequestOpsItemByEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroom2RequestOpsItemByEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroom2RequestOpsItemByEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroom2RequestOpsItemByEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroom2RequestOpsItemByEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroom2RequestOpsItemByEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroom2RequestOpsItemByEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroom2RequestOpsItemByEnum] to String,
@@ -330,9 +405,10 @@ class UpdateShowroom2RequestOpsItemByEnumTypeTransformer {
 
   const UpdateShowroom2RequestOpsItemByEnumTypeTransformer._();
 
-  String encode(UpdateShowroom2RequestOpsItemByEnum data) => data.value;
+  String encode(UpdateShowroom2RequestOpsItemByEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroom2RequestOpsItemByEnum.
+  /// Returns the instance of [UpdateShowroom2RequestOpsItemByEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -340,15 +416,18 @@ class UpdateShowroom2RequestOpsItemByEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroom2RequestOpsItemByEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroom2RequestOpsItemByEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroom2RequestOpsItemByEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'age': return UpdateShowroom2RequestOpsItemByEnum.age;
+        case r'value': return UpdateShowroom2RequestOpsItemByEnum.valueOption;
         case r'title': return UpdateShowroom2RequestOpsItemByEnum.title;
         case r'price': return UpdateShowroom2RequestOpsItemByEnum.price;
-        case r'value': return UpdateShowroom2RequestOpsItemByEnum.valueOption;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -356,40 +435,47 @@ class UpdateShowroom2RequestOpsItemByEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroom2RequestOpsItemByEnumTypeTransformer] instance.
-  static UpdateShowroom2RequestOpsItemByEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroom2RequestOpsItemByEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateShowroom2RequestOpsItemDirEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroom2RequestOpsItemDirEnum._(this.value);
+enum UpdateShowroom2RequestOpsItemDirEnum {
+  asc._(r'asc'),
+  desc._(r'desc'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroom2RequestOpsItemDirEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const asc = UpdateShowroom2RequestOpsItemDirEnum._(r'asc');
-  static const desc = UpdateShowroom2RequestOpsItemDirEnum._(r'desc');
+  /// Returns the instance of [UpdateShowroom2RequestOpsItemDirEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroom2RequestOpsItemDirEnum? fromJson(dynamic value) => UpdateShowroom2RequestOpsItemDirEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroom2RequestOpsItemDirEnum].
-  static const values = <UpdateShowroom2RequestOpsItemDirEnum>[
-    asc,
-    desc,
-  ];
-
-  static UpdateShowroom2RequestOpsItemDirEnum fromJson(dynamic value) =>
-    UpdateShowroom2RequestOpsItemDirEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroom2RequestOpsItemDirEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroom2RequestOpsItemDirEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroom2RequestOpsItemDirEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroom2RequestOpsItemDirEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroom2RequestOpsItemDirEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroom2RequestOpsItemDirEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroom2RequestOpsItemDirEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroom2RequestOpsItemDirEnum] to String,
@@ -399,9 +485,10 @@ class UpdateShowroom2RequestOpsItemDirEnumTypeTransformer {
 
   const UpdateShowroom2RequestOpsItemDirEnumTypeTransformer._();
 
-  String encode(UpdateShowroom2RequestOpsItemDirEnum data) => data.value;
+  String encode(UpdateShowroom2RequestOpsItemDirEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroom2RequestOpsItemDirEnum.
+  /// Returns the instance of [UpdateShowroom2RequestOpsItemDirEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -409,13 +496,16 @@ class UpdateShowroom2RequestOpsItemDirEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroom2RequestOpsItemDirEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroom2RequestOpsItemDirEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroom2RequestOpsItemDirEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'asc': return UpdateShowroom2RequestOpsItemDirEnum.asc;
         case r'desc': return UpdateShowroom2RequestOpsItemDirEnum.desc;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -423,8 +513,8 @@ class UpdateShowroom2RequestOpsItemDirEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroom2RequestOpsItemDirEnumTypeTransformer] instance.
-  static UpdateShowroom2RequestOpsItemDirEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroom2RequestOpsItemDirEnumTypeTransformer? _instance;
 }
 
 

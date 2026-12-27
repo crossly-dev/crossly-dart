@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetSellerProfileResponseDataResolvedMilestones {
   /// Returns a new [GetSellerProfileResponseDataResolvedMilestones] instance.
   GetSellerProfileResponseDataResolvedMilestones({
-    @required this.key,
-    @required this.achievedAt,
-    @required this.verified,
+    required this.key,
+    required this.achievedAt,
+    required this.verified,
   });
 
   GetSellerProfileResponseDataResolvedMilestonesKeyEnum key;
@@ -26,159 +26,168 @@ class GetSellerProfileResponseDataResolvedMilestones {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetSellerProfileResponseDataResolvedMilestones &&
-     other.key == key &&
-     other.achievedAt == achievedAt &&
-     other.verified == verified;
+    other.key == key &&
+    other.achievedAt == achievedAt &&
+    other.verified == verified;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (achievedAt == null ? 0 : achievedAt.hashCode) +
-    (verified == null ? 0 : verified.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (achievedAt.hashCode) +
+    (verified.hashCode);
 
   @override
   String toString() => 'GetSellerProfileResponseDataResolvedMilestones[key=$key, achievedAt=$achievedAt, verified=$verified]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'achievedAt'] = achievedAt;
-      json[r'verified'] = verified;
+      json[r'key'] = this.key;
+      json[r'achievedAt'] = this.achievedAt;
+      json[r'verified'] = this.verified;
     return json;
   }
 
   /// Returns a new [GetSellerProfileResponseDataResolvedMilestones] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetSellerProfileResponseDataResolvedMilestones fromJson(dynamic value) {
+  static GetSellerProfileResponseDataResolvedMilestones? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "GetSellerProfileResponseDataResolvedMilestones[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetSellerProfileResponseDataResolvedMilestones[key]" has a null value in JSON.');
+        assert(json.containsKey(r'achievedAt'), 'Required key "GetSellerProfileResponseDataResolvedMilestones[achievedAt]" is missing from JSON.');
+        assert(json[r'achievedAt'] != null, 'Required key "GetSellerProfileResponseDataResolvedMilestones[achievedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'verified'), 'Required key "GetSellerProfileResponseDataResolvedMilestones[verified]" is missing from JSON.');
+        assert(json[r'verified'] != null, 'Required key "GetSellerProfileResponseDataResolvedMilestones[verified]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetSellerProfileResponseDataResolvedMilestones(
-        key: GetSellerProfileResponseDataResolvedMilestonesKeyEnum.fromJson(json[r'key']),
-        achievedAt: mapValueOfType<String>(json, r'achievedAt'),
-        verified: mapValueOfType<bool>(json, r'verified'),
+        key: GetSellerProfileResponseDataResolvedMilestonesKeyEnum.fromJson(json[r'key'])!,
+        achievedAt: mapValueOfType<String>(json, r'achievedAt')!,
+        verified: mapValueOfType<bool>(json, r'verified')!,
       );
     }
     return null;
   }
 
-  static List<GetSellerProfileResponseDataResolvedMilestones> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSellerProfileResponseDataResolvedMilestones.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSellerProfileResponseDataResolvedMilestones>[];
+  static List<GetSellerProfileResponseDataResolvedMilestones> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSellerProfileResponseDataResolvedMilestones>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSellerProfileResponseDataResolvedMilestones.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetSellerProfileResponseDataResolvedMilestones> mapFromJson(dynamic json) {
     final map = <String, GetSellerProfileResponseDataResolvedMilestones>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetSellerProfileResponseDataResolvedMilestones.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetSellerProfileResponseDataResolvedMilestones.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetSellerProfileResponseDataResolvedMilestones-objects as value to a dart map
-  static Map<String, List<GetSellerProfileResponseDataResolvedMilestones>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetSellerProfileResponseDataResolvedMilestones>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetSellerProfileResponseDataResolvedMilestones>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetSellerProfileResponseDataResolvedMilestones.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetSellerProfileResponseDataResolvedMilestones.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'achievedAt',
+    'verified',
+  };
 }
 
 
-class GetSellerProfileResponseDataResolvedMilestonesKeyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(this.value);
+enum GetSellerProfileResponseDataResolvedMilestonesKeyEnum {
+  firstSale._(r'first_sale'),
+  gmv10k._(r'gmv_10k'),
+  gmv50k._(r'gmv_50k'),
+  gmv100k._(r'gmv_100k'),
+  gmv250k._(r'gmv_250k'),
+  gmv500k._(r'gmv_500k'),
+  gmv1m._(r'gmv_1m'),
+  gmv5m._(r'gmv_5m'),
+  items100._(r'items_100'),
+  items1k._(r'items_1k'),
+  items10k._(r'items_10k'),
+  items100k._(r'items_100k'),
+  platforms3._(r'platforms_3'),
+  platforms5._(r'platforms_5'),
+  platforms10._(r'platforms_10'),
+  streak12w._(r'streak_12w'),
+  streak52w._(r'streak_52w'),
+  years1._(r'years_1'),
+  years3._(r'years_3'),
+  years5._(r'years_5'),
+  bestSale1k._(r'best_sale_1k'),
+  bestSale10k._(r'best_sale_10k'),
+  countries10._(r'countries_10'),
+  countries25._(r'countries_25'),
+  repeatBuyers100._(r'repeat_buyers_100'),
+  vault10._(r'vault_10'),
+  vault100._(r'vault_100'),
+  graded100._(r'graded_100'),
+  wholesale10k._(r'wholesale_10k'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const firstSale = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'first_sale');
-  static const gmv10k = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'gmv_10k');
-  static const gmv50k = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'gmv_50k');
-  static const gmv100k = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'gmv_100k');
-  static const gmv250k = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'gmv_250k');
-  static const gmv500k = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'gmv_500k');
-  static const gmv1m = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'gmv_1m');
-  static const gmv5m = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'gmv_5m');
-  static const items100 = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'items_100');
-  static const items1k = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'items_1k');
-  static const items10k = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'items_10k');
-  static const items100k = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'items_100k');
-  static const platforms3 = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'platforms_3');
-  static const platforms5 = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'platforms_5');
-  static const platforms10 = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'platforms_10');
-  static const streak12w = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'streak_12w');
-  static const streak52w = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'streak_52w');
-  static const years1 = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'years_1');
-  static const years3 = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'years_3');
-  static const years5 = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'years_5');
-  static const bestSale1k = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'best_sale_1k');
-  static const bestSale10k = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'best_sale_10k');
-  static const countries10 = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'countries_10');
-  static const countries25 = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'countries_25');
-  static const repeatBuyers100 = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'repeat_buyers_100');
-  static const vault10 = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'vault_10');
-  static const vault100 = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'vault_100');
-  static const graded100 = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'graded_100');
-  static const wholesale10k = GetSellerProfileResponseDataResolvedMilestonesKeyEnum._(r'wholesale_10k');
+  /// Returns the instance of [GetSellerProfileResponseDataResolvedMilestonesKeyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSellerProfileResponseDataResolvedMilestonesKeyEnum? fromJson(dynamic value) => GetSellerProfileResponseDataResolvedMilestonesKeyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSellerProfileResponseDataResolvedMilestonesKeyEnum].
-  static const values = <GetSellerProfileResponseDataResolvedMilestonesKeyEnum>[
-    firstSale,
-    gmv10k,
-    gmv50k,
-    gmv100k,
-    gmv250k,
-    gmv500k,
-    gmv1m,
-    gmv5m,
-    items100,
-    items1k,
-    items10k,
-    items100k,
-    platforms3,
-    platforms5,
-    platforms10,
-    streak12w,
-    streak52w,
-    years1,
-    years3,
-    years5,
-    bestSale1k,
-    bestSale10k,
-    countries10,
-    countries25,
-    repeatBuyers100,
-    vault10,
-    vault100,
-    graded100,
-    wholesale10k,
-  ];
-
-  static GetSellerProfileResponseDataResolvedMilestonesKeyEnum fromJson(dynamic value) =>
-    GetSellerProfileResponseDataResolvedMilestonesKeyEnumTypeTransformer().decode(value);
-
-  static List<GetSellerProfileResponseDataResolvedMilestonesKeyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSellerProfileResponseDataResolvedMilestonesKeyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSellerProfileResponseDataResolvedMilestonesKeyEnum>[];
+  /// Returns a [List] containing instances of [GetSellerProfileResponseDataResolvedMilestonesKeyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSellerProfileResponseDataResolvedMilestonesKeyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSellerProfileResponseDataResolvedMilestonesKeyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSellerProfileResponseDataResolvedMilestonesKeyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSellerProfileResponseDataResolvedMilestonesKeyEnum] to String,
@@ -188,9 +197,10 @@ class GetSellerProfileResponseDataResolvedMilestonesKeyEnumTypeTransformer {
 
   const GetSellerProfileResponseDataResolvedMilestonesKeyEnumTypeTransformer._();
 
-  String encode(GetSellerProfileResponseDataResolvedMilestonesKeyEnum data) => data.value;
+  String encode(GetSellerProfileResponseDataResolvedMilestonesKeyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSellerProfileResponseDataResolvedMilestonesKeyEnum.
+  /// Returns the instance of [GetSellerProfileResponseDataResolvedMilestonesKeyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -198,9 +208,12 @@ class GetSellerProfileResponseDataResolvedMilestonesKeyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSellerProfileResponseDataResolvedMilestonesKeyEnum decode(dynamic data, {bool allowNull}) {
+  GetSellerProfileResponseDataResolvedMilestonesKeyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSellerProfileResponseDataResolvedMilestonesKeyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'first_sale': return GetSellerProfileResponseDataResolvedMilestonesKeyEnum.firstSale;
         case r'gmv_10k': return GetSellerProfileResponseDataResolvedMilestonesKeyEnum.gmv10k;
         case r'gmv_50k': return GetSellerProfileResponseDataResolvedMilestonesKeyEnum.gmv50k;
@@ -231,7 +244,7 @@ class GetSellerProfileResponseDataResolvedMilestonesKeyEnumTypeTransformer {
         case r'graded_100': return GetSellerProfileResponseDataResolvedMilestonesKeyEnum.graded100;
         case r'wholesale_10k': return GetSellerProfileResponseDataResolvedMilestonesKeyEnum.wholesale10k;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -239,8 +252,8 @@ class GetSellerProfileResponseDataResolvedMilestonesKeyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSellerProfileResponseDataResolvedMilestonesKeyEnumTypeTransformer] instance.
-  static GetSellerProfileResponseDataResolvedMilestonesKeyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSellerProfileResponseDataResolvedMilestonesKeyEnumTypeTransformer? _instance;
 }
 
 

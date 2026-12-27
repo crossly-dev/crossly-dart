@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -27,101 +27,125 @@ class UpdateProductFeedItemRequest {
     this.customLabel4,
   });
 
-  String title;
+  String? title;
 
-  String description;
+  String? description;
 
-  String brand;
+  String? brand;
 
-  String gtin;
+  String? gtin;
 
-  String mpn;
+  String? mpn;
 
-  String googleProductCategory;
+  String? googleProductCategory;
 
-  UpdateProductFeedItemRequestConditionEnum condition;
+  UpdateProductFeedItemRequestConditionEnum? condition;
 
-  String customLabel0;
+  String? customLabel0;
 
-  String customLabel1;
+  String? customLabel1;
 
-  String customLabel2;
+  String? customLabel2;
 
-  String customLabel3;
+  String? customLabel3;
 
-  String customLabel4;
+  String? customLabel4;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateProductFeedItemRequest &&
-     other.title == title &&
-     other.description == description &&
-     other.brand == brand &&
-     other.gtin == gtin &&
-     other.mpn == mpn &&
-     other.googleProductCategory == googleProductCategory &&
-     other.condition == condition &&
-     other.customLabel0 == customLabel0 &&
-     other.customLabel1 == customLabel1 &&
-     other.customLabel2 == customLabel2 &&
-     other.customLabel3 == customLabel3 &&
-     other.customLabel4 == customLabel4;
+    other.title == title &&
+    other.description == description &&
+    other.brand == brand &&
+    other.gtin == gtin &&
+    other.mpn == mpn &&
+    other.googleProductCategory == googleProductCategory &&
+    other.condition == condition &&
+    other.customLabel0 == customLabel0 &&
+    other.customLabel1 == customLabel1 &&
+    other.customLabel2 == customLabel2 &&
+    other.customLabel3 == customLabel3 &&
+    other.customLabel4 == customLabel4;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (title == null ? 0 : title.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (brand == null ? 0 : brand.hashCode) +
-    (gtin == null ? 0 : gtin.hashCode) +
-    (mpn == null ? 0 : mpn.hashCode) +
-    (googleProductCategory == null ? 0 : googleProductCategory.hashCode) +
-    (condition == null ? 0 : condition.hashCode) +
-    (customLabel0 == null ? 0 : customLabel0.hashCode) +
-    (customLabel1 == null ? 0 : customLabel1.hashCode) +
-    (customLabel2 == null ? 0 : customLabel2.hashCode) +
-    (customLabel3 == null ? 0 : customLabel3.hashCode) +
-    (customLabel4 == null ? 0 : customLabel4.hashCode);
+    // ignore: unnecessary_parenthesis
+    (title == null ? 0 : title!.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (brand == null ? 0 : brand!.hashCode) +
+    (gtin == null ? 0 : gtin!.hashCode) +
+    (mpn == null ? 0 : mpn!.hashCode) +
+    (googleProductCategory == null ? 0 : googleProductCategory!.hashCode) +
+    (condition == null ? 0 : condition!.hashCode) +
+    (customLabel0 == null ? 0 : customLabel0!.hashCode) +
+    (customLabel1 == null ? 0 : customLabel1!.hashCode) +
+    (customLabel2 == null ? 0 : customLabel2!.hashCode) +
+    (customLabel3 == null ? 0 : customLabel3!.hashCode) +
+    (customLabel4 == null ? 0 : customLabel4!.hashCode);
 
   @override
   String toString() => 'UpdateProductFeedItemRequest[title=$title, description=$description, brand=$brand, gtin=$gtin, mpn=$mpn, googleProductCategory=$googleProductCategory, condition=$condition, customLabel0=$customLabel0, customLabel1=$customLabel1, customLabel2=$customLabel2, customLabel3=$customLabel3, customLabel4=$customLabel4]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (title != null) {
-      json[r'title'] = title;
+    if (this.title != null) {
+      json[r'title'] = this.title;
+    } else {
+      json[r'title'] = null;
     }
-    if (description != null) {
-      json[r'description'] = description;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (brand != null) {
-      json[r'brand'] = brand;
+    if (this.brand != null) {
+      json[r'brand'] = this.brand;
+    } else {
+      json[r'brand'] = null;
     }
-    if (gtin != null) {
-      json[r'gtin'] = gtin;
+    if (this.gtin != null) {
+      json[r'gtin'] = this.gtin;
+    } else {
+      json[r'gtin'] = null;
     }
-    if (mpn != null) {
-      json[r'mpn'] = mpn;
+    if (this.mpn != null) {
+      json[r'mpn'] = this.mpn;
+    } else {
+      json[r'mpn'] = null;
     }
-    if (googleProductCategory != null) {
-      json[r'googleProductCategory'] = googleProductCategory;
+    if (this.googleProductCategory != null) {
+      json[r'googleProductCategory'] = this.googleProductCategory;
+    } else {
+      json[r'googleProductCategory'] = null;
     }
-    if (condition != null) {
-      json[r'condition'] = condition;
+    if (this.condition != null) {
+      json[r'condition'] = this.condition;
+    } else {
+      json[r'condition'] = null;
     }
-    if (customLabel0 != null) {
-      json[r'customLabel0'] = customLabel0;
+    if (this.customLabel0 != null) {
+      json[r'customLabel0'] = this.customLabel0;
+    } else {
+      json[r'customLabel0'] = null;
     }
-    if (customLabel1 != null) {
-      json[r'customLabel1'] = customLabel1;
+    if (this.customLabel1 != null) {
+      json[r'customLabel1'] = this.customLabel1;
+    } else {
+      json[r'customLabel1'] = null;
     }
-    if (customLabel2 != null) {
-      json[r'customLabel2'] = customLabel2;
+    if (this.customLabel2 != null) {
+      json[r'customLabel2'] = this.customLabel2;
+    } else {
+      json[r'customLabel2'] = null;
     }
-    if (customLabel3 != null) {
-      json[r'customLabel3'] = customLabel3;
+    if (this.customLabel3 != null) {
+      json[r'customLabel3'] = this.customLabel3;
+    } else {
+      json[r'customLabel3'] = null;
     }
-    if (customLabel4 != null) {
-      json[r'customLabel4'] = customLabel4;
+    if (this.customLabel4 != null) {
+      json[r'customLabel4'] = this.customLabel4;
+    } else {
+      json[r'customLabel4'] = null;
     }
     return json;
   }
@@ -129,9 +153,17 @@ class UpdateProductFeedItemRequest {
   /// Returns a new [UpdateProductFeedItemRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateProductFeedItemRequest fromJson(dynamic value) {
+  static UpdateProductFeedItemRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateProductFeedItemRequest(
         title: mapValueOfType<String>(json, r'title'),
         description: mapValueOfType<String>(json, r'description'),
@@ -150,70 +182,88 @@ class UpdateProductFeedItemRequest {
     return null;
   }
 
-  static List<UpdateProductFeedItemRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateProductFeedItemRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateProductFeedItemRequest>[];
+  static List<UpdateProductFeedItemRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateProductFeedItemRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateProductFeedItemRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateProductFeedItemRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateProductFeedItemRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateProductFeedItemRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateProductFeedItemRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateProductFeedItemRequest-objects as value to a dart map
-  static Map<String, List<UpdateProductFeedItemRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateProductFeedItemRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateProductFeedItemRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateProductFeedItemRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateProductFeedItemRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class UpdateProductFeedItemRequestConditionEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateProductFeedItemRequestConditionEnum._(this.value);
+enum UpdateProductFeedItemRequestConditionEnum {
+  new_._(r'new'),
+  used._(r'used'),
+  refurbished._(r'refurbished'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateProductFeedItemRequestConditionEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const new_ = UpdateProductFeedItemRequestConditionEnum._(r'new');
-  static const refurbished = UpdateProductFeedItemRequestConditionEnum._(r'refurbished');
-  static const used = UpdateProductFeedItemRequestConditionEnum._(r'used');
+  /// Returns the instance of [UpdateProductFeedItemRequestConditionEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateProductFeedItemRequestConditionEnum? fromJson(dynamic value) => UpdateProductFeedItemRequestConditionEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateProductFeedItemRequestConditionEnum].
-  static const values = <UpdateProductFeedItemRequestConditionEnum>[
-    new_,
-    refurbished,
-    used,
-  ];
-
-  static UpdateProductFeedItemRequestConditionEnum fromJson(dynamic value) =>
-    UpdateProductFeedItemRequestConditionEnumTypeTransformer().decode(value);
-
-  static List<UpdateProductFeedItemRequestConditionEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateProductFeedItemRequestConditionEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateProductFeedItemRequestConditionEnum>[];
+  /// Returns a [List] containing instances of [UpdateProductFeedItemRequestConditionEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateProductFeedItemRequestConditionEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateProductFeedItemRequestConditionEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateProductFeedItemRequestConditionEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateProductFeedItemRequestConditionEnum] to String,
@@ -223,9 +273,10 @@ class UpdateProductFeedItemRequestConditionEnumTypeTransformer {
 
   const UpdateProductFeedItemRequestConditionEnumTypeTransformer._();
 
-  String encode(UpdateProductFeedItemRequestConditionEnum data) => data.value;
+  String encode(UpdateProductFeedItemRequestConditionEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateProductFeedItemRequestConditionEnum.
+  /// Returns the instance of [UpdateProductFeedItemRequestConditionEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -233,14 +284,17 @@ class UpdateProductFeedItemRequestConditionEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateProductFeedItemRequestConditionEnum decode(dynamic data, {bool allowNull}) {
+  UpdateProductFeedItemRequestConditionEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateProductFeedItemRequestConditionEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'new': return UpdateProductFeedItemRequestConditionEnum.new_;
-        case r'refurbished': return UpdateProductFeedItemRequestConditionEnum.refurbished;
         case r'used': return UpdateProductFeedItemRequestConditionEnum.used;
+        case r'refurbished': return UpdateProductFeedItemRequestConditionEnum.refurbished;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -248,8 +302,8 @@ class UpdateProductFeedItemRequestConditionEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateProductFeedItemRequestConditionEnumTypeTransformer] instance.
-  static UpdateProductFeedItemRequestConditionEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateProductFeedItemRequestConditionEnumTypeTransformer? _instance;
 }
 
 

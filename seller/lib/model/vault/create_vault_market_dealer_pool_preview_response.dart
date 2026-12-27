@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateVaultMarketDealerPoolPreviewResponse {
   /// Returns a new [CreateVaultMarketDealerPoolPreviewResponse] instance.
   CreateVaultMarketDealerPoolPreviewResponse({
-    @required this.buyerFeeBps,
-    @required this.valueCents,
+    required this.buyerFeeBps,
+    required this.valueCents,
     this.bids = const [],
     this.asks = const [],
     this.bidLimit,
@@ -30,43 +30,47 @@ class CreateVaultMarketDealerPoolPreviewResponse {
   List<ListVaultMarketDealerPoolsItemLadderBids> asks;
 
   /// Why a side has fewer levels than the depth (null = full).
-  CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum bidLimit;
+  CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum? bidLimit;
 
-  CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum askLimit;
+  CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum? askLimit;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketDealerPoolPreviewResponse &&
-     other.buyerFeeBps == buyerFeeBps &&
-     other.valueCents == valueCents &&
-     other.bids == bids &&
-     other.asks == asks &&
-     other.bidLimit == bidLimit &&
-     other.askLimit == askLimit;
+    other.buyerFeeBps == buyerFeeBps &&
+    other.valueCents == valueCents &&
+    _deepEquality.equals(other.bids, bids) &&
+    _deepEquality.equals(other.asks, asks) &&
+    other.bidLimit == bidLimit &&
+    other.askLimit == askLimit;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (buyerFeeBps == null ? 0 : buyerFeeBps.hashCode) +
-    (valueCents == null ? 0 : valueCents.hashCode) +
-    (bids == null ? 0 : bids.hashCode) +
-    (asks == null ? 0 : asks.hashCode) +
-    (bidLimit == null ? 0 : bidLimit.hashCode) +
-    (askLimit == null ? 0 : askLimit.hashCode);
+    // ignore: unnecessary_parenthesis
+    (buyerFeeBps.hashCode) +
+    (valueCents.hashCode) +
+    (bids.hashCode) +
+    (asks.hashCode) +
+    (bidLimit == null ? 0 : bidLimit!.hashCode) +
+    (askLimit == null ? 0 : askLimit!.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketDealerPoolPreviewResponse[buyerFeeBps=$buyerFeeBps, valueCents=$valueCents, bids=$bids, asks=$asks, bidLimit=$bidLimit, askLimit=$askLimit]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'buyerFeeBps'] = buyerFeeBps;
-      json[r'valueCents'] = valueCents;
-      json[r'bids'] = bids;
-      json[r'asks'] = asks;
-    if (bidLimit != null) {
-      json[r'bidLimit'] = bidLimit;
+      json[r'buyerFeeBps'] = this.buyerFeeBps;
+      json[r'valueCents'] = this.valueCents;
+      json[r'bids'] = this.bids;
+      json[r'asks'] = this.asks;
+    if (this.bidLimit != null) {
+      json[r'bidLimit'] = this.bidLimit;
+    } else {
+      json[r'bidLimit'] = null;
     }
-    if (askLimit != null) {
-      json[r'askLimit'] = askLimit;
+    if (this.askLimit != null) {
+      json[r'askLimit'] = this.askLimit;
+    } else {
+      json[r'askLimit'] = null;
     }
     return json;
   }
@@ -74,16 +78,28 @@ class CreateVaultMarketDealerPoolPreviewResponse {
   /// Returns a new [CreateVaultMarketDealerPoolPreviewResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketDealerPoolPreviewResponse fromJson(dynamic value) {
+  static CreateVaultMarketDealerPoolPreviewResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'buyerFeeBps'), 'Required key "CreateVaultMarketDealerPoolPreviewResponse[buyerFeeBps]" is missing from JSON.');
+        assert(json[r'buyerFeeBps'] != null, 'Required key "CreateVaultMarketDealerPoolPreviewResponse[buyerFeeBps]" has a null value in JSON.');
+        assert(json.containsKey(r'valueCents'), 'Required key "CreateVaultMarketDealerPoolPreviewResponse[valueCents]" is missing from JSON.');
+        assert(json[r'valueCents'] != null, 'Required key "CreateVaultMarketDealerPoolPreviewResponse[valueCents]" has a null value in JSON.');
+        assert(json.containsKey(r'bids'), 'Required key "CreateVaultMarketDealerPoolPreviewResponse[bids]" is missing from JSON.');
+        assert(json[r'bids'] != null, 'Required key "CreateVaultMarketDealerPoolPreviewResponse[bids]" has a null value in JSON.');
+        assert(json.containsKey(r'asks'), 'Required key "CreateVaultMarketDealerPoolPreviewResponse[asks]" is missing from JSON.');
+        assert(json[r'asks'] != null, 'Required key "CreateVaultMarketDealerPoolPreviewResponse[asks]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketDealerPoolPreviewResponse(
-        buyerFeeBps: json[r'buyerFeeBps'] == null
-          ? null
-          : num.parse(json[r'buyerFeeBps'].toString()),
-        valueCents: json[r'valueCents'] == null
-          ? null
-          : num.parse(json[r'valueCents'].toString()),
+        buyerFeeBps: num.parse('${json[r'buyerFeeBps']}'),
+        valueCents: num.parse('${json[r'valueCents']}'),
         bids: ListVaultMarketDealerPoolsItemLadderBids.listFromJson(json[r'bids']),
         asks: ListVaultMarketDealerPoolsItemLadderBids.listFromJson(json[r'asks']),
         bidLimit: CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum.fromJson(json[r'bidLimit']),
@@ -93,74 +109,94 @@ class CreateVaultMarketDealerPoolPreviewResponse {
     return null;
   }
 
-  static List<CreateVaultMarketDealerPoolPreviewResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketDealerPoolPreviewResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketDealerPoolPreviewResponse>[];
+  static List<CreateVaultMarketDealerPoolPreviewResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketDealerPoolPreviewResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketDealerPoolPreviewResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketDealerPoolPreviewResponse> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketDealerPoolPreviewResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketDealerPoolPreviewResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketDealerPoolPreviewResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketDealerPoolPreviewResponse-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketDealerPoolPreviewResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketDealerPoolPreviewResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketDealerPoolPreviewResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketDealerPoolPreviewResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketDealerPoolPreviewResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'buyerFeeBps',
+    'valueCents',
+    'bids',
+    'asks',
+  };
 }
 
 /// Why a side has fewer levels than the depth (null = full).
-class CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum._(this.value);
+enum CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum {
+  floor._(r'floor'),
+  ceiling._(r'ceiling'),
+  noUnits._(r'no_units'),
+  noCash._(r'no_cash'),
+  curveEnd._(r'curve_end'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const floor = CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum._(r'floor');
-  static const ceiling = CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum._(r'ceiling');
-  static const noUnits = CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum._(r'no_units');
-  static const noCash = CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum._(r'no_cash');
-  static const curveEnd = CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum._(r'curve_end');
+  /// Returns the instance of [CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum? fromJson(dynamic value) => CreateVaultMarketDealerPoolPreviewResponseBidLimitEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum].
-  static const values = <CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum>[
-    floor,
-    ceiling,
-    noUnits,
-    noCash,
-    curveEnd,
-  ];
-
-  static CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum fromJson(dynamic value) =>
-    CreateVaultMarketDealerPoolPreviewResponseBidLimitEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum] to String,
@@ -170,9 +206,10 @@ class CreateVaultMarketDealerPoolPreviewResponseBidLimitEnumTypeTransformer {
 
   const CreateVaultMarketDealerPoolPreviewResponseBidLimitEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum data) => data.value;
+  String encode(CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum.
+  /// Returns the instance of [CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -180,16 +217,19 @@ class CreateVaultMarketDealerPoolPreviewResponseBidLimitEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'floor': return CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum.floor;
         case r'ceiling': return CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum.ceiling;
         case r'no_units': return CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum.noUnits;
         case r'no_cash': return CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum.noCash;
         case r'curve_end': return CreateVaultMarketDealerPoolPreviewResponseBidLimitEnum.curveEnd;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -197,46 +237,50 @@ class CreateVaultMarketDealerPoolPreviewResponseBidLimitEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketDealerPoolPreviewResponseBidLimitEnumTypeTransformer] instance.
-  static CreateVaultMarketDealerPoolPreviewResponseBidLimitEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketDealerPoolPreviewResponseBidLimitEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum._(this.value);
+enum CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum {
+  floor._(r'floor'),
+  ceiling._(r'ceiling'),
+  noUnits._(r'no_units'),
+  noCash._(r'no_cash'),
+  curveEnd._(r'curve_end'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const floor = CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum._(r'floor');
-  static const ceiling = CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum._(r'ceiling');
-  static const noUnits = CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum._(r'no_units');
-  static const noCash = CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum._(r'no_cash');
-  static const curveEnd = CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum._(r'curve_end');
+  /// Returns the instance of [CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum? fromJson(dynamic value) => CreateVaultMarketDealerPoolPreviewResponseAskLimitEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum].
-  static const values = <CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum>[
-    floor,
-    ceiling,
-    noUnits,
-    noCash,
-    curveEnd,
-  ];
-
-  static CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum fromJson(dynamic value) =>
-    CreateVaultMarketDealerPoolPreviewResponseAskLimitEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum] to String,
@@ -246,9 +290,10 @@ class CreateVaultMarketDealerPoolPreviewResponseAskLimitEnumTypeTransformer {
 
   const CreateVaultMarketDealerPoolPreviewResponseAskLimitEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum data) => data.value;
+  String encode(CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum.
+  /// Returns the instance of [CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -256,16 +301,19 @@ class CreateVaultMarketDealerPoolPreviewResponseAskLimitEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'floor': return CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum.floor;
         case r'ceiling': return CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum.ceiling;
         case r'no_units': return CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum.noUnits;
         case r'no_cash': return CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum.noCash;
         case r'curve_end': return CreateVaultMarketDealerPoolPreviewResponseAskLimitEnum.curveEnd;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -273,8 +321,8 @@ class CreateVaultMarketDealerPoolPreviewResponseAskLimitEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketDealerPoolPreviewResponseAskLimitEnumTypeTransformer] instance.
-  static CreateVaultMarketDealerPoolPreviewResponseAskLimitEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketDealerPoolPreviewResponseAskLimitEnumTypeTransformer? _instance;
 }
 
 

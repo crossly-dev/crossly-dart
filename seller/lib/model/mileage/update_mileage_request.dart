@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -25,88 +25,126 @@ class UpdateMileageRequest {
     this.sourcingLogRef,
   });
 
-  String date;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? date;
 
   /// One way when `roundTrip`; the trip's total otherwise. Optional when both places are given and driven before.
-  Object miles;
+  Object? miles;
 
-  String purpose;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? purpose;
 
-  String startLocation;
+  String? startLocation;
 
-  String endLocation;
+  String? endLocation;
 
-  String notes;
+  String? notes;
 
-  bool roundTrip;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? roundTrip;
 
-  String fromPlaceId;
+  String? fromPlaceId;
 
-  String toPlaceId;
+  String? toPlaceId;
 
-  String sourcingLogRef;
+  String? sourcingLogRef;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateMileageRequest &&
-     other.date == date &&
-     other.miles == miles &&
-     other.purpose == purpose &&
-     other.startLocation == startLocation &&
-     other.endLocation == endLocation &&
-     other.notes == notes &&
-     other.roundTrip == roundTrip &&
-     other.fromPlaceId == fromPlaceId &&
-     other.toPlaceId == toPlaceId &&
-     other.sourcingLogRef == sourcingLogRef;
+    other.date == date &&
+    other.miles == miles &&
+    other.purpose == purpose &&
+    other.startLocation == startLocation &&
+    other.endLocation == endLocation &&
+    other.notes == notes &&
+    other.roundTrip == roundTrip &&
+    other.fromPlaceId == fromPlaceId &&
+    other.toPlaceId == toPlaceId &&
+    other.sourcingLogRef == sourcingLogRef;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (date == null ? 0 : date.hashCode) +
-    (miles == null ? 0 : miles.hashCode) +
-    (purpose == null ? 0 : purpose.hashCode) +
-    (startLocation == null ? 0 : startLocation.hashCode) +
-    (endLocation == null ? 0 : endLocation.hashCode) +
-    (notes == null ? 0 : notes.hashCode) +
-    (roundTrip == null ? 0 : roundTrip.hashCode) +
-    (fromPlaceId == null ? 0 : fromPlaceId.hashCode) +
-    (toPlaceId == null ? 0 : toPlaceId.hashCode) +
-    (sourcingLogRef == null ? 0 : sourcingLogRef.hashCode);
+    // ignore: unnecessary_parenthesis
+    (date == null ? 0 : date!.hashCode) +
+    (miles == null ? 0 : miles!.hashCode) +
+    (purpose == null ? 0 : purpose!.hashCode) +
+    (startLocation == null ? 0 : startLocation!.hashCode) +
+    (endLocation == null ? 0 : endLocation!.hashCode) +
+    (notes == null ? 0 : notes!.hashCode) +
+    (roundTrip == null ? 0 : roundTrip!.hashCode) +
+    (fromPlaceId == null ? 0 : fromPlaceId!.hashCode) +
+    (toPlaceId == null ? 0 : toPlaceId!.hashCode) +
+    (sourcingLogRef == null ? 0 : sourcingLogRef!.hashCode);
 
   @override
   String toString() => 'UpdateMileageRequest[date=$date, miles=$miles, purpose=$purpose, startLocation=$startLocation, endLocation=$endLocation, notes=$notes, roundTrip=$roundTrip, fromPlaceId=$fromPlaceId, toPlaceId=$toPlaceId, sourcingLogRef=$sourcingLogRef]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (date != null) {
-      json[r'date'] = date;
+    if (this.date != null) {
+      json[r'date'] = this.date;
+    } else {
+      json[r'date'] = null;
     }
-    if (miles != null) {
-      json[r'miles'] = miles;
+    if (this.miles != null) {
+      json[r'miles'] = this.miles;
+    } else {
+      json[r'miles'] = null;
     }
-    if (purpose != null) {
-      json[r'purpose'] = purpose;
+    if (this.purpose != null) {
+      json[r'purpose'] = this.purpose;
+    } else {
+      json[r'purpose'] = null;
     }
-    if (startLocation != null) {
-      json[r'startLocation'] = startLocation;
+    if (this.startLocation != null) {
+      json[r'startLocation'] = this.startLocation;
+    } else {
+      json[r'startLocation'] = null;
     }
-    if (endLocation != null) {
-      json[r'endLocation'] = endLocation;
+    if (this.endLocation != null) {
+      json[r'endLocation'] = this.endLocation;
+    } else {
+      json[r'endLocation'] = null;
     }
-    if (notes != null) {
-      json[r'notes'] = notes;
+    if (this.notes != null) {
+      json[r'notes'] = this.notes;
+    } else {
+      json[r'notes'] = null;
     }
-    if (roundTrip != null) {
-      json[r'roundTrip'] = roundTrip;
+    if (this.roundTrip != null) {
+      json[r'roundTrip'] = this.roundTrip;
+    } else {
+      json[r'roundTrip'] = null;
     }
-    if (fromPlaceId != null) {
-      json[r'fromPlaceId'] = fromPlaceId;
+    if (this.fromPlaceId != null) {
+      json[r'fromPlaceId'] = this.fromPlaceId;
+    } else {
+      json[r'fromPlaceId'] = null;
     }
-    if (toPlaceId != null) {
-      json[r'toPlaceId'] = toPlaceId;
+    if (this.toPlaceId != null) {
+      json[r'toPlaceId'] = this.toPlaceId;
+    } else {
+      json[r'toPlaceId'] = null;
     }
-    if (sourcingLogRef != null) {
-      json[r'sourcingLogRef'] = sourcingLogRef;
+    if (this.sourcingLogRef != null) {
+      json[r'sourcingLogRef'] = this.sourcingLogRef;
+    } else {
+      json[r'sourcingLogRef'] = null;
     }
     return json;
   }
@@ -114,9 +152,17 @@ class UpdateMileageRequest {
   /// Returns a new [UpdateMileageRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateMileageRequest fromJson(dynamic value) {
+  static UpdateMileageRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateMileageRequest(
         date: mapValueOfType<String>(json, r'date'),
         miles: mapValueOfType<Object>(json, r'miles'),
@@ -133,36 +179,48 @@ class UpdateMileageRequest {
     return null;
   }
 
-  static List<UpdateMileageRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateMileageRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateMileageRequest>[];
+  static List<UpdateMileageRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateMileageRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateMileageRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateMileageRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateMileageRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateMileageRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateMileageRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateMileageRequest-objects as value to a dart map
-  static Map<String, List<UpdateMileageRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateMileageRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateMileageRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateMileageRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateMileageRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

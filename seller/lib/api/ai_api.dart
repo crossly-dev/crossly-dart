@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class AIApi {
-  AIApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  AIApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiCategorizeRequest] createAiCategorizeRequest (required):
-  Future<Response> createAiCategorizeWithHttpInfo(CreateAiCategorizeRequest createAiCategorizeRequest,) async {
-    // Verify required params are set.
-    if (createAiCategorizeRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiCategorizeRequest');
-    }
-
+  Future<Response> createAiCategorizeWithHttpInfo(CreateAiCategorizeRequest createAiCategorizeRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/categorize';
 
     // ignore: prefer_final_locals
-    Object postBody = createAiCategorizeRequest;
+    Object? postBody = createAiCategorizeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiCategorizeRequest] createAiCategorizeRequest (required):
-  Future<CreateAiCategorizeResponse> createAiCategorize(CreateAiCategorizeRequest createAiCategorizeRequest,) async {
-    final response = await createAiCategorizeWithHttpInfo(createAiCategorizeRequest,);
+  Future<CreateAiCategorizeResponse?> createAiCategorize(CreateAiCategorizeRequest createAiCategorizeRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAiCategorizeWithHttpInfo(createAiCategorizeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiCategorizeResponse',) as CreateAiCategorizeResponse;
     
     }
-    return Future<CreateAiCategorizeResponse>.value();
+    return null;
   }
 
   /// Taxonomy guess from a single base64 image.
@@ -82,23 +76,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiExtractReceiptRequest] createAiExtractReceiptRequest (required):
-  Future<Response> createAiCategorizeFromImageWithHttpInfo(CreateAiExtractReceiptRequest createAiExtractReceiptRequest,) async {
-    // Verify required params are set.
-    if (createAiExtractReceiptRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiExtractReceiptRequest');
-    }
-
+  Future<Response> createAiCategorizeFromImageWithHttpInfo(CreateAiExtractReceiptRequest createAiExtractReceiptRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/categorize-from-image';
 
     // ignore: prefer_final_locals
-    Object postBody = createAiExtractReceiptRequest;
+    Object? postBody = createAiExtractReceiptRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -109,8 +97,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -119,19 +107,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiExtractReceiptRequest] createAiExtractReceiptRequest (required):
-  Future<CreateAiCategorizeResponse> createAiCategorizeFromImage(CreateAiExtractReceiptRequest createAiExtractReceiptRequest,) async {
-    final response = await createAiCategorizeFromImageWithHttpInfo(createAiExtractReceiptRequest,);
+  Future<CreateAiCategorizeResponse?> createAiCategorizeFromImage(CreateAiExtractReceiptRequest createAiExtractReceiptRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAiCategorizeFromImageWithHttpInfo(createAiExtractReceiptRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiCategorizeResponse',) as CreateAiCategorizeResponse;
     
     }
-    return Future<CreateAiCategorizeResponse>.value();
+    return null;
   }
 
   /// Draft store copy (ads, branding, policy wording, lookbook copy) from the facts you give, on your AI key.
@@ -141,20 +129,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiCopyRequest] createAiCopyRequest:
-  Future<Response> createAiCopyWithHttpInfo({ CreateAiCopyRequest createAiCopyRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createAiCopyWithHttpInfo({ CreateAiCopyRequest? createAiCopyRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/copy';
 
     // ignore: prefer_final_locals
-    Object postBody = createAiCopyRequest;
+    Object? postBody = createAiCopyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -165,8 +150,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -175,19 +160,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiCopyRequest] createAiCopyRequest:
-  Future<CreateAiCopyResponse> createAiCopy({ CreateAiCopyRequest createAiCopyRequest, }) async {
-    final response = await createAiCopyWithHttpInfo( createAiCopyRequest: createAiCopyRequest, );
+  Future<CreateAiCopyResponse?> createAiCopy({ CreateAiCopyRequest? createAiCopyRequest, Future<void>? abortTrigger, }) async {
+    final response = await createAiCopyWithHttpInfo(createAiCopyRequest: createAiCopyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiCopyResponse',) as CreateAiCopyResponse;
     
     }
-    return Future<CreateAiCopyResponse>.value();
+    return null;
   }
 
   /// SEO-rewrite a listing description.
@@ -197,23 +182,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiEnhanceDescriptionRequest] createAiEnhanceDescriptionRequest (required):
-  Future<Response> createAiEnhanceDescriptionWithHttpInfo(CreateAiEnhanceDescriptionRequest createAiEnhanceDescriptionRequest,) async {
-    // Verify required params are set.
-    if (createAiEnhanceDescriptionRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiEnhanceDescriptionRequest');
-    }
-
+  Future<Response> createAiEnhanceDescriptionWithHttpInfo(CreateAiEnhanceDescriptionRequest createAiEnhanceDescriptionRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/enhance-description';
 
     // ignore: prefer_final_locals
-    Object postBody = createAiEnhanceDescriptionRequest;
+    Object? postBody = createAiEnhanceDescriptionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -224,8 +203,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -234,19 +213,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiEnhanceDescriptionRequest] createAiEnhanceDescriptionRequest (required):
-  Future<CreateAiEnhanceDescriptionResponse> createAiEnhanceDescription(CreateAiEnhanceDescriptionRequest createAiEnhanceDescriptionRequest,) async {
-    final response = await createAiEnhanceDescriptionWithHttpInfo(createAiEnhanceDescriptionRequest,);
+  Future<CreateAiEnhanceDescriptionResponse?> createAiEnhanceDescription(CreateAiEnhanceDescriptionRequest createAiEnhanceDescriptionRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAiEnhanceDescriptionWithHttpInfo(createAiEnhanceDescriptionRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiEnhanceDescriptionResponse',) as CreateAiEnhanceDescriptionResponse;
     
     }
-    return Future<CreateAiEnhanceDescriptionResponse>.value();
+    return null;
   }
 
   /// Rewrite title + description + tags in one call.
@@ -256,23 +235,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiEnhanceListingRequest] createAiEnhanceListingRequest (required):
-  Future<Response> createAiEnhanceListingWithHttpInfo(CreateAiEnhanceListingRequest createAiEnhanceListingRequest,) async {
-    // Verify required params are set.
-    if (createAiEnhanceListingRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiEnhanceListingRequest');
-    }
-
+  Future<Response> createAiEnhanceListingWithHttpInfo(CreateAiEnhanceListingRequest createAiEnhanceListingRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/enhance-listing';
 
     // ignore: prefer_final_locals
-    Object postBody = createAiEnhanceListingRequest;
+    Object? postBody = createAiEnhanceListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -283,8 +256,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -293,19 +266,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiEnhanceListingRequest] createAiEnhanceListingRequest (required):
-  Future<CreateAiEnhanceListingResponse> createAiEnhanceListing(CreateAiEnhanceListingRequest createAiEnhanceListingRequest,) async {
-    final response = await createAiEnhanceListingWithHttpInfo(createAiEnhanceListingRequest,);
+  Future<CreateAiEnhanceListingResponse?> createAiEnhanceListing(CreateAiEnhanceListingRequest createAiEnhanceListingRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAiEnhanceListingWithHttpInfo(createAiEnhanceListingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiEnhanceListingResponse',) as CreateAiEnhanceListingResponse;
     
     }
-    return Future<CreateAiEnhanceListingResponse>.value();
+    return null;
   }
 
   /// SEO-rewrite a listing title.
@@ -315,23 +288,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiEnhanceTitleRequest] createAiEnhanceTitleRequest (required):
-  Future<Response> createAiEnhanceTitleWithHttpInfo(CreateAiEnhanceTitleRequest createAiEnhanceTitleRequest,) async {
-    // Verify required params are set.
-    if (createAiEnhanceTitleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiEnhanceTitleRequest');
-    }
-
+  Future<Response> createAiEnhanceTitleWithHttpInfo(CreateAiEnhanceTitleRequest createAiEnhanceTitleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/enhance-title';
 
     // ignore: prefer_final_locals
-    Object postBody = createAiEnhanceTitleRequest;
+    Object? postBody = createAiEnhanceTitleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -342,8 +309,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -352,19 +319,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiEnhanceTitleRequest] createAiEnhanceTitleRequest (required):
-  Future<CreateAiEnhanceTitleResponse> createAiEnhanceTitle(CreateAiEnhanceTitleRequest createAiEnhanceTitleRequest,) async {
-    final response = await createAiEnhanceTitleWithHttpInfo(createAiEnhanceTitleRequest,);
+  Future<CreateAiEnhanceTitleResponse?> createAiEnhanceTitle(CreateAiEnhanceTitleRequest createAiEnhanceTitleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAiEnhanceTitleWithHttpInfo(createAiEnhanceTitleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiEnhanceTitleResponse',) as CreateAiEnhanceTitleResponse;
     
     }
-    return Future<CreateAiEnhanceTitleResponse>.value();
+    return null;
   }
 
   /// Structured data extraction from a receipt photo.
@@ -374,23 +341,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiExtractReceiptRequest] createAiExtractReceiptRequest (required):
-  Future<Response> createAiExtractReceiptWithHttpInfo(CreateAiExtractReceiptRequest createAiExtractReceiptRequest,) async {
-    // Verify required params are set.
-    if (createAiExtractReceiptRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiExtractReceiptRequest');
-    }
-
+  Future<Response> createAiExtractReceiptWithHttpInfo(CreateAiExtractReceiptRequest createAiExtractReceiptRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/extract-receipt';
 
     // ignore: prefer_final_locals
-    Object postBody = createAiExtractReceiptRequest;
+    Object? postBody = createAiExtractReceiptRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -401,8 +362,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -411,19 +372,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiExtractReceiptRequest] createAiExtractReceiptRequest (required):
-  Future<CreateAiExtractReceiptResponse> createAiExtractReceipt(CreateAiExtractReceiptRequest createAiExtractReceiptRequest,) async {
-    final response = await createAiExtractReceiptWithHttpInfo(createAiExtractReceiptRequest,);
+  Future<CreateAiExtractReceiptResponse?> createAiExtractReceipt(CreateAiExtractReceiptRequest createAiExtractReceiptRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAiExtractReceiptWithHttpInfo(createAiExtractReceiptRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiExtractReceiptResponse',) as CreateAiExtractReceiptResponse;
     
     }
-    return Future<CreateAiExtractReceiptResponse>.value();
+    return null;
   }
 
   /// Generate full listing fields from up to 4 image URLs.
@@ -433,23 +394,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiGenerateListingRequest] createAiGenerateListingRequest (required):
-  Future<Response> createAiGenerateListingWithHttpInfo(CreateAiGenerateListingRequest createAiGenerateListingRequest,) async {
-    // Verify required params are set.
-    if (createAiGenerateListingRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiGenerateListingRequest');
-    }
-
+  Future<Response> createAiGenerateListingWithHttpInfo(CreateAiGenerateListingRequest createAiGenerateListingRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/generate-listing';
 
     // ignore: prefer_final_locals
-    Object postBody = createAiGenerateListingRequest;
+    Object? postBody = createAiGenerateListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -460,8 +415,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -470,19 +425,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiGenerateListingRequest] createAiGenerateListingRequest (required):
-  Future<CreateAiMagicListingResponse> createAiGenerateListing(CreateAiGenerateListingRequest createAiGenerateListingRequest,) async {
-    final response = await createAiGenerateListingWithHttpInfo(createAiGenerateListingRequest,);
+  Future<CreateAiMagicListingResponse?> createAiGenerateListing(CreateAiGenerateListingRequest createAiGenerateListingRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAiGenerateListingWithHttpInfo(createAiGenerateListingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiMagicListingResponse',) as CreateAiMagicListingResponse;
     
     }
-    return Future<CreateAiMagicListingResponse>.value();
+    return null;
   }
 
   /// In-app help Q&A grounded in supplied docs.
@@ -492,23 +447,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiHelpRequest] createAiHelpRequest (required):
-  Future<Response> createAiHelpWithHttpInfo(CreateAiHelpRequest createAiHelpRequest,) async {
-    // Verify required params are set.
-    if (createAiHelpRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiHelpRequest');
-    }
-
+  Future<Response> createAiHelpWithHttpInfo(CreateAiHelpRequest createAiHelpRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/help';
 
     // ignore: prefer_final_locals
-    Object postBody = createAiHelpRequest;
+    Object? postBody = createAiHelpRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -519,8 +468,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -529,19 +478,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiHelpRequest] createAiHelpRequest (required):
-  Future<CreateAiHelpResponse> createAiHelp(CreateAiHelpRequest createAiHelpRequest,) async {
-    final response = await createAiHelpWithHttpInfo(createAiHelpRequest,);
+  Future<CreateAiHelpResponse?> createAiHelp(CreateAiHelpRequest createAiHelpRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAiHelpWithHttpInfo(createAiHelpRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiHelpResponse',) as CreateAiHelpResponse;
     
     }
-    return Future<CreateAiHelpResponse>.value();
+    return null;
   }
 
   /// Connect an AI provider key to the store, with scopes and priority.
@@ -551,20 +500,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiKeyRequest] createAiKeyRequest:
-  Future<Response> createAiKeyWithHttpInfo({ CreateAiKeyRequest createAiKeyRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createAiKeyWithHttpInfo({ CreateAiKeyRequest? createAiKeyRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/keys';
 
     // ignore: prefer_final_locals
-    Object postBody = createAiKeyRequest;
+    Object? postBody = createAiKeyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -575,8 +521,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -585,19 +531,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiKeyRequest] createAiKeyRequest:
-  Future<CreateAiKeyResponse> createAiKey({ CreateAiKeyRequest createAiKeyRequest, }) async {
-    final response = await createAiKeyWithHttpInfo( createAiKeyRequest: createAiKeyRequest, );
+  Future<CreateAiKeyResponse?> createAiKey({ CreateAiKeyRequest? createAiKeyRequest, Future<void>? abortTrigger, }) async {
+    final response = await createAiKeyWithHttpInfo(createAiKeyRequest: createAiKeyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiKeyResponse',) as CreateAiKeyResponse;
     
     }
-    return Future<CreateAiKeyResponse>.value();
+    return null;
   }
 
   /// Test an AI provider key before saving it.
@@ -607,20 +553,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiKeyTestRequest] createAiKeyTestRequest:
-  Future<Response> createAiKeyTestWithHttpInfo({ CreateAiKeyTestRequest createAiKeyTestRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createAiKeyTestWithHttpInfo({ CreateAiKeyTestRequest? createAiKeyTestRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/keys/test';
 
     // ignore: prefer_final_locals
-    Object postBody = createAiKeyTestRequest;
+    Object? postBody = createAiKeyTestRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -631,8 +574,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -641,19 +584,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiKeyTestRequest] createAiKeyTestRequest:
-  Future<CreateAiKeyTestResponse> createAiKeyTest({ CreateAiKeyTestRequest createAiKeyTestRequest, }) async {
-    final response = await createAiKeyTestWithHttpInfo( createAiKeyTestRequest: createAiKeyTestRequest, );
+  Future<CreateAiKeyTestResponse?> createAiKeyTest({ CreateAiKeyTestRequest? createAiKeyTestRequest, Future<void>? abortTrigger, }) async {
+    final response = await createAiKeyTestWithHttpInfo(createAiKeyTestRequest: createAiKeyTestRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiKeyTestResponse',) as CreateAiKeyTestResponse;
     
     }
-    return Future<CreateAiKeyTestResponse>.value();
+    return null;
   }
 
   /// Re-test a saved AI key.
@@ -663,24 +606,18 @@ class AIApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createAiKeyTestByIdWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createAiKeyTestByIdWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/keys/{id}/test'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -691,8 +628,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -701,19 +638,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateAiKeyTestResponse> createAiKeyTestById(String id,) async {
-    final response = await createAiKeyTestByIdWithHttpInfo(id,);
+  Future<CreateAiKeyTestResponse?> createAiKeyTestById(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createAiKeyTestByIdWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiKeyTestResponse',) as CreateAiKeyTestResponse;
     
     }
-    return Future<CreateAiKeyTestResponse>.value();
+    return null;
   }
 
   /// Generate full listing fields from base64 photos.
@@ -723,23 +660,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiMagicListingRequest] createAiMagicListingRequest (required):
-  Future<Response> createAiMagicListingWithHttpInfo(CreateAiMagicListingRequest createAiMagicListingRequest,) async {
-    // Verify required params are set.
-    if (createAiMagicListingRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAiMagicListingRequest');
-    }
-
+  Future<Response> createAiMagicListingWithHttpInfo(CreateAiMagicListingRequest createAiMagicListingRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/magic-listing';
 
     // ignore: prefer_final_locals
-    Object postBody = createAiMagicListingRequest;
+    Object? postBody = createAiMagicListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -750,8 +681,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -760,19 +691,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateAiMagicListingRequest] createAiMagicListingRequest (required):
-  Future<CreateAiMagicListingResponse> createAiMagicListing(CreateAiMagicListingRequest createAiMagicListingRequest,) async {
-    final response = await createAiMagicListingWithHttpInfo(createAiMagicListingRequest,);
+  Future<CreateAiMagicListingResponse?> createAiMagicListing(CreateAiMagicListingRequest createAiMagicListingRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAiMagicListingWithHttpInfo(createAiMagicListingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiMagicListingResponse',) as CreateAiMagicListingResponse;
     
     }
-    return Future<CreateAiMagicListingResponse>.value();
+    return null;
   }
 
   /// Live-ping a candidate BYO-key.
@@ -782,23 +713,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [UpdateAiKeyRequest] updateAiKeyRequest (required):
-  Future<Response> createAiTestKeyWithHttpInfo(UpdateAiKeyRequest updateAiKeyRequest,) async {
-    // Verify required params are set.
-    if (updateAiKeyRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateAiKeyRequest');
-    }
-
+  Future<Response> createAiTestKeyWithHttpInfo(UpdateAiKeyRequest updateAiKeyRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/test-key';
 
     // ignore: prefer_final_locals
-    Object postBody = updateAiKeyRequest;
+    Object? postBody = updateAiKeyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -809,8 +734,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -819,19 +744,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [UpdateAiKeyRequest] updateAiKeyRequest (required):
-  Future<CreateAiTestKeyResponse> createAiTestKey(UpdateAiKeyRequest updateAiKeyRequest,) async {
-    final response = await createAiTestKeyWithHttpInfo(updateAiKeyRequest,);
+  Future<CreateAiTestKeyResponse?> createAiTestKey(UpdateAiKeyRequest updateAiKeyRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAiTestKeyWithHttpInfo(updateAiKeyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiTestKeyResponse',) as CreateAiTestKeyResponse;
     
     }
-    return Future<CreateAiTestKeyResponse>.value();
+    return null;
   }
 
   /// Generate a listing photo with the caller's own image-provider key; the result is marked AI-generated.
@@ -841,20 +766,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateListingAiImageRequest] createListingAiImageRequest:
-  Future<Response> createListingAiImageWithHttpInfo({ CreateListingAiImageRequest createListingAiImageRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createListingAiImageWithHttpInfo({ CreateListingAiImageRequest? createListingAiImageRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/ai-image';
 
     // ignore: prefer_final_locals
-    Object postBody = createListingAiImageRequest;
+    Object? postBody = createListingAiImageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -865,8 +787,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -875,19 +797,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateListingAiImageRequest] createListingAiImageRequest:
-  Future<CreateListingAiImageResponse> createListingAiImage({ CreateListingAiImageRequest createListingAiImageRequest, }) async {
-    final response = await createListingAiImageWithHttpInfo( createListingAiImageRequest: createListingAiImageRequest, );
+  Future<CreateListingAiImageResponse?> createListingAiImage({ CreateListingAiImageRequest? createListingAiImageRequest, Future<void>? abortTrigger, }) async {
+    final response = await createListingAiImageWithHttpInfo(createListingAiImageRequest: createListingAiImageRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingAiImageResponse',) as CreateListingAiImageResponse;
     
     }
-    return Future<CreateListingAiImageResponse>.value();
+    return null;
   }
 
   /// Build the AI product-photo prompt for a listing (no image is generated).
@@ -897,20 +819,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateListingAiImagePromptRequest] createListingAiImagePromptRequest:
-  Future<Response> createListingAiImagePromptWithHttpInfo({ CreateListingAiImagePromptRequest createListingAiImagePromptRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createListingAiImagePromptWithHttpInfo({ CreateListingAiImagePromptRequest? createListingAiImagePromptRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/ai-image/prompt';
 
     // ignore: prefer_final_locals
-    Object postBody = createListingAiImagePromptRequest;
+    Object? postBody = createListingAiImagePromptRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -921,8 +840,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -931,19 +850,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [CreateListingAiImagePromptRequest] createListingAiImagePromptRequest:
-  Future<CreateListingAiImagePromptResponse> createListingAiImagePrompt({ CreateListingAiImagePromptRequest createListingAiImagePromptRequest, }) async {
-    final response = await createListingAiImagePromptWithHttpInfo( createListingAiImagePromptRequest: createListingAiImagePromptRequest, );
+  Future<CreateListingAiImagePromptResponse?> createListingAiImagePrompt({ CreateListingAiImagePromptRequest? createListingAiImagePromptRequest, Future<void>? abortTrigger, }) async {
+    final response = await createListingAiImagePromptWithHttpInfo(createListingAiImagePromptRequest: createListingAiImagePromptRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingAiImagePromptResponse',) as CreateListingAiImagePromptResponse;
     
     }
-    return Future<CreateListingAiImagePromptResponse>.value();
+    return null;
   }
 
   /// Remove the store's BYO-key for a provider.
@@ -953,24 +872,21 @@ class AIApi {
   /// Parameters:
   ///
   /// * [String] provider:
-  Future<Response> deleteAiKeyWithHttpInfo({ String provider, }) async {
-    // Verify required params are set.
-
+  Future<Response> deleteAiKeyWithHttpInfo({ String? provider, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/key';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (provider != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'provider', provider));
+      queryParams.addAll(_queryParams('', 'provider', provider));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -981,8 +897,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -991,19 +907,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [String] provider:
-  Future<SuccessResponse> deleteAiKey({ String provider, }) async {
-    final response = await deleteAiKeyWithHttpInfo( provider: provider, );
+  Future<SuccessResponse?> deleteAiKey({ String? provider, Future<void>? abortTrigger, }) async {
+    final response = await deleteAiKeyWithHttpInfo(provider: provider, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SuccessResponse',) as SuccessResponse;
     
     }
-    return Future<SuccessResponse>.value();
+    return null;
   }
 
   /// Disconnect an AI provider key.
@@ -1013,24 +929,18 @@ class AIApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteAiKeyByIdWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteAiKeyByIdWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/keys/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1041,8 +951,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1051,36 +961,35 @@ class AIApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<SuccessResponse> deleteAiKeyById(String id,) async {
-    final response = await deleteAiKeyByIdWithHttpInfo(id,);
+  Future<SuccessResponse?> deleteAiKeyById(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteAiKeyByIdWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SuccessResponse',) as SuccessResponse;
     
     }
-    return Future<SuccessResponse>.value();
+    return null;
   }
 
   /// The store's AI provider keys with their scopes and priority (never the key).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAiKeyWithHttpInfo() async {
+  Future<Response> getAiKeyWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/keys';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1091,42 +1000,41 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store's AI provider keys with their scopes and priority (never the key).
-  Future<GetAiKeyResponse> getAiKey() async {
-    final response = await getAiKeyWithHttpInfo();
+  Future<GetAiKeyResponse?> getAiKey({ Future<void>? abortTrigger, }) async {
+    final response = await getAiKeyWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAiKeyResponse',) as GetAiKeyResponse;
     
     }
-    return Future<GetAiKeyResponse>.value();
+    return null;
   }
 
   /// Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAiKeyResolutionWithHttpInfo() async {
+  Future<Response> getAiKeyResolutionWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/keys/resolution';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1137,42 +1045,41 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Which key runs each AI feature (store providers, your personal key, Crossly credits) and its calls in the last 30 days.
-  Future<GetAiKeyResolutionResponse> getAiKeyResolution() async {
-    final response = await getAiKeyResolutionWithHttpInfo();
+  Future<GetAiKeyResolutionResponse?> getAiKeyResolution({ Future<void>? abortTrigger, }) async {
+    final response = await getAiKeyResolutionWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAiKeyResolutionResponse',) as GetAiKeyResolutionResponse;
     
     }
-    return Future<GetAiKeyResolutionResponse>.value();
+    return null;
   }
 
   /// Static catalog of supported AI providers.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAiProviderWithHttpInfo() async {
+  Future<Response> getAiProviderWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/providers';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1183,42 +1090,41 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Static catalog of supported AI providers.
-  Future<GetAiProviderResponse> getAiProvider() async {
-    final response = await getAiProviderWithHttpInfo();
+  Future<GetAiProviderResponse?> getAiProvider({ Future<void>? abortTrigger, }) async {
+    final response = await getAiProviderWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAiProviderResponse',) as GetAiProviderResponse;
     
     }
-    return Future<GetAiProviderResponse>.value();
+    return null;
   }
 
   /// Which AI provider serves each feature of the store, in order, and whether it is on.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAiRoutingWithHttpInfo() async {
+  Future<Response> getAiRoutingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/routing';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1229,42 +1135,41 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Which AI provider serves each feature of the store, in order, and whether it is on.
-  Future<GetAiRoutingResponse> getAiRouting() async {
-    final response = await getAiRoutingWithHttpInfo();
+  Future<GetAiRoutingResponse?> getAiRouting({ Future<void>? abortTrigger, }) async {
+    final response = await getAiRoutingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAiRoutingResponse',) as GetAiRoutingResponse;
     
     }
-    return Future<GetAiRoutingResponse>.value();
+    return null;
   }
 
   /// BYO-key state for the calling user.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAiStatusWithHttpInfo() async {
+  Future<Response> getAiStatusWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/status';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1275,25 +1180,25 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// BYO-key state for the calling user.
-  Future<GetAiStatusResponse> getAiStatus() async {
-    final response = await getAiStatusWithHttpInfo();
+  Future<GetAiStatusResponse?> getAiStatus({ Future<void>? abortTrigger, }) async {
+    final response = await getAiStatusWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAiStatusResponse',) as GetAiStatusResponse;
     
     }
-    return Future<GetAiStatusResponse>.value();
+    return null;
   }
 
   /// Choose the AI image provider/model, independently of the text provider.
@@ -1303,20 +1208,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [UpdateAiImageConfigRequest] updateAiImageConfigRequest:
-  Future<Response> updateAiImageConfigWithHttpInfo({ UpdateAiImageConfigRequest updateAiImageConfigRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> updateAiImageConfigWithHttpInfo({ UpdateAiImageConfigRequest? updateAiImageConfigRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/image-config';
 
     // ignore: prefer_final_locals
-    Object postBody = updateAiImageConfigRequest;
+    Object? postBody = updateAiImageConfigRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1327,8 +1229,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1337,19 +1239,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [UpdateAiImageConfigRequest] updateAiImageConfigRequest:
-  Future<UpdateAiImageConfigResponse> updateAiImageConfig({ UpdateAiImageConfigRequest updateAiImageConfigRequest, }) async {
-    final response = await updateAiImageConfigWithHttpInfo( updateAiImageConfigRequest: updateAiImageConfigRequest, );
+  Future<UpdateAiImageConfigResponse?> updateAiImageConfig({ UpdateAiImageConfigRequest? updateAiImageConfigRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateAiImageConfigWithHttpInfo(updateAiImageConfigRequest: updateAiImageConfigRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateAiImageConfigResponse',) as UpdateAiImageConfigResponse;
     
     }
-    return Future<UpdateAiImageConfigResponse>.value();
+    return null;
   }
 
   /// Save a BYO-key for an AI provider on the store and make it the store's default.
@@ -1359,23 +1261,17 @@ class AIApi {
   /// Parameters:
   ///
   /// * [UpdateAiKeyRequest] updateAiKeyRequest (required):
-  Future<Response> updateAiKeyWithHttpInfo(UpdateAiKeyRequest updateAiKeyRequest,) async {
-    // Verify required params are set.
-    if (updateAiKeyRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateAiKeyRequest');
-    }
-
+  Future<Response> updateAiKeyWithHttpInfo(UpdateAiKeyRequest updateAiKeyRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/key';
 
     // ignore: prefer_final_locals
-    Object postBody = updateAiKeyRequest;
+    Object? postBody = updateAiKeyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1386,8 +1282,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1396,19 +1292,19 @@ class AIApi {
   /// Parameters:
   ///
   /// * [UpdateAiKeyRequest] updateAiKeyRequest (required):
-  Future<SuccessResponse> updateAiKey(UpdateAiKeyRequest updateAiKeyRequest,) async {
-    final response = await updateAiKeyWithHttpInfo(updateAiKeyRequest,);
+  Future<SuccessResponse?> updateAiKey(UpdateAiKeyRequest updateAiKeyRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateAiKeyWithHttpInfo(updateAiKeyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SuccessResponse',) as SuccessResponse;
     
     }
-    return Future<SuccessResponse>.value();
+    return null;
   }
 
   /// Edit an AI key: replace it, rename it, or change its scopes, priority and models.
@@ -1420,24 +1316,18 @@ class AIApi {
   /// * [String] id (required):
   ///
   /// * [UpdateAiKeyByIdRequest] updateAiKeyByIdRequest:
-  Future<Response> updateAiKeyByIdWithHttpInfo(String id, { UpdateAiKeyByIdRequest updateAiKeyByIdRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updateAiKeyByIdWithHttpInfo(String id, { UpdateAiKeyByIdRequest? updateAiKeyByIdRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/keys/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateAiKeyByIdRequest;
+    Object? postBody = updateAiKeyByIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1448,8 +1338,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1460,19 +1350,19 @@ class AIApi {
   /// * [String] id (required):
   ///
   /// * [UpdateAiKeyByIdRequest] updateAiKeyByIdRequest:
-  Future<CreateAiKeyResponse> updateAiKeyById(String id, { UpdateAiKeyByIdRequest updateAiKeyByIdRequest, }) async {
-    final response = await updateAiKeyByIdWithHttpInfo(id,  updateAiKeyByIdRequest: updateAiKeyByIdRequest, );
+  Future<CreateAiKeyResponse?> updateAiKeyById(String id, { UpdateAiKeyByIdRequest? updateAiKeyByIdRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateAiKeyByIdWithHttpInfo(id, updateAiKeyByIdRequest: updateAiKeyByIdRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAiKeyResponse',) as CreateAiKeyResponse;
     
     }
-    return Future<CreateAiKeyResponse>.value();
+    return null;
   }
 
   /// Set one AI feature's provider chain, model or on/off.
@@ -1484,24 +1374,18 @@ class AIApi {
   /// * [String] scope (required):
   ///
   /// * [UpdateAiRoutingRequest] updateAiRoutingRequest:
-  Future<Response> updateAiRoutingWithHttpInfo(String scope, { UpdateAiRoutingRequest updateAiRoutingRequest, }) async {
-    // Verify required params are set.
-    if (scope == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: scope');
-    }
-
+  Future<Response> updateAiRoutingWithHttpInfo(String scope, { UpdateAiRoutingRequest? updateAiRoutingRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ai/routing/{scope}'
       .replaceAll('{scope}', scope);
 
     // ignore: prefer_final_locals
-    Object postBody = updateAiRoutingRequest;
+    Object? postBody = updateAiRoutingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1512,8 +1396,8 @@ class AIApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1524,18 +1408,18 @@ class AIApi {
   /// * [String] scope (required):
   ///
   /// * [UpdateAiRoutingRequest] updateAiRoutingRequest:
-  Future<UpdateAiRoutingResponse> updateAiRouting(String scope, { UpdateAiRoutingRequest updateAiRoutingRequest, }) async {
-    final response = await updateAiRoutingWithHttpInfo(scope,  updateAiRoutingRequest: updateAiRoutingRequest, );
+  Future<UpdateAiRoutingResponse?> updateAiRouting(String scope, { UpdateAiRoutingRequest? updateAiRoutingRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateAiRoutingWithHttpInfo(scope, updateAiRoutingRequest: updateAiRoutingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateAiRoutingResponse',) as UpdateAiRoutingResponse;
     
     }
-    return Future<UpdateAiRoutingResponse>.value();
+    return null;
   }
 }

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,15 +14,15 @@ class GetInventorySellThroughResponseDataCurrent {
   /// Returns a new [GetInventorySellThroughResponseDataCurrent] instance.
   GetInventorySellThroughResponseDataCurrent({
     this.rate,
-    @required this.cohortSize,
-    @required this.cohortSold,
-    @required this.maturityDays,
-    @required this.tooYoungToJudge,
-    @required this.n,
-    @required this.immature,
+    required this.cohortSize,
+    required this.cohortSold,
+    required this.maturityDays,
+    required this.tooYoungToJudge,
+    required this.n,
+    required this.immature,
   });
 
-  num rate;
+  num? rate;
 
   num cohortSize;
 
@@ -40,103 +40,133 @@ class GetInventorySellThroughResponseDataCurrent {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetInventorySellThroughResponseDataCurrent &&
-     other.rate == rate &&
-     other.cohortSize == cohortSize &&
-     other.cohortSold == cohortSold &&
-     other.maturityDays == maturityDays &&
-     other.tooYoungToJudge == tooYoungToJudge &&
-     other.n == n &&
-     other.immature == immature;
+    other.rate == rate &&
+    other.cohortSize == cohortSize &&
+    other.cohortSold == cohortSold &&
+    other.maturityDays == maturityDays &&
+    other.tooYoungToJudge == tooYoungToJudge &&
+    other.n == n &&
+    other.immature == immature;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (rate == null ? 0 : rate.hashCode) +
-    (cohortSize == null ? 0 : cohortSize.hashCode) +
-    (cohortSold == null ? 0 : cohortSold.hashCode) +
-    (maturityDays == null ? 0 : maturityDays.hashCode) +
-    (tooYoungToJudge == null ? 0 : tooYoungToJudge.hashCode) +
-    (n == null ? 0 : n.hashCode) +
-    (immature == null ? 0 : immature.hashCode);
+    // ignore: unnecessary_parenthesis
+    (rate == null ? 0 : rate!.hashCode) +
+    (cohortSize.hashCode) +
+    (cohortSold.hashCode) +
+    (maturityDays.hashCode) +
+    (tooYoungToJudge.hashCode) +
+    (n.hashCode) +
+    (immature.hashCode);
 
   @override
   String toString() => 'GetInventorySellThroughResponseDataCurrent[rate=$rate, cohortSize=$cohortSize, cohortSold=$cohortSold, maturityDays=$maturityDays, tooYoungToJudge=$tooYoungToJudge, n=$n, immature=$immature]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (rate != null) {
-      json[r'rate'] = rate;
+    if (this.rate != null) {
+      json[r'rate'] = this.rate;
+    } else {
+      json[r'rate'] = null;
     }
-      json[r'cohortSize'] = cohortSize;
-      json[r'cohortSold'] = cohortSold;
-      json[r'maturityDays'] = maturityDays;
-      json[r'tooYoungToJudge'] = tooYoungToJudge;
-      json[r'n'] = n;
-      json[r'immature'] = immature;
+      json[r'cohortSize'] = this.cohortSize;
+      json[r'cohortSold'] = this.cohortSold;
+      json[r'maturityDays'] = this.maturityDays;
+      json[r'tooYoungToJudge'] = this.tooYoungToJudge;
+      json[r'n'] = this.n;
+      json[r'immature'] = this.immature;
     return json;
   }
 
   /// Returns a new [GetInventorySellThroughResponseDataCurrent] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetInventorySellThroughResponseDataCurrent fromJson(dynamic value) {
+  static GetInventorySellThroughResponseDataCurrent? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'cohortSize'), 'Required key "GetInventorySellThroughResponseDataCurrent[cohortSize]" is missing from JSON.');
+        assert(json[r'cohortSize'] != null, 'Required key "GetInventorySellThroughResponseDataCurrent[cohortSize]" has a null value in JSON.');
+        assert(json.containsKey(r'cohortSold'), 'Required key "GetInventorySellThroughResponseDataCurrent[cohortSold]" is missing from JSON.');
+        assert(json[r'cohortSold'] != null, 'Required key "GetInventorySellThroughResponseDataCurrent[cohortSold]" has a null value in JSON.');
+        assert(json.containsKey(r'maturityDays'), 'Required key "GetInventorySellThroughResponseDataCurrent[maturityDays]" is missing from JSON.');
+        assert(json[r'maturityDays'] != null, 'Required key "GetInventorySellThroughResponseDataCurrent[maturityDays]" has a null value in JSON.');
+        assert(json.containsKey(r'tooYoungToJudge'), 'Required key "GetInventorySellThroughResponseDataCurrent[tooYoungToJudge]" is missing from JSON.');
+        assert(json[r'tooYoungToJudge'] != null, 'Required key "GetInventorySellThroughResponseDataCurrent[tooYoungToJudge]" has a null value in JSON.');
+        assert(json.containsKey(r'n'), 'Required key "GetInventorySellThroughResponseDataCurrent[n]" is missing from JSON.');
+        assert(json[r'n'] != null, 'Required key "GetInventorySellThroughResponseDataCurrent[n]" has a null value in JSON.');
+        assert(json.containsKey(r'immature'), 'Required key "GetInventorySellThroughResponseDataCurrent[immature]" is missing from JSON.');
+        assert(json[r'immature'] != null, 'Required key "GetInventorySellThroughResponseDataCurrent[immature]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetInventorySellThroughResponseDataCurrent(
         rate: json[r'rate'] == null
-          ? null
-          : num.parse(json[r'rate'].toString()),
-        cohortSize: json[r'cohortSize'] == null
-          ? null
-          : num.parse(json[r'cohortSize'].toString()),
-        cohortSold: json[r'cohortSold'] == null
-          ? null
-          : num.parse(json[r'cohortSold'].toString()),
-        maturityDays: json[r'maturityDays'] == null
-          ? null
-          : num.parse(json[r'maturityDays'].toString()),
-        tooYoungToJudge: mapValueOfType<bool>(json, r'tooYoungToJudge'),
-        n: json[r'n'] == null
-          ? null
-          : num.parse(json[r'n'].toString()),
-        immature: json[r'immature'] == null
-          ? null
-          : num.parse(json[r'immature'].toString()),
+            ? null
+            : num.parse('${json[r'rate']}'),
+        cohortSize: num.parse('${json[r'cohortSize']}'),
+        cohortSold: num.parse('${json[r'cohortSold']}'),
+        maturityDays: num.parse('${json[r'maturityDays']}'),
+        tooYoungToJudge: mapValueOfType<bool>(json, r'tooYoungToJudge')!,
+        n: num.parse('${json[r'n']}'),
+        immature: num.parse('${json[r'immature']}'),
       );
     }
     return null;
   }
 
-  static List<GetInventorySellThroughResponseDataCurrent> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetInventorySellThroughResponseDataCurrent.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetInventorySellThroughResponseDataCurrent>[];
+  static List<GetInventorySellThroughResponseDataCurrent> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetInventorySellThroughResponseDataCurrent>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetInventorySellThroughResponseDataCurrent.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetInventorySellThroughResponseDataCurrent> mapFromJson(dynamic json) {
     final map = <String, GetInventorySellThroughResponseDataCurrent>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetInventorySellThroughResponseDataCurrent.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetInventorySellThroughResponseDataCurrent.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetInventorySellThroughResponseDataCurrent-objects as value to a dart map
-  static Map<String, List<GetInventorySellThroughResponseDataCurrent>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetInventorySellThroughResponseDataCurrent>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetInventorySellThroughResponseDataCurrent>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetInventorySellThroughResponseDataCurrent.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetInventorySellThroughResponseDataCurrent.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'cohortSize',
+    'cohortSold',
+    'maturityDays',
+    'tooYoungToJudge',
+    'n',
+    'immature',
+  };
 }
 

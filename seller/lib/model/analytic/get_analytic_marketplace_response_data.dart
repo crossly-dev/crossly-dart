@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetAnalyticMarketplaceResponseData {
   /// Returns a new [GetAnalyticMarketplaceResponseData] instance.
   GetAnalyticMarketplaceResponseData({
-    @required this.period,
+    required this.period,
     this.rows = const [],
     this.headToHead,
-    @required this.health,
+    required this.health,
     this.insights = const [],
     this.returnReasons = const [],
   });
@@ -25,7 +25,7 @@ class GetAnalyticMarketplaceResponseData {
 
   List<GetAnalyticMarketplaceResponseDataRows> rows;
 
-  GetAnalyticMarketplaceResponseDataHeadToHead headToHead;
+  GetAnalyticMarketplaceResponseDataHeadToHead? headToHead;
 
   GetAnalyticInventoryResponseDataHealth health;
 
@@ -36,50 +36,70 @@ class GetAnalyticMarketplaceResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticMarketplaceResponseData &&
-     other.period == period &&
-     other.rows == rows &&
-     other.headToHead == headToHead &&
-     other.health == health &&
-     other.insights == insights &&
-     other.returnReasons == returnReasons;
+    other.period == period &&
+    _deepEquality.equals(other.rows, rows) &&
+    other.headToHead == headToHead &&
+    other.health == health &&
+    _deepEquality.equals(other.insights, insights) &&
+    _deepEquality.equals(other.returnReasons, returnReasons);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (period == null ? 0 : period.hashCode) +
-    (rows == null ? 0 : rows.hashCode) +
-    (headToHead == null ? 0 : headToHead.hashCode) +
-    (health == null ? 0 : health.hashCode) +
-    (insights == null ? 0 : insights.hashCode) +
-    (returnReasons == null ? 0 : returnReasons.hashCode);
+    // ignore: unnecessary_parenthesis
+    (period.hashCode) +
+    (rows.hashCode) +
+    (headToHead == null ? 0 : headToHead!.hashCode) +
+    (health.hashCode) +
+    (insights.hashCode) +
+    (returnReasons.hashCode);
 
   @override
   String toString() => 'GetAnalyticMarketplaceResponseData[period=$period, rows=$rows, headToHead=$headToHead, health=$health, insights=$insights, returnReasons=$returnReasons]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'period'] = period;
-      json[r'rows'] = rows;
-    if (headToHead != null) {
-      json[r'headToHead'] = headToHead;
+      json[r'period'] = this.period;
+      json[r'rows'] = this.rows;
+    if (this.headToHead != null) {
+      json[r'headToHead'] = this.headToHead;
+    } else {
+      json[r'headToHead'] = null;
     }
-      json[r'health'] = health;
-      json[r'insights'] = insights;
-      json[r'returnReasons'] = returnReasons;
+      json[r'health'] = this.health;
+      json[r'insights'] = this.insights;
+      json[r'returnReasons'] = this.returnReasons;
     return json;
   }
 
   /// Returns a new [GetAnalyticMarketplaceResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticMarketplaceResponseData fromJson(dynamic value) {
+  static GetAnalyticMarketplaceResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'period'), 'Required key "GetAnalyticMarketplaceResponseData[period]" is missing from JSON.');
+        assert(json[r'period'] != null, 'Required key "GetAnalyticMarketplaceResponseData[period]" has a null value in JSON.');
+        assert(json.containsKey(r'rows'), 'Required key "GetAnalyticMarketplaceResponseData[rows]" is missing from JSON.');
+        assert(json[r'rows'] != null, 'Required key "GetAnalyticMarketplaceResponseData[rows]" has a null value in JSON.');
+        assert(json.containsKey(r'health'), 'Required key "GetAnalyticMarketplaceResponseData[health]" is missing from JSON.');
+        assert(json[r'health'] != null, 'Required key "GetAnalyticMarketplaceResponseData[health]" has a null value in JSON.');
+        assert(json.containsKey(r'insights'), 'Required key "GetAnalyticMarketplaceResponseData[insights]" is missing from JSON.');
+        assert(json[r'insights'] != null, 'Required key "GetAnalyticMarketplaceResponseData[insights]" has a null value in JSON.');
+        assert(json.containsKey(r'returnReasons'), 'Required key "GetAnalyticMarketplaceResponseData[returnReasons]" is missing from JSON.');
+        assert(json[r'returnReasons'] != null, 'Required key "GetAnalyticMarketplaceResponseData[returnReasons]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAnalyticMarketplaceResponseData(
-        period: GetAnalyticInventoryResponseDataPeriod.fromJson(json[r'period']),
+        period: GetAnalyticInventoryResponseDataPeriod.fromJson(json[r'period'])!,
         rows: GetAnalyticMarketplaceResponseDataRows.listFromJson(json[r'rows']),
         headToHead: GetAnalyticMarketplaceResponseDataHeadToHead.fromJson(json[r'headToHead']),
-        health: GetAnalyticInventoryResponseDataHealth.fromJson(json[r'health']),
+        health: GetAnalyticInventoryResponseDataHealth.fromJson(json[r'health'])!,
         insights: GetAnalyticMarketplaceResponseDataInsights.listFromJson(json[r'insights']),
         returnReasons: GetAnalyticMarketplaceResponseDataReturnReasons.listFromJson(json[r'returnReasons']),
       );
@@ -87,36 +107,53 @@ class GetAnalyticMarketplaceResponseData {
     return null;
   }
 
-  static List<GetAnalyticMarketplaceResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticMarketplaceResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticMarketplaceResponseData>[];
+  static List<GetAnalyticMarketplaceResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticMarketplaceResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticMarketplaceResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticMarketplaceResponseData> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticMarketplaceResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticMarketplaceResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticMarketplaceResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticMarketplaceResponseData-objects as value to a dart map
-  static Map<String, List<GetAnalyticMarketplaceResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticMarketplaceResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticMarketplaceResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticMarketplaceResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticMarketplaceResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'period',
+    'rows',
+    'health',
+    'insights',
+    'returnReasons',
+  };
 }
 

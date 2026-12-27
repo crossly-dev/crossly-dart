@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateStallBookResponseBookingOwner {
   /// Returns a new [CreateStallBookResponseBookingOwner] instance.
   CreateStallBookResponseBookingOwner({
-    @required this.kind,
-    @required this.isCrossly,
+    required this.kind,
+    required this.isCrossly,
   });
 
   String kind;
@@ -23,69 +23,95 @@ class CreateStallBookResponseBookingOwner {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateStallBookResponseBookingOwner &&
-     other.kind == kind &&
-     other.isCrossly == isCrossly;
+    other.kind == kind &&
+    other.isCrossly == isCrossly;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (isCrossly == null ? 0 : isCrossly.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (isCrossly.hashCode);
 
   @override
   String toString() => 'CreateStallBookResponseBookingOwner[kind=$kind, isCrossly=$isCrossly]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'isCrossly'] = isCrossly;
+      json[r'kind'] = this.kind;
+      json[r'isCrossly'] = this.isCrossly;
     return json;
   }
 
   /// Returns a new [CreateStallBookResponseBookingOwner] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateStallBookResponseBookingOwner fromJson(dynamic value) {
+  static CreateStallBookResponseBookingOwner? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "CreateStallBookResponseBookingOwner[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreateStallBookResponseBookingOwner[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'isCrossly'), 'Required key "CreateStallBookResponseBookingOwner[isCrossly]" is missing from JSON.');
+        assert(json[r'isCrossly'] != null, 'Required key "CreateStallBookResponseBookingOwner[isCrossly]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateStallBookResponseBookingOwner(
-        kind: mapValueOfType<String>(json, r'kind'),
-        isCrossly: mapValueOfType<bool>(json, r'isCrossly'),
+        kind: mapValueOfType<String>(json, r'kind')!,
+        isCrossly: mapValueOfType<bool>(json, r'isCrossly')!,
       );
     }
     return null;
   }
 
-  static List<CreateStallBookResponseBookingOwner> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateStallBookResponseBookingOwner.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateStallBookResponseBookingOwner>[];
+  static List<CreateStallBookResponseBookingOwner> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateStallBookResponseBookingOwner>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateStallBookResponseBookingOwner.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateStallBookResponseBookingOwner> mapFromJson(dynamic json) {
     final map = <String, CreateStallBookResponseBookingOwner>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateStallBookResponseBookingOwner.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateStallBookResponseBookingOwner.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateStallBookResponseBookingOwner-objects as value to a dart map
-  static Map<String, List<CreateStallBookResponseBookingOwner>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateStallBookResponseBookingOwner>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateStallBookResponseBookingOwner>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateStallBookResponseBookingOwner.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateStallBookResponseBookingOwner.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'isCrossly',
+  };
 }
 

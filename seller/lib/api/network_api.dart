@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,25 +12,24 @@ part of openapi.api;
 
 
 class NetworkApi {
-  NetworkApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  NetworkApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
   /// Join the Crossly Network reciprocal engagement pool.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createNetworkPoolWithHttpInfo() async {
+  Future<Response> createNetworkPoolWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/network/pool';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -41,42 +40,41 @@ class NetworkApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Join the Crossly Network reciprocal engagement pool.
-  Future<CreateNetworkPoolResponse> createNetworkPool() async {
-    final response = await createNetworkPoolWithHttpInfo();
+  Future<CreateNetworkPoolResponse?> createNetworkPool({ Future<void>? abortTrigger, }) async {
+    final response = await createNetworkPoolWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateNetworkPoolResponse',) as CreateNetworkPoolResponse;
     
     }
-    return Future<CreateNetworkPoolResponse>.value();
+    return null;
   }
 
   /// Leave the Crossly Network pool.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> deleteNetworkPoolWithHttpInfo() async {
+  Future<Response> deleteNetworkPoolWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/network/pool';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -87,42 +85,41 @@ class NetworkApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Leave the Crossly Network pool.
-  Future<OkResponse> deleteNetworkPool() async {
-    final response = await deleteNetworkPoolWithHttpInfo();
+  Future<OkResponse?> deleteNetworkPool({ Future<void>? abortTrigger, }) async {
+    final response = await deleteNetworkPoolWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// The seller's Crossly Network pool membership row.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getNetworkPoolWithHttpInfo() async {
+  Future<Response> getNetworkPoolWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/network/pool';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -133,42 +130,41 @@ class NetworkApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The seller's Crossly Network pool membership row.
-  Future<GetNetworkPoolResponse> getNetworkPool() async {
-    final response = await getNetworkPoolWithHttpInfo();
+  Future<GetNetworkPoolResponse?> getNetworkPool({ Future<void>? abortTrigger, }) async {
+    final response = await getNetworkPoolWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetNetworkPoolResponse',) as GetNetworkPoolResponse;
     
     }
-    return Future<GetNetworkPoolResponse>.value();
+    return null;
   }
 
   /// Total members in the Crossly Network pool.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getNetworkPoolSizeWithHttpInfo() async {
+  Future<Response> getNetworkPoolSizeWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/network/pool/size';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -179,25 +175,25 @@ class NetworkApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Total members in the Crossly Network pool.
-  Future<GetNetworkPoolSizeResponse> getNetworkPoolSize() async {
-    final response = await getNetworkPoolSizeWithHttpInfo();
+  Future<GetNetworkPoolSizeResponse?> getNetworkPoolSize({ Future<void>? abortTrigger, }) async {
+    final response = await getNetworkPoolSizeWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetNetworkPoolSizeResponse',) as GetNetworkPoolSizeResponse;
     
     }
-    return Future<GetNetworkPoolSizeResponse>.value();
+    return null;
   }
 
   /// Recent engagement history — both sent and received.
@@ -207,24 +203,21 @@ class NetworkApi {
   /// Parameters:
   ///
   /// * [int] limit:
-  Future<Response> listNetworkPoolLogWithHttpInfo({ int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listNetworkPoolLogWithHttpInfo({ int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/network/pool/log';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -235,8 +228,8 @@ class NetworkApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -245,19 +238,19 @@ class NetworkApi {
   /// Parameters:
   ///
   /// * [int] limit:
-  Future<ListNetworkPoolLogResponse> listNetworkPoolLog({ int limit, }) async {
-    final response = await listNetworkPoolLogWithHttpInfo( limit: limit, );
+  Future<ListNetworkPoolLogResponse?> listNetworkPoolLog({ int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listNetworkPoolLogWithHttpInfo(limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListNetworkPoolLogResponse',) as ListNetworkPoolLogResponse;
     
     }
-    return Future<ListNetworkPoolLogResponse>.value();
+    return null;
   }
 
   /// Update per-action toggles + platforms on pool membership.
@@ -267,23 +260,17 @@ class NetworkApi {
   /// Parameters:
   ///
   /// * [UpdateNetworkPoolRequest] updateNetworkPoolRequest (required):
-  Future<Response> updateNetworkPoolWithHttpInfo(UpdateNetworkPoolRequest updateNetworkPoolRequest,) async {
-    // Verify required params are set.
-    if (updateNetworkPoolRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateNetworkPoolRequest');
-    }
-
+  Future<Response> updateNetworkPoolWithHttpInfo(UpdateNetworkPoolRequest updateNetworkPoolRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/network/pool';
 
     // ignore: prefer_final_locals
-    Object postBody = updateNetworkPoolRequest;
+    Object? postBody = updateNetworkPoolRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -294,8 +281,8 @@ class NetworkApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -304,18 +291,18 @@ class NetworkApi {
   /// Parameters:
   ///
   /// * [UpdateNetworkPoolRequest] updateNetworkPoolRequest (required):
-  Future<OkResponse> updateNetworkPool(UpdateNetworkPoolRequest updateNetworkPoolRequest,) async {
-    final response = await updateNetworkPoolWithHttpInfo(updateNetworkPoolRequest,);
+  Future<OkResponse?> updateNetworkPool(UpdateNetworkPoolRequest updateNetworkPoolRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateNetworkPoolWithHttpInfo(updateNetworkPoolRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 }

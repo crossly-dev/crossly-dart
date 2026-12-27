@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -29,85 +29,99 @@ class CreateProductSetMemberRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateProductSetMemberRequest &&
-     other.add == add &&
-     other.exclude == exclude &&
-     other.remove == remove;
+    _deepEquality.equals(other.add, add) &&
+    _deepEquality.equals(other.exclude, exclude) &&
+    _deepEquality.equals(other.remove, remove);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (add == null ? 0 : add.hashCode) +
-    (exclude == null ? 0 : exclude.hashCode) +
-    (remove == null ? 0 : remove.hashCode);
+    // ignore: unnecessary_parenthesis
+    (add.hashCode) +
+    (exclude.hashCode) +
+    (remove.hashCode);
 
   @override
   String toString() => 'CreateProductSetMemberRequest[add=$add, exclude=$exclude, remove=$remove]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (add != null) {
-      json[r'add'] = add;
-    }
-    if (exclude != null) {
-      json[r'exclude'] = exclude;
-    }
-    if (remove != null) {
-      json[r'remove'] = remove;
-    }
+      json[r'add'] = this.add;
+      json[r'exclude'] = this.exclude;
+      json[r'remove'] = this.remove;
     return json;
   }
 
   /// Returns a new [CreateProductSetMemberRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateProductSetMemberRequest fromJson(dynamic value) {
+  static CreateProductSetMemberRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateProductSetMemberRequest(
-        add: json[r'add'] is List
-          ? (json[r'add'] as List).cast<String>()
-          : null,
-        exclude: json[r'exclude'] is List
-          ? (json[r'exclude'] as List).cast<String>()
-          : null,
-        remove: json[r'remove'] is List
-          ? (json[r'remove'] as List).cast<String>()
-          : null,
+        add: json[r'add'] is Iterable
+            ? (json[r'add'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        exclude: json[r'exclude'] is Iterable
+            ? (json[r'exclude'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        remove: json[r'remove'] is Iterable
+            ? (json[r'remove'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<CreateProductSetMemberRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductSetMemberRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductSetMemberRequest>[];
+  static List<CreateProductSetMemberRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductSetMemberRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductSetMemberRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateProductSetMemberRequest> mapFromJson(dynamic json) {
     final map = <String, CreateProductSetMemberRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateProductSetMemberRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateProductSetMemberRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateProductSetMemberRequest-objects as value to a dart map
-  static Map<String, List<CreateProductSetMemberRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateProductSetMemberRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateProductSetMemberRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateProductSetMemberRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateProductSetMemberRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

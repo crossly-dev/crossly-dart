@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetInventoryStockCountVarianceResponseData {
   /// Returns a new [GetInventoryStockCountVarianceResponseData] instance.
   GetInventoryStockCountVarianceResponseData({
-    @required this.count,
+    required this.count,
     this.rows = const [],
     this.missingUnits = const [],
-    @required this.totals,
+    required this.totals,
   });
 
   ListInventoryStockCountsItem count;
@@ -31,77 +31,109 @@ class GetInventoryStockCountVarianceResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetInventoryStockCountVarianceResponseData &&
-     other.count == count &&
-     other.rows == rows &&
-     other.missingUnits == missingUnits &&
-     other.totals == totals;
+    other.count == count &&
+    _deepEquality.equals(other.rows, rows) &&
+    _deepEquality.equals(other.missingUnits, missingUnits) &&
+    other.totals == totals;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (count == null ? 0 : count.hashCode) +
-    (rows == null ? 0 : rows.hashCode) +
-    (missingUnits == null ? 0 : missingUnits.hashCode) +
-    (totals == null ? 0 : totals.hashCode);
+    // ignore: unnecessary_parenthesis
+    (count.hashCode) +
+    (rows.hashCode) +
+    (missingUnits.hashCode) +
+    (totals.hashCode);
 
   @override
   String toString() => 'GetInventoryStockCountVarianceResponseData[count=$count, rows=$rows, missingUnits=$missingUnits, totals=$totals]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'count'] = count;
-      json[r'rows'] = rows;
-      json[r'missingUnits'] = missingUnits;
-      json[r'totals'] = totals;
+      json[r'count'] = this.count;
+      json[r'rows'] = this.rows;
+      json[r'missingUnits'] = this.missingUnits;
+      json[r'totals'] = this.totals;
     return json;
   }
 
   /// Returns a new [GetInventoryStockCountVarianceResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetInventoryStockCountVarianceResponseData fromJson(dynamic value) {
+  static GetInventoryStockCountVarianceResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'count'), 'Required key "GetInventoryStockCountVarianceResponseData[count]" is missing from JSON.');
+        assert(json[r'count'] != null, 'Required key "GetInventoryStockCountVarianceResponseData[count]" has a null value in JSON.');
+        assert(json.containsKey(r'rows'), 'Required key "GetInventoryStockCountVarianceResponseData[rows]" is missing from JSON.');
+        assert(json[r'rows'] != null, 'Required key "GetInventoryStockCountVarianceResponseData[rows]" has a null value in JSON.');
+        assert(json.containsKey(r'missingUnits'), 'Required key "GetInventoryStockCountVarianceResponseData[missingUnits]" is missing from JSON.');
+        assert(json[r'missingUnits'] != null, 'Required key "GetInventoryStockCountVarianceResponseData[missingUnits]" has a null value in JSON.');
+        assert(json.containsKey(r'totals'), 'Required key "GetInventoryStockCountVarianceResponseData[totals]" is missing from JSON.');
+        assert(json[r'totals'] != null, 'Required key "GetInventoryStockCountVarianceResponseData[totals]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetInventoryStockCountVarianceResponseData(
-        count: ListInventoryStockCountsItem.fromJson(json[r'count']),
+        count: ListInventoryStockCountsItem.fromJson(json[r'count'])!,
         rows: GetInventoryStockCountVarianceResponseDataRows.listFromJson(json[r'rows']),
         missingUnits: GetInventoryStockCountVarianceResponseDataRows.listFromJson(json[r'missingUnits']),
-        totals: GetInventoryStockCountVarianceResponseDataTotals.fromJson(json[r'totals']),
+        totals: GetInventoryStockCountVarianceResponseDataTotals.fromJson(json[r'totals'])!,
       );
     }
     return null;
   }
 
-  static List<GetInventoryStockCountVarianceResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetInventoryStockCountVarianceResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetInventoryStockCountVarianceResponseData>[];
+  static List<GetInventoryStockCountVarianceResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetInventoryStockCountVarianceResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetInventoryStockCountVarianceResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetInventoryStockCountVarianceResponseData> mapFromJson(dynamic json) {
     final map = <String, GetInventoryStockCountVarianceResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetInventoryStockCountVarianceResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetInventoryStockCountVarianceResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetInventoryStockCountVarianceResponseData-objects as value to a dart map
-  static Map<String, List<GetInventoryStockCountVarianceResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetInventoryStockCountVarianceResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetInventoryStockCountVarianceResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetInventoryStockCountVarianceResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetInventoryStockCountVarianceResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'count',
+    'rows',
+    'missingUnits',
+    'totals',
+  };
 }
 

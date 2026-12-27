@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -82,169 +82,153 @@ class CreateListingBulkUpdateRequestRowsFields {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingBulkUpdateRequestRowsFields &&
-     other.title == title &&
-     other.description == description &&
-     other.price == price &&
-     other.condition == condition &&
-     other.brand == brand &&
-     other.size == size &&
-     other.colors == colors &&
-     other.categoryId == categoryId &&
-     other.tags == tags &&
-     other.quantity == quantity &&
-     other.cogs == cogs &&
-     other.sku == sku &&
-     other.policyPresetId == policyPresetId &&
-     other.package == package &&
-     other.acceptOffers == acceptOffers &&
-     other.offerFloor == offerFloor &&
-     other.platformPrice == platformPrice &&
-     other.descriptionFooter == descriptionFooter;
+    _deepEquality.equals(other.title, title) &&
+    _deepEquality.equals(other.description, description) &&
+    _deepEquality.equals(other.price, price) &&
+    _deepEquality.equals(other.condition, condition) &&
+    _deepEquality.equals(other.brand, brand) &&
+    _deepEquality.equals(other.size, size) &&
+    _deepEquality.equals(other.colors, colors) &&
+    _deepEquality.equals(other.categoryId, categoryId) &&
+    _deepEquality.equals(other.tags, tags) &&
+    _deepEquality.equals(other.quantity, quantity) &&
+    _deepEquality.equals(other.cogs, cogs) &&
+    _deepEquality.equals(other.sku, sku) &&
+    _deepEquality.equals(other.policyPresetId, policyPresetId) &&
+    _deepEquality.equals(other.package, package) &&
+    _deepEquality.equals(other.acceptOffers, acceptOffers) &&
+    _deepEquality.equals(other.offerFloor, offerFloor) &&
+    _deepEquality.equals(other.platformPrice, platformPrice) &&
+    _deepEquality.equals(other.descriptionFooter, descriptionFooter);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (title == null ? 0 : title.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (price == null ? 0 : price.hashCode) +
-    (condition == null ? 0 : condition.hashCode) +
-    (brand == null ? 0 : brand.hashCode) +
-    (size == null ? 0 : size.hashCode) +
-    (colors == null ? 0 : colors.hashCode) +
-    (categoryId == null ? 0 : categoryId.hashCode) +
-    (tags == null ? 0 : tags.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (cogs == null ? 0 : cogs.hashCode) +
-    (sku == null ? 0 : sku.hashCode) +
-    (policyPresetId == null ? 0 : policyPresetId.hashCode) +
-    (package == null ? 0 : package.hashCode) +
-    (acceptOffers == null ? 0 : acceptOffers.hashCode) +
-    (offerFloor == null ? 0 : offerFloor.hashCode) +
-    (platformPrice == null ? 0 : platformPrice.hashCode) +
-    (descriptionFooter == null ? 0 : descriptionFooter.hashCode);
+    // ignore: unnecessary_parenthesis
+    (title.hashCode) +
+    (description.hashCode) +
+    (price.hashCode) +
+    (condition.hashCode) +
+    (brand.hashCode) +
+    (size.hashCode) +
+    (colors.hashCode) +
+    (categoryId.hashCode) +
+    (tags.hashCode) +
+    (quantity.hashCode) +
+    (cogs.hashCode) +
+    (sku.hashCode) +
+    (policyPresetId.hashCode) +
+    (package.hashCode) +
+    (acceptOffers.hashCode) +
+    (offerFloor.hashCode) +
+    (platformPrice.hashCode) +
+    (descriptionFooter.hashCode);
 
   @override
   String toString() => 'CreateListingBulkUpdateRequestRowsFields[title=$title, description=$description, price=$price, condition=$condition, brand=$brand, size=$size, colors=$colors, categoryId=$categoryId, tags=$tags, quantity=$quantity, cogs=$cogs, sku=$sku, policyPresetId=$policyPresetId, package=$package, acceptOffers=$acceptOffers, offerFloor=$offerFloor, platformPrice=$platformPrice, descriptionFooter=$descriptionFooter]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (title != null) {
-      json[r'title'] = title;
-    }
-    if (description != null) {
-      json[r'description'] = description;
-    }
-    if (price != null) {
-      json[r'price'] = price;
-    }
-    if (condition != null) {
-      json[r'condition'] = condition;
-    }
-    if (brand != null) {
-      json[r'brand'] = brand;
-    }
-    if (size != null) {
-      json[r'size'] = size;
-    }
-    if (colors != null) {
-      json[r'colors'] = colors;
-    }
-    if (categoryId != null) {
-      json[r'categoryId'] = categoryId;
-    }
-    if (tags != null) {
-      json[r'tags'] = tags;
-    }
-    if (quantity != null) {
-      json[r'quantity'] = quantity;
-    }
-    if (cogs != null) {
-      json[r'cogs'] = cogs;
-    }
-    if (sku != null) {
-      json[r'sku'] = sku;
-    }
-    if (policyPresetId != null) {
-      json[r'policyPresetId'] = policyPresetId;
-    }
-    if (package != null) {
-      json[r'package'] = package;
-    }
-    if (acceptOffers != null) {
-      json[r'acceptOffers'] = acceptOffers;
-    }
-    if (offerFloor != null) {
-      json[r'offerFloor'] = offerFloor;
-    }
-    if (platformPrice != null) {
-      json[r'platformPrice'] = platformPrice;
-    }
-    if (descriptionFooter != null) {
-      json[r'descriptionFooter'] = descriptionFooter;
-    }
+      json[r'title'] = this.title;
+      json[r'description'] = this.description;
+      json[r'price'] = this.price;
+      json[r'condition'] = this.condition;
+      json[r'brand'] = this.brand;
+      json[r'size'] = this.size;
+      json[r'colors'] = this.colors;
+      json[r'categoryId'] = this.categoryId;
+      json[r'tags'] = this.tags;
+      json[r'quantity'] = this.quantity;
+      json[r'cogs'] = this.cogs;
+      json[r'sku'] = this.sku;
+      json[r'policyPresetId'] = this.policyPresetId;
+      json[r'package'] = this.package;
+      json[r'acceptOffers'] = this.acceptOffers;
+      json[r'offerFloor'] = this.offerFloor;
+      json[r'platformPrice'] = this.platformPrice;
+      json[r'descriptionFooter'] = this.descriptionFooter;
     return json;
   }
 
   /// Returns a new [CreateListingBulkUpdateRequestRowsFields] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingBulkUpdateRequestRowsFields fromJson(dynamic value) {
+  static CreateListingBulkUpdateRequestRowsFields? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateListingBulkUpdateRequestRowsFields(
-        title: mapValueOfType<Map<String, Object>>(json, r'title'),
-        description: mapValueOfType<Map<String, Object>>(json, r'description'),
-        price: mapValueOfType<Map<String, Object>>(json, r'price'),
-        condition: mapValueOfType<Map<String, Object>>(json, r'condition'),
-        brand: mapValueOfType<Map<String, Object>>(json, r'brand'),
-        size: mapValueOfType<Map<String, Object>>(json, r'size'),
-        colors: mapValueOfType<Map<String, Object>>(json, r'colors'),
-        categoryId: mapValueOfType<Map<String, Object>>(json, r'categoryId'),
-        tags: mapValueOfType<Map<String, Object>>(json, r'tags'),
-        quantity: mapValueOfType<Map<String, Object>>(json, r'quantity'),
-        cogs: mapValueOfType<Map<String, Object>>(json, r'cogs'),
-        sku: mapValueOfType<Map<String, Object>>(json, r'sku'),
-        policyPresetId: mapValueOfType<Map<String, Object>>(json, r'policyPresetId'),
-        package: mapValueOfType<Map<String, Object>>(json, r'package'),
-        acceptOffers: mapValueOfType<Map<String, Object>>(json, r'acceptOffers'),
-        offerFloor: mapValueOfType<Map<String, Object>>(json, r'offerFloor'),
-        platformPrice: mapValueOfType<Map<String, Object>>(json, r'platformPrice'),
-        descriptionFooter: mapValueOfType<Map<String, Object>>(json, r'descriptionFooter'),
+        title: mapCastOfType<String, Object>(json, r'title') ?? const {},
+        description: mapCastOfType<String, Object>(json, r'description') ?? const {},
+        price: mapCastOfType<String, Object>(json, r'price') ?? const {},
+        condition: mapCastOfType<String, Object>(json, r'condition') ?? const {},
+        brand: mapCastOfType<String, Object>(json, r'brand') ?? const {},
+        size: mapCastOfType<String, Object>(json, r'size') ?? const {},
+        colors: mapCastOfType<String, Object>(json, r'colors') ?? const {},
+        categoryId: mapCastOfType<String, Object>(json, r'categoryId') ?? const {},
+        tags: mapCastOfType<String, Object>(json, r'tags') ?? const {},
+        quantity: mapCastOfType<String, Object>(json, r'quantity') ?? const {},
+        cogs: mapCastOfType<String, Object>(json, r'cogs') ?? const {},
+        sku: mapCastOfType<String, Object>(json, r'sku') ?? const {},
+        policyPresetId: mapCastOfType<String, Object>(json, r'policyPresetId') ?? const {},
+        package: mapCastOfType<String, Object>(json, r'package') ?? const {},
+        acceptOffers: mapCastOfType<String, Object>(json, r'acceptOffers') ?? const {},
+        offerFloor: mapCastOfType<String, Object>(json, r'offerFloor') ?? const {},
+        platformPrice: mapCastOfType<String, Object>(json, r'platformPrice') ?? const {},
+        descriptionFooter: mapCastOfType<String, Object>(json, r'descriptionFooter') ?? const {},
       );
     }
     return null;
   }
 
-  static List<CreateListingBulkUpdateRequestRowsFields> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkUpdateRequestRowsFields.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkUpdateRequestRowsFields>[];
+  static List<CreateListingBulkUpdateRequestRowsFields> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkUpdateRequestRowsFields>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkUpdateRequestRowsFields.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingBulkUpdateRequestRowsFields> mapFromJson(dynamic json) {
     final map = <String, CreateListingBulkUpdateRequestRowsFields>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingBulkUpdateRequestRowsFields.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingBulkUpdateRequestRowsFields.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingBulkUpdateRequestRowsFields-objects as value to a dart map
-  static Map<String, List<CreateListingBulkUpdateRequestRowsFields>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingBulkUpdateRequestRowsFields>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingBulkUpdateRequestRowsFields>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingBulkUpdateRequestRowsFields.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingBulkUpdateRequestRowsFields.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

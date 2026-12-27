@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,50 +11,49 @@
 part of openapi.api;
 
 
-class UpdateWorldAttendantRequestLanguagesItem {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateWorldAttendantRequestLanguagesItem._(this.value);
+enum UpdateWorldAttendantRequestLanguagesItem {
+  it._(r'it'),
+  en._(r'en'),
+  es._(r'es'),
+  fr._(r'fr'),
+  de._(r'de'),
+  pt._(r'pt'),
+  nl._(r'nl'),
+  ja._(r'ja'),
+  ko._(r'ko'),
+  zh._(r'zh'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateWorldAttendantRequestLanguagesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const it = UpdateWorldAttendantRequestLanguagesItem._(r'it');
-  static const en = UpdateWorldAttendantRequestLanguagesItem._(r'en');
-  static const es = UpdateWorldAttendantRequestLanguagesItem._(r'es');
-  static const fr = UpdateWorldAttendantRequestLanguagesItem._(r'fr');
-  static const de = UpdateWorldAttendantRequestLanguagesItem._(r'de');
-  static const pt = UpdateWorldAttendantRequestLanguagesItem._(r'pt');
-  static const nl = UpdateWorldAttendantRequestLanguagesItem._(r'nl');
-  static const ja = UpdateWorldAttendantRequestLanguagesItem._(r'ja');
-  static const ko = UpdateWorldAttendantRequestLanguagesItem._(r'ko');
-  static const zh = UpdateWorldAttendantRequestLanguagesItem._(r'zh');
+  /// Returns the instance of [UpdateWorldAttendantRequestLanguagesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateWorldAttendantRequestLanguagesItem? fromJson(dynamic value) => UpdateWorldAttendantRequestLanguagesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateWorldAttendantRequestLanguagesItem].
-  static const values = <UpdateWorldAttendantRequestLanguagesItem>[
-    it,
-    en,
-    es,
-    fr,
-    de,
-    pt,
-    nl,
-    ja,
-    ko,
-    zh,
-  ];
-
-  static UpdateWorldAttendantRequestLanguagesItem fromJson(dynamic value) =>
-    UpdateWorldAttendantRequestLanguagesItemTypeTransformer().decode(value);
-
-  static List<UpdateWorldAttendantRequestLanguagesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldAttendantRequestLanguagesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldAttendantRequestLanguagesItem>[];
+  /// Returns a [List] containing instances of [UpdateWorldAttendantRequestLanguagesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateWorldAttendantRequestLanguagesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldAttendantRequestLanguagesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldAttendantRequestLanguagesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateWorldAttendantRequestLanguagesItem] to String,
@@ -64,9 +63,11 @@ class UpdateWorldAttendantRequestLanguagesItemTypeTransformer {
 
   const UpdateWorldAttendantRequestLanguagesItemTypeTransformer._();
 
-  String encode(UpdateWorldAttendantRequestLanguagesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(UpdateWorldAttendantRequestLanguagesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateWorldAttendantRequestLanguagesItem.
+  /// Returns the instance of [UpdateWorldAttendantRequestLanguagesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -74,9 +75,12 @@ class UpdateWorldAttendantRequestLanguagesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateWorldAttendantRequestLanguagesItem decode(dynamic data, {bool allowNull}) {
+  UpdateWorldAttendantRequestLanguagesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateWorldAttendantRequestLanguagesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'it': return UpdateWorldAttendantRequestLanguagesItem.it;
         case r'en': return UpdateWorldAttendantRequestLanguagesItem.en;
         case r'es': return UpdateWorldAttendantRequestLanguagesItem.es;
@@ -88,7 +92,7 @@ class UpdateWorldAttendantRequestLanguagesItemTypeTransformer {
         case r'ko': return UpdateWorldAttendantRequestLanguagesItem.ko;
         case r'zh': return UpdateWorldAttendantRequestLanguagesItem.zh;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -96,7 +100,7 @@ class UpdateWorldAttendantRequestLanguagesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateWorldAttendantRequestLanguagesItemTypeTransformer] instance.
-  static UpdateWorldAttendantRequestLanguagesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateWorldAttendantRequestLanguagesItemTypeTransformer? _instance;
 }
 

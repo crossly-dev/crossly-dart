@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class CreateWorldGamePackageCheckResponseData {
   /// Returns a new [CreateWorldGamePackageCheckResponseData] instance.
   CreateWorldGamePackageCheckResponseData({
-    @required this.ok,
+    required this.ok,
     this.issues = const [],
-    @required this.fits,
-    @required this.totalBytes,
+    required this.fits,
+    required this.totalBytes,
     this.manifest,
   });
 
@@ -28,36 +28,38 @@ class CreateWorldGamePackageCheckResponseData {
 
   num totalBytes;
 
-  CreateWorldGamePackageCheckResponseDataManifest manifest;
+  CreateWorldGamePackageCheckResponseDataManifest? manifest;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldGamePackageCheckResponseData &&
-     other.ok == ok &&
-     other.issues == issues &&
-     other.fits == fits &&
-     other.totalBytes == totalBytes &&
-     other.manifest == manifest;
+    other.ok == ok &&
+    _deepEquality.equals(other.issues, issues) &&
+    other.fits == fits &&
+    other.totalBytes == totalBytes &&
+    other.manifest == manifest;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (ok == null ? 0 : ok.hashCode) +
-    (issues == null ? 0 : issues.hashCode) +
-    (fits == null ? 0 : fits.hashCode) +
-    (totalBytes == null ? 0 : totalBytes.hashCode) +
-    (manifest == null ? 0 : manifest.hashCode);
+    // ignore: unnecessary_parenthesis
+    (ok.hashCode) +
+    (issues.hashCode) +
+    (fits.hashCode) +
+    (totalBytes.hashCode) +
+    (manifest == null ? 0 : manifest!.hashCode);
 
   @override
   String toString() => 'CreateWorldGamePackageCheckResponseData[ok=$ok, issues=$issues, fits=$fits, totalBytes=$totalBytes, manifest=$manifest]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'ok'] = ok;
-      json[r'issues'] = issues;
-      json[r'fits'] = fits;
-      json[r'totalBytes'] = totalBytes;
-    if (manifest != null) {
-      json[r'manifest'] = manifest;
+      json[r'ok'] = this.ok;
+      json[r'issues'] = this.issues;
+      json[r'fits'] = this.fits;
+      json[r'totalBytes'] = this.totalBytes;
+    if (this.manifest != null) {
+      json[r'manifest'] = this.manifest;
+    } else {
+      json[r'manifest'] = null;
     }
     return json;
   }
@@ -65,52 +67,82 @@ class CreateWorldGamePackageCheckResponseData {
   /// Returns a new [CreateWorldGamePackageCheckResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldGamePackageCheckResponseData fromJson(dynamic value) {
+  static CreateWorldGamePackageCheckResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'ok'), 'Required key "CreateWorldGamePackageCheckResponseData[ok]" is missing from JSON.');
+        assert(json[r'ok'] != null, 'Required key "CreateWorldGamePackageCheckResponseData[ok]" has a null value in JSON.');
+        assert(json.containsKey(r'issues'), 'Required key "CreateWorldGamePackageCheckResponseData[issues]" is missing from JSON.');
+        assert(json[r'issues'] != null, 'Required key "CreateWorldGamePackageCheckResponseData[issues]" has a null value in JSON.');
+        assert(json.containsKey(r'fits'), 'Required key "CreateWorldGamePackageCheckResponseData[fits]" is missing from JSON.');
+        assert(json[r'fits'] != null, 'Required key "CreateWorldGamePackageCheckResponseData[fits]" has a null value in JSON.');
+        assert(json.containsKey(r'totalBytes'), 'Required key "CreateWorldGamePackageCheckResponseData[totalBytes]" is missing from JSON.');
+        assert(json[r'totalBytes'] != null, 'Required key "CreateWorldGamePackageCheckResponseData[totalBytes]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldGamePackageCheckResponseData(
-        ok: mapValueOfType<bool>(json, r'ok'),
+        ok: mapValueOfType<bool>(json, r'ok')!,
         issues: PathMessage.listFromJson(json[r'issues']),
-        fits: CreateWorldGamePackageCheckResponseDataFits.fromJson(json[r'fits']),
-        totalBytes: json[r'totalBytes'] == null
-          ? null
-          : num.parse(json[r'totalBytes'].toString()),
+        fits: CreateWorldGamePackageCheckResponseDataFits.fromJson(json[r'fits'])!,
+        totalBytes: num.parse('${json[r'totalBytes']}'),
         manifest: CreateWorldGamePackageCheckResponseDataManifest.fromJson(json[r'manifest']),
       );
     }
     return null;
   }
 
-  static List<CreateWorldGamePackageCheckResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldGamePackageCheckResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldGamePackageCheckResponseData>[];
+  static List<CreateWorldGamePackageCheckResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldGamePackageCheckResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldGamePackageCheckResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldGamePackageCheckResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateWorldGamePackageCheckResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldGamePackageCheckResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldGamePackageCheckResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldGamePackageCheckResponseData-objects as value to a dart map
-  static Map<String, List<CreateWorldGamePackageCheckResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldGamePackageCheckResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldGamePackageCheckResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldGamePackageCheckResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldGamePackageCheckResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'ok',
+    'issues',
+    'fits',
+    'totalBytes',
+  };
 }
 

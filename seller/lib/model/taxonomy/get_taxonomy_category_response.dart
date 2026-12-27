@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,28 +20,38 @@ class GetTaxonomyCategoryResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetTaxonomyCategoryResponse &&
-     other.categories == categories;
+    _deepEquality.equals(other.categories, categories);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (categories == null ? 0 : categories.hashCode);
+    // ignore: unnecessary_parenthesis
+    (categories.hashCode);
 
   @override
   String toString() => 'GetTaxonomyCategoryResponse[categories=$categories]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'categories'] = categories;
+      json[r'categories'] = this.categories;
     return json;
   }
 
   /// Returns a new [GetTaxonomyCategoryResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetTaxonomyCategoryResponse fromJson(dynamic value) {
+  static GetTaxonomyCategoryResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'categories'), 'Required key "GetTaxonomyCategoryResponse[categories]" is missing from JSON.');
+        assert(json[r'categories'] != null, 'Required key "GetTaxonomyCategoryResponse[categories]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetTaxonomyCategoryResponse(
         categories: GetTaxonomyCategoryChildrenResponseChildren.listFromJson(json[r'categories']),
       );
@@ -49,36 +59,49 @@ class GetTaxonomyCategoryResponse {
     return null;
   }
 
-  static List<GetTaxonomyCategoryResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetTaxonomyCategoryResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetTaxonomyCategoryResponse>[];
+  static List<GetTaxonomyCategoryResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetTaxonomyCategoryResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetTaxonomyCategoryResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetTaxonomyCategoryResponse> mapFromJson(dynamic json) {
     final map = <String, GetTaxonomyCategoryResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetTaxonomyCategoryResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetTaxonomyCategoryResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetTaxonomyCategoryResponse-objects as value to a dart map
-  static Map<String, List<GetTaxonomyCategoryResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetTaxonomyCategoryResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetTaxonomyCategoryResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetTaxonomyCategoryResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetTaxonomyCategoryResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'categories',
+  };
 }
 

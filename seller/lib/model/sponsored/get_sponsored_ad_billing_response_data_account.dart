@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -16,21 +16,21 @@ class GetSponsoredAdBillingResponseDataAccount {
     this.snapshotAt,
     this.grantedCents,
     this.earnedCents,
-    @required this.spendableCents,
-    @required this.unbilledCents,
-    @required this.availableCents,
-    @required this.cbxStatus,
-    @required this.cashBalanceCents,
-    @required this.cashCreditCents,
-    @required this.cbxSpendableCents,
-    @required this.rails,
+    required this.spendableCents,
+    required this.unbilledCents,
+    required this.availableCents,
+    required this.cbxStatus,
+    required this.cashBalanceCents,
+    required this.cashCreditCents,
+    required this.cbxSpendableCents,
+    required this.rails,
   });
 
-  String snapshotAt;
+  String? snapshotAt;
 
-  num grantedCents;
+  num? grantedCents;
 
-  num earnedCents;
+  num? earnedCents;
 
   /// Total headroom across the effective rails.
   num spendableCents;
@@ -51,159 +51,204 @@ class GetSponsoredAdBillingResponseDataAccount {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetSponsoredAdBillingResponseDataAccount &&
-     other.snapshotAt == snapshotAt &&
-     other.grantedCents == grantedCents &&
-     other.earnedCents == earnedCents &&
-     other.spendableCents == spendableCents &&
-     other.unbilledCents == unbilledCents &&
-     other.availableCents == availableCents &&
-     other.cbxStatus == cbxStatus &&
-     other.cashBalanceCents == cashBalanceCents &&
-     other.cashCreditCents == cashCreditCents &&
-     other.cbxSpendableCents == cbxSpendableCents &&
-     other.rails == rails;
+    other.snapshotAt == snapshotAt &&
+    other.grantedCents == grantedCents &&
+    other.earnedCents == earnedCents &&
+    other.spendableCents == spendableCents &&
+    other.unbilledCents == unbilledCents &&
+    other.availableCents == availableCents &&
+    other.cbxStatus == cbxStatus &&
+    other.cashBalanceCents == cashBalanceCents &&
+    other.cashCreditCents == cashCreditCents &&
+    other.cbxSpendableCents == cbxSpendableCents &&
+    other.rails == rails;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (snapshotAt == null ? 0 : snapshotAt.hashCode) +
-    (grantedCents == null ? 0 : grantedCents.hashCode) +
-    (earnedCents == null ? 0 : earnedCents.hashCode) +
-    (spendableCents == null ? 0 : spendableCents.hashCode) +
-    (unbilledCents == null ? 0 : unbilledCents.hashCode) +
-    (availableCents == null ? 0 : availableCents.hashCode) +
-    (cbxStatus == null ? 0 : cbxStatus.hashCode) +
-    (cashBalanceCents == null ? 0 : cashBalanceCents.hashCode) +
-    (cashCreditCents == null ? 0 : cashCreditCents.hashCode) +
-    (cbxSpendableCents == null ? 0 : cbxSpendableCents.hashCode) +
-    (rails == null ? 0 : rails.hashCode);
+    // ignore: unnecessary_parenthesis
+    (snapshotAt == null ? 0 : snapshotAt!.hashCode) +
+    (grantedCents == null ? 0 : grantedCents!.hashCode) +
+    (earnedCents == null ? 0 : earnedCents!.hashCode) +
+    (spendableCents.hashCode) +
+    (unbilledCents.hashCode) +
+    (availableCents.hashCode) +
+    (cbxStatus.hashCode) +
+    (cashBalanceCents.hashCode) +
+    (cashCreditCents.hashCode) +
+    (cbxSpendableCents.hashCode) +
+    (rails.hashCode);
 
   @override
   String toString() => 'GetSponsoredAdBillingResponseDataAccount[snapshotAt=$snapshotAt, grantedCents=$grantedCents, earnedCents=$earnedCents, spendableCents=$spendableCents, unbilledCents=$unbilledCents, availableCents=$availableCents, cbxStatus=$cbxStatus, cashBalanceCents=$cashBalanceCents, cashCreditCents=$cashCreditCents, cbxSpendableCents=$cbxSpendableCents, rails=$rails]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (snapshotAt != null) {
-      json[r'snapshotAt'] = snapshotAt;
+    if (this.snapshotAt != null) {
+      json[r'snapshotAt'] = this.snapshotAt;
+    } else {
+      json[r'snapshotAt'] = null;
     }
-    if (grantedCents != null) {
-      json[r'grantedCents'] = grantedCents;
+    if (this.grantedCents != null) {
+      json[r'grantedCents'] = this.grantedCents;
+    } else {
+      json[r'grantedCents'] = null;
     }
-    if (earnedCents != null) {
-      json[r'earnedCents'] = earnedCents;
+    if (this.earnedCents != null) {
+      json[r'earnedCents'] = this.earnedCents;
+    } else {
+      json[r'earnedCents'] = null;
     }
-      json[r'spendableCents'] = spendableCents;
-      json[r'unbilledCents'] = unbilledCents;
-      json[r'availableCents'] = availableCents;
-      json[r'cbxStatus'] = cbxStatus;
-      json[r'cashBalanceCents'] = cashBalanceCents;
-      json[r'cashCreditCents'] = cashCreditCents;
-      json[r'cbxSpendableCents'] = cbxSpendableCents;
-      json[r'rails'] = rails;
+      json[r'spendableCents'] = this.spendableCents;
+      json[r'unbilledCents'] = this.unbilledCents;
+      json[r'availableCents'] = this.availableCents;
+      json[r'cbxStatus'] = this.cbxStatus;
+      json[r'cashBalanceCents'] = this.cashBalanceCents;
+      json[r'cashCreditCents'] = this.cashCreditCents;
+      json[r'cbxSpendableCents'] = this.cbxSpendableCents;
+      json[r'rails'] = this.rails;
     return json;
   }
 
   /// Returns a new [GetSponsoredAdBillingResponseDataAccount] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetSponsoredAdBillingResponseDataAccount fromJson(dynamic value) {
+  static GetSponsoredAdBillingResponseDataAccount? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'spendableCents'), 'Required key "GetSponsoredAdBillingResponseDataAccount[spendableCents]" is missing from JSON.');
+        assert(json[r'spendableCents'] != null, 'Required key "GetSponsoredAdBillingResponseDataAccount[spendableCents]" has a null value in JSON.');
+        assert(json.containsKey(r'unbilledCents'), 'Required key "GetSponsoredAdBillingResponseDataAccount[unbilledCents]" is missing from JSON.');
+        assert(json[r'unbilledCents'] != null, 'Required key "GetSponsoredAdBillingResponseDataAccount[unbilledCents]" has a null value in JSON.');
+        assert(json.containsKey(r'availableCents'), 'Required key "GetSponsoredAdBillingResponseDataAccount[availableCents]" is missing from JSON.');
+        assert(json[r'availableCents'] != null, 'Required key "GetSponsoredAdBillingResponseDataAccount[availableCents]" has a null value in JSON.');
+        assert(json.containsKey(r'cbxStatus'), 'Required key "GetSponsoredAdBillingResponseDataAccount[cbxStatus]" is missing from JSON.');
+        assert(json[r'cbxStatus'] != null, 'Required key "GetSponsoredAdBillingResponseDataAccount[cbxStatus]" has a null value in JSON.');
+        assert(json.containsKey(r'cashBalanceCents'), 'Required key "GetSponsoredAdBillingResponseDataAccount[cashBalanceCents]" is missing from JSON.');
+        assert(json[r'cashBalanceCents'] != null, 'Required key "GetSponsoredAdBillingResponseDataAccount[cashBalanceCents]" has a null value in JSON.');
+        assert(json.containsKey(r'cashCreditCents'), 'Required key "GetSponsoredAdBillingResponseDataAccount[cashCreditCents]" is missing from JSON.');
+        assert(json[r'cashCreditCents'] != null, 'Required key "GetSponsoredAdBillingResponseDataAccount[cashCreditCents]" has a null value in JSON.');
+        assert(json.containsKey(r'cbxSpendableCents'), 'Required key "GetSponsoredAdBillingResponseDataAccount[cbxSpendableCents]" is missing from JSON.');
+        assert(json[r'cbxSpendableCents'] != null, 'Required key "GetSponsoredAdBillingResponseDataAccount[cbxSpendableCents]" has a null value in JSON.');
+        assert(json.containsKey(r'rails'), 'Required key "GetSponsoredAdBillingResponseDataAccount[rails]" is missing from JSON.');
+        assert(json[r'rails'] != null, 'Required key "GetSponsoredAdBillingResponseDataAccount[rails]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetSponsoredAdBillingResponseDataAccount(
         snapshotAt: mapValueOfType<String>(json, r'snapshotAt'),
         grantedCents: json[r'grantedCents'] == null
-          ? null
-          : num.parse(json[r'grantedCents'].toString()),
+            ? null
+            : num.parse('${json[r'grantedCents']}'),
         earnedCents: json[r'earnedCents'] == null
-          ? null
-          : num.parse(json[r'earnedCents'].toString()),
-        spendableCents: json[r'spendableCents'] == null
-          ? null
-          : num.parse(json[r'spendableCents'].toString()),
-        unbilledCents: json[r'unbilledCents'] == null
-          ? null
-          : num.parse(json[r'unbilledCents'].toString()),
-        availableCents: json[r'availableCents'] == null
-          ? null
-          : num.parse(json[r'availableCents'].toString()),
-        cbxStatus: GetSponsoredAdBillingResponseDataAccountCbxStatusEnum.fromJson(json[r'cbxStatus']),
-        cashBalanceCents: json[r'cashBalanceCents'] == null
-          ? null
-          : num.parse(json[r'cashBalanceCents'].toString()),
-        cashCreditCents: json[r'cashCreditCents'] == null
-          ? null
-          : num.parse(json[r'cashCreditCents'].toString()),
-        cbxSpendableCents: json[r'cbxSpendableCents'] == null
-          ? null
-          : num.parse(json[r'cbxSpendableCents'].toString()),
-        rails: GetSponsoredAdBillingResponseDataAccountRails.fromJson(json[r'rails']),
+            ? null
+            : num.parse('${json[r'earnedCents']}'),
+        spendableCents: num.parse('${json[r'spendableCents']}'),
+        unbilledCents: num.parse('${json[r'unbilledCents']}'),
+        availableCents: num.parse('${json[r'availableCents']}'),
+        cbxStatus: GetSponsoredAdBillingResponseDataAccountCbxStatusEnum.fromJson(json[r'cbxStatus'])!,
+        cashBalanceCents: num.parse('${json[r'cashBalanceCents']}'),
+        cashCreditCents: num.parse('${json[r'cashCreditCents']}'),
+        cbxSpendableCents: num.parse('${json[r'cbxSpendableCents']}'),
+        rails: GetSponsoredAdBillingResponseDataAccountRails.fromJson(json[r'rails'])!,
       );
     }
     return null;
   }
 
-  static List<GetSponsoredAdBillingResponseDataAccount> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSponsoredAdBillingResponseDataAccount.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSponsoredAdBillingResponseDataAccount>[];
+  static List<GetSponsoredAdBillingResponseDataAccount> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSponsoredAdBillingResponseDataAccount>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSponsoredAdBillingResponseDataAccount.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetSponsoredAdBillingResponseDataAccount> mapFromJson(dynamic json) {
     final map = <String, GetSponsoredAdBillingResponseDataAccount>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetSponsoredAdBillingResponseDataAccount.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetSponsoredAdBillingResponseDataAccount.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetSponsoredAdBillingResponseDataAccount-objects as value to a dart map
-  static Map<String, List<GetSponsoredAdBillingResponseDataAccount>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetSponsoredAdBillingResponseDataAccount>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetSponsoredAdBillingResponseDataAccount>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetSponsoredAdBillingResponseDataAccount.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetSponsoredAdBillingResponseDataAccount.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'spendableCents',
+    'unbilledCents',
+    'availableCents',
+    'cbxStatus',
+    'cashBalanceCents',
+    'cashCreditCents',
+    'cbxSpendableCents',
+    'rails',
+  };
 }
 
 
-class GetSponsoredAdBillingResponseDataAccountCbxStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetSponsoredAdBillingResponseDataAccountCbxStatusEnum._(this.value);
+enum GetSponsoredAdBillingResponseDataAccountCbxStatusEnum {
+  live._(r'live'),
+  notSetUp._(r'not_set_up'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSponsoredAdBillingResponseDataAccountCbxStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const live = GetSponsoredAdBillingResponseDataAccountCbxStatusEnum._(r'live');
-  static const notSetUp = GetSponsoredAdBillingResponseDataAccountCbxStatusEnum._(r'not_set_up');
+  /// Returns the instance of [GetSponsoredAdBillingResponseDataAccountCbxStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSponsoredAdBillingResponseDataAccountCbxStatusEnum? fromJson(dynamic value) => GetSponsoredAdBillingResponseDataAccountCbxStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSponsoredAdBillingResponseDataAccountCbxStatusEnum].
-  static const values = <GetSponsoredAdBillingResponseDataAccountCbxStatusEnum>[
-    live,
-    notSetUp,
-  ];
-
-  static GetSponsoredAdBillingResponseDataAccountCbxStatusEnum fromJson(dynamic value) =>
-    GetSponsoredAdBillingResponseDataAccountCbxStatusEnumTypeTransformer().decode(value);
-
-  static List<GetSponsoredAdBillingResponseDataAccountCbxStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSponsoredAdBillingResponseDataAccountCbxStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSponsoredAdBillingResponseDataAccountCbxStatusEnum>[];
+  /// Returns a [List] containing instances of [GetSponsoredAdBillingResponseDataAccountCbxStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSponsoredAdBillingResponseDataAccountCbxStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSponsoredAdBillingResponseDataAccountCbxStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSponsoredAdBillingResponseDataAccountCbxStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSponsoredAdBillingResponseDataAccountCbxStatusEnum] to String,
@@ -213,9 +258,10 @@ class GetSponsoredAdBillingResponseDataAccountCbxStatusEnumTypeTransformer {
 
   const GetSponsoredAdBillingResponseDataAccountCbxStatusEnumTypeTransformer._();
 
-  String encode(GetSponsoredAdBillingResponseDataAccountCbxStatusEnum data) => data.value;
+  String encode(GetSponsoredAdBillingResponseDataAccountCbxStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSponsoredAdBillingResponseDataAccountCbxStatusEnum.
+  /// Returns the instance of [GetSponsoredAdBillingResponseDataAccountCbxStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -223,13 +269,16 @@ class GetSponsoredAdBillingResponseDataAccountCbxStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSponsoredAdBillingResponseDataAccountCbxStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetSponsoredAdBillingResponseDataAccountCbxStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSponsoredAdBillingResponseDataAccountCbxStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'live': return GetSponsoredAdBillingResponseDataAccountCbxStatusEnum.live;
         case r'not_set_up': return GetSponsoredAdBillingResponseDataAccountCbxStatusEnum.notSetUp;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -237,8 +286,8 @@ class GetSponsoredAdBillingResponseDataAccountCbxStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSponsoredAdBillingResponseDataAccountCbxStatusEnumTypeTransformer] instance.
-  static GetSponsoredAdBillingResponseDataAccountCbxStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSponsoredAdBillingResponseDataAccountCbxStatusEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetBuyerRentalResponseDataBuyout {
   /// Returns a new [GetBuyerRentalResponseDataBuyout] instance.
   GetBuyerRentalResponseDataBuyout({
-    @required this.priceCents,
-    @required this.creditCents,
-    @required this.dueCents,
-    @required this.enabled,
+    required this.priceCents,
+    required this.creditCents,
+    required this.dueCents,
+    required this.enabled,
   });
 
   num priceCents;
@@ -29,83 +29,109 @@ class GetBuyerRentalResponseDataBuyout {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerRentalResponseDataBuyout &&
-     other.priceCents == priceCents &&
-     other.creditCents == creditCents &&
-     other.dueCents == dueCents &&
-     other.enabled == enabled;
+    other.priceCents == priceCents &&
+    other.creditCents == creditCents &&
+    other.dueCents == dueCents &&
+    other.enabled == enabled;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (creditCents == null ? 0 : creditCents.hashCode) +
-    (dueCents == null ? 0 : dueCents.hashCode) +
-    (enabled == null ? 0 : enabled.hashCode);
+    // ignore: unnecessary_parenthesis
+    (priceCents.hashCode) +
+    (creditCents.hashCode) +
+    (dueCents.hashCode) +
+    (enabled.hashCode);
 
   @override
   String toString() => 'GetBuyerRentalResponseDataBuyout[priceCents=$priceCents, creditCents=$creditCents, dueCents=$dueCents, enabled=$enabled]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'priceCents'] = priceCents;
-      json[r'creditCents'] = creditCents;
-      json[r'dueCents'] = dueCents;
-      json[r'enabled'] = enabled;
+      json[r'priceCents'] = this.priceCents;
+      json[r'creditCents'] = this.creditCents;
+      json[r'dueCents'] = this.dueCents;
+      json[r'enabled'] = this.enabled;
     return json;
   }
 
   /// Returns a new [GetBuyerRentalResponseDataBuyout] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerRentalResponseDataBuyout fromJson(dynamic value) {
+  static GetBuyerRentalResponseDataBuyout? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'priceCents'), 'Required key "GetBuyerRentalResponseDataBuyout[priceCents]" is missing from JSON.');
+        assert(json[r'priceCents'] != null, 'Required key "GetBuyerRentalResponseDataBuyout[priceCents]" has a null value in JSON.');
+        assert(json.containsKey(r'creditCents'), 'Required key "GetBuyerRentalResponseDataBuyout[creditCents]" is missing from JSON.');
+        assert(json[r'creditCents'] != null, 'Required key "GetBuyerRentalResponseDataBuyout[creditCents]" has a null value in JSON.');
+        assert(json.containsKey(r'dueCents'), 'Required key "GetBuyerRentalResponseDataBuyout[dueCents]" is missing from JSON.');
+        assert(json[r'dueCents'] != null, 'Required key "GetBuyerRentalResponseDataBuyout[dueCents]" has a null value in JSON.');
+        assert(json.containsKey(r'enabled'), 'Required key "GetBuyerRentalResponseDataBuyout[enabled]" is missing from JSON.');
+        assert(json[r'enabled'] != null, 'Required key "GetBuyerRentalResponseDataBuyout[enabled]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerRentalResponseDataBuyout(
-        priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
-        creditCents: json[r'creditCents'] == null
-          ? null
-          : num.parse(json[r'creditCents'].toString()),
-        dueCents: json[r'dueCents'] == null
-          ? null
-          : num.parse(json[r'dueCents'].toString()),
-        enabled: mapValueOfType<bool>(json, r'enabled'),
+        priceCents: num.parse('${json[r'priceCents']}'),
+        creditCents: num.parse('${json[r'creditCents']}'),
+        dueCents: num.parse('${json[r'dueCents']}'),
+        enabled: mapValueOfType<bool>(json, r'enabled')!,
       );
     }
     return null;
   }
 
-  static List<GetBuyerRentalResponseDataBuyout> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerRentalResponseDataBuyout.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerRentalResponseDataBuyout>[];
+  static List<GetBuyerRentalResponseDataBuyout> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerRentalResponseDataBuyout>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerRentalResponseDataBuyout.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerRentalResponseDataBuyout> mapFromJson(dynamic json) {
     final map = <String, GetBuyerRentalResponseDataBuyout>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerRentalResponseDataBuyout.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerRentalResponseDataBuyout.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerRentalResponseDataBuyout-objects as value to a dart map
-  static Map<String, List<GetBuyerRentalResponseDataBuyout>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerRentalResponseDataBuyout>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerRentalResponseDataBuyout>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerRentalResponseDataBuyout.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerRentalResponseDataBuyout.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'priceCents',
+    'creditCents',
+    'dueCents',
+    'enabled',
+  };
 }
 

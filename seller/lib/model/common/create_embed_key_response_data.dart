@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateEmbedKeyResponseData {
   /// Returns a new [CreateEmbedKeyResponseData] instance.
   CreateEmbedKeyResponseData({
-    @required this.id,
-    @required this.key,
-    @required this.name,
+    required this.id,
+    required this.key,
+    required this.name,
     this.allowedOrigins = const [],
   });
 
@@ -29,79 +29,111 @@ class CreateEmbedKeyResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateEmbedKeyResponseData &&
-     other.id == id &&
-     other.key == key &&
-     other.name == name &&
-     other.allowedOrigins == allowedOrigins;
+    other.id == id &&
+    other.key == key &&
+    other.name == name &&
+    _deepEquality.equals(other.allowedOrigins, allowedOrigins);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (key == null ? 0 : key.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (allowedOrigins == null ? 0 : allowedOrigins.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (key.hashCode) +
+    (name.hashCode) +
+    (allowedOrigins.hashCode);
 
   @override
   String toString() => 'CreateEmbedKeyResponseData[id=$id, key=$key, name=$name, allowedOrigins=$allowedOrigins]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'key'] = key;
-      json[r'name'] = name;
-      json[r'allowedOrigins'] = allowedOrigins;
+      json[r'id'] = this.id;
+      json[r'key'] = this.key;
+      json[r'name'] = this.name;
+      json[r'allowedOrigins'] = this.allowedOrigins;
     return json;
   }
 
   /// Returns a new [CreateEmbedKeyResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateEmbedKeyResponseData fromJson(dynamic value) {
+  static CreateEmbedKeyResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "CreateEmbedKeyResponseData[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateEmbedKeyResponseData[id]" has a null value in JSON.');
+        assert(json.containsKey(r'key'), 'Required key "CreateEmbedKeyResponseData[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "CreateEmbedKeyResponseData[key]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "CreateEmbedKeyResponseData[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreateEmbedKeyResponseData[name]" has a null value in JSON.');
+        assert(json.containsKey(r'allowedOrigins'), 'Required key "CreateEmbedKeyResponseData[allowedOrigins]" is missing from JSON.');
+        assert(json[r'allowedOrigins'] != null, 'Required key "CreateEmbedKeyResponseData[allowedOrigins]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateEmbedKeyResponseData(
-        id: mapValueOfType<String>(json, r'id'),
-        key: mapValueOfType<String>(json, r'key'),
-        name: mapValueOfType<String>(json, r'name'),
-        allowedOrigins: json[r'allowedOrigins'] is List
-          ? (json[r'allowedOrigins'] as List).cast<String>()
-          : null,
+        id: mapValueOfType<String>(json, r'id')!,
+        key: mapValueOfType<String>(json, r'key')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        allowedOrigins: json[r'allowedOrigins'] is Iterable
+            ? (json[r'allowedOrigins'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<CreateEmbedKeyResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateEmbedKeyResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateEmbedKeyResponseData>[];
+  static List<CreateEmbedKeyResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateEmbedKeyResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateEmbedKeyResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateEmbedKeyResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateEmbedKeyResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateEmbedKeyResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateEmbedKeyResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateEmbedKeyResponseData-objects as value to a dart map
-  static Map<String, List<CreateEmbedKeyResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateEmbedKeyResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateEmbedKeyResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateEmbedKeyResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateEmbedKeyResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'key',
+    'name',
+    'allowedOrigins',
+  };
 }
 

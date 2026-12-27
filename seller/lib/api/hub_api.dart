@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class HubApi {
-  HubApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  HubApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,20 +23,17 @@ class HubApi {
   /// Parameters:
   ///
   /// * [CreateHubAgentChangeRequest] createHubAgentChangeRequest:
-  Future<Response> createHubAgentChangeWithHttpInfo({ CreateHubAgentChangeRequest createHubAgentChangeRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createHubAgentChangeWithHttpInfo({ CreateHubAgentChangeRequest? createHubAgentChangeRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/hub/agent-changes';
 
     // ignore: prefer_final_locals
-    Object postBody = createHubAgentChangeRequest;
+    Object? postBody = createHubAgentChangeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -47,8 +44,8 @@ class HubApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -57,19 +54,19 @@ class HubApi {
   /// Parameters:
   ///
   /// * [CreateHubAgentChangeRequest] createHubAgentChangeRequest:
-  Future<HubAgentChangeResponse> createHubAgentChange({ CreateHubAgentChangeRequest createHubAgentChangeRequest, }) async {
-    final response = await createHubAgentChangeWithHttpInfo( createHubAgentChangeRequest: createHubAgentChangeRequest, );
+  Future<HubAgentChangeResponse?> createHubAgentChange({ CreateHubAgentChangeRequest? createHubAgentChangeRequest, Future<void>? abortTrigger, }) async {
+    final response = await createHubAgentChangeWithHttpInfo(createHubAgentChangeRequest: createHubAgentChangeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'HubAgentChangeResponse',) as HubAgentChangeResponse;
     
     }
-    return Future<HubAgentChangeResponse>.value();
+    return null;
   }
 
   /// Run an APPROVED agent change: its /v1 route runs now with this token (only the token that staged it). `statusCode` and `response` are that route’s answer; a 4xx marks the change failed, a 5xx leaves it approved to try again. 409 agent_change_state while it is not approved.
@@ -79,24 +76,18 @@ class HubApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createHubAgentChangeApplyWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createHubAgentChangeApplyWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/hub/agent-changes/{id}/apply'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -107,8 +98,8 @@ class HubApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -117,19 +108,19 @@ class HubApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateHubAgentChangeApplyResponse> createHubAgentChangeApply(String id,) async {
-    final response = await createHubAgentChangeApplyWithHttpInfo(id,);
+  Future<CreateHubAgentChangeApplyResponse?> createHubAgentChangeApply(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createHubAgentChangeApplyWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateHubAgentChangeApplyResponse',) as CreateHubAgentChangeApplyResponse;
     
     }
-    return Future<CreateHubAgentChangeApplyResponse>.value();
+    return null;
   }
 
   /// Withdraw an agent change nobody applied yet (pending or approved): it never runs.
@@ -139,24 +130,18 @@ class HubApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createHubAgentChangeWithdrawWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createHubAgentChangeWithdrawWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/hub/agent-changes/{id}/withdraw'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -167,8 +152,8 @@ class HubApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -177,19 +162,19 @@ class HubApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<HubAgentChangeResponse> createHubAgentChangeWithdraw(String id,) async {
-    final response = await createHubAgentChangeWithdrawWithHttpInfo(id,);
+  Future<HubAgentChangeResponse?> createHubAgentChangeWithdraw(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createHubAgentChangeWithdrawWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'HubAgentChangeResponse',) as HubAgentChangeResponse;
     
     }
-    return Future<HubAgentChangeResponse>.value();
+    return null;
   }
 
   /// One agent change: what it does, its status, the decision and, once applied, the route’s answer.
@@ -199,24 +184,18 @@ class HubApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getHubAgentChangeWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getHubAgentChangeWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/hub/agent-changes/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -227,8 +206,8 @@ class HubApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -237,36 +216,35 @@ class HubApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<HubAgentChangeResponse> getHubAgentChange(String id,) async {
-    final response = await getHubAgentChangeWithHttpInfo(id,);
+  Future<HubAgentChangeResponse?> getHubAgentChange(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getHubAgentChangeWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'HubAgentChangeResponse',) as HubAgentChangeResponse;
     
     }
-    return Future<HubAgentChangeResponse>.value();
+    return null;
   }
 
   /// The store’s agent guardrails: `maxDiscountPct` (the biggest discount an agent may stage), `offerFloorPct` (no price under this % of list), `maxBatchItems` (most items one change touches), `expiryHours` (how long a change waits for a decision). The seller sets them in the app.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getHubAgentGuardrailWithHttpInfo() async {
+  Future<Response> getHubAgentGuardrailWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/hub/agent-guardrails';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -277,25 +255,25 @@ class HubApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store’s agent guardrails: `maxDiscountPct` (the biggest discount an agent may stage), `offerFloorPct` (no price under this % of list), `maxBatchItems` (most items one change touches), `expiryHours` (how long a change waits for a decision). The seller sets them in the app.
-  Future<GetHubAgentGuardrailResponse> getHubAgentGuardrail() async {
-    final response = await getHubAgentGuardrailWithHttpInfo();
+  Future<GetHubAgentGuardrailResponse?> getHubAgentGuardrail({ Future<void>? abortTrigger, }) async {
+    final response = await getHubAgentGuardrailWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetHubAgentGuardrailResponse',) as GetHubAgentGuardrailResponse;
     
     }
-    return Future<GetHubAgentGuardrailResponse>.value();
+    return null;
   }
 
   /// The store’s agent changes, newest first: `status` open (pending + approved, default) | all | pending | approved | rejected | applied | failed | cancelled | expired; `page`, `pageSize` (≤ 100). This is the Hub’s attention queue for agents.
@@ -310,30 +288,27 @@ class HubApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<Response> listHubAgentChangesWithHttpInfo({ String status, num page, num pageSize, }) async {
-    // Verify required params are set.
-
+  Future<Response> listHubAgentChangesWithHttpInfo({ String? status, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/hub/agent-changes';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (pageSize != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+      queryParams.addAll(_queryParams('', 'pageSize', pageSize));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -344,8 +319,8 @@ class HubApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -359,18 +334,18 @@ class HubApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<ListHubAgentChangesResponse> listHubAgentChanges({ String status, num page, num pageSize, }) async {
-    final response = await listHubAgentChangesWithHttpInfo( status: status, page: page, pageSize: pageSize, );
+  Future<ListHubAgentChangesResponse?> listHubAgentChanges({ String? status, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
+    final response = await listHubAgentChangesWithHttpInfo(status: status, page: page, pageSize: pageSize, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListHubAgentChangesResponse',) as ListHubAgentChangesResponse;
     
     }
-    return Future<ListHubAgentChangesResponse>.value();
+    return null;
   }
 }

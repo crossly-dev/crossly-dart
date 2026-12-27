@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class GetOrderProofOfDeliveryResponseScans {
   /// Returns a new [GetOrderProofOfDeliveryResponseScans] instance.
   GetOrderProofOfDeliveryResponseScans({
-    @required this.status,
+    required this.status,
     this.detail,
     this.date,
     this.location,
@@ -21,41 +21,47 @@ class GetOrderProofOfDeliveryResponseScans {
 
   String status;
 
-  String detail;
+  String? detail;
 
-  String date;
+  String? date;
 
-  String location;
+  String? location;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetOrderProofOfDeliveryResponseScans &&
-     other.status == status &&
-     other.detail == detail &&
-     other.date == date &&
-     other.location == location;
+    other.status == status &&
+    other.detail == detail &&
+    other.date == date &&
+    other.location == location;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (status == null ? 0 : status.hashCode) +
-    (detail == null ? 0 : detail.hashCode) +
-    (date == null ? 0 : date.hashCode) +
-    (location == null ? 0 : location.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status.hashCode) +
+    (detail == null ? 0 : detail!.hashCode) +
+    (date == null ? 0 : date!.hashCode) +
+    (location == null ? 0 : location!.hashCode);
 
   @override
   String toString() => 'GetOrderProofOfDeliveryResponseScans[status=$status, detail=$detail, date=$date, location=$location]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'status'] = status;
-    if (detail != null) {
-      json[r'detail'] = detail;
+      json[r'status'] = this.status;
+    if (this.detail != null) {
+      json[r'detail'] = this.detail;
+    } else {
+      json[r'detail'] = null;
     }
-    if (date != null) {
-      json[r'date'] = date;
+    if (this.date != null) {
+      json[r'date'] = this.date;
+    } else {
+      json[r'date'] = null;
     }
-    if (location != null) {
-      json[r'location'] = location;
+    if (this.location != null) {
+      json[r'location'] = this.location;
+    } else {
+      json[r'location'] = null;
     }
     return json;
   }
@@ -63,11 +69,21 @@ class GetOrderProofOfDeliveryResponseScans {
   /// Returns a new [GetOrderProofOfDeliveryResponseScans] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetOrderProofOfDeliveryResponseScans fromJson(dynamic value) {
+  static GetOrderProofOfDeliveryResponseScans? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "GetOrderProofOfDeliveryResponseScans[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetOrderProofOfDeliveryResponseScans[status]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetOrderProofOfDeliveryResponseScans(
-        status: mapValueOfType<String>(json, r'status'),
+        status: mapValueOfType<String>(json, r'status')!,
         detail: mapValueOfType<String>(json, r'detail'),
         date: mapValueOfType<String>(json, r'date'),
         location: mapValueOfType<String>(json, r'location'),
@@ -76,36 +92,49 @@ class GetOrderProofOfDeliveryResponseScans {
     return null;
   }
 
-  static List<GetOrderProofOfDeliveryResponseScans> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetOrderProofOfDeliveryResponseScans.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetOrderProofOfDeliveryResponseScans>[];
+  static List<GetOrderProofOfDeliveryResponseScans> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetOrderProofOfDeliveryResponseScans>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetOrderProofOfDeliveryResponseScans.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetOrderProofOfDeliveryResponseScans> mapFromJson(dynamic json) {
     final map = <String, GetOrderProofOfDeliveryResponseScans>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetOrderProofOfDeliveryResponseScans.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetOrderProofOfDeliveryResponseScans.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetOrderProofOfDeliveryResponseScans-objects as value to a dart map
-  static Map<String, List<GetOrderProofOfDeliveryResponseScans>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetOrderProofOfDeliveryResponseScans>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetOrderProofOfDeliveryResponseScans>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetOrderProofOfDeliveryResponseScans.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetOrderProofOfDeliveryResponseScans.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+  };
 }
 

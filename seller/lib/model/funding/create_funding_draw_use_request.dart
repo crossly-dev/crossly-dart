@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class CreateFundingDrawUseRequest {
   /// Returns a new [CreateFundingDrawUseRequest] instance.
   CreateFundingDrawUseRequest({
-    @required this.cents,
-    @required this.use,
-    @required this.acceptedAprBps,
-    @required this.idempotencyKey,
+    required this.cents,
+    required this.use,
+    required this.acceptedAprBps,
+    required this.idempotencyKey,
     this.counterpartyUserId,
     this.forMemberUserId,
     this.note,
@@ -30,50 +30,74 @@ class CreateFundingDrawUseRequest {
 
   String idempotencyKey;
 
-  String counterpartyUserId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? counterpartyUserId;
 
-  String forMemberUserId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? forMemberUserId;
 
-  String note;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? note;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateFundingDrawUseRequest &&
-     other.cents == cents &&
-     other.use == use &&
-     other.acceptedAprBps == acceptedAprBps &&
-     other.idempotencyKey == idempotencyKey &&
-     other.counterpartyUserId == counterpartyUserId &&
-     other.forMemberUserId == forMemberUserId &&
-     other.note == note;
+    other.cents == cents &&
+    other.use == use &&
+    other.acceptedAprBps == acceptedAprBps &&
+    other.idempotencyKey == idempotencyKey &&
+    other.counterpartyUserId == counterpartyUserId &&
+    other.forMemberUserId == forMemberUserId &&
+    other.note == note;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (cents == null ? 0 : cents.hashCode) +
-    (use == null ? 0 : use.hashCode) +
-    (acceptedAprBps == null ? 0 : acceptedAprBps.hashCode) +
-    (idempotencyKey == null ? 0 : idempotencyKey.hashCode) +
-    (counterpartyUserId == null ? 0 : counterpartyUserId.hashCode) +
-    (forMemberUserId == null ? 0 : forMemberUserId.hashCode) +
-    (note == null ? 0 : note.hashCode);
+    // ignore: unnecessary_parenthesis
+    (cents.hashCode) +
+    (use.hashCode) +
+    (acceptedAprBps.hashCode) +
+    (idempotencyKey.hashCode) +
+    (counterpartyUserId == null ? 0 : counterpartyUserId!.hashCode) +
+    (forMemberUserId == null ? 0 : forMemberUserId!.hashCode) +
+    (note == null ? 0 : note!.hashCode);
 
   @override
   String toString() => 'CreateFundingDrawUseRequest[cents=$cents, use=$use, acceptedAprBps=$acceptedAprBps, idempotencyKey=$idempotencyKey, counterpartyUserId=$counterpartyUserId, forMemberUserId=$forMemberUserId, note=$note]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'cents'] = cents;
-      json[r'use'] = use;
-      json[r'acceptedAprBps'] = acceptedAprBps;
-      json[r'idempotencyKey'] = idempotencyKey;
-    if (counterpartyUserId != null) {
-      json[r'counterpartyUserId'] = counterpartyUserId;
+      json[r'cents'] = this.cents;
+      json[r'use'] = this.use;
+      json[r'acceptedAprBps'] = this.acceptedAprBps;
+      json[r'idempotencyKey'] = this.idempotencyKey;
+    if (this.counterpartyUserId != null) {
+      json[r'counterpartyUserId'] = this.counterpartyUserId;
+    } else {
+      json[r'counterpartyUserId'] = null;
     }
-    if (forMemberUserId != null) {
-      json[r'forMemberUserId'] = forMemberUserId;
+    if (this.forMemberUserId != null) {
+      json[r'forMemberUserId'] = this.forMemberUserId;
+    } else {
+      json[r'forMemberUserId'] = null;
     }
-    if (note != null) {
-      json[r'note'] = note;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
     return json;
   }
@@ -81,18 +105,30 @@ class CreateFundingDrawUseRequest {
   /// Returns a new [CreateFundingDrawUseRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateFundingDrawUseRequest fromJson(dynamic value) {
+  static CreateFundingDrawUseRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'cents'), 'Required key "CreateFundingDrawUseRequest[cents]" is missing from JSON.');
+        assert(json[r'cents'] != null, 'Required key "CreateFundingDrawUseRequest[cents]" has a null value in JSON.');
+        assert(json.containsKey(r'use'), 'Required key "CreateFundingDrawUseRequest[use]" is missing from JSON.');
+        assert(json[r'use'] != null, 'Required key "CreateFundingDrawUseRequest[use]" has a null value in JSON.');
+        assert(json.containsKey(r'acceptedAprBps'), 'Required key "CreateFundingDrawUseRequest[acceptedAprBps]" is missing from JSON.');
+        assert(json[r'acceptedAprBps'] != null, 'Required key "CreateFundingDrawUseRequest[acceptedAprBps]" has a null value in JSON.');
+        assert(json.containsKey(r'idempotencyKey'), 'Required key "CreateFundingDrawUseRequest[idempotencyKey]" is missing from JSON.');
+        assert(json[r'idempotencyKey'] != null, 'Required key "CreateFundingDrawUseRequest[idempotencyKey]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateFundingDrawUseRequest(
-        cents: json[r'cents'] == null
-          ? null
-          : num.parse(json[r'cents'].toString()),
-        use: CreateFundingDrawUseRequestUseEnum.fromJson(json[r'use']),
-        acceptedAprBps: json[r'acceptedAprBps'] == null
-          ? null
-          : num.parse(json[r'acceptedAprBps'].toString()),
-        idempotencyKey: mapValueOfType<String>(json, r'idempotencyKey'),
+        cents: num.parse('${json[r'cents']}'),
+        use: CreateFundingDrawUseRequestUseEnum.fromJson(json[r'use'])!,
+        acceptedAprBps: num.parse('${json[r'acceptedAprBps']}'),
+        idempotencyKey: mapValueOfType<String>(json, r'idempotencyKey')!,
         counterpartyUserId: mapValueOfType<String>(json, r'counterpartyUserId'),
         forMemberUserId: mapValueOfType<String>(json, r'forMemberUserId'),
         note: mapValueOfType<String>(json, r'note'),
@@ -101,76 +137,95 @@ class CreateFundingDrawUseRequest {
     return null;
   }
 
-  static List<CreateFundingDrawUseRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateFundingDrawUseRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateFundingDrawUseRequest>[];
+  static List<CreateFundingDrawUseRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateFundingDrawUseRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateFundingDrawUseRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateFundingDrawUseRequest> mapFromJson(dynamic json) {
     final map = <String, CreateFundingDrawUseRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateFundingDrawUseRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateFundingDrawUseRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateFundingDrawUseRequest-objects as value to a dart map
-  static Map<String, List<CreateFundingDrawUseRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateFundingDrawUseRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateFundingDrawUseRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateFundingDrawUseRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateFundingDrawUseRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'cents',
+    'use',
+    'acceptedAprBps',
+    'idempotencyKey',
+  };
 }
 
 
-class CreateFundingDrawUseRequestUseEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateFundingDrawUseRequestUseEnum._(this.value);
+enum CreateFundingDrawUseRequestUseEnum {
+  ads._(r'ads'),
+  wholesaleOnCrossly._(r'wholesale_on_crossly'),
+  verifiedWholesaler._(r'verified_wholesaler'),
+  shippingLabels._(r'shipping_labels'),
+  crosslyFees._(r'crossly_fees'),
+  vaultFees._(r'vault_fees'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateFundingDrawUseRequestUseEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ads = CreateFundingDrawUseRequestUseEnum._(r'ads');
-  static const wholesaleOnCrossly = CreateFundingDrawUseRequestUseEnum._(r'wholesale_on_crossly');
-  static const verifiedWholesaler = CreateFundingDrawUseRequestUseEnum._(r'verified_wholesaler');
-  static const shippingLabels = CreateFundingDrawUseRequestUseEnum._(r'shipping_labels');
-  static const crosslyFees = CreateFundingDrawUseRequestUseEnum._(r'crossly_fees');
-  static const vaultFees = CreateFundingDrawUseRequestUseEnum._(r'vault_fees');
+  /// Returns the instance of [CreateFundingDrawUseRequestUseEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateFundingDrawUseRequestUseEnum? fromJson(dynamic value) => CreateFundingDrawUseRequestUseEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateFundingDrawUseRequestUseEnum].
-  static const values = <CreateFundingDrawUseRequestUseEnum>[
-    ads,
-    wholesaleOnCrossly,
-    verifiedWholesaler,
-    shippingLabels,
-    crosslyFees,
-    vaultFees,
-  ];
-
-  static CreateFundingDrawUseRequestUseEnum fromJson(dynamic value) =>
-    CreateFundingDrawUseRequestUseEnumTypeTransformer().decode(value);
-
-  static List<CreateFundingDrawUseRequestUseEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateFundingDrawUseRequestUseEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateFundingDrawUseRequestUseEnum>[];
+  /// Returns a [List] containing instances of [CreateFundingDrawUseRequestUseEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateFundingDrawUseRequestUseEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateFundingDrawUseRequestUseEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateFundingDrawUseRequestUseEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateFundingDrawUseRequestUseEnum] to String,
@@ -180,9 +235,10 @@ class CreateFundingDrawUseRequestUseEnumTypeTransformer {
 
   const CreateFundingDrawUseRequestUseEnumTypeTransformer._();
 
-  String encode(CreateFundingDrawUseRequestUseEnum data) => data.value;
+  String encode(CreateFundingDrawUseRequestUseEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateFundingDrawUseRequestUseEnum.
+  /// Returns the instance of [CreateFundingDrawUseRequestUseEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -190,9 +246,12 @@ class CreateFundingDrawUseRequestUseEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateFundingDrawUseRequestUseEnum decode(dynamic data, {bool allowNull}) {
+  CreateFundingDrawUseRequestUseEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateFundingDrawUseRequestUseEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ads': return CreateFundingDrawUseRequestUseEnum.ads;
         case r'wholesale_on_crossly': return CreateFundingDrawUseRequestUseEnum.wholesaleOnCrossly;
         case r'verified_wholesaler': return CreateFundingDrawUseRequestUseEnum.verifiedWholesaler;
@@ -200,7 +259,7 @@ class CreateFundingDrawUseRequestUseEnumTypeTransformer {
         case r'crossly_fees': return CreateFundingDrawUseRequestUseEnum.crosslyFees;
         case r'vault_fees': return CreateFundingDrawUseRequestUseEnum.vaultFees;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -208,8 +267,8 @@ class CreateFundingDrawUseRequestUseEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateFundingDrawUseRequestUseEnumTypeTransformer] instance.
-  static CreateFundingDrawUseRequestUseEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateFundingDrawUseRequestUseEnumTypeTransformer? _instance;
 }
 
 

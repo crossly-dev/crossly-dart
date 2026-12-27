@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,9 +17,9 @@ class CreateMeTemplateRequest {
     this.name,
     this.notes,
     this.description,
-    this.descriptionVariants,
+    this.descriptionVariants = const [],
     this.title,
-    this.titleVariants,
+    this.titleVariants = const [],
     this.brand,
     this.condition,
     this.color,
@@ -34,223 +34,303 @@ class CreateMeTemplateRequest {
     this.style,
     this.pattern,
     this.itemType,
-    this.tags,
-    this.platformOverrides,
+    this.tags = const [],
+    this.platformOverrides = const {},
     this.defaultForCategory,
     this.isDefault,
     this.defaultForAll,
-    this.extras,
+    this.extras = const {},
     this.sortOrder,
   });
 
-  CreateMeTemplateRequestScopeEnum scope;
+  CreateMeTemplateRequestScopeEnum? scope;
 
-  String name;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? name;
 
-  String notes;
+  String? notes;
 
-  String description;
+  String? description;
 
-  List<String> descriptionVariants;
+  List<String>? descriptionVariants;
 
-  String title;
+  String? title;
 
-  List<String> titleVariants;
+  List<String>? titleVariants;
 
-  String brand;
+  String? brand;
 
-  CreateMeTemplateRequestConditionEnum condition;
+  CreateMeTemplateRequestConditionEnum? condition;
 
-  String color;
+  String? color;
 
-  String material;
+  String? material;
 
-  String size;
+  String? size;
 
-  String sizeSystem;
+  String? sizeSystem;
 
-  num weightOz;
+  num? weightOz;
 
-  CreateMeTemplateRequestDimensions dimensions;
+  CreateMeTemplateRequestDimensions? dimensions;
 
-  CreateMeTemplateRequestCategoryPath categoryPath;
+  CreateMeTemplateRequestCategoryPath? categoryPath;
 
-  String department;
+  String? department;
 
-  String gender;
+  String? gender;
 
-  String style;
+  String? style;
 
-  String pattern;
+  String? pattern;
 
-  String itemType;
+  String? itemType;
 
-  List<String> tags;
+  List<String>? tags;
 
-  Map<String, Object> platformOverrides;
+  Map<String, Object>? platformOverrides;
 
-  String defaultForCategory;
+  String? defaultForCategory;
 
-  bool isDefault;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? isDefault;
 
   /// Apply this template to the empty fields of every new listing. Setting it clears the seller's previous one.
-  bool defaultForAll;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? defaultForAll;
 
-  Map<String, Object> extras;
+  Map<String, Object>? extras;
 
-  num sortOrder;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? sortOrder;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateMeTemplateRequest &&
-     other.scope == scope &&
-     other.name == name &&
-     other.notes == notes &&
-     other.description == description &&
-     other.descriptionVariants == descriptionVariants &&
-     other.title == title &&
-     other.titleVariants == titleVariants &&
-     other.brand == brand &&
-     other.condition == condition &&
-     other.color == color &&
-     other.material == material &&
-     other.size == size &&
-     other.sizeSystem == sizeSystem &&
-     other.weightOz == weightOz &&
-     other.dimensions == dimensions &&
-     other.categoryPath == categoryPath &&
-     other.department == department &&
-     other.gender == gender &&
-     other.style == style &&
-     other.pattern == pattern &&
-     other.itemType == itemType &&
-     other.tags == tags &&
-     other.platformOverrides == platformOverrides &&
-     other.defaultForCategory == defaultForCategory &&
-     other.isDefault == isDefault &&
-     other.defaultForAll == defaultForAll &&
-     other.extras == extras &&
-     other.sortOrder == sortOrder;
+    other.scope == scope &&
+    other.name == name &&
+    other.notes == notes &&
+    other.description == description &&
+    _deepEquality.equals(other.descriptionVariants, descriptionVariants) &&
+    other.title == title &&
+    _deepEquality.equals(other.titleVariants, titleVariants) &&
+    other.brand == brand &&
+    other.condition == condition &&
+    other.color == color &&
+    other.material == material &&
+    other.size == size &&
+    other.sizeSystem == sizeSystem &&
+    other.weightOz == weightOz &&
+    other.dimensions == dimensions &&
+    other.categoryPath == categoryPath &&
+    other.department == department &&
+    other.gender == gender &&
+    other.style == style &&
+    other.pattern == pattern &&
+    other.itemType == itemType &&
+    _deepEquality.equals(other.tags, tags) &&
+    _deepEquality.equals(other.platformOverrides, platformOverrides) &&
+    other.defaultForCategory == defaultForCategory &&
+    other.isDefault == isDefault &&
+    other.defaultForAll == defaultForAll &&
+    _deepEquality.equals(other.extras, extras) &&
+    other.sortOrder == sortOrder;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (scope == null ? 0 : scope.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (notes == null ? 0 : notes.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (descriptionVariants == null ? 0 : descriptionVariants.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (titleVariants == null ? 0 : titleVariants.hashCode) +
-    (brand == null ? 0 : brand.hashCode) +
-    (condition == null ? 0 : condition.hashCode) +
-    (color == null ? 0 : color.hashCode) +
-    (material == null ? 0 : material.hashCode) +
-    (size == null ? 0 : size.hashCode) +
-    (sizeSystem == null ? 0 : sizeSystem.hashCode) +
-    (weightOz == null ? 0 : weightOz.hashCode) +
-    (dimensions == null ? 0 : dimensions.hashCode) +
-    (categoryPath == null ? 0 : categoryPath.hashCode) +
-    (department == null ? 0 : department.hashCode) +
-    (gender == null ? 0 : gender.hashCode) +
-    (style == null ? 0 : style.hashCode) +
-    (pattern == null ? 0 : pattern.hashCode) +
-    (itemType == null ? 0 : itemType.hashCode) +
-    (tags == null ? 0 : tags.hashCode) +
-    (platformOverrides == null ? 0 : platformOverrides.hashCode) +
-    (defaultForCategory == null ? 0 : defaultForCategory.hashCode) +
-    (isDefault == null ? 0 : isDefault.hashCode) +
-    (defaultForAll == null ? 0 : defaultForAll.hashCode) +
-    (extras == null ? 0 : extras.hashCode) +
-    (sortOrder == null ? 0 : sortOrder.hashCode);
+    // ignore: unnecessary_parenthesis
+    (scope == null ? 0 : scope!.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (notes == null ? 0 : notes!.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (descriptionVariants == null ? 0 : descriptionVariants!.hashCode) +
+    (title == null ? 0 : title!.hashCode) +
+    (titleVariants == null ? 0 : titleVariants!.hashCode) +
+    (brand == null ? 0 : brand!.hashCode) +
+    (condition == null ? 0 : condition!.hashCode) +
+    (color == null ? 0 : color!.hashCode) +
+    (material == null ? 0 : material!.hashCode) +
+    (size == null ? 0 : size!.hashCode) +
+    (sizeSystem == null ? 0 : sizeSystem!.hashCode) +
+    (weightOz == null ? 0 : weightOz!.hashCode) +
+    (dimensions == null ? 0 : dimensions!.hashCode) +
+    (categoryPath == null ? 0 : categoryPath!.hashCode) +
+    (department == null ? 0 : department!.hashCode) +
+    (gender == null ? 0 : gender!.hashCode) +
+    (style == null ? 0 : style!.hashCode) +
+    (pattern == null ? 0 : pattern!.hashCode) +
+    (itemType == null ? 0 : itemType!.hashCode) +
+    (tags == null ? 0 : tags!.hashCode) +
+    (platformOverrides == null ? 0 : platformOverrides!.hashCode) +
+    (defaultForCategory == null ? 0 : defaultForCategory!.hashCode) +
+    (isDefault == null ? 0 : isDefault!.hashCode) +
+    (defaultForAll == null ? 0 : defaultForAll!.hashCode) +
+    (extras == null ? 0 : extras!.hashCode) +
+    (sortOrder == null ? 0 : sortOrder!.hashCode);
 
   @override
   String toString() => 'CreateMeTemplateRequest[scope=$scope, name=$name, notes=$notes, description=$description, descriptionVariants=$descriptionVariants, title=$title, titleVariants=$titleVariants, brand=$brand, condition=$condition, color=$color, material=$material, size=$size, sizeSystem=$sizeSystem, weightOz=$weightOz, dimensions=$dimensions, categoryPath=$categoryPath, department=$department, gender=$gender, style=$style, pattern=$pattern, itemType=$itemType, tags=$tags, platformOverrides=$platformOverrides, defaultForCategory=$defaultForCategory, isDefault=$isDefault, defaultForAll=$defaultForAll, extras=$extras, sortOrder=$sortOrder]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (scope != null) {
-      json[r'scope'] = scope;
+    if (this.scope != null) {
+      json[r'scope'] = this.scope;
+    } else {
+      json[r'scope'] = null;
     }
-    if (name != null) {
-      json[r'name'] = name;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (notes != null) {
-      json[r'notes'] = notes;
+    if (this.notes != null) {
+      json[r'notes'] = this.notes;
+    } else {
+      json[r'notes'] = null;
     }
-    if (description != null) {
-      json[r'description'] = description;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (descriptionVariants != null) {
-      json[r'descriptionVariants'] = descriptionVariants;
+    if (this.descriptionVariants != null) {
+      json[r'descriptionVariants'] = this.descriptionVariants;
+    } else {
+      json[r'descriptionVariants'] = null;
     }
-    if (title != null) {
-      json[r'title'] = title;
+    if (this.title != null) {
+      json[r'title'] = this.title;
+    } else {
+      json[r'title'] = null;
     }
-    if (titleVariants != null) {
-      json[r'titleVariants'] = titleVariants;
+    if (this.titleVariants != null) {
+      json[r'titleVariants'] = this.titleVariants;
+    } else {
+      json[r'titleVariants'] = null;
     }
-    if (brand != null) {
-      json[r'brand'] = brand;
+    if (this.brand != null) {
+      json[r'brand'] = this.brand;
+    } else {
+      json[r'brand'] = null;
     }
-    if (condition != null) {
-      json[r'condition'] = condition;
+    if (this.condition != null) {
+      json[r'condition'] = this.condition;
+    } else {
+      json[r'condition'] = null;
     }
-    if (color != null) {
-      json[r'color'] = color;
+    if (this.color != null) {
+      json[r'color'] = this.color;
+    } else {
+      json[r'color'] = null;
     }
-    if (material != null) {
-      json[r'material'] = material;
+    if (this.material != null) {
+      json[r'material'] = this.material;
+    } else {
+      json[r'material'] = null;
     }
-    if (size != null) {
-      json[r'size'] = size;
+    if (this.size != null) {
+      json[r'size'] = this.size;
+    } else {
+      json[r'size'] = null;
     }
-    if (sizeSystem != null) {
-      json[r'sizeSystem'] = sizeSystem;
+    if (this.sizeSystem != null) {
+      json[r'sizeSystem'] = this.sizeSystem;
+    } else {
+      json[r'sizeSystem'] = null;
     }
-    if (weightOz != null) {
-      json[r'weightOz'] = weightOz;
+    if (this.weightOz != null) {
+      json[r'weightOz'] = this.weightOz;
+    } else {
+      json[r'weightOz'] = null;
     }
-    if (dimensions != null) {
-      json[r'dimensions'] = dimensions;
+    if (this.dimensions != null) {
+      json[r'dimensions'] = this.dimensions;
+    } else {
+      json[r'dimensions'] = null;
     }
-    if (categoryPath != null) {
-      json[r'categoryPath'] = categoryPath;
+    if (this.categoryPath != null) {
+      json[r'categoryPath'] = this.categoryPath;
+    } else {
+      json[r'categoryPath'] = null;
     }
-    if (department != null) {
-      json[r'department'] = department;
+    if (this.department != null) {
+      json[r'department'] = this.department;
+    } else {
+      json[r'department'] = null;
     }
-    if (gender != null) {
-      json[r'gender'] = gender;
+    if (this.gender != null) {
+      json[r'gender'] = this.gender;
+    } else {
+      json[r'gender'] = null;
     }
-    if (style != null) {
-      json[r'style'] = style;
+    if (this.style != null) {
+      json[r'style'] = this.style;
+    } else {
+      json[r'style'] = null;
     }
-    if (pattern != null) {
-      json[r'pattern'] = pattern;
+    if (this.pattern != null) {
+      json[r'pattern'] = this.pattern;
+    } else {
+      json[r'pattern'] = null;
     }
-    if (itemType != null) {
-      json[r'itemType'] = itemType;
+    if (this.itemType != null) {
+      json[r'itemType'] = this.itemType;
+    } else {
+      json[r'itemType'] = null;
     }
-    if (tags != null) {
-      json[r'tags'] = tags;
+    if (this.tags != null) {
+      json[r'tags'] = this.tags;
+    } else {
+      json[r'tags'] = null;
     }
-    if (platformOverrides != null) {
-      json[r'platformOverrides'] = platformOverrides;
+    if (this.platformOverrides != null) {
+      json[r'platformOverrides'] = this.platformOverrides;
+    } else {
+      json[r'platformOverrides'] = null;
     }
-    if (defaultForCategory != null) {
-      json[r'defaultForCategory'] = defaultForCategory;
+    if (this.defaultForCategory != null) {
+      json[r'defaultForCategory'] = this.defaultForCategory;
+    } else {
+      json[r'defaultForCategory'] = null;
     }
-    if (isDefault != null) {
-      json[r'isDefault'] = isDefault;
+    if (this.isDefault != null) {
+      json[r'isDefault'] = this.isDefault;
+    } else {
+      json[r'isDefault'] = null;
     }
-    if (defaultForAll != null) {
-      json[r'defaultForAll'] = defaultForAll;
+    if (this.defaultForAll != null) {
+      json[r'defaultForAll'] = this.defaultForAll;
+    } else {
+      json[r'defaultForAll'] = null;
     }
-    if (extras != null) {
-      json[r'extras'] = extras;
+    if (this.extras != null) {
+      json[r'extras'] = this.extras;
+    } else {
+      json[r'extras'] = null;
     }
-    if (sortOrder != null) {
-      json[r'sortOrder'] = sortOrder;
+    if (this.sortOrder != null) {
+      json[r'sortOrder'] = this.sortOrder;
+    } else {
+      json[r'sortOrder'] = null;
     }
     return json;
   }
@@ -258,21 +338,29 @@ class CreateMeTemplateRequest {
   /// Returns a new [CreateMeTemplateRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateMeTemplateRequest fromJson(dynamic value) {
+  static CreateMeTemplateRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateMeTemplateRequest(
         scope: CreateMeTemplateRequestScopeEnum.fromJson(json[r'scope']),
         name: mapValueOfType<String>(json, r'name'),
         notes: mapValueOfType<String>(json, r'notes'),
         description: mapValueOfType<String>(json, r'description'),
-        descriptionVariants: json[r'descriptionVariants'] is List
-          ? (json[r'descriptionVariants'] as List).cast<String>()
-          : null,
+        descriptionVariants: json[r'descriptionVariants'] is Iterable
+            ? (json[r'descriptionVariants'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         title: mapValueOfType<String>(json, r'title'),
-        titleVariants: json[r'titleVariants'] is List
-          ? (json[r'titleVariants'] as List).cast<String>()
-          : null,
+        titleVariants: json[r'titleVariants'] is Iterable
+            ? (json[r'titleVariants'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         brand: mapValueOfType<String>(json, r'brand'),
         condition: CreateMeTemplateRequestConditionEnum.fromJson(json[r'condition']),
         color: mapValueOfType<String>(json, r'color'),
@@ -280,8 +368,8 @@ class CreateMeTemplateRequest {
         size: mapValueOfType<String>(json, r'size'),
         sizeSystem: mapValueOfType<String>(json, r'sizeSystem'),
         weightOz: json[r'weightOz'] == null
-          ? null
-          : num.parse(json[r'weightOz'].toString()),
+            ? null
+            : num.parse('${json[r'weightOz']}'),
         dimensions: CreateMeTemplateRequestDimensions.fromJson(json[r'dimensions']),
         categoryPath: CreateMeTemplateRequestCategoryPath.fromJson(json[r'categoryPath']),
         department: mapValueOfType<String>(json, r'department'),
@@ -289,84 +377,103 @@ class CreateMeTemplateRequest {
         style: mapValueOfType<String>(json, r'style'),
         pattern: mapValueOfType<String>(json, r'pattern'),
         itemType: mapValueOfType<String>(json, r'itemType'),
-        tags: json[r'tags'] is List
-          ? (json[r'tags'] as List).cast<String>()
-          : null,
-        platformOverrides: mapValueOfType<Map<String, Object>>(json, r'platformOverrides'),
+        tags: json[r'tags'] is Iterable
+            ? (json[r'tags'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        platformOverrides: mapCastOfType<String, Object>(json, r'platformOverrides') ?? const {},
         defaultForCategory: mapValueOfType<String>(json, r'defaultForCategory'),
         isDefault: mapValueOfType<bool>(json, r'isDefault'),
         defaultForAll: mapValueOfType<bool>(json, r'defaultForAll'),
-        extras: mapValueOfType<Map<String, Object>>(json, r'extras'),
+        extras: mapCastOfType<String, Object>(json, r'extras') ?? const {},
         sortOrder: json[r'sortOrder'] == null
-          ? null
-          : num.parse(json[r'sortOrder'].toString()),
+            ? null
+            : num.parse('${json[r'sortOrder']}'),
       );
     }
     return null;
   }
 
-  static List<CreateMeTemplateRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateMeTemplateRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateMeTemplateRequest>[];
+  static List<CreateMeTemplateRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateMeTemplateRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateMeTemplateRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateMeTemplateRequest> mapFromJson(dynamic json) {
     final map = <String, CreateMeTemplateRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateMeTemplateRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateMeTemplateRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateMeTemplateRequest-objects as value to a dart map
-  static Map<String, List<CreateMeTemplateRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateMeTemplateRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateMeTemplateRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateMeTemplateRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateMeTemplateRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class CreateMeTemplateRequestScopeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateMeTemplateRequestScopeEnum._(this.value);
+enum CreateMeTemplateRequestScopeEnum {
+  description._(r'description'),
+  listing._(r'listing'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateMeTemplateRequestScopeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const description = CreateMeTemplateRequestScopeEnum._(r'description');
-  static const listing = CreateMeTemplateRequestScopeEnum._(r'listing');
+  /// Returns the instance of [CreateMeTemplateRequestScopeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateMeTemplateRequestScopeEnum? fromJson(dynamic value) => CreateMeTemplateRequestScopeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateMeTemplateRequestScopeEnum].
-  static const values = <CreateMeTemplateRequestScopeEnum>[
-    description,
-    listing,
-  ];
-
-  static CreateMeTemplateRequestScopeEnum fromJson(dynamic value) =>
-    CreateMeTemplateRequestScopeEnumTypeTransformer().decode(value);
-
-  static List<CreateMeTemplateRequestScopeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateMeTemplateRequestScopeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateMeTemplateRequestScopeEnum>[];
+  /// Returns a [List] containing instances of [CreateMeTemplateRequestScopeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateMeTemplateRequestScopeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateMeTemplateRequestScopeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateMeTemplateRequestScopeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateMeTemplateRequestScopeEnum] to String,
@@ -376,9 +483,10 @@ class CreateMeTemplateRequestScopeEnumTypeTransformer {
 
   const CreateMeTemplateRequestScopeEnumTypeTransformer._();
 
-  String encode(CreateMeTemplateRequestScopeEnum data) => data.value;
+  String encode(CreateMeTemplateRequestScopeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateMeTemplateRequestScopeEnum.
+  /// Returns the instance of [CreateMeTemplateRequestScopeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -386,13 +494,16 @@ class CreateMeTemplateRequestScopeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateMeTemplateRequestScopeEnum decode(dynamic data, {bool allowNull}) {
+  CreateMeTemplateRequestScopeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateMeTemplateRequestScopeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'description': return CreateMeTemplateRequestScopeEnum.description;
         case r'listing': return CreateMeTemplateRequestScopeEnum.listing;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -400,46 +511,50 @@ class CreateMeTemplateRequestScopeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateMeTemplateRequestScopeEnumTypeTransformer] instance.
-  static CreateMeTemplateRequestScopeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateMeTemplateRequestScopeEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateMeTemplateRequestConditionEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateMeTemplateRequestConditionEnum._(this.value);
+enum CreateMeTemplateRequestConditionEnum {
+  new_._(r'new'),
+  fair._(r'fair'),
+  good._(r'good'),
+  likeNew._(r'like_new'),
+  poor._(r'poor'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateMeTemplateRequestConditionEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const new_ = CreateMeTemplateRequestConditionEnum._(r'new');
-  static const good = CreateMeTemplateRequestConditionEnum._(r'good');
-  static const likeNew = CreateMeTemplateRequestConditionEnum._(r'like_new');
-  static const fair = CreateMeTemplateRequestConditionEnum._(r'fair');
-  static const poor = CreateMeTemplateRequestConditionEnum._(r'poor');
+  /// Returns the instance of [CreateMeTemplateRequestConditionEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateMeTemplateRequestConditionEnum? fromJson(dynamic value) => CreateMeTemplateRequestConditionEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateMeTemplateRequestConditionEnum].
-  static const values = <CreateMeTemplateRequestConditionEnum>[
-    new_,
-    good,
-    likeNew,
-    fair,
-    poor,
-  ];
-
-  static CreateMeTemplateRequestConditionEnum fromJson(dynamic value) =>
-    CreateMeTemplateRequestConditionEnumTypeTransformer().decode(value);
-
-  static List<CreateMeTemplateRequestConditionEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateMeTemplateRequestConditionEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateMeTemplateRequestConditionEnum>[];
+  /// Returns a [List] containing instances of [CreateMeTemplateRequestConditionEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateMeTemplateRequestConditionEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateMeTemplateRequestConditionEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateMeTemplateRequestConditionEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateMeTemplateRequestConditionEnum] to String,
@@ -449,9 +564,10 @@ class CreateMeTemplateRequestConditionEnumTypeTransformer {
 
   const CreateMeTemplateRequestConditionEnumTypeTransformer._();
 
-  String encode(CreateMeTemplateRequestConditionEnum data) => data.value;
+  String encode(CreateMeTemplateRequestConditionEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateMeTemplateRequestConditionEnum.
+  /// Returns the instance of [CreateMeTemplateRequestConditionEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -459,16 +575,19 @@ class CreateMeTemplateRequestConditionEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateMeTemplateRequestConditionEnum decode(dynamic data, {bool allowNull}) {
+  CreateMeTemplateRequestConditionEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateMeTemplateRequestConditionEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'new': return CreateMeTemplateRequestConditionEnum.new_;
+        case r'fair': return CreateMeTemplateRequestConditionEnum.fair;
         case r'good': return CreateMeTemplateRequestConditionEnum.good;
         case r'like_new': return CreateMeTemplateRequestConditionEnum.likeNew;
-        case r'fair': return CreateMeTemplateRequestConditionEnum.fair;
         case r'poor': return CreateMeTemplateRequestConditionEnum.poor;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -476,8 +595,8 @@ class CreateMeTemplateRequestConditionEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateMeTemplateRequestConditionEnumTypeTransformer] instance.
-  static CreateMeTemplateRequestConditionEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateMeTemplateRequestConditionEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,67 +20,90 @@ class CreateTcgPackOpenResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateTcgPackOpenResponseData &&
-     other.cards == cards;
+    _deepEquality.equals(other.cards, cards);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (cards == null ? 0 : cards.hashCode);
+    // ignore: unnecessary_parenthesis
+    (cards.hashCode);
 
   @override
   String toString() => 'CreateTcgPackOpenResponseData[cards=$cards]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'cards'] = cards;
+      json[r'cards'] = this.cards;
     return json;
   }
 
   /// Returns a new [CreateTcgPackOpenResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateTcgPackOpenResponseData fromJson(dynamic value) {
+  static CreateTcgPackOpenResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'cards'), 'Required key "CreateTcgPackOpenResponseData[cards]" is missing from JSON.');
+        assert(json[r'cards'] != null, 'Required key "CreateTcgPackOpenResponseData[cards]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateTcgPackOpenResponseData(
-        cards: json[r'cards'] is List
-          ? (json[r'cards'] as List).cast<String>()
-          : null,
+        cards: json[r'cards'] is Iterable
+            ? (json[r'cards'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<CreateTcgPackOpenResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateTcgPackOpenResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateTcgPackOpenResponseData>[];
+  static List<CreateTcgPackOpenResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateTcgPackOpenResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateTcgPackOpenResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateTcgPackOpenResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateTcgPackOpenResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateTcgPackOpenResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateTcgPackOpenResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateTcgPackOpenResponseData-objects as value to a dart map
-  static Map<String, List<CreateTcgPackOpenResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateTcgPackOpenResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateTcgPackOpenResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateTcgPackOpenResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateTcgPackOpenResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'cards',
+  };
 }
 

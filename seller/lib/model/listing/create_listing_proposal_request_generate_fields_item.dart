@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,38 +11,43 @@
 part of openapi.api;
 
 
-class CreateListingProposalRequestGenerateFieldsItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingProposalRequestGenerateFieldsItem._(this.value);
+enum CreateListingProposalRequestGenerateFieldsItem {
+  tags._(r'tags'),
+  description._(r'description'),
+  title._(r'title'),
+  specifics._(r'specifics'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingProposalRequestGenerateFieldsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const description = CreateListingProposalRequestGenerateFieldsItem._(r'description');
-  static const tags = CreateListingProposalRequestGenerateFieldsItem._(r'tags');
-  static const title = CreateListingProposalRequestGenerateFieldsItem._(r'title');
-  static const specifics = CreateListingProposalRequestGenerateFieldsItem._(r'specifics');
+  /// Returns the instance of [CreateListingProposalRequestGenerateFieldsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingProposalRequestGenerateFieldsItem? fromJson(dynamic value) => CreateListingProposalRequestGenerateFieldsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingProposalRequestGenerateFieldsItem].
-  static const values = <CreateListingProposalRequestGenerateFieldsItem>[
-    description,
-    tags,
-    title,
-    specifics,
-  ];
-
-  static CreateListingProposalRequestGenerateFieldsItem fromJson(dynamic value) =>
-    CreateListingProposalRequestGenerateFieldsItemTypeTransformer().decode(value);
-
-  static List<CreateListingProposalRequestGenerateFieldsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingProposalRequestGenerateFieldsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingProposalRequestGenerateFieldsItem>[];
+  /// Returns a [List] containing instances of [CreateListingProposalRequestGenerateFieldsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingProposalRequestGenerateFieldsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingProposalRequestGenerateFieldsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingProposalRequestGenerateFieldsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingProposalRequestGenerateFieldsItem] to String,
@@ -52,9 +57,11 @@ class CreateListingProposalRequestGenerateFieldsItemTypeTransformer {
 
   const CreateListingProposalRequestGenerateFieldsItemTypeTransformer._();
 
-  String encode(CreateListingProposalRequestGenerateFieldsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateListingProposalRequestGenerateFieldsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingProposalRequestGenerateFieldsItem.
+  /// Returns the instance of [CreateListingProposalRequestGenerateFieldsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -62,15 +69,18 @@ class CreateListingProposalRequestGenerateFieldsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingProposalRequestGenerateFieldsItem decode(dynamic data, {bool allowNull}) {
+  CreateListingProposalRequestGenerateFieldsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingProposalRequestGenerateFieldsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'description': return CreateListingProposalRequestGenerateFieldsItem.description;
+      switch (data) {
         case r'tags': return CreateListingProposalRequestGenerateFieldsItem.tags;
+        case r'description': return CreateListingProposalRequestGenerateFieldsItem.description;
         case r'title': return CreateListingProposalRequestGenerateFieldsItem.title;
         case r'specifics': return CreateListingProposalRequestGenerateFieldsItem.specifics;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -78,7 +88,7 @@ class CreateListingProposalRequestGenerateFieldsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateListingProposalRequestGenerateFieldsItemTypeTransformer] instance.
-  static CreateListingProposalRequestGenerateFieldsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingProposalRequestGenerateFieldsItemTypeTransformer? _instance;
 }
 

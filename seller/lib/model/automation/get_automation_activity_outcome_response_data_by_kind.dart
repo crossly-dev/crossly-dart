@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetAutomationActivityOutcomeResponseDataByKind {
   /// Returns a new [GetAutomationActivityOutcomeResponseDataByKind] instance.
   GetAutomationActivityOutcomeResponseDataByKind({
-    @required this.kind,
-    @required this.n,
-    @required this.totals,
-    @required this.per,
+    required this.kind,
+    required this.n,
+    required this.totals,
+    required this.per,
   });
 
   GetAutomationActivityOutcomeResponseDataByKindKindEnum kind;
@@ -30,113 +30,149 @@ class GetAutomationActivityOutcomeResponseDataByKind {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAutomationActivityOutcomeResponseDataByKind &&
-     other.kind == kind &&
-     other.n == n &&
-     other.totals == totals &&
-     other.per == per;
+    other.kind == kind &&
+    other.n == n &&
+    other.totals == totals &&
+    other.per == per;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (n == null ? 0 : n.hashCode) +
-    (totals == null ? 0 : totals.hashCode) +
-    (per == null ? 0 : per.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (n.hashCode) +
+    (totals.hashCode) +
+    (per.hashCode);
 
   @override
   String toString() => 'GetAutomationActivityOutcomeResponseDataByKind[kind=$kind, n=$n, totals=$totals, per=$per]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'n'] = n;
-      json[r'totals'] = totals;
-      json[r'per'] = per;
+      json[r'kind'] = this.kind;
+      json[r'n'] = this.n;
+      json[r'totals'] = this.totals;
+      json[r'per'] = this.per;
     return json;
   }
 
   /// Returns a new [GetAutomationActivityOutcomeResponseDataByKind] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAutomationActivityOutcomeResponseDataByKind fromJson(dynamic value) {
+  static GetAutomationActivityOutcomeResponseDataByKind? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "GetAutomationActivityOutcomeResponseDataByKind[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetAutomationActivityOutcomeResponseDataByKind[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'n'), 'Required key "GetAutomationActivityOutcomeResponseDataByKind[n]" is missing from JSON.');
+        assert(json[r'n'] != null, 'Required key "GetAutomationActivityOutcomeResponseDataByKind[n]" has a null value in JSON.');
+        assert(json.containsKey(r'totals'), 'Required key "GetAutomationActivityOutcomeResponseDataByKind[totals]" is missing from JSON.');
+        assert(json[r'totals'] != null, 'Required key "GetAutomationActivityOutcomeResponseDataByKind[totals]" has a null value in JSON.');
+        assert(json.containsKey(r'per'), 'Required key "GetAutomationActivityOutcomeResponseDataByKind[per]" is missing from JSON.');
+        assert(json[r'per'] != null, 'Required key "GetAutomationActivityOutcomeResponseDataByKind[per]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAutomationActivityOutcomeResponseDataByKind(
-        kind: GetAutomationActivityOutcomeResponseDataByKindKindEnum.fromJson(json[r'kind']),
-        n: json[r'n'] == null
-          ? null
-          : num.parse(json[r'n'].toString()),
-        totals: GetAutomationActivityOutcomeResponseDataTreatedTotals.fromJson(json[r'totals']),
-        per: GetAutomationActivityOutcomeResponseDataTreatedTotals.fromJson(json[r'per']),
+        kind: GetAutomationActivityOutcomeResponseDataByKindKindEnum.fromJson(json[r'kind'])!,
+        n: num.parse('${json[r'n']}'),
+        totals: GetAutomationActivityOutcomeResponseDataTreatedTotals.fromJson(json[r'totals'])!,
+        per: GetAutomationActivityOutcomeResponseDataTreatedTotals.fromJson(json[r'per'])!,
       );
     }
     return null;
   }
 
-  static List<GetAutomationActivityOutcomeResponseDataByKind> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAutomationActivityOutcomeResponseDataByKind.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAutomationActivityOutcomeResponseDataByKind>[];
+  static List<GetAutomationActivityOutcomeResponseDataByKind> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAutomationActivityOutcomeResponseDataByKind>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAutomationActivityOutcomeResponseDataByKind.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAutomationActivityOutcomeResponseDataByKind> mapFromJson(dynamic json) {
     final map = <String, GetAutomationActivityOutcomeResponseDataByKind>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAutomationActivityOutcomeResponseDataByKind.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAutomationActivityOutcomeResponseDataByKind.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAutomationActivityOutcomeResponseDataByKind-objects as value to a dart map
-  static Map<String, List<GetAutomationActivityOutcomeResponseDataByKind>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAutomationActivityOutcomeResponseDataByKind>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAutomationActivityOutcomeResponseDataByKind>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAutomationActivityOutcomeResponseDataByKind.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAutomationActivityOutcomeResponseDataByKind.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'n',
+    'totals',
+    'per',
+  };
 }
 
 
-class GetAutomationActivityOutcomeResponseDataByKindKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetAutomationActivityOutcomeResponseDataByKindKindEnum._(this.value);
+enum GetAutomationActivityOutcomeResponseDataByKindKindEnum {
+  share._(r'share'),
+  relist._(r'relist'),
+  bump._(r'bump'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetAutomationActivityOutcomeResponseDataByKindKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const share = GetAutomationActivityOutcomeResponseDataByKindKindEnum._(r'share');
-  static const relist = GetAutomationActivityOutcomeResponseDataByKindKindEnum._(r'relist');
-  static const bump = GetAutomationActivityOutcomeResponseDataByKindKindEnum._(r'bump');
+  /// Returns the instance of [GetAutomationActivityOutcomeResponseDataByKindKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetAutomationActivityOutcomeResponseDataByKindKindEnum? fromJson(dynamic value) => GetAutomationActivityOutcomeResponseDataByKindKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetAutomationActivityOutcomeResponseDataByKindKindEnum].
-  static const values = <GetAutomationActivityOutcomeResponseDataByKindKindEnum>[
-    share,
-    relist,
-    bump,
-  ];
-
-  static GetAutomationActivityOutcomeResponseDataByKindKindEnum fromJson(dynamic value) =>
-    GetAutomationActivityOutcomeResponseDataByKindKindEnumTypeTransformer().decode(value);
-
-  static List<GetAutomationActivityOutcomeResponseDataByKindKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAutomationActivityOutcomeResponseDataByKindKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAutomationActivityOutcomeResponseDataByKindKindEnum>[];
+  /// Returns a [List] containing instances of [GetAutomationActivityOutcomeResponseDataByKindKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetAutomationActivityOutcomeResponseDataByKindKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAutomationActivityOutcomeResponseDataByKindKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAutomationActivityOutcomeResponseDataByKindKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetAutomationActivityOutcomeResponseDataByKindKindEnum] to String,
@@ -146,9 +182,10 @@ class GetAutomationActivityOutcomeResponseDataByKindKindEnumTypeTransformer {
 
   const GetAutomationActivityOutcomeResponseDataByKindKindEnumTypeTransformer._();
 
-  String encode(GetAutomationActivityOutcomeResponseDataByKindKindEnum data) => data.value;
+  String encode(GetAutomationActivityOutcomeResponseDataByKindKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetAutomationActivityOutcomeResponseDataByKindKindEnum.
+  /// Returns the instance of [GetAutomationActivityOutcomeResponseDataByKindKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -156,14 +193,17 @@ class GetAutomationActivityOutcomeResponseDataByKindKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetAutomationActivityOutcomeResponseDataByKindKindEnum decode(dynamic data, {bool allowNull}) {
+  GetAutomationActivityOutcomeResponseDataByKindKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetAutomationActivityOutcomeResponseDataByKindKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'share': return GetAutomationActivityOutcomeResponseDataByKindKindEnum.share;
         case r'relist': return GetAutomationActivityOutcomeResponseDataByKindKindEnum.relist;
         case r'bump': return GetAutomationActivityOutcomeResponseDataByKindKindEnum.bump;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -171,8 +211,8 @@ class GetAutomationActivityOutcomeResponseDataByKindKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetAutomationActivityOutcomeResponseDataByKindKindEnumTypeTransformer] instance.
-  static GetAutomationActivityOutcomeResponseDataByKindKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetAutomationActivityOutcomeResponseDataByKindKindEnumTypeTransformer? _instance;
 }
 
 

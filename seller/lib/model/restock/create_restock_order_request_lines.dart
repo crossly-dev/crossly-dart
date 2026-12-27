@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateRestockOrderRequestLines {
   /// Returns a new [CreateRestockOrderRequestLines] instance.
   CreateRestockOrderRequestLines({
-    @required this.qty,
-    @required this.unitCostCents,
+    required this.qty,
+    required this.unitCostCents,
     this.inventoryItemId,
     this.newItem,
   });
@@ -24,37 +24,53 @@ class CreateRestockOrderRequestLines {
   num unitCostCents;
 
   /// An existing item to restock.
-  String inventoryItemId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? inventoryItemId;
 
-  CreateRestockOrderRequestLinesNewItem newItem;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateRestockOrderRequestLinesNewItem? newItem;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateRestockOrderRequestLines &&
-     other.qty == qty &&
-     other.unitCostCents == unitCostCents &&
-     other.inventoryItemId == inventoryItemId &&
-     other.newItem == newItem;
+    other.qty == qty &&
+    other.unitCostCents == unitCostCents &&
+    other.inventoryItemId == inventoryItemId &&
+    other.newItem == newItem;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (qty == null ? 0 : qty.hashCode) +
-    (unitCostCents == null ? 0 : unitCostCents.hashCode) +
-    (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
-    (newItem == null ? 0 : newItem.hashCode);
+    // ignore: unnecessary_parenthesis
+    (qty.hashCode) +
+    (unitCostCents.hashCode) +
+    (inventoryItemId == null ? 0 : inventoryItemId!.hashCode) +
+    (newItem == null ? 0 : newItem!.hashCode);
 
   @override
   String toString() => 'CreateRestockOrderRequestLines[qty=$qty, unitCostCents=$unitCostCents, inventoryItemId=$inventoryItemId, newItem=$newItem]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'qty'] = qty;
-      json[r'unitCostCents'] = unitCostCents;
-    if (inventoryItemId != null) {
-      json[r'inventoryItemId'] = inventoryItemId;
+      json[r'qty'] = this.qty;
+      json[r'unitCostCents'] = this.unitCostCents;
+    if (this.inventoryItemId != null) {
+      json[r'inventoryItemId'] = this.inventoryItemId;
+    } else {
+      json[r'inventoryItemId'] = null;
     }
-    if (newItem != null) {
-      json[r'newItem'] = newItem;
+    if (this.newItem != null) {
+      json[r'newItem'] = this.newItem;
+    } else {
+      json[r'newItem'] = null;
     }
     return json;
   }
@@ -62,16 +78,24 @@ class CreateRestockOrderRequestLines {
   /// Returns a new [CreateRestockOrderRequestLines] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateRestockOrderRequestLines fromJson(dynamic value) {
+  static CreateRestockOrderRequestLines? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'qty'), 'Required key "CreateRestockOrderRequestLines[qty]" is missing from JSON.');
+        assert(json[r'qty'] != null, 'Required key "CreateRestockOrderRequestLines[qty]" has a null value in JSON.');
+        assert(json.containsKey(r'unitCostCents'), 'Required key "CreateRestockOrderRequestLines[unitCostCents]" is missing from JSON.');
+        assert(json[r'unitCostCents'] != null, 'Required key "CreateRestockOrderRequestLines[unitCostCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateRestockOrderRequestLines(
-        qty: json[r'qty'] == null
-          ? null
-          : num.parse(json[r'qty'].toString()),
-        unitCostCents: json[r'unitCostCents'] == null
-          ? null
-          : num.parse(json[r'unitCostCents'].toString()),
+        qty: num.parse('${json[r'qty']}'),
+        unitCostCents: num.parse('${json[r'unitCostCents']}'),
         inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
         newItem: CreateRestockOrderRequestLinesNewItem.fromJson(json[r'newItem']),
       );
@@ -79,36 +103,50 @@ class CreateRestockOrderRequestLines {
     return null;
   }
 
-  static List<CreateRestockOrderRequestLines> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateRestockOrderRequestLines.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateRestockOrderRequestLines>[];
+  static List<CreateRestockOrderRequestLines> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateRestockOrderRequestLines>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateRestockOrderRequestLines.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateRestockOrderRequestLines> mapFromJson(dynamic json) {
     final map = <String, CreateRestockOrderRequestLines>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateRestockOrderRequestLines.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateRestockOrderRequestLines.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateRestockOrderRequestLines-objects as value to a dart map
-  static Map<String, List<CreateRestockOrderRequestLines>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateRestockOrderRequestLines>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateRestockOrderRequestLines>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateRestockOrderRequestLines.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateRestockOrderRequestLines.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'qty',
+    'unitCostCents',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,159 +14,200 @@ class CreateCbxAccrualPurchaseResponseData {
   /// Returns a new [CreateCbxAccrualPurchaseResponseData] instance.
   CreateCbxAccrualPurchaseResponseData({
     this.accrualId,
-    @required this.duplicate,
-    @required this.cents,
+    required this.duplicate,
+    required this.cents,
     this.rateBps,
     this.source_,
     this.maturesAt,
-    @required this.boostBudgetExhausted,
+    required this.boostBudgetExhausted,
   });
 
-  String accrualId;
+  String? accrualId;
 
   bool duplicate;
 
   num cents;
 
-  num rateBps;
+  num? rateBps;
 
-  CreateCbxAccrualPurchaseResponseDataSource_Enum source_;
+  CreateCbxAccrualPurchaseResponseDataSource_Enum? source_;
 
-  String maturesAt;
+  String? maturesAt;
 
   bool boostBudgetExhausted;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCbxAccrualPurchaseResponseData &&
-     other.accrualId == accrualId &&
-     other.duplicate == duplicate &&
-     other.cents == cents &&
-     other.rateBps == rateBps &&
-     other.source_ == source_ &&
-     other.maturesAt == maturesAt &&
-     other.boostBudgetExhausted == boostBudgetExhausted;
+    other.accrualId == accrualId &&
+    other.duplicate == duplicate &&
+    other.cents == cents &&
+    other.rateBps == rateBps &&
+    other.source_ == source_ &&
+    other.maturesAt == maturesAt &&
+    other.boostBudgetExhausted == boostBudgetExhausted;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (accrualId == null ? 0 : accrualId.hashCode) +
-    (duplicate == null ? 0 : duplicate.hashCode) +
-    (cents == null ? 0 : cents.hashCode) +
-    (rateBps == null ? 0 : rateBps.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (maturesAt == null ? 0 : maturesAt.hashCode) +
-    (boostBudgetExhausted == null ? 0 : boostBudgetExhausted.hashCode);
+    // ignore: unnecessary_parenthesis
+    (accrualId == null ? 0 : accrualId!.hashCode) +
+    (duplicate.hashCode) +
+    (cents.hashCode) +
+    (rateBps == null ? 0 : rateBps!.hashCode) +
+    (source_ == null ? 0 : source_!.hashCode) +
+    (maturesAt == null ? 0 : maturesAt!.hashCode) +
+    (boostBudgetExhausted.hashCode);
 
   @override
   String toString() => 'CreateCbxAccrualPurchaseResponseData[accrualId=$accrualId, duplicate=$duplicate, cents=$cents, rateBps=$rateBps, source_=$source_, maturesAt=$maturesAt, boostBudgetExhausted=$boostBudgetExhausted]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (accrualId != null) {
-      json[r'accrualId'] = accrualId;
+    if (this.accrualId != null) {
+      json[r'accrualId'] = this.accrualId;
+    } else {
+      json[r'accrualId'] = null;
     }
-      json[r'duplicate'] = duplicate;
-      json[r'cents'] = cents;
-    if (rateBps != null) {
-      json[r'rateBps'] = rateBps;
+      json[r'duplicate'] = this.duplicate;
+      json[r'cents'] = this.cents;
+    if (this.rateBps != null) {
+      json[r'rateBps'] = this.rateBps;
+    } else {
+      json[r'rateBps'] = null;
     }
-    if (source_ != null) {
-      json[r'source'] = source_;
+    if (this.source_ != null) {
+      json[r'source'] = this.source_;
+    } else {
+      json[r'source'] = null;
     }
-    if (maturesAt != null) {
-      json[r'maturesAt'] = maturesAt;
+    if (this.maturesAt != null) {
+      json[r'maturesAt'] = this.maturesAt;
+    } else {
+      json[r'maturesAt'] = null;
     }
-      json[r'boostBudgetExhausted'] = boostBudgetExhausted;
+      json[r'boostBudgetExhausted'] = this.boostBudgetExhausted;
     return json;
   }
 
   /// Returns a new [CreateCbxAccrualPurchaseResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateCbxAccrualPurchaseResponseData fromJson(dynamic value) {
+  static CreateCbxAccrualPurchaseResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'duplicate'), 'Required key "CreateCbxAccrualPurchaseResponseData[duplicate]" is missing from JSON.');
+        assert(json[r'duplicate'] != null, 'Required key "CreateCbxAccrualPurchaseResponseData[duplicate]" has a null value in JSON.');
+        assert(json.containsKey(r'cents'), 'Required key "CreateCbxAccrualPurchaseResponseData[cents]" is missing from JSON.');
+        assert(json[r'cents'] != null, 'Required key "CreateCbxAccrualPurchaseResponseData[cents]" has a null value in JSON.');
+        assert(json.containsKey(r'boostBudgetExhausted'), 'Required key "CreateCbxAccrualPurchaseResponseData[boostBudgetExhausted]" is missing from JSON.');
+        assert(json[r'boostBudgetExhausted'] != null, 'Required key "CreateCbxAccrualPurchaseResponseData[boostBudgetExhausted]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateCbxAccrualPurchaseResponseData(
         accrualId: mapValueOfType<String>(json, r'accrualId'),
-        duplicate: mapValueOfType<bool>(json, r'duplicate'),
-        cents: json[r'cents'] == null
-          ? null
-          : num.parse(json[r'cents'].toString()),
+        duplicate: mapValueOfType<bool>(json, r'duplicate')!,
+        cents: num.parse('${json[r'cents']}'),
         rateBps: json[r'rateBps'] == null
-          ? null
-          : num.parse(json[r'rateBps'].toString()),
+            ? null
+            : num.parse('${json[r'rateBps']}'),
         source_: CreateCbxAccrualPurchaseResponseDataSource_Enum.fromJson(json[r'source']),
         maturesAt: mapValueOfType<String>(json, r'maturesAt'),
-        boostBudgetExhausted: mapValueOfType<bool>(json, r'boostBudgetExhausted'),
+        boostBudgetExhausted: mapValueOfType<bool>(json, r'boostBudgetExhausted')!,
       );
     }
     return null;
   }
 
-  static List<CreateCbxAccrualPurchaseResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCbxAccrualPurchaseResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCbxAccrualPurchaseResponseData>[];
+  static List<CreateCbxAccrualPurchaseResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCbxAccrualPurchaseResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCbxAccrualPurchaseResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateCbxAccrualPurchaseResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateCbxAccrualPurchaseResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateCbxAccrualPurchaseResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateCbxAccrualPurchaseResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateCbxAccrualPurchaseResponseData-objects as value to a dart map
-  static Map<String, List<CreateCbxAccrualPurchaseResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateCbxAccrualPurchaseResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateCbxAccrualPurchaseResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateCbxAccrualPurchaseResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateCbxAccrualPurchaseResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'duplicate',
+    'cents',
+    'boostBudgetExhausted',
+  };
 }
 
 
-class CreateCbxAccrualPurchaseResponseDataSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateCbxAccrualPurchaseResponseDataSource_Enum._(this.value);
+enum CreateCbxAccrualPurchaseResponseDataSource_Enum {
+  boost._(r'boost'),
+  tier._(r'tier'),
+  base_._(r'base'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateCbxAccrualPurchaseResponseDataSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const boost = CreateCbxAccrualPurchaseResponseDataSource_Enum._(r'boost');
-  static const tier = CreateCbxAccrualPurchaseResponseDataSource_Enum._(r'tier');
-  static const base = CreateCbxAccrualPurchaseResponseDataSource_Enum._(r'base');
+  /// Returns the instance of [CreateCbxAccrualPurchaseResponseDataSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateCbxAccrualPurchaseResponseDataSource_Enum? fromJson(dynamic value) => CreateCbxAccrualPurchaseResponseDataSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateCbxAccrualPurchaseResponseDataSource_Enum].
-  static const values = <CreateCbxAccrualPurchaseResponseDataSource_Enum>[
-    boost,
-    tier,
-    base,
-  ];
-
-  static CreateCbxAccrualPurchaseResponseDataSource_Enum fromJson(dynamic value) =>
-    CreateCbxAccrualPurchaseResponseDataSource_EnumTypeTransformer().decode(value);
-
-  static List<CreateCbxAccrualPurchaseResponseDataSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCbxAccrualPurchaseResponseDataSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCbxAccrualPurchaseResponseDataSource_Enum>[];
+  /// Returns a [List] containing instances of [CreateCbxAccrualPurchaseResponseDataSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateCbxAccrualPurchaseResponseDataSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCbxAccrualPurchaseResponseDataSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCbxAccrualPurchaseResponseDataSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateCbxAccrualPurchaseResponseDataSource_Enum] to String,
@@ -176,9 +217,10 @@ class CreateCbxAccrualPurchaseResponseDataSource_EnumTypeTransformer {
 
   const CreateCbxAccrualPurchaseResponseDataSource_EnumTypeTransformer._();
 
-  String encode(CreateCbxAccrualPurchaseResponseDataSource_Enum data) => data.value;
+  String encode(CreateCbxAccrualPurchaseResponseDataSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateCbxAccrualPurchaseResponseDataSource_Enum.
+  /// Returns the instance of [CreateCbxAccrualPurchaseResponseDataSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -186,14 +228,17 @@ class CreateCbxAccrualPurchaseResponseDataSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateCbxAccrualPurchaseResponseDataSource_Enum decode(dynamic data, {bool allowNull}) {
+  CreateCbxAccrualPurchaseResponseDataSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateCbxAccrualPurchaseResponseDataSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'boost': return CreateCbxAccrualPurchaseResponseDataSource_Enum.boost;
         case r'tier': return CreateCbxAccrualPurchaseResponseDataSource_Enum.tier;
-        case r'base': return CreateCbxAccrualPurchaseResponseDataSource_Enum.base;
+        case r'base': return CreateCbxAccrualPurchaseResponseDataSource_Enum.base_;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -201,8 +246,8 @@ class CreateCbxAccrualPurchaseResponseDataSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateCbxAccrualPurchaseResponseDataSource_EnumTypeTransformer] instance.
-  static CreateCbxAccrualPurchaseResponseDataSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateCbxAccrualPurchaseResponseDataSource_EnumTypeTransformer? _instance;
 }
 
 

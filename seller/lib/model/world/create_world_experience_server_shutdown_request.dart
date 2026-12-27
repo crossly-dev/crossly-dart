@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,52 +20,80 @@ class CreateWorldExperienceServerShutdownRequest {
     this.reason,
   });
 
-  CreateWorldExperienceServerShutdownRequestModeEnum mode;
+  CreateWorldExperienceServerShutdownRequestModeEnum? mode;
 
-  CreateWorldExperienceServerShutdownRequestScopeEnum scope;
+  CreateWorldExperienceServerShutdownRequestScopeEnum? scope;
 
-  String placeId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? placeId;
 
-  num deadlineS;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? deadlineS;
 
-  String reason;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? reason;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldExperienceServerShutdownRequest &&
-     other.mode == mode &&
-     other.scope == scope &&
-     other.placeId == placeId &&
-     other.deadlineS == deadlineS &&
-     other.reason == reason;
+    other.mode == mode &&
+    other.scope == scope &&
+    other.placeId == placeId &&
+    other.deadlineS == deadlineS &&
+    other.reason == reason;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (mode == null ? 0 : mode.hashCode) +
-    (scope == null ? 0 : scope.hashCode) +
-    (placeId == null ? 0 : placeId.hashCode) +
-    (deadlineS == null ? 0 : deadlineS.hashCode) +
-    (reason == null ? 0 : reason.hashCode);
+    // ignore: unnecessary_parenthesis
+    (mode == null ? 0 : mode!.hashCode) +
+    (scope == null ? 0 : scope!.hashCode) +
+    (placeId == null ? 0 : placeId!.hashCode) +
+    (deadlineS == null ? 0 : deadlineS!.hashCode) +
+    (reason == null ? 0 : reason!.hashCode);
 
   @override
   String toString() => 'CreateWorldExperienceServerShutdownRequest[mode=$mode, scope=$scope, placeId=$placeId, deadlineS=$deadlineS, reason=$reason]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (mode != null) {
-      json[r'mode'] = mode;
+    if (this.mode != null) {
+      json[r'mode'] = this.mode;
+    } else {
+      json[r'mode'] = null;
     }
-    if (scope != null) {
-      json[r'scope'] = scope;
+    if (this.scope != null) {
+      json[r'scope'] = this.scope;
+    } else {
+      json[r'scope'] = null;
     }
-    if (placeId != null) {
-      json[r'placeId'] = placeId;
+    if (this.placeId != null) {
+      json[r'placeId'] = this.placeId;
+    } else {
+      json[r'placeId'] = null;
     }
-    if (deadlineS != null) {
-      json[r'deadlineS'] = deadlineS;
+    if (this.deadlineS != null) {
+      json[r'deadlineS'] = this.deadlineS;
+    } else {
+      json[r'deadlineS'] = null;
     }
-    if (reason != null) {
-      json[r'reason'] = reason;
+    if (this.reason != null) {
+      json[r'reason'] = this.reason;
+    } else {
+      json[r'reason'] = null;
     }
     return json;
   }
@@ -73,84 +101,111 @@ class CreateWorldExperienceServerShutdownRequest {
   /// Returns a new [CreateWorldExperienceServerShutdownRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldExperienceServerShutdownRequest fromJson(dynamic value) {
+  static CreateWorldExperienceServerShutdownRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateWorldExperienceServerShutdownRequest(
         mode: CreateWorldExperienceServerShutdownRequestModeEnum.fromJson(json[r'mode']),
         scope: CreateWorldExperienceServerShutdownRequestScopeEnum.fromJson(json[r'scope']),
         placeId: mapValueOfType<String>(json, r'placeId'),
         deadlineS: json[r'deadlineS'] == null
-          ? null
-          : num.parse(json[r'deadlineS'].toString()),
+            ? null
+            : num.parse('${json[r'deadlineS']}'),
         reason: mapValueOfType<String>(json, r'reason'),
       );
     }
     return null;
   }
 
-  static List<CreateWorldExperienceServerShutdownRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceServerShutdownRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceServerShutdownRequest>[];
+  static List<CreateWorldExperienceServerShutdownRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceServerShutdownRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceServerShutdownRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldExperienceServerShutdownRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWorldExperienceServerShutdownRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldExperienceServerShutdownRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldExperienceServerShutdownRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldExperienceServerShutdownRequest-objects as value to a dart map
-  static Map<String, List<CreateWorldExperienceServerShutdownRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldExperienceServerShutdownRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldExperienceServerShutdownRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldExperienceServerShutdownRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldExperienceServerShutdownRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class CreateWorldExperienceServerShutdownRequestModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldExperienceServerShutdownRequestModeEnum._(this.value);
+enum CreateWorldExperienceServerShutdownRequestModeEnum {
+  soft._(r'soft'),
+  hard._(r'hard'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldExperienceServerShutdownRequestModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const soft = CreateWorldExperienceServerShutdownRequestModeEnum._(r'soft');
-  static const hard = CreateWorldExperienceServerShutdownRequestModeEnum._(r'hard');
+  /// Returns the instance of [CreateWorldExperienceServerShutdownRequestModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldExperienceServerShutdownRequestModeEnum? fromJson(dynamic value) => CreateWorldExperienceServerShutdownRequestModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldExperienceServerShutdownRequestModeEnum].
-  static const values = <CreateWorldExperienceServerShutdownRequestModeEnum>[
-    soft,
-    hard,
-  ];
-
-  static CreateWorldExperienceServerShutdownRequestModeEnum fromJson(dynamic value) =>
-    CreateWorldExperienceServerShutdownRequestModeEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldExperienceServerShutdownRequestModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceServerShutdownRequestModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceServerShutdownRequestModeEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldExperienceServerShutdownRequestModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldExperienceServerShutdownRequestModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceServerShutdownRequestModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceServerShutdownRequestModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldExperienceServerShutdownRequestModeEnum] to String,
@@ -160,9 +215,10 @@ class CreateWorldExperienceServerShutdownRequestModeEnumTypeTransformer {
 
   const CreateWorldExperienceServerShutdownRequestModeEnumTypeTransformer._();
 
-  String encode(CreateWorldExperienceServerShutdownRequestModeEnum data) => data.value;
+  String encode(CreateWorldExperienceServerShutdownRequestModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldExperienceServerShutdownRequestModeEnum.
+  /// Returns the instance of [CreateWorldExperienceServerShutdownRequestModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -170,13 +226,16 @@ class CreateWorldExperienceServerShutdownRequestModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldExperienceServerShutdownRequestModeEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldExperienceServerShutdownRequestModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldExperienceServerShutdownRequestModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'soft': return CreateWorldExperienceServerShutdownRequestModeEnum.soft;
         case r'hard': return CreateWorldExperienceServerShutdownRequestModeEnum.hard;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -184,40 +243,47 @@ class CreateWorldExperienceServerShutdownRequestModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldExperienceServerShutdownRequestModeEnumTypeTransformer] instance.
-  static CreateWorldExperienceServerShutdownRequestModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldExperienceServerShutdownRequestModeEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateWorldExperienceServerShutdownRequestScopeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldExperienceServerShutdownRequestScopeEnum._(this.value);
+enum CreateWorldExperienceServerShutdownRequestScopeEnum {
+  all._(r'all'),
+  outdated._(r'outdated'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldExperienceServerShutdownRequestScopeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const all = CreateWorldExperienceServerShutdownRequestScopeEnum._(r'all');
-  static const outdated = CreateWorldExperienceServerShutdownRequestScopeEnum._(r'outdated');
+  /// Returns the instance of [CreateWorldExperienceServerShutdownRequestScopeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldExperienceServerShutdownRequestScopeEnum? fromJson(dynamic value) => CreateWorldExperienceServerShutdownRequestScopeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldExperienceServerShutdownRequestScopeEnum].
-  static const values = <CreateWorldExperienceServerShutdownRequestScopeEnum>[
-    all,
-    outdated,
-  ];
-
-  static CreateWorldExperienceServerShutdownRequestScopeEnum fromJson(dynamic value) =>
-    CreateWorldExperienceServerShutdownRequestScopeEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldExperienceServerShutdownRequestScopeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceServerShutdownRequestScopeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceServerShutdownRequestScopeEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldExperienceServerShutdownRequestScopeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldExperienceServerShutdownRequestScopeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceServerShutdownRequestScopeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceServerShutdownRequestScopeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldExperienceServerShutdownRequestScopeEnum] to String,
@@ -227,9 +293,10 @@ class CreateWorldExperienceServerShutdownRequestScopeEnumTypeTransformer {
 
   const CreateWorldExperienceServerShutdownRequestScopeEnumTypeTransformer._();
 
-  String encode(CreateWorldExperienceServerShutdownRequestScopeEnum data) => data.value;
+  String encode(CreateWorldExperienceServerShutdownRequestScopeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldExperienceServerShutdownRequestScopeEnum.
+  /// Returns the instance of [CreateWorldExperienceServerShutdownRequestScopeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -237,13 +304,16 @@ class CreateWorldExperienceServerShutdownRequestScopeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldExperienceServerShutdownRequestScopeEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldExperienceServerShutdownRequestScopeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldExperienceServerShutdownRequestScopeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'all': return CreateWorldExperienceServerShutdownRequestScopeEnum.all;
         case r'outdated': return CreateWorldExperienceServerShutdownRequestScopeEnum.outdated;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -251,8 +321,8 @@ class CreateWorldExperienceServerShutdownRequestScopeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldExperienceServerShutdownRequestScopeEnumTypeTransformer] instance.
-  static CreateWorldExperienceServerShutdownRequestScopeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldExperienceServerShutdownRequestScopeEnumTypeTransformer? _instance;
 }
 
 

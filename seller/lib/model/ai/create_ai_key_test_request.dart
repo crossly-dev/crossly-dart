@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateAiKeyTestRequest {
   /// Returns a new [CreateAiKeyTestRequest] instance.
   CreateAiKeyTestRequest({
-    @required this.provider,
-    @required this.apiKey,
+    required this.provider,
+    required this.apiKey,
     this.customConfig,
   });
 
@@ -22,30 +22,38 @@ class CreateAiKeyTestRequest {
 
   String apiKey;
 
-  UpdateAiKeyRequestCustomConfig customConfig;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  UpdateAiKeyRequestCustomConfig? customConfig;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateAiKeyTestRequest &&
-     other.provider == provider &&
-     other.apiKey == apiKey &&
-     other.customConfig == customConfig;
+    other.provider == provider &&
+    other.apiKey == apiKey &&
+    other.customConfig == customConfig;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (provider == null ? 0 : provider.hashCode) +
-    (apiKey == null ? 0 : apiKey.hashCode) +
-    (customConfig == null ? 0 : customConfig.hashCode);
+    // ignore: unnecessary_parenthesis
+    (provider.hashCode) +
+    (apiKey.hashCode) +
+    (customConfig == null ? 0 : customConfig!.hashCode);
 
   @override
   String toString() => 'CreateAiKeyTestRequest[provider=$provider, apiKey=$apiKey, customConfig=$customConfig]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'provider'] = provider;
-      json[r'apiKey'] = apiKey;
-    if (customConfig != null) {
-      json[r'customConfig'] = customConfig;
+      json[r'provider'] = this.provider;
+      json[r'apiKey'] = this.apiKey;
+    if (this.customConfig != null) {
+      json[r'customConfig'] = this.customConfig;
+    } else {
+      json[r'customConfig'] = null;
     }
     return json;
   }
@@ -53,92 +61,119 @@ class CreateAiKeyTestRequest {
   /// Returns a new [CreateAiKeyTestRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateAiKeyTestRequest fromJson(dynamic value) {
+  static CreateAiKeyTestRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'provider'), 'Required key "CreateAiKeyTestRequest[provider]" is missing from JSON.');
+        assert(json[r'provider'] != null, 'Required key "CreateAiKeyTestRequest[provider]" has a null value in JSON.');
+        assert(json.containsKey(r'apiKey'), 'Required key "CreateAiKeyTestRequest[apiKey]" is missing from JSON.');
+        assert(json[r'apiKey'] != null, 'Required key "CreateAiKeyTestRequest[apiKey]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateAiKeyTestRequest(
-        provider: CreateAiKeyTestRequestProviderEnum.fromJson(json[r'provider']),
-        apiKey: mapValueOfType<String>(json, r'apiKey'),
+        provider: CreateAiKeyTestRequestProviderEnum.fromJson(json[r'provider'])!,
+        apiKey: mapValueOfType<String>(json, r'apiKey')!,
         customConfig: UpdateAiKeyRequestCustomConfig.fromJson(json[r'customConfig']),
       );
     }
     return null;
   }
 
-  static List<CreateAiKeyTestRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateAiKeyTestRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateAiKeyTestRequest>[];
+  static List<CreateAiKeyTestRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateAiKeyTestRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateAiKeyTestRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateAiKeyTestRequest> mapFromJson(dynamic json) {
     final map = <String, CreateAiKeyTestRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateAiKeyTestRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateAiKeyTestRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateAiKeyTestRequest-objects as value to a dart map
-  static Map<String, List<CreateAiKeyTestRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateAiKeyTestRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateAiKeyTestRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateAiKeyTestRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateAiKeyTestRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'provider',
+    'apiKey',
+  };
 }
 
 
-class CreateAiKeyTestRequestProviderEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateAiKeyTestRequestProviderEnum._(this.value);
+enum CreateAiKeyTestRequestProviderEnum {
+  custom._(r'custom'),
+  openai._(r'openai'),
+  anthropic._(r'anthropic'),
+  google._(r'google'),
+  groq._(r'groq'),
+  openrouter._(r'openrouter'),
+  xai._(r'xai'),
+  together._(r'together'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateAiKeyTestRequestProviderEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const custom = CreateAiKeyTestRequestProviderEnum._(r'custom');
-  static const openai = CreateAiKeyTestRequestProviderEnum._(r'openai');
-  static const anthropic = CreateAiKeyTestRequestProviderEnum._(r'anthropic');
-  static const google = CreateAiKeyTestRequestProviderEnum._(r'google');
-  static const groq = CreateAiKeyTestRequestProviderEnum._(r'groq');
-  static const openrouter = CreateAiKeyTestRequestProviderEnum._(r'openrouter');
-  static const xai = CreateAiKeyTestRequestProviderEnum._(r'xai');
-  static const together = CreateAiKeyTestRequestProviderEnum._(r'together');
+  /// Returns the instance of [CreateAiKeyTestRequestProviderEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateAiKeyTestRequestProviderEnum? fromJson(dynamic value) => CreateAiKeyTestRequestProviderEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateAiKeyTestRequestProviderEnum].
-  static const values = <CreateAiKeyTestRequestProviderEnum>[
-    custom,
-    openai,
-    anthropic,
-    google,
-    groq,
-    openrouter,
-    xai,
-    together,
-  ];
-
-  static CreateAiKeyTestRequestProviderEnum fromJson(dynamic value) =>
-    CreateAiKeyTestRequestProviderEnumTypeTransformer().decode(value);
-
-  static List<CreateAiKeyTestRequestProviderEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateAiKeyTestRequestProviderEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateAiKeyTestRequestProviderEnum>[];
+  /// Returns a [List] containing instances of [CreateAiKeyTestRequestProviderEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateAiKeyTestRequestProviderEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateAiKeyTestRequestProviderEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateAiKeyTestRequestProviderEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateAiKeyTestRequestProviderEnum] to String,
@@ -148,9 +183,10 @@ class CreateAiKeyTestRequestProviderEnumTypeTransformer {
 
   const CreateAiKeyTestRequestProviderEnumTypeTransformer._();
 
-  String encode(CreateAiKeyTestRequestProviderEnum data) => data.value;
+  String encode(CreateAiKeyTestRequestProviderEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateAiKeyTestRequestProviderEnum.
+  /// Returns the instance of [CreateAiKeyTestRequestProviderEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -158,9 +194,12 @@ class CreateAiKeyTestRequestProviderEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateAiKeyTestRequestProviderEnum decode(dynamic data, {bool allowNull}) {
+  CreateAiKeyTestRequestProviderEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateAiKeyTestRequestProviderEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'custom': return CreateAiKeyTestRequestProviderEnum.custom;
         case r'openai': return CreateAiKeyTestRequestProviderEnum.openai;
         case r'anthropic': return CreateAiKeyTestRequestProviderEnum.anthropic;
@@ -170,7 +209,7 @@ class CreateAiKeyTestRequestProviderEnumTypeTransformer {
         case r'xai': return CreateAiKeyTestRequestProviderEnum.xai;
         case r'together': return CreateAiKeyTestRequestProviderEnum.together;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -178,8 +217,8 @@ class CreateAiKeyTestRequestProviderEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateAiKeyTestRequestProviderEnumTypeTransformer] instance.
-  static CreateAiKeyTestRequestProviderEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateAiKeyTestRequestProviderEnumTypeTransformer? _instance;
 }
 
 

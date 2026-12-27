@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetRentalSettingResponseDataDefaultsDeposit {
   /// Returns a new [GetRentalSettingResponseDataDefaultsDeposit] instance.
   GetRentalSettingResponseDataDefaultsDeposit({
-    @required this.kind,
-    @required this.amountCents,
-    @required this.percentBps,
+    required this.kind,
+    required this.amountCents,
+    required this.percentBps,
   });
 
   GetRentalSettingResponseDataDefaultsDepositKindEnum kind;
@@ -26,109 +26,141 @@ class GetRentalSettingResponseDataDefaultsDeposit {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetRentalSettingResponseDataDefaultsDeposit &&
-     other.kind == kind &&
-     other.amountCents == amountCents &&
-     other.percentBps == percentBps;
+    other.kind == kind &&
+    other.amountCents == amountCents &&
+    other.percentBps == percentBps;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (percentBps == null ? 0 : percentBps.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (amountCents.hashCode) +
+    (percentBps.hashCode);
 
   @override
   String toString() => 'GetRentalSettingResponseDataDefaultsDeposit[kind=$kind, amountCents=$amountCents, percentBps=$percentBps]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'amountCents'] = amountCents;
-      json[r'percentBps'] = percentBps;
+      json[r'kind'] = this.kind;
+      json[r'amountCents'] = this.amountCents;
+      json[r'percentBps'] = this.percentBps;
     return json;
   }
 
   /// Returns a new [GetRentalSettingResponseDataDefaultsDeposit] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetRentalSettingResponseDataDefaultsDeposit fromJson(dynamic value) {
+  static GetRentalSettingResponseDataDefaultsDeposit? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "GetRentalSettingResponseDataDefaultsDeposit[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetRentalSettingResponseDataDefaultsDeposit[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'amountCents'), 'Required key "GetRentalSettingResponseDataDefaultsDeposit[amountCents]" is missing from JSON.');
+        assert(json[r'amountCents'] != null, 'Required key "GetRentalSettingResponseDataDefaultsDeposit[amountCents]" has a null value in JSON.');
+        assert(json.containsKey(r'percentBps'), 'Required key "GetRentalSettingResponseDataDefaultsDeposit[percentBps]" is missing from JSON.');
+        assert(json[r'percentBps'] != null, 'Required key "GetRentalSettingResponseDataDefaultsDeposit[percentBps]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetRentalSettingResponseDataDefaultsDeposit(
-        kind: GetRentalSettingResponseDataDefaultsDepositKindEnum.fromJson(json[r'kind']),
-        amountCents: json[r'amountCents'] == null
-          ? null
-          : num.parse(json[r'amountCents'].toString()),
-        percentBps: json[r'percentBps'] == null
-          ? null
-          : num.parse(json[r'percentBps'].toString()),
+        kind: GetRentalSettingResponseDataDefaultsDepositKindEnum.fromJson(json[r'kind'])!,
+        amountCents: num.parse('${json[r'amountCents']}'),
+        percentBps: num.parse('${json[r'percentBps']}'),
       );
     }
     return null;
   }
 
-  static List<GetRentalSettingResponseDataDefaultsDeposit> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetRentalSettingResponseDataDefaultsDeposit.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetRentalSettingResponseDataDefaultsDeposit>[];
+  static List<GetRentalSettingResponseDataDefaultsDeposit> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetRentalSettingResponseDataDefaultsDeposit>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetRentalSettingResponseDataDefaultsDeposit.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetRentalSettingResponseDataDefaultsDeposit> mapFromJson(dynamic json) {
     final map = <String, GetRentalSettingResponseDataDefaultsDeposit>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetRentalSettingResponseDataDefaultsDeposit.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetRentalSettingResponseDataDefaultsDeposit.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetRentalSettingResponseDataDefaultsDeposit-objects as value to a dart map
-  static Map<String, List<GetRentalSettingResponseDataDefaultsDeposit>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetRentalSettingResponseDataDefaultsDeposit>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetRentalSettingResponseDataDefaultsDeposit>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetRentalSettingResponseDataDefaultsDeposit.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetRentalSettingResponseDataDefaultsDeposit.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'amountCents',
+    'percentBps',
+  };
 }
 
 
-class GetRentalSettingResponseDataDefaultsDepositKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetRentalSettingResponseDataDefaultsDepositKindEnum._(this.value);
+enum GetRentalSettingResponseDataDefaultsDepositKindEnum {
+  amount._(r'amount'),
+  percent._(r'percent'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetRentalSettingResponseDataDefaultsDepositKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const amount = GetRentalSettingResponseDataDefaultsDepositKindEnum._(r'amount');
-  static const percent = GetRentalSettingResponseDataDefaultsDepositKindEnum._(r'percent');
+  /// Returns the instance of [GetRentalSettingResponseDataDefaultsDepositKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetRentalSettingResponseDataDefaultsDepositKindEnum? fromJson(dynamic value) => GetRentalSettingResponseDataDefaultsDepositKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetRentalSettingResponseDataDefaultsDepositKindEnum].
-  static const values = <GetRentalSettingResponseDataDefaultsDepositKindEnum>[
-    amount,
-    percent,
-  ];
-
-  static GetRentalSettingResponseDataDefaultsDepositKindEnum fromJson(dynamic value) =>
-    GetRentalSettingResponseDataDefaultsDepositKindEnumTypeTransformer().decode(value);
-
-  static List<GetRentalSettingResponseDataDefaultsDepositKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetRentalSettingResponseDataDefaultsDepositKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetRentalSettingResponseDataDefaultsDepositKindEnum>[];
+  /// Returns a [List] containing instances of [GetRentalSettingResponseDataDefaultsDepositKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetRentalSettingResponseDataDefaultsDepositKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetRentalSettingResponseDataDefaultsDepositKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetRentalSettingResponseDataDefaultsDepositKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetRentalSettingResponseDataDefaultsDepositKindEnum] to String,
@@ -138,9 +170,10 @@ class GetRentalSettingResponseDataDefaultsDepositKindEnumTypeTransformer {
 
   const GetRentalSettingResponseDataDefaultsDepositKindEnumTypeTransformer._();
 
-  String encode(GetRentalSettingResponseDataDefaultsDepositKindEnum data) => data.value;
+  String encode(GetRentalSettingResponseDataDefaultsDepositKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetRentalSettingResponseDataDefaultsDepositKindEnum.
+  /// Returns the instance of [GetRentalSettingResponseDataDefaultsDepositKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -148,13 +181,16 @@ class GetRentalSettingResponseDataDefaultsDepositKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetRentalSettingResponseDataDefaultsDepositKindEnum decode(dynamic data, {bool allowNull}) {
+  GetRentalSettingResponseDataDefaultsDepositKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetRentalSettingResponseDataDefaultsDepositKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'amount': return GetRentalSettingResponseDataDefaultsDepositKindEnum.amount;
         case r'percent': return GetRentalSettingResponseDataDefaultsDepositKindEnum.percent;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -162,8 +198,8 @@ class GetRentalSettingResponseDataDefaultsDepositKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetRentalSettingResponseDataDefaultsDepositKindEnumTypeTransformer] instance.
-  static GetRentalSettingResponseDataDefaultsDepositKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetRentalSettingResponseDataDefaultsDepositKindEnumTypeTransformer? _instance;
 }
 
 

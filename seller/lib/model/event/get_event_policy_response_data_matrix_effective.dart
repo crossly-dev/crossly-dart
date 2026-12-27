@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetEventPolicyResponseDataMatrixEffective {
   /// Returns a new [GetEventPolicyResponseDataMatrixEffective] instance.
   GetEventPolicyResponseDataMatrixEffective({
-    @required this.action,
-    @required this.requested,
-    @required this.scope,
+    required this.action,
+    required this.requested,
+    required this.scope,
     this.ruleId,
     this.fallbackReason,
   });
@@ -28,40 +28,44 @@ class GetEventPolicyResponseDataMatrixEffective {
 
   GetEventPolicyResponseDataMatrixEffectiveScopeEnum scope;
 
-  String ruleId;
+  String? ruleId;
 
-  String fallbackReason;
+  String? fallbackReason;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetEventPolicyResponseDataMatrixEffective &&
-     other.action == action &&
-     other.requested == requested &&
-     other.scope == scope &&
-     other.ruleId == ruleId &&
-     other.fallbackReason == fallbackReason;
+    other.action == action &&
+    other.requested == requested &&
+    other.scope == scope &&
+    other.ruleId == ruleId &&
+    other.fallbackReason == fallbackReason;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (action == null ? 0 : action.hashCode) +
-    (requested == null ? 0 : requested.hashCode) +
-    (scope == null ? 0 : scope.hashCode) +
-    (ruleId == null ? 0 : ruleId.hashCode) +
-    (fallbackReason == null ? 0 : fallbackReason.hashCode);
+    // ignore: unnecessary_parenthesis
+    (action.hashCode) +
+    (requested.hashCode) +
+    (scope.hashCode) +
+    (ruleId == null ? 0 : ruleId!.hashCode) +
+    (fallbackReason == null ? 0 : fallbackReason!.hashCode);
 
   @override
   String toString() => 'GetEventPolicyResponseDataMatrixEffective[action=$action, requested=$requested, scope=$scope, ruleId=$ruleId, fallbackReason=$fallbackReason]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'action'] = action;
-      json[r'requested'] = requested;
-      json[r'scope'] = scope;
-    if (ruleId != null) {
-      json[r'ruleId'] = ruleId;
+      json[r'action'] = this.action;
+      json[r'requested'] = this.requested;
+      json[r'scope'] = this.scope;
+    if (this.ruleId != null) {
+      json[r'ruleId'] = this.ruleId;
+    } else {
+      json[r'ruleId'] = null;
     }
-    if (fallbackReason != null) {
-      json[r'fallbackReason'] = fallbackReason;
+    if (this.fallbackReason != null) {
+      json[r'fallbackReason'] = this.fallbackReason;
+    } else {
+      json[r'fallbackReason'] = null;
     }
     return json;
   }
@@ -69,13 +73,27 @@ class GetEventPolicyResponseDataMatrixEffective {
   /// Returns a new [GetEventPolicyResponseDataMatrixEffective] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetEventPolicyResponseDataMatrixEffective fromJson(dynamic value) {
+  static GetEventPolicyResponseDataMatrixEffective? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'action'), 'Required key "GetEventPolicyResponseDataMatrixEffective[action]" is missing from JSON.');
+        assert(json[r'action'] != null, 'Required key "GetEventPolicyResponseDataMatrixEffective[action]" has a null value in JSON.');
+        assert(json.containsKey(r'requested'), 'Required key "GetEventPolicyResponseDataMatrixEffective[requested]" is missing from JSON.');
+        assert(json[r'requested'] != null, 'Required key "GetEventPolicyResponseDataMatrixEffective[requested]" has a null value in JSON.');
+        assert(json.containsKey(r'scope'), 'Required key "GetEventPolicyResponseDataMatrixEffective[scope]" is missing from JSON.');
+        assert(json[r'scope'] != null, 'Required key "GetEventPolicyResponseDataMatrixEffective[scope]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetEventPolicyResponseDataMatrixEffective(
-        action: GetEventPolicyResponseDataMatrixEffectiveActionEnum.fromJson(json[r'action']),
-        requested: GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.fromJson(json[r'requested']),
-        scope: GetEventPolicyResponseDataMatrixEffectiveScopeEnum.fromJson(json[r'scope']),
+        action: GetEventPolicyResponseDataMatrixEffectiveActionEnum.fromJson(json[r'action'])!,
+        requested: GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.fromJson(json[r'requested'])!,
+        scope: GetEventPolicyResponseDataMatrixEffectiveScopeEnum.fromJson(json[r'scope'])!,
         ruleId: mapValueOfType<String>(json, r'ruleId'),
         fallbackReason: mapValueOfType<String>(json, r'fallbackReason'),
       );
@@ -83,86 +101,99 @@ class GetEventPolicyResponseDataMatrixEffective {
     return null;
   }
 
-  static List<GetEventPolicyResponseDataMatrixEffective> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetEventPolicyResponseDataMatrixEffective.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetEventPolicyResponseDataMatrixEffective>[];
+  static List<GetEventPolicyResponseDataMatrixEffective> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetEventPolicyResponseDataMatrixEffective>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetEventPolicyResponseDataMatrixEffective.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetEventPolicyResponseDataMatrixEffective> mapFromJson(dynamic json) {
     final map = <String, GetEventPolicyResponseDataMatrixEffective>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetEventPolicyResponseDataMatrixEffective.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetEventPolicyResponseDataMatrixEffective.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetEventPolicyResponseDataMatrixEffective-objects as value to a dart map
-  static Map<String, List<GetEventPolicyResponseDataMatrixEffective>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetEventPolicyResponseDataMatrixEffective>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetEventPolicyResponseDataMatrixEffective>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetEventPolicyResponseDataMatrixEffective.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetEventPolicyResponseDataMatrixEffective.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'action',
+    'requested',
+    'scope',
+  };
 }
 
 /// After capability fallback (import_and_record → record when !canImportSingle).
-class GetEventPolicyResponseDataMatrixEffectiveActionEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetEventPolicyResponseDataMatrixEffectiveActionEnum._(this.value);
+enum GetEventPolicyResponseDataMatrixEffectiveActionEnum {
+  ignore._(r'ignore'),
+  record._(r'record'),
+  notify._(r'notify'),
+  review._(r'review'),
+  markEnded._(r'mark_ended'),
+  import_._(r'import'),
+  recordAndDelist._(r'record_and_delist'),
+  importAndRecord._(r'import_and_record'),
+  markEndedAndDelist._(r'mark_ended_and_delist'),
+  apply._(r'apply'),
+  applyAndRestock._(r'apply_and_restock'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetEventPolicyResponseDataMatrixEffectiveActionEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const record = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'record');
-  static const ignore = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'ignore');
-  static const notify = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'notify');
-  static const review = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'review');
-  static const markEnded = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'mark_ended');
-  static const import_ = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'import');
-  static const recordAndDelist = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'record_and_delist');
-  static const importAndRecord = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'import_and_record');
-  static const markEndedAndDelist = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'mark_ended_and_delist');
-  static const apply = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'apply');
-  static const applyAndRestock = GetEventPolicyResponseDataMatrixEffectiveActionEnum._(r'apply_and_restock');
+  /// Returns the instance of [GetEventPolicyResponseDataMatrixEffectiveActionEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetEventPolicyResponseDataMatrixEffectiveActionEnum? fromJson(dynamic value) => GetEventPolicyResponseDataMatrixEffectiveActionEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetEventPolicyResponseDataMatrixEffectiveActionEnum].
-  static const values = <GetEventPolicyResponseDataMatrixEffectiveActionEnum>[
-    record,
-    ignore,
-    notify,
-    review,
-    markEnded,
-    import_,
-    recordAndDelist,
-    importAndRecord,
-    markEndedAndDelist,
-    apply,
-    applyAndRestock,
-  ];
-
-  static GetEventPolicyResponseDataMatrixEffectiveActionEnum fromJson(dynamic value) =>
-    GetEventPolicyResponseDataMatrixEffectiveActionEnumTypeTransformer().decode(value);
-
-  static List<GetEventPolicyResponseDataMatrixEffectiveActionEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetEventPolicyResponseDataMatrixEffectiveActionEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetEventPolicyResponseDataMatrixEffectiveActionEnum>[];
+  /// Returns a [List] containing instances of [GetEventPolicyResponseDataMatrixEffectiveActionEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetEventPolicyResponseDataMatrixEffectiveActionEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetEventPolicyResponseDataMatrixEffectiveActionEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetEventPolicyResponseDataMatrixEffectiveActionEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetEventPolicyResponseDataMatrixEffectiveActionEnum] to String,
@@ -172,9 +203,10 @@ class GetEventPolicyResponseDataMatrixEffectiveActionEnumTypeTransformer {
 
   const GetEventPolicyResponseDataMatrixEffectiveActionEnumTypeTransformer._();
 
-  String encode(GetEventPolicyResponseDataMatrixEffectiveActionEnum data) => data.value;
+  String encode(GetEventPolicyResponseDataMatrixEffectiveActionEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetEventPolicyResponseDataMatrixEffectiveActionEnum.
+  /// Returns the instance of [GetEventPolicyResponseDataMatrixEffectiveActionEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -182,11 +214,14 @@ class GetEventPolicyResponseDataMatrixEffectiveActionEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetEventPolicyResponseDataMatrixEffectiveActionEnum decode(dynamic data, {bool allowNull}) {
+  GetEventPolicyResponseDataMatrixEffectiveActionEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetEventPolicyResponseDataMatrixEffectiveActionEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'record': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.record;
+      switch (data) {
         case r'ignore': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.ignore;
+        case r'record': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.record;
         case r'notify': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.notify;
         case r'review': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.review;
         case r'mark_ended': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.markEnded;
@@ -197,7 +232,7 @@ class GetEventPolicyResponseDataMatrixEffectiveActionEnumTypeTransformer {
         case r'apply': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.apply;
         case r'apply_and_restock': return GetEventPolicyResponseDataMatrixEffectiveActionEnum.applyAndRestock;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -205,58 +240,56 @@ class GetEventPolicyResponseDataMatrixEffectiveActionEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetEventPolicyResponseDataMatrixEffectiveActionEnumTypeTransformer] instance.
-  static GetEventPolicyResponseDataMatrixEffectiveActionEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetEventPolicyResponseDataMatrixEffectiveActionEnumTypeTransformer? _instance;
 }
 
 
 /// What the rule / default said.
-class GetEventPolicyResponseDataMatrixEffectiveRequestedEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(this.value);
+enum GetEventPolicyResponseDataMatrixEffectiveRequestedEnum {
+  ignore._(r'ignore'),
+  record._(r'record'),
+  notify._(r'notify'),
+  review._(r'review'),
+  markEnded._(r'mark_ended'),
+  import_._(r'import'),
+  recordAndDelist._(r'record_and_delist'),
+  importAndRecord._(r'import_and_record'),
+  markEndedAndDelist._(r'mark_ended_and_delist'),
+  apply._(r'apply'),
+  applyAndRestock._(r'apply_and_restock'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const record = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'record');
-  static const ignore = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'ignore');
-  static const notify = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'notify');
-  static const review = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'review');
-  static const markEnded = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'mark_ended');
-  static const import_ = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'import');
-  static const recordAndDelist = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'record_and_delist');
-  static const importAndRecord = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'import_and_record');
-  static const markEndedAndDelist = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'mark_ended_and_delist');
-  static const apply = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'apply');
-  static const applyAndRestock = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum._(r'apply_and_restock');
+  /// Returns the instance of [GetEventPolicyResponseDataMatrixEffectiveRequestedEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetEventPolicyResponseDataMatrixEffectiveRequestedEnum? fromJson(dynamic value) => GetEventPolicyResponseDataMatrixEffectiveRequestedEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetEventPolicyResponseDataMatrixEffectiveRequestedEnum].
-  static const values = <GetEventPolicyResponseDataMatrixEffectiveRequestedEnum>[
-    record,
-    ignore,
-    notify,
-    review,
-    markEnded,
-    import_,
-    recordAndDelist,
-    importAndRecord,
-    markEndedAndDelist,
-    apply,
-    applyAndRestock,
-  ];
-
-  static GetEventPolicyResponseDataMatrixEffectiveRequestedEnum fromJson(dynamic value) =>
-    GetEventPolicyResponseDataMatrixEffectiveRequestedEnumTypeTransformer().decode(value);
-
-  static List<GetEventPolicyResponseDataMatrixEffectiveRequestedEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetEventPolicyResponseDataMatrixEffectiveRequestedEnum>[];
+  /// Returns a [List] containing instances of [GetEventPolicyResponseDataMatrixEffectiveRequestedEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetEventPolicyResponseDataMatrixEffectiveRequestedEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetEventPolicyResponseDataMatrixEffectiveRequestedEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetEventPolicyResponseDataMatrixEffectiveRequestedEnum] to String,
@@ -266,9 +299,10 @@ class GetEventPolicyResponseDataMatrixEffectiveRequestedEnumTypeTransformer {
 
   const GetEventPolicyResponseDataMatrixEffectiveRequestedEnumTypeTransformer._();
 
-  String encode(GetEventPolicyResponseDataMatrixEffectiveRequestedEnum data) => data.value;
+  String encode(GetEventPolicyResponseDataMatrixEffectiveRequestedEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.
+  /// Returns the instance of [GetEventPolicyResponseDataMatrixEffectiveRequestedEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -276,11 +310,14 @@ class GetEventPolicyResponseDataMatrixEffectiveRequestedEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetEventPolicyResponseDataMatrixEffectiveRequestedEnum decode(dynamic data, {bool allowNull}) {
+  GetEventPolicyResponseDataMatrixEffectiveRequestedEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetEventPolicyResponseDataMatrixEffectiveRequestedEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'record': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.record;
+      switch (data) {
         case r'ignore': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.ignore;
+        case r'record': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.record;
         case r'notify': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.notify;
         case r'review': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.review;
         case r'mark_ended': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.markEnded;
@@ -291,7 +328,7 @@ class GetEventPolicyResponseDataMatrixEffectiveRequestedEnumTypeTransformer {
         case r'apply': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.apply;
         case r'apply_and_restock': return GetEventPolicyResponseDataMatrixEffectiveRequestedEnum.applyAndRestock;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -299,44 +336,49 @@ class GetEventPolicyResponseDataMatrixEffectiveRequestedEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetEventPolicyResponseDataMatrixEffectiveRequestedEnumTypeTransformer] instance.
-  static GetEventPolicyResponseDataMatrixEffectiveRequestedEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetEventPolicyResponseDataMatrixEffectiveRequestedEnumTypeTransformer? _instance;
 }
 
 
 
-class GetEventPolicyResponseDataMatrixEffectiveScopeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetEventPolicyResponseDataMatrixEffectiveScopeEnum._(this.value);
+enum GetEventPolicyResponseDataMatrixEffectiveScopeEnum {
+  default_._(r'default'),
+  platform._(r'platform'),
+  app._(r'app'),
+  global._(r'global'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetEventPolicyResponseDataMatrixEffectiveScopeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const default_ = GetEventPolicyResponseDataMatrixEffectiveScopeEnum._(r'default');
-  static const app = GetEventPolicyResponseDataMatrixEffectiveScopeEnum._(r'app');
-  static const platform = GetEventPolicyResponseDataMatrixEffectiveScopeEnum._(r'platform');
-  static const global = GetEventPolicyResponseDataMatrixEffectiveScopeEnum._(r'global');
+  /// Returns the instance of [GetEventPolicyResponseDataMatrixEffectiveScopeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetEventPolicyResponseDataMatrixEffectiveScopeEnum? fromJson(dynamic value) => GetEventPolicyResponseDataMatrixEffectiveScopeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetEventPolicyResponseDataMatrixEffectiveScopeEnum].
-  static const values = <GetEventPolicyResponseDataMatrixEffectiveScopeEnum>[
-    default_,
-    app,
-    platform,
-    global,
-  ];
-
-  static GetEventPolicyResponseDataMatrixEffectiveScopeEnum fromJson(dynamic value) =>
-    GetEventPolicyResponseDataMatrixEffectiveScopeEnumTypeTransformer().decode(value);
-
-  static List<GetEventPolicyResponseDataMatrixEffectiveScopeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetEventPolicyResponseDataMatrixEffectiveScopeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetEventPolicyResponseDataMatrixEffectiveScopeEnum>[];
+  /// Returns a [List] containing instances of [GetEventPolicyResponseDataMatrixEffectiveScopeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetEventPolicyResponseDataMatrixEffectiveScopeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetEventPolicyResponseDataMatrixEffectiveScopeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetEventPolicyResponseDataMatrixEffectiveScopeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetEventPolicyResponseDataMatrixEffectiveScopeEnum] to String,
@@ -346,9 +388,10 @@ class GetEventPolicyResponseDataMatrixEffectiveScopeEnumTypeTransformer {
 
   const GetEventPolicyResponseDataMatrixEffectiveScopeEnumTypeTransformer._();
 
-  String encode(GetEventPolicyResponseDataMatrixEffectiveScopeEnum data) => data.value;
+  String encode(GetEventPolicyResponseDataMatrixEffectiveScopeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetEventPolicyResponseDataMatrixEffectiveScopeEnum.
+  /// Returns the instance of [GetEventPolicyResponseDataMatrixEffectiveScopeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -356,15 +399,18 @@ class GetEventPolicyResponseDataMatrixEffectiveScopeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetEventPolicyResponseDataMatrixEffectiveScopeEnum decode(dynamic data, {bool allowNull}) {
+  GetEventPolicyResponseDataMatrixEffectiveScopeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetEventPolicyResponseDataMatrixEffectiveScopeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'default': return GetEventPolicyResponseDataMatrixEffectiveScopeEnum.default_;
-        case r'app': return GetEventPolicyResponseDataMatrixEffectiveScopeEnum.app;
         case r'platform': return GetEventPolicyResponseDataMatrixEffectiveScopeEnum.platform;
+        case r'app': return GetEventPolicyResponseDataMatrixEffectiveScopeEnum.app;
         case r'global': return GetEventPolicyResponseDataMatrixEffectiveScopeEnum.global;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -372,8 +418,8 @@ class GetEventPolicyResponseDataMatrixEffectiveScopeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetEventPolicyResponseDataMatrixEffectiveScopeEnumTypeTransformer] instance.
-  static GetEventPolicyResponseDataMatrixEffectiveScopeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetEventPolicyResponseDataMatrixEffectiveScopeEnumTypeTransformer? _instance;
 }
 
 

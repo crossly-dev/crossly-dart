@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class TaxonomyApi {
-  TaxonomyApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  TaxonomyApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,24 +23,18 @@ class TaxonomyApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getCategoryByIdWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getCategoryByIdWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/categories/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -51,8 +45,8 @@ class TaxonomyApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -61,19 +55,19 @@ class TaxonomyApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetCategoryByIdResponse> getCategoryById(String id,) async {
-    final response = await getCategoryByIdWithHttpInfo(id,);
+  Future<GetCategoryByIdResponse?> getCategoryById(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getCategoryByIdWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCategoryByIdResponse',) as GetCategoryByIdResponse;
     
     }
-    return Future<GetCategoryByIdResponse>.value();
+    return null;
   }
 
   /// Categories for a platform. Default is top-level; pass `?parent=<categoryId>` to drill down one level (supported on cookie platforms whose recipe returns flat parent_id-linked rows).
@@ -85,28 +79,22 @@ class TaxonomyApi {
   /// * [String] platform (required):
   ///
   /// * [String] parent:
-  Future<Response> getTaxonomyCategoryWithHttpInfo(String platform, { String parent, }) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> getTaxonomyCategoryWithHttpInfo(String platform, { String? parent, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/taxonomy/{platform}/categories'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (parent != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'parent', parent));
+      queryParams.addAll(_queryParams('', 'parent', parent));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -117,8 +105,8 @@ class TaxonomyApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -129,19 +117,19 @@ class TaxonomyApi {
   /// * [String] platform (required):
   ///
   /// * [String] parent:
-  Future<GetTaxonomyCategoryResponse> getTaxonomyCategory(String platform, { String parent, }) async {
-    final response = await getTaxonomyCategoryWithHttpInfo(platform,  parent: parent, );
+  Future<GetTaxonomyCategoryResponse?> getTaxonomyCategory(String platform, { String? parent, Future<void>? abortTrigger, }) async {
+    final response = await getTaxonomyCategoryWithHttpInfo(platform, parent: parent, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTaxonomyCategoryResponse',) as GetTaxonomyCategoryResponse;
     
     }
-    return Future<GetTaxonomyCategoryResponse>.value();
+    return null;
   }
 
   /// Item-specific aspects (eBay) / properties (Etsy) / hard-coded enums (cookie platforms) for a category.
@@ -153,28 +141,19 @@ class TaxonomyApi {
   /// * [String] platform (required):
   ///
   /// * [String] id (required):
-  Future<Response> getTaxonomyCategoryAspectWithHttpInfo(String platform, String id,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getTaxonomyCategoryAspectWithHttpInfo(String platform, String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/taxonomy/{platform}/categories/{id}/aspects'
       .replaceAll('{platform}', platform)
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -185,8 +164,8 @@ class TaxonomyApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -197,19 +176,19 @@ class TaxonomyApi {
   /// * [String] platform (required):
   ///
   /// * [String] id (required):
-  Future<GetTaxonomyCategoryAspectResponse> getTaxonomyCategoryAspect(String platform, String id,) async {
-    final response = await getTaxonomyCategoryAspectWithHttpInfo(platform, id,);
+  Future<GetTaxonomyCategoryAspectResponse?> getTaxonomyCategoryAspect(String platform, String id, { Future<void>? abortTrigger, }) async {
+    final response = await getTaxonomyCategoryAspectWithHttpInfo(platform, id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTaxonomyCategoryAspectResponse',) as GetTaxonomyCategoryAspectResponse;
     
     }
-    return Future<GetTaxonomyCategoryAspectResponse>.value();
+    return null;
   }
 
   /// Direct children of a category node.
@@ -221,28 +200,19 @@ class TaxonomyApi {
   /// * [String] platform (required):
   ///
   /// * [String] id (required):
-  Future<Response> getTaxonomyCategoryChildrenWithHttpInfo(String platform, String id,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getTaxonomyCategoryChildrenWithHttpInfo(String platform, String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/taxonomy/{platform}/categories/{id}/children'
       .replaceAll('{platform}', platform)
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -253,8 +223,8 @@ class TaxonomyApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -265,19 +235,19 @@ class TaxonomyApi {
   /// * [String] platform (required):
   ///
   /// * [String] id (required):
-  Future<GetTaxonomyCategoryChildrenResponse> getTaxonomyCategoryChildren(String platform, String id,) async {
-    final response = await getTaxonomyCategoryChildrenWithHttpInfo(platform, id,);
+  Future<GetTaxonomyCategoryChildrenResponse?> getTaxonomyCategoryChildren(String platform, String id, { Future<void>? abortTrigger, }) async {
+    final response = await getTaxonomyCategoryChildrenWithHttpInfo(platform, id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTaxonomyCategoryChildrenResponse',) as GetTaxonomyCategoryChildrenResponse;
     
     }
-    return Future<GetTaxonomyCategoryChildrenResponse>.value();
+    return null;
   }
 
   /// Normalized field schema the seller needs to fill before crossposting to this platform. Combines master fields (title/description/price/condition) with platform-specific overrides.
@@ -290,28 +260,22 @@ class TaxonomyApi {
   ///
   /// * [String] categoryId:
   ///   Optional — used to inline aspects when present.
-  Future<Response> getTaxonomyRequiredFieldWithHttpInfo(String platform, { String categoryId, }) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> getTaxonomyRequiredFieldWithHttpInfo(String platform, { String? categoryId, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/taxonomy/{platform}/required-fields'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (categoryId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'categoryId', categoryId));
+      queryParams.addAll(_queryParams('', 'categoryId', categoryId));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -322,8 +286,8 @@ class TaxonomyApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -335,19 +299,19 @@ class TaxonomyApi {
   ///
   /// * [String] categoryId:
   ///   Optional — used to inline aspects when present.
-  Future<GetTaxonomyRequiredFieldResponse> getTaxonomyRequiredField(String platform, { String categoryId, }) async {
-    final response = await getTaxonomyRequiredFieldWithHttpInfo(platform,  categoryId: categoryId, );
+  Future<GetTaxonomyRequiredFieldResponse?> getTaxonomyRequiredField(String platform, { String? categoryId, Future<void>? abortTrigger, }) async {
+    final response = await getTaxonomyRequiredFieldWithHttpInfo(platform, categoryId: categoryId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTaxonomyRequiredFieldResponse',) as GetTaxonomyRequiredFieldResponse;
     
     }
-    return Future<GetTaxonomyRequiredFieldResponse>.value();
+    return null;
   }
 
   /// Item specifics for a canonical category: required/optional, known values, per-marketplace names.
@@ -361,28 +325,22 @@ class TaxonomyApi {
   /// * [String] id (required):
   ///
   /// * [int] valuesLimit:
-  Future<Response> listCategoryAspectsWithHttpInfo(String id, { int valuesLimit, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listCategoryAspectsWithHttpInfo(String id, { int? valuesLimit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/categories/{id}/aspects'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (valuesLimit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'valuesLimit', valuesLimit));
+      queryParams.addAll(_queryParams('', 'valuesLimit', valuesLimit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -393,8 +351,8 @@ class TaxonomyApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -407,19 +365,19 @@ class TaxonomyApi {
   /// * [String] id (required):
   ///
   /// * [int] valuesLimit:
-  Future<ListCategoryAspectsResponse> listCategoryAspects(String id, { int valuesLimit, }) async {
-    final response = await listCategoryAspectsWithHttpInfo(id,  valuesLimit: valuesLimit, );
+  Future<ListCategoryAspectsResponse?> listCategoryAspects(String id, { int? valuesLimit, Future<void>? abortTrigger, }) async {
+    final response = await listCategoryAspectsWithHttpInfo(id, valuesLimit: valuesLimit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCategoryAspectsResponse',) as ListCategoryAspectsResponse;
     
     }
-    return Future<ListCategoryAspectsResponse>.value();
+    return null;
   }
 
   /// Search or browse Crossly's canonical categories (the ids listings take as categoryId).
@@ -435,30 +393,27 @@ class TaxonomyApi {
   /// * [String] nodePath:
   ///
   /// * [int] limit:
-  Future<Response> listCategorySearchWithHttpInfo({ String q, String nodePath, int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listCategorySearchWithHttpInfo({ String? q, String? nodePath, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/categories/search';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (nodePath != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'nodePath', nodePath));
+      queryParams.addAll(_queryParams('', 'nodePath', nodePath));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -469,8 +424,8 @@ class TaxonomyApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -485,19 +440,19 @@ class TaxonomyApi {
   /// * [String] nodePath:
   ///
   /// * [int] limit:
-  Future<ListCategorySearchResponse> listCategorySearch({ String q, String nodePath, int limit, }) async {
-    final response = await listCategorySearchWithHttpInfo( q: q, nodePath: nodePath, limit: limit, );
+  Future<ListCategorySearchResponse?> listCategorySearch({ String? q, String? nodePath, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listCategorySearchWithHttpInfo(q: q, nodePath: nodePath, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCategorySearchResponse',) as ListCategorySearchResponse;
     
     }
-    return Future<ListCategorySearchResponse>.value();
+    return null;
   }
 
   /// Search eBay for Charity organisations (the charityId an eBay listing donates to).
@@ -513,30 +468,27 @@ class TaxonomyApi {
   /// * [int] limit:
   ///
   /// * [String] marketplace:
-  Future<Response> listTaxonomyEbayCharitiesWithHttpInfo({ String q, int limit, String marketplace, }) async {
-    // Verify required params are set.
-
+  Future<Response> listTaxonomyEbayCharitiesWithHttpInfo({ String? q, int? limit, String? marketplace, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/taxonomy/ebay/charities';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (marketplace != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'marketplace', marketplace));
+      queryParams.addAll(_queryParams('', 'marketplace', marketplace));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -547,8 +499,8 @@ class TaxonomyApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -563,19 +515,19 @@ class TaxonomyApi {
   /// * [int] limit:
   ///
   /// * [String] marketplace:
-  Future<ListTaxonomyEbayCharitiesResponse> listTaxonomyEbayCharities({ String q, int limit, String marketplace, }) async {
-    final response = await listTaxonomyEbayCharitiesWithHttpInfo( q: q, limit: limit, marketplace: marketplace, );
+  Future<ListTaxonomyEbayCharitiesResponse?> listTaxonomyEbayCharities({ String? q, int? limit, String? marketplace, Future<void>? abortTrigger, }) async {
+    final response = await listTaxonomyEbayCharitiesWithHttpInfo(q: q, limit: limit, marketplace: marketplace, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListTaxonomyEbayCharitiesResponse',) as ListTaxonomyEbayCharitiesResponse;
     
     }
-    return Future<ListTaxonomyEbayCharitiesResponse>.value();
+    return null;
   }
 
   /// Reverse lookup — suggest categories matching a search phrase: eBay live; Poshmark, Mercari, Depop, Grailed, Vinted, Whatnot, Vestiaire, OfferUp, Facebook and Curtsy over their harvested trees. Etsy answers an empty list (browse its tree instead).
@@ -587,28 +539,22 @@ class TaxonomyApi {
   /// * [String] platform (required):
   ///
   /// * [String] q:
-  Future<Response> listTaxonomySuggestWithHttpInfo(String platform, { String q, }) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> listTaxonomySuggestWithHttpInfo(String platform, { String? q, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/taxonomy/{platform}/suggest'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -619,8 +565,8 @@ class TaxonomyApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -631,18 +577,18 @@ class TaxonomyApi {
   /// * [String] platform (required):
   ///
   /// * [String] q:
-  Future<ListTaxonomySuggestResponse> listTaxonomySuggest(String platform, { String q, }) async {
-    final response = await listTaxonomySuggestWithHttpInfo(platform,  q: q, );
+  Future<ListTaxonomySuggestResponse?> listTaxonomySuggest(String platform, { String? q, Future<void>? abortTrigger, }) async {
+    final response = await listTaxonomySuggestWithHttpInfo(platform, q: q, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListTaxonomySuggestResponse',) as ListTaxonomySuggestResponse;
     
     }
-    return Future<ListTaxonomySuggestResponse>.value();
+    return null;
   }
 }

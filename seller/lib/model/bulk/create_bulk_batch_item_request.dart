@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -24,57 +24,91 @@ class CreateBulkBatchItemRequest {
   /// Already uploaded (presign); primary first.
   List<String> imageUrls;
 
-  String backImageUrl;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? backImageUrl;
 
   /// A guided /scan capture this item came from.
-  String scanCaptureId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? scanCaptureId;
 
-  CreateBulkBatchItemRequestIdentifyRouteEnum identifyRoute;
+  CreateBulkBatchItemRequestIdentifyRouteEnum? identifyRoute;
 
-  String title;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? title;
 
   /// Omit to append at the end.
-  num position;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? position;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBulkBatchItemRequest &&
-     other.imageUrls == imageUrls &&
-     other.backImageUrl == backImageUrl &&
-     other.scanCaptureId == scanCaptureId &&
-     other.identifyRoute == identifyRoute &&
-     other.title == title &&
-     other.position == position;
+    _deepEquality.equals(other.imageUrls, imageUrls) &&
+    other.backImageUrl == backImageUrl &&
+    other.scanCaptureId == scanCaptureId &&
+    other.identifyRoute == identifyRoute &&
+    other.title == title &&
+    other.position == position;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (imageUrls == null ? 0 : imageUrls.hashCode) +
-    (backImageUrl == null ? 0 : backImageUrl.hashCode) +
-    (scanCaptureId == null ? 0 : scanCaptureId.hashCode) +
-    (identifyRoute == null ? 0 : identifyRoute.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (position == null ? 0 : position.hashCode);
+    // ignore: unnecessary_parenthesis
+    (imageUrls.hashCode) +
+    (backImageUrl == null ? 0 : backImageUrl!.hashCode) +
+    (scanCaptureId == null ? 0 : scanCaptureId!.hashCode) +
+    (identifyRoute == null ? 0 : identifyRoute!.hashCode) +
+    (title == null ? 0 : title!.hashCode) +
+    (position == null ? 0 : position!.hashCode);
 
   @override
   String toString() => 'CreateBulkBatchItemRequest[imageUrls=$imageUrls, backImageUrl=$backImageUrl, scanCaptureId=$scanCaptureId, identifyRoute=$identifyRoute, title=$title, position=$position]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'imageUrls'] = imageUrls;
-    if (backImageUrl != null) {
-      json[r'backImageUrl'] = backImageUrl;
+      json[r'imageUrls'] = this.imageUrls;
+    if (this.backImageUrl != null) {
+      json[r'backImageUrl'] = this.backImageUrl;
+    } else {
+      json[r'backImageUrl'] = null;
     }
-    if (scanCaptureId != null) {
-      json[r'scanCaptureId'] = scanCaptureId;
+    if (this.scanCaptureId != null) {
+      json[r'scanCaptureId'] = this.scanCaptureId;
+    } else {
+      json[r'scanCaptureId'] = null;
     }
-    if (identifyRoute != null) {
-      json[r'identifyRoute'] = identifyRoute;
+    if (this.identifyRoute != null) {
+      json[r'identifyRoute'] = this.identifyRoute;
+    } else {
+      json[r'identifyRoute'] = null;
     }
-    if (title != null) {
-      json[r'title'] = title;
+    if (this.title != null) {
+      json[r'title'] = this.title;
+    } else {
+      json[r'title'] = null;
     }
-    if (position != null) {
-      json[r'position'] = position;
+    if (this.position != null) {
+      json[r'position'] = this.position;
+    } else {
+      json[r'position'] = null;
     }
     return json;
   }
@@ -82,89 +116,118 @@ class CreateBulkBatchItemRequest {
   /// Returns a new [CreateBulkBatchItemRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBulkBatchItemRequest fromJson(dynamic value) {
+  static CreateBulkBatchItemRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'imageUrls'), 'Required key "CreateBulkBatchItemRequest[imageUrls]" is missing from JSON.');
+        assert(json[r'imageUrls'] != null, 'Required key "CreateBulkBatchItemRequest[imageUrls]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateBulkBatchItemRequest(
-        imageUrls: json[r'imageUrls'] is List
-          ? (json[r'imageUrls'] as List).cast<String>()
-          : null,
+        imageUrls: json[r'imageUrls'] is Iterable
+            ? (json[r'imageUrls'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         backImageUrl: mapValueOfType<String>(json, r'backImageUrl'),
         scanCaptureId: mapValueOfType<String>(json, r'scanCaptureId'),
         identifyRoute: CreateBulkBatchItemRequestIdentifyRouteEnum.fromJson(json[r'identifyRoute']),
         title: mapValueOfType<String>(json, r'title'),
         position: json[r'position'] == null
-          ? null
-          : num.parse(json[r'position'].toString()),
+            ? null
+            : num.parse('${json[r'position']}'),
       );
     }
     return null;
   }
 
-  static List<CreateBulkBatchItemRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBulkBatchItemRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBulkBatchItemRequest>[];
+  static List<CreateBulkBatchItemRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBulkBatchItemRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBulkBatchItemRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBulkBatchItemRequest> mapFromJson(dynamic json) {
     final map = <String, CreateBulkBatchItemRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBulkBatchItemRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBulkBatchItemRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBulkBatchItemRequest-objects as value to a dart map
-  static Map<String, List<CreateBulkBatchItemRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBulkBatchItemRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBulkBatchItemRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBulkBatchItemRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBulkBatchItemRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'imageUrls',
+  };
 }
 
 
-class CreateBulkBatchItemRequestIdentifyRouteEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateBulkBatchItemRequestIdentifyRouteEnum._(this.value);
+enum CreateBulkBatchItemRequestIdentifyRouteEnum {
+  magic._(r'magic'),
+  auto._(r'auto'),
+  market._(r'market'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateBulkBatchItemRequestIdentifyRouteEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const magic = CreateBulkBatchItemRequestIdentifyRouteEnum._(r'magic');
-  static const market = CreateBulkBatchItemRequestIdentifyRouteEnum._(r'market');
-  static const auto = CreateBulkBatchItemRequestIdentifyRouteEnum._(r'auto');
+  /// Returns the instance of [CreateBulkBatchItemRequestIdentifyRouteEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateBulkBatchItemRequestIdentifyRouteEnum? fromJson(dynamic value) => CreateBulkBatchItemRequestIdentifyRouteEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateBulkBatchItemRequestIdentifyRouteEnum].
-  static const values = <CreateBulkBatchItemRequestIdentifyRouteEnum>[
-    magic,
-    market,
-    auto,
-  ];
-
-  static CreateBulkBatchItemRequestIdentifyRouteEnum fromJson(dynamic value) =>
-    CreateBulkBatchItemRequestIdentifyRouteEnumTypeTransformer().decode(value);
-
-  static List<CreateBulkBatchItemRequestIdentifyRouteEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBulkBatchItemRequestIdentifyRouteEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBulkBatchItemRequestIdentifyRouteEnum>[];
+  /// Returns a [List] containing instances of [CreateBulkBatchItemRequestIdentifyRouteEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateBulkBatchItemRequestIdentifyRouteEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBulkBatchItemRequestIdentifyRouteEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBulkBatchItemRequestIdentifyRouteEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateBulkBatchItemRequestIdentifyRouteEnum] to String,
@@ -174,9 +237,10 @@ class CreateBulkBatchItemRequestIdentifyRouteEnumTypeTransformer {
 
   const CreateBulkBatchItemRequestIdentifyRouteEnumTypeTransformer._();
 
-  String encode(CreateBulkBatchItemRequestIdentifyRouteEnum data) => data.value;
+  String encode(CreateBulkBatchItemRequestIdentifyRouteEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateBulkBatchItemRequestIdentifyRouteEnum.
+  /// Returns the instance of [CreateBulkBatchItemRequestIdentifyRouteEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -184,14 +248,17 @@ class CreateBulkBatchItemRequestIdentifyRouteEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateBulkBatchItemRequestIdentifyRouteEnum decode(dynamic data, {bool allowNull}) {
+  CreateBulkBatchItemRequestIdentifyRouteEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateBulkBatchItemRequestIdentifyRouteEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'magic': return CreateBulkBatchItemRequestIdentifyRouteEnum.magic;
-        case r'market': return CreateBulkBatchItemRequestIdentifyRouteEnum.market;
         case r'auto': return CreateBulkBatchItemRequestIdentifyRouteEnum.auto;
+        case r'market': return CreateBulkBatchItemRequestIdentifyRouteEnum.market;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -199,8 +266,8 @@ class CreateBulkBatchItemRequestIdentifyRouteEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateBulkBatchItemRequestIdentifyRouteEnumTypeTransformer] instance.
-  static CreateBulkBatchItemRequestIdentifyRouteEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateBulkBatchItemRequestIdentifyRouteEnumTypeTransformer? _instance;
 }
 
 

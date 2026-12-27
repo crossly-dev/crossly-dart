@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetWorldExperienceSplitResponseDataHistory {
   /// Returns a new [GetWorldExperienceSplitResponseDataHistory] instance.
   GetWorldExperienceSplitResponseDataHistory({
-    @required this.version,
+    required this.version,
     this.shares = const [],
-    @required this.effectiveAt,
-    @required this.announcedAt,
+    required this.effectiveAt,
+    required this.announcedAt,
   });
 
   num version;
@@ -29,79 +29,109 @@ class GetWorldExperienceSplitResponseDataHistory {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldExperienceSplitResponseDataHistory &&
-     other.version == version &&
-     other.shares == shares &&
-     other.effectiveAt == effectiveAt &&
-     other.announcedAt == announcedAt;
+    other.version == version &&
+    _deepEquality.equals(other.shares, shares) &&
+    other.effectiveAt == effectiveAt &&
+    other.announcedAt == announcedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (version == null ? 0 : version.hashCode) +
-    (shares == null ? 0 : shares.hashCode) +
-    (effectiveAt == null ? 0 : effectiveAt.hashCode) +
-    (announcedAt == null ? 0 : announcedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (version.hashCode) +
+    (shares.hashCode) +
+    (effectiveAt.hashCode) +
+    (announcedAt.hashCode);
 
   @override
   String toString() => 'GetWorldExperienceSplitResponseDataHistory[version=$version, shares=$shares, effectiveAt=$effectiveAt, announcedAt=$announcedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'version'] = version;
-      json[r'shares'] = shares;
-      json[r'effectiveAt'] = effectiveAt;
-      json[r'announcedAt'] = announcedAt;
+      json[r'version'] = this.version;
+      json[r'shares'] = this.shares;
+      json[r'effectiveAt'] = this.effectiveAt;
+      json[r'announcedAt'] = this.announcedAt;
     return json;
   }
 
   /// Returns a new [GetWorldExperienceSplitResponseDataHistory] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldExperienceSplitResponseDataHistory fromJson(dynamic value) {
+  static GetWorldExperienceSplitResponseDataHistory? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'version'), 'Required key "GetWorldExperienceSplitResponseDataHistory[version]" is missing from JSON.');
+        assert(json[r'version'] != null, 'Required key "GetWorldExperienceSplitResponseDataHistory[version]" has a null value in JSON.');
+        assert(json.containsKey(r'shares'), 'Required key "GetWorldExperienceSplitResponseDataHistory[shares]" is missing from JSON.');
+        assert(json[r'shares'] != null, 'Required key "GetWorldExperienceSplitResponseDataHistory[shares]" has a null value in JSON.');
+        assert(json.containsKey(r'effectiveAt'), 'Required key "GetWorldExperienceSplitResponseDataHistory[effectiveAt]" is missing from JSON.');
+        assert(json[r'effectiveAt'] != null, 'Required key "GetWorldExperienceSplitResponseDataHistory[effectiveAt]" has a null value in JSON.');
+        assert(json.containsKey(r'announcedAt'), 'Required key "GetWorldExperienceSplitResponseDataHistory[announcedAt]" is missing from JSON.');
+        assert(json[r'announcedAt'] != null, 'Required key "GetWorldExperienceSplitResponseDataHistory[announcedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldExperienceSplitResponseDataHistory(
-        version: json[r'version'] == null
-          ? null
-          : num.parse(json[r'version'].toString()),
-        shares: json[r'shares'] is List ? (json[r'shares'] as List).cast<Map<String, Object>>() : const [],
-        effectiveAt: mapValueOfType<String>(json, r'effectiveAt'),
-        announcedAt: mapValueOfType<String>(json, r'announcedAt'),
+        version: num.parse('${json[r'version']}'),
+        shares: json[r'shares'] is List ? (json[r'shares'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
+        effectiveAt: mapValueOfType<String>(json, r'effectiveAt')!,
+        announcedAt: mapValueOfType<String>(json, r'announcedAt')!,
       );
     }
     return null;
   }
 
-  static List<GetWorldExperienceSplitResponseDataHistory> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldExperienceSplitResponseDataHistory.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldExperienceSplitResponseDataHistory>[];
+  static List<GetWorldExperienceSplitResponseDataHistory> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldExperienceSplitResponseDataHistory>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldExperienceSplitResponseDataHistory.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldExperienceSplitResponseDataHistory> mapFromJson(dynamic json) {
     final map = <String, GetWorldExperienceSplitResponseDataHistory>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldExperienceSplitResponseDataHistory.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldExperienceSplitResponseDataHistory.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldExperienceSplitResponseDataHistory-objects as value to a dart map
-  static Map<String, List<GetWorldExperienceSplitResponseDataHistory>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldExperienceSplitResponseDataHistory>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldExperienceSplitResponseDataHistory>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldExperienceSplitResponseDataHistory.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldExperienceSplitResponseDataHistory.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'version',
+    'shares',
+    'effectiveAt',
+    'announcedAt',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class GetWeb3CreatorResponse {
   /// Returns a new [GetWeb3CreatorResponse] instance.
   GetWeb3CreatorResponse({
-    @required this.chain,
-    @required this.contract,
+    required this.chain,
+    required this.contract,
     this.name,
-    @required this.currency,
+    required this.currency,
     this.royaltyBps,
-    @required this.royaltyEstimateWei,
-    @required this.sales,
+    required this.royaltyEstimateWei,
+    required this.sales,
     this.daily = const [],
     this.recent = const [],
     this.holders,
@@ -30,11 +30,11 @@ class GetWeb3CreatorResponse {
 
   String contract;
 
-  String name;
+  String? name;
 
   String currency;
 
-  num royaltyBps;
+  num? royaltyBps;
 
   String royaltyEstimateWei;
 
@@ -44,62 +44,70 @@ class GetWeb3CreatorResponse {
 
   List<GetCreatorCollectionResponseDataDashboardRecent> recent;
 
-  GetWeb3CreatorResponseHolders holders;
+  GetWeb3CreatorResponseHolders? holders;
 
-  GetCreatorCollectionResponseDataDashboardMint mint;
+  GetCreatorCollectionResponseDataDashboardMint? mint;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWeb3CreatorResponse &&
-     other.chain == chain &&
-     other.contract == contract &&
-     other.name == name &&
-     other.currency == currency &&
-     other.royaltyBps == royaltyBps &&
-     other.royaltyEstimateWei == royaltyEstimateWei &&
-     other.sales == sales &&
-     other.daily == daily &&
-     other.recent == recent &&
-     other.holders == holders &&
-     other.mint == mint;
+    other.chain == chain &&
+    other.contract == contract &&
+    other.name == name &&
+    other.currency == currency &&
+    other.royaltyBps == royaltyBps &&
+    other.royaltyEstimateWei == royaltyEstimateWei &&
+    other.sales == sales &&
+    _deepEquality.equals(other.daily, daily) &&
+    _deepEquality.equals(other.recent, recent) &&
+    other.holders == holders &&
+    other.mint == mint;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (chain == null ? 0 : chain.hashCode) +
-    (contract == null ? 0 : contract.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (currency == null ? 0 : currency.hashCode) +
-    (royaltyBps == null ? 0 : royaltyBps.hashCode) +
-    (royaltyEstimateWei == null ? 0 : royaltyEstimateWei.hashCode) +
-    (sales == null ? 0 : sales.hashCode) +
-    (daily == null ? 0 : daily.hashCode) +
-    (recent == null ? 0 : recent.hashCode) +
-    (holders == null ? 0 : holders.hashCode) +
-    (mint == null ? 0 : mint.hashCode);
+    // ignore: unnecessary_parenthesis
+    (chain.hashCode) +
+    (contract.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (currency.hashCode) +
+    (royaltyBps == null ? 0 : royaltyBps!.hashCode) +
+    (royaltyEstimateWei.hashCode) +
+    (sales.hashCode) +
+    (daily.hashCode) +
+    (recent.hashCode) +
+    (holders == null ? 0 : holders!.hashCode) +
+    (mint == null ? 0 : mint!.hashCode);
 
   @override
   String toString() => 'GetWeb3CreatorResponse[chain=$chain, contract=$contract, name=$name, currency=$currency, royaltyBps=$royaltyBps, royaltyEstimateWei=$royaltyEstimateWei, sales=$sales, daily=$daily, recent=$recent, holders=$holders, mint=$mint]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'chain'] = chain;
-      json[r'contract'] = contract;
-    if (name != null) {
-      json[r'name'] = name;
+      json[r'chain'] = this.chain;
+      json[r'contract'] = this.contract;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-      json[r'currency'] = currency;
-    if (royaltyBps != null) {
-      json[r'royaltyBps'] = royaltyBps;
+      json[r'currency'] = this.currency;
+    if (this.royaltyBps != null) {
+      json[r'royaltyBps'] = this.royaltyBps;
+    } else {
+      json[r'royaltyBps'] = null;
     }
-      json[r'royaltyEstimateWei'] = royaltyEstimateWei;
-      json[r'sales'] = sales;
-      json[r'daily'] = daily;
-      json[r'recent'] = recent;
-    if (holders != null) {
-      json[r'holders'] = holders;
+      json[r'royaltyEstimateWei'] = this.royaltyEstimateWei;
+      json[r'sales'] = this.sales;
+      json[r'daily'] = this.daily;
+      json[r'recent'] = this.recent;
+    if (this.holders != null) {
+      json[r'holders'] = this.holders;
+    } else {
+      json[r'holders'] = null;
     }
-    if (mint != null) {
-      json[r'mint'] = mint;
+    if (this.mint != null) {
+      json[r'mint'] = this.mint;
+    } else {
+      json[r'mint'] = null;
     }
     return json;
   }
@@ -107,19 +115,41 @@ class GetWeb3CreatorResponse {
   /// Returns a new [GetWeb3CreatorResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWeb3CreatorResponse fromJson(dynamic value) {
+  static GetWeb3CreatorResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'chain'), 'Required key "GetWeb3CreatorResponse[chain]" is missing from JSON.');
+        assert(json[r'chain'] != null, 'Required key "GetWeb3CreatorResponse[chain]" has a null value in JSON.');
+        assert(json.containsKey(r'contract'), 'Required key "GetWeb3CreatorResponse[contract]" is missing from JSON.');
+        assert(json[r'contract'] != null, 'Required key "GetWeb3CreatorResponse[contract]" has a null value in JSON.');
+        assert(json.containsKey(r'currency'), 'Required key "GetWeb3CreatorResponse[currency]" is missing from JSON.');
+        assert(json[r'currency'] != null, 'Required key "GetWeb3CreatorResponse[currency]" has a null value in JSON.');
+        assert(json.containsKey(r'royaltyEstimateWei'), 'Required key "GetWeb3CreatorResponse[royaltyEstimateWei]" is missing from JSON.');
+        assert(json[r'royaltyEstimateWei'] != null, 'Required key "GetWeb3CreatorResponse[royaltyEstimateWei]" has a null value in JSON.');
+        assert(json.containsKey(r'sales'), 'Required key "GetWeb3CreatorResponse[sales]" is missing from JSON.');
+        assert(json[r'sales'] != null, 'Required key "GetWeb3CreatorResponse[sales]" has a null value in JSON.');
+        assert(json.containsKey(r'daily'), 'Required key "GetWeb3CreatorResponse[daily]" is missing from JSON.');
+        assert(json[r'daily'] != null, 'Required key "GetWeb3CreatorResponse[daily]" has a null value in JSON.');
+        assert(json.containsKey(r'recent'), 'Required key "GetWeb3CreatorResponse[recent]" is missing from JSON.');
+        assert(json[r'recent'] != null, 'Required key "GetWeb3CreatorResponse[recent]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWeb3CreatorResponse(
-        chain: mapValueOfType<String>(json, r'chain'),
-        contract: mapValueOfType<String>(json, r'contract'),
+        chain: mapValueOfType<String>(json, r'chain')!,
+        contract: mapValueOfType<String>(json, r'contract')!,
         name: mapValueOfType<String>(json, r'name'),
-        currency: mapValueOfType<String>(json, r'currency'),
+        currency: mapValueOfType<String>(json, r'currency')!,
         royaltyBps: json[r'royaltyBps'] == null
-          ? null
-          : num.parse(json[r'royaltyBps'].toString()),
-        royaltyEstimateWei: mapValueOfType<String>(json, r'royaltyEstimateWei'),
-        sales: GetWeb3CreatorResponseSales.fromJson(json[r'sales']),
+            ? null
+            : num.parse('${json[r'royaltyBps']}'),
+        royaltyEstimateWei: mapValueOfType<String>(json, r'royaltyEstimateWei')!,
+        sales: GetWeb3CreatorResponseSales.fromJson(json[r'sales'])!,
         daily: GetCreatorCollectionResponseDataDashboardDaily.listFromJson(json[r'daily']),
         recent: GetCreatorCollectionResponseDataDashboardRecent.listFromJson(json[r'recent']),
         holders: GetWeb3CreatorResponseHolders.fromJson(json[r'holders']),
@@ -129,36 +159,55 @@ class GetWeb3CreatorResponse {
     return null;
   }
 
-  static List<GetWeb3CreatorResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3CreatorResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3CreatorResponse>[];
+  static List<GetWeb3CreatorResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3CreatorResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3CreatorResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWeb3CreatorResponse> mapFromJson(dynamic json) {
     final map = <String, GetWeb3CreatorResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWeb3CreatorResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWeb3CreatorResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWeb3CreatorResponse-objects as value to a dart map
-  static Map<String, List<GetWeb3CreatorResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWeb3CreatorResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWeb3CreatorResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWeb3CreatorResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWeb3CreatorResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'chain',
+    'contract',
+    'currency',
+    'royaltyEstimateWei',
+    'sales',
+    'daily',
+    'recent',
+  };
 }
 

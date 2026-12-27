@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class CreateListingTagBulkResponse {
   /// Returns a new [CreateListingTagBulkResponse] instance.
   CreateListingTagBulkResponse({
-    @required this.matched,
-    @required this.changed,
-    @required this.capped,
+    required this.matched,
+    required this.changed,
+    required this.capped,
     this.selectionTags = const [],
-    @required this.dryRun,
+    required this.dryRun,
   });
 
   /// Listings of the caller among `listingIds`.
@@ -36,87 +36,116 @@ class CreateListingTagBulkResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingTagBulkResponse &&
-     other.matched == matched &&
-     other.changed == changed &&
-     other.capped == capped &&
-     other.selectionTags == selectionTags &&
-     other.dryRun == dryRun;
+    other.matched == matched &&
+    other.changed == changed &&
+    other.capped == capped &&
+    _deepEquality.equals(other.selectionTags, selectionTags) &&
+    other.dryRun == dryRun;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (matched == null ? 0 : matched.hashCode) +
-    (changed == null ? 0 : changed.hashCode) +
-    (capped == null ? 0 : capped.hashCode) +
-    (selectionTags == null ? 0 : selectionTags.hashCode) +
-    (dryRun == null ? 0 : dryRun.hashCode);
+    // ignore: unnecessary_parenthesis
+    (matched.hashCode) +
+    (changed.hashCode) +
+    (capped.hashCode) +
+    (selectionTags.hashCode) +
+    (dryRun.hashCode);
 
   @override
   String toString() => 'CreateListingTagBulkResponse[matched=$matched, changed=$changed, capped=$capped, selectionTags=$selectionTags, dryRun=$dryRun]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'matched'] = matched;
-      json[r'changed'] = changed;
-      json[r'capped'] = capped;
-      json[r'selectionTags'] = selectionTags;
-      json[r'dryRun'] = dryRun;
+      json[r'matched'] = this.matched;
+      json[r'changed'] = this.changed;
+      json[r'capped'] = this.capped;
+      json[r'selectionTags'] = this.selectionTags;
+      json[r'dryRun'] = this.dryRun;
     return json;
   }
 
   /// Returns a new [CreateListingTagBulkResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingTagBulkResponse fromJson(dynamic value) {
+  static CreateListingTagBulkResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'matched'), 'Required key "CreateListingTagBulkResponse[matched]" is missing from JSON.');
+        assert(json[r'matched'] != null, 'Required key "CreateListingTagBulkResponse[matched]" has a null value in JSON.');
+        assert(json.containsKey(r'changed'), 'Required key "CreateListingTagBulkResponse[changed]" is missing from JSON.');
+        assert(json[r'changed'] != null, 'Required key "CreateListingTagBulkResponse[changed]" has a null value in JSON.');
+        assert(json.containsKey(r'capped'), 'Required key "CreateListingTagBulkResponse[capped]" is missing from JSON.');
+        assert(json[r'capped'] != null, 'Required key "CreateListingTagBulkResponse[capped]" has a null value in JSON.');
+        assert(json.containsKey(r'selectionTags'), 'Required key "CreateListingTagBulkResponse[selectionTags]" is missing from JSON.');
+        assert(json[r'selectionTags'] != null, 'Required key "CreateListingTagBulkResponse[selectionTags]" has a null value in JSON.');
+        assert(json.containsKey(r'dryRun'), 'Required key "CreateListingTagBulkResponse[dryRun]" is missing from JSON.');
+        assert(json[r'dryRun'] != null, 'Required key "CreateListingTagBulkResponse[dryRun]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateListingTagBulkResponse(
-        matched: json[r'matched'] == null
-          ? null
-          : num.parse(json[r'matched'].toString()),
-        changed: json[r'changed'] == null
-          ? null
-          : num.parse(json[r'changed'].toString()),
-        capped: json[r'capped'] == null
-          ? null
-          : num.parse(json[r'capped'].toString()),
+        matched: num.parse('${json[r'matched']}'),
+        changed: num.parse('${json[r'changed']}'),
+        capped: num.parse('${json[r'capped']}'),
         selectionTags: ListListingTagsItem.listFromJson(json[r'selectionTags']),
-        dryRun: mapValueOfType<bool>(json, r'dryRun'),
+        dryRun: mapValueOfType<bool>(json, r'dryRun')!,
       );
     }
     return null;
   }
 
-  static List<CreateListingTagBulkResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingTagBulkResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingTagBulkResponse>[];
+  static List<CreateListingTagBulkResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingTagBulkResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingTagBulkResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingTagBulkResponse> mapFromJson(dynamic json) {
     final map = <String, CreateListingTagBulkResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingTagBulkResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingTagBulkResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingTagBulkResponse-objects as value to a dart map
-  static Map<String, List<CreateListingTagBulkResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingTagBulkResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingTagBulkResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingTagBulkResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingTagBulkResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'matched',
+    'changed',
+    'capped',
+    'selectionTags',
+    'dryRun',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,14 +13,14 @@ part of openapi.api;
 class GetReturnRefundQuoteResponse {
   /// Returns a new [GetReturnRefundQuoteResponse] instance.
   GetReturnRefundQuoteResponse({
-    @required this.returnId,
-    @required this.orderId,
-    @required this.policy,
+    required this.returnId,
+    required this.orderId,
+    required this.policy,
     this.refundIssuedAt,
     this.capCents,
-    @required this.refundedCents,
+    required this.refundedCents,
     this.remainingCents,
-    @required this.restockingFeeCents,
+    required this.restockingFeeCents,
     this.refundCents,
   });
 
@@ -31,69 +31,77 @@ class GetReturnRefundQuoteResponse {
   GetReturnRefundQuoteResponsePolicy policy;
 
   /// Refund-on-receipt already refunded this return.
-  DateTime refundIssuedAt;
+  DateTime? refundIssuedAt;
 
   /// The most the order can ever refund (cents); null while the sale's price is unknown.
-  num capCents;
+  num? capCents;
 
   /// Refunded already, by any path (cents).
   num refundedCents;
 
   /// What is left to refund before the fee (cents); null when the cap is unknown.
-  num remainingCents;
+  num? remainingCents;
 
   /// The restocking fee this return keeps, at most what is left (cents).
   num restockingFeeCents;
 
   /// What a refund on this return sends back: what is left less the fee (cents); null when the cap is unknown.
-  num refundCents;
+  num? refundCents;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetReturnRefundQuoteResponse &&
-     other.returnId == returnId &&
-     other.orderId == orderId &&
-     other.policy == policy &&
-     other.refundIssuedAt == refundIssuedAt &&
-     other.capCents == capCents &&
-     other.refundedCents == refundedCents &&
-     other.remainingCents == remainingCents &&
-     other.restockingFeeCents == restockingFeeCents &&
-     other.refundCents == refundCents;
+    other.returnId == returnId &&
+    other.orderId == orderId &&
+    other.policy == policy &&
+    other.refundIssuedAt == refundIssuedAt &&
+    other.capCents == capCents &&
+    other.refundedCents == refundedCents &&
+    other.remainingCents == remainingCents &&
+    other.restockingFeeCents == restockingFeeCents &&
+    other.refundCents == refundCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (returnId == null ? 0 : returnId.hashCode) +
-    (orderId == null ? 0 : orderId.hashCode) +
-    (policy == null ? 0 : policy.hashCode) +
-    (refundIssuedAt == null ? 0 : refundIssuedAt.hashCode) +
-    (capCents == null ? 0 : capCents.hashCode) +
-    (refundedCents == null ? 0 : refundedCents.hashCode) +
-    (remainingCents == null ? 0 : remainingCents.hashCode) +
-    (restockingFeeCents == null ? 0 : restockingFeeCents.hashCode) +
-    (refundCents == null ? 0 : refundCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (returnId.hashCode) +
+    (orderId.hashCode) +
+    (policy.hashCode) +
+    (refundIssuedAt == null ? 0 : refundIssuedAt!.hashCode) +
+    (capCents == null ? 0 : capCents!.hashCode) +
+    (refundedCents.hashCode) +
+    (remainingCents == null ? 0 : remainingCents!.hashCode) +
+    (restockingFeeCents.hashCode) +
+    (refundCents == null ? 0 : refundCents!.hashCode);
 
   @override
   String toString() => 'GetReturnRefundQuoteResponse[returnId=$returnId, orderId=$orderId, policy=$policy, refundIssuedAt=$refundIssuedAt, capCents=$capCents, refundedCents=$refundedCents, remainingCents=$remainingCents, restockingFeeCents=$restockingFeeCents, refundCents=$refundCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'returnId'] = returnId;
-      json[r'orderId'] = orderId;
-      json[r'policy'] = policy;
-    if (refundIssuedAt != null) {
-      json[r'refundIssuedAt'] = refundIssuedAt.toUtc().toIso8601String();
+      json[r'returnId'] = this.returnId;
+      json[r'orderId'] = this.orderId;
+      json[r'policy'] = this.policy;
+    if (this.refundIssuedAt != null) {
+      json[r'refundIssuedAt'] = this.refundIssuedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'refundIssuedAt'] = null;
     }
-    if (capCents != null) {
-      json[r'capCents'] = capCents;
+    if (this.capCents != null) {
+      json[r'capCents'] = this.capCents;
+    } else {
+      json[r'capCents'] = null;
     }
-      json[r'refundedCents'] = refundedCents;
-    if (remainingCents != null) {
-      json[r'remainingCents'] = remainingCents;
+      json[r'refundedCents'] = this.refundedCents;
+    if (this.remainingCents != null) {
+      json[r'remainingCents'] = this.remainingCents;
+    } else {
+      json[r'remainingCents'] = null;
     }
-      json[r'restockingFeeCents'] = restockingFeeCents;
-    if (refundCents != null) {
-      json[r'refundCents'] = refundCents;
+      json[r'restockingFeeCents'] = this.restockingFeeCents;
+    if (this.refundCents != null) {
+      json[r'refundCents'] = this.refundCents;
+    } else {
+      json[r'refundCents'] = null;
     }
     return json;
   }
@@ -101,64 +109,95 @@ class GetReturnRefundQuoteResponse {
   /// Returns a new [GetReturnRefundQuoteResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetReturnRefundQuoteResponse fromJson(dynamic value) {
+  static GetReturnRefundQuoteResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'returnId'), 'Required key "GetReturnRefundQuoteResponse[returnId]" is missing from JSON.');
+        assert(json[r'returnId'] != null, 'Required key "GetReturnRefundQuoteResponse[returnId]" has a null value in JSON.');
+        assert(json.containsKey(r'orderId'), 'Required key "GetReturnRefundQuoteResponse[orderId]" is missing from JSON.');
+        assert(json[r'orderId'] != null, 'Required key "GetReturnRefundQuoteResponse[orderId]" has a null value in JSON.');
+        assert(json.containsKey(r'policy'), 'Required key "GetReturnRefundQuoteResponse[policy]" is missing from JSON.');
+        assert(json[r'policy'] != null, 'Required key "GetReturnRefundQuoteResponse[policy]" has a null value in JSON.');
+        assert(json.containsKey(r'refundedCents'), 'Required key "GetReturnRefundQuoteResponse[refundedCents]" is missing from JSON.');
+        assert(json[r'refundedCents'] != null, 'Required key "GetReturnRefundQuoteResponse[refundedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'restockingFeeCents'), 'Required key "GetReturnRefundQuoteResponse[restockingFeeCents]" is missing from JSON.');
+        assert(json[r'restockingFeeCents'] != null, 'Required key "GetReturnRefundQuoteResponse[restockingFeeCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetReturnRefundQuoteResponse(
-        returnId: mapValueOfType<String>(json, r'returnId'),
-        orderId: mapValueOfType<String>(json, r'orderId'),
-        policy: GetReturnRefundQuoteResponsePolicy.fromJson(json[r'policy']),
-        refundIssuedAt: mapDateTime(json, r'refundIssuedAt', ''),
+        returnId: mapValueOfType<String>(json, r'returnId')!,
+        orderId: mapValueOfType<String>(json, r'orderId')!,
+        policy: GetReturnRefundQuoteResponsePolicy.fromJson(json[r'policy'])!,
+        refundIssuedAt: mapDateTime(json, r'refundIssuedAt', r''),
         capCents: json[r'capCents'] == null
-          ? null
-          : num.parse(json[r'capCents'].toString()),
-        refundedCents: json[r'refundedCents'] == null
-          ? null
-          : num.parse(json[r'refundedCents'].toString()),
+            ? null
+            : num.parse('${json[r'capCents']}'),
+        refundedCents: num.parse('${json[r'refundedCents']}'),
         remainingCents: json[r'remainingCents'] == null
-          ? null
-          : num.parse(json[r'remainingCents'].toString()),
-        restockingFeeCents: json[r'restockingFeeCents'] == null
-          ? null
-          : num.parse(json[r'restockingFeeCents'].toString()),
+            ? null
+            : num.parse('${json[r'remainingCents']}'),
+        restockingFeeCents: num.parse('${json[r'restockingFeeCents']}'),
         refundCents: json[r'refundCents'] == null
-          ? null
-          : num.parse(json[r'refundCents'].toString()),
+            ? null
+            : num.parse('${json[r'refundCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetReturnRefundQuoteResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetReturnRefundQuoteResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetReturnRefundQuoteResponse>[];
+  static List<GetReturnRefundQuoteResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetReturnRefundQuoteResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetReturnRefundQuoteResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetReturnRefundQuoteResponse> mapFromJson(dynamic json) {
     final map = <String, GetReturnRefundQuoteResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetReturnRefundQuoteResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetReturnRefundQuoteResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetReturnRefundQuoteResponse-objects as value to a dart map
-  static Map<String, List<GetReturnRefundQuoteResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetReturnRefundQuoteResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetReturnRefundQuoteResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetReturnRefundQuoteResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetReturnRefundQuoteResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'returnId',
+    'orderId',
+    'policy',
+    'refundedCents',
+    'restockingFeeCents',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,86 +13,102 @@ part of openapi.api;
 class ListWorldExperienceModerationReportsItemContext {
   /// Returns a new [ListWorldExperienceModerationReportsItemContext] instance.
   ListWorldExperienceModerationReportsItemContext({
-    this.chat,
-    this.nearbyInstanceIds,
+    this.chat = const [],
+    this.nearbyInstanceIds = const [],
     this.clientTime,
-    this.position,
-    this.chatLineIds,
+    this.position = const [],
+    this.chatLineIds = const [],
     this.occupants,
     this.serverStatus,
     this.line,
   });
 
   /// The server's chat lines in the 2 minutes before the report, from the api's own log.
-  List<ListWorldExperienceModerationReportsItemContextChat> chat;
+  List<ListWorldExperienceModerationReportsItemContextChat>? chat;
 
-  List<num> nearbyInstanceIds;
+  List<num>? nearbyInstanceIds;
 
-  num clientTime;
+  num? clientTime;
 
-  List<num> position;
+  List<num>? position;
 
   /// Chat line ids the reporter selected.
-  List<String> chatLineIds;
+  List<String>? chatLineIds;
 
   /// Players on the server when the report was made.
-  num occupants;
+  num? occupants;
 
-  String serverStatus;
+  String? serverStatus;
 
-  ListWorldExperienceModerationReportsItemContextLine line;
+  ListWorldExperienceModerationReportsItemContextLine? line;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldExperienceModerationReportsItemContext &&
-     other.chat == chat &&
-     other.nearbyInstanceIds == nearbyInstanceIds &&
-     other.clientTime == clientTime &&
-     other.position == position &&
-     other.chatLineIds == chatLineIds &&
-     other.occupants == occupants &&
-     other.serverStatus == serverStatus &&
-     other.line == line;
+    _deepEquality.equals(other.chat, chat) &&
+    _deepEquality.equals(other.nearbyInstanceIds, nearbyInstanceIds) &&
+    other.clientTime == clientTime &&
+    _deepEquality.equals(other.position, position) &&
+    _deepEquality.equals(other.chatLineIds, chatLineIds) &&
+    other.occupants == occupants &&
+    other.serverStatus == serverStatus &&
+    other.line == line;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (chat == null ? 0 : chat.hashCode) +
-    (nearbyInstanceIds == null ? 0 : nearbyInstanceIds.hashCode) +
-    (clientTime == null ? 0 : clientTime.hashCode) +
-    (position == null ? 0 : position.hashCode) +
-    (chatLineIds == null ? 0 : chatLineIds.hashCode) +
-    (occupants == null ? 0 : occupants.hashCode) +
-    (serverStatus == null ? 0 : serverStatus.hashCode) +
-    (line == null ? 0 : line.hashCode);
+    // ignore: unnecessary_parenthesis
+    (chat == null ? 0 : chat!.hashCode) +
+    (nearbyInstanceIds == null ? 0 : nearbyInstanceIds!.hashCode) +
+    (clientTime == null ? 0 : clientTime!.hashCode) +
+    (position == null ? 0 : position!.hashCode) +
+    (chatLineIds == null ? 0 : chatLineIds!.hashCode) +
+    (occupants == null ? 0 : occupants!.hashCode) +
+    (serverStatus == null ? 0 : serverStatus!.hashCode) +
+    (line == null ? 0 : line!.hashCode);
 
   @override
   String toString() => 'ListWorldExperienceModerationReportsItemContext[chat=$chat, nearbyInstanceIds=$nearbyInstanceIds, clientTime=$clientTime, position=$position, chatLineIds=$chatLineIds, occupants=$occupants, serverStatus=$serverStatus, line=$line]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (chat != null) {
-      json[r'chat'] = chat;
+    if (this.chat != null) {
+      json[r'chat'] = this.chat;
+    } else {
+      json[r'chat'] = null;
     }
-    if (nearbyInstanceIds != null) {
-      json[r'nearbyInstanceIds'] = nearbyInstanceIds;
+    if (this.nearbyInstanceIds != null) {
+      json[r'nearbyInstanceIds'] = this.nearbyInstanceIds;
+    } else {
+      json[r'nearbyInstanceIds'] = null;
     }
-    if (clientTime != null) {
-      json[r'clientTime'] = clientTime;
+    if (this.clientTime != null) {
+      json[r'clientTime'] = this.clientTime;
+    } else {
+      json[r'clientTime'] = null;
     }
-    if (position != null) {
-      json[r'position'] = position;
+    if (this.position != null) {
+      json[r'position'] = this.position;
+    } else {
+      json[r'position'] = null;
     }
-    if (chatLineIds != null) {
-      json[r'chatLineIds'] = chatLineIds;
+    if (this.chatLineIds != null) {
+      json[r'chatLineIds'] = this.chatLineIds;
+    } else {
+      json[r'chatLineIds'] = null;
     }
-    if (occupants != null) {
-      json[r'occupants'] = occupants;
+    if (this.occupants != null) {
+      json[r'occupants'] = this.occupants;
+    } else {
+      json[r'occupants'] = null;
     }
-    if (serverStatus != null) {
-      json[r'serverStatus'] = serverStatus;
+    if (this.serverStatus != null) {
+      json[r'serverStatus'] = this.serverStatus;
+    } else {
+      json[r'serverStatus'] = null;
     }
-    if (line != null) {
-      json[r'line'] = line;
+    if (this.line != null) {
+      json[r'line'] = this.line;
+    } else {
+      json[r'line'] = null;
     }
     return json;
   }
@@ -100,26 +116,34 @@ class ListWorldExperienceModerationReportsItemContext {
   /// Returns a new [ListWorldExperienceModerationReportsItemContext] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldExperienceModerationReportsItemContext fromJson(dynamic value) {
+  static ListWorldExperienceModerationReportsItemContext? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return ListWorldExperienceModerationReportsItemContext(
         chat: ListWorldExperienceModerationReportsItemContextChat.listFromJson(json[r'chat']),
-        nearbyInstanceIds: json[r'nearbyInstanceIds'] is List
-          ? (json[r'nearbyInstanceIds'] as List).cast<num>()
-          : null,
+        nearbyInstanceIds: json[r'nearbyInstanceIds'] is Iterable
+            ? (json[r'nearbyInstanceIds'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
         clientTime: json[r'clientTime'] == null
-          ? null
-          : num.parse(json[r'clientTime'].toString()),
-        position: json[r'position'] is List
-          ? (json[r'position'] as List).cast<num>()
-          : null,
-        chatLineIds: json[r'chatLineIds'] is List
-          ? (json[r'chatLineIds'] as List).cast<String>()
-          : null,
+            ? null
+            : num.parse('${json[r'clientTime']}'),
+        position: json[r'position'] is Iterable
+            ? (json[r'position'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
+        chatLineIds: json[r'chatLineIds'] is Iterable
+            ? (json[r'chatLineIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         occupants: json[r'occupants'] == null
-          ? null
-          : num.parse(json[r'occupants'].toString()),
+            ? null
+            : num.parse('${json[r'occupants']}'),
         serverStatus: mapValueOfType<String>(json, r'serverStatus'),
         line: ListWorldExperienceModerationReportsItemContextLine.fromJson(json[r'line']),
       );
@@ -127,36 +151,48 @@ class ListWorldExperienceModerationReportsItemContext {
     return null;
   }
 
-  static List<ListWorldExperienceModerationReportsItemContext> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldExperienceModerationReportsItemContext.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldExperienceModerationReportsItemContext>[];
+  static List<ListWorldExperienceModerationReportsItemContext> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldExperienceModerationReportsItemContext>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldExperienceModerationReportsItemContext.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldExperienceModerationReportsItemContext> mapFromJson(dynamic json) {
     final map = <String, ListWorldExperienceModerationReportsItemContext>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldExperienceModerationReportsItemContext.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldExperienceModerationReportsItemContext.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldExperienceModerationReportsItemContext-objects as value to a dart map
-  static Map<String, List<ListWorldExperienceModerationReportsItemContext>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldExperienceModerationReportsItemContext>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldExperienceModerationReportsItemContext>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldExperienceModerationReportsItemContext.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldExperienceModerationReportsItemContext.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

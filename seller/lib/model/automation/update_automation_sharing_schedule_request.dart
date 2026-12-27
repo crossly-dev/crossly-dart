@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -31,129 +31,207 @@ class UpdateAutomationSharingScheduleRequest {
     this.enabled,
   });
 
-  UpdateAutomationSharingScheduleRequestActionEnum action;
+  UpdateAutomationSharingScheduleRequestActionEnum? action;
 
-  UpdateAutomationSharingScheduleRequestSource_Enum source_;
+  UpdateAutomationSharingScheduleRequestSource_Enum? source_;
 
   List<String> partyIds;
 
-  UpdateAutomationSharingScheduleRequestOrderEnum order;
+  UpdateAutomationSharingScheduleRequestOrderEnum? order;
 
-  UpdateAutomationSharingScheduleRequestPaceEnum pace;
+  UpdateAutomationSharingScheduleRequestPaceEnum? pace;
 
-  num perRunCap;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? perRunCap;
 
-  num dailyCap;
+  num? dailyCap;
 
-  StartEnd window;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  StartEnd? window;
 
   List<num> days;
 
-  num roundsPerDay;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? roundsPerDay;
 
-  String timezone;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? timezone;
 
-  ListAutomationSharingSchedulesItemConfigFilters filters;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  ListAutomationSharingSchedulesItemConfigFilters? filters;
 
-  bool followBack;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? followBack;
 
-  bool returnShare;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? returnShare;
 
-  String name;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? name;
 
-  bool enabled;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? enabled;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateAutomationSharingScheduleRequest &&
-     other.action == action &&
-     other.source_ == source_ &&
-     other.partyIds == partyIds &&
-     other.order == order &&
-     other.pace == pace &&
-     other.perRunCap == perRunCap &&
-     other.dailyCap == dailyCap &&
-     other.window == window &&
-     other.days == days &&
-     other.roundsPerDay == roundsPerDay &&
-     other.timezone == timezone &&
-     other.filters == filters &&
-     other.followBack == followBack &&
-     other.returnShare == returnShare &&
-     other.name == name &&
-     other.enabled == enabled;
+    other.action == action &&
+    other.source_ == source_ &&
+    _deepEquality.equals(other.partyIds, partyIds) &&
+    other.order == order &&
+    other.pace == pace &&
+    other.perRunCap == perRunCap &&
+    other.dailyCap == dailyCap &&
+    other.window == window &&
+    _deepEquality.equals(other.days, days) &&
+    other.roundsPerDay == roundsPerDay &&
+    other.timezone == timezone &&
+    other.filters == filters &&
+    other.followBack == followBack &&
+    other.returnShare == returnShare &&
+    other.name == name &&
+    other.enabled == enabled;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (action == null ? 0 : action.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (partyIds == null ? 0 : partyIds.hashCode) +
-    (order == null ? 0 : order.hashCode) +
-    (pace == null ? 0 : pace.hashCode) +
-    (perRunCap == null ? 0 : perRunCap.hashCode) +
-    (dailyCap == null ? 0 : dailyCap.hashCode) +
-    (window == null ? 0 : window.hashCode) +
-    (days == null ? 0 : days.hashCode) +
-    (roundsPerDay == null ? 0 : roundsPerDay.hashCode) +
-    (timezone == null ? 0 : timezone.hashCode) +
-    (filters == null ? 0 : filters.hashCode) +
-    (followBack == null ? 0 : followBack.hashCode) +
-    (returnShare == null ? 0 : returnShare.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (enabled == null ? 0 : enabled.hashCode);
+    // ignore: unnecessary_parenthesis
+    (action == null ? 0 : action!.hashCode) +
+    (source_ == null ? 0 : source_!.hashCode) +
+    (partyIds.hashCode) +
+    (order == null ? 0 : order!.hashCode) +
+    (pace == null ? 0 : pace!.hashCode) +
+    (perRunCap == null ? 0 : perRunCap!.hashCode) +
+    (dailyCap == null ? 0 : dailyCap!.hashCode) +
+    (window == null ? 0 : window!.hashCode) +
+    (days.hashCode) +
+    (roundsPerDay == null ? 0 : roundsPerDay!.hashCode) +
+    (timezone == null ? 0 : timezone!.hashCode) +
+    (filters == null ? 0 : filters!.hashCode) +
+    (followBack == null ? 0 : followBack!.hashCode) +
+    (returnShare == null ? 0 : returnShare!.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (enabled == null ? 0 : enabled!.hashCode);
 
   @override
   String toString() => 'UpdateAutomationSharingScheduleRequest[action=$action, source_=$source_, partyIds=$partyIds, order=$order, pace=$pace, perRunCap=$perRunCap, dailyCap=$dailyCap, window=$window, days=$days, roundsPerDay=$roundsPerDay, timezone=$timezone, filters=$filters, followBack=$followBack, returnShare=$returnShare, name=$name, enabled=$enabled]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (action != null) {
-      json[r'action'] = action;
+    if (this.action != null) {
+      json[r'action'] = this.action;
+    } else {
+      json[r'action'] = null;
     }
-    if (source_ != null) {
-      json[r'source'] = source_;
+    if (this.source_ != null) {
+      json[r'source'] = this.source_;
+    } else {
+      json[r'source'] = null;
     }
-    if (partyIds != null) {
-      json[r'partyIds'] = partyIds;
+      json[r'partyIds'] = this.partyIds;
+    if (this.order != null) {
+      json[r'order'] = this.order;
+    } else {
+      json[r'order'] = null;
     }
-    if (order != null) {
-      json[r'order'] = order;
+    if (this.pace != null) {
+      json[r'pace'] = this.pace;
+    } else {
+      json[r'pace'] = null;
     }
-    if (pace != null) {
-      json[r'pace'] = pace;
+    if (this.perRunCap != null) {
+      json[r'perRunCap'] = this.perRunCap;
+    } else {
+      json[r'perRunCap'] = null;
     }
-    if (perRunCap != null) {
-      json[r'perRunCap'] = perRunCap;
+    if (this.dailyCap != null) {
+      json[r'dailyCap'] = this.dailyCap;
+    } else {
+      json[r'dailyCap'] = null;
     }
-    if (dailyCap != null) {
-      json[r'dailyCap'] = dailyCap;
+    if (this.window != null) {
+      json[r'window'] = this.window;
+    } else {
+      json[r'window'] = null;
     }
-    if (window != null) {
-      json[r'window'] = window;
+      json[r'days'] = this.days;
+    if (this.roundsPerDay != null) {
+      json[r'roundsPerDay'] = this.roundsPerDay;
+    } else {
+      json[r'roundsPerDay'] = null;
     }
-    if (days != null) {
-      json[r'days'] = days;
+    if (this.timezone != null) {
+      json[r'timezone'] = this.timezone;
+    } else {
+      json[r'timezone'] = null;
     }
-    if (roundsPerDay != null) {
-      json[r'roundsPerDay'] = roundsPerDay;
+    if (this.filters != null) {
+      json[r'filters'] = this.filters;
+    } else {
+      json[r'filters'] = null;
     }
-    if (timezone != null) {
-      json[r'timezone'] = timezone;
+    if (this.followBack != null) {
+      json[r'followBack'] = this.followBack;
+    } else {
+      json[r'followBack'] = null;
     }
-    if (filters != null) {
-      json[r'filters'] = filters;
+    if (this.returnShare != null) {
+      json[r'returnShare'] = this.returnShare;
+    } else {
+      json[r'returnShare'] = null;
     }
-    if (followBack != null) {
-      json[r'followBack'] = followBack;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (returnShare != null) {
-      json[r'returnShare'] = returnShare;
-    }
-    if (name != null) {
-      json[r'name'] = name;
-    }
-    if (enabled != null) {
-      json[r'enabled'] = enabled;
+    if (this.enabled != null) {
+      json[r'enabled'] = this.enabled;
+    } else {
+      json[r'enabled'] = null;
     }
     return json;
   }
@@ -161,30 +239,38 @@ class UpdateAutomationSharingScheduleRequest {
   /// Returns a new [UpdateAutomationSharingScheduleRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateAutomationSharingScheduleRequest fromJson(dynamic value) {
+  static UpdateAutomationSharingScheduleRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateAutomationSharingScheduleRequest(
         action: UpdateAutomationSharingScheduleRequestActionEnum.fromJson(json[r'action']),
         source_: UpdateAutomationSharingScheduleRequestSource_Enum.fromJson(json[r'source']),
-        partyIds: json[r'partyIds'] is List
-          ? (json[r'partyIds'] as List).cast<String>()
-          : null,
+        partyIds: json[r'partyIds'] is Iterable
+            ? (json[r'partyIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         order: UpdateAutomationSharingScheduleRequestOrderEnum.fromJson(json[r'order']),
         pace: UpdateAutomationSharingScheduleRequestPaceEnum.fromJson(json[r'pace']),
         perRunCap: json[r'perRunCap'] == null
-          ? null
-          : num.parse(json[r'perRunCap'].toString()),
+            ? null
+            : num.parse('${json[r'perRunCap']}'),
         dailyCap: json[r'dailyCap'] == null
-          ? null
-          : num.parse(json[r'dailyCap'].toString()),
+            ? null
+            : num.parse('${json[r'dailyCap']}'),
         window: StartEnd.fromJson(json[r'window']),
-        days: json[r'days'] is List
-          ? (json[r'days'] as List).cast<num>()
-          : null,
+        days: json[r'days'] is Iterable
+            ? (json[r'days'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
         roundsPerDay: json[r'roundsPerDay'] == null
-          ? null
-          : num.parse(json[r'roundsPerDay'].toString()),
+            ? null
+            : num.parse('${json[r'roundsPerDay']}'),
         timezone: mapValueOfType<String>(json, r'timezone'),
         filters: ListAutomationSharingSchedulesItemConfigFilters.fromJson(json[r'filters']),
         followBack: mapValueOfType<bool>(json, r'followBack'),
@@ -196,68 +282,87 @@ class UpdateAutomationSharingScheduleRequest {
     return null;
   }
 
-  static List<UpdateAutomationSharingScheduleRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateAutomationSharingScheduleRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateAutomationSharingScheduleRequest>[];
+  static List<UpdateAutomationSharingScheduleRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateAutomationSharingScheduleRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateAutomationSharingScheduleRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateAutomationSharingScheduleRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateAutomationSharingScheduleRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateAutomationSharingScheduleRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateAutomationSharingScheduleRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateAutomationSharingScheduleRequest-objects as value to a dart map
-  static Map<String, List<UpdateAutomationSharingScheduleRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateAutomationSharingScheduleRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateAutomationSharingScheduleRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateAutomationSharingScheduleRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateAutomationSharingScheduleRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class UpdateAutomationSharingScheduleRequestActionEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateAutomationSharingScheduleRequestActionEnum._(this.value);
+enum UpdateAutomationSharingScheduleRequestActionEnum {
+  share._(r'share'),
+  bump._(r'bump'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateAutomationSharingScheduleRequestActionEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const share = UpdateAutomationSharingScheduleRequestActionEnum._(r'share');
-  static const bump = UpdateAutomationSharingScheduleRequestActionEnum._(r'bump');
+  /// Returns the instance of [UpdateAutomationSharingScheduleRequestActionEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateAutomationSharingScheduleRequestActionEnum? fromJson(dynamic value) => UpdateAutomationSharingScheduleRequestActionEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateAutomationSharingScheduleRequestActionEnum].
-  static const values = <UpdateAutomationSharingScheduleRequestActionEnum>[
-    share,
-    bump,
-  ];
-
-  static UpdateAutomationSharingScheduleRequestActionEnum fromJson(dynamic value) =>
-    UpdateAutomationSharingScheduleRequestActionEnumTypeTransformer().decode(value);
-
-  static List<UpdateAutomationSharingScheduleRequestActionEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateAutomationSharingScheduleRequestActionEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateAutomationSharingScheduleRequestActionEnum>[];
+  /// Returns a [List] containing instances of [UpdateAutomationSharingScheduleRequestActionEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateAutomationSharingScheduleRequestActionEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateAutomationSharingScheduleRequestActionEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateAutomationSharingScheduleRequestActionEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateAutomationSharingScheduleRequestActionEnum] to String,
@@ -267,9 +372,10 @@ class UpdateAutomationSharingScheduleRequestActionEnumTypeTransformer {
 
   const UpdateAutomationSharingScheduleRequestActionEnumTypeTransformer._();
 
-  String encode(UpdateAutomationSharingScheduleRequestActionEnum data) => data.value;
+  String encode(UpdateAutomationSharingScheduleRequestActionEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateAutomationSharingScheduleRequestActionEnum.
+  /// Returns the instance of [UpdateAutomationSharingScheduleRequestActionEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -277,13 +383,16 @@ class UpdateAutomationSharingScheduleRequestActionEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateAutomationSharingScheduleRequestActionEnum decode(dynamic data, {bool allowNull}) {
+  UpdateAutomationSharingScheduleRequestActionEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateAutomationSharingScheduleRequestActionEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'share': return UpdateAutomationSharingScheduleRequestActionEnum.share;
         case r'bump': return UpdateAutomationSharingScheduleRequestActionEnum.bump;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -291,40 +400,47 @@ class UpdateAutomationSharingScheduleRequestActionEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateAutomationSharingScheduleRequestActionEnumTypeTransformer] instance.
-  static UpdateAutomationSharingScheduleRequestActionEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateAutomationSharingScheduleRequestActionEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateAutomationSharingScheduleRequestSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateAutomationSharingScheduleRequestSource_Enum._(this.value);
+enum UpdateAutomationSharingScheduleRequestSource_Enum {
+  party._(r'party'),
+  closet._(r'closet'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateAutomationSharingScheduleRequestSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const party = UpdateAutomationSharingScheduleRequestSource_Enum._(r'party');
-  static const closet = UpdateAutomationSharingScheduleRequestSource_Enum._(r'closet');
+  /// Returns the instance of [UpdateAutomationSharingScheduleRequestSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateAutomationSharingScheduleRequestSource_Enum? fromJson(dynamic value) => UpdateAutomationSharingScheduleRequestSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateAutomationSharingScheduleRequestSource_Enum].
-  static const values = <UpdateAutomationSharingScheduleRequestSource_Enum>[
-    party,
-    closet,
-  ];
-
-  static UpdateAutomationSharingScheduleRequestSource_Enum fromJson(dynamic value) =>
-    UpdateAutomationSharingScheduleRequestSource_EnumTypeTransformer().decode(value);
-
-  static List<UpdateAutomationSharingScheduleRequestSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateAutomationSharingScheduleRequestSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateAutomationSharingScheduleRequestSource_Enum>[];
+  /// Returns a [List] containing instances of [UpdateAutomationSharingScheduleRequestSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateAutomationSharingScheduleRequestSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateAutomationSharingScheduleRequestSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateAutomationSharingScheduleRequestSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateAutomationSharingScheduleRequestSource_Enum] to String,
@@ -334,9 +450,10 @@ class UpdateAutomationSharingScheduleRequestSource_EnumTypeTransformer {
 
   const UpdateAutomationSharingScheduleRequestSource_EnumTypeTransformer._();
 
-  String encode(UpdateAutomationSharingScheduleRequestSource_Enum data) => data.value;
+  String encode(UpdateAutomationSharingScheduleRequestSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateAutomationSharingScheduleRequestSource_Enum.
+  /// Returns the instance of [UpdateAutomationSharingScheduleRequestSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -344,13 +461,16 @@ class UpdateAutomationSharingScheduleRequestSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateAutomationSharingScheduleRequestSource_Enum decode(dynamic data, {bool allowNull}) {
+  UpdateAutomationSharingScheduleRequestSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateAutomationSharingScheduleRequestSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'party': return UpdateAutomationSharingScheduleRequestSource_Enum.party;
         case r'closet': return UpdateAutomationSharingScheduleRequestSource_Enum.closet;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -358,46 +478,50 @@ class UpdateAutomationSharingScheduleRequestSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateAutomationSharingScheduleRequestSource_EnumTypeTransformer] instance.
-  static UpdateAutomationSharingScheduleRequestSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateAutomationSharingScheduleRequestSource_EnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateAutomationSharingScheduleRequestOrderEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateAutomationSharingScheduleRequestOrderEnum._(this.value);
+enum UpdateAutomationSharingScheduleRequestOrderEnum {
+  topDown._(r'top_down'),
+  bottomUp._(r'bottom_up'),
+  random._(r'random'),
+  priceLowHigh._(r'price_low_high'),
+  priceHighLow._(r'price_high_low'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateAutomationSharingScheduleRequestOrderEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const topDown = UpdateAutomationSharingScheduleRequestOrderEnum._(r'top_down');
-  static const bottomUp = UpdateAutomationSharingScheduleRequestOrderEnum._(r'bottom_up');
-  static const random = UpdateAutomationSharingScheduleRequestOrderEnum._(r'random');
-  static const priceLowHigh = UpdateAutomationSharingScheduleRequestOrderEnum._(r'price_low_high');
-  static const priceHighLow = UpdateAutomationSharingScheduleRequestOrderEnum._(r'price_high_low');
+  /// Returns the instance of [UpdateAutomationSharingScheduleRequestOrderEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateAutomationSharingScheduleRequestOrderEnum? fromJson(dynamic value) => UpdateAutomationSharingScheduleRequestOrderEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateAutomationSharingScheduleRequestOrderEnum].
-  static const values = <UpdateAutomationSharingScheduleRequestOrderEnum>[
-    topDown,
-    bottomUp,
-    random,
-    priceLowHigh,
-    priceHighLow,
-  ];
-
-  static UpdateAutomationSharingScheduleRequestOrderEnum fromJson(dynamic value) =>
-    UpdateAutomationSharingScheduleRequestOrderEnumTypeTransformer().decode(value);
-
-  static List<UpdateAutomationSharingScheduleRequestOrderEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateAutomationSharingScheduleRequestOrderEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateAutomationSharingScheduleRequestOrderEnum>[];
+  /// Returns a [List] containing instances of [UpdateAutomationSharingScheduleRequestOrderEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateAutomationSharingScheduleRequestOrderEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateAutomationSharingScheduleRequestOrderEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateAutomationSharingScheduleRequestOrderEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateAutomationSharingScheduleRequestOrderEnum] to String,
@@ -407,9 +531,10 @@ class UpdateAutomationSharingScheduleRequestOrderEnumTypeTransformer {
 
   const UpdateAutomationSharingScheduleRequestOrderEnumTypeTransformer._();
 
-  String encode(UpdateAutomationSharingScheduleRequestOrderEnum data) => data.value;
+  String encode(UpdateAutomationSharingScheduleRequestOrderEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateAutomationSharingScheduleRequestOrderEnum.
+  /// Returns the instance of [UpdateAutomationSharingScheduleRequestOrderEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -417,16 +542,19 @@ class UpdateAutomationSharingScheduleRequestOrderEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateAutomationSharingScheduleRequestOrderEnum decode(dynamic data, {bool allowNull}) {
+  UpdateAutomationSharingScheduleRequestOrderEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateAutomationSharingScheduleRequestOrderEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'top_down': return UpdateAutomationSharingScheduleRequestOrderEnum.topDown;
         case r'bottom_up': return UpdateAutomationSharingScheduleRequestOrderEnum.bottomUp;
         case r'random': return UpdateAutomationSharingScheduleRequestOrderEnum.random;
         case r'price_low_high': return UpdateAutomationSharingScheduleRequestOrderEnum.priceLowHigh;
         case r'price_high_low': return UpdateAutomationSharingScheduleRequestOrderEnum.priceHighLow;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -434,44 +562,49 @@ class UpdateAutomationSharingScheduleRequestOrderEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateAutomationSharingScheduleRequestOrderEnumTypeTransformer] instance.
-  static UpdateAutomationSharingScheduleRequestOrderEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateAutomationSharingScheduleRequestOrderEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateAutomationSharingScheduleRequestPaceEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateAutomationSharingScheduleRequestPaceEnum._(this.value);
+enum UpdateAutomationSharingScheduleRequestPaceEnum {
+  gentle._(r'gentle'),
+  steady._(r'steady'),
+  brisk._(r'brisk'),
+  fast._(r'fast'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateAutomationSharingScheduleRequestPaceEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const gentle = UpdateAutomationSharingScheduleRequestPaceEnum._(r'gentle');
-  static const steady = UpdateAutomationSharingScheduleRequestPaceEnum._(r'steady');
-  static const brisk = UpdateAutomationSharingScheduleRequestPaceEnum._(r'brisk');
-  static const fast = UpdateAutomationSharingScheduleRequestPaceEnum._(r'fast');
+  /// Returns the instance of [UpdateAutomationSharingScheduleRequestPaceEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateAutomationSharingScheduleRequestPaceEnum? fromJson(dynamic value) => UpdateAutomationSharingScheduleRequestPaceEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateAutomationSharingScheduleRequestPaceEnum].
-  static const values = <UpdateAutomationSharingScheduleRequestPaceEnum>[
-    gentle,
-    steady,
-    brisk,
-    fast,
-  ];
-
-  static UpdateAutomationSharingScheduleRequestPaceEnum fromJson(dynamic value) =>
-    UpdateAutomationSharingScheduleRequestPaceEnumTypeTransformer().decode(value);
-
-  static List<UpdateAutomationSharingScheduleRequestPaceEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateAutomationSharingScheduleRequestPaceEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateAutomationSharingScheduleRequestPaceEnum>[];
+  /// Returns a [List] containing instances of [UpdateAutomationSharingScheduleRequestPaceEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateAutomationSharingScheduleRequestPaceEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateAutomationSharingScheduleRequestPaceEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateAutomationSharingScheduleRequestPaceEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateAutomationSharingScheduleRequestPaceEnum] to String,
@@ -481,9 +614,10 @@ class UpdateAutomationSharingScheduleRequestPaceEnumTypeTransformer {
 
   const UpdateAutomationSharingScheduleRequestPaceEnumTypeTransformer._();
 
-  String encode(UpdateAutomationSharingScheduleRequestPaceEnum data) => data.value;
+  String encode(UpdateAutomationSharingScheduleRequestPaceEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateAutomationSharingScheduleRequestPaceEnum.
+  /// Returns the instance of [UpdateAutomationSharingScheduleRequestPaceEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -491,15 +625,18 @@ class UpdateAutomationSharingScheduleRequestPaceEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateAutomationSharingScheduleRequestPaceEnum decode(dynamic data, {bool allowNull}) {
+  UpdateAutomationSharingScheduleRequestPaceEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateAutomationSharingScheduleRequestPaceEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'gentle': return UpdateAutomationSharingScheduleRequestPaceEnum.gentle;
         case r'steady': return UpdateAutomationSharingScheduleRequestPaceEnum.steady;
         case r'brisk': return UpdateAutomationSharingScheduleRequestPaceEnum.brisk;
         case r'fast': return UpdateAutomationSharingScheduleRequestPaceEnum.fast;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -507,8 +644,8 @@ class UpdateAutomationSharingScheduleRequestPaceEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateAutomationSharingScheduleRequestPaceEnumTypeTransformer] instance.
-  static UpdateAutomationSharingScheduleRequestPaceEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateAutomationSharingScheduleRequestPaceEnumTypeTransformer? _instance;
 }
 
 

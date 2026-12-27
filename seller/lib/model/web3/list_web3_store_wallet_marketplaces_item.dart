@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class ListWeb3StoreWalletMarketplacesItem {
   /// Returns a new [ListWeb3StoreWalletMarketplacesItem] instance.
   ListWeb3StoreWalletMarketplacesItem({
-    @required this.marketplace,
-    @required this.family,
-    @required this.keyMode,
-    @required this.hasKey,
+    required this.marketplace,
+    required this.family,
+    required this.keyMode,
+    required this.hasKey,
     this.yourKey,
-    @required this.enabledWallets,
-    @required this.familyWallets,
-    @required this.live,
-    @required this.reason,
+    required this.enabledWallets,
+    required this.familyWallets,
+    required this.live,
+    required this.reason,
   });
 
   ListWeb3StoreWalletMarketplacesItemMarketplaceEnum marketplace;
@@ -33,7 +33,7 @@ class ListWeb3StoreWalletMarketplacesItem {
   /// A key the call can use (Crossly's, or the seller's own).
   bool hasKey;
 
-  ListWeb3StoreWalletMarketplacesItemYourKey yourKey;
+  ListWeb3StoreWalletMarketplacesItemYourKey? yourKey;
 
   /// Verified store wallets of this network switched on for it.
   num enabledWallets;
@@ -47,139 +47,186 @@ class ListWeb3StoreWalletMarketplacesItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWeb3StoreWalletMarketplacesItem &&
-     other.marketplace == marketplace &&
-     other.family == family &&
-     other.keyMode == keyMode &&
-     other.hasKey == hasKey &&
-     other.yourKey == yourKey &&
-     other.enabledWallets == enabledWallets &&
-     other.familyWallets == familyWallets &&
-     other.live == live &&
-     other.reason == reason;
+    other.marketplace == marketplace &&
+    other.family == family &&
+    other.keyMode == keyMode &&
+    other.hasKey == hasKey &&
+    other.yourKey == yourKey &&
+    other.enabledWallets == enabledWallets &&
+    other.familyWallets == familyWallets &&
+    other.live == live &&
+    other.reason == reason;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (marketplace == null ? 0 : marketplace.hashCode) +
-    (family == null ? 0 : family.hashCode) +
-    (keyMode == null ? 0 : keyMode.hashCode) +
-    (hasKey == null ? 0 : hasKey.hashCode) +
-    (yourKey == null ? 0 : yourKey.hashCode) +
-    (enabledWallets == null ? 0 : enabledWallets.hashCode) +
-    (familyWallets == null ? 0 : familyWallets.hashCode) +
-    (live == null ? 0 : live.hashCode) +
-    (reason == null ? 0 : reason.hashCode);
+    // ignore: unnecessary_parenthesis
+    (marketplace.hashCode) +
+    (family.hashCode) +
+    (keyMode.hashCode) +
+    (hasKey.hashCode) +
+    (yourKey == null ? 0 : yourKey!.hashCode) +
+    (enabledWallets.hashCode) +
+    (familyWallets.hashCode) +
+    (live.hashCode) +
+    (reason.hashCode);
 
   @override
   String toString() => 'ListWeb3StoreWalletMarketplacesItem[marketplace=$marketplace, family=$family, keyMode=$keyMode, hasKey=$hasKey, yourKey=$yourKey, enabledWallets=$enabledWallets, familyWallets=$familyWallets, live=$live, reason=$reason]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'marketplace'] = marketplace;
-      json[r'family'] = family;
-      json[r'keyMode'] = keyMode;
-      json[r'hasKey'] = hasKey;
-    if (yourKey != null) {
-      json[r'yourKey'] = yourKey;
+      json[r'marketplace'] = this.marketplace;
+      json[r'family'] = this.family;
+      json[r'keyMode'] = this.keyMode;
+      json[r'hasKey'] = this.hasKey;
+    if (this.yourKey != null) {
+      json[r'yourKey'] = this.yourKey;
+    } else {
+      json[r'yourKey'] = null;
     }
-      json[r'enabledWallets'] = enabledWallets;
-      json[r'familyWallets'] = familyWallets;
-      json[r'live'] = live;
-      json[r'reason'] = reason;
+      json[r'enabledWallets'] = this.enabledWallets;
+      json[r'familyWallets'] = this.familyWallets;
+      json[r'live'] = this.live;
+      json[r'reason'] = this.reason;
     return json;
   }
 
   /// Returns a new [ListWeb3StoreWalletMarketplacesItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWeb3StoreWalletMarketplacesItem fromJson(dynamic value) {
+  static ListWeb3StoreWalletMarketplacesItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'marketplace'), 'Required key "ListWeb3StoreWalletMarketplacesItem[marketplace]" is missing from JSON.');
+        assert(json[r'marketplace'] != null, 'Required key "ListWeb3StoreWalletMarketplacesItem[marketplace]" has a null value in JSON.');
+        assert(json.containsKey(r'family'), 'Required key "ListWeb3StoreWalletMarketplacesItem[family]" is missing from JSON.');
+        assert(json[r'family'] != null, 'Required key "ListWeb3StoreWalletMarketplacesItem[family]" has a null value in JSON.');
+        assert(json.containsKey(r'keyMode'), 'Required key "ListWeb3StoreWalletMarketplacesItem[keyMode]" is missing from JSON.');
+        assert(json[r'keyMode'] != null, 'Required key "ListWeb3StoreWalletMarketplacesItem[keyMode]" has a null value in JSON.');
+        assert(json.containsKey(r'hasKey'), 'Required key "ListWeb3StoreWalletMarketplacesItem[hasKey]" is missing from JSON.');
+        assert(json[r'hasKey'] != null, 'Required key "ListWeb3StoreWalletMarketplacesItem[hasKey]" has a null value in JSON.');
+        assert(json.containsKey(r'enabledWallets'), 'Required key "ListWeb3StoreWalletMarketplacesItem[enabledWallets]" is missing from JSON.');
+        assert(json[r'enabledWallets'] != null, 'Required key "ListWeb3StoreWalletMarketplacesItem[enabledWallets]" has a null value in JSON.');
+        assert(json.containsKey(r'familyWallets'), 'Required key "ListWeb3StoreWalletMarketplacesItem[familyWallets]" is missing from JSON.');
+        assert(json[r'familyWallets'] != null, 'Required key "ListWeb3StoreWalletMarketplacesItem[familyWallets]" has a null value in JSON.');
+        assert(json.containsKey(r'live'), 'Required key "ListWeb3StoreWalletMarketplacesItem[live]" is missing from JSON.');
+        assert(json[r'live'] != null, 'Required key "ListWeb3StoreWalletMarketplacesItem[live]" has a null value in JSON.');
+        assert(json.containsKey(r'reason'), 'Required key "ListWeb3StoreWalletMarketplacesItem[reason]" is missing from JSON.');
+        assert(json[r'reason'] != null, 'Required key "ListWeb3StoreWalletMarketplacesItem[reason]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWeb3StoreWalletMarketplacesItem(
-        marketplace: ListWeb3StoreWalletMarketplacesItemMarketplaceEnum.fromJson(json[r'marketplace']),
-        family: ListWeb3StoreWalletMarketplacesItemFamilyEnum.fromJson(json[r'family']),
-        keyMode: ListWeb3StoreWalletMarketplacesItemKeyModeEnum.fromJson(json[r'keyMode']),
-        hasKey: mapValueOfType<bool>(json, r'hasKey'),
+        marketplace: ListWeb3StoreWalletMarketplacesItemMarketplaceEnum.fromJson(json[r'marketplace'])!,
+        family: ListWeb3StoreWalletMarketplacesItemFamilyEnum.fromJson(json[r'family'])!,
+        keyMode: ListWeb3StoreWalletMarketplacesItemKeyModeEnum.fromJson(json[r'keyMode'])!,
+        hasKey: mapValueOfType<bool>(json, r'hasKey')!,
         yourKey: ListWeb3StoreWalletMarketplacesItemYourKey.fromJson(json[r'yourKey']),
-        enabledWallets: json[r'enabledWallets'] == null
-          ? null
-          : num.parse(json[r'enabledWallets'].toString()),
-        familyWallets: json[r'familyWallets'] == null
-          ? null
-          : num.parse(json[r'familyWallets'].toString()),
-        live: mapValueOfType<bool>(json, r'live'),
-        reason: ListWeb3StoreWalletMarketplacesItemReasonEnum.fromJson(json[r'reason']),
+        enabledWallets: num.parse('${json[r'enabledWallets']}'),
+        familyWallets: num.parse('${json[r'familyWallets']}'),
+        live: mapValueOfType<bool>(json, r'live')!,
+        reason: ListWeb3StoreWalletMarketplacesItemReasonEnum.fromJson(json[r'reason'])!,
       );
     }
     return null;
   }
 
-  static List<ListWeb3StoreWalletMarketplacesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWeb3StoreWalletMarketplacesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWeb3StoreWalletMarketplacesItem>[];
+  static List<ListWeb3StoreWalletMarketplacesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWeb3StoreWalletMarketplacesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWeb3StoreWalletMarketplacesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWeb3StoreWalletMarketplacesItem> mapFromJson(dynamic json) {
     final map = <String, ListWeb3StoreWalletMarketplacesItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWeb3StoreWalletMarketplacesItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWeb3StoreWalletMarketplacesItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWeb3StoreWalletMarketplacesItem-objects as value to a dart map
-  static Map<String, List<ListWeb3StoreWalletMarketplacesItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWeb3StoreWalletMarketplacesItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWeb3StoreWalletMarketplacesItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWeb3StoreWalletMarketplacesItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWeb3StoreWalletMarketplacesItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'marketplace',
+    'family',
+    'keyMode',
+    'hasKey',
+    'enabledWallets',
+    'familyWallets',
+    'live',
+    'reason',
+  };
 }
 
 
-class ListWeb3StoreWalletMarketplacesItemMarketplaceEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWeb3StoreWalletMarketplacesItemMarketplaceEnum._(this.value);
+enum ListWeb3StoreWalletMarketplacesItemMarketplaceEnum {
+  rarible._(r'rarible'),
+  magicEden._(r'magic_eden'),
+  tensor._(r'tensor'),
+  opensea._(r'opensea'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWeb3StoreWalletMarketplacesItemMarketplaceEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const rarible = ListWeb3StoreWalletMarketplacesItemMarketplaceEnum._(r'rarible');
-  static const magicEden = ListWeb3StoreWalletMarketplacesItemMarketplaceEnum._(r'magic_eden');
-  static const tensor = ListWeb3StoreWalletMarketplacesItemMarketplaceEnum._(r'tensor');
-  static const opensea = ListWeb3StoreWalletMarketplacesItemMarketplaceEnum._(r'opensea');
+  /// Returns the instance of [ListWeb3StoreWalletMarketplacesItemMarketplaceEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWeb3StoreWalletMarketplacesItemMarketplaceEnum? fromJson(dynamic value) => ListWeb3StoreWalletMarketplacesItemMarketplaceEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWeb3StoreWalletMarketplacesItemMarketplaceEnum].
-  static const values = <ListWeb3StoreWalletMarketplacesItemMarketplaceEnum>[
-    rarible,
-    magicEden,
-    tensor,
-    opensea,
-  ];
-
-  static ListWeb3StoreWalletMarketplacesItemMarketplaceEnum fromJson(dynamic value) =>
-    ListWeb3StoreWalletMarketplacesItemMarketplaceEnumTypeTransformer().decode(value);
-
-  static List<ListWeb3StoreWalletMarketplacesItemMarketplaceEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWeb3StoreWalletMarketplacesItemMarketplaceEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWeb3StoreWalletMarketplacesItemMarketplaceEnum>[];
+  /// Returns a [List] containing instances of [ListWeb3StoreWalletMarketplacesItemMarketplaceEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWeb3StoreWalletMarketplacesItemMarketplaceEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWeb3StoreWalletMarketplacesItemMarketplaceEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWeb3StoreWalletMarketplacesItemMarketplaceEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWeb3StoreWalletMarketplacesItemMarketplaceEnum] to String,
@@ -189,9 +236,10 @@ class ListWeb3StoreWalletMarketplacesItemMarketplaceEnumTypeTransformer {
 
   const ListWeb3StoreWalletMarketplacesItemMarketplaceEnumTypeTransformer._();
 
-  String encode(ListWeb3StoreWalletMarketplacesItemMarketplaceEnum data) => data.value;
+  String encode(ListWeb3StoreWalletMarketplacesItemMarketplaceEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWeb3StoreWalletMarketplacesItemMarketplaceEnum.
+  /// Returns the instance of [ListWeb3StoreWalletMarketplacesItemMarketplaceEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -199,15 +247,18 @@ class ListWeb3StoreWalletMarketplacesItemMarketplaceEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWeb3StoreWalletMarketplacesItemMarketplaceEnum decode(dynamic data, {bool allowNull}) {
+  ListWeb3StoreWalletMarketplacesItemMarketplaceEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWeb3StoreWalletMarketplacesItemMarketplaceEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'rarible': return ListWeb3StoreWalletMarketplacesItemMarketplaceEnum.rarible;
         case r'magic_eden': return ListWeb3StoreWalletMarketplacesItemMarketplaceEnum.magicEden;
         case r'tensor': return ListWeb3StoreWalletMarketplacesItemMarketplaceEnum.tensor;
         case r'opensea': return ListWeb3StoreWalletMarketplacesItemMarketplaceEnum.opensea;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -215,40 +266,47 @@ class ListWeb3StoreWalletMarketplacesItemMarketplaceEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWeb3StoreWalletMarketplacesItemMarketplaceEnumTypeTransformer] instance.
-  static ListWeb3StoreWalletMarketplacesItemMarketplaceEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWeb3StoreWalletMarketplacesItemMarketplaceEnumTypeTransformer? _instance;
 }
 
 
 
-class ListWeb3StoreWalletMarketplacesItemFamilyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWeb3StoreWalletMarketplacesItemFamilyEnum._(this.value);
+enum ListWeb3StoreWalletMarketplacesItemFamilyEnum {
+  solana._(r'solana'),
+  evm._(r'evm'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWeb3StoreWalletMarketplacesItemFamilyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const solana = ListWeb3StoreWalletMarketplacesItemFamilyEnum._(r'solana');
-  static const evm = ListWeb3StoreWalletMarketplacesItemFamilyEnum._(r'evm');
+  /// Returns the instance of [ListWeb3StoreWalletMarketplacesItemFamilyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWeb3StoreWalletMarketplacesItemFamilyEnum? fromJson(dynamic value) => ListWeb3StoreWalletMarketplacesItemFamilyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWeb3StoreWalletMarketplacesItemFamilyEnum].
-  static const values = <ListWeb3StoreWalletMarketplacesItemFamilyEnum>[
-    solana,
-    evm,
-  ];
-
-  static ListWeb3StoreWalletMarketplacesItemFamilyEnum fromJson(dynamic value) =>
-    ListWeb3StoreWalletMarketplacesItemFamilyEnumTypeTransformer().decode(value);
-
-  static List<ListWeb3StoreWalletMarketplacesItemFamilyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWeb3StoreWalletMarketplacesItemFamilyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWeb3StoreWalletMarketplacesItemFamilyEnum>[];
+  /// Returns a [List] containing instances of [ListWeb3StoreWalletMarketplacesItemFamilyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWeb3StoreWalletMarketplacesItemFamilyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWeb3StoreWalletMarketplacesItemFamilyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWeb3StoreWalletMarketplacesItemFamilyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWeb3StoreWalletMarketplacesItemFamilyEnum] to String,
@@ -258,9 +316,10 @@ class ListWeb3StoreWalletMarketplacesItemFamilyEnumTypeTransformer {
 
   const ListWeb3StoreWalletMarketplacesItemFamilyEnumTypeTransformer._();
 
-  String encode(ListWeb3StoreWalletMarketplacesItemFamilyEnum data) => data.value;
+  String encode(ListWeb3StoreWalletMarketplacesItemFamilyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWeb3StoreWalletMarketplacesItemFamilyEnum.
+  /// Returns the instance of [ListWeb3StoreWalletMarketplacesItemFamilyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -268,13 +327,16 @@ class ListWeb3StoreWalletMarketplacesItemFamilyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWeb3StoreWalletMarketplacesItemFamilyEnum decode(dynamic data, {bool allowNull}) {
+  ListWeb3StoreWalletMarketplacesItemFamilyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWeb3StoreWalletMarketplacesItemFamilyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'solana': return ListWeb3StoreWalletMarketplacesItemFamilyEnum.solana;
         case r'evm': return ListWeb3StoreWalletMarketplacesItemFamilyEnum.evm;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -282,40 +344,47 @@ class ListWeb3StoreWalletMarketplacesItemFamilyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWeb3StoreWalletMarketplacesItemFamilyEnumTypeTransformer] instance.
-  static ListWeb3StoreWalletMarketplacesItemFamilyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWeb3StoreWalletMarketplacesItemFamilyEnumTypeTransformer? _instance;
 }
 
 
 
-class ListWeb3StoreWalletMarketplacesItemKeyModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWeb3StoreWalletMarketplacesItemKeyModeEnum._(this.value);
+enum ListWeb3StoreWalletMarketplacesItemKeyModeEnum {
+  crossly._(r'crossly'),
+  ownKey._(r'own_key'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWeb3StoreWalletMarketplacesItemKeyModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const crossly = ListWeb3StoreWalletMarketplacesItemKeyModeEnum._(r'crossly');
-  static const ownKey = ListWeb3StoreWalletMarketplacesItemKeyModeEnum._(r'own_key');
+  /// Returns the instance of [ListWeb3StoreWalletMarketplacesItemKeyModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWeb3StoreWalletMarketplacesItemKeyModeEnum? fromJson(dynamic value) => ListWeb3StoreWalletMarketplacesItemKeyModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWeb3StoreWalletMarketplacesItemKeyModeEnum].
-  static const values = <ListWeb3StoreWalletMarketplacesItemKeyModeEnum>[
-    crossly,
-    ownKey,
-  ];
-
-  static ListWeb3StoreWalletMarketplacesItemKeyModeEnum fromJson(dynamic value) =>
-    ListWeb3StoreWalletMarketplacesItemKeyModeEnumTypeTransformer().decode(value);
-
-  static List<ListWeb3StoreWalletMarketplacesItemKeyModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWeb3StoreWalletMarketplacesItemKeyModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWeb3StoreWalletMarketplacesItemKeyModeEnum>[];
+  /// Returns a [List] containing instances of [ListWeb3StoreWalletMarketplacesItemKeyModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWeb3StoreWalletMarketplacesItemKeyModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWeb3StoreWalletMarketplacesItemKeyModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWeb3StoreWalletMarketplacesItemKeyModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWeb3StoreWalletMarketplacesItemKeyModeEnum] to String,
@@ -325,9 +394,10 @@ class ListWeb3StoreWalletMarketplacesItemKeyModeEnumTypeTransformer {
 
   const ListWeb3StoreWalletMarketplacesItemKeyModeEnumTypeTransformer._();
 
-  String encode(ListWeb3StoreWalletMarketplacesItemKeyModeEnum data) => data.value;
+  String encode(ListWeb3StoreWalletMarketplacesItemKeyModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWeb3StoreWalletMarketplacesItemKeyModeEnum.
+  /// Returns the instance of [ListWeb3StoreWalletMarketplacesItemKeyModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -335,13 +405,16 @@ class ListWeb3StoreWalletMarketplacesItemKeyModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWeb3StoreWalletMarketplacesItemKeyModeEnum decode(dynamic data, {bool allowNull}) {
+  ListWeb3StoreWalletMarketplacesItemKeyModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWeb3StoreWalletMarketplacesItemKeyModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'crossly': return ListWeb3StoreWalletMarketplacesItemKeyModeEnum.crossly;
         case r'own_key': return ListWeb3StoreWalletMarketplacesItemKeyModeEnum.ownKey;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -349,44 +422,49 @@ class ListWeb3StoreWalletMarketplacesItemKeyModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWeb3StoreWalletMarketplacesItemKeyModeEnumTypeTransformer] instance.
-  static ListWeb3StoreWalletMarketplacesItemKeyModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWeb3StoreWalletMarketplacesItemKeyModeEnumTypeTransformer? _instance;
 }
 
 
 
-class ListWeb3StoreWalletMarketplacesItemReasonEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWeb3StoreWalletMarketplacesItemReasonEnum._(this.value);
+enum ListWeb3StoreWalletMarketplacesItemReasonEnum {
+  live._(r'live'),
+  needsKey._(r'needs_key'),
+  noStoreWallet._(r'no_store_wallet'),
+  walletNotEnabled._(r'wallet_not_enabled'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWeb3StoreWalletMarketplacesItemReasonEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const live = ListWeb3StoreWalletMarketplacesItemReasonEnum._(r'live');
-  static const needsKey = ListWeb3StoreWalletMarketplacesItemReasonEnum._(r'needs_key');
-  static const noStoreWallet = ListWeb3StoreWalletMarketplacesItemReasonEnum._(r'no_store_wallet');
-  static const walletNotEnabled = ListWeb3StoreWalletMarketplacesItemReasonEnum._(r'wallet_not_enabled');
+  /// Returns the instance of [ListWeb3StoreWalletMarketplacesItemReasonEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWeb3StoreWalletMarketplacesItemReasonEnum? fromJson(dynamic value) => ListWeb3StoreWalletMarketplacesItemReasonEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWeb3StoreWalletMarketplacesItemReasonEnum].
-  static const values = <ListWeb3StoreWalletMarketplacesItemReasonEnum>[
-    live,
-    needsKey,
-    noStoreWallet,
-    walletNotEnabled,
-  ];
-
-  static ListWeb3StoreWalletMarketplacesItemReasonEnum fromJson(dynamic value) =>
-    ListWeb3StoreWalletMarketplacesItemReasonEnumTypeTransformer().decode(value);
-
-  static List<ListWeb3StoreWalletMarketplacesItemReasonEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWeb3StoreWalletMarketplacesItemReasonEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWeb3StoreWalletMarketplacesItemReasonEnum>[];
+  /// Returns a [List] containing instances of [ListWeb3StoreWalletMarketplacesItemReasonEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWeb3StoreWalletMarketplacesItemReasonEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWeb3StoreWalletMarketplacesItemReasonEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWeb3StoreWalletMarketplacesItemReasonEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWeb3StoreWalletMarketplacesItemReasonEnum] to String,
@@ -396,9 +474,10 @@ class ListWeb3StoreWalletMarketplacesItemReasonEnumTypeTransformer {
 
   const ListWeb3StoreWalletMarketplacesItemReasonEnumTypeTransformer._();
 
-  String encode(ListWeb3StoreWalletMarketplacesItemReasonEnum data) => data.value;
+  String encode(ListWeb3StoreWalletMarketplacesItemReasonEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWeb3StoreWalletMarketplacesItemReasonEnum.
+  /// Returns the instance of [ListWeb3StoreWalletMarketplacesItemReasonEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -406,15 +485,18 @@ class ListWeb3StoreWalletMarketplacesItemReasonEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWeb3StoreWalletMarketplacesItemReasonEnum decode(dynamic data, {bool allowNull}) {
+  ListWeb3StoreWalletMarketplacesItemReasonEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWeb3StoreWalletMarketplacesItemReasonEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'live': return ListWeb3StoreWalletMarketplacesItemReasonEnum.live;
         case r'needs_key': return ListWeb3StoreWalletMarketplacesItemReasonEnum.needsKey;
         case r'no_store_wallet': return ListWeb3StoreWalletMarketplacesItemReasonEnum.noStoreWallet;
         case r'wallet_not_enabled': return ListWeb3StoreWalletMarketplacesItemReasonEnum.walletNotEnabled;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -422,8 +504,8 @@ class ListWeb3StoreWalletMarketplacesItemReasonEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWeb3StoreWalletMarketplacesItemReasonEnumTypeTransformer] instance.
-  static ListWeb3StoreWalletMarketplacesItemReasonEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWeb3StoreWalletMarketplacesItemReasonEnumTypeTransformer? _instance;
 }
 
 

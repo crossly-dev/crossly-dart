@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class SalesApi {
-  SalesApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  SalesApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class SalesApi {
   /// Parameters:
   ///
   /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest (required):
-  Future<Response> createSaleBulkDeleteWithHttpInfo(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest,) async {
-    // Verify required params are set.
-    if (createSaleBulkDeleteRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSaleBulkDeleteRequest');
-    }
-
+  Future<Response> createSaleBulkDeleteWithHttpInfo(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sales/bulk-delete';
 
     // ignore: prefer_final_locals
-    Object postBody = createSaleBulkDeleteRequest;
+    Object? postBody = createSaleBulkDeleteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class SalesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,22 +54,24 @@ class SalesApi {
   /// Parameters:
   ///
   /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest (required):
-  Future<CreateSaleBulkDeleteResponse> createSaleBulkDelete(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest,) async {
-    final response = await createSaleBulkDeleteWithHttpInfo(createSaleBulkDeleteRequest,);
+  Future<CreateSaleBulkDeleteResponse?> createSaleBulkDelete(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createSaleBulkDeleteWithHttpInfo(createSaleBulkDeleteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSaleBulkDeleteResponse',) as CreateSaleBulkDeleteResponse;
     
     }
-    return Future<CreateSaleBulkDeleteResponse>.value();
+    return null;
   }
 
   /// List sales (each unique sale event).
+  ///
+  /// Each sale carries `clientReferenceId`: YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings (null when you gave none; another app’s id is never shown). Filter with ?clientReferenceId=.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
@@ -84,27 +80,30 @@ class SalesApi {
   /// * [int] page:
   ///
   /// * [int] limit:
-  Future<Response> listSalesWithHttpInfo({ int page, int limit, }) async {
-    // Verify required params are set.
-
+  ///
+  /// * [String] clientReferenceId:
+  ///   Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings).
+  Future<Response> listSalesWithHttpInfo({ int? page, int? limit, String? clientReferenceId, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sales';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
+    }
+    if (clientReferenceId != null) {
+      queryParams.addAll(_queryParams('', 'clientReferenceId', clientReferenceId));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -115,30 +114,35 @@ class SalesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List sales (each unique sale event).
+  ///
+  /// Each sale carries `clientReferenceId`: YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings (null when you gave none; another app’s id is never shown). Filter with ?clientReferenceId=.
   ///
   /// Parameters:
   ///
   /// * [int] page:
   ///
   /// * [int] limit:
-  Future<ListSalesResponse> listSales({ int page, int limit, }) async {
-    final response = await listSalesWithHttpInfo( page: page, limit: limit, );
+  ///
+  /// * [String] clientReferenceId:
+  ///   Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings).
+  Future<ListSalesResponse?> listSales({ int? page, int? limit, String? clientReferenceId, Future<void>? abortTrigger, }) async {
+    final response = await listSalesWithHttpInfo(page: page, limit: limit, clientReferenceId: clientReferenceId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSalesResponse',) as ListSalesResponse;
     
     }
-    return Future<ListSalesResponse>.value();
+    return null;
   }
 }

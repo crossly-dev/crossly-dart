@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetWorkflowCatalogResponseDataConditionOperators {
   /// Returns a new [GetWorkflowCatalogResponseDataConditionOperators] instance.
   GetWorkflowCatalogResponseDataConditionOperators({
-    @required this.op,
-    @required this.label,
+    required this.op,
+    required this.label,
     this.appliesTo = const [],
   });
 
@@ -27,149 +27,163 @@ class GetWorkflowCatalogResponseDataConditionOperators {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorkflowCatalogResponseDataConditionOperators &&
-     other.op == op &&
-     other.label == label &&
-     other.appliesTo == appliesTo;
+    other.op == op &&
+    other.label == label &&
+    _deepEquality.equals(other.appliesTo, appliesTo);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (op == null ? 0 : op.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (appliesTo == null ? 0 : appliesTo.hashCode);
+    // ignore: unnecessary_parenthesis
+    (op.hashCode) +
+    (label.hashCode) +
+    (appliesTo.hashCode);
 
   @override
   String toString() => 'GetWorkflowCatalogResponseDataConditionOperators[op=$op, label=$label, appliesTo=$appliesTo]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'op'] = op;
-      json[r'label'] = label;
-      json[r'appliesTo'] = appliesTo;
+      json[r'op'] = this.op;
+      json[r'label'] = this.label;
+      json[r'appliesTo'] = this.appliesTo;
     return json;
   }
 
   /// Returns a new [GetWorkflowCatalogResponseDataConditionOperators] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorkflowCatalogResponseDataConditionOperators fromJson(dynamic value) {
+  static GetWorkflowCatalogResponseDataConditionOperators? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'op'), 'Required key "GetWorkflowCatalogResponseDataConditionOperators[op]" is missing from JSON.');
+        assert(json[r'op'] != null, 'Required key "GetWorkflowCatalogResponseDataConditionOperators[op]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "GetWorkflowCatalogResponseDataConditionOperators[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "GetWorkflowCatalogResponseDataConditionOperators[label]" has a null value in JSON.');
+        assert(json.containsKey(r'appliesTo'), 'Required key "GetWorkflowCatalogResponseDataConditionOperators[appliesTo]" is missing from JSON.');
+        assert(json[r'appliesTo'] != null, 'Required key "GetWorkflowCatalogResponseDataConditionOperators[appliesTo]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorkflowCatalogResponseDataConditionOperators(
-        op: GetWorkflowCatalogResponseDataConditionOperatorsOpEnum.fromJson(json[r'op']),
-        label: mapValueOfType<String>(json, r'label'),
+        op: GetWorkflowCatalogResponseDataConditionOperatorsOpEnum.fromJson(json[r'op'])!,
+        label: mapValueOfType<String>(json, r'label')!,
         appliesTo: GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem.listFromJson(json[r'appliesTo']),
       );
     }
     return null;
   }
 
-  static List<GetWorkflowCatalogResponseDataConditionOperators> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorkflowCatalogResponseDataConditionOperators.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorkflowCatalogResponseDataConditionOperators>[];
+  static List<GetWorkflowCatalogResponseDataConditionOperators> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorkflowCatalogResponseDataConditionOperators>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorkflowCatalogResponseDataConditionOperators.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorkflowCatalogResponseDataConditionOperators> mapFromJson(dynamic json) {
     final map = <String, GetWorkflowCatalogResponseDataConditionOperators>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorkflowCatalogResponseDataConditionOperators.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorkflowCatalogResponseDataConditionOperators.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorkflowCatalogResponseDataConditionOperators-objects as value to a dart map
-  static Map<String, List<GetWorkflowCatalogResponseDataConditionOperators>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorkflowCatalogResponseDataConditionOperators>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorkflowCatalogResponseDataConditionOperators>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorkflowCatalogResponseDataConditionOperators.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorkflowCatalogResponseDataConditionOperators.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'op',
+    'label',
+    'appliesTo',
+  };
 }
 
 
-class GetWorkflowCatalogResponseDataConditionOperatorsOpEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(this.value);
+enum GetWorkflowCatalogResponseDataConditionOperatorsOpEnum {
+  in_._(r'in'),
+  matches._(r'matches'),
+  before._(r'before'),
+  eq._(r'eq'),
+  neq._(r'neq'),
+  gt._(r'gt'),
+  gte._(r'gte'),
+  lt._(r'lt'),
+  lte._(r'lte'),
+  exists._(r'exists'),
+  between._(r'between'),
+  contains._(r'contains'),
+  notContains._(r'not_contains'),
+  startsWith._(r'starts_with'),
+  endsWith._(r'ends_with'),
+  notIn._(r'not_in'),
+  notExists._(r'not_exists'),
+  isEmpty._(r'is_empty'),
+  notEmpty._(r'not_empty'),
+  isTrue._(r'is_true'),
+  isFalse._(r'is_false'),
+  after._(r'after'),
+  withinLast._(r'within_last'),
+  olderThan._(r'older_than'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const in_ = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'in');
-  static const matches = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'matches');
-  static const before = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'before');
-  static const eq = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'eq');
-  static const neq = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'neq');
-  static const gt = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'gt');
-  static const gte = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'gte');
-  static const lt = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'lt');
-  static const lte = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'lte');
-  static const exists = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'exists');
-  static const between = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'between');
-  static const contains = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'contains');
-  static const notContains = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'not_contains');
-  static const startsWith = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'starts_with');
-  static const endsWith = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'ends_with');
-  static const notIn = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'not_in');
-  static const notExists = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'not_exists');
-  static const isEmpty = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'is_empty');
-  static const notEmpty = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'not_empty');
-  static const isTrue = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'is_true');
-  static const isFalse = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'is_false');
-  static const after = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'after');
-  static const withinLast = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'within_last');
-  static const olderThan = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum._(r'older_than');
+  /// Returns the instance of [GetWorkflowCatalogResponseDataConditionOperatorsOpEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorkflowCatalogResponseDataConditionOperatorsOpEnum? fromJson(dynamic value) => GetWorkflowCatalogResponseDataConditionOperatorsOpEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorkflowCatalogResponseDataConditionOperatorsOpEnum].
-  static const values = <GetWorkflowCatalogResponseDataConditionOperatorsOpEnum>[
-    in_,
-    matches,
-    before,
-    eq,
-    neq,
-    gt,
-    gte,
-    lt,
-    lte,
-    exists,
-    between,
-    contains,
-    notContains,
-    startsWith,
-    endsWith,
-    notIn,
-    notExists,
-    isEmpty,
-    notEmpty,
-    isTrue,
-    isFalse,
-    after,
-    withinLast,
-    olderThan,
-  ];
-
-  static GetWorkflowCatalogResponseDataConditionOperatorsOpEnum fromJson(dynamic value) =>
-    GetWorkflowCatalogResponseDataConditionOperatorsOpEnumTypeTransformer().decode(value);
-
-  static List<GetWorkflowCatalogResponseDataConditionOperatorsOpEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorkflowCatalogResponseDataConditionOperatorsOpEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorkflowCatalogResponseDataConditionOperatorsOpEnum>[];
+  /// Returns a [List] containing instances of [GetWorkflowCatalogResponseDataConditionOperatorsOpEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorkflowCatalogResponseDataConditionOperatorsOpEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorkflowCatalogResponseDataConditionOperatorsOpEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorkflowCatalogResponseDataConditionOperatorsOpEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorkflowCatalogResponseDataConditionOperatorsOpEnum] to String,
@@ -179,9 +193,10 @@ class GetWorkflowCatalogResponseDataConditionOperatorsOpEnumTypeTransformer {
 
   const GetWorkflowCatalogResponseDataConditionOperatorsOpEnumTypeTransformer._();
 
-  String encode(GetWorkflowCatalogResponseDataConditionOperatorsOpEnum data) => data.value;
+  String encode(GetWorkflowCatalogResponseDataConditionOperatorsOpEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorkflowCatalogResponseDataConditionOperatorsOpEnum.
+  /// Returns the instance of [GetWorkflowCatalogResponseDataConditionOperatorsOpEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -189,9 +204,12 @@ class GetWorkflowCatalogResponseDataConditionOperatorsOpEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorkflowCatalogResponseDataConditionOperatorsOpEnum decode(dynamic data, {bool allowNull}) {
+  GetWorkflowCatalogResponseDataConditionOperatorsOpEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorkflowCatalogResponseDataConditionOperatorsOpEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'in': return GetWorkflowCatalogResponseDataConditionOperatorsOpEnum.in_;
         case r'matches': return GetWorkflowCatalogResponseDataConditionOperatorsOpEnum.matches;
         case r'before': return GetWorkflowCatalogResponseDataConditionOperatorsOpEnum.before;
@@ -217,7 +235,7 @@ class GetWorkflowCatalogResponseDataConditionOperatorsOpEnumTypeTransformer {
         case r'within_last': return GetWorkflowCatalogResponseDataConditionOperatorsOpEnum.withinLast;
         case r'older_than': return GetWorkflowCatalogResponseDataConditionOperatorsOpEnum.olderThan;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -225,8 +243,8 @@ class GetWorkflowCatalogResponseDataConditionOperatorsOpEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorkflowCatalogResponseDataConditionOperatorsOpEnumTypeTransformer] instance.
-  static GetWorkflowCatalogResponseDataConditionOperatorsOpEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorkflowCatalogResponseDataConditionOperatorsOpEnumTypeTransformer? _instance;
 }
 
 

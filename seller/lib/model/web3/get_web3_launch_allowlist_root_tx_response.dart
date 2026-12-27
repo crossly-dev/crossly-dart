@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetWeb3LaunchAllowlistRootTxResponse {
   /// Returns a new [GetWeb3LaunchAllowlistRootTxResponse] instance.
   GetWeb3LaunchAllowlistRootTxResponse({
-    @required this.chain,
-    @required this.from,
-    @required this.to,
-    @required this.data,
+    required this.chain,
+    required this.from,
+    required this.to,
+    required this.data,
   });
 
   String chain;
@@ -29,77 +29,109 @@ class GetWeb3LaunchAllowlistRootTxResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWeb3LaunchAllowlistRootTxResponse &&
-     other.chain == chain &&
-     other.from == from &&
-     other.to == to &&
-     other.data == data;
+    other.chain == chain &&
+    other.from == from &&
+    other.to == to &&
+    other.data == data;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (chain == null ? 0 : chain.hashCode) +
-    (from == null ? 0 : from.hashCode) +
-    (to == null ? 0 : to.hashCode) +
-    (data == null ? 0 : data.hashCode);
+    // ignore: unnecessary_parenthesis
+    (chain.hashCode) +
+    (from.hashCode) +
+    (to.hashCode) +
+    (data.hashCode);
 
   @override
   String toString() => 'GetWeb3LaunchAllowlistRootTxResponse[chain=$chain, from=$from, to=$to, data=$data]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'chain'] = chain;
-      json[r'from'] = from;
-      json[r'to'] = to;
-      json[r'data'] = data;
+      json[r'chain'] = this.chain;
+      json[r'from'] = this.from;
+      json[r'to'] = this.to;
+      json[r'data'] = this.data;
     return json;
   }
 
   /// Returns a new [GetWeb3LaunchAllowlistRootTxResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWeb3LaunchAllowlistRootTxResponse fromJson(dynamic value) {
+  static GetWeb3LaunchAllowlistRootTxResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'chain'), 'Required key "GetWeb3LaunchAllowlistRootTxResponse[chain]" is missing from JSON.');
+        assert(json[r'chain'] != null, 'Required key "GetWeb3LaunchAllowlistRootTxResponse[chain]" has a null value in JSON.');
+        assert(json.containsKey(r'from'), 'Required key "GetWeb3LaunchAllowlistRootTxResponse[from]" is missing from JSON.');
+        assert(json[r'from'] != null, 'Required key "GetWeb3LaunchAllowlistRootTxResponse[from]" has a null value in JSON.');
+        assert(json.containsKey(r'to'), 'Required key "GetWeb3LaunchAllowlistRootTxResponse[to]" is missing from JSON.');
+        assert(json[r'to'] != null, 'Required key "GetWeb3LaunchAllowlistRootTxResponse[to]" has a null value in JSON.');
+        assert(json.containsKey(r'data'), 'Required key "GetWeb3LaunchAllowlistRootTxResponse[data]" is missing from JSON.');
+        assert(json[r'data'] != null, 'Required key "GetWeb3LaunchAllowlistRootTxResponse[data]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWeb3LaunchAllowlistRootTxResponse(
-        chain: mapValueOfType<String>(json, r'chain'),
-        from: mapValueOfType<String>(json, r'from'),
-        to: mapValueOfType<String>(json, r'to'),
-        data: mapValueOfType<String>(json, r'data'),
+        chain: mapValueOfType<String>(json, r'chain')!,
+        from: mapValueOfType<String>(json, r'from')!,
+        to: mapValueOfType<String>(json, r'to')!,
+        data: mapValueOfType<String>(json, r'data')!,
       );
     }
     return null;
   }
 
-  static List<GetWeb3LaunchAllowlistRootTxResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3LaunchAllowlistRootTxResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3LaunchAllowlistRootTxResponse>[];
+  static List<GetWeb3LaunchAllowlistRootTxResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3LaunchAllowlistRootTxResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3LaunchAllowlistRootTxResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWeb3LaunchAllowlistRootTxResponse> mapFromJson(dynamic json) {
     final map = <String, GetWeb3LaunchAllowlistRootTxResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWeb3LaunchAllowlistRootTxResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWeb3LaunchAllowlistRootTxResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWeb3LaunchAllowlistRootTxResponse-objects as value to a dart map
-  static Map<String, List<GetWeb3LaunchAllowlistRootTxResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWeb3LaunchAllowlistRootTxResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWeb3LaunchAllowlistRootTxResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWeb3LaunchAllowlistRootTxResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWeb3LaunchAllowlistRootTxResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'chain',
+    'from',
+    'to',
+    'data',
+  };
 }
 

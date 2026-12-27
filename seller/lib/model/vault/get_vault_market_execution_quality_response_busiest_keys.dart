@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,18 +13,18 @@ part of openapi.api;
 class GetVaultMarketExecutionQualityResponseBusiestKeys {
   /// Returns a new [GetVaultMarketExecutionQualityResponseBusiestKeys] instance.
   GetVaultMarketExecutionQualityResponseBusiestKeys({
-    @required this.orders,
-    @required this.unitsOrdered,
-    @required this.unitsFilled,
+    required this.orders,
+    required this.unitsOrdered,
+    required this.unitsFilled,
     this.fillRateBps,
     this.medianTimeToFirstFillMs,
     this.avgEffectiveSpreadBps,
     this.avgQuotedSpreadBps,
     this.effectiveOverQuoted,
     this.avgShortfallBps,
-    @required this.measuredSpreads,
-    @required this.bookKey,
-    @required this.title,
+    required this.measuredSpreads,
+    required this.bookKey,
+    required this.title,
   });
 
   num orders;
@@ -33,17 +33,17 @@ class GetVaultMarketExecutionQualityResponseBusiestKeys {
 
   num unitsFilled;
 
-  num fillRateBps;
+  num? fillRateBps;
 
-  num medianTimeToFirstFillMs;
+  num? medianTimeToFirstFillMs;
 
-  num avgEffectiveSpreadBps;
+  num? avgEffectiveSpreadBps;
 
-  num avgQuotedSpreadBps;
+  num? avgQuotedSpreadBps;
 
-  num effectiveOverQuoted;
+  num? effectiveOverQuoted;
 
-  num avgShortfallBps;
+  num? avgShortfallBps;
 
   num measuredSpreads;
 
@@ -53,141 +53,183 @@ class GetVaultMarketExecutionQualityResponseBusiestKeys {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketExecutionQualityResponseBusiestKeys &&
-     other.orders == orders &&
-     other.unitsOrdered == unitsOrdered &&
-     other.unitsFilled == unitsFilled &&
-     other.fillRateBps == fillRateBps &&
-     other.medianTimeToFirstFillMs == medianTimeToFirstFillMs &&
-     other.avgEffectiveSpreadBps == avgEffectiveSpreadBps &&
-     other.avgQuotedSpreadBps == avgQuotedSpreadBps &&
-     other.effectiveOverQuoted == effectiveOverQuoted &&
-     other.avgShortfallBps == avgShortfallBps &&
-     other.measuredSpreads == measuredSpreads &&
-     other.bookKey == bookKey &&
-     other.title == title;
+    other.orders == orders &&
+    other.unitsOrdered == unitsOrdered &&
+    other.unitsFilled == unitsFilled &&
+    other.fillRateBps == fillRateBps &&
+    other.medianTimeToFirstFillMs == medianTimeToFirstFillMs &&
+    other.avgEffectiveSpreadBps == avgEffectiveSpreadBps &&
+    other.avgQuotedSpreadBps == avgQuotedSpreadBps &&
+    other.effectiveOverQuoted == effectiveOverQuoted &&
+    other.avgShortfallBps == avgShortfallBps &&
+    other.measuredSpreads == measuredSpreads &&
+    other.bookKey == bookKey &&
+    other.title == title;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (orders == null ? 0 : orders.hashCode) +
-    (unitsOrdered == null ? 0 : unitsOrdered.hashCode) +
-    (unitsFilled == null ? 0 : unitsFilled.hashCode) +
-    (fillRateBps == null ? 0 : fillRateBps.hashCode) +
-    (medianTimeToFirstFillMs == null ? 0 : medianTimeToFirstFillMs.hashCode) +
-    (avgEffectiveSpreadBps == null ? 0 : avgEffectiveSpreadBps.hashCode) +
-    (avgQuotedSpreadBps == null ? 0 : avgQuotedSpreadBps.hashCode) +
-    (effectiveOverQuoted == null ? 0 : effectiveOverQuoted.hashCode) +
-    (avgShortfallBps == null ? 0 : avgShortfallBps.hashCode) +
-    (measuredSpreads == null ? 0 : measuredSpreads.hashCode) +
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (title == null ? 0 : title.hashCode);
+    // ignore: unnecessary_parenthesis
+    (orders.hashCode) +
+    (unitsOrdered.hashCode) +
+    (unitsFilled.hashCode) +
+    (fillRateBps == null ? 0 : fillRateBps!.hashCode) +
+    (medianTimeToFirstFillMs == null ? 0 : medianTimeToFirstFillMs!.hashCode) +
+    (avgEffectiveSpreadBps == null ? 0 : avgEffectiveSpreadBps!.hashCode) +
+    (avgQuotedSpreadBps == null ? 0 : avgQuotedSpreadBps!.hashCode) +
+    (effectiveOverQuoted == null ? 0 : effectiveOverQuoted!.hashCode) +
+    (avgShortfallBps == null ? 0 : avgShortfallBps!.hashCode) +
+    (measuredSpreads.hashCode) +
+    (bookKey.hashCode) +
+    (title.hashCode);
 
   @override
   String toString() => 'GetVaultMarketExecutionQualityResponseBusiestKeys[orders=$orders, unitsOrdered=$unitsOrdered, unitsFilled=$unitsFilled, fillRateBps=$fillRateBps, medianTimeToFirstFillMs=$medianTimeToFirstFillMs, avgEffectiveSpreadBps=$avgEffectiveSpreadBps, avgQuotedSpreadBps=$avgQuotedSpreadBps, effectiveOverQuoted=$effectiveOverQuoted, avgShortfallBps=$avgShortfallBps, measuredSpreads=$measuredSpreads, bookKey=$bookKey, title=$title]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'orders'] = orders;
-      json[r'unitsOrdered'] = unitsOrdered;
-      json[r'unitsFilled'] = unitsFilled;
-    if (fillRateBps != null) {
-      json[r'fillRateBps'] = fillRateBps;
+      json[r'orders'] = this.orders;
+      json[r'unitsOrdered'] = this.unitsOrdered;
+      json[r'unitsFilled'] = this.unitsFilled;
+    if (this.fillRateBps != null) {
+      json[r'fillRateBps'] = this.fillRateBps;
+    } else {
+      json[r'fillRateBps'] = null;
     }
-    if (medianTimeToFirstFillMs != null) {
-      json[r'medianTimeToFirstFillMs'] = medianTimeToFirstFillMs;
+    if (this.medianTimeToFirstFillMs != null) {
+      json[r'medianTimeToFirstFillMs'] = this.medianTimeToFirstFillMs;
+    } else {
+      json[r'medianTimeToFirstFillMs'] = null;
     }
-    if (avgEffectiveSpreadBps != null) {
-      json[r'avgEffectiveSpreadBps'] = avgEffectiveSpreadBps;
+    if (this.avgEffectiveSpreadBps != null) {
+      json[r'avgEffectiveSpreadBps'] = this.avgEffectiveSpreadBps;
+    } else {
+      json[r'avgEffectiveSpreadBps'] = null;
     }
-    if (avgQuotedSpreadBps != null) {
-      json[r'avgQuotedSpreadBps'] = avgQuotedSpreadBps;
+    if (this.avgQuotedSpreadBps != null) {
+      json[r'avgQuotedSpreadBps'] = this.avgQuotedSpreadBps;
+    } else {
+      json[r'avgQuotedSpreadBps'] = null;
     }
-    if (effectiveOverQuoted != null) {
-      json[r'effectiveOverQuoted'] = effectiveOverQuoted;
+    if (this.effectiveOverQuoted != null) {
+      json[r'effectiveOverQuoted'] = this.effectiveOverQuoted;
+    } else {
+      json[r'effectiveOverQuoted'] = null;
     }
-    if (avgShortfallBps != null) {
-      json[r'avgShortfallBps'] = avgShortfallBps;
+    if (this.avgShortfallBps != null) {
+      json[r'avgShortfallBps'] = this.avgShortfallBps;
+    } else {
+      json[r'avgShortfallBps'] = null;
     }
-      json[r'measuredSpreads'] = measuredSpreads;
-      json[r'bookKey'] = bookKey;
-      json[r'title'] = title;
+      json[r'measuredSpreads'] = this.measuredSpreads;
+      json[r'bookKey'] = this.bookKey;
+      json[r'title'] = this.title;
     return json;
   }
 
   /// Returns a new [GetVaultMarketExecutionQualityResponseBusiestKeys] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketExecutionQualityResponseBusiestKeys fromJson(dynamic value) {
+  static GetVaultMarketExecutionQualityResponseBusiestKeys? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'orders'), 'Required key "GetVaultMarketExecutionQualityResponseBusiestKeys[orders]" is missing from JSON.');
+        assert(json[r'orders'] != null, 'Required key "GetVaultMarketExecutionQualityResponseBusiestKeys[orders]" has a null value in JSON.');
+        assert(json.containsKey(r'unitsOrdered'), 'Required key "GetVaultMarketExecutionQualityResponseBusiestKeys[unitsOrdered]" is missing from JSON.');
+        assert(json[r'unitsOrdered'] != null, 'Required key "GetVaultMarketExecutionQualityResponseBusiestKeys[unitsOrdered]" has a null value in JSON.');
+        assert(json.containsKey(r'unitsFilled'), 'Required key "GetVaultMarketExecutionQualityResponseBusiestKeys[unitsFilled]" is missing from JSON.');
+        assert(json[r'unitsFilled'] != null, 'Required key "GetVaultMarketExecutionQualityResponseBusiestKeys[unitsFilled]" has a null value in JSON.');
+        assert(json.containsKey(r'measuredSpreads'), 'Required key "GetVaultMarketExecutionQualityResponseBusiestKeys[measuredSpreads]" is missing from JSON.');
+        assert(json[r'measuredSpreads'] != null, 'Required key "GetVaultMarketExecutionQualityResponseBusiestKeys[measuredSpreads]" has a null value in JSON.');
+        assert(json.containsKey(r'bookKey'), 'Required key "GetVaultMarketExecutionQualityResponseBusiestKeys[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "GetVaultMarketExecutionQualityResponseBusiestKeys[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "GetVaultMarketExecutionQualityResponseBusiestKeys[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "GetVaultMarketExecutionQualityResponseBusiestKeys[title]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketExecutionQualityResponseBusiestKeys(
-        orders: json[r'orders'] == null
-          ? null
-          : num.parse(json[r'orders'].toString()),
-        unitsOrdered: json[r'unitsOrdered'] == null
-          ? null
-          : num.parse(json[r'unitsOrdered'].toString()),
-        unitsFilled: json[r'unitsFilled'] == null
-          ? null
-          : num.parse(json[r'unitsFilled'].toString()),
+        orders: num.parse('${json[r'orders']}'),
+        unitsOrdered: num.parse('${json[r'unitsOrdered']}'),
+        unitsFilled: num.parse('${json[r'unitsFilled']}'),
         fillRateBps: json[r'fillRateBps'] == null
-          ? null
-          : num.parse(json[r'fillRateBps'].toString()),
+            ? null
+            : num.parse('${json[r'fillRateBps']}'),
         medianTimeToFirstFillMs: json[r'medianTimeToFirstFillMs'] == null
-          ? null
-          : num.parse(json[r'medianTimeToFirstFillMs'].toString()),
+            ? null
+            : num.parse('${json[r'medianTimeToFirstFillMs']}'),
         avgEffectiveSpreadBps: json[r'avgEffectiveSpreadBps'] == null
-          ? null
-          : num.parse(json[r'avgEffectiveSpreadBps'].toString()),
+            ? null
+            : num.parse('${json[r'avgEffectiveSpreadBps']}'),
         avgQuotedSpreadBps: json[r'avgQuotedSpreadBps'] == null
-          ? null
-          : num.parse(json[r'avgQuotedSpreadBps'].toString()),
+            ? null
+            : num.parse('${json[r'avgQuotedSpreadBps']}'),
         effectiveOverQuoted: json[r'effectiveOverQuoted'] == null
-          ? null
-          : num.parse(json[r'effectiveOverQuoted'].toString()),
+            ? null
+            : num.parse('${json[r'effectiveOverQuoted']}'),
         avgShortfallBps: json[r'avgShortfallBps'] == null
-          ? null
-          : num.parse(json[r'avgShortfallBps'].toString()),
-        measuredSpreads: json[r'measuredSpreads'] == null
-          ? null
-          : num.parse(json[r'measuredSpreads'].toString()),
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
-        title: mapValueOfType<String>(json, r'title'),
+            ? null
+            : num.parse('${json[r'avgShortfallBps']}'),
+        measuredSpreads: num.parse('${json[r'measuredSpreads']}'),
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
+        title: mapValueOfType<String>(json, r'title')!,
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketExecutionQualityResponseBusiestKeys> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketExecutionQualityResponseBusiestKeys.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketExecutionQualityResponseBusiestKeys>[];
+  static List<GetVaultMarketExecutionQualityResponseBusiestKeys> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketExecutionQualityResponseBusiestKeys>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketExecutionQualityResponseBusiestKeys.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketExecutionQualityResponseBusiestKeys> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketExecutionQualityResponseBusiestKeys>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketExecutionQualityResponseBusiestKeys.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketExecutionQualityResponseBusiestKeys.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketExecutionQualityResponseBusiestKeys-objects as value to a dart map
-  static Map<String, List<GetVaultMarketExecutionQualityResponseBusiestKeys>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketExecutionQualityResponseBusiestKeys>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketExecutionQualityResponseBusiestKeys>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketExecutionQualityResponseBusiestKeys.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketExecutionQualityResponseBusiestKeys.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'orders',
+    'unitsOrdered',
+    'unitsFilled',
+    'measuredSpreads',
+    'bookKey',
+    'title',
+  };
 }
 

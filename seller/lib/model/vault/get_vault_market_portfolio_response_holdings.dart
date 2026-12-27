@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -15,40 +15,40 @@ class GetVaultMarketPortfolioResponseHoldings {
   GetVaultMarketPortfolioResponseHoldings({
     this.bookKey,
     this.markCents,
-    @required this.markQuality,
+    required this.markQuality,
     this.markConfidenceBps,
     this.pnlCents,
-    @required this.onLien,
-    @required this.situation,
-    @required this.tradable,
-    @required this.id,
-    @required this.status,
+    required this.onLien,
+    required this.situation,
+    required this.tradable,
+    required this.id,
+    required this.status,
     this.variantId,
-    @required this.condition,
+    required this.condition,
     this.gradeKey,
-    @required this.lendEnabled,
+    required this.lendEnabled,
     this.minAprBps,
     this.lien,
     this.loanId,
-    @required this.storageCents,
+    required this.storageCents,
     this.declaredValueCents,
     this.insuredValueCents,
-    @required this.skuId,
+    required this.skuId,
     this.skuName,
     this.imageUrl,
     this.variantLabel,
     this.costCents,
   });
 
-  String bookKey;
+  String? bookKey;
 
-  num markCents;
+  num? markCents;
 
   GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum markQuality;
 
-  num markConfidenceBps;
+  num? markConfidenceBps;
 
-  num pnlCents;
+  num? pnlCents;
 
   bool onLien;
 
@@ -60,152 +60,182 @@ class GetVaultMarketPortfolioResponseHoldings {
 
   String status;
 
-  String variantId;
+  String? variantId;
 
   String condition;
 
-  String gradeKey;
+  String? gradeKey;
 
   bool lendEnabled;
 
-  num minAprBps;
+  num? minAprBps;
 
-  String lien;
+  String? lien;
 
-  String loanId;
+  String? loanId;
 
   num storageCents;
 
-  num declaredValueCents;
+  num? declaredValueCents;
 
-  num insuredValueCents;
+  num? insuredValueCents;
 
   String skuId;
 
-  String skuName;
+  String? skuName;
 
-  String imageUrl;
+  String? imageUrl;
 
-  String variantLabel;
+  String? variantLabel;
 
-  num costCents;
+  num? costCents;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketPortfolioResponseHoldings &&
-     other.bookKey == bookKey &&
-     other.markCents == markCents &&
-     other.markQuality == markQuality &&
-     other.markConfidenceBps == markConfidenceBps &&
-     other.pnlCents == pnlCents &&
-     other.onLien == onLien &&
-     other.situation == situation &&
-     other.tradable == tradable &&
-     other.id == id &&
-     other.status == status &&
-     other.variantId == variantId &&
-     other.condition == condition &&
-     other.gradeKey == gradeKey &&
-     other.lendEnabled == lendEnabled &&
-     other.minAprBps == minAprBps &&
-     other.lien == lien &&
-     other.loanId == loanId &&
-     other.storageCents == storageCents &&
-     other.declaredValueCents == declaredValueCents &&
-     other.insuredValueCents == insuredValueCents &&
-     other.skuId == skuId &&
-     other.skuName == skuName &&
-     other.imageUrl == imageUrl &&
-     other.variantLabel == variantLabel &&
-     other.costCents == costCents;
+    other.bookKey == bookKey &&
+    other.markCents == markCents &&
+    other.markQuality == markQuality &&
+    other.markConfidenceBps == markConfidenceBps &&
+    other.pnlCents == pnlCents &&
+    other.onLien == onLien &&
+    other.situation == situation &&
+    other.tradable == tradable &&
+    other.id == id &&
+    other.status == status &&
+    other.variantId == variantId &&
+    other.condition == condition &&
+    other.gradeKey == gradeKey &&
+    other.lendEnabled == lendEnabled &&
+    other.minAprBps == minAprBps &&
+    other.lien == lien &&
+    other.loanId == loanId &&
+    other.storageCents == storageCents &&
+    other.declaredValueCents == declaredValueCents &&
+    other.insuredValueCents == insuredValueCents &&
+    other.skuId == skuId &&
+    other.skuName == skuName &&
+    other.imageUrl == imageUrl &&
+    other.variantLabel == variantLabel &&
+    other.costCents == costCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (markCents == null ? 0 : markCents.hashCode) +
-    (markQuality == null ? 0 : markQuality.hashCode) +
-    (markConfidenceBps == null ? 0 : markConfidenceBps.hashCode) +
-    (pnlCents == null ? 0 : pnlCents.hashCode) +
-    (onLien == null ? 0 : onLien.hashCode) +
-    (situation == null ? 0 : situation.hashCode) +
-    (tradable == null ? 0 : tradable.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (variantId == null ? 0 : variantId.hashCode) +
-    (condition == null ? 0 : condition.hashCode) +
-    (gradeKey == null ? 0 : gradeKey.hashCode) +
-    (lendEnabled == null ? 0 : lendEnabled.hashCode) +
-    (minAprBps == null ? 0 : minAprBps.hashCode) +
-    (lien == null ? 0 : lien.hashCode) +
-    (loanId == null ? 0 : loanId.hashCode) +
-    (storageCents == null ? 0 : storageCents.hashCode) +
-    (declaredValueCents == null ? 0 : declaredValueCents.hashCode) +
-    (insuredValueCents == null ? 0 : insuredValueCents.hashCode) +
-    (skuId == null ? 0 : skuId.hashCode) +
-    (skuName == null ? 0 : skuName.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (variantLabel == null ? 0 : variantLabel.hashCode) +
-    (costCents == null ? 0 : costCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (bookKey == null ? 0 : bookKey!.hashCode) +
+    (markCents == null ? 0 : markCents!.hashCode) +
+    (markQuality.hashCode) +
+    (markConfidenceBps == null ? 0 : markConfidenceBps!.hashCode) +
+    (pnlCents == null ? 0 : pnlCents!.hashCode) +
+    (onLien.hashCode) +
+    (situation.hashCode) +
+    (tradable.hashCode) +
+    (id.hashCode) +
+    (status.hashCode) +
+    (variantId == null ? 0 : variantId!.hashCode) +
+    (condition.hashCode) +
+    (gradeKey == null ? 0 : gradeKey!.hashCode) +
+    (lendEnabled.hashCode) +
+    (minAprBps == null ? 0 : minAprBps!.hashCode) +
+    (lien == null ? 0 : lien!.hashCode) +
+    (loanId == null ? 0 : loanId!.hashCode) +
+    (storageCents.hashCode) +
+    (declaredValueCents == null ? 0 : declaredValueCents!.hashCode) +
+    (insuredValueCents == null ? 0 : insuredValueCents!.hashCode) +
+    (skuId.hashCode) +
+    (skuName == null ? 0 : skuName!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (variantLabel == null ? 0 : variantLabel!.hashCode) +
+    (costCents == null ? 0 : costCents!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketPortfolioResponseHoldings[bookKey=$bookKey, markCents=$markCents, markQuality=$markQuality, markConfidenceBps=$markConfidenceBps, pnlCents=$pnlCents, onLien=$onLien, situation=$situation, tradable=$tradable, id=$id, status=$status, variantId=$variantId, condition=$condition, gradeKey=$gradeKey, lendEnabled=$lendEnabled, minAprBps=$minAprBps, lien=$lien, loanId=$loanId, storageCents=$storageCents, declaredValueCents=$declaredValueCents, insuredValueCents=$insuredValueCents, skuId=$skuId, skuName=$skuName, imageUrl=$imageUrl, variantLabel=$variantLabel, costCents=$costCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (bookKey != null) {
-      json[r'bookKey'] = bookKey;
+    if (this.bookKey != null) {
+      json[r'bookKey'] = this.bookKey;
+    } else {
+      json[r'bookKey'] = null;
     }
-    if (markCents != null) {
-      json[r'markCents'] = markCents;
+    if (this.markCents != null) {
+      json[r'markCents'] = this.markCents;
+    } else {
+      json[r'markCents'] = null;
     }
-      json[r'markQuality'] = markQuality;
-    if (markConfidenceBps != null) {
-      json[r'markConfidenceBps'] = markConfidenceBps;
+      json[r'markQuality'] = this.markQuality;
+    if (this.markConfidenceBps != null) {
+      json[r'markConfidenceBps'] = this.markConfidenceBps;
+    } else {
+      json[r'markConfidenceBps'] = null;
     }
-    if (pnlCents != null) {
-      json[r'pnlCents'] = pnlCents;
+    if (this.pnlCents != null) {
+      json[r'pnlCents'] = this.pnlCents;
+    } else {
+      json[r'pnlCents'] = null;
     }
-      json[r'onLien'] = onLien;
-      json[r'situation'] = situation;
-      json[r'tradable'] = tradable;
-      json[r'id'] = id;
-      json[r'status'] = status;
-    if (variantId != null) {
-      json[r'variantId'] = variantId;
+      json[r'onLien'] = this.onLien;
+      json[r'situation'] = this.situation;
+      json[r'tradable'] = this.tradable;
+      json[r'id'] = this.id;
+      json[r'status'] = this.status;
+    if (this.variantId != null) {
+      json[r'variantId'] = this.variantId;
+    } else {
+      json[r'variantId'] = null;
     }
-      json[r'condition'] = condition;
-    if (gradeKey != null) {
-      json[r'gradeKey'] = gradeKey;
+      json[r'condition'] = this.condition;
+    if (this.gradeKey != null) {
+      json[r'gradeKey'] = this.gradeKey;
+    } else {
+      json[r'gradeKey'] = null;
     }
-      json[r'lendEnabled'] = lendEnabled;
-    if (minAprBps != null) {
-      json[r'minAprBps'] = minAprBps;
+      json[r'lendEnabled'] = this.lendEnabled;
+    if (this.minAprBps != null) {
+      json[r'minAprBps'] = this.minAprBps;
+    } else {
+      json[r'minAprBps'] = null;
     }
-    if (lien != null) {
-      json[r'lien'] = lien;
+    if (this.lien != null) {
+      json[r'lien'] = this.lien;
+    } else {
+      json[r'lien'] = null;
     }
-    if (loanId != null) {
-      json[r'loanId'] = loanId;
+    if (this.loanId != null) {
+      json[r'loanId'] = this.loanId;
+    } else {
+      json[r'loanId'] = null;
     }
-      json[r'storageCents'] = storageCents;
-    if (declaredValueCents != null) {
-      json[r'declaredValueCents'] = declaredValueCents;
+      json[r'storageCents'] = this.storageCents;
+    if (this.declaredValueCents != null) {
+      json[r'declaredValueCents'] = this.declaredValueCents;
+    } else {
+      json[r'declaredValueCents'] = null;
     }
-    if (insuredValueCents != null) {
-      json[r'insuredValueCents'] = insuredValueCents;
+    if (this.insuredValueCents != null) {
+      json[r'insuredValueCents'] = this.insuredValueCents;
+    } else {
+      json[r'insuredValueCents'] = null;
     }
-      json[r'skuId'] = skuId;
-    if (skuName != null) {
-      json[r'skuName'] = skuName;
+      json[r'skuId'] = this.skuId;
+    if (this.skuName != null) {
+      json[r'skuName'] = this.skuName;
+    } else {
+      json[r'skuName'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-    if (variantLabel != null) {
-      json[r'variantLabel'] = variantLabel;
+    if (this.variantLabel != null) {
+      json[r'variantLabel'] = this.variantLabel;
+    } else {
+      json[r'variantLabel'] = null;
     }
-    if (costCents != null) {
-      json[r'costCents'] = costCents;
+    if (this.costCents != null) {
+      json[r'costCents'] = this.costCents;
+    } else {
+      json[r'costCents'] = null;
     }
     return json;
   }
@@ -213,122 +243,175 @@ class GetVaultMarketPortfolioResponseHoldings {
   /// Returns a new [GetVaultMarketPortfolioResponseHoldings] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketPortfolioResponseHoldings fromJson(dynamic value) {
+  static GetVaultMarketPortfolioResponseHoldings? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'markQuality'), 'Required key "GetVaultMarketPortfolioResponseHoldings[markQuality]" is missing from JSON.');
+        assert(json[r'markQuality'] != null, 'Required key "GetVaultMarketPortfolioResponseHoldings[markQuality]" has a null value in JSON.');
+        assert(json.containsKey(r'onLien'), 'Required key "GetVaultMarketPortfolioResponseHoldings[onLien]" is missing from JSON.');
+        assert(json[r'onLien'] != null, 'Required key "GetVaultMarketPortfolioResponseHoldings[onLien]" has a null value in JSON.');
+        assert(json.containsKey(r'situation'), 'Required key "GetVaultMarketPortfolioResponseHoldings[situation]" is missing from JSON.');
+        assert(json[r'situation'] != null, 'Required key "GetVaultMarketPortfolioResponseHoldings[situation]" has a null value in JSON.');
+        assert(json.containsKey(r'tradable'), 'Required key "GetVaultMarketPortfolioResponseHoldings[tradable]" is missing from JSON.');
+        assert(json[r'tradable'] != null, 'Required key "GetVaultMarketPortfolioResponseHoldings[tradable]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "GetVaultMarketPortfolioResponseHoldings[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetVaultMarketPortfolioResponseHoldings[id]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetVaultMarketPortfolioResponseHoldings[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetVaultMarketPortfolioResponseHoldings[status]" has a null value in JSON.');
+        assert(json.containsKey(r'condition'), 'Required key "GetVaultMarketPortfolioResponseHoldings[condition]" is missing from JSON.');
+        assert(json[r'condition'] != null, 'Required key "GetVaultMarketPortfolioResponseHoldings[condition]" has a null value in JSON.');
+        assert(json.containsKey(r'lendEnabled'), 'Required key "GetVaultMarketPortfolioResponseHoldings[lendEnabled]" is missing from JSON.');
+        assert(json[r'lendEnabled'] != null, 'Required key "GetVaultMarketPortfolioResponseHoldings[lendEnabled]" has a null value in JSON.');
+        assert(json.containsKey(r'storageCents'), 'Required key "GetVaultMarketPortfolioResponseHoldings[storageCents]" is missing from JSON.');
+        assert(json[r'storageCents'] != null, 'Required key "GetVaultMarketPortfolioResponseHoldings[storageCents]" has a null value in JSON.');
+        assert(json.containsKey(r'skuId'), 'Required key "GetVaultMarketPortfolioResponseHoldings[skuId]" is missing from JSON.');
+        assert(json[r'skuId'] != null, 'Required key "GetVaultMarketPortfolioResponseHoldings[skuId]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketPortfolioResponseHoldings(
         bookKey: mapValueOfType<String>(json, r'bookKey'),
         markCents: json[r'markCents'] == null
-          ? null
-          : num.parse(json[r'markCents'].toString()),
-        markQuality: GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum.fromJson(json[r'markQuality']),
+            ? null
+            : num.parse('${json[r'markCents']}'),
+        markQuality: GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum.fromJson(json[r'markQuality'])!,
         markConfidenceBps: json[r'markConfidenceBps'] == null
-          ? null
-          : num.parse(json[r'markConfidenceBps'].toString()),
+            ? null
+            : num.parse('${json[r'markConfidenceBps']}'),
         pnlCents: json[r'pnlCents'] == null
-          ? null
-          : num.parse(json[r'pnlCents'].toString()),
-        onLien: mapValueOfType<bool>(json, r'onLien'),
-        situation: mapValueOfType<String>(json, r'situation'),
-        tradable: mapValueOfType<bool>(json, r'tradable'),
-        id: mapValueOfType<String>(json, r'id'),
-        status: mapValueOfType<String>(json, r'status'),
+            ? null
+            : num.parse('${json[r'pnlCents']}'),
+        onLien: mapValueOfType<bool>(json, r'onLien')!,
+        situation: mapValueOfType<String>(json, r'situation')!,
+        tradable: mapValueOfType<bool>(json, r'tradable')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        status: mapValueOfType<String>(json, r'status')!,
         variantId: mapValueOfType<String>(json, r'variantId'),
-        condition: mapValueOfType<String>(json, r'condition'),
+        condition: mapValueOfType<String>(json, r'condition')!,
         gradeKey: mapValueOfType<String>(json, r'gradeKey'),
-        lendEnabled: mapValueOfType<bool>(json, r'lendEnabled'),
+        lendEnabled: mapValueOfType<bool>(json, r'lendEnabled')!,
         minAprBps: json[r'minAprBps'] == null
-          ? null
-          : num.parse(json[r'minAprBps'].toString()),
+            ? null
+            : num.parse('${json[r'minAprBps']}'),
         lien: mapValueOfType<String>(json, r'lien'),
         loanId: mapValueOfType<String>(json, r'loanId'),
-        storageCents: json[r'storageCents'] == null
-          ? null
-          : num.parse(json[r'storageCents'].toString()),
+        storageCents: num.parse('${json[r'storageCents']}'),
         declaredValueCents: json[r'declaredValueCents'] == null
-          ? null
-          : num.parse(json[r'declaredValueCents'].toString()),
+            ? null
+            : num.parse('${json[r'declaredValueCents']}'),
         insuredValueCents: json[r'insuredValueCents'] == null
-          ? null
-          : num.parse(json[r'insuredValueCents'].toString()),
-        skuId: mapValueOfType<String>(json, r'skuId'),
+            ? null
+            : num.parse('${json[r'insuredValueCents']}'),
+        skuId: mapValueOfType<String>(json, r'skuId')!,
         skuName: mapValueOfType<String>(json, r'skuName'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
         variantLabel: mapValueOfType<String>(json, r'variantLabel'),
         costCents: json[r'costCents'] == null
-          ? null
-          : num.parse(json[r'costCents'].toString()),
+            ? null
+            : num.parse('${json[r'costCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketPortfolioResponseHoldings> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPortfolioResponseHoldings.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPortfolioResponseHoldings>[];
+  static List<GetVaultMarketPortfolioResponseHoldings> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPortfolioResponseHoldings>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPortfolioResponseHoldings.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketPortfolioResponseHoldings> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketPortfolioResponseHoldings>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketPortfolioResponseHoldings.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketPortfolioResponseHoldings.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketPortfolioResponseHoldings-objects as value to a dart map
-  static Map<String, List<GetVaultMarketPortfolioResponseHoldings>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketPortfolioResponseHoldings>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketPortfolioResponseHoldings>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketPortfolioResponseHoldings.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketPortfolioResponseHoldings.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'markQuality',
+    'onLien',
+    'situation',
+    'tradable',
+    'id',
+    'status',
+    'condition',
+    'lendEnabled',
+    'storageCents',
+    'skuId',
+  };
 }
 
 
-class GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum._(this.value);
+enum GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum {
+  none._(r'none'),
+  C._(r'C'),
+  A._(r'A'),
+  B._(r'B'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum._(r'none');
-  static const C = GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum._(r'C');
-  static const A = GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum._(r'A');
-  static const B = GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum._(r'B');
+  /// Returns the instance of [GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum? fromJson(dynamic value) => GetVaultMarketPortfolioResponseHoldingsMarkQualityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum].
-  static const values = <GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum>[
-    none,
-    C,
-    A,
-    B,
-  ];
-
-  static GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum fromJson(dynamic value) =>
-    GetVaultMarketPortfolioResponseHoldingsMarkQualityEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum] to String,
@@ -338,9 +421,10 @@ class GetVaultMarketPortfolioResponseHoldingsMarkQualityEnumTypeTransformer {
 
   const GetVaultMarketPortfolioResponseHoldingsMarkQualityEnumTypeTransformer._();
 
-  String encode(GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum data) => data.value;
+  String encode(GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum.
+  /// Returns the instance of [GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -348,15 +432,18 @@ class GetVaultMarketPortfolioResponseHoldingsMarkQualityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum.none;
         case r'C': return GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum.C;
         case r'A': return GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum.A;
         case r'B': return GetVaultMarketPortfolioResponseHoldingsMarkQualityEnum.B;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -364,8 +451,8 @@ class GetVaultMarketPortfolioResponseHoldingsMarkQualityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketPortfolioResponseHoldingsMarkQualityEnumTypeTransformer] instance.
-  static GetVaultMarketPortfolioResponseHoldingsMarkQualityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketPortfolioResponseHoldingsMarkQualityEnumTypeTransformer? _instance;
 }
 
 

@@ -280,7 +280,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createBrandingEventCancel**
-> CreateBrandingEventCancelResponse createBrandingEventCancel(id, reasonRequest)
+> CreateBrandingEventCancelResponse createBrandingEventCancel(id, reasonRequest2)
 
 Cancel a published event with the reason attendees see.
 
@@ -296,10 +296,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = BrandingApi();
 final id = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | 
-final reasonRequest = ReasonRequest(); // ReasonRequest | 
+final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
 
 try {
-    final result = api_instance.createBrandingEventCancel(id, reasonRequest);
+    final result = api_instance.createBrandingEventCancel(id, reasonRequest2);
     print(result);
 } catch (e) {
     print('Exception when calling BrandingApi->createBrandingEventCancel: $e\n');
@@ -311,7 +311,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
- **reasonRequest** | **ReasonRequest**|  | 
+ **reasonRequest2** | **ReasonRequest2**|  | 
 
 ### Return type
 

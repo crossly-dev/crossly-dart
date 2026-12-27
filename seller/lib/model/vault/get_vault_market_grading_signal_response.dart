@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,21 +13,21 @@ part of openapi.api;
 class GetVaultMarketGradingSignalResponse {
   /// Returns a new [GetVaultMarketGradingSignalResponse] instance.
   GetVaultMarketGradingSignalResponse({
-    @required this.bookKey,
+    required this.bookKey,
     this.rawMarkCents,
-    @required this.rawMarkQuality,
+    required this.rawMarkQuality,
     this.graded = const [],
     this.graders = const [],
-    @required this.worthIt,
-    @required this.rawTier,
+    required this.worthIt,
+    required this.rawTier,
     this.myUnits = const [],
-    @required this.myRawUnits,
+    required this.myRawUnits,
     this.cta,
   });
 
   String bookKey;
 
-  num rawMarkCents;
+  num? rawMarkCents;
 
   GetVaultMarketGradingSignalResponseRawMarkQualityEnum rawMarkQuality;
 
@@ -44,53 +44,57 @@ class GetVaultMarketGradingSignalResponse {
 
   num myRawUnits;
 
-  GetVaultMarketGradingSignalResponseCta cta;
+  GetVaultMarketGradingSignalResponseCta? cta;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketGradingSignalResponse &&
-     other.bookKey == bookKey &&
-     other.rawMarkCents == rawMarkCents &&
-     other.rawMarkQuality == rawMarkQuality &&
-     other.graded == graded &&
-     other.graders == graders &&
-     other.worthIt == worthIt &&
-     other.rawTier == rawTier &&
-     other.myUnits == myUnits &&
-     other.myRawUnits == myRawUnits &&
-     other.cta == cta;
+    other.bookKey == bookKey &&
+    other.rawMarkCents == rawMarkCents &&
+    other.rawMarkQuality == rawMarkQuality &&
+    _deepEquality.equals(other.graded, graded) &&
+    _deepEquality.equals(other.graders, graders) &&
+    other.worthIt == worthIt &&
+    other.rawTier == rawTier &&
+    _deepEquality.equals(other.myUnits, myUnits) &&
+    other.myRawUnits == myRawUnits &&
+    other.cta == cta;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (rawMarkCents == null ? 0 : rawMarkCents.hashCode) +
-    (rawMarkQuality == null ? 0 : rawMarkQuality.hashCode) +
-    (graded == null ? 0 : graded.hashCode) +
-    (graders == null ? 0 : graders.hashCode) +
-    (worthIt == null ? 0 : worthIt.hashCode) +
-    (rawTier == null ? 0 : rawTier.hashCode) +
-    (myUnits == null ? 0 : myUnits.hashCode) +
-    (myRawUnits == null ? 0 : myRawUnits.hashCode) +
-    (cta == null ? 0 : cta.hashCode);
+    // ignore: unnecessary_parenthesis
+    (bookKey.hashCode) +
+    (rawMarkCents == null ? 0 : rawMarkCents!.hashCode) +
+    (rawMarkQuality.hashCode) +
+    (graded.hashCode) +
+    (graders.hashCode) +
+    (worthIt.hashCode) +
+    (rawTier.hashCode) +
+    (myUnits.hashCode) +
+    (myRawUnits.hashCode) +
+    (cta == null ? 0 : cta!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketGradingSignalResponse[bookKey=$bookKey, rawMarkCents=$rawMarkCents, rawMarkQuality=$rawMarkQuality, graded=$graded, graders=$graders, worthIt=$worthIt, rawTier=$rawTier, myUnits=$myUnits, myRawUnits=$myRawUnits, cta=$cta]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'bookKey'] = bookKey;
-    if (rawMarkCents != null) {
-      json[r'rawMarkCents'] = rawMarkCents;
+      json[r'bookKey'] = this.bookKey;
+    if (this.rawMarkCents != null) {
+      json[r'rawMarkCents'] = this.rawMarkCents;
+    } else {
+      json[r'rawMarkCents'] = null;
     }
-      json[r'rawMarkQuality'] = rawMarkQuality;
-      json[r'graded'] = graded;
-      json[r'graders'] = graders;
-      json[r'worthIt'] = worthIt;
-      json[r'rawTier'] = rawTier;
-      json[r'myUnits'] = myUnits;
-      json[r'myRawUnits'] = myRawUnits;
-    if (cta != null) {
-      json[r'cta'] = cta;
+      json[r'rawMarkQuality'] = this.rawMarkQuality;
+      json[r'graded'] = this.graded;
+      json[r'graders'] = this.graders;
+      json[r'worthIt'] = this.worthIt;
+      json[r'rawTier'] = this.rawTier;
+      json[r'myUnits'] = this.myUnits;
+      json[r'myRawUnits'] = this.myRawUnits;
+    if (this.cta != null) {
+      json[r'cta'] = this.cta;
+    } else {
+      json[r'cta'] = null;
     }
     return json;
   }
@@ -98,97 +102,144 @@ class GetVaultMarketGradingSignalResponse {
   /// Returns a new [GetVaultMarketGradingSignalResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketGradingSignalResponse fromJson(dynamic value) {
+  static GetVaultMarketGradingSignalResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'bookKey'), 'Required key "GetVaultMarketGradingSignalResponse[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "GetVaultMarketGradingSignalResponse[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'rawMarkQuality'), 'Required key "GetVaultMarketGradingSignalResponse[rawMarkQuality]" is missing from JSON.');
+        assert(json[r'rawMarkQuality'] != null, 'Required key "GetVaultMarketGradingSignalResponse[rawMarkQuality]" has a null value in JSON.');
+        assert(json.containsKey(r'graded'), 'Required key "GetVaultMarketGradingSignalResponse[graded]" is missing from JSON.');
+        assert(json[r'graded'] != null, 'Required key "GetVaultMarketGradingSignalResponse[graded]" has a null value in JSON.');
+        assert(json.containsKey(r'graders'), 'Required key "GetVaultMarketGradingSignalResponse[graders]" is missing from JSON.');
+        assert(json[r'graders'] != null, 'Required key "GetVaultMarketGradingSignalResponse[graders]" has a null value in JSON.');
+        assert(json.containsKey(r'worthIt'), 'Required key "GetVaultMarketGradingSignalResponse[worthIt]" is missing from JSON.');
+        assert(json[r'worthIt'] != null, 'Required key "GetVaultMarketGradingSignalResponse[worthIt]" has a null value in JSON.');
+        assert(json.containsKey(r'rawTier'), 'Required key "GetVaultMarketGradingSignalResponse[rawTier]" is missing from JSON.');
+        assert(json[r'rawTier'] != null, 'Required key "GetVaultMarketGradingSignalResponse[rawTier]" has a null value in JSON.');
+        assert(json.containsKey(r'myUnits'), 'Required key "GetVaultMarketGradingSignalResponse[myUnits]" is missing from JSON.');
+        assert(json[r'myUnits'] != null, 'Required key "GetVaultMarketGradingSignalResponse[myUnits]" has a null value in JSON.');
+        assert(json.containsKey(r'myRawUnits'), 'Required key "GetVaultMarketGradingSignalResponse[myRawUnits]" is missing from JSON.');
+        assert(json[r'myRawUnits'] != null, 'Required key "GetVaultMarketGradingSignalResponse[myRawUnits]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketGradingSignalResponse(
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
         rawMarkCents: json[r'rawMarkCents'] == null
-          ? null
-          : num.parse(json[r'rawMarkCents'].toString()),
-        rawMarkQuality: GetVaultMarketGradingSignalResponseRawMarkQualityEnum.fromJson(json[r'rawMarkQuality']),
+            ? null
+            : num.parse('${json[r'rawMarkCents']}'),
+        rawMarkQuality: GetVaultMarketGradingSignalResponseRawMarkQualityEnum.fromJson(json[r'rawMarkQuality'])!,
         graded: GetVaultMarketGradingSignalResponseGraded.listFromJson(json[r'graded']),
         graders: GetVaultMarketGradingSignalResponseGraders.listFromJson(json[r'graders']),
-        worthIt: mapValueOfType<bool>(json, r'worthIt'),
-        rawTier: GetVaultMarketGradingSignalResponseRawTierEnum.fromJson(json[r'rawTier']),
-        myUnits: json[r'myUnits'] is List
-          ? (json[r'myUnits'] as List).cast<String>()
-          : null,
-        myRawUnits: json[r'myRawUnits'] == null
-          ? null
-          : num.parse(json[r'myRawUnits'].toString()),
+        worthIt: mapValueOfType<bool>(json, r'worthIt')!,
+        rawTier: GetVaultMarketGradingSignalResponseRawTierEnum.fromJson(json[r'rawTier'])!,
+        myUnits: json[r'myUnits'] is Iterable
+            ? (json[r'myUnits'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        myRawUnits: num.parse('${json[r'myRawUnits']}'),
         cta: GetVaultMarketGradingSignalResponseCta.fromJson(json[r'cta']),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketGradingSignalResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketGradingSignalResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketGradingSignalResponse>[];
+  static List<GetVaultMarketGradingSignalResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketGradingSignalResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketGradingSignalResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketGradingSignalResponse> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketGradingSignalResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketGradingSignalResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketGradingSignalResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketGradingSignalResponse-objects as value to a dart map
-  static Map<String, List<GetVaultMarketGradingSignalResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketGradingSignalResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketGradingSignalResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketGradingSignalResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketGradingSignalResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'bookKey',
+    'rawMarkQuality',
+    'graded',
+    'graders',
+    'worthIt',
+    'rawTier',
+    'myUnits',
+    'myRawUnits',
+  };
 }
 
 
-class GetVaultMarketGradingSignalResponseRawMarkQualityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketGradingSignalResponseRawMarkQualityEnum._(this.value);
+enum GetVaultMarketGradingSignalResponseRawMarkQualityEnum {
+  none._(r'none'),
+  C._(r'C'),
+  A._(r'A'),
+  B._(r'B'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketGradingSignalResponseRawMarkQualityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = GetVaultMarketGradingSignalResponseRawMarkQualityEnum._(r'none');
-  static const C = GetVaultMarketGradingSignalResponseRawMarkQualityEnum._(r'C');
-  static const A = GetVaultMarketGradingSignalResponseRawMarkQualityEnum._(r'A');
-  static const B = GetVaultMarketGradingSignalResponseRawMarkQualityEnum._(r'B');
+  /// Returns the instance of [GetVaultMarketGradingSignalResponseRawMarkQualityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketGradingSignalResponseRawMarkQualityEnum? fromJson(dynamic value) => GetVaultMarketGradingSignalResponseRawMarkQualityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketGradingSignalResponseRawMarkQualityEnum].
-  static const values = <GetVaultMarketGradingSignalResponseRawMarkQualityEnum>[
-    none,
-    C,
-    A,
-    B,
-  ];
-
-  static GetVaultMarketGradingSignalResponseRawMarkQualityEnum fromJson(dynamic value) =>
-    GetVaultMarketGradingSignalResponseRawMarkQualityEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketGradingSignalResponseRawMarkQualityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketGradingSignalResponseRawMarkQualityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketGradingSignalResponseRawMarkQualityEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketGradingSignalResponseRawMarkQualityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketGradingSignalResponseRawMarkQualityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketGradingSignalResponseRawMarkQualityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketGradingSignalResponseRawMarkQualityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketGradingSignalResponseRawMarkQualityEnum] to String,
@@ -198,9 +249,10 @@ class GetVaultMarketGradingSignalResponseRawMarkQualityEnumTypeTransformer {
 
   const GetVaultMarketGradingSignalResponseRawMarkQualityEnumTypeTransformer._();
 
-  String encode(GetVaultMarketGradingSignalResponseRawMarkQualityEnum data) => data.value;
+  String encode(GetVaultMarketGradingSignalResponseRawMarkQualityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketGradingSignalResponseRawMarkQualityEnum.
+  /// Returns the instance of [GetVaultMarketGradingSignalResponseRawMarkQualityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -208,15 +260,18 @@ class GetVaultMarketGradingSignalResponseRawMarkQualityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketGradingSignalResponseRawMarkQualityEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketGradingSignalResponseRawMarkQualityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketGradingSignalResponseRawMarkQualityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return GetVaultMarketGradingSignalResponseRawMarkQualityEnum.none;
         case r'C': return GetVaultMarketGradingSignalResponseRawMarkQualityEnum.C;
         case r'A': return GetVaultMarketGradingSignalResponseRawMarkQualityEnum.A;
         case r'B': return GetVaultMarketGradingSignalResponseRawMarkQualityEnum.B;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -224,44 +279,49 @@ class GetVaultMarketGradingSignalResponseRawMarkQualityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketGradingSignalResponseRawMarkQualityEnumTypeTransformer] instance.
-  static GetVaultMarketGradingSignalResponseRawMarkQualityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketGradingSignalResponseRawMarkQualityEnumTypeTransformer? _instance;
 }
 
 
 
-class GetVaultMarketGradingSignalResponseRawTierEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketGradingSignalResponseRawTierEnum._(this.value);
+enum GetVaultMarketGradingSignalResponseRawTierEnum {
+  thin._(r'thin'),
+  closed._(r'closed'),
+  standard._(r'standard'),
+  deep._(r'deep'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketGradingSignalResponseRawTierEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const closed = GetVaultMarketGradingSignalResponseRawTierEnum._(r'closed');
-  static const standard = GetVaultMarketGradingSignalResponseRawTierEnum._(r'standard');
-  static const deep = GetVaultMarketGradingSignalResponseRawTierEnum._(r'deep');
-  static const thin = GetVaultMarketGradingSignalResponseRawTierEnum._(r'thin');
+  /// Returns the instance of [GetVaultMarketGradingSignalResponseRawTierEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketGradingSignalResponseRawTierEnum? fromJson(dynamic value) => GetVaultMarketGradingSignalResponseRawTierEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketGradingSignalResponseRawTierEnum].
-  static const values = <GetVaultMarketGradingSignalResponseRawTierEnum>[
-    closed,
-    standard,
-    deep,
-    thin,
-  ];
-
-  static GetVaultMarketGradingSignalResponseRawTierEnum fromJson(dynamic value) =>
-    GetVaultMarketGradingSignalResponseRawTierEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketGradingSignalResponseRawTierEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketGradingSignalResponseRawTierEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketGradingSignalResponseRawTierEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketGradingSignalResponseRawTierEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketGradingSignalResponseRawTierEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketGradingSignalResponseRawTierEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketGradingSignalResponseRawTierEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketGradingSignalResponseRawTierEnum] to String,
@@ -271,9 +331,10 @@ class GetVaultMarketGradingSignalResponseRawTierEnumTypeTransformer {
 
   const GetVaultMarketGradingSignalResponseRawTierEnumTypeTransformer._();
 
-  String encode(GetVaultMarketGradingSignalResponseRawTierEnum data) => data.value;
+  String encode(GetVaultMarketGradingSignalResponseRawTierEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketGradingSignalResponseRawTierEnum.
+  /// Returns the instance of [GetVaultMarketGradingSignalResponseRawTierEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -281,15 +342,18 @@ class GetVaultMarketGradingSignalResponseRawTierEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketGradingSignalResponseRawTierEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketGradingSignalResponseRawTierEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketGradingSignalResponseRawTierEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'thin': return GetVaultMarketGradingSignalResponseRawTierEnum.thin;
         case r'closed': return GetVaultMarketGradingSignalResponseRawTierEnum.closed;
         case r'standard': return GetVaultMarketGradingSignalResponseRawTierEnum.standard;
         case r'deep': return GetVaultMarketGradingSignalResponseRawTierEnum.deep;
-        case r'thin': return GetVaultMarketGradingSignalResponseRawTierEnum.thin;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -297,8 +361,8 @@ class GetVaultMarketGradingSignalResponseRawTierEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketGradingSignalResponseRawTierEnumTypeTransformer] instance.
-  static GetVaultMarketGradingSignalResponseRawTierEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketGradingSignalResponseRawTierEnumTypeTransformer? _instance;
 }
 
 

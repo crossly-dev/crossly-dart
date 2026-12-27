@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateWeb3SolanaOrderConfirmRequest {
   /// Returns a new [CreateWeb3SolanaOrderConfirmRequest] instance.
   CreateWeb3SolanaOrderConfirmRequest({
-    @required this.signature,
-    @required this.action,
+    required this.signature,
+    required this.action,
     this.buyer,
   });
 
@@ -22,30 +22,38 @@ class CreateWeb3SolanaOrderConfirmRequest {
 
   CreateWeb3SolanaOrderConfirmRequestActionEnum action;
 
-  String buyer;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? buyer;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWeb3SolanaOrderConfirmRequest &&
-     other.signature == signature &&
-     other.action == action &&
-     other.buyer == buyer;
+    other.signature == signature &&
+    other.action == action &&
+    other.buyer == buyer;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (signature == null ? 0 : signature.hashCode) +
-    (action == null ? 0 : action.hashCode) +
-    (buyer == null ? 0 : buyer.hashCode);
+    // ignore: unnecessary_parenthesis
+    (signature.hashCode) +
+    (action.hashCode) +
+    (buyer == null ? 0 : buyer!.hashCode);
 
   @override
   String toString() => 'CreateWeb3SolanaOrderConfirmRequest[signature=$signature, action=$action, buyer=$buyer]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'signature'] = signature;
-      json[r'action'] = action;
-    if (buyer != null) {
-      json[r'buyer'] = buyer;
+      json[r'signature'] = this.signature;
+      json[r'action'] = this.action;
+    if (this.buyer != null) {
+      json[r'buyer'] = this.buyer;
+    } else {
+      json[r'buyer'] = null;
     }
     return json;
   }
@@ -53,80 +61,113 @@ class CreateWeb3SolanaOrderConfirmRequest {
   /// Returns a new [CreateWeb3SolanaOrderConfirmRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWeb3SolanaOrderConfirmRequest fromJson(dynamic value) {
+  static CreateWeb3SolanaOrderConfirmRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'signature'), 'Required key "CreateWeb3SolanaOrderConfirmRequest[signature]" is missing from JSON.');
+        assert(json[r'signature'] != null, 'Required key "CreateWeb3SolanaOrderConfirmRequest[signature]" has a null value in JSON.');
+        assert(json.containsKey(r'action'), 'Required key "CreateWeb3SolanaOrderConfirmRequest[action]" is missing from JSON.');
+        assert(json[r'action'] != null, 'Required key "CreateWeb3SolanaOrderConfirmRequest[action]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWeb3SolanaOrderConfirmRequest(
-        signature: mapValueOfType<String>(json, r'signature'),
-        action: CreateWeb3SolanaOrderConfirmRequestActionEnum.fromJson(json[r'action']),
+        signature: mapValueOfType<String>(json, r'signature')!,
+        action: CreateWeb3SolanaOrderConfirmRequestActionEnum.fromJson(json[r'action'])!,
         buyer: mapValueOfType<String>(json, r'buyer'),
       );
     }
     return null;
   }
 
-  static List<CreateWeb3SolanaOrderConfirmRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWeb3SolanaOrderConfirmRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWeb3SolanaOrderConfirmRequest>[];
+  static List<CreateWeb3SolanaOrderConfirmRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWeb3SolanaOrderConfirmRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWeb3SolanaOrderConfirmRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWeb3SolanaOrderConfirmRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWeb3SolanaOrderConfirmRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWeb3SolanaOrderConfirmRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWeb3SolanaOrderConfirmRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWeb3SolanaOrderConfirmRequest-objects as value to a dart map
-  static Map<String, List<CreateWeb3SolanaOrderConfirmRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWeb3SolanaOrderConfirmRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWeb3SolanaOrderConfirmRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWeb3SolanaOrderConfirmRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWeb3SolanaOrderConfirmRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'signature',
+    'action',
+  };
 }
 
 
-class CreateWeb3SolanaOrderConfirmRequestActionEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWeb3SolanaOrderConfirmRequestActionEnum._(this.value);
+enum CreateWeb3SolanaOrderConfirmRequestActionEnum {
+  delist._(r'delist'),
+  buy._(r'buy'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWeb3SolanaOrderConfirmRequestActionEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const delist = CreateWeb3SolanaOrderConfirmRequestActionEnum._(r'delist');
-  static const buy = CreateWeb3SolanaOrderConfirmRequestActionEnum._(r'buy');
+  /// Returns the instance of [CreateWeb3SolanaOrderConfirmRequestActionEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWeb3SolanaOrderConfirmRequestActionEnum? fromJson(dynamic value) => CreateWeb3SolanaOrderConfirmRequestActionEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWeb3SolanaOrderConfirmRequestActionEnum].
-  static const values = <CreateWeb3SolanaOrderConfirmRequestActionEnum>[
-    delist,
-    buy,
-  ];
-
-  static CreateWeb3SolanaOrderConfirmRequestActionEnum fromJson(dynamic value) =>
-    CreateWeb3SolanaOrderConfirmRequestActionEnumTypeTransformer().decode(value);
-
-  static List<CreateWeb3SolanaOrderConfirmRequestActionEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWeb3SolanaOrderConfirmRequestActionEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWeb3SolanaOrderConfirmRequestActionEnum>[];
+  /// Returns a [List] containing instances of [CreateWeb3SolanaOrderConfirmRequestActionEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWeb3SolanaOrderConfirmRequestActionEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWeb3SolanaOrderConfirmRequestActionEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWeb3SolanaOrderConfirmRequestActionEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWeb3SolanaOrderConfirmRequestActionEnum] to String,
@@ -136,9 +177,10 @@ class CreateWeb3SolanaOrderConfirmRequestActionEnumTypeTransformer {
 
   const CreateWeb3SolanaOrderConfirmRequestActionEnumTypeTransformer._();
 
-  String encode(CreateWeb3SolanaOrderConfirmRequestActionEnum data) => data.value;
+  String encode(CreateWeb3SolanaOrderConfirmRequestActionEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWeb3SolanaOrderConfirmRequestActionEnum.
+  /// Returns the instance of [CreateWeb3SolanaOrderConfirmRequestActionEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -146,13 +188,16 @@ class CreateWeb3SolanaOrderConfirmRequestActionEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWeb3SolanaOrderConfirmRequestActionEnum decode(dynamic data, {bool allowNull}) {
+  CreateWeb3SolanaOrderConfirmRequestActionEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWeb3SolanaOrderConfirmRequestActionEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'delist': return CreateWeb3SolanaOrderConfirmRequestActionEnum.delist;
         case r'buy': return CreateWeb3SolanaOrderConfirmRequestActionEnum.buy;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -160,8 +205,8 @@ class CreateWeb3SolanaOrderConfirmRequestActionEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWeb3SolanaOrderConfirmRequestActionEnumTypeTransformer] instance.
-  static CreateWeb3SolanaOrderConfirmRequestActionEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWeb3SolanaOrderConfirmRequestActionEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,41 +13,45 @@ part of openapi.api;
 class GetWorldGameByGameResponseDataArtTrailer {
   /// Returns a new [GetWorldGameByGameResponseDataArtTrailer] instance.
   GetWorldGameByGameResponseDataArtTrailer({
-    @required this.url,
+    required this.url,
     this.posterUrl,
     this.external_,
   });
 
   String url;
 
-  String posterUrl;
+  String? posterUrl;
 
-  UpdateWorldExperienceGalleryRoleItemExternal external_;
+  UpdateWorldExperienceGalleryRoleItemExternal? external_;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldGameByGameResponseDataArtTrailer &&
-     other.url == url &&
-     other.posterUrl == posterUrl &&
-     other.external_ == external_;
+    other.url == url &&
+    other.posterUrl == posterUrl &&
+    other.external_ == external_;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (url == null ? 0 : url.hashCode) +
-    (posterUrl == null ? 0 : posterUrl.hashCode) +
-    (external_ == null ? 0 : external_.hashCode);
+    // ignore: unnecessary_parenthesis
+    (url.hashCode) +
+    (posterUrl == null ? 0 : posterUrl!.hashCode) +
+    (external_ == null ? 0 : external_!.hashCode);
 
   @override
   String toString() => 'GetWorldGameByGameResponseDataArtTrailer[url=$url, posterUrl=$posterUrl, external_=$external_]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'url'] = url;
-    if (posterUrl != null) {
-      json[r'posterUrl'] = posterUrl;
+      json[r'url'] = this.url;
+    if (this.posterUrl != null) {
+      json[r'posterUrl'] = this.posterUrl;
+    } else {
+      json[r'posterUrl'] = null;
     }
-    if (external_ != null) {
-      json[r'external'] = external_;
+    if (this.external_ != null) {
+      json[r'external'] = this.external_;
+    } else {
+      json[r'external'] = null;
     }
     return json;
   }
@@ -55,11 +59,21 @@ class GetWorldGameByGameResponseDataArtTrailer {
   /// Returns a new [GetWorldGameByGameResponseDataArtTrailer] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldGameByGameResponseDataArtTrailer fromJson(dynamic value) {
+  static GetWorldGameByGameResponseDataArtTrailer? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'url'), 'Required key "GetWorldGameByGameResponseDataArtTrailer[url]" is missing from JSON.');
+        assert(json[r'url'] != null, 'Required key "GetWorldGameByGameResponseDataArtTrailer[url]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldGameByGameResponseDataArtTrailer(
-        url: mapValueOfType<String>(json, r'url'),
+        url: mapValueOfType<String>(json, r'url')!,
         posterUrl: mapValueOfType<String>(json, r'posterUrl'),
         external_: UpdateWorldExperienceGalleryRoleItemExternal.fromJson(json[r'external']),
       );
@@ -67,36 +81,49 @@ class GetWorldGameByGameResponseDataArtTrailer {
     return null;
   }
 
-  static List<GetWorldGameByGameResponseDataArtTrailer> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameByGameResponseDataArtTrailer.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameByGameResponseDataArtTrailer>[];
+  static List<GetWorldGameByGameResponseDataArtTrailer> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameByGameResponseDataArtTrailer>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameByGameResponseDataArtTrailer.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldGameByGameResponseDataArtTrailer> mapFromJson(dynamic json) {
     final map = <String, GetWorldGameByGameResponseDataArtTrailer>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldGameByGameResponseDataArtTrailer.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldGameByGameResponseDataArtTrailer.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldGameByGameResponseDataArtTrailer-objects as value to a dart map
-  static Map<String, List<GetWorldGameByGameResponseDataArtTrailer>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldGameByGameResponseDataArtTrailer>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldGameByGameResponseDataArtTrailer>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldGameByGameResponseDataArtTrailer.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldGameByGameResponseDataArtTrailer.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'url',
+  };
 }
 

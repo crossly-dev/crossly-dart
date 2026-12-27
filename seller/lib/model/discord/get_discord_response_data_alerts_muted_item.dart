@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,48 +11,48 @@
 part of openapi.api;
 
 
-class GetDiscordResponseDataAlertsMutedItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetDiscordResponseDataAlertsMutedItem._(this.value);
+enum GetDiscordResponseDataAlertsMutedItem {
+  message._(r'message'),
+  sale._(r'sale'),
+  other._(r'other'),
+  shipBy._(r'ship_by'),
+  offer._(r'offer'),
+  disconnected._(r'disconnected'),
+  publishFailed._(r'publish_failed'),
+  delistFailed._(r'delist_failed'),
+  staleListing._(r'stale_listing'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetDiscordResponseDataAlertsMutedItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sale = GetDiscordResponseDataAlertsMutedItem._(r'sale');
-  static const message = GetDiscordResponseDataAlertsMutedItem._(r'message');
-  static const other = GetDiscordResponseDataAlertsMutedItem._(r'other');
-  static const shipBy = GetDiscordResponseDataAlertsMutedItem._(r'ship_by');
-  static const offer = GetDiscordResponseDataAlertsMutedItem._(r'offer');
-  static const disconnected = GetDiscordResponseDataAlertsMutedItem._(r'disconnected');
-  static const publishFailed = GetDiscordResponseDataAlertsMutedItem._(r'publish_failed');
-  static const delistFailed = GetDiscordResponseDataAlertsMutedItem._(r'delist_failed');
-  static const staleListing = GetDiscordResponseDataAlertsMutedItem._(r'stale_listing');
+  /// Returns the instance of [GetDiscordResponseDataAlertsMutedItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetDiscordResponseDataAlertsMutedItem? fromJson(dynamic value) => GetDiscordResponseDataAlertsMutedItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetDiscordResponseDataAlertsMutedItem].
-  static const values = <GetDiscordResponseDataAlertsMutedItem>[
-    sale,
-    message,
-    other,
-    shipBy,
-    offer,
-    disconnected,
-    publishFailed,
-    delistFailed,
-    staleListing,
-  ];
-
-  static GetDiscordResponseDataAlertsMutedItem fromJson(dynamic value) =>
-    GetDiscordResponseDataAlertsMutedItemTypeTransformer().decode(value);
-
-  static List<GetDiscordResponseDataAlertsMutedItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDiscordResponseDataAlertsMutedItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDiscordResponseDataAlertsMutedItem>[];
+  /// Returns a [List] containing instances of [GetDiscordResponseDataAlertsMutedItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetDiscordResponseDataAlertsMutedItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDiscordResponseDataAlertsMutedItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDiscordResponseDataAlertsMutedItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetDiscordResponseDataAlertsMutedItem] to String,
@@ -62,9 +62,11 @@ class GetDiscordResponseDataAlertsMutedItemTypeTransformer {
 
   const GetDiscordResponseDataAlertsMutedItemTypeTransformer._();
 
-  String encode(GetDiscordResponseDataAlertsMutedItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetDiscordResponseDataAlertsMutedItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetDiscordResponseDataAlertsMutedItem.
+  /// Returns the instance of [GetDiscordResponseDataAlertsMutedItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -72,11 +74,14 @@ class GetDiscordResponseDataAlertsMutedItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetDiscordResponseDataAlertsMutedItem decode(dynamic data, {bool allowNull}) {
+  GetDiscordResponseDataAlertsMutedItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetDiscordResponseDataAlertsMutedItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'sale': return GetDiscordResponseDataAlertsMutedItem.sale;
+      switch (data) {
         case r'message': return GetDiscordResponseDataAlertsMutedItem.message;
+        case r'sale': return GetDiscordResponseDataAlertsMutedItem.sale;
         case r'other': return GetDiscordResponseDataAlertsMutedItem.other;
         case r'ship_by': return GetDiscordResponseDataAlertsMutedItem.shipBy;
         case r'offer': return GetDiscordResponseDataAlertsMutedItem.offer;
@@ -85,7 +90,7 @@ class GetDiscordResponseDataAlertsMutedItemTypeTransformer {
         case r'delist_failed': return GetDiscordResponseDataAlertsMutedItem.delistFailed;
         case r'stale_listing': return GetDiscordResponseDataAlertsMutedItem.staleListing;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -93,7 +98,7 @@ class GetDiscordResponseDataAlertsMutedItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetDiscordResponseDataAlertsMutedItemTypeTransformer] instance.
-  static GetDiscordResponseDataAlertsMutedItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetDiscordResponseDataAlertsMutedItemTypeTransformer? _instance;
 }
 

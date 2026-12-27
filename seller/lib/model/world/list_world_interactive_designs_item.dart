@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,26 +14,26 @@ class ListWorldInteractiveDesignsItem {
   /// Returns a new [ListWorldInteractiveDesignsItem] instance.
   ListWorldInteractiveDesignsItem({
     this.latestVersion,
-    @required this.inReview,
-    @required this.id,
-    @required this.handle,
-    @required this.name,
+    required this.inReview,
+    required this.id,
+    required this.handle,
+    required this.name,
     this.description,
-    @required this.footprint,
-    @required this.tint,
-    @required this.priceBaseUnits,
+    required this.footprint,
+    required this.tint,
+    required this.priceBaseUnits,
     this.maxSupply,
-    @required this.model,
-    @required this.decorValue,
+    required this.model,
+    required this.decorValue,
     this.cosmeticId,
     this.liveVersion,
     this.withdrawnReason,
     this.archivedAt,
-    @required this.draftUpdatedAt,
-    @required this.createdAt,
+    required this.draftUpdatedAt,
+    required this.createdAt,
   });
 
-  ListWorldInteractiveDesignsItemLatestVersion latestVersion;
+  ListWorldInteractiveDesignsItemLatestVersion? latestVersion;
 
   bool inReview;
 
@@ -43,7 +43,7 @@ class ListWorldInteractiveDesignsItem {
 
   String name;
 
-  String description;
+  String? description;
 
   String footprint;
 
@@ -51,19 +51,19 @@ class ListWorldInteractiveDesignsItem {
 
   String priceBaseUnits;
 
-  num maxSupply;
+  num? maxSupply;
 
   String model;
 
   String decorValue;
 
-  String cosmeticId;
+  String? cosmeticId;
 
-  num liveVersion;
+  num? liveVersion;
 
-  String withdrawnReason;
+  String? withdrawnReason;
 
-  DateTime archivedAt;
+  DateTime? archivedAt;
 
   DateTime draftUpdatedAt;
 
@@ -71,151 +71,218 @@ class ListWorldInteractiveDesignsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldInteractiveDesignsItem &&
-     other.latestVersion == latestVersion &&
-     other.inReview == inReview &&
-     other.id == id &&
-     other.handle == handle &&
-     other.name == name &&
-     other.description == description &&
-     other.footprint == footprint &&
-     other.tint == tint &&
-     other.priceBaseUnits == priceBaseUnits &&
-     other.maxSupply == maxSupply &&
-     other.model == model &&
-     other.decorValue == decorValue &&
-     other.cosmeticId == cosmeticId &&
-     other.liveVersion == liveVersion &&
-     other.withdrawnReason == withdrawnReason &&
-     other.archivedAt == archivedAt &&
-     other.draftUpdatedAt == draftUpdatedAt &&
-     other.createdAt == createdAt;
+    other.latestVersion == latestVersion &&
+    other.inReview == inReview &&
+    other.id == id &&
+    other.handle == handle &&
+    other.name == name &&
+    other.description == description &&
+    other.footprint == footprint &&
+    other.tint == tint &&
+    other.priceBaseUnits == priceBaseUnits &&
+    other.maxSupply == maxSupply &&
+    other.model == model &&
+    other.decorValue == decorValue &&
+    other.cosmeticId == cosmeticId &&
+    other.liveVersion == liveVersion &&
+    other.withdrawnReason == withdrawnReason &&
+    other.archivedAt == archivedAt &&
+    other.draftUpdatedAt == draftUpdatedAt &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (latestVersion == null ? 0 : latestVersion.hashCode) +
-    (inReview == null ? 0 : inReview.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (handle == null ? 0 : handle.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (footprint == null ? 0 : footprint.hashCode) +
-    (tint == null ? 0 : tint.hashCode) +
-    (priceBaseUnits == null ? 0 : priceBaseUnits.hashCode) +
-    (maxSupply == null ? 0 : maxSupply.hashCode) +
-    (model == null ? 0 : model.hashCode) +
-    (decorValue == null ? 0 : decorValue.hashCode) +
-    (cosmeticId == null ? 0 : cosmeticId.hashCode) +
-    (liveVersion == null ? 0 : liveVersion.hashCode) +
-    (withdrawnReason == null ? 0 : withdrawnReason.hashCode) +
-    (archivedAt == null ? 0 : archivedAt.hashCode) +
-    (draftUpdatedAt == null ? 0 : draftUpdatedAt.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (latestVersion == null ? 0 : latestVersion!.hashCode) +
+    (inReview.hashCode) +
+    (id.hashCode) +
+    (handle.hashCode) +
+    (name.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (footprint.hashCode) +
+    (tint.hashCode) +
+    (priceBaseUnits.hashCode) +
+    (maxSupply == null ? 0 : maxSupply!.hashCode) +
+    (model.hashCode) +
+    (decorValue.hashCode) +
+    (cosmeticId == null ? 0 : cosmeticId!.hashCode) +
+    (liveVersion == null ? 0 : liveVersion!.hashCode) +
+    (withdrawnReason == null ? 0 : withdrawnReason!.hashCode) +
+    (archivedAt == null ? 0 : archivedAt!.hashCode) +
+    (draftUpdatedAt.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'ListWorldInteractiveDesignsItem[latestVersion=$latestVersion, inReview=$inReview, id=$id, handle=$handle, name=$name, description=$description, footprint=$footprint, tint=$tint, priceBaseUnits=$priceBaseUnits, maxSupply=$maxSupply, model=$model, decorValue=$decorValue, cosmeticId=$cosmeticId, liveVersion=$liveVersion, withdrawnReason=$withdrawnReason, archivedAt=$archivedAt, draftUpdatedAt=$draftUpdatedAt, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (latestVersion != null) {
-      json[r'latestVersion'] = latestVersion;
+    if (this.latestVersion != null) {
+      json[r'latestVersion'] = this.latestVersion;
+    } else {
+      json[r'latestVersion'] = null;
     }
-      json[r'inReview'] = inReview;
-      json[r'id'] = id;
-      json[r'handle'] = handle;
-      json[r'name'] = name;
-    if (description != null) {
-      json[r'description'] = description;
+      json[r'inReview'] = this.inReview;
+      json[r'id'] = this.id;
+      json[r'handle'] = this.handle;
+      json[r'name'] = this.name;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-      json[r'footprint'] = footprint;
-      json[r'tint'] = tint;
-      json[r'priceBaseUnits'] = priceBaseUnits;
-    if (maxSupply != null) {
-      json[r'maxSupply'] = maxSupply;
+      json[r'footprint'] = this.footprint;
+      json[r'tint'] = this.tint;
+      json[r'priceBaseUnits'] = this.priceBaseUnits;
+    if (this.maxSupply != null) {
+      json[r'maxSupply'] = this.maxSupply;
+    } else {
+      json[r'maxSupply'] = null;
     }
-      json[r'model'] = model;
-      json[r'decorValue'] = decorValue;
-    if (cosmeticId != null) {
-      json[r'cosmeticId'] = cosmeticId;
+      json[r'model'] = this.model;
+      json[r'decorValue'] = this.decorValue;
+    if (this.cosmeticId != null) {
+      json[r'cosmeticId'] = this.cosmeticId;
+    } else {
+      json[r'cosmeticId'] = null;
     }
-    if (liveVersion != null) {
-      json[r'liveVersion'] = liveVersion;
+    if (this.liveVersion != null) {
+      json[r'liveVersion'] = this.liveVersion;
+    } else {
+      json[r'liveVersion'] = null;
     }
-    if (withdrawnReason != null) {
-      json[r'withdrawnReason'] = withdrawnReason;
+    if (this.withdrawnReason != null) {
+      json[r'withdrawnReason'] = this.withdrawnReason;
+    } else {
+      json[r'withdrawnReason'] = null;
     }
-    if (archivedAt != null) {
-      json[r'archivedAt'] = archivedAt.toUtc().toIso8601String();
+    if (this.archivedAt != null) {
+      json[r'archivedAt'] = this.archivedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'archivedAt'] = null;
     }
-      json[r'draftUpdatedAt'] = draftUpdatedAt.toUtc().toIso8601String();
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
+      json[r'draftUpdatedAt'] = this.draftUpdatedAt.toUtc().toIso8601String();
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
     return json;
   }
 
   /// Returns a new [ListWorldInteractiveDesignsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldInteractiveDesignsItem fromJson(dynamic value) {
+  static ListWorldInteractiveDesignsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'inReview'), 'Required key "ListWorldInteractiveDesignsItem[inReview]" is missing from JSON.');
+        assert(json[r'inReview'] != null, 'Required key "ListWorldInteractiveDesignsItem[inReview]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListWorldInteractiveDesignsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListWorldInteractiveDesignsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'handle'), 'Required key "ListWorldInteractiveDesignsItem[handle]" is missing from JSON.');
+        assert(json[r'handle'] != null, 'Required key "ListWorldInteractiveDesignsItem[handle]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListWorldInteractiveDesignsItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListWorldInteractiveDesignsItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'footprint'), 'Required key "ListWorldInteractiveDesignsItem[footprint]" is missing from JSON.');
+        assert(json[r'footprint'] != null, 'Required key "ListWorldInteractiveDesignsItem[footprint]" has a null value in JSON.');
+        assert(json.containsKey(r'tint'), 'Required key "ListWorldInteractiveDesignsItem[tint]" is missing from JSON.');
+        assert(json[r'tint'] != null, 'Required key "ListWorldInteractiveDesignsItem[tint]" has a null value in JSON.');
+        assert(json.containsKey(r'priceBaseUnits'), 'Required key "ListWorldInteractiveDesignsItem[priceBaseUnits]" is missing from JSON.');
+        assert(json[r'priceBaseUnits'] != null, 'Required key "ListWorldInteractiveDesignsItem[priceBaseUnits]" has a null value in JSON.');
+        assert(json.containsKey(r'model'), 'Required key "ListWorldInteractiveDesignsItem[model]" is missing from JSON.');
+        assert(json[r'model'] != null, 'Required key "ListWorldInteractiveDesignsItem[model]" has a null value in JSON.');
+        assert(json.containsKey(r'decorValue'), 'Required key "ListWorldInteractiveDesignsItem[decorValue]" is missing from JSON.');
+        assert(json[r'decorValue'] != null, 'Required key "ListWorldInteractiveDesignsItem[decorValue]" has a null value in JSON.');
+        assert(json.containsKey(r'draftUpdatedAt'), 'Required key "ListWorldInteractiveDesignsItem[draftUpdatedAt]" is missing from JSON.');
+        assert(json[r'draftUpdatedAt'] != null, 'Required key "ListWorldInteractiveDesignsItem[draftUpdatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListWorldInteractiveDesignsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListWorldInteractiveDesignsItem[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorldInteractiveDesignsItem(
         latestVersion: ListWorldInteractiveDesignsItemLatestVersion.fromJson(json[r'latestVersion']),
-        inReview: mapValueOfType<bool>(json, r'inReview'),
-        id: mapValueOfType<String>(json, r'id'),
-        handle: mapValueOfType<String>(json, r'handle'),
-        name: mapValueOfType<String>(json, r'name'),
+        inReview: mapValueOfType<bool>(json, r'inReview')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        handle: mapValueOfType<String>(json, r'handle')!,
+        name: mapValueOfType<String>(json, r'name')!,
         description: mapValueOfType<String>(json, r'description'),
-        footprint: mapValueOfType<String>(json, r'footprint'),
-        tint: mapValueOfType<String>(json, r'tint'),
-        priceBaseUnits: mapValueOfType<String>(json, r'priceBaseUnits'),
+        footprint: mapValueOfType<String>(json, r'footprint')!,
+        tint: mapValueOfType<String>(json, r'tint')!,
+        priceBaseUnits: mapValueOfType<String>(json, r'priceBaseUnits')!,
         maxSupply: json[r'maxSupply'] == null
-          ? null
-          : num.parse(json[r'maxSupply'].toString()),
-        model: mapValueOfType<String>(json, r'model'),
-        decorValue: mapValueOfType<String>(json, r'decorValue'),
+            ? null
+            : num.parse('${json[r'maxSupply']}'),
+        model: mapValueOfType<String>(json, r'model')!,
+        decorValue: mapValueOfType<String>(json, r'decorValue')!,
         cosmeticId: mapValueOfType<String>(json, r'cosmeticId'),
         liveVersion: json[r'liveVersion'] == null
-          ? null
-          : num.parse(json[r'liveVersion'].toString()),
+            ? null
+            : num.parse('${json[r'liveVersion']}'),
         withdrawnReason: mapValueOfType<String>(json, r'withdrawnReason'),
-        archivedAt: mapDateTime(json, r'archivedAt', ''),
-        draftUpdatedAt: mapDateTime(json, r'draftUpdatedAt', ''),
-        createdAt: mapDateTime(json, r'createdAt', ''),
+        archivedAt: mapDateTime(json, r'archivedAt', r''),
+        draftUpdatedAt: mapDateTime(json, r'draftUpdatedAt', r'')!,
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
       );
     }
     return null;
   }
 
-  static List<ListWorldInteractiveDesignsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldInteractiveDesignsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldInteractiveDesignsItem>[];
+  static List<ListWorldInteractiveDesignsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldInteractiveDesignsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldInteractiveDesignsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldInteractiveDesignsItem> mapFromJson(dynamic json) {
     final map = <String, ListWorldInteractiveDesignsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldInteractiveDesignsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldInteractiveDesignsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldInteractiveDesignsItem-objects as value to a dart map
-  static Map<String, List<ListWorldInteractiveDesignsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldInteractiveDesignsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldInteractiveDesignsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldInteractiveDesignsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldInteractiveDesignsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'inReview',
+    'id',
+    'handle',
+    'name',
+    'footprint',
+    'tint',
+    'priceBaseUnits',
+    'model',
+    'decorValue',
+    'draftUpdatedAt',
+    'createdAt',
+  };
 }
 

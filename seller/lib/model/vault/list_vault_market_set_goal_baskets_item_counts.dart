@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class ListVaultMarketSetGoalBasketsItemCounts {
   /// Returns a new [ListVaultMarketSetGoalBasketsItemCounts] instance.
   ListVaultMarketSetGoalBasketsItemCounts({
-    @required this.working,
-    @required this.filled,
-    @required this.cancelled,
-    @required this.rejected,
+    required this.working,
+    required this.filled,
+    required this.cancelled,
+    required this.rejected,
   });
 
   num working;
@@ -29,85 +29,109 @@ class ListVaultMarketSetGoalBasketsItemCounts {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketSetGoalBasketsItemCounts &&
-     other.working == working &&
-     other.filled == filled &&
-     other.cancelled == cancelled &&
-     other.rejected == rejected;
+    other.working == working &&
+    other.filled == filled &&
+    other.cancelled == cancelled &&
+    other.rejected == rejected;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (working == null ? 0 : working.hashCode) +
-    (filled == null ? 0 : filled.hashCode) +
-    (cancelled == null ? 0 : cancelled.hashCode) +
-    (rejected == null ? 0 : rejected.hashCode);
+    // ignore: unnecessary_parenthesis
+    (working.hashCode) +
+    (filled.hashCode) +
+    (cancelled.hashCode) +
+    (rejected.hashCode);
 
   @override
   String toString() => 'ListVaultMarketSetGoalBasketsItemCounts[working=$working, filled=$filled, cancelled=$cancelled, rejected=$rejected]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'working'] = working;
-      json[r'filled'] = filled;
-      json[r'cancelled'] = cancelled;
-      json[r'rejected'] = rejected;
+      json[r'working'] = this.working;
+      json[r'filled'] = this.filled;
+      json[r'cancelled'] = this.cancelled;
+      json[r'rejected'] = this.rejected;
     return json;
   }
 
   /// Returns a new [ListVaultMarketSetGoalBasketsItemCounts] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketSetGoalBasketsItemCounts fromJson(dynamic value) {
+  static ListVaultMarketSetGoalBasketsItemCounts? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'working'), 'Required key "ListVaultMarketSetGoalBasketsItemCounts[working]" is missing from JSON.');
+        assert(json[r'working'] != null, 'Required key "ListVaultMarketSetGoalBasketsItemCounts[working]" has a null value in JSON.');
+        assert(json.containsKey(r'filled'), 'Required key "ListVaultMarketSetGoalBasketsItemCounts[filled]" is missing from JSON.');
+        assert(json[r'filled'] != null, 'Required key "ListVaultMarketSetGoalBasketsItemCounts[filled]" has a null value in JSON.');
+        assert(json.containsKey(r'cancelled'), 'Required key "ListVaultMarketSetGoalBasketsItemCounts[cancelled]" is missing from JSON.');
+        assert(json[r'cancelled'] != null, 'Required key "ListVaultMarketSetGoalBasketsItemCounts[cancelled]" has a null value in JSON.');
+        assert(json.containsKey(r'rejected'), 'Required key "ListVaultMarketSetGoalBasketsItemCounts[rejected]" is missing from JSON.');
+        assert(json[r'rejected'] != null, 'Required key "ListVaultMarketSetGoalBasketsItemCounts[rejected]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketSetGoalBasketsItemCounts(
-        working: json[r'working'] == null
-          ? null
-          : num.parse(json[r'working'].toString()),
-        filled: json[r'filled'] == null
-          ? null
-          : num.parse(json[r'filled'].toString()),
-        cancelled: json[r'cancelled'] == null
-          ? null
-          : num.parse(json[r'cancelled'].toString()),
-        rejected: json[r'rejected'] == null
-          ? null
-          : num.parse(json[r'rejected'].toString()),
+        working: num.parse('${json[r'working']}'),
+        filled: num.parse('${json[r'filled']}'),
+        cancelled: num.parse('${json[r'cancelled']}'),
+        rejected: num.parse('${json[r'rejected']}'),
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketSetGoalBasketsItemCounts> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketSetGoalBasketsItemCounts.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketSetGoalBasketsItemCounts>[];
+  static List<ListVaultMarketSetGoalBasketsItemCounts> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketSetGoalBasketsItemCounts>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketSetGoalBasketsItemCounts.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketSetGoalBasketsItemCounts> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketSetGoalBasketsItemCounts>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketSetGoalBasketsItemCounts.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketSetGoalBasketsItemCounts.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketSetGoalBasketsItemCounts-objects as value to a dart map
-  static Map<String, List<ListVaultMarketSetGoalBasketsItemCounts>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketSetGoalBasketsItemCounts>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketSetGoalBasketsItemCounts>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketSetGoalBasketsItemCounts.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketSetGoalBasketsItemCounts.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'working',
+    'filled',
+    'cancelled',
+    'rejected',
+  };
 }
 

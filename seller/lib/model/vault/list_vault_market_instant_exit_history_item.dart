@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,94 +14,104 @@ class ListVaultMarketInstantExitHistoryItem {
   /// Returns a new [ListVaultMarketInstantExitHistoryItem] instance.
   ListVaultMarketInstantExitHistoryItem({
     this.key,
-    @required this.createdAt,
-    @required this.id,
-    @required this.userId,
-    @required this.status,
+    required this.createdAt,
+    required this.status,
+    required this.id,
+    required this.userId,
     this.orderId,
     this.vaultItemId,
-    @required this.bookKey,
+    required this.bookKey,
     this.markCents,
-    @required this.quotedCents,
+    required this.quotedCents,
     this.filledCents,
   });
 
-  CreateVaultMarketMmLpResponseKey key;
+  CreateVaultMarketMmLpResponseKey? key;
 
   String createdAt;
+
+  String status;
 
   String id;
 
   String userId;
 
-  String status;
+  String? orderId;
 
-  String orderId;
-
-  String vaultItemId;
+  String? vaultItemId;
 
   String bookKey;
 
-  num markCents;
+  num? markCents;
 
   num quotedCents;
 
-  num filledCents;
+  num? filledCents;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketInstantExitHistoryItem &&
-     other.key == key &&
-     other.createdAt == createdAt &&
-     other.id == id &&
-     other.userId == userId &&
-     other.status == status &&
-     other.orderId == orderId &&
-     other.vaultItemId == vaultItemId &&
-     other.bookKey == bookKey &&
-     other.markCents == markCents &&
-     other.quotedCents == quotedCents &&
-     other.filledCents == filledCents;
+    other.key == key &&
+    other.createdAt == createdAt &&
+    other.status == status &&
+    other.id == id &&
+    other.userId == userId &&
+    other.orderId == orderId &&
+    other.vaultItemId == vaultItemId &&
+    other.bookKey == bookKey &&
+    other.markCents == markCents &&
+    other.quotedCents == quotedCents &&
+    other.filledCents == filledCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (userId == null ? 0 : userId.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (orderId == null ? 0 : orderId.hashCode) +
-    (vaultItemId == null ? 0 : vaultItemId.hashCode) +
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (markCents == null ? 0 : markCents.hashCode) +
-    (quotedCents == null ? 0 : quotedCents.hashCode) +
-    (filledCents == null ? 0 : filledCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key == null ? 0 : key!.hashCode) +
+    (createdAt.hashCode) +
+    (status.hashCode) +
+    (id.hashCode) +
+    (userId.hashCode) +
+    (orderId == null ? 0 : orderId!.hashCode) +
+    (vaultItemId == null ? 0 : vaultItemId!.hashCode) +
+    (bookKey.hashCode) +
+    (markCents == null ? 0 : markCents!.hashCode) +
+    (quotedCents.hashCode) +
+    (filledCents == null ? 0 : filledCents!.hashCode);
 
   @override
-  String toString() => 'ListVaultMarketInstantExitHistoryItem[key=$key, createdAt=$createdAt, id=$id, userId=$userId, status=$status, orderId=$orderId, vaultItemId=$vaultItemId, bookKey=$bookKey, markCents=$markCents, quotedCents=$quotedCents, filledCents=$filledCents]';
+  String toString() => 'ListVaultMarketInstantExitHistoryItem[key=$key, createdAt=$createdAt, status=$status, id=$id, userId=$userId, orderId=$orderId, vaultItemId=$vaultItemId, bookKey=$bookKey, markCents=$markCents, quotedCents=$quotedCents, filledCents=$filledCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (key != null) {
-      json[r'key'] = key;
+    if (this.key != null) {
+      json[r'key'] = this.key;
+    } else {
+      json[r'key'] = null;
     }
-      json[r'createdAt'] = createdAt;
-      json[r'id'] = id;
-      json[r'userId'] = userId;
-      json[r'status'] = status;
-    if (orderId != null) {
-      json[r'orderId'] = orderId;
+      json[r'createdAt'] = this.createdAt;
+      json[r'status'] = this.status;
+      json[r'id'] = this.id;
+      json[r'userId'] = this.userId;
+    if (this.orderId != null) {
+      json[r'orderId'] = this.orderId;
+    } else {
+      json[r'orderId'] = null;
     }
-    if (vaultItemId != null) {
-      json[r'vaultItemId'] = vaultItemId;
+    if (this.vaultItemId != null) {
+      json[r'vaultItemId'] = this.vaultItemId;
+    } else {
+      json[r'vaultItemId'] = null;
     }
-      json[r'bookKey'] = bookKey;
-    if (markCents != null) {
-      json[r'markCents'] = markCents;
+      json[r'bookKey'] = this.bookKey;
+    if (this.markCents != null) {
+      json[r'markCents'] = this.markCents;
+    } else {
+      json[r'markCents'] = null;
     }
-      json[r'quotedCents'] = quotedCents;
-    if (filledCents != null) {
-      json[r'filledCents'] = filledCents;
+      json[r'quotedCents'] = this.quotedCents;
+    if (this.filledCents != null) {
+      json[r'filledCents'] = this.filledCents;
+    } else {
+      json[r'filledCents'] = null;
     }
     return json;
   }
@@ -109,62 +119,98 @@ class ListVaultMarketInstantExitHistoryItem {
   /// Returns a new [ListVaultMarketInstantExitHistoryItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketInstantExitHistoryItem fromJson(dynamic value) {
+  static ListVaultMarketInstantExitHistoryItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'createdAt'), 'Required key "ListVaultMarketInstantExitHistoryItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListVaultMarketInstantExitHistoryItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListVaultMarketInstantExitHistoryItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListVaultMarketInstantExitHistoryItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListVaultMarketInstantExitHistoryItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListVaultMarketInstantExitHistoryItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'userId'), 'Required key "ListVaultMarketInstantExitHistoryItem[userId]" is missing from JSON.');
+        assert(json[r'userId'] != null, 'Required key "ListVaultMarketInstantExitHistoryItem[userId]" has a null value in JSON.');
+        assert(json.containsKey(r'bookKey'), 'Required key "ListVaultMarketInstantExitHistoryItem[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "ListVaultMarketInstantExitHistoryItem[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'quotedCents'), 'Required key "ListVaultMarketInstantExitHistoryItem[quotedCents]" is missing from JSON.');
+        assert(json[r'quotedCents'] != null, 'Required key "ListVaultMarketInstantExitHistoryItem[quotedCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketInstantExitHistoryItem(
         key: CreateVaultMarketMmLpResponseKey.fromJson(json[r'key']),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        id: mapValueOfType<String>(json, r'id'),
-        userId: mapValueOfType<String>(json, r'userId'),
-        status: mapValueOfType<String>(json, r'status'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        status: mapValueOfType<String>(json, r'status')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        userId: mapValueOfType<String>(json, r'userId')!,
         orderId: mapValueOfType<String>(json, r'orderId'),
         vaultItemId: mapValueOfType<String>(json, r'vaultItemId'),
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
         markCents: json[r'markCents'] == null
-          ? null
-          : num.parse(json[r'markCents'].toString()),
-        quotedCents: json[r'quotedCents'] == null
-          ? null
-          : num.parse(json[r'quotedCents'].toString()),
+            ? null
+            : num.parse('${json[r'markCents']}'),
+        quotedCents: num.parse('${json[r'quotedCents']}'),
         filledCents: json[r'filledCents'] == null
-          ? null
-          : num.parse(json[r'filledCents'].toString()),
+            ? null
+            : num.parse('${json[r'filledCents']}'),
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketInstantExitHistoryItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketInstantExitHistoryItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketInstantExitHistoryItem>[];
+  static List<ListVaultMarketInstantExitHistoryItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketInstantExitHistoryItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketInstantExitHistoryItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketInstantExitHistoryItem> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketInstantExitHistoryItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketInstantExitHistoryItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketInstantExitHistoryItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketInstantExitHistoryItem-objects as value to a dart map
-  static Map<String, List<ListVaultMarketInstantExitHistoryItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketInstantExitHistoryItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketInstantExitHistoryItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketInstantExitHistoryItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketInstantExitHistoryItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'createdAt',
+    'status',
+    'id',
+    'userId',
+    'bookKey',
+    'quotedCents',
+  };
 }
 

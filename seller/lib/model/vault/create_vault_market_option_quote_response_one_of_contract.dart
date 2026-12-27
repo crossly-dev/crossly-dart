@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,22 +13,22 @@ part of openapi.api;
 class CreateVaultMarketOptionQuoteResponseOneOfContract {
   /// Returns a new [CreateVaultMarketOptionQuoteResponseOneOfContract] instance.
   CreateVaultMarketOptionQuoteResponseOneOfContract({
-    @required this.id,
-    @required this.symbol,
-    @required this.type,
-    @required this.strikeCents,
-    @required this.expiryDay,
-    @required this.expiresAt,
-    @required this.cycle,
-    @required this.status,
+    required this.id,
+    required this.symbol,
+    required this.type,
+    required this.strikeCents,
+    required this.expiryDay,
+    required this.expiresAt,
+    required this.cycle,
+    required this.status,
     this.lastPriceCents,
-    @required this.openInterestMilli,
+    required this.openInterestMilli,
     this.partnerSymbol,
-    @required this.seriesId,
-    @required this.underlyingKind,
-    @required this.underlying,
-    @required this.underlyingName,
-    @required this.code,
+    required this.seriesId,
+    required this.underlyingKind,
+    required this.underlying,
+    required this.underlyingName,
+    required this.code,
   });
 
   String id;
@@ -47,11 +47,11 @@ class CreateVaultMarketOptionQuoteResponseOneOfContract {
 
   CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum status;
 
-  num lastPriceCents;
+  num? lastPriceCents;
 
   num openInterestMilli;
 
-  String partnerSymbol;
+  String? partnerSymbol;
 
   String seriesId;
 
@@ -65,167 +65,236 @@ class CreateVaultMarketOptionQuoteResponseOneOfContract {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketOptionQuoteResponseOneOfContract &&
-     other.id == id &&
-     other.symbol == symbol &&
-     other.type == type &&
-     other.strikeCents == strikeCents &&
-     other.expiryDay == expiryDay &&
-     other.expiresAt == expiresAt &&
-     other.cycle == cycle &&
-     other.status == status &&
-     other.lastPriceCents == lastPriceCents &&
-     other.openInterestMilli == openInterestMilli &&
-     other.partnerSymbol == partnerSymbol &&
-     other.seriesId == seriesId &&
-     other.underlyingKind == underlyingKind &&
-     other.underlying == underlying &&
-     other.underlyingName == underlyingName &&
-     other.code == code;
+    other.id == id &&
+    other.symbol == symbol &&
+    other.type == type &&
+    other.strikeCents == strikeCents &&
+    other.expiryDay == expiryDay &&
+    other.expiresAt == expiresAt &&
+    other.cycle == cycle &&
+    other.status == status &&
+    other.lastPriceCents == lastPriceCents &&
+    other.openInterestMilli == openInterestMilli &&
+    other.partnerSymbol == partnerSymbol &&
+    other.seriesId == seriesId &&
+    other.underlyingKind == underlyingKind &&
+    other.underlying == underlying &&
+    other.underlyingName == underlyingName &&
+    other.code == code;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (symbol == null ? 0 : symbol.hashCode) +
-    (type == null ? 0 : type.hashCode) +
-    (strikeCents == null ? 0 : strikeCents.hashCode) +
-    (expiryDay == null ? 0 : expiryDay.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (cycle == null ? 0 : cycle.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (lastPriceCents == null ? 0 : lastPriceCents.hashCode) +
-    (openInterestMilli == null ? 0 : openInterestMilli.hashCode) +
-    (partnerSymbol == null ? 0 : partnerSymbol.hashCode) +
-    (seriesId == null ? 0 : seriesId.hashCode) +
-    (underlyingKind == null ? 0 : underlyingKind.hashCode) +
-    (underlying == null ? 0 : underlying.hashCode) +
-    (underlyingName == null ? 0 : underlyingName.hashCode) +
-    (code == null ? 0 : code.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (symbol.hashCode) +
+    (type.hashCode) +
+    (strikeCents.hashCode) +
+    (expiryDay.hashCode) +
+    (expiresAt.hashCode) +
+    (cycle.hashCode) +
+    (status.hashCode) +
+    (lastPriceCents == null ? 0 : lastPriceCents!.hashCode) +
+    (openInterestMilli.hashCode) +
+    (partnerSymbol == null ? 0 : partnerSymbol!.hashCode) +
+    (seriesId.hashCode) +
+    (underlyingKind.hashCode) +
+    (underlying.hashCode) +
+    (underlyingName.hashCode) +
+    (code.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketOptionQuoteResponseOneOfContract[id=$id, symbol=$symbol, type=$type, strikeCents=$strikeCents, expiryDay=$expiryDay, expiresAt=$expiresAt, cycle=$cycle, status=$status, lastPriceCents=$lastPriceCents, openInterestMilli=$openInterestMilli, partnerSymbol=$partnerSymbol, seriesId=$seriesId, underlyingKind=$underlyingKind, underlying=$underlying, underlyingName=$underlyingName, code=$code]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'symbol'] = symbol;
-      json[r'type'] = type;
-      json[r'strikeCents'] = strikeCents;
-      json[r'expiryDay'] = expiryDay;
-      json[r'expiresAt'] = expiresAt;
-      json[r'cycle'] = cycle;
-      json[r'status'] = status;
-    if (lastPriceCents != null) {
-      json[r'lastPriceCents'] = lastPriceCents;
+      json[r'id'] = this.id;
+      json[r'symbol'] = this.symbol;
+      json[r'type'] = this.type;
+      json[r'strikeCents'] = this.strikeCents;
+      json[r'expiryDay'] = this.expiryDay;
+      json[r'expiresAt'] = this.expiresAt;
+      json[r'cycle'] = this.cycle;
+      json[r'status'] = this.status;
+    if (this.lastPriceCents != null) {
+      json[r'lastPriceCents'] = this.lastPriceCents;
+    } else {
+      json[r'lastPriceCents'] = null;
     }
-      json[r'openInterestMilli'] = openInterestMilli;
-    if (partnerSymbol != null) {
-      json[r'partnerSymbol'] = partnerSymbol;
+      json[r'openInterestMilli'] = this.openInterestMilli;
+    if (this.partnerSymbol != null) {
+      json[r'partnerSymbol'] = this.partnerSymbol;
+    } else {
+      json[r'partnerSymbol'] = null;
     }
-      json[r'seriesId'] = seriesId;
-      json[r'underlyingKind'] = underlyingKind;
-      json[r'underlying'] = underlying;
-      json[r'underlyingName'] = underlyingName;
-      json[r'code'] = code;
+      json[r'seriesId'] = this.seriesId;
+      json[r'underlyingKind'] = this.underlyingKind;
+      json[r'underlying'] = this.underlying;
+      json[r'underlyingName'] = this.underlyingName;
+      json[r'code'] = this.code;
     return json;
   }
 
   /// Returns a new [CreateVaultMarketOptionQuoteResponseOneOfContract] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketOptionQuoteResponseOneOfContract fromJson(dynamic value) {
+  static CreateVaultMarketOptionQuoteResponseOneOfContract? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[id]" has a null value in JSON.');
+        assert(json.containsKey(r'symbol'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[symbol]" is missing from JSON.');
+        assert(json[r'symbol'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[symbol]" has a null value in JSON.');
+        assert(json.containsKey(r'type'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[type]" has a null value in JSON.');
+        assert(json.containsKey(r'strikeCents'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[strikeCents]" is missing from JSON.');
+        assert(json[r'strikeCents'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[strikeCents]" has a null value in JSON.');
+        assert(json.containsKey(r'expiryDay'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[expiryDay]" is missing from JSON.');
+        assert(json[r'expiryDay'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[expiryDay]" has a null value in JSON.');
+        assert(json.containsKey(r'expiresAt'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[expiresAt]" is missing from JSON.');
+        assert(json[r'expiresAt'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[expiresAt]" has a null value in JSON.');
+        assert(json.containsKey(r'cycle'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[cycle]" is missing from JSON.');
+        assert(json[r'cycle'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[cycle]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[status]" has a null value in JSON.');
+        assert(json.containsKey(r'openInterestMilli'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[openInterestMilli]" is missing from JSON.');
+        assert(json[r'openInterestMilli'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[openInterestMilli]" has a null value in JSON.');
+        assert(json.containsKey(r'seriesId'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[seriesId]" is missing from JSON.');
+        assert(json[r'seriesId'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[seriesId]" has a null value in JSON.');
+        assert(json.containsKey(r'underlyingKind'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[underlyingKind]" is missing from JSON.');
+        assert(json[r'underlyingKind'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[underlyingKind]" has a null value in JSON.');
+        assert(json.containsKey(r'underlying'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[underlying]" is missing from JSON.');
+        assert(json[r'underlying'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[underlying]" has a null value in JSON.');
+        assert(json.containsKey(r'underlyingName'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[underlyingName]" is missing from JSON.');
+        assert(json[r'underlyingName'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[underlyingName]" has a null value in JSON.');
+        assert(json.containsKey(r'code'), 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[code]" is missing from JSON.');
+        assert(json[r'code'] != null, 'Required key "CreateVaultMarketOptionQuoteResponseOneOfContract[code]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketOptionQuoteResponseOneOfContract(
-        id: mapValueOfType<String>(json, r'id'),
-        symbol: mapValueOfType<String>(json, r'symbol'),
-        type: CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum.fromJson(json[r'type']),
-        strikeCents: json[r'strikeCents'] == null
-          ? null
-          : num.parse(json[r'strikeCents'].toString()),
-        expiryDay: mapValueOfType<String>(json, r'expiryDay'),
-        expiresAt: mapValueOfType<String>(json, r'expiresAt'),
-        cycle: CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum.fromJson(json[r'cycle']),
-        status: CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.fromJson(json[r'status']),
+        id: mapValueOfType<String>(json, r'id')!,
+        symbol: mapValueOfType<String>(json, r'symbol')!,
+        type: CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum.fromJson(json[r'type'])!,
+        strikeCents: num.parse('${json[r'strikeCents']}'),
+        expiryDay: mapValueOfType<String>(json, r'expiryDay')!,
+        expiresAt: mapValueOfType<String>(json, r'expiresAt')!,
+        cycle: CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum.fromJson(json[r'cycle'])!,
+        status: CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.fromJson(json[r'status'])!,
         lastPriceCents: json[r'lastPriceCents'] == null
-          ? null
-          : num.parse(json[r'lastPriceCents'].toString()),
-        openInterestMilli: json[r'openInterestMilli'] == null
-          ? null
-          : num.parse(json[r'openInterestMilli'].toString()),
+            ? null
+            : num.parse('${json[r'lastPriceCents']}'),
+        openInterestMilli: num.parse('${json[r'openInterestMilli']}'),
         partnerSymbol: mapValueOfType<String>(json, r'partnerSymbol'),
-        seriesId: mapValueOfType<String>(json, r'seriesId'),
-        underlyingKind: CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum.fromJson(json[r'underlyingKind']),
-        underlying: mapValueOfType<String>(json, r'underlying'),
-        underlyingName: mapValueOfType<String>(json, r'underlyingName'),
-        code: mapValueOfType<String>(json, r'code'),
+        seriesId: mapValueOfType<String>(json, r'seriesId')!,
+        underlyingKind: CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum.fromJson(json[r'underlyingKind'])!,
+        underlying: mapValueOfType<String>(json, r'underlying')!,
+        underlyingName: mapValueOfType<String>(json, r'underlyingName')!,
+        code: mapValueOfType<String>(json, r'code')!,
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketOptionQuoteResponseOneOfContract> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketOptionQuoteResponseOneOfContract.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketOptionQuoteResponseOneOfContract>[];
+  static List<CreateVaultMarketOptionQuoteResponseOneOfContract> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketOptionQuoteResponseOneOfContract>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketOptionQuoteResponseOneOfContract.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketOptionQuoteResponseOneOfContract> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketOptionQuoteResponseOneOfContract>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketOptionQuoteResponseOneOfContract.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketOptionQuoteResponseOneOfContract.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketOptionQuoteResponseOneOfContract-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketOptionQuoteResponseOneOfContract>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketOptionQuoteResponseOneOfContract>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketOptionQuoteResponseOneOfContract>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketOptionQuoteResponseOneOfContract.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketOptionQuoteResponseOneOfContract.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'symbol',
+    'type',
+    'strikeCents',
+    'expiryDay',
+    'expiresAt',
+    'cycle',
+    'status',
+    'openInterestMilli',
+    'seriesId',
+    'underlyingKind',
+    'underlying',
+    'underlyingName',
+    'code',
+  };
 }
 
 
-class CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum._(this.value);
+enum CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum {
+  put._(r'put'),
+  call._(r'call'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const put = CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum._(r'put');
-  static const call = CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum._(r'call');
+  /// Returns the instance of [CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum? fromJson(dynamic value) => CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum].
-  static const values = <CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum>[
-    put,
-    call,
-  ];
-
-  static CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum fromJson(dynamic value) =>
-    CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum] to String,
@@ -235,9 +304,10 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnumTypeTransformer {
 
   const CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum data) => data.value;
+  String encode(CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum.
+  /// Returns the instance of [CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -245,13 +315,16 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'put': return CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum.put;
         case r'call': return CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnum.call;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -259,40 +332,47 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnumTypeTransformer] instance.
-  static CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketOptionQuoteResponseOneOfContractTypeEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum._(this.value);
+enum CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum {
+  weekly._(r'weekly'),
+  monthly._(r'monthly'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const weekly = CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum._(r'weekly');
-  static const monthly = CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum._(r'monthly');
+  /// Returns the instance of [CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum? fromJson(dynamic value) => CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum].
-  static const values = <CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum>[
-    weekly,
-    monthly,
-  ];
-
-  static CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum fromJson(dynamic value) =>
-    CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum] to String,
@@ -302,9 +382,10 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnumTypeTransformer 
 
   const CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum data) => data.value;
+  String encode(CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum.
+  /// Returns the instance of [CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -312,13 +393,16 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnumTypeTransformer 
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'weekly': return CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum.weekly;
         case r'monthly': return CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnum.monthly;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -326,46 +410,50 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnumTypeTransformer 
     return null;
   }
 
-  /// Singleton [CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnumTypeTransformer] instance.
-  static CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketOptionQuoteResponseOneOfContractCycleEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum._(this.value);
+enum CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum {
+  expired._(r'expired'),
+  open._(r'open'),
+  delisted._(r'delisted'),
+  settled._(r'settled'),
+  frozen._(r'frozen'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const expired = CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum._(r'expired');
-  static const open = CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum._(r'open');
-  static const delisted = CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum._(r'delisted');
-  static const settled = CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum._(r'settled');
-  static const frozen = CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum._(r'frozen');
+  /// Returns the instance of [CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum? fromJson(dynamic value) => CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum].
-  static const values = <CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum>[
-    expired,
-    open,
-    delisted,
-    settled,
-    frozen,
-  ];
-
-  static CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum fromJson(dynamic value) =>
-    CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum] to String,
@@ -375,9 +463,10 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnumTypeTransformer
 
   const CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum data) => data.value;
+  String encode(CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.
+  /// Returns the instance of [CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -385,16 +474,19 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnumTypeTransformer
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'expired': return CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.expired;
         case r'open': return CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.open;
         case r'delisted': return CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.delisted;
         case r'settled': return CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.settled;
         case r'frozen': return CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnum.frozen;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -402,42 +494,48 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnumTypeTransformer
     return null;
   }
 
-  /// Singleton [CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnumTypeTransformer] instance.
-  static CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketOptionQuoteResponseOneOfContractStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum._(this.value);
+enum CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum {
+  key._(r'key'),
+  share._(r'share'),
+  index_._(r'index'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const key = CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum._(r'key');
-  static const share = CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum._(r'share');
-  static const index = CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum._(r'index');
+  /// Returns the instance of [CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum? fromJson(dynamic value) => CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum].
-  static const values = <CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum>[
-    key,
-    share,
-    index,
-  ];
-
-  static CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum fromJson(dynamic value) =>
-    CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum] to String,
@@ -447,9 +545,10 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnumTypeTra
 
   const CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum data) => data.value;
+  String encode(CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum.
+  /// Returns the instance of [CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -457,14 +556,17 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnumTypeTra
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'key': return CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum.key;
         case r'share': return CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum.share;
-        case r'index': return CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum.index;
+        case r'index': return CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnum.index_;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -472,8 +574,8 @@ class CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnumTypeTra
     return null;
   }
 
-  /// Singleton [CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnumTypeTransformer] instance.
-  static CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketOptionQuoteResponseOneOfContractUnderlyingKindEnumTypeTransformer? _instance;
 }
 
 

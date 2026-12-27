@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,6 +14,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:collection/collection.dart';
 import 'package:http/http.dart';
 import 'package:intl/intl.dart';
 import 'package:meta/meta.dart';
@@ -108,6 +109,7 @@ part 'model/agent/create_buyer_agent_session_turn_response_action.dart';
 part 'model/agent/create_buyer_agent_session_turn_response_action_quote.dart';
 part 'model/agent/create_buyer_agent_session_turn_response_brief.dart';
 part 'model/agent/create_buyer_agent_session_turn_response_options.dart';
+part 'model/common/create_buyer_appointment_cancel_request.dart';
 part 'model/auction/create_buyer_auction_bid_request.dart';
 part 'model/auction/create_buyer_auction_bid_response.dart';
 part 'model/auction/create_buyer_auction_bid_response_data.dart';
@@ -321,6 +323,10 @@ part 'model/common/for_occasion.dart';
 part 'model/agent/get_buyer_agent_session_response.dart';
 part 'model/agent/get_buyer_agent_session_response_turns.dart';
 part 'model/common/get_buyer_anywhere_response.dart';
+part 'model/common/get_buyer_appointment_response.dart';
+part 'model/common/get_buyer_appointment_response_data.dart';
+part 'model/common/get_buyer_appointment_response_data_upcoming.dart';
+part 'model/common/get_buyer_appointment_response_data_upcoming_location.dart';
 part 'model/auction/get_buyer_auction_me_response.dart';
 part 'model/auction/get_buyer_auction_me_response_data.dart';
 part 'model/common/get_buyer_badge_response.dart';
@@ -400,6 +406,7 @@ part 'model/event/get_buyer_event_response_data_host.dart';
 part 'model/event/get_buyer_event_response_data_host_store.dart';
 part 'model/event/get_buyer_event_response_data_listings.dart';
 part 'model/event/get_buyer_event_response_data_live_show.dart';
+part 'model/event/get_buyer_event_response_data_occurrences.dart';
 part 'model/event/get_buyer_event_response_data_promo.dart';
 part 'model/common/get_buyer_fit_vocabulary_response.dart';
 part 'model/common/get_buyer_fit_vocabulary_response_data.dart';
@@ -878,11 +885,16 @@ part 'model/wishlist/update_buyer_wishlist_response_data.dart';
 part 'model/common/value_count.dart';
 
 
+/// An [ApiClient] instance that uses the default values obtained from
+/// the OpenAPI specification file.
+var defaultApiClient = ApiClient();
+
 const _delimiters = {'csv': ',', 'ssv': ' ', 'tsv': '\t', 'pipes': '|'};
 const _dateEpochMarker = 'epoch';
+const _deepEquality = DeepCollectionEquality();
 final _dateFormatter = DateFormat('yyyy-MM-dd');
 final _regList = RegExp(r'^List<(.*)>$');
 final _regSet = RegExp(r'^Set<(.*)>$');
 final _regMap = RegExp(r'^Map<String,(.*)>$');
 
-ApiClient defaultApiClient = ApiClient();
+bool _isEpochMarker(String? pattern) => pattern == _dateEpochMarker || pattern == '/$_dateEpochMarker/';

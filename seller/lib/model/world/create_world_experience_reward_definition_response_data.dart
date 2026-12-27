@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,17 +13,17 @@ part of openapi.api;
 class CreateWorldExperienceRewardDefinitionResponseData {
   /// Returns a new [CreateWorldExperienceRewardDefinitionResponseData] instance.
   CreateWorldExperienceRewardDefinitionResponseData({
-    @required this.id,
-    @required this.key,
-    @required this.kind,
-    @required this.name,
-    @required this.description,
+    required this.id,
+    required this.key,
+    required this.kind,
+    required this.name,
+    required this.description,
     this.imageUrl,
     this.cosmeticId,
     this.amount,
-    @required this.perPlayerDaily,
-    @required this.active,
-    @required this.updatedAt,
+    required this.perPlayerDaily,
+    required this.active,
+    required this.updatedAt,
   });
 
   String id;
@@ -36,11 +36,11 @@ class CreateWorldExperienceRewardDefinitionResponseData {
 
   String description;
 
-  String imageUrl;
+  String? imageUrl;
 
-  String cosmeticId;
+  String? cosmeticId;
 
-  num amount;
+  num? amount;
 
   num perPlayerDaily;
 
@@ -50,155 +50,206 @@ class CreateWorldExperienceRewardDefinitionResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldExperienceRewardDefinitionResponseData &&
-     other.id == id &&
-     other.key == key &&
-     other.kind == kind &&
-     other.name == name &&
-     other.description == description &&
-     other.imageUrl == imageUrl &&
-     other.cosmeticId == cosmeticId &&
-     other.amount == amount &&
-     other.perPlayerDaily == perPlayerDaily &&
-     other.active == active &&
-     other.updatedAt == updatedAt;
+    other.id == id &&
+    other.key == key &&
+    other.kind == kind &&
+    other.name == name &&
+    other.description == description &&
+    other.imageUrl == imageUrl &&
+    other.cosmeticId == cosmeticId &&
+    other.amount == amount &&
+    other.perPlayerDaily == perPlayerDaily &&
+    other.active == active &&
+    other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (key == null ? 0 : key.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (cosmeticId == null ? 0 : cosmeticId.hashCode) +
-    (amount == null ? 0 : amount.hashCode) +
-    (perPlayerDaily == null ? 0 : perPlayerDaily.hashCode) +
-    (active == null ? 0 : active.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (key.hashCode) +
+    (kind.hashCode) +
+    (name.hashCode) +
+    (description.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (cosmeticId == null ? 0 : cosmeticId!.hashCode) +
+    (amount == null ? 0 : amount!.hashCode) +
+    (perPlayerDaily.hashCode) +
+    (active.hashCode) +
+    (updatedAt.hashCode);
 
   @override
   String toString() => 'CreateWorldExperienceRewardDefinitionResponseData[id=$id, key=$key, kind=$kind, name=$name, description=$description, imageUrl=$imageUrl, cosmeticId=$cosmeticId, amount=$amount, perPlayerDaily=$perPlayerDaily, active=$active, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'key'] = key;
-      json[r'kind'] = kind;
-      json[r'name'] = name;
-      json[r'description'] = description;
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+      json[r'id'] = this.id;
+      json[r'key'] = this.key;
+      json[r'kind'] = this.kind;
+      json[r'name'] = this.name;
+      json[r'description'] = this.description;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-    if (cosmeticId != null) {
-      json[r'cosmeticId'] = cosmeticId;
+    if (this.cosmeticId != null) {
+      json[r'cosmeticId'] = this.cosmeticId;
+    } else {
+      json[r'cosmeticId'] = null;
     }
-    if (amount != null) {
-      json[r'amount'] = amount;
+    if (this.amount != null) {
+      json[r'amount'] = this.amount;
+    } else {
+      json[r'amount'] = null;
     }
-      json[r'perPlayerDaily'] = perPlayerDaily;
-      json[r'active'] = active;
-      json[r'updatedAt'] = updatedAt;
+      json[r'perPlayerDaily'] = this.perPlayerDaily;
+      json[r'active'] = this.active;
+      json[r'updatedAt'] = this.updatedAt;
     return json;
   }
 
   /// Returns a new [CreateWorldExperienceRewardDefinitionResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldExperienceRewardDefinitionResponseData fromJson(dynamic value) {
+  static CreateWorldExperienceRewardDefinitionResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "CreateWorldExperienceRewardDefinitionResponseData[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateWorldExperienceRewardDefinitionResponseData[id]" has a null value in JSON.');
+        assert(json.containsKey(r'key'), 'Required key "CreateWorldExperienceRewardDefinitionResponseData[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "CreateWorldExperienceRewardDefinitionResponseData[key]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "CreateWorldExperienceRewardDefinitionResponseData[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreateWorldExperienceRewardDefinitionResponseData[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "CreateWorldExperienceRewardDefinitionResponseData[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreateWorldExperienceRewardDefinitionResponseData[name]" has a null value in JSON.');
+        assert(json.containsKey(r'description'), 'Required key "CreateWorldExperienceRewardDefinitionResponseData[description]" is missing from JSON.');
+        assert(json[r'description'] != null, 'Required key "CreateWorldExperienceRewardDefinitionResponseData[description]" has a null value in JSON.');
+        assert(json.containsKey(r'perPlayerDaily'), 'Required key "CreateWorldExperienceRewardDefinitionResponseData[perPlayerDaily]" is missing from JSON.');
+        assert(json[r'perPlayerDaily'] != null, 'Required key "CreateWorldExperienceRewardDefinitionResponseData[perPlayerDaily]" has a null value in JSON.');
+        assert(json.containsKey(r'active'), 'Required key "CreateWorldExperienceRewardDefinitionResponseData[active]" is missing from JSON.');
+        assert(json[r'active'] != null, 'Required key "CreateWorldExperienceRewardDefinitionResponseData[active]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "CreateWorldExperienceRewardDefinitionResponseData[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "CreateWorldExperienceRewardDefinitionResponseData[updatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldExperienceRewardDefinitionResponseData(
-        id: mapValueOfType<String>(json, r'id'),
-        key: mapValueOfType<String>(json, r'key'),
-        kind: CreateWorldExperienceRewardDefinitionResponseDataKindEnum.fromJson(json[r'kind']),
-        name: mapValueOfType<String>(json, r'name'),
-        description: mapValueOfType<String>(json, r'description'),
+        id: mapValueOfType<String>(json, r'id')!,
+        key: mapValueOfType<String>(json, r'key')!,
+        kind: CreateWorldExperienceRewardDefinitionResponseDataKindEnum.fromJson(json[r'kind'])!,
+        name: mapValueOfType<String>(json, r'name')!,
+        description: mapValueOfType<String>(json, r'description')!,
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
         cosmeticId: mapValueOfType<String>(json, r'cosmeticId'),
         amount: json[r'amount'] == null
-          ? null
-          : num.parse(json[r'amount'].toString()),
-        perPlayerDaily: json[r'perPlayerDaily'] == null
-          ? null
-          : num.parse(json[r'perPlayerDaily'].toString()),
-        active: mapValueOfType<bool>(json, r'active'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+            ? null
+            : num.parse('${json[r'amount']}'),
+        perPlayerDaily: num.parse('${json[r'perPlayerDaily']}'),
+        active: mapValueOfType<bool>(json, r'active')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
       );
     }
     return null;
   }
 
-  static List<CreateWorldExperienceRewardDefinitionResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceRewardDefinitionResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceRewardDefinitionResponseData>[];
+  static List<CreateWorldExperienceRewardDefinitionResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceRewardDefinitionResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceRewardDefinitionResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldExperienceRewardDefinitionResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateWorldExperienceRewardDefinitionResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldExperienceRewardDefinitionResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldExperienceRewardDefinitionResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldExperienceRewardDefinitionResponseData-objects as value to a dart map
-  static Map<String, List<CreateWorldExperienceRewardDefinitionResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldExperienceRewardDefinitionResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldExperienceRewardDefinitionResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldExperienceRewardDefinitionResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldExperienceRewardDefinitionResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'key',
+    'kind',
+    'name',
+    'description',
+    'perPlayerDaily',
+    'active',
+    'updatedAt',
+  };
 }
 
 
-class CreateWorldExperienceRewardDefinitionResponseDataKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldExperienceRewardDefinitionResponseDataKindEnum._(this.value);
+enum CreateWorldExperienceRewardDefinitionResponseDataKindEnum {
+  item._(r'item'),
+  cosm._(r'cosm'),
+  decor._(r'decor'),
+  cbx._(r'cbx'),
+  pin._(r'pin'),
+  emote._(r'emote'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldExperienceRewardDefinitionResponseDataKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const item = CreateWorldExperienceRewardDefinitionResponseDataKindEnum._(r'item');
-  static const cosm = CreateWorldExperienceRewardDefinitionResponseDataKindEnum._(r'cosm');
-  static const decor = CreateWorldExperienceRewardDefinitionResponseDataKindEnum._(r'decor');
-  static const cbx = CreateWorldExperienceRewardDefinitionResponseDataKindEnum._(r'cbx');
-  static const pin = CreateWorldExperienceRewardDefinitionResponseDataKindEnum._(r'pin');
-  static const emote = CreateWorldExperienceRewardDefinitionResponseDataKindEnum._(r'emote');
+  /// Returns the instance of [CreateWorldExperienceRewardDefinitionResponseDataKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldExperienceRewardDefinitionResponseDataKindEnum? fromJson(dynamic value) => CreateWorldExperienceRewardDefinitionResponseDataKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldExperienceRewardDefinitionResponseDataKindEnum].
-  static const values = <CreateWorldExperienceRewardDefinitionResponseDataKindEnum>[
-    item,
-    cosm,
-    decor,
-    cbx,
-    pin,
-    emote,
-  ];
-
-  static CreateWorldExperienceRewardDefinitionResponseDataKindEnum fromJson(dynamic value) =>
-    CreateWorldExperienceRewardDefinitionResponseDataKindEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldExperienceRewardDefinitionResponseDataKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceRewardDefinitionResponseDataKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceRewardDefinitionResponseDataKindEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldExperienceRewardDefinitionResponseDataKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldExperienceRewardDefinitionResponseDataKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceRewardDefinitionResponseDataKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceRewardDefinitionResponseDataKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldExperienceRewardDefinitionResponseDataKindEnum] to String,
@@ -208,9 +259,10 @@ class CreateWorldExperienceRewardDefinitionResponseDataKindEnumTypeTransformer {
 
   const CreateWorldExperienceRewardDefinitionResponseDataKindEnumTypeTransformer._();
 
-  String encode(CreateWorldExperienceRewardDefinitionResponseDataKindEnum data) => data.value;
+  String encode(CreateWorldExperienceRewardDefinitionResponseDataKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldExperienceRewardDefinitionResponseDataKindEnum.
+  /// Returns the instance of [CreateWorldExperienceRewardDefinitionResponseDataKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -218,9 +270,12 @@ class CreateWorldExperienceRewardDefinitionResponseDataKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldExperienceRewardDefinitionResponseDataKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldExperienceRewardDefinitionResponseDataKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldExperienceRewardDefinitionResponseDataKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'item': return CreateWorldExperienceRewardDefinitionResponseDataKindEnum.item;
         case r'cosm': return CreateWorldExperienceRewardDefinitionResponseDataKindEnum.cosm;
         case r'decor': return CreateWorldExperienceRewardDefinitionResponseDataKindEnum.decor;
@@ -228,7 +283,7 @@ class CreateWorldExperienceRewardDefinitionResponseDataKindEnumTypeTransformer {
         case r'pin': return CreateWorldExperienceRewardDefinitionResponseDataKindEnum.pin;
         case r'emote': return CreateWorldExperienceRewardDefinitionResponseDataKindEnum.emote;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -236,8 +291,8 @@ class CreateWorldExperienceRewardDefinitionResponseDataKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldExperienceRewardDefinitionResponseDataKindEnumTypeTransformer] instance.
-  static CreateWorldExperienceRewardDefinitionResponseDataKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldExperienceRewardDefinitionResponseDataKindEnumTypeTransformer? _instance;
 }
 
 

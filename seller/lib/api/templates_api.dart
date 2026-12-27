@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class TemplatesApi {
-  TemplatesApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  TemplatesApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [CreateMeTemplateRequest] createMeTemplateRequest (required):
-  Future<Response> createMeTemplateWithHttpInfo(CreateMeTemplateRequest createMeTemplateRequest,) async {
-    // Verify required params are set.
-    if (createMeTemplateRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMeTemplateRequest');
-    }
-
+  Future<Response> createMeTemplateWithHttpInfo(CreateMeTemplateRequest createMeTemplateRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/me/templates';
 
     // ignore: prefer_final_locals
-    Object postBody = createMeTemplateRequest;
+    Object? postBody = createMeTemplateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class TemplatesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [CreateMeTemplateRequest] createMeTemplateRequest (required):
-  Future<ListMeTemplatesItem> createMeTemplate(CreateMeTemplateRequest createMeTemplateRequest,) async {
-    final response = await createMeTemplateWithHttpInfo(createMeTemplateRequest,);
+  Future<ListMeTemplatesItem?> createMeTemplate(CreateMeTemplateRequest createMeTemplateRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createMeTemplateWithHttpInfo(createMeTemplateRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMeTemplatesItem',) as ListMeTemplatesItem;
     
     }
-    return Future<ListMeTemplatesItem>.value();
+    return null;
   }
 
   /// Apply a template to many listings.
@@ -86,24 +80,18 @@ class TemplatesApi {
   /// * [String] id (required):
   ///
   /// * [CreateMeTemplateApplyBulkRequest] createMeTemplateApplyBulkRequest:
-  Future<Response> createMeTemplateApplyBulkWithHttpInfo(String id, { CreateMeTemplateApplyBulkRequest createMeTemplateApplyBulkRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createMeTemplateApplyBulkWithHttpInfo(String id, { CreateMeTemplateApplyBulkRequest? createMeTemplateApplyBulkRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/me/templates/{id}/apply-bulk'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createMeTemplateApplyBulkRequest;
+    Object? postBody = createMeTemplateApplyBulkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -114,8 +102,8 @@ class TemplatesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -128,19 +116,19 @@ class TemplatesApi {
   /// * [String] id (required):
   ///
   /// * [CreateMeTemplateApplyBulkRequest] createMeTemplateApplyBulkRequest:
-  Future<CreateMeTemplateApplyBulkResponse> createMeTemplateApplyBulk(String id, { CreateMeTemplateApplyBulkRequest createMeTemplateApplyBulkRequest, }) async {
-    final response = await createMeTemplateApplyBulkWithHttpInfo(id,  createMeTemplateApplyBulkRequest: createMeTemplateApplyBulkRequest, );
+  Future<CreateMeTemplateApplyBulkResponse?> createMeTemplateApplyBulk(String id, { CreateMeTemplateApplyBulkRequest? createMeTemplateApplyBulkRequest, Future<void>? abortTrigger, }) async {
+    final response = await createMeTemplateApplyBulkWithHttpInfo(id, createMeTemplateApplyBulkRequest: createMeTemplateApplyBulkRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMeTemplateApplyBulkResponse',) as CreateMeTemplateApplyBulkResponse;
     
     }
-    return Future<CreateMeTemplateApplyBulkResponse>.value();
+    return null;
   }
 
   /// Bulk-create templates from an exported payload.
@@ -148,18 +136,17 @@ class TemplatesApi {
   /// Accepts one template object or an array of them. Entries that fail validation are SKIPPED rather than failing the batch — an import is usually someone else's export, and rejecting fifty good templates over one bad row helps nobody. The response reports how many landed, so a short count is visible rather than silent.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createMeTemplateImportWithHttpInfo() async {
+  Future<Response> createMeTemplateImportWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/me/templates/import';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -170,27 +157,27 @@ class TemplatesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Bulk-create templates from an exported payload.
   ///
   /// Accepts one template object or an array of them. Entries that fail validation are SKIPPED rather than failing the batch — an import is usually someone else's export, and rejecting fifty good templates over one bad row helps nobody. The response reports how many landed, so a short count is visible rather than silent.
-  Future<CreateMeTemplateImportResponse> createMeTemplateImport() async {
-    final response = await createMeTemplateImportWithHttpInfo();
+  Future<CreateMeTemplateImportResponse?> createMeTemplateImport({ Future<void>? abortTrigger, }) async {
+    final response = await createMeTemplateImportWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMeTemplateImportResponse',) as CreateMeTemplateImportResponse;
     
     }
-    return Future<CreateMeTemplateImportResponse>.value();
+    return null;
   }
 
   /// Render a template's title + description against a context.
@@ -202,24 +189,18 @@ class TemplatesApi {
   /// * [String] id (required):
   ///
   /// * [CreateMeTemplateRenderRequest] createMeTemplateRenderRequest:
-  Future<Response> createMeTemplateRenderWithHttpInfo(String id, { CreateMeTemplateRenderRequest createMeTemplateRenderRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createMeTemplateRenderWithHttpInfo(String id, { CreateMeTemplateRenderRequest? createMeTemplateRenderRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/me/templates/{id}/render'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createMeTemplateRenderRequest;
+    Object? postBody = createMeTemplateRenderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -230,8 +211,8 @@ class TemplatesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -242,19 +223,19 @@ class TemplatesApi {
   /// * [String] id (required):
   ///
   /// * [CreateMeTemplateRenderRequest] createMeTemplateRenderRequest:
-  Future<CreateMeTemplateRenderResponse> createMeTemplateRender(String id, { CreateMeTemplateRenderRequest createMeTemplateRenderRequest, }) async {
-    final response = await createMeTemplateRenderWithHttpInfo(id,  createMeTemplateRenderRequest: createMeTemplateRenderRequest, );
+  Future<CreateMeTemplateRenderResponse?> createMeTemplateRender(String id, { CreateMeTemplateRenderRequest? createMeTemplateRenderRequest, Future<void>? abortTrigger, }) async {
+    final response = await createMeTemplateRenderWithHttpInfo(id, createMeTemplateRenderRequest: createMeTemplateRenderRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMeTemplateRenderResponse',) as CreateMeTemplateRenderResponse;
     
     }
-    return Future<CreateMeTemplateRenderResponse>.value();
+    return null;
   }
 
   /// Mint or return an existing share token for a template.
@@ -264,24 +245,18 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createMeTemplateShareWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createMeTemplateShareWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/me/templates/{id}/share'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -292,8 +267,8 @@ class TemplatesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -302,19 +277,19 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<TokenObject> createMeTemplateShare(String id,) async {
-    final response = await createMeTemplateShareWithHttpInfo(id,);
+  Future<TokenObject?> createMeTemplateShare(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createMeTemplateShareWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TokenObject',) as TokenObject;
     
     }
-    return Future<TokenObject>.value();
+    return null;
   }
 
   /// Delete a template.
@@ -324,24 +299,18 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteMeTemplateWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteMeTemplateWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/me/templates/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -352,8 +321,8 @@ class TemplatesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -362,19 +331,19 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteMeTemplate(String id,) async {
-    final response = await deleteMeTemplateWithHttpInfo(id,);
+  Future<OkResponse?> deleteMeTemplate(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteMeTemplateWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Revoke a template share link.
@@ -386,24 +355,18 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteMeTemplateShareWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteMeTemplateShareWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/me/templates/{id}/share'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -414,8 +377,8 @@ class TemplatesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -426,19 +389,19 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<SuccessResponse> deleteMeTemplateShare(String id,) async {
-    final response = await deleteMeTemplateShareWithHttpInfo(id,);
+  Future<SuccessResponse?> deleteMeTemplateShare(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteMeTemplateShareWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SuccessResponse',) as SuccessResponse;
     
     }
-    return Future<SuccessResponse>.value();
+    return null;
   }
 
   /// Fetch one template in full.
@@ -448,24 +411,18 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getMeTemplateWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getMeTemplateWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/me/templates/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -476,8 +433,8 @@ class TemplatesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -486,19 +443,19 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListMeTemplatesItem> getMeTemplate(String id,) async {
-    final response = await getMeTemplateWithHttpInfo(id,);
+  Future<ListMeTemplatesItem?> getMeTemplate(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getMeTemplateWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMeTemplatesItem',) as ListMeTemplatesItem;
     
     }
-    return Future<ListMeTemplatesItem>.value();
+    return null;
   }
 
   /// The seller's default template for a category (no category: the default for all new listings).
@@ -506,18 +463,17 @@ class TemplatesApi {
   /// Returns { template: null } rather than 404 when the seller has no default for that category — \"no default\" is a normal answer, not an error, and callers hydrate a form from it.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getMeTemplateSuggestWithHttpInfo() async {
+  Future<Response> getMeTemplateSuggestWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/me/templates/suggest';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -528,27 +484,27 @@ class TemplatesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The seller's default template for a category (no category: the default for all new listings).
   ///
   /// Returns { template: null } rather than 404 when the seller has no default for that category — \"no default\" is a normal answer, not an error, and callers hydrate a form from it.
-  Future<GetMeTemplateSuggestResponse> getMeTemplateSuggest() async {
-    final response = await getMeTemplateSuggestWithHttpInfo();
+  Future<GetMeTemplateSuggestResponse?> getMeTemplateSuggest({ Future<void>? abortTrigger, }) async {
+    final response = await getMeTemplateSuggestWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetMeTemplateSuggestResponse',) as GetMeTemplateSuggestResponse;
     
     }
-    return Future<GetMeTemplateSuggestResponse>.value();
+    return null;
   }
 
   /// A shared template by its share token (public, no auth).
@@ -558,24 +514,18 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] token (required):
-  Future<Response> getPublicTemplateWithHttpInfo(String token,) async {
-    // Verify required params are set.
-    if (token == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: token');
-    }
-
+  Future<Response> getPublicTemplateWithHttpInfo(String token, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/public/templates/{token}'
       .replaceAll('{token}', token);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>[];
     const contentTypes = <String>[];
 
 
@@ -586,8 +536,8 @@ class TemplatesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -596,19 +546,19 @@ class TemplatesApi {
   /// Parameters:
   ///
   /// * [String] token (required):
-  Future<GetPublicTemplateResponse> getPublicTemplate(String token,) async {
-    final response = await getPublicTemplateWithHttpInfo(token,);
+  Future<GetPublicTemplateResponse?> getPublicTemplate(String token, { Future<void>? abortTrigger, }) async {
+    final response = await getPublicTemplateWithHttpInfo(token, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPublicTemplateResponse',) as GetPublicTemplateResponse;
     
     }
-    return Future<GetPublicTemplateResponse>.value();
+    return null;
   }
 
   /// List the seller's templates.
@@ -620,27 +570,24 @@ class TemplatesApi {
   /// * [String] scope:
   ///
   /// * [String] category:
-  Future<Response> listMeTemplatesWithHttpInfo({ String scope, String category, }) async {
-    // Verify required params are set.
-
+  Future<Response> listMeTemplatesWithHttpInfo({ String? scope, String? category, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/me/templates';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (scope != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'scope', scope));
+      queryParams.addAll(_queryParams('', 'scope', scope));
     }
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -651,8 +598,8 @@ class TemplatesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -663,19 +610,19 @@ class TemplatesApi {
   /// * [String] scope:
   ///
   /// * [String] category:
-  Future<ListMeTemplatesResponse> listMeTemplates({ String scope, String category, }) async {
-    final response = await listMeTemplatesWithHttpInfo( scope: scope, category: category, );
+  Future<ListMeTemplatesResponse?> listMeTemplates({ String? scope, String? category, Future<void>? abortTrigger, }) async {
+    final response = await listMeTemplatesWithHttpInfo(scope: scope, category: category, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMeTemplatesResponse',) as ListMeTemplatesResponse;
     
     }
-    return Future<ListMeTemplatesResponse>.value();
+    return null;
   }
 
   /// Patch a template.
@@ -687,27 +634,18 @@ class TemplatesApi {
   /// * [String] id (required):
   ///
   /// * [CreateMeTemplateRequest] createMeTemplateRequest (required):
-  Future<Response> updateMeTemplateWithHttpInfo(String id, CreateMeTemplateRequest createMeTemplateRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createMeTemplateRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMeTemplateRequest');
-    }
-
+  Future<Response> updateMeTemplateWithHttpInfo(String id, CreateMeTemplateRequest createMeTemplateRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/me/templates/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createMeTemplateRequest;
+    Object? postBody = createMeTemplateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -718,8 +656,8 @@ class TemplatesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -730,18 +668,18 @@ class TemplatesApi {
   /// * [String] id (required):
   ///
   /// * [CreateMeTemplateRequest] createMeTemplateRequest (required):
-  Future<ListMeTemplatesItem> updateMeTemplate(String id, CreateMeTemplateRequest createMeTemplateRequest,) async {
-    final response = await updateMeTemplateWithHttpInfo(id, createMeTemplateRequest,);
+  Future<ListMeTemplatesItem?> updateMeTemplate(String id, CreateMeTemplateRequest createMeTemplateRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateMeTemplateWithHttpInfo(id, createMeTemplateRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMeTemplatesItem',) as ListMeTemplatesItem;
     
     }
-    return Future<ListMeTemplatesItem>.value();
+    return null;
   }
 }

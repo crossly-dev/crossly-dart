@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -16,24 +16,26 @@ class UpdateWorldStreetOwnedThemeResponseData {
     this.theme,
   });
 
-  UpdateWorldStreetOwnedThemeResponseDataThemeEnum theme;
+  UpdateWorldStreetOwnedThemeResponseDataThemeEnum? theme;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWorldStreetOwnedThemeResponseData &&
-     other.theme == theme;
+    other.theme == theme;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (theme == null ? 0 : theme.hashCode);
+    // ignore: unnecessary_parenthesis
+    (theme == null ? 0 : theme!.hashCode);
 
   @override
   String toString() => 'UpdateWorldStreetOwnedThemeResponseData[theme=$theme]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (theme != null) {
-      json[r'theme'] = theme;
+    if (this.theme != null) {
+      json[r'theme'] = this.theme;
+    } else {
+      json[r'theme'] = null;
     }
     return json;
   }
@@ -41,9 +43,17 @@ class UpdateWorldStreetOwnedThemeResponseData {
   /// Returns a new [UpdateWorldStreetOwnedThemeResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateWorldStreetOwnedThemeResponseData fromJson(dynamic value) {
+  static UpdateWorldStreetOwnedThemeResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateWorldStreetOwnedThemeResponseData(
         theme: UpdateWorldStreetOwnedThemeResponseDataThemeEnum.fromJson(json[r'theme']),
       );
@@ -51,72 +61,89 @@ class UpdateWorldStreetOwnedThemeResponseData {
     return null;
   }
 
-  static List<UpdateWorldStreetOwnedThemeResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldStreetOwnedThemeResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldStreetOwnedThemeResponseData>[];
+  static List<UpdateWorldStreetOwnedThemeResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldStreetOwnedThemeResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldStreetOwnedThemeResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateWorldStreetOwnedThemeResponseData> mapFromJson(dynamic json) {
     final map = <String, UpdateWorldStreetOwnedThemeResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateWorldStreetOwnedThemeResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateWorldStreetOwnedThemeResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateWorldStreetOwnedThemeResponseData-objects as value to a dart map
-  static Map<String, List<UpdateWorldStreetOwnedThemeResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateWorldStreetOwnedThemeResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateWorldStreetOwnedThemeResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateWorldStreetOwnedThemeResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateWorldStreetOwnedThemeResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class UpdateWorldStreetOwnedThemeResponseDataThemeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateWorldStreetOwnedThemeResponseDataThemeEnum._(this.value);
+enum UpdateWorldStreetOwnedThemeResponseDataThemeEnum {
+  sneakerRow._(r'sneaker-row'),
+  cardDistrict._(r'card-district'),
+  vintageAlley._(r'vintage-alley'),
+  vinylLane._(r'vinyl-lane'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateWorldStreetOwnedThemeResponseDataThemeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sneakerRow = UpdateWorldStreetOwnedThemeResponseDataThemeEnum._(r'sneaker-row');
-  static const cardDistrict = UpdateWorldStreetOwnedThemeResponseDataThemeEnum._(r'card-district');
-  static const vintageAlley = UpdateWorldStreetOwnedThemeResponseDataThemeEnum._(r'vintage-alley');
-  static const vinylLane = UpdateWorldStreetOwnedThemeResponseDataThemeEnum._(r'vinyl-lane');
+  /// Returns the instance of [UpdateWorldStreetOwnedThemeResponseDataThemeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateWorldStreetOwnedThemeResponseDataThemeEnum? fromJson(dynamic value) => UpdateWorldStreetOwnedThemeResponseDataThemeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateWorldStreetOwnedThemeResponseDataThemeEnum].
-  static const values = <UpdateWorldStreetOwnedThemeResponseDataThemeEnum>[
-    sneakerRow,
-    cardDistrict,
-    vintageAlley,
-    vinylLane,
-  ];
-
-  static UpdateWorldStreetOwnedThemeResponseDataThemeEnum fromJson(dynamic value) =>
-    UpdateWorldStreetOwnedThemeResponseDataThemeEnumTypeTransformer().decode(value);
-
-  static List<UpdateWorldStreetOwnedThemeResponseDataThemeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldStreetOwnedThemeResponseDataThemeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldStreetOwnedThemeResponseDataThemeEnum>[];
+  /// Returns a [List] containing instances of [UpdateWorldStreetOwnedThemeResponseDataThemeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateWorldStreetOwnedThemeResponseDataThemeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldStreetOwnedThemeResponseDataThemeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldStreetOwnedThemeResponseDataThemeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateWorldStreetOwnedThemeResponseDataThemeEnum] to String,
@@ -126,9 +153,10 @@ class UpdateWorldStreetOwnedThemeResponseDataThemeEnumTypeTransformer {
 
   const UpdateWorldStreetOwnedThemeResponseDataThemeEnumTypeTransformer._();
 
-  String encode(UpdateWorldStreetOwnedThemeResponseDataThemeEnum data) => data.value;
+  String encode(UpdateWorldStreetOwnedThemeResponseDataThemeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateWorldStreetOwnedThemeResponseDataThemeEnum.
+  /// Returns the instance of [UpdateWorldStreetOwnedThemeResponseDataThemeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -136,15 +164,18 @@ class UpdateWorldStreetOwnedThemeResponseDataThemeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateWorldStreetOwnedThemeResponseDataThemeEnum decode(dynamic data, {bool allowNull}) {
+  UpdateWorldStreetOwnedThemeResponseDataThemeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateWorldStreetOwnedThemeResponseDataThemeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'sneaker-row': return UpdateWorldStreetOwnedThemeResponseDataThemeEnum.sneakerRow;
         case r'card-district': return UpdateWorldStreetOwnedThemeResponseDataThemeEnum.cardDistrict;
         case r'vintage-alley': return UpdateWorldStreetOwnedThemeResponseDataThemeEnum.vintageAlley;
         case r'vinyl-lane': return UpdateWorldStreetOwnedThemeResponseDataThemeEnum.vinylLane;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -152,8 +183,8 @@ class UpdateWorldStreetOwnedThemeResponseDataThemeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateWorldStreetOwnedThemeResponseDataThemeEnumTypeTransformer] instance.
-  static UpdateWorldStreetOwnedThemeResponseDataThemeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateWorldStreetOwnedThemeResponseDataThemeEnumTypeTransformer? _instance;
 }
 
 

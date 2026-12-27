@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateWorldPropertyTrespassedRequest {
   /// Returns a new [CreateWorldPropertyTrespassedRequest] instance.
   CreateWorldPropertyTrespassedRequest({
-    @required this.scope,
+    required this.scope,
     this.userId,
     this.handle,
     this.showroomId,
@@ -22,48 +22,56 @@ class CreateWorldPropertyTrespassedRequest {
 
   CreateWorldPropertyTrespassedRequestScopeEnum scope;
 
-  String userId;
+  String? userId;
 
-  String handle;
+  String? handle;
 
-  String showroomId;
+  String? showroomId;
 
-  String reason;
+  String? reason;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldPropertyTrespassedRequest &&
-     other.scope == scope &&
-     other.userId == userId &&
-     other.handle == handle &&
-     other.showroomId == showroomId &&
-     other.reason == reason;
+    other.scope == scope &&
+    other.userId == userId &&
+    other.handle == handle &&
+    other.showroomId == showroomId &&
+    other.reason == reason;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (scope == null ? 0 : scope.hashCode) +
-    (userId == null ? 0 : userId.hashCode) +
-    (handle == null ? 0 : handle.hashCode) +
-    (showroomId == null ? 0 : showroomId.hashCode) +
-    (reason == null ? 0 : reason.hashCode);
+    // ignore: unnecessary_parenthesis
+    (scope.hashCode) +
+    (userId == null ? 0 : userId!.hashCode) +
+    (handle == null ? 0 : handle!.hashCode) +
+    (showroomId == null ? 0 : showroomId!.hashCode) +
+    (reason == null ? 0 : reason!.hashCode);
 
   @override
   String toString() => 'CreateWorldPropertyTrespassedRequest[scope=$scope, userId=$userId, handle=$handle, showroomId=$showroomId, reason=$reason]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'scope'] = scope;
-    if (userId != null) {
-      json[r'userId'] = userId;
+      json[r'scope'] = this.scope;
+    if (this.userId != null) {
+      json[r'userId'] = this.userId;
+    } else {
+      json[r'userId'] = null;
     }
-    if (handle != null) {
-      json[r'handle'] = handle;
+    if (this.handle != null) {
+      json[r'handle'] = this.handle;
+    } else {
+      json[r'handle'] = null;
     }
-    if (showroomId != null) {
-      json[r'showroomId'] = showroomId;
+    if (this.showroomId != null) {
+      json[r'showroomId'] = this.showroomId;
+    } else {
+      json[r'showroomId'] = null;
     }
-    if (reason != null) {
-      json[r'reason'] = reason;
+    if (this.reason != null) {
+      json[r'reason'] = this.reason;
+    } else {
+      json[r'reason'] = null;
     }
     return json;
   }
@@ -71,11 +79,21 @@ class CreateWorldPropertyTrespassedRequest {
   /// Returns a new [CreateWorldPropertyTrespassedRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldPropertyTrespassedRequest fromJson(dynamic value) {
+  static CreateWorldPropertyTrespassedRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'scope'), 'Required key "CreateWorldPropertyTrespassedRequest[scope]" is missing from JSON.');
+        assert(json[r'scope'] != null, 'Required key "CreateWorldPropertyTrespassedRequest[scope]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldPropertyTrespassedRequest(
-        scope: CreateWorldPropertyTrespassedRequestScopeEnum.fromJson(json[r'scope']),
+        scope: CreateWorldPropertyTrespassedRequestScopeEnum.fromJson(json[r'scope'])!,
         userId: mapValueOfType<String>(json, r'userId'),
         handle: mapValueOfType<String>(json, r'handle'),
         showroomId: mapValueOfType<String>(json, r'showroomId'),
@@ -85,68 +103,88 @@ class CreateWorldPropertyTrespassedRequest {
     return null;
   }
 
-  static List<CreateWorldPropertyTrespassedRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldPropertyTrespassedRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldPropertyTrespassedRequest>[];
+  static List<CreateWorldPropertyTrespassedRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldPropertyTrespassedRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldPropertyTrespassedRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldPropertyTrespassedRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWorldPropertyTrespassedRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldPropertyTrespassedRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldPropertyTrespassedRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldPropertyTrespassedRequest-objects as value to a dart map
-  static Map<String, List<CreateWorldPropertyTrespassedRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldPropertyTrespassedRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldPropertyTrespassedRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldPropertyTrespassedRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldPropertyTrespassedRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'scope',
+  };
 }
 
 
-class CreateWorldPropertyTrespassedRequestScopeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldPropertyTrespassedRequestScopeEnum._(this.value);
+enum CreateWorldPropertyTrespassedRequestScopeEnum {
+  place._(r'place'),
+  owner._(r'owner'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldPropertyTrespassedRequestScopeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const owner = CreateWorldPropertyTrespassedRequestScopeEnum._(r'owner');
-  static const place = CreateWorldPropertyTrespassedRequestScopeEnum._(r'place');
+  /// Returns the instance of [CreateWorldPropertyTrespassedRequestScopeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldPropertyTrespassedRequestScopeEnum? fromJson(dynamic value) => CreateWorldPropertyTrespassedRequestScopeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldPropertyTrespassedRequestScopeEnum].
-  static const values = <CreateWorldPropertyTrespassedRequestScopeEnum>[
-    owner,
-    place,
-  ];
-
-  static CreateWorldPropertyTrespassedRequestScopeEnum fromJson(dynamic value) =>
-    CreateWorldPropertyTrespassedRequestScopeEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldPropertyTrespassedRequestScopeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldPropertyTrespassedRequestScopeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldPropertyTrespassedRequestScopeEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldPropertyTrespassedRequestScopeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldPropertyTrespassedRequestScopeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldPropertyTrespassedRequestScopeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldPropertyTrespassedRequestScopeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldPropertyTrespassedRequestScopeEnum] to String,
@@ -156,9 +194,10 @@ class CreateWorldPropertyTrespassedRequestScopeEnumTypeTransformer {
 
   const CreateWorldPropertyTrespassedRequestScopeEnumTypeTransformer._();
 
-  String encode(CreateWorldPropertyTrespassedRequestScopeEnum data) => data.value;
+  String encode(CreateWorldPropertyTrespassedRequestScopeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldPropertyTrespassedRequestScopeEnum.
+  /// Returns the instance of [CreateWorldPropertyTrespassedRequestScopeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -166,13 +205,16 @@ class CreateWorldPropertyTrespassedRequestScopeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldPropertyTrespassedRequestScopeEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldPropertyTrespassedRequestScopeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldPropertyTrespassedRequestScopeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'owner': return CreateWorldPropertyTrespassedRequestScopeEnum.owner;
+      switch (data) {
         case r'place': return CreateWorldPropertyTrespassedRequestScopeEnum.place;
+        case r'owner': return CreateWorldPropertyTrespassedRequestScopeEnum.owner;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -180,8 +222,8 @@ class CreateWorldPropertyTrespassedRequestScopeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldPropertyTrespassedRequestScopeEnumTypeTransformer] instance.
-  static CreateWorldPropertyTrespassedRequestScopeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldPropertyTrespassedRequestScopeEnumTypeTransformer? _instance;
 }
 
 

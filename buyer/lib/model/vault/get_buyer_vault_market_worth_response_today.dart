@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,45 +13,59 @@ part of openapi.api;
 class GetBuyerVaultMarketWorthResponseToday {
   /// Returns a new [GetBuyerVaultMarketWorthResponseToday] instance.
   GetBuyerVaultMarketWorthResponseToday({
-    this.since,
-    this.previousCents,
-    this.changeCents,
+    required this.since,
+    required this.previousCents,
+    required this.changeCents,
     this.changeBps,
   });
 
-  Object since;
+  Object? since;
 
-  Object previousCents;
+  Object? previousCents;
 
-  Object changeCents;
+  Object? changeCents;
 
-  Object changeBps;
+  Object? changeBps;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerVaultMarketWorthResponseToday &&
-     other.since == since &&
-     other.previousCents == previousCents &&
-     other.changeCents == changeCents &&
-     other.changeBps == changeBps;
+    other.since == since &&
+    other.previousCents == previousCents &&
+    other.changeCents == changeCents &&
+    other.changeBps == changeBps;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (since == null ? 0 : since.hashCode) +
-    (previousCents == null ? 0 : previousCents.hashCode) +
-    (changeCents == null ? 0 : changeCents.hashCode) +
-    (changeBps == null ? 0 : changeBps.hashCode);
+    // ignore: unnecessary_parenthesis
+    (since == null ? 0 : since!.hashCode) +
+    (previousCents == null ? 0 : previousCents!.hashCode) +
+    (changeCents == null ? 0 : changeCents!.hashCode) +
+    (changeBps == null ? 0 : changeBps!.hashCode);
 
   @override
   String toString() => 'GetBuyerVaultMarketWorthResponseToday[since=$since, previousCents=$previousCents, changeCents=$changeCents, changeBps=$changeBps]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'since'] = since == null ? null : since;
-      json[r'previousCents'] = previousCents == null ? null : previousCents;
-      json[r'changeCents'] = changeCents == null ? null : changeCents;
-    if (changeBps != null) {
-      json[r'changeBps'] = changeBps;
+    if (this.since != null) {
+      json[r'since'] = this.since;
+    } else {
+      json[r'since'] = null;
+    }
+    if (this.previousCents != null) {
+      json[r'previousCents'] = this.previousCents;
+    } else {
+      json[r'previousCents'] = null;
+    }
+    if (this.changeCents != null) {
+      json[r'changeCents'] = this.changeCents;
+    } else {
+      json[r'changeCents'] = null;
+    }
+    if (this.changeBps != null) {
+      json[r'changeBps'] = this.changeBps;
+    } else {
+      json[r'changeBps'] = null;
     }
     return json;
   }
@@ -59,9 +73,20 @@ class GetBuyerVaultMarketWorthResponseToday {
   /// Returns a new [GetBuyerVaultMarketWorthResponseToday] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerVaultMarketWorthResponseToday fromJson(dynamic value) {
+  static GetBuyerVaultMarketWorthResponseToday? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'since'), 'Required key "GetBuyerVaultMarketWorthResponseToday[since]" is missing from JSON.');
+        assert(json.containsKey(r'previousCents'), 'Required key "GetBuyerVaultMarketWorthResponseToday[previousCents]" is missing from JSON.');
+        assert(json.containsKey(r'changeCents'), 'Required key "GetBuyerVaultMarketWorthResponseToday[changeCents]" is missing from JSON.');
+        return true;
+      }());
+
       return GetBuyerVaultMarketWorthResponseToday(
         since: mapValueOfType<Object>(json, r'since'),
         previousCents: mapValueOfType<Object>(json, r'previousCents'),
@@ -72,36 +97,51 @@ class GetBuyerVaultMarketWorthResponseToday {
     return null;
   }
 
-  static List<GetBuyerVaultMarketWorthResponseToday> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketWorthResponseToday.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketWorthResponseToday>[];
+  static List<GetBuyerVaultMarketWorthResponseToday> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketWorthResponseToday>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketWorthResponseToday.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerVaultMarketWorthResponseToday> mapFromJson(dynamic json) {
     final map = <String, GetBuyerVaultMarketWorthResponseToday>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerVaultMarketWorthResponseToday.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerVaultMarketWorthResponseToday.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerVaultMarketWorthResponseToday-objects as value to a dart map
-  static Map<String, List<GetBuyerVaultMarketWorthResponseToday>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerVaultMarketWorthResponseToday>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerVaultMarketWorthResponseToday>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerVaultMarketWorthResponseToday.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerVaultMarketWorthResponseToday.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'since',
+    'previousCents',
+    'changeCents',
+  };
 }
 

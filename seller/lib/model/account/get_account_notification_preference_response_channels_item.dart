@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,36 +11,42 @@
 part of openapi.api;
 
 
-class GetAccountNotificationPreferenceResponseChannelsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetAccountNotificationPreferenceResponseChannelsItem._(this.value);
+enum GetAccountNotificationPreferenceResponseChannelsItem {
+  email._(r'email'),
+  push._(r'push'),
+  inApp._(r'inApp'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetAccountNotificationPreferenceResponseChannelsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const email = GetAccountNotificationPreferenceResponseChannelsItem._(r'email');
-  static const push = GetAccountNotificationPreferenceResponseChannelsItem._(r'push');
-  static const inApp = GetAccountNotificationPreferenceResponseChannelsItem._(r'inApp');
+  /// Returns the instance of [GetAccountNotificationPreferenceResponseChannelsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetAccountNotificationPreferenceResponseChannelsItem? fromJson(dynamic value) => GetAccountNotificationPreferenceResponseChannelsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetAccountNotificationPreferenceResponseChannelsItem].
-  static const values = <GetAccountNotificationPreferenceResponseChannelsItem>[
-    email,
-    push,
-    inApp,
-  ];
-
-  static GetAccountNotificationPreferenceResponseChannelsItem fromJson(dynamic value) =>
-    GetAccountNotificationPreferenceResponseChannelsItemTypeTransformer().decode(value);
-
-  static List<GetAccountNotificationPreferenceResponseChannelsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAccountNotificationPreferenceResponseChannelsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAccountNotificationPreferenceResponseChannelsItem>[];
+  /// Returns a [List] containing instances of [GetAccountNotificationPreferenceResponseChannelsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetAccountNotificationPreferenceResponseChannelsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAccountNotificationPreferenceResponseChannelsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAccountNotificationPreferenceResponseChannelsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetAccountNotificationPreferenceResponseChannelsItem] to String,
@@ -50,9 +56,11 @@ class GetAccountNotificationPreferenceResponseChannelsItemTypeTransformer {
 
   const GetAccountNotificationPreferenceResponseChannelsItemTypeTransformer._();
 
-  String encode(GetAccountNotificationPreferenceResponseChannelsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetAccountNotificationPreferenceResponseChannelsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetAccountNotificationPreferenceResponseChannelsItem.
+  /// Returns the instance of [GetAccountNotificationPreferenceResponseChannelsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -60,14 +68,17 @@ class GetAccountNotificationPreferenceResponseChannelsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetAccountNotificationPreferenceResponseChannelsItem decode(dynamic data, {bool allowNull}) {
+  GetAccountNotificationPreferenceResponseChannelsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetAccountNotificationPreferenceResponseChannelsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'email': return GetAccountNotificationPreferenceResponseChannelsItem.email;
         case r'push': return GetAccountNotificationPreferenceResponseChannelsItem.push;
         case r'inApp': return GetAccountNotificationPreferenceResponseChannelsItem.inApp;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -75,7 +86,7 @@ class GetAccountNotificationPreferenceResponseChannelsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetAccountNotificationPreferenceResponseChannelsItemTypeTransformer] instance.
-  static GetAccountNotificationPreferenceResponseChannelsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetAccountNotificationPreferenceResponseChannelsItemTypeTransformer? _instance;
 }
 

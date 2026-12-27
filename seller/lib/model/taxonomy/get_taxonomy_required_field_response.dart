@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class GetTaxonomyRequiredFieldResponse {
   /// Returns a new [GetTaxonomyRequiredFieldResponse] instance.
   GetTaxonomyRequiredFieldResponse({
-    @required this.platform,
+    required this.platform,
     this.requiredFields = const [],
     this.inlineAspects = const [],
   });
@@ -26,36 +26,50 @@ class GetTaxonomyRequiredFieldResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetTaxonomyRequiredFieldResponse &&
-     other.platform == platform &&
-     other.requiredFields == requiredFields &&
-     other.inlineAspects == inlineAspects;
+    other.platform == platform &&
+    _deepEquality.equals(other.requiredFields, requiredFields) &&
+    _deepEquality.equals(other.inlineAspects, inlineAspects);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platform == null ? 0 : platform.hashCode) +
-    (requiredFields == null ? 0 : requiredFields.hashCode) +
-    (inlineAspects == null ? 0 : inlineAspects.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platform.hashCode) +
+    (requiredFields.hashCode) +
+    (inlineAspects.hashCode);
 
   @override
   String toString() => 'GetTaxonomyRequiredFieldResponse[platform=$platform, requiredFields=$requiredFields, inlineAspects=$inlineAspects]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platform'] = platform;
-      json[r'requiredFields'] = requiredFields;
-      json[r'inlineAspects'] = inlineAspects;
+      json[r'platform'] = this.platform;
+      json[r'requiredFields'] = this.requiredFields;
+      json[r'inlineAspects'] = this.inlineAspects;
     return json;
   }
 
   /// Returns a new [GetTaxonomyRequiredFieldResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetTaxonomyRequiredFieldResponse fromJson(dynamic value) {
+  static GetTaxonomyRequiredFieldResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platform'), 'Required key "GetTaxonomyRequiredFieldResponse[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "GetTaxonomyRequiredFieldResponse[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'requiredFields'), 'Required key "GetTaxonomyRequiredFieldResponse[requiredFields]" is missing from JSON.');
+        assert(json[r'requiredFields'] != null, 'Required key "GetTaxonomyRequiredFieldResponse[requiredFields]" has a null value in JSON.');
+        assert(json.containsKey(r'inlineAspects'), 'Required key "GetTaxonomyRequiredFieldResponse[inlineAspects]" is missing from JSON.');
+        assert(json[r'inlineAspects'] != null, 'Required key "GetTaxonomyRequiredFieldResponse[inlineAspects]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetTaxonomyRequiredFieldResponse(
-        platform: GetTaxonomyRequiredFieldResponsePlatformEnum.fromJson(json[r'platform']),
+        platform: GetTaxonomyRequiredFieldResponsePlatformEnum.fromJson(json[r'platform'])!,
         requiredFields: GetTaxonomyRequiredFieldResponseRequiredFields.listFromJson(json[r'requiredFields']),
         inlineAspects: GetTaxonomyRequiredFieldResponseInlineAspects.listFromJson(json[r'inlineAspects']),
       );
@@ -63,88 +77,100 @@ class GetTaxonomyRequiredFieldResponse {
     return null;
   }
 
-  static List<GetTaxonomyRequiredFieldResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetTaxonomyRequiredFieldResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetTaxonomyRequiredFieldResponse>[];
+  static List<GetTaxonomyRequiredFieldResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetTaxonomyRequiredFieldResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetTaxonomyRequiredFieldResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetTaxonomyRequiredFieldResponse> mapFromJson(dynamic json) {
     final map = <String, GetTaxonomyRequiredFieldResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetTaxonomyRequiredFieldResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetTaxonomyRequiredFieldResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetTaxonomyRequiredFieldResponse-objects as value to a dart map
-  static Map<String, List<GetTaxonomyRequiredFieldResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetTaxonomyRequiredFieldResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetTaxonomyRequiredFieldResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetTaxonomyRequiredFieldResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetTaxonomyRequiredFieldResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platform',
+    'requiredFields',
+    'inlineAspects',
+  };
 }
 
 
-class GetTaxonomyRequiredFieldResponsePlatformEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetTaxonomyRequiredFieldResponsePlatformEnum._(this.value);
+enum GetTaxonomyRequiredFieldResponsePlatformEnum {
+  ebay._(r'ebay'),
+  etsy._(r'etsy'),
+  poshmark._(r'poshmark'),
+  mercari._(r'mercari'),
+  facebook._(r'facebook'),
+  depop._(r'depop'),
+  grailed._(r'grailed'),
+  vinted._(r'vinted'),
+  whatnot._(r'whatnot'),
+  vestiaire._(r'vestiaire'),
+  offerup._(r'offerup'),
+  curtsy._(r'curtsy'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetTaxonomyRequiredFieldResponsePlatformEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ebay = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'ebay');
-  static const etsy = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'etsy');
-  static const poshmark = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'poshmark');
-  static const mercari = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'mercari');
-  static const facebook = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'facebook');
-  static const depop = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'depop');
-  static const grailed = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'grailed');
-  static const vinted = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'vinted');
-  static const whatnot = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'whatnot');
-  static const vestiaire = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'vestiaire');
-  static const offerup = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'offerup');
-  static const curtsy = GetTaxonomyRequiredFieldResponsePlatformEnum._(r'curtsy');
+  /// Returns the instance of [GetTaxonomyRequiredFieldResponsePlatformEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetTaxonomyRequiredFieldResponsePlatformEnum? fromJson(dynamic value) => GetTaxonomyRequiredFieldResponsePlatformEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetTaxonomyRequiredFieldResponsePlatformEnum].
-  static const values = <GetTaxonomyRequiredFieldResponsePlatformEnum>[
-    ebay,
-    etsy,
-    poshmark,
-    mercari,
-    facebook,
-    depop,
-    grailed,
-    vinted,
-    whatnot,
-    vestiaire,
-    offerup,
-    curtsy,
-  ];
-
-  static GetTaxonomyRequiredFieldResponsePlatformEnum fromJson(dynamic value) =>
-    GetTaxonomyRequiredFieldResponsePlatformEnumTypeTransformer().decode(value);
-
-  static List<GetTaxonomyRequiredFieldResponsePlatformEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetTaxonomyRequiredFieldResponsePlatformEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetTaxonomyRequiredFieldResponsePlatformEnum>[];
+  /// Returns a [List] containing instances of [GetTaxonomyRequiredFieldResponsePlatformEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetTaxonomyRequiredFieldResponsePlatformEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetTaxonomyRequiredFieldResponsePlatformEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetTaxonomyRequiredFieldResponsePlatformEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetTaxonomyRequiredFieldResponsePlatformEnum] to String,
@@ -154,9 +180,10 @@ class GetTaxonomyRequiredFieldResponsePlatformEnumTypeTransformer {
 
   const GetTaxonomyRequiredFieldResponsePlatformEnumTypeTransformer._();
 
-  String encode(GetTaxonomyRequiredFieldResponsePlatformEnum data) => data.value;
+  String encode(GetTaxonomyRequiredFieldResponsePlatformEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetTaxonomyRequiredFieldResponsePlatformEnum.
+  /// Returns the instance of [GetTaxonomyRequiredFieldResponsePlatformEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -164,9 +191,12 @@ class GetTaxonomyRequiredFieldResponsePlatformEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetTaxonomyRequiredFieldResponsePlatformEnum decode(dynamic data, {bool allowNull}) {
+  GetTaxonomyRequiredFieldResponsePlatformEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetTaxonomyRequiredFieldResponsePlatformEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ebay': return GetTaxonomyRequiredFieldResponsePlatformEnum.ebay;
         case r'etsy': return GetTaxonomyRequiredFieldResponsePlatformEnum.etsy;
         case r'poshmark': return GetTaxonomyRequiredFieldResponsePlatformEnum.poshmark;
@@ -180,7 +210,7 @@ class GetTaxonomyRequiredFieldResponsePlatformEnumTypeTransformer {
         case r'offerup': return GetTaxonomyRequiredFieldResponsePlatformEnum.offerup;
         case r'curtsy': return GetTaxonomyRequiredFieldResponsePlatformEnum.curtsy;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -188,8 +218,8 @@ class GetTaxonomyRequiredFieldResponsePlatformEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetTaxonomyRequiredFieldResponsePlatformEnumTypeTransformer] instance.
-  static GetTaxonomyRequiredFieldResponsePlatformEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetTaxonomyRequiredFieldResponsePlatformEnumTypeTransformer? _instance;
 }
 
 

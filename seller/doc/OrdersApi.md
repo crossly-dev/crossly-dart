@@ -9,6 +9,11 @@ All URIs are relative to *https://crossly.net/api*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**createAppointmentBooking**](OrdersApi.md#createappointmentbooking) | **POST** /v1/appointments/bookings | Book an open time for someone: typeId, startAt (one of the slots), timeZone, name, email, note. 409 when the time was taken.
+[**createAppointmentBookingCancel**](OrdersApi.md#createappointmentbookingcancel) | **POST** /v1/appointments/bookings/{id}/cancel | Cancel a booked appointment (`reason` is sent to the buyer).
+[**createAppointmentBookingNoShow**](OrdersApi.md#createappointmentbookingnoshow) | **POST** /v1/appointments/bookings/{id}/no-show | Mark that the buyer did not come to a booked appointment.
+[**createAppointmentBookingReschedule**](OrdersApi.md#createappointmentbookingreschedule) | **POST** /v1/appointments/bookings/{id}/reschedule | Move a booked appointment to another open time (`startAt`).
+[**createAppointmentType**](OrdersApi.md#createappointmenttype) | **POST** /v1/appointments/types | Create an appointment type buyers can book on your store page: title, purpose, durationMinutes, location and limits.
 [**createLiveShipmentLabel**](OrdersApi.md#createliveshipmentlabel) | **POST** /v1/live-shipments/{id}/label | Buy ONE label for a show box, rated for all its orders packed together; every order takes its tracking and the buyer’s extra postage is refunded.
 [**createLiveShipmentShip**](OrdersApi.md#createliveshipmentship) | **POST** /v1/live-shipments/{id}/ship | Ship a show box with your own label: every order is marked shipped with this tracking and the buyer’s extra postage is refunded.
 [**createOrderBulkCancel**](OrdersApi.md#createorderbulkcancel) | **POST** /v1/orders/bulk-cancel | Check (confirm false, the default) or cancel (confirm true) up to 100 orders. Answers eligible and ineligible orders with the reason; on confirm only the eligible ones are cancelled. Crossly-marketplace orders refund the buyer and also need orders:refund.
@@ -40,6 +45,7 @@ Method | HTTP request | Description
 [**createOrderPlatformLabelPull**](OrdersApi.md#createorderplatformlabelpull) | **POST** /v1/orders/{id}/platform-label/pull | Pull the marketplace's prepaid label into Crossly (every platform with a label descriptor).
 [**createOrderPlatformLabelPurchase**](OrdersApi.md#createorderplatformlabelpurchase) | **POST** /v1/orders/{id}/platform-label/purchase | Buy a replacement / extra marketplace label, or have the marketplace generate it, and record it.
 [**createOrderPlatformLabelQuote**](OrdersApi.md#createorderplatformlabelquote) | **POST** /v1/orders/{id}/platform-label/quote | Quote what buying a marketplace label costs, before you are charged.
+[**createOrderPrintQueuePrint**](OrdersApi.md#createorderprintqueueprint) | **POST** /v1/orders/print-queue/print | Print the queue on your print agent: results per order (printed | already_printed | no_label | pull_failed | no_agent | failed, reason). Each parcel prints once; with no agent online it stops and queues nothing.
 [**createOrderPullPlatformLabel**](OrdersApi.md#createorderpullplatformlabel) | **POST** /v1/orders/{id}/pull-platform-label | Pull a pre-paid label from cookie platforms (Poshmark/Mercari).
 [**createOrderRate**](OrdersApi.md#createorderrate) | **POST** /v1/orders/{id}/rates | Crossly Shipping rate quote for an order.
 [**createOrderRefund**](OrdersApi.md#createorderrefund) | **POST** /v1/orders/{id}/refund | DEPRECATED: use POST /v1/orders/{id}/refunds. Full or partial refund (amount in dollars). Same idempotency and cap as /refunds: the same request twice refunds once (Idempotency-Key, else the body), never past what the buyer paid.
@@ -63,6 +69,8 @@ Method | HTTP request | Description
 [**createRentalReleaseDeposit**](OrdersApi.md#createrentalreleasedeposit) | **POST** /v1/rentals/{id}/release-deposit | Release the deposit now, without a claim.
 [**createRentalReturned**](OrdersApi.md#createrentalreturned) | **POST** /v1/rentals/{id}/returned | Mark a rental back with you. You then have 3 days to claim damage before the deposit goes back.
 [**createRentalShipped**](OrdersApi.md#createrentalshipped) | **POST** /v1/rentals/{id}/shipped | Mark a booked rental shipped, with at least 2 photos of its condition as it leaves (URLs you uploaded) — the evidence any later claim is judged against.
+[**getAppointmentAvailability**](OrdersApi.md#getappointmentavailability) | **GET** /v1/appointments/availability | Your weekly appointment hours: timeZone, weekly ranges per ISO weekday (1 = Monday) and date overrides.
+[**getAppointmentTypeSlot**](OrdersApi.md#getappointmenttypeslot) | **GET** /v1/appointments/types/{id}/slots | Open times of an appointment type between two dates (`start`, `end`: YYYY-MM-DD; `timeZone`: IANA).
 [**getDeviceScale**](OrdersApi.md#getdevicescale) | **GET** /v1/devices/scale | Read your USB postal scale: ok true with weightOz and stable, or ok false with reason (no_agent | not_capable | offline | failed | timeout).
 [**getOrder**](OrdersApi.md#getorder) | **GET** /v1/orders/{id} | Get one order, with its sale price, fees, SKU and line items.
 [**getOrderCancelEligibility**](OrdersApi.md#getordercanceleligibility) | **GET** /v1/orders/{id}/cancel-eligibility | Whether this order can be cancelled, and which reason codes the marketplace accepts.
@@ -78,6 +86,7 @@ Method | HTTP request | Description
 [**getOrderPlatformLabelPackingSlip**](OrdersApi.md#getorderplatformlabelpackingslip) | **GET** /v1/orders/{id}/platform-label/packing-slip | A fresh link to the marketplace's own packing slip PDF.
 [**getOrderPlatformLabelState**](OrdersApi.md#getorderplatformlabelstate) | **GET** /v1/orders/{id}/platform-label/state | The marketplace's shipment for an order (package, label, tracking). Records a label found on it.
 [**getOrderPlatformLabelUrl**](OrdersApi.md#getorderplatformlabelurl) | **GET** /v1/orders/{id}/platform-label/url | A fresh, short-lived link to the marketplace's label sheet. Never stored.
+[**getOrderPrintQueue**](OrdersApi.md#getorderprintqueue) | **GET** /v1/orders/print-queue | The labels waiting to print: items (orderId, parcelId, platform, buyerName, itemTitle, labelReady, canPull, weightOz, ageMinutes) and agent (online, agentId, printerName, media; null when none is paired).
 [**getOrderProofOfDelivery**](OrdersApi.md#getorderproofofdelivery) | **GET** /v1/orders/{id}/proof-of-delivery | Proof-of-delivery evidence from the carrier's scan record (PDF, or JSON).
 [**getOrderRefundOption**](OrdersApi.md#getorderrefundoption) | **GET** /v1/orders/{id}/refund-options | What a refund on this order may be, from the platform's declared capability: whether Crossly can refund it at all, full and/or partial, what a partial is measured against (total = what the buyer paid, item = the item price only), whether it may precede shipment, the platform's own reason keys (when listed, a refund's reason must be one of them), whether a comment is sent, whether the refund IS cancelling the sale (cancelsSale: Mercari, full only), whether the window closes when the order completes (untilCompleted; windowClosed = it has) and a one-line note on what the platform does not allow.
 [**getOrderSalesTax**](OrdersApi.md#getordersalestax) | **GET** /v1/orders/{id}/sales-tax | Who collected sales tax on one Crossly marketplace order, where, and the seller notice.
@@ -91,6 +100,8 @@ Method | HTTP request | Description
 [**getRental**](OrdersApi.md#getrental) | **GET** /v1/rentals/{id} | One rental: its timeline, both sides’ condition photos, payments, extensions and what can be done next.
 [**getRentalCalendar**](OrdersApi.md#getrentalcalendar) | **GET** /v1/rentals/calendar | Every rentable item’s bookings (per unit), turnaround buffers and blackouts between two dates (≤ 93 days).
 [**getRentalInventory**](OrdersApi.md#getrentalinventory) | **GET** /v1/rentals/inventory/{inventoryItemId} | An inventory item’s rentals: units out with a renter now (reserved on the item), upcoming bookings and returns waiting for inspection.
+[**listAppointmentBookings**](OrdersApi.md#listappointmentbookings) | **GET** /v1/appointments/bookings | Booked appointments: `when=upcoming` (default, soonest first) or `past` (latest first); page with `cursor`.
+[**listAppointmentTypes**](OrdersApi.md#listappointmenttypes) | **GET** /v1/appointments/types | Your appointment types (viewings, consignment intake, authentication checks, calls), disabled ones too.
 [**listLayaways**](OrdersApi.md#listlayaways) | **GET** /v1/layaways | Your items on layaway (active and paid off). Do not ship an active one: its order moves to needs_fulfillment when paid in full.
 [**listLiveShipments**](OrdersApi.md#listliveshipments) | **GET** /v1/live-shipments | Your show boxes: every buyer’s orders from one live show, to ship together.
 [**listLiveStreamVaultFulfilment**](OrdersApi.md#listlivestreamvaultfulfilment) | **GET** /v1/live-streams/{id}/vault-fulfilment | A show’s sales the Crossly vault ships, oldest first: each order, whether the vault is shipping it, waits for its ship fee or shipped it, and the tracking.
@@ -104,10 +115,251 @@ Method | HTTP request | Description
 [**listOrders**](OrdersApi.md#listorders) | **GET** /v1/orders | List orders, each with its sale price, fees, SKU and line items.
 [**listRentalHistory**](OrdersApi.md#listrentalhistory) | **GET** /v1/rentals/history | Active rentals and history, filtered by view, status, dates, item or a search.
 [**listRentals**](OrdersApi.md#listrentals) | **GET** /v1/rentals | Rentals of your items, with the ship-to and the outbound label.
+[**updateAppointmentAvailability**](OrdersApi.md#updateappointmentavailability) | **PUT** /v1/appointments/availability | Replace your weekly appointment hours (a missing or empty day is closed).
+[**updateAppointmentType**](OrdersApi.md#updateappointmenttype) | **PATCH** /v1/appointments/types/{id} | Change an appointment type; `active: false` disables it (booked appointments stand).
 [**updateOrder**](OrdersApi.md#updateorder) | **PATCH** /v1/orders/{id} | Update order (status, notes, tracking).
 [**updateOrderAssignee**](OrdersApi.md#updateorderassignee) | **PATCH** /v1/orders/assignee | Assign many orders to a teammate, round robin across several, or unassign them (null).
 [**updateOrderAssigneeById**](OrdersApi.md#updateorderassigneebyid) | **PATCH** /v1/orders/{id}/assignee | Assign one order to a teammate, or unassign it (null).
 
+
+# **createAppointmentBooking**
+> AppointmentBookingResponse createAppointmentBooking(createAppointmentBookingRequest)
+
+Book an open time for someone: typeId, startAt (one of the slots), timeZone, name, email, note. 409 when the time was taken.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final createAppointmentBookingRequest = CreateAppointmentBookingRequest(); // CreateAppointmentBookingRequest | 
+
+try {
+    final result = api_instance.createAppointmentBooking(createAppointmentBookingRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createAppointmentBooking: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAppointmentBookingRequest** | **CreateAppointmentBookingRequest**|  | [optional] 
+
+### Return type
+
+**AppointmentBookingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createAppointmentBookingCancel**
+> AppointmentBookingResponse createAppointmentBookingCancel(id, reasonRequest)
+
+Cancel a booked appointment (`reason` is sent to the buyer).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final id = id_example; // String | 
+final reasonRequest = ReasonRequest(); // ReasonRequest | 
+
+try {
+    final result = api_instance.createAppointmentBookingCancel(id, reasonRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createAppointmentBookingCancel: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **reasonRequest** | **ReasonRequest**|  | [optional] 
+
+### Return type
+
+**AppointmentBookingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createAppointmentBookingNoShow**
+> AppointmentBookingResponse createAppointmentBookingNoShow(id)
+
+Mark that the buyer did not come to a booked appointment.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final id = id_example; // String | 
+
+try {
+    final result = api_instance.createAppointmentBookingNoShow(id);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createAppointmentBookingNoShow: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+
+### Return type
+
+**AppointmentBookingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createAppointmentBookingReschedule**
+> AppointmentBookingResponse createAppointmentBookingReschedule(id, createAppointmentBookingRescheduleRequest)
+
+Move a booked appointment to another open time (`startAt`).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final id = id_example; // String | 
+final createAppointmentBookingRescheduleRequest = CreateAppointmentBookingRescheduleRequest(); // CreateAppointmentBookingRescheduleRequest | 
+
+try {
+    final result = api_instance.createAppointmentBookingReschedule(id, createAppointmentBookingRescheduleRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createAppointmentBookingReschedule: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **createAppointmentBookingRescheduleRequest** | **CreateAppointmentBookingRescheduleRequest**|  | [optional] 
+
+### Return type
+
+**AppointmentBookingResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createAppointmentType**
+> CreateAppointmentTypeResponse createAppointmentType(createAppointmentTypeRequest)
+
+Create an appointment type buyers can book on your store page: title, purpose, durationMinutes, location and limits.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final createAppointmentTypeRequest = CreateAppointmentTypeRequest(); // CreateAppointmentTypeRequest | 
+
+try {
+    final result = api_instance.createAppointmentType(createAppointmentTypeRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createAppointmentType: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createAppointmentTypeRequest** | **CreateAppointmentTypeRequest**|  | [optional] 
+
+### Return type
+
+**CreateAppointmentTypeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createLiveShipmentLabel**
 > CreateLiveShipmentShipResponse createLiveShipmentLabel(id)
@@ -1596,6 +1848,53 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **createOrderPrintQueuePrint**
+> CreateOrderPrintQueuePrintResponse createOrderPrintQueuePrint(createOrderPrintQueuePrintRequest)
+
+Print the queue on your print agent: results per order (printed | already_printed | no_label | pull_failed | no_agent | failed, reason). Each parcel prints once; with no agent online it stops and queues nothing.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final createOrderPrintQueuePrintRequest = CreateOrderPrintQueuePrintRequest(); // CreateOrderPrintQueuePrintRequest | 
+
+try {
+    final result = api_instance.createOrderPrintQueuePrint(createOrderPrintQueuePrintRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->createOrderPrintQueuePrint: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **createOrderPrintQueuePrintRequest** | **CreateOrderPrintQueuePrintRequest**|  | [optional] 
+
+### Return type
+
+**CreateOrderPrintQueuePrintResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **createOrderPullPlatformLabel**
 > CreateOrderPullPlatformLabelResponse createOrderPullPlatformLabel(id)
 
@@ -2709,6 +3008,102 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getAppointmentAvailability**
+> GetAppointmentAvailabilityResponse getAppointmentAvailability()
+
+Your weekly appointment hours: timeZone, weekly ranges per ISO weekday (1 = Monday) and date overrides.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+
+try {
+    final result = api_instance.getAppointmentAvailability();
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->getAppointmentAvailability: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetAppointmentAvailabilityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getAppointmentTypeSlot**
+> GetAppointmentTypeSlotResponse getAppointmentTypeSlot(id, start, end, timeZone)
+
+Open times of an appointment type between two dates (`start`, `end`: YYYY-MM-DD; `timeZone`: IANA).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final id = id_example; // String | 
+final start = start_example; // String | 
+final end = end_example; // String | 
+final timeZone = timeZone_example; // String | 
+
+try {
+    final result = api_instance.getAppointmentTypeSlot(id, start, end, timeZone);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->getAppointmentTypeSlot: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **start** | **String**|  | 
+ **end** | **String**|  | 
+ **timeZone** | **String**|  | 
+
+### Return type
+
+**GetAppointmentTypeSlotResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getDeviceScale**
 > GetDeviceScaleResponse getDeviceScale(agentId, timeoutMs)
 
@@ -2763,7 +3158,7 @@ Name | Type | Description  | Notes
 
 Get one order, with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale. clientReferenceId (on the order and on each line item) is YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings; null when you gave none. Match sales by it rather than by SKU. Each line item also carries dashboardUrl, the sold listing's page in the seller dashboard (https://crossly.net/listings/<id>/edit).
 
 ### Example
 ```dart
@@ -3428,6 +3823,49 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **getOrderPrintQueue**
+> GetOrderPrintQueueResponse getOrderPrintQueue()
+
+The labels waiting to print: items (orderId, parcelId, platform, buyerName, itemTitle, labelReady, canPull, weightOz, ageMinutes) and agent (online, agentId, printerName, media; null when none is paired).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+
+try {
+    final result = api_instance.getOrderPrintQueue();
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->getOrderPrintQueue: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetOrderPrintQueueResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **getOrderProofOfDelivery**
 > GetOrderProofOfDeliveryResponse getOrderProofOfDelivery(id)
 
@@ -4047,6 +4485,104 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
+# **listAppointmentBookings**
+> ListAppointmentBookingsResponse listAppointmentBookings(when_, cursor, limit)
+
+Booked appointments: `when=upcoming` (default, soonest first) or `past` (latest first); page with `cursor`.
+
+Each: id, typeId, typeTitle, startsAt, endsAt, timeZone, status (confirmed | pending | cancelled | no_show | completed), invitee { name, email }, buyerUserId, location. Appointments are booked on Calendoro, one account per store; `meta.enabled` is false when Calendoro is not switched on for Crossly.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final when_ = when__example; // String | upcoming (default): from now on, soonest first; past: before now, latest first.
+final cursor = cursor_example; // String | 
+final limit = 8.14; // num | 
+
+try {
+    final result = api_instance.listAppointmentBookings(when_, cursor, limit);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->listAppointmentBookings: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **when_** | **String**| upcoming (default): from now on, soonest first; past: before now, latest first. | [optional] 
+ **cursor** | **String**|  | [optional] 
+ **limit** | **num**|  | [optional] 
+
+### Return type
+
+**ListAppointmentBookingsResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **listAppointmentTypes**
+> ListAppointmentTypesResponse listAppointmentTypes()
+
+Your appointment types (viewings, consignment intake, authentication checks, calls), disabled ones too.
+
+Each: id, title, purpose, durationMinutes, location { kind: in_person | phone | video, value }, buffers, minimumNoticeMinutes, maxHorizonDays, active. Appointments are booked on Calendoro, one account per store; `meta.enabled` is false when Calendoro is not switched on for Crossly.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+
+try {
+    final result = api_instance.listAppointmentTypes();
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->listAppointmentTypes: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**ListAppointmentTypesResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
 # **listLayaways**
 > ListLayawaysResponse listLayaways()
 
@@ -4498,11 +5034,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listOrders**
-> ListOrdersResponse listOrders(page, limit, status, platform, channel, details, unlinked, orderNumber, updatedSince, assignee)
+> ListOrdersResponse listOrders(page, limit, status, platform, channel, details, unlinked, orderNumber, updatedSince, assignee, clientReferenceId)
 
 List orders, each with its sale price, fees, SKU and line items.
 
-Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale.
+Each order carries its sale exactly as the order.created webhook sent it: salePrice, platformFee, taxCollected and shippingCharged in DOLLARS as JSON numbers (not decimal strings), feeSource (\"exact\" = the fee the marketplace charged, \"estimated\"), sku (the SKU of the listing), quantity (units), and lineItems: one entry per order row {lineKey, listingId, inventoryItemId, platformListingId (the MARKETPLACE listing id), sku (variant SKU, else the listing SKU), variantId, quantity, unitPrice (dollars per unit, rounded to the cent), total (dollars)}. A multi-item marketplace order is one order row per line sharing platformOrderId, each with its own lineKey. detailsPending: true (the sale was recorded before its price and buyer loaded), an order with no sale, or a sale with no listing behind it has null money and lineItems [] (sku and quantity are still given when known). channel is the business channel that sold it (retail, wholesale, auction, live, world, pos), purchaseOrderRef the buyer's PO number, and trade the on-account invoice behind a wholesale order {invoiceId, invoiceNumber, invoiceStatus (open, partial, overdue, paid, void), netDays, dueAt, totalCents, amountPaidCents, balanceCents} or null, and buyerCompany the trade buyer's business {id, name}: their company (id set), else their verified business name (id null), or null on a consumer order. orderNumber is the readable order number of a Crossly sale (NNN-NNNNNNN-NNNNNNN, the same number the buyer sees); null on other platforms, whose platformOrderId is readable. Show orderNumber ?? platformOrderId; platformOrderId stays the payment reference of a Crossly sale. clientReferenceId (on the order and on each line item) is YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings; null when you gave none. Match sales by it rather than by SKU. Each line item also carries dashboardUrl, the sold listing's page in the seller dashboard (https://crossly.net/listings/<id>/edit).
 
 ### Example
 ```dart
@@ -4525,9 +5061,10 @@ final unlinked = unlinked_example; // String | 1 or true = only orders whose sal
 final orderNumber = orderNumber_example; // String | Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId).
 final updatedSince = 2013-10-20T19:20:30+01:00; // DateTime | Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes.
 final assignee = assignee_example; // String | Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
+final clientReferenceId = clientReferenceId_example; // String | Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings).
 
 try {
-    final result = api_instance.listOrders(page, limit, status, platform, channel, details, unlinked, orderNumber, updatedSince, assignee);
+    final result = api_instance.listOrders(page, limit, status, platform, channel, details, unlinked, orderNumber, updatedSince, assignee, clientReferenceId);
     print(result);
 } catch (e) {
     print('Exception when calling OrdersApi->listOrders: $e\n');
@@ -4548,6 +5085,7 @@ Name | Type | Description  | Notes
  **orderNumber** | **String**| Find an order by the number the buyer quotes: a Crossly order number (NNN-NNNNNNN-NNNNNNN, also accepted without dashes or with a leading #) or a marketplace order id (exact match on platformOrderId). | [optional] 
  **updatedSince** | **DateTime**| Only orders created or changed at or after this time (ISO 8601): poll with the time of your last call to catch new orders and status/tracking changes. | [optional] 
  **assignee** | **String**| Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id. | [optional] 
+ **clientReferenceId** | **String**| Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). | [optional] 
 
 ### Return type
 
@@ -4664,6 +5202,102 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateAppointmentAvailability**
+> UpdateAppointmentAvailabilityResponse updateAppointmentAvailability(updateAppointmentAvailabilityRequest)
+
+Replace your weekly appointment hours (a missing or empty day is closed).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final updateAppointmentAvailabilityRequest = UpdateAppointmentAvailabilityRequest(); // UpdateAppointmentAvailabilityRequest | 
+
+try {
+    final result = api_instance.updateAppointmentAvailability(updateAppointmentAvailabilityRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->updateAppointmentAvailability: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **updateAppointmentAvailabilityRequest** | **UpdateAppointmentAvailabilityRequest**|  | [optional] 
+
+### Return type
+
+**UpdateAppointmentAvailabilityResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **updateAppointmentType**
+> CreateAppointmentTypeResponse updateAppointmentType(id, updateAppointmentTypeRequest)
+
+Change an appointment type; `active: false` disables it (booked appointments stand).
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = OrdersApi();
+final id = id_example; // String | 
+final updateAppointmentTypeRequest = UpdateAppointmentTypeRequest(); // UpdateAppointmentTypeRequest | 
+
+try {
+    final result = api_instance.updateAppointmentType(id, updateAppointmentTypeRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling OrdersApi->updateAppointmentType: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **updateAppointmentTypeRequest** | **UpdateAppointmentTypeRequest**|  | [optional] 
+
+### Return type
+
+**CreateAppointmentTypeResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

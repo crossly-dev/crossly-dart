@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class GetVaultMarketReportResponseGradePremiums {
   /// Returns a new [GetVaultMarketReportResponseGradePremiums] instance.
   GetVaultMarketReportResponseGradePremiums({
-    @required this.bookKey,
-    @required this.rawBookKey,
-    @required this.gradeKey,
-    @required this.gradedCents,
-    @required this.rawCents,
-    @required this.premiumBps,
-    @required this.trades,
+    required this.bookKey,
+    required this.rawBookKey,
+    required this.gradeKey,
+    required this.gradedCents,
+    required this.rawCents,
+    required this.premiumBps,
+    required this.trades,
     this.name,
     this.label,
     this.imageUrl,
@@ -39,59 +39,65 @@ class GetVaultMarketReportResponseGradePremiums {
 
   num trades;
 
-  String name;
+  String? name;
 
-  String label;
+  String? label;
 
-  String imageUrl;
+  String? imageUrl;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketReportResponseGradePremiums &&
-     other.bookKey == bookKey &&
-     other.rawBookKey == rawBookKey &&
-     other.gradeKey == gradeKey &&
-     other.gradedCents == gradedCents &&
-     other.rawCents == rawCents &&
-     other.premiumBps == premiumBps &&
-     other.trades == trades &&
-     other.name == name &&
-     other.label == label &&
-     other.imageUrl == imageUrl;
+    other.bookKey == bookKey &&
+    other.rawBookKey == rawBookKey &&
+    other.gradeKey == gradeKey &&
+    other.gradedCents == gradedCents &&
+    other.rawCents == rawCents &&
+    other.premiumBps == premiumBps &&
+    other.trades == trades &&
+    other.name == name &&
+    other.label == label &&
+    other.imageUrl == imageUrl;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (rawBookKey == null ? 0 : rawBookKey.hashCode) +
-    (gradeKey == null ? 0 : gradeKey.hashCode) +
-    (gradedCents == null ? 0 : gradedCents.hashCode) +
-    (rawCents == null ? 0 : rawCents.hashCode) +
-    (premiumBps == null ? 0 : premiumBps.hashCode) +
-    (trades == null ? 0 : trades.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode);
+    // ignore: unnecessary_parenthesis
+    (bookKey.hashCode) +
+    (rawBookKey.hashCode) +
+    (gradeKey.hashCode) +
+    (gradedCents.hashCode) +
+    (rawCents.hashCode) +
+    (premiumBps.hashCode) +
+    (trades.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (label == null ? 0 : label!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketReportResponseGradePremiums[bookKey=$bookKey, rawBookKey=$rawBookKey, gradeKey=$gradeKey, gradedCents=$gradedCents, rawCents=$rawCents, premiumBps=$premiumBps, trades=$trades, name=$name, label=$label, imageUrl=$imageUrl]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'bookKey'] = bookKey;
-      json[r'rawBookKey'] = rawBookKey;
-      json[r'gradeKey'] = gradeKey;
-      json[r'gradedCents'] = gradedCents;
-      json[r'rawCents'] = rawCents;
-      json[r'premiumBps'] = premiumBps;
-      json[r'trades'] = trades;
-    if (name != null) {
-      json[r'name'] = name;
+      json[r'bookKey'] = this.bookKey;
+      json[r'rawBookKey'] = this.rawBookKey;
+      json[r'gradeKey'] = this.gradeKey;
+      json[r'gradedCents'] = this.gradedCents;
+      json[r'rawCents'] = this.rawCents;
+      json[r'premiumBps'] = this.premiumBps;
+      json[r'trades'] = this.trades;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (label != null) {
-      json[r'label'] = label;
+    if (this.label != null) {
+      json[r'label'] = this.label;
+    } else {
+      json[r'label'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
     return json;
   }
@@ -99,25 +105,39 @@ class GetVaultMarketReportResponseGradePremiums {
   /// Returns a new [GetVaultMarketReportResponseGradePremiums] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketReportResponseGradePremiums fromJson(dynamic value) {
+  static GetVaultMarketReportResponseGradePremiums? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'bookKey'), 'Required key "GetVaultMarketReportResponseGradePremiums[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "GetVaultMarketReportResponseGradePremiums[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'rawBookKey'), 'Required key "GetVaultMarketReportResponseGradePremiums[rawBookKey]" is missing from JSON.');
+        assert(json[r'rawBookKey'] != null, 'Required key "GetVaultMarketReportResponseGradePremiums[rawBookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'gradeKey'), 'Required key "GetVaultMarketReportResponseGradePremiums[gradeKey]" is missing from JSON.');
+        assert(json[r'gradeKey'] != null, 'Required key "GetVaultMarketReportResponseGradePremiums[gradeKey]" has a null value in JSON.');
+        assert(json.containsKey(r'gradedCents'), 'Required key "GetVaultMarketReportResponseGradePremiums[gradedCents]" is missing from JSON.');
+        assert(json[r'gradedCents'] != null, 'Required key "GetVaultMarketReportResponseGradePremiums[gradedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'rawCents'), 'Required key "GetVaultMarketReportResponseGradePremiums[rawCents]" is missing from JSON.');
+        assert(json[r'rawCents'] != null, 'Required key "GetVaultMarketReportResponseGradePremiums[rawCents]" has a null value in JSON.');
+        assert(json.containsKey(r'premiumBps'), 'Required key "GetVaultMarketReportResponseGradePremiums[premiumBps]" is missing from JSON.');
+        assert(json[r'premiumBps'] != null, 'Required key "GetVaultMarketReportResponseGradePremiums[premiumBps]" has a null value in JSON.');
+        assert(json.containsKey(r'trades'), 'Required key "GetVaultMarketReportResponseGradePremiums[trades]" is missing from JSON.');
+        assert(json[r'trades'] != null, 'Required key "GetVaultMarketReportResponseGradePremiums[trades]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketReportResponseGradePremiums(
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
-        rawBookKey: mapValueOfType<String>(json, r'rawBookKey'),
-        gradeKey: mapValueOfType<String>(json, r'gradeKey'),
-        gradedCents: json[r'gradedCents'] == null
-          ? null
-          : num.parse(json[r'gradedCents'].toString()),
-        rawCents: json[r'rawCents'] == null
-          ? null
-          : num.parse(json[r'rawCents'].toString()),
-        premiumBps: json[r'premiumBps'] == null
-          ? null
-          : num.parse(json[r'premiumBps'].toString()),
-        trades: json[r'trades'] == null
-          ? null
-          : num.parse(json[r'trades'].toString()),
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
+        rawBookKey: mapValueOfType<String>(json, r'rawBookKey')!,
+        gradeKey: mapValueOfType<String>(json, r'gradeKey')!,
+        gradedCents: num.parse('${json[r'gradedCents']}'),
+        rawCents: num.parse('${json[r'rawCents']}'),
+        premiumBps: num.parse('${json[r'premiumBps']}'),
+        trades: num.parse('${json[r'trades']}'),
         name: mapValueOfType<String>(json, r'name'),
         label: mapValueOfType<String>(json, r'label'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
@@ -126,36 +146,55 @@ class GetVaultMarketReportResponseGradePremiums {
     return null;
   }
 
-  static List<GetVaultMarketReportResponseGradePremiums> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketReportResponseGradePremiums.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketReportResponseGradePremiums>[];
+  static List<GetVaultMarketReportResponseGradePremiums> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketReportResponseGradePremiums>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketReportResponseGradePremiums.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketReportResponseGradePremiums> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketReportResponseGradePremiums>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketReportResponseGradePremiums.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketReportResponseGradePremiums.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketReportResponseGradePremiums-objects as value to a dart map
-  static Map<String, List<GetVaultMarketReportResponseGradePremiums>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketReportResponseGradePremiums>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketReportResponseGradePremiums>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketReportResponseGradePremiums.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketReportResponseGradePremiums.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'bookKey',
+    'rawBookKey',
+    'gradeKey',
+    'gradedCents',
+    'rawCents',
+    'premiumBps',
+    'trades',
+  };
 }
 

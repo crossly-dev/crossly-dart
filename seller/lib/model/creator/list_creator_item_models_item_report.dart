@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,16 +13,16 @@ part of openapi.api;
 class ListCreatorItemModelsItemReport {
   /// Returns a new [ListCreatorItemModelsItemReport] instance.
   ListCreatorItemModelsItemReport({
-    @required this.use,
-    @required this.summary,
+    required this.use,
+    required this.summary,
     this.meshes = const [],
-    @required this.joints,
+    required this.joints,
     this.lines = const [],
     this.problems = const [],
     this.suggestions = const [],
-    @required this.ok,
-    @required this.fitsPhone,
-    @required this.fitsDesktop,
+    required this.ok,
+    required this.fitsPhone,
+    required this.fitsDesktop,
   });
 
   ListCreatorItemModelsItemReportUseEnum use;
@@ -50,137 +50,192 @@ class ListCreatorItemModelsItemReport {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListCreatorItemModelsItemReport &&
-     other.use == use &&
-     other.summary == summary &&
-     other.meshes == meshes &&
-     other.joints == joints &&
-     other.lines == lines &&
-     other.problems == problems &&
-     other.suggestions == suggestions &&
-     other.ok == ok &&
-     other.fitsPhone == fitsPhone &&
-     other.fitsDesktop == fitsDesktop;
+    other.use == use &&
+    other.summary == summary &&
+    _deepEquality.equals(other.meshes, meshes) &&
+    other.joints == joints &&
+    _deepEquality.equals(other.lines, lines) &&
+    _deepEquality.equals(other.problems, problems) &&
+    _deepEquality.equals(other.suggestions, suggestions) &&
+    other.ok == ok &&
+    other.fitsPhone == fitsPhone &&
+    other.fitsDesktop == fitsDesktop;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (use == null ? 0 : use.hashCode) +
-    (summary == null ? 0 : summary.hashCode) +
-    (meshes == null ? 0 : meshes.hashCode) +
-    (joints == null ? 0 : joints.hashCode) +
-    (lines == null ? 0 : lines.hashCode) +
-    (problems == null ? 0 : problems.hashCode) +
-    (suggestions == null ? 0 : suggestions.hashCode) +
-    (ok == null ? 0 : ok.hashCode) +
-    (fitsPhone == null ? 0 : fitsPhone.hashCode) +
-    (fitsDesktop == null ? 0 : fitsDesktop.hashCode);
+    // ignore: unnecessary_parenthesis
+    (use.hashCode) +
+    (summary.hashCode) +
+    (meshes.hashCode) +
+    (joints.hashCode) +
+    (lines.hashCode) +
+    (problems.hashCode) +
+    (suggestions.hashCode) +
+    (ok.hashCode) +
+    (fitsPhone.hashCode) +
+    (fitsDesktop.hashCode);
 
   @override
   String toString() => 'ListCreatorItemModelsItemReport[use=$use, summary=$summary, meshes=$meshes, joints=$joints, lines=$lines, problems=$problems, suggestions=$suggestions, ok=$ok, fitsPhone=$fitsPhone, fitsDesktop=$fitsDesktop]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'use'] = use;
-      json[r'summary'] = summary;
-      json[r'meshes'] = meshes;
-      json[r'joints'] = joints;
-      json[r'lines'] = lines;
-      json[r'problems'] = problems;
-      json[r'suggestions'] = suggestions;
-      json[r'ok'] = ok;
-      json[r'fitsPhone'] = fitsPhone;
-      json[r'fitsDesktop'] = fitsDesktop;
+      json[r'use'] = this.use;
+      json[r'summary'] = this.summary;
+      json[r'meshes'] = this.meshes;
+      json[r'joints'] = this.joints;
+      json[r'lines'] = this.lines;
+      json[r'problems'] = this.problems;
+      json[r'suggestions'] = this.suggestions;
+      json[r'ok'] = this.ok;
+      json[r'fitsPhone'] = this.fitsPhone;
+      json[r'fitsDesktop'] = this.fitsDesktop;
     return json;
   }
 
   /// Returns a new [ListCreatorItemModelsItemReport] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListCreatorItemModelsItemReport fromJson(dynamic value) {
+  static ListCreatorItemModelsItemReport? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'use'), 'Required key "ListCreatorItemModelsItemReport[use]" is missing from JSON.');
+        assert(json[r'use'] != null, 'Required key "ListCreatorItemModelsItemReport[use]" has a null value in JSON.');
+        assert(json.containsKey(r'summary'), 'Required key "ListCreatorItemModelsItemReport[summary]" is missing from JSON.');
+        assert(json[r'summary'] != null, 'Required key "ListCreatorItemModelsItemReport[summary]" has a null value in JSON.');
+        assert(json.containsKey(r'meshes'), 'Required key "ListCreatorItemModelsItemReport[meshes]" is missing from JSON.');
+        assert(json[r'meshes'] != null, 'Required key "ListCreatorItemModelsItemReport[meshes]" has a null value in JSON.');
+        assert(json.containsKey(r'joints'), 'Required key "ListCreatorItemModelsItemReport[joints]" is missing from JSON.');
+        assert(json[r'joints'] != null, 'Required key "ListCreatorItemModelsItemReport[joints]" has a null value in JSON.');
+        assert(json.containsKey(r'lines'), 'Required key "ListCreatorItemModelsItemReport[lines]" is missing from JSON.');
+        assert(json[r'lines'] != null, 'Required key "ListCreatorItemModelsItemReport[lines]" has a null value in JSON.');
+        assert(json.containsKey(r'problems'), 'Required key "ListCreatorItemModelsItemReport[problems]" is missing from JSON.');
+        assert(json[r'problems'] != null, 'Required key "ListCreatorItemModelsItemReport[problems]" has a null value in JSON.');
+        assert(json.containsKey(r'suggestions'), 'Required key "ListCreatorItemModelsItemReport[suggestions]" is missing from JSON.');
+        assert(json[r'suggestions'] != null, 'Required key "ListCreatorItemModelsItemReport[suggestions]" has a null value in JSON.');
+        assert(json.containsKey(r'ok'), 'Required key "ListCreatorItemModelsItemReport[ok]" is missing from JSON.');
+        assert(json[r'ok'] != null, 'Required key "ListCreatorItemModelsItemReport[ok]" has a null value in JSON.');
+        assert(json.containsKey(r'fitsPhone'), 'Required key "ListCreatorItemModelsItemReport[fitsPhone]" is missing from JSON.');
+        assert(json[r'fitsPhone'] != null, 'Required key "ListCreatorItemModelsItemReport[fitsPhone]" has a null value in JSON.');
+        assert(json.containsKey(r'fitsDesktop'), 'Required key "ListCreatorItemModelsItemReport[fitsDesktop]" is missing from JSON.');
+        assert(json[r'fitsDesktop'] != null, 'Required key "ListCreatorItemModelsItemReport[fitsDesktop]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListCreatorItemModelsItemReport(
-        use: ListCreatorItemModelsItemReportUseEnum.fromJson(json[r'use']),
-        summary: ListCreatorItemModelsItemReportSummary.fromJson(json[r'summary']),
+        use: ListCreatorItemModelsItemReportUseEnum.fromJson(json[r'use'])!,
+        summary: ListCreatorItemModelsItemReportSummary.fromJson(json[r'summary'])!,
         meshes: ListCreatorItemModelsItemReportMeshes.listFromJson(json[r'meshes']),
-        joints: json[r'joints'] == null
-          ? null
-          : num.parse(json[r'joints'].toString()),
+        joints: num.parse('${json[r'joints']}'),
         lines: ListCreatorItemModelsItemReportLines.listFromJson(json[r'lines']),
-        problems: json[r'problems'] is List
-          ? (json[r'problems'] as List).cast<String>()
-          : null,
+        problems: json[r'problems'] is Iterable
+            ? (json[r'problems'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         suggestions: ListCreatorItemModelsItemReportSuggestions.listFromJson(json[r'suggestions']),
-        ok: mapValueOfType<bool>(json, r'ok'),
-        fitsPhone: mapValueOfType<bool>(json, r'fitsPhone'),
-        fitsDesktop: mapValueOfType<bool>(json, r'fitsDesktop'),
+        ok: mapValueOfType<bool>(json, r'ok')!,
+        fitsPhone: mapValueOfType<bool>(json, r'fitsPhone')!,
+        fitsDesktop: mapValueOfType<bool>(json, r'fitsDesktop')!,
       );
     }
     return null;
   }
 
-  static List<ListCreatorItemModelsItemReport> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorItemModelsItemReport.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorItemModelsItemReport>[];
+  static List<ListCreatorItemModelsItemReport> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorItemModelsItemReport>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorItemModelsItemReport.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListCreatorItemModelsItemReport> mapFromJson(dynamic json) {
     final map = <String, ListCreatorItemModelsItemReport>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListCreatorItemModelsItemReport.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListCreatorItemModelsItemReport.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListCreatorItemModelsItemReport-objects as value to a dart map
-  static Map<String, List<ListCreatorItemModelsItemReport>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListCreatorItemModelsItemReport>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListCreatorItemModelsItemReport>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListCreatorItemModelsItemReport.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListCreatorItemModelsItemReport.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'use',
+    'summary',
+    'meshes',
+    'joints',
+    'lines',
+    'problems',
+    'suggestions',
+    'ok',
+    'fitsPhone',
+    'fitsDesktop',
+  };
 }
 
 
-class ListCreatorItemModelsItemReportUseEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListCreatorItemModelsItemReportUseEnum._(this.value);
+enum ListCreatorItemModelsItemReportUseEnum {
+  wearable._(r'wearable'),
+  prop._(r'prop'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListCreatorItemModelsItemReportUseEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const wearable = ListCreatorItemModelsItemReportUseEnum._(r'wearable');
-  static const prop = ListCreatorItemModelsItemReportUseEnum._(r'prop');
+  /// Returns the instance of [ListCreatorItemModelsItemReportUseEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListCreatorItemModelsItemReportUseEnum? fromJson(dynamic value) => ListCreatorItemModelsItemReportUseEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListCreatorItemModelsItemReportUseEnum].
-  static const values = <ListCreatorItemModelsItemReportUseEnum>[
-    wearable,
-    prop,
-  ];
-
-  static ListCreatorItemModelsItemReportUseEnum fromJson(dynamic value) =>
-    ListCreatorItemModelsItemReportUseEnumTypeTransformer().decode(value);
-
-  static List<ListCreatorItemModelsItemReportUseEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorItemModelsItemReportUseEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorItemModelsItemReportUseEnum>[];
+  /// Returns a [List] containing instances of [ListCreatorItemModelsItemReportUseEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListCreatorItemModelsItemReportUseEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorItemModelsItemReportUseEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorItemModelsItemReportUseEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListCreatorItemModelsItemReportUseEnum] to String,
@@ -190,9 +245,10 @@ class ListCreatorItemModelsItemReportUseEnumTypeTransformer {
 
   const ListCreatorItemModelsItemReportUseEnumTypeTransformer._();
 
-  String encode(ListCreatorItemModelsItemReportUseEnum data) => data.value;
+  String encode(ListCreatorItemModelsItemReportUseEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListCreatorItemModelsItemReportUseEnum.
+  /// Returns the instance of [ListCreatorItemModelsItemReportUseEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -200,13 +256,16 @@ class ListCreatorItemModelsItemReportUseEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListCreatorItemModelsItemReportUseEnum decode(dynamic data, {bool allowNull}) {
+  ListCreatorItemModelsItemReportUseEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListCreatorItemModelsItemReportUseEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'wearable': return ListCreatorItemModelsItemReportUseEnum.wearable;
         case r'prop': return ListCreatorItemModelsItemReportUseEnum.prop;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -214,8 +273,8 @@ class ListCreatorItemModelsItemReportUseEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListCreatorItemModelsItemReportUseEnumTypeTransformer] instance.
-  static ListCreatorItemModelsItemReportUseEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListCreatorItemModelsItemReportUseEnumTypeTransformer? _instance;
 }
 
 

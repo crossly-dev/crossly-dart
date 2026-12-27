@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class AnalyticsApi {
-  AnalyticsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  AnalyticsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class AnalyticsApi {
   /// Parameters:
   ///
   /// * [CreateAnalyticExperimentRequest] createAnalyticExperimentRequest (required):
-  Future<Response> createAnalyticExperimentWithHttpInfo(CreateAnalyticExperimentRequest createAnalyticExperimentRequest,) async {
-    // Verify required params are set.
-    if (createAnalyticExperimentRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAnalyticExperimentRequest');
-    }
-
+  Future<Response> createAnalyticExperimentWithHttpInfo(CreateAnalyticExperimentRequest createAnalyticExperimentRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/experiments';
 
     // ignore: prefer_final_locals
-    Object postBody = createAnalyticExperimentRequest;
+    Object? postBody = createAnalyticExperimentRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class AnalyticsApi {
   /// Parameters:
   ///
   /// * [CreateAnalyticExperimentRequest] createAnalyticExperimentRequest (required):
-  Future<AnalyticExperimentResponse> createAnalyticExperiment(CreateAnalyticExperimentRequest createAnalyticExperimentRequest,) async {
-    final response = await createAnalyticExperimentWithHttpInfo(createAnalyticExperimentRequest,);
+  Future<AnalyticExperimentResponse?> createAnalyticExperiment(CreateAnalyticExperimentRequest createAnalyticExperimentRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAnalyticExperimentWithHttpInfo(createAnalyticExperimentRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'AnalyticExperimentResponse',) as AnalyticExperimentResponse;
     
     }
-    return Future<AnalyticExperimentResponse>.value();
+    return null;
   }
 
   /// Record the outcome: a winning arm, no difference, or inconclusive. Concludes the experiment.
@@ -85,27 +79,18 @@ class AnalyticsApi {
   ///   The experiment id (a uuid; any other id is a 404).
   ///
   /// * [CreateAnalyticExperimentDeclareRequest] createAnalyticExperimentDeclareRequest (required):
-  Future<Response> createAnalyticExperimentDeclareWithHttpInfo(String id, CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createAnalyticExperimentDeclareRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAnalyticExperimentDeclareRequest');
-    }
-
+  Future<Response> createAnalyticExperimentDeclareWithHttpInfo(String id, CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/experiments/{id}/declare'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createAnalyticExperimentDeclareRequest;
+    Object? postBody = createAnalyticExperimentDeclareRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -116,8 +101,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -129,19 +114,19 @@ class AnalyticsApi {
   ///   The experiment id (a uuid; any other id is a 404).
   ///
   /// * [CreateAnalyticExperimentDeclareRequest] createAnalyticExperimentDeclareRequest (required):
-  Future<AnalyticExperimentResponse> createAnalyticExperimentDeclare(String id, CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest,) async {
-    final response = await createAnalyticExperimentDeclareWithHttpInfo(id, createAnalyticExperimentDeclareRequest,);
+  Future<AnalyticExperimentResponse?> createAnalyticExperimentDeclare(String id, CreateAnalyticExperimentDeclareRequest createAnalyticExperimentDeclareRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAnalyticExperimentDeclareWithHttpInfo(id, createAnalyticExperimentDeclareRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'AnalyticExperimentResponse',) as AnalyticExperimentResponse;
     
     }
-    return Future<AnalyticExperimentResponse>.value();
+    return null;
   }
 
   /// Stop an experiment: no more data is counted after now.
@@ -152,24 +137,18 @@ class AnalyticsApi {
   ///
   /// * [String] id (required):
   ///   The experiment id (a uuid; any other id is a 404).
-  Future<Response> createAnalyticExperimentStopWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createAnalyticExperimentStopWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/experiments/{id}/stop'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -180,8 +159,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -191,36 +170,35 @@ class AnalyticsApi {
   ///
   /// * [String] id (required):
   ///   The experiment id (a uuid; any other id is a 404).
-  Future<AnalyticExperimentResponse> createAnalyticExperimentStop(String id,) async {
-    final response = await createAnalyticExperimentStopWithHttpInfo(id,);
+  Future<AnalyticExperimentResponse?> createAnalyticExperimentStop(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createAnalyticExperimentStopWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'AnalyticExperimentResponse',) as AnalyticExperimentResponse;
     
     }
-    return Future<AnalyticExperimentResponse>.value();
+    return null;
   }
 
   /// Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAnalyticGoalWithHttpInfo() async {
+  Future<Response> createAnalyticGoalWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/goals';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -231,25 +209,25 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Set a goal: metric (profit, revenue, units_sold, listings_created, sell_through), period (week, month, quarter, year) and targetValue in the metric unit (integer cents, a count, or a fraction 0-1 for sell_through).
-  Future<CreateAnalyticGoalResponse> createAnalyticGoal() async {
-    final response = await createAnalyticGoalWithHttpInfo();
+  Future<CreateAnalyticGoalResponse?> createAnalyticGoal({ Future<void>? abortTrigger, }) async {
+    final response = await createAnalyticGoalWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAnalyticGoalResponse',) as CreateAnalyticGoalResponse;
     
     }
-    return Future<CreateAnalyticGoalResponse>.value();
+    return null;
   }
 
   /// Delete an experiment. The listings are untouched.
@@ -260,24 +238,18 @@ class AnalyticsApi {
   ///
   /// * [String] id (required):
   ///   The experiment id (a uuid; any other id is a 404).
-  Future<Response> deleteAnalyticExperimentWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteAnalyticExperimentWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/experiments/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -288,8 +260,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -299,19 +271,19 @@ class AnalyticsApi {
   ///
   /// * [String] id (required):
   ///   The experiment id (a uuid; any other id is a 404).
-  Future<DeleteStoryResponse> deleteAnalyticExperiment(String id,) async {
-    final response = await deleteAnalyticExperimentWithHttpInfo(id,);
+  Future<DeleteStoryResponse?> deleteAnalyticExperiment(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteAnalyticExperimentWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteStoryResponse',) as DeleteStoryResponse;
     
     }
-    return Future<DeleteStoryResponse>.value();
+    return null;
   }
 
   /// Delete a goal.
@@ -322,24 +294,18 @@ class AnalyticsApi {
   ///
   /// * [String] id (required):
   ///   The goal id (a uuid; any other id is a 404).
-  Future<Response> deleteAnalyticGoalWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteAnalyticGoalWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/goals/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -350,8 +316,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -361,36 +327,35 @@ class AnalyticsApi {
   ///
   /// * [String] id (required):
   ///   The goal id (a uuid; any other id is a 404).
-  Future<DeleteStoryResponse> deleteAnalyticGoal(String id,) async {
-    final response = await deleteAnalyticGoalWithHttpInfo(id,);
+  Future<DeleteStoryResponse?> deleteAnalyticGoal(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteAnalyticGoalWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteStoryResponse',) as DeleteStoryResponse;
     
     }
-    return Future<DeleteStoryResponse>.value();
+    return null;
   }
 
   /// Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAnalyticAutomationWithHttpInfo() async {
+  Future<Response> getAnalyticAutomationWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/automation';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -401,25 +366,25 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Automation impact: runs, touches, attributed orders and net profit, offers accepted and cost per workflow.
-  Future<GetAnalyticAutomationResponse> getAnalyticAutomation() async {
-    final response = await getAnalyticAutomationWithHttpInfo();
+  Future<GetAnalyticAutomationResponse?> getAnalyticAutomation({ Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticAutomationWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticAutomationResponse',) as GetAnalyticAutomationResponse;
     
     }
-    return Future<GetAnalyticAutomationResponse>.value();
+    return null;
   }
 
   /// One workflow's automation impact with a daily series.
@@ -429,24 +394,18 @@ class AnalyticsApi {
   /// Parameters:
   ///
   /// * [String] workflowId (required):
-  Future<Response> getAnalyticAutomationByWorkflowIdWithHttpInfo(String workflowId,) async {
-    // Verify required params are set.
-    if (workflowId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: workflowId');
-    }
-
+  Future<Response> getAnalyticAutomationByWorkflowIdWithHttpInfo(String workflowId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/automation/{workflowId}'
       .replaceAll('{workflowId}', workflowId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -457,8 +416,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -467,36 +426,35 @@ class AnalyticsApi {
   /// Parameters:
   ///
   /// * [String] workflowId (required):
-  Future<GetAnalyticAutomationByWorkflowIdResponse> getAnalyticAutomationByWorkflowId(String workflowId,) async {
-    final response = await getAnalyticAutomationByWorkflowIdWithHttpInfo(workflowId,);
+  Future<GetAnalyticAutomationByWorkflowIdResponse?> getAnalyticAutomationByWorkflowId(String workflowId, { Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticAutomationByWorkflowIdWithHttpInfo(workflowId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticAutomationByWorkflowIdResponse',) as GetAnalyticAutomationByWorkflowIdResponse;
     
     }
-    return Future<GetAnalyticAutomationByWorkflowIdResponse>.value();
+    return null;
   }
 
   /// How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAnalyticBenchmarkWithHttpInfo() async {
+  Future<Response> getAnalyticBenchmarkWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/benchmarks';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -507,42 +465,41 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// How your sell-through (90 days), days to sell, take rate and average offer discount compare with similar sellers (same marketplace, top-level category and size band): your value, the cohort p25 / p50 / p75 and the share of the cohort you beat, overall, per marketplace and per category. A cohort under 20 sellers is hidden. Empty with sharing false when you opted out.
-  Future<GetAnalyticBenchmarkResponse> getAnalyticBenchmark() async {
-    final response = await getAnalyticBenchmarkWithHttpInfo();
+  Future<GetAnalyticBenchmarkResponse?> getAnalyticBenchmark({ Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticBenchmarkWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticBenchmarkResponse',) as GetAnalyticBenchmarkResponse;
     
     }
-    return Future<GetAnalyticBenchmarkResponse>.value();
+    return null;
   }
 
   /// Whether your numbers are shared, anonymously, in seller benchmarks (default on).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAnalyticBenchmarkSharingWithHttpInfo() async {
+  Future<Response> getAnalyticBenchmarkSharingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/benchmarks/sharing';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -553,25 +510,25 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Whether your numbers are shared, anonymously, in seller benchmarks (default on).
-  Future<GetAnalyticBenchmarkSharingResponse> getAnalyticBenchmarkSharing() async {
-    final response = await getAnalyticBenchmarkSharingWithHttpInfo();
+  Future<GetAnalyticBenchmarkSharingResponse?> getAnalyticBenchmarkSharing({ Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticBenchmarkSharingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticBenchmarkSharingResponse',) as GetAnalyticBenchmarkSharingResponse;
     
     }
-    return Future<GetAnalyticBenchmarkSharingResponse>.value();
+    return null;
   }
 
   /// Monthly P&L + per-platform breakdown for a calendar year.
@@ -581,24 +538,21 @@ class AnalyticsApi {
   /// Parameters:
   ///
   /// * [num] year:
-  Future<Response> getAnalyticBookkeepingWithHttpInfo({ num year, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticBookkeepingWithHttpInfo({ num? year, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/bookkeeping';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (year != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'year', year));
+      queryParams.addAll(_queryParams('', 'year', year));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -609,8 +563,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -619,19 +573,19 @@ class AnalyticsApi {
   /// Parameters:
   ///
   /// * [num] year:
-  Future<GetAnalyticBookkeepingResponse> getAnalyticBookkeeping({ num year, }) async {
-    final response = await getAnalyticBookkeepingWithHttpInfo( year: year, );
+  Future<GetAnalyticBookkeepingResponse?> getAnalyticBookkeeping({ num? year, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticBookkeepingWithHttpInfo(year: year, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticBookkeepingResponse',) as GetAnalyticBookkeepingResponse;
     
     }
-    return Future<GetAnalyticBookkeepingResponse>.value();
+    return null;
   }
 
   /// Sales, net sales, fees and net profit by platform for the last N days.
@@ -645,27 +599,24 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC.
-  Future<Response> getAnalyticByPlatformWithHttpInfo({ int days, String tz, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticByPlatformWithHttpInfo({ int? days, String? tz, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/by-platform';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (days != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+      queryParams.addAll(_queryParams('', 'days', days));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -676,8 +627,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -690,19 +641,19 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC.
-  Future<GetAnalyticByPlatformResponse> getAnalyticByPlatform({ int days, String tz, }) async {
-    final response = await getAnalyticByPlatformWithHttpInfo( days: days, tz: tz, );
+  Future<GetAnalyticByPlatformResponse?> getAnalyticByPlatform({ int? days, String? tz, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticByPlatformWithHttpInfo(days: days, tz: tz, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticByPlatformResponse',) as GetAnalyticByPlatformResponse;
     
     }
-    return Future<GetAnalyticByPlatformResponse>.value();
+    return null;
   }
 
   /// Compare 2-4 of your listings: columns of price, quality, channels, views, favorites, offers and outcome, engagement curves, the fields that differ, and observational tests of favorite rate, view-to-offer rate and views per day.
@@ -722,34 +673,28 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone. Default UTC.
-  Future<Response> getAnalyticCompareWithHttpInfo(String ids, { String align, String platform, String tz, }) async {
-    // Verify required params are set.
-    if (ids == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: ids');
-    }
-
+  Future<Response> getAnalyticCompareWithHttpInfo(String ids, { String? align, String? platform, String? tz, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/compare';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'ids', ids));
+      queryParams.addAll(_queryParams('', 'ids', ids));
     if (align != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'align', align));
+      queryParams.addAll(_queryParams('', 'align', align));
     }
     if (platform != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+      queryParams.addAll(_queryParams('', 'platform', platform));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -760,8 +705,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -780,19 +725,19 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone. Default UTC.
-  Future<GetAnalyticCompareResponse> getAnalyticCompare(String ids, { String align, String platform, String tz, }) async {
-    final response = await getAnalyticCompareWithHttpInfo(ids,  align: align, platform: platform, tz: tz, );
+  Future<GetAnalyticCompareResponse?> getAnalyticCompare(String ids, { String? align, String? platform, String? tz, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticCompareWithHttpInfo(ids, align: align, platform: platform, tz: tz, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticCompareResponse',) as GetAnalyticCompareResponse;
     
     }
-    return Future<GetAnalyticCompareResponse>.value();
+    return null;
   }
 
   /// Composite dashboard: KPIs + breakdowns + recent activity.
@@ -810,36 +755,33 @@ class AnalyticsApi {
   /// * [String] labels:
   ///
   /// * [String] tz:
-  Future<Response> getAnalyticDashboardWithHttpInfo({ String range, String startDate, String endDate, String labels, String tz, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticDashboardWithHttpInfo({ String? range, String? startDate, String? endDate, String? labels, String? tz, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/dashboard';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (range != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+      queryParams.addAll(_queryParams('', 'range', range));
     }
     if (startDate != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'startDate', startDate));
+      queryParams.addAll(_queryParams('', 'startDate', startDate));
     }
     if (endDate != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'endDate', endDate));
+      queryParams.addAll(_queryParams('', 'endDate', endDate));
     }
     if (labels != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+      queryParams.addAll(_queryParams('', 'labels', labels));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -850,8 +792,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -868,19 +810,19 @@ class AnalyticsApi {
   /// * [String] labels:
   ///
   /// * [String] tz:
-  Future<GetAnalyticDashboardResponse> getAnalyticDashboard({ String range, String startDate, String endDate, String labels, String tz, }) async {
-    final response = await getAnalyticDashboardWithHttpInfo( range: range, startDate: startDate, endDate: endDate, labels: labels, tz: tz, );
+  Future<GetAnalyticDashboardResponse?> getAnalyticDashboard({ String? range, String? startDate, String? endDate, String? labels, String? tz, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticDashboardWithHttpInfo(range: range, startDate: startDate, endDate: endDate, labels: labels, tz: tz, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticDashboardResponse',) as GetAnalyticDashboardResponse;
     
     }
-    return Future<GetAnalyticDashboardResponse>.value();
+    return null;
   }
 
   /// Your listing A/B experiments, newest first, with status, days running and the current verdict.
@@ -897,30 +839,27 @@ class AnalyticsApi {
   ///
   /// * [int] size:
   ///   Rows per page. Default 20.
-  Future<Response> getAnalyticExperimentWithHttpInfo({ String status, int page, int size, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticExperimentWithHttpInfo({ String? status, int? page, int? size, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/experiments';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (size != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'size', size));
+      queryParams.addAll(_queryParams('', 'size', size));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -931,8 +870,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -948,19 +887,19 @@ class AnalyticsApi {
   ///
   /// * [int] size:
   ///   Rows per page. Default 20.
-  Future<GetAnalyticExperimentResponse> getAnalyticExperiment({ String status, int page, int size, }) async {
-    final response = await getAnalyticExperimentWithHttpInfo( status: status, page: page, size: size, );
+  Future<GetAnalyticExperimentResponse?> getAnalyticExperiment({ String? status, int? page, int? size, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticExperimentWithHttpInfo(status: status, page: page, size: size, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticExperimentResponse',) as GetAnalyticExperimentResponse;
     
     }
-    return Future<GetAnalyticExperimentResponse>.value();
+    return null;
   }
 
   /// One experiment: arms with their windows, exposure and rates, the primary-metric test per arm against A, guardrail tests, the daily series and what to do next.
@@ -971,24 +910,18 @@ class AnalyticsApi {
   ///
   /// * [String] id (required):
   ///   The experiment id (a uuid).
-  Future<Response> getAnalyticExperimentByIdWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getAnalyticExperimentByIdWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/experiments/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -999,8 +932,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1010,19 +943,19 @@ class AnalyticsApi {
   ///
   /// * [String] id (required):
   ///   The experiment id (a uuid).
-  Future<GetAnalyticExperimentByIdResponse> getAnalyticExperimentById(String id,) async {
-    final response = await getAnalyticExperimentByIdWithHttpInfo(id,);
+  Future<GetAnalyticExperimentByIdResponse?> getAnalyticExperimentById(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticExperimentByIdWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticExperimentByIdResponse',) as GetAnalyticExperimentByIdResponse;
     
     }
-    return Future<GetAnalyticExperimentByIdResponse>.value();
+    return null;
   }
 
   /// Your store's goals: a target for net profit, net sales, units sold, listings or sell-through per week, month, quarter or year.
@@ -1033,24 +966,21 @@ class AnalyticsApi {
   ///
   /// * [String] scope:
   ///   'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
-  Future<Response> getAnalyticGoalWithHttpInfo({ String scope, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticGoalWithHttpInfo({ String? scope, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/goals';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (scope != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'scope', scope));
+      queryParams.addAll(_queryParams('', 'scope', scope));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1061,8 +991,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1072,19 +1002,19 @@ class AnalyticsApi {
   ///
   /// * [String] scope:
   ///   'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
-  Future<GetAnalyticGoalResponse> getAnalyticGoal({ String scope, }) async {
-    final response = await getAnalyticGoalWithHttpInfo( scope: scope, );
+  Future<GetAnalyticGoalResponse?> getAnalyticGoal({ String? scope, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticGoalWithHttpInfo(scope: scope, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticGoalResponse',) as GetAnalyticGoalResponse;
     
     }
-    return Future<GetAnalyticGoalResponse>.value();
+    return null;
   }
 
   /// Each active goal this period: actual to date, where you should be by now (straight line and by your usual day-of-week pattern), the projection and ahead / on_pace / behind / achieved.
@@ -1095,24 +1025,21 @@ class AnalyticsApi {
   ///
   /// * [String] scope:
   ///   'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
-  Future<Response> getAnalyticGoalProgressWithHttpInfo({ String scope, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticGoalProgressWithHttpInfo({ String? scope, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/goals/progress';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (scope != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'scope', scope));
+      queryParams.addAll(_queryParams('', 'scope', scope));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1123,8 +1050,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1134,19 +1061,19 @@ class AnalyticsApi {
   ///
   /// * [String] scope:
   ///   'store' (default): the store X-Storefront-Id names, else your default store. 'all': every store's goals, each naming its store in storefrontId (the account owner or an admin teammate only).
-  Future<GetAnalyticGoalProgressResponse> getAnalyticGoalProgress({ String scope, }) async {
-    final response = await getAnalyticGoalProgressWithHttpInfo( scope: scope, );
+  Future<GetAnalyticGoalProgressResponse?> getAnalyticGoalProgress({ String? scope, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticGoalProgressWithHttpInfo(scope: scope, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticGoalProgressResponse',) as GetAnalyticGoalProgressResponse;
     
     }
-    return Future<GetAnalyticGoalProgressResponse>.value();
+    return null;
   }
 
   /// Unsold stock: aging buckets with cost, listed value and market value, the 20 listings most in need of attention, shelf value over time, cohort sell-through at the chosen maturity, listed vs sold velocity and data health.
@@ -1190,57 +1117,54 @@ class AnalyticsApi {
   ///
   /// * [int] maturity:
   ///   Days an item has to sell within to count as sold in the cohort. Default 30.
-  Future<Response> getAnalyticInventoryWithHttpInfo({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, int maturity, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticInventoryWithHttpInfo({ String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, int? maturity, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/inventory';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (range != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+      queryParams.addAll(_queryParams('', 'range', range));
     }
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
     if (compare != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'compare', compare));
+      queryParams.addAll(_queryParams('', 'compare', compare));
     }
     if (cmpFrom != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpFrom', cmpFrom));
+      queryParams.addAll(_queryParams('', 'cmpFrom', cmpFrom));
     }
     if (cmpTo != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpTo', cmpTo));
+      queryParams.addAll(_queryParams('', 'cmpTo', cmpTo));
     }
     if (labels != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+      queryParams.addAll(_queryParams('', 'labels', labels));
     }
     if (platforms != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platforms', platforms));
+      queryParams.addAll(_queryParams('', 'platforms', platforms));
     }
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (brand != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+      queryParams.addAll(_queryParams('', 'brand', brand));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
     if (maturity != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'maturity', maturity));
+      queryParams.addAll(_queryParams('', 'maturity', maturity));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1251,8 +1175,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1295,19 +1219,19 @@ class AnalyticsApi {
   ///
   /// * [int] maturity:
   ///   Days an item has to sell within to count as sold in the cohort. Default 30.
-  Future<GetAnalyticInventoryResponse> getAnalyticInventory({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, int maturity, }) async {
-    final response = await getAnalyticInventoryWithHttpInfo( range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, maturity: maturity, );
+  Future<GetAnalyticInventoryResponse?> getAnalyticInventory({ String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, int? maturity, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticInventoryWithHttpInfo(range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, maturity: maturity, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticInventoryResponse',) as GetAnalyticInventoryResponse;
     
     }
-    return Future<GetAnalyticInventoryResponse>.value();
+    return null;
   }
 
   /// Per-item P&L for sold inventory.
@@ -1323,33 +1247,30 @@ class AnalyticsApi {
   /// * [String] sortBy:
   ///
   /// * [String] sortOrder:
-  Future<Response> getAnalyticItemWithHttpInfo({ num page, num limit, String sortBy, String sortOrder, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticItemWithHttpInfo({ num? page, num? limit, String? sortBy, String? sortOrder, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/items';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (sortBy != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sortBy', sortBy));
+      queryParams.addAll(_queryParams('', 'sortBy', sortBy));
     }
     if (sortOrder != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sortOrder', sortOrder));
+      queryParams.addAll(_queryParams('', 'sortOrder', sortOrder));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1360,8 +1281,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1376,19 +1297,19 @@ class AnalyticsApi {
   /// * [String] sortBy:
   ///
   /// * [String] sortOrder:
-  Future<GetAnalyticItemResponse> getAnalyticItem({ num page, num limit, String sortBy, String sortOrder, }) async {
-    final response = await getAnalyticItemWithHttpInfo( page: page, limit: limit, sortBy: sortBy, sortOrder: sortOrder, );
+  Future<GetAnalyticItemResponse?> getAnalyticItem({ num? page, num? limit, String? sortBy, String? sortOrder, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticItemWithHttpInfo(page: page, limit: limit, sortBy: sortBy, sortOrder: sortOrder, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticItemResponse',) as GetAnalyticItemResponse;
     
     }
-    return Future<GetAnalyticItemResponse>.value();
+    return null;
   }
 
   /// One listing in depth: channels with views, favorites and offers, the merged timeline, engagement series, price history, comps, money waterfall, days on market, offers, messages, experiments and suggestions.
@@ -1405,31 +1326,25 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC.
-  Future<Response> getAnalyticItemByListingIdWithHttpInfo(String listingId, { String by, String tz, }) async {
-    // Verify required params are set.
-    if (listingId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: listingId');
-    }
-
+  Future<Response> getAnalyticItemByListingIdWithHttpInfo(String listingId, { String? by, String? tz, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/items/{listingId}'
       .replaceAll('{listingId}', listingId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (by != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'by', by));
+      queryParams.addAll(_queryParams('', 'by', by));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1440,8 +1355,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1457,19 +1372,19 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC.
-  Future<GetAnalyticItemByListingIdResponse> getAnalyticItemByListingId(String listingId, { String by, String tz, }) async {
-    final response = await getAnalyticItemByListingIdWithHttpInfo(listingId,  by: by, tz: tz, );
+  Future<GetAnalyticItemByListingIdResponse?> getAnalyticItemByListingId(String listingId, { String? by, String? tz, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticItemByListingIdWithHttpInfo(listingId, by: by, tz: tz, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticItemByListingIdResponse',) as GetAnalyticItemByListingIdResponse;
     
     }
-    return Future<GetAnalyticItemByListingIdResponse>.value();
+    return null;
   }
 
   /// Every marketplace side by side: net sales and profit, units, ASP, take rate, margin, shipping subsidy, days to sell, sell-through, cancel and return rates, offers and engagement; with vs=2-3 platforms, a head-to-head over listings live on all of them.
@@ -1519,63 +1434,60 @@ class AnalyticsApi {
   ///
   /// * [String] dir:
   ///   Default desc.
-  Future<Response> getAnalyticMarketplaceWithHttpInfo({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String vs, String sort, String dir, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticMarketplaceWithHttpInfo({ String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, String? vs, String? sort, String? dir, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/marketplaces';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (range != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+      queryParams.addAll(_queryParams('', 'range', range));
     }
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
     if (compare != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'compare', compare));
+      queryParams.addAll(_queryParams('', 'compare', compare));
     }
     if (cmpFrom != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpFrom', cmpFrom));
+      queryParams.addAll(_queryParams('', 'cmpFrom', cmpFrom));
     }
     if (cmpTo != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpTo', cmpTo));
+      queryParams.addAll(_queryParams('', 'cmpTo', cmpTo));
     }
     if (labels != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+      queryParams.addAll(_queryParams('', 'labels', labels));
     }
     if (platforms != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platforms', platforms));
+      queryParams.addAll(_queryParams('', 'platforms', platforms));
     }
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (brand != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+      queryParams.addAll(_queryParams('', 'brand', brand));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
     if (vs != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'vs', vs));
+      queryParams.addAll(_queryParams('', 'vs', vs));
     }
     if (sort != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+      queryParams.addAll(_queryParams('', 'sort', sort));
     }
     if (dir != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'dir', dir));
+      queryParams.addAll(_queryParams('', 'dir', dir));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1586,8 +1498,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1636,19 +1548,19 @@ class AnalyticsApi {
   ///
   /// * [String] dir:
   ///   Default desc.
-  Future<GetAnalyticMarketplaceResponse> getAnalyticMarketplace({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String vs, String sort, String dir, }) async {
-    final response = await getAnalyticMarketplaceWithHttpInfo( range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, vs: vs, sort: sort, dir: dir, );
+  Future<GetAnalyticMarketplaceResponse?> getAnalyticMarketplace({ String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, String? vs, String? sort, String? dir, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticMarketplaceWithHttpInfo(range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, vs: vs, sort: sort, dir: dir, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticMarketplaceResponse',) as GetAnalyticMarketplaceResponse;
     
     }
-    return Future<GetAnalyticMarketplaceResponse>.value();
+    return null;
   }
 
   /// One marketplace in depth: its row, the money series, fee breakdown, days-to-sell and price-realization histograms, categories, top items, at-risk listings, a day-by-hour sales heatmap and offer stats.
@@ -1692,58 +1604,52 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
-  Future<Response> getAnalyticMarketplaceByPlatformWithHttpInfo(String platform, { String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, }) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> getAnalyticMarketplaceByPlatformWithHttpInfo(String platform, { String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/marketplaces/{platform}'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (range != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+      queryParams.addAll(_queryParams('', 'range', range));
     }
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
     if (compare != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'compare', compare));
+      queryParams.addAll(_queryParams('', 'compare', compare));
     }
     if (cmpFrom != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpFrom', cmpFrom));
+      queryParams.addAll(_queryParams('', 'cmpFrom', cmpFrom));
     }
     if (cmpTo != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpTo', cmpTo));
+      queryParams.addAll(_queryParams('', 'cmpTo', cmpTo));
     }
     if (labels != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+      queryParams.addAll(_queryParams('', 'labels', labels));
     }
     if (platforms != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platforms', platforms));
+      queryParams.addAll(_queryParams('', 'platforms', platforms));
     }
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (brand != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+      queryParams.addAll(_queryParams('', 'brand', brand));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1754,8 +1660,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1798,19 +1704,19 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
-  Future<GetAnalyticMarketplaceByPlatformResponse> getAnalyticMarketplaceByPlatform(String platform, { String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, }) async {
-    final response = await getAnalyticMarketplaceByPlatformWithHttpInfo(platform,  range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, );
+  Future<GetAnalyticMarketplaceByPlatformResponse?> getAnalyticMarketplaceByPlatform(String platform, { String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticMarketplaceByPlatformWithHttpInfo(platform, range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticMarketplaceByPlatformResponse',) as GetAnalyticMarketplaceByPlatformResponse;
     
     }
-    return Future<GetAnalyticMarketplaceByPlatformResponse>.value();
+    return null;
   }
 
   /// Offers analytics: offers received and sent, accept rate, average offer vs ask, conversion to a sale, sales and net profit from offers and the discount given, with a series, a split by marketplace, by who answered (you, a workflow, a rule, a detected-event policy, the marketplace) and by discount band, and the band that earns the most per offer.
@@ -1854,57 +1760,54 @@ class AnalyticsApi {
   ///
   /// * [String] platform:
   ///   Only this marketplace (a platform id, e.g. ebay, poshmark).
-  Future<Response> getAnalyticOfferWithHttpInfo({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String platform, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticOfferWithHttpInfo({ String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, String? platform, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/offers';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (range != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+      queryParams.addAll(_queryParams('', 'range', range));
     }
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
     if (compare != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'compare', compare));
+      queryParams.addAll(_queryParams('', 'compare', compare));
     }
     if (cmpFrom != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpFrom', cmpFrom));
+      queryParams.addAll(_queryParams('', 'cmpFrom', cmpFrom));
     }
     if (cmpTo != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpTo', cmpTo));
+      queryParams.addAll(_queryParams('', 'cmpTo', cmpTo));
     }
     if (labels != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+      queryParams.addAll(_queryParams('', 'labels', labels));
     }
     if (platforms != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platforms', platforms));
+      queryParams.addAll(_queryParams('', 'platforms', platforms));
     }
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (brand != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+      queryParams.addAll(_queryParams('', 'brand', brand));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
     if (platform != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+      queryParams.addAll(_queryParams('', 'platform', platform));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1915,8 +1818,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1959,19 +1862,19 @@ class AnalyticsApi {
   ///
   /// * [String] platform:
   ///   Only this marketplace (a platform id, e.g. ebay, poshmark).
-  Future<GetAnalyticOfferResponse> getAnalyticOffer({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String platform, }) async {
-    final response = await getAnalyticOfferWithHttpInfo( range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, platform: platform, );
+  Future<GetAnalyticOfferResponse?> getAnalyticOffer({ String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, String? platform, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticOfferWithHttpInfo(range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, platform: platform, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticOfferResponse',) as GetAnalyticOfferResponse;
     
     }
-    return Future<GetAnalyticOfferResponse>.value();
+    return null;
   }
 
   /// KPIs with deltas (net sales, net profit, units, ASP, margin, sell-through, median days to sell, active listings, take rate), the trend series, by-marketplace split, top categories, brands and items, sell-through cohort, data health and insights.
@@ -2015,57 +1918,54 @@ class AnalyticsApi {
   ///
   /// * [String] stores:
   ///   Comma-separated store ids.
-  Future<Response> getAnalyticOverviewWithHttpInfo({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String stores, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticOverviewWithHttpInfo({ String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, String? stores, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/overview';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (range != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+      queryParams.addAll(_queryParams('', 'range', range));
     }
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
     if (compare != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'compare', compare));
+      queryParams.addAll(_queryParams('', 'compare', compare));
     }
     if (cmpFrom != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpFrom', cmpFrom));
+      queryParams.addAll(_queryParams('', 'cmpFrom', cmpFrom));
     }
     if (cmpTo != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpTo', cmpTo));
+      queryParams.addAll(_queryParams('', 'cmpTo', cmpTo));
     }
     if (labels != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+      queryParams.addAll(_queryParams('', 'labels', labels));
     }
     if (platforms != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platforms', platforms));
+      queryParams.addAll(_queryParams('', 'platforms', platforms));
     }
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (brand != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+      queryParams.addAll(_queryParams('', 'brand', brand));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
     if (stores != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'stores', stores));
+      queryParams.addAll(_queryParams('', 'stores', stores));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2076,8 +1976,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2120,19 +2020,19 @@ class AnalyticsApi {
   ///
   /// * [String] stores:
   ///   Comma-separated store ids.
-  Future<GetAnalyticOverviewResponse> getAnalyticOverview({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String stores, }) async {
-    final response = await getAnalyticOverviewWithHttpInfo( range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, stores: stores, );
+  Future<GetAnalyticOverviewResponse?> getAnalyticOverview({ String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, String? stores, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticOverviewWithHttpInfo(range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, stores: stores, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticOverviewResponse',) as GetAnalyticOverviewResponse;
     
     }
-    return Future<GetAnalyticOverviewResponse>.value();
+    return null;
   }
 
   /// Per-listing performance: channels, views, favorites, offers and conversations in the period, units sold, net sales and profit, margin, days to sell and a 0-100 health score, paged and sortable.
@@ -2194,75 +2094,72 @@ class AnalyticsApi {
   ///
   /// * [int] minDays:
   ///   Minimum days listed (for status=unsold). Default 0.
-  Future<Response> getAnalyticPerformanceWithHttpInfo({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String status, String q, String sort, String dir, int page, int size, int minDays, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticPerformanceWithHttpInfo({ String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, String? status, String? q, String? sort, String? dir, int? page, int? size, int? minDays, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/performance';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (range != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+      queryParams.addAll(_queryParams('', 'range', range));
     }
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
     if (compare != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'compare', compare));
+      queryParams.addAll(_queryParams('', 'compare', compare));
     }
     if (cmpFrom != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpFrom', cmpFrom));
+      queryParams.addAll(_queryParams('', 'cmpFrom', cmpFrom));
     }
     if (cmpTo != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpTo', cmpTo));
+      queryParams.addAll(_queryParams('', 'cmpTo', cmpTo));
     }
     if (labels != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+      queryParams.addAll(_queryParams('', 'labels', labels));
     }
     if (platforms != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platforms', platforms));
+      queryParams.addAll(_queryParams('', 'platforms', platforms));
     }
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (brand != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+      queryParams.addAll(_queryParams('', 'brand', brand));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (sort != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+      queryParams.addAll(_queryParams('', 'sort', sort));
     }
     if (dir != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'dir', dir));
+      queryParams.addAll(_queryParams('', 'dir', dir));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (size != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'size', size));
+      queryParams.addAll(_queryParams('', 'size', size));
     }
     if (minDays != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'minDays', minDays));
+      queryParams.addAll(_queryParams('', 'minDays', minDays));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2273,8 +2170,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2335,19 +2232,19 @@ class AnalyticsApi {
   ///
   /// * [int] minDays:
   ///   Minimum days listed (for status=unsold). Default 0.
-  Future<GetAnalyticPerformanceResponse> getAnalyticPerformance({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String status, String q, String sort, String dir, int page, int size, int minDays, }) async {
-    final response = await getAnalyticPerformanceWithHttpInfo( range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, status: status, q: q, sort: sort, dir: dir, page: page, size: size, minDays: minDays, );
+  Future<GetAnalyticPerformanceResponse?> getAnalyticPerformance({ String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, String? status, String? q, String? sort, String? dir, int? page, int? size, int? minDays, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticPerformanceWithHttpInfo(range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, status: status, q: q, sort: sort, dir: dir, page: page, size: size, minDays: minDays, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticPerformanceResponse',) as GetAnalyticPerformanceResponse;
     
     }
-    return Future<GetAnalyticPerformanceResponse>.value();
+    return null;
   }
 
   /// One program's report over a date range (default the last 30 days, at most 366): KPIs, a daily trend and a breakdown table. Money in integer cents.
@@ -2366,34 +2263,28 @@ class AnalyticsApi {
   ///
   /// * [String] by:
   ///   Breakdown dimension, when the program offers one (worlds: showroom, property, event).
-  Future<Response> getAnalyticProgramWithHttpInfo(String program, { DateTime from, DateTime to, String by, }) async {
-    // Verify required params are set.
-    if (program == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: program');
-    }
-
+  Future<Response> getAnalyticProgramWithHttpInfo(String program, { DateTime? from, DateTime? to, String? by, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/programs/{program}'
       .replaceAll('{program}', program);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
     if (by != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'by', by));
+      queryParams.addAll(_queryParams('', 'by', by));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2404,8 +2295,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2423,19 +2314,19 @@ class AnalyticsApi {
   ///
   /// * [String] by:
   ///   Breakdown dimension, when the program offers one (worlds: showroom, property, event).
-  Future<GetAnalyticProgramResponse> getAnalyticProgram(String program, { DateTime from, DateTime to, String by, }) async {
-    final response = await getAnalyticProgramWithHttpInfo(program,  from: from, to: to, by: by, );
+  Future<GetAnalyticProgramResponse?> getAnalyticProgram(String program, { DateTime? from, DateTime? to, String? by, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticProgramWithHttpInfo(program, from: from, to: to, by: by, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticProgramResponse',) as GetAnalyticProgramResponse;
     
     }
-    return Future<GetAnalyticProgramResponse>.value();
+    return null;
   }
 
   /// Niches along one dimension: listed and active counts, units sold, cohort sell-through, median days to sell, net sales and profit, margin, ROI, ASP and discount from ask; rows under minN are flagged lowSample.
@@ -2491,69 +2382,66 @@ class AnalyticsApi {
   ///
   /// * [String] q:
   ///   Segment label contains.
-  Future<Response> getAnalyticSegmentWithHttpInfo({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String dim, String sort, String dir, int minN, String q, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticSegmentWithHttpInfo({ String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, String? dim, String? sort, String? dir, int? minN, String? q, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/segments';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (range != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+      queryParams.addAll(_queryParams('', 'range', range));
     }
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
     if (compare != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'compare', compare));
+      queryParams.addAll(_queryParams('', 'compare', compare));
     }
     if (cmpFrom != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpFrom', cmpFrom));
+      queryParams.addAll(_queryParams('', 'cmpFrom', cmpFrom));
     }
     if (cmpTo != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpTo', cmpTo));
+      queryParams.addAll(_queryParams('', 'cmpTo', cmpTo));
     }
     if (labels != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+      queryParams.addAll(_queryParams('', 'labels', labels));
     }
     if (platforms != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platforms', platforms));
+      queryParams.addAll(_queryParams('', 'platforms', platforms));
     }
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (brand != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+      queryParams.addAll(_queryParams('', 'brand', brand));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
     if (dim != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'dim', dim));
+      queryParams.addAll(_queryParams('', 'dim', dim));
     }
     if (sort != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+      queryParams.addAll(_queryParams('', 'sort', sort));
     }
     if (dir != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'dir', dir));
+      queryParams.addAll(_queryParams('', 'dir', dir));
     }
     if (minN != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'minN', minN));
+      queryParams.addAll(_queryParams('', 'minN', minN));
     }
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2564,8 +2452,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2620,19 +2508,19 @@ class AnalyticsApi {
   ///
   /// * [String] q:
   ///   Segment label contains.
-  Future<GetAnalyticSegmentResponse> getAnalyticSegment({ String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, String dim, String sort, String dir, int minN, String q, }) async {
-    final response = await getAnalyticSegmentWithHttpInfo( range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, dim: dim, sort: sort, dir: dir, minN: minN, q: q, );
+  Future<GetAnalyticSegmentResponse?> getAnalyticSegment({ String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, String? dim, String? sort, String? dir, int? minN, String? q, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticSegmentWithHttpInfo(range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, dim: dim, sort: sort, dir: dir, minN: minN, q: q, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticSegmentResponse',) as GetAnalyticSegmentResponse;
     
     }
-    return Future<GetAnalyticSegmentResponse>.value();
+    return null;
   }
 
   /// One niche in depth: its row, series, by-marketplace split, days-to-sell histogram, price bands, top items and the 10 oldest unsold listings in it.
@@ -2679,62 +2567,53 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
-  Future<Response> getAnalyticSegmentByKeyWithHttpInfo(String dim, String key, { String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, }) async {
-    // Verify required params are set.
-    if (dim == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: dim');
-    }
-    if (key == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: key');
-    }
-
+  Future<Response> getAnalyticSegmentByKeyWithHttpInfo(String dim, String key, { String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/segments/{dim}/{key}'
       .replaceAll('{dim}', dim)
       .replaceAll('{key}', key);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (range != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'range', range));
+      queryParams.addAll(_queryParams('', 'range', range));
     }
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
     if (compare != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'compare', compare));
+      queryParams.addAll(_queryParams('', 'compare', compare));
     }
     if (cmpFrom != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpFrom', cmpFrom));
+      queryParams.addAll(_queryParams('', 'cmpFrom', cmpFrom));
     }
     if (cmpTo != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cmpTo', cmpTo));
+      queryParams.addAll(_queryParams('', 'cmpTo', cmpTo));
     }
     if (labels != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+      queryParams.addAll(_queryParams('', 'labels', labels));
     }
     if (platforms != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platforms', platforms));
+      queryParams.addAll(_queryParams('', 'platforms', platforms));
     }
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (brand != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+      queryParams.addAll(_queryParams('', 'brand', brand));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2745,8 +2624,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2792,19 +2671,19 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC. An invalid name is a 400.
-  Future<GetAnalyticSegmentByKeyResponse> getAnalyticSegmentByKey(String dim, String key, { String range, String from, String to, String compare, String cmpFrom, String cmpTo, String labels, String platforms, String category, String brand, String tz, }) async {
-    final response = await getAnalyticSegmentByKeyWithHttpInfo(dim, key,  range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, );
+  Future<GetAnalyticSegmentByKeyResponse?> getAnalyticSegmentByKey(String dim, String key, { String? range, String? from, String? to, String? compare, String? cmpFrom, String? cmpTo, String? labels, String? platforms, String? category, String? brand, String? tz, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticSegmentByKeyWithHttpInfo(dim, key, range: range, from: from, to: to, compare: compare, cmpFrom: cmpFrom, cmpTo: cmpTo, labels: labels, platforms: platforms, category: category, brand: brand, tz: tz, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticSegmentByKeyResponse',) as GetAnalyticSegmentByKeyResponse;
     
     }
-    return Future<GetAnalyticSegmentByKeyResponse>.value();
+    return null;
   }
 
   /// Headline KPIs for the last N days (the same numbers as the analytics overview).
@@ -2818,27 +2697,24 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC.
-  Future<Response> getAnalyticSummaryWithHttpInfo({ int days, String tz, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticSummaryWithHttpInfo({ int? days, String? tz, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/summary';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (days != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+      queryParams.addAll(_queryParams('', 'days', days));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2849,8 +2725,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2863,19 +2739,19 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC.
-  Future<GetAnalyticSummaryResponse> getAnalyticSummary({ int days, String tz, }) async {
-    final response = await getAnalyticSummaryWithHttpInfo( days: days, tz: tz, );
+  Future<GetAnalyticSummaryResponse?> getAnalyticSummary({ int? days, String? tz, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticSummaryWithHttpInfo(days: days, tz: tz, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticSummaryResponse',) as GetAnalyticSummaryResponse;
     
     }
-    return Future<GetAnalyticSummaryResponse>.value();
+    return null;
   }
 
   /// Sales and net sales over the last N days, zero-filled, one row per calendar day.
@@ -2889,27 +2765,24 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC.
-  Future<Response> getAnalyticTimeseryWithHttpInfo({ int days, String tz, }) async {
-    // Verify required params are set.
-
+  Future<Response> getAnalyticTimeseryWithHttpInfo({ int? days, String? tz, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/timeseries';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (days != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+      queryParams.addAll(_queryParams('', 'days', days));
     }
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2920,8 +2793,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2934,36 +2807,35 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC.
-  Future<GetAnalyticTimeseryResponse> getAnalyticTimesery({ int days, String tz, }) async {
-    final response = await getAnalyticTimeseryWithHttpInfo( days: days, tz: tz, );
+  Future<GetAnalyticTimeseryResponse?> getAnalyticTimesery({ int? days, String? tz, Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticTimeseryWithHttpInfo(days: days, tz: tz, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticTimeseryResponse',) as GetAnalyticTimeseryResponse;
     
     }
-    return Future<GetAnalyticTimeseryResponse>.value();
+    return null;
   }
 
   /// Today's checklist + 14-day activity streak.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAnalyticTodayWithHttpInfo() async {
+  Future<Response> getAnalyticTodayWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/today';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2974,25 +2846,25 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Today's checklist + 14-day activity streak.
-  Future<GetAnalyticTodayResponse> getAnalyticToday() async {
-    final response = await getAnalyticTodayWithHttpInfo();
+  Future<GetAnalyticTodayResponse?> getAnalyticToday({ Future<void>? abortTrigger, }) async {
+    final response = await getAnalyticTodayWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticTodayResponse',) as GetAnalyticTodayResponse;
     
     }
-    return Future<GetAnalyticTodayResponse>.value();
+    return null;
   }
 
   /// Platform velocity + margin insight (90-day window): units, net sales, median days to sell, ASP and net after the real marketplace fees.
@@ -3003,24 +2875,21 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC.
-  Future<Response> listInsightByPlatformWithHttpInfo({ String tz, }) async {
-    // Verify required params are set.
-
+  Future<Response> listInsightByPlatformWithHttpInfo({ String? tz, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/insights/by-platform';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (tz != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tz', tz));
+      queryParams.addAll(_queryParams('', 'tz', tz));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3031,8 +2900,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3042,19 +2911,19 @@ class AnalyticsApi {
   ///
   /// * [String] tz:
   ///   IANA time zone for day boundaries. Default UTC.
-  Future<ListInsightByPlatformResponse> listInsightByPlatform({ String tz, }) async {
-    final response = await listInsightByPlatformWithHttpInfo( tz: tz, );
+  Future<ListInsightByPlatformResponse?> listInsightByPlatform({ String? tz, Future<void>? abortTrigger, }) async {
+    final response = await listInsightByPlatformWithHttpInfo(tz: tz, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInsightByPlatformResponse',) as ListInsightByPlatformResponse;
     
     }
-    return Future<ListInsightByPlatformResponse>.value();
+    return null;
   }
 
   /// Turn sharing your numbers in the anonymous seller benchmarks on or off. Off: your numbers leave every cohort and you see no benchmarks.
@@ -3064,23 +2933,17 @@ class AnalyticsApi {
   /// Parameters:
   ///
   /// * [UpdateAnalyticBenchmarkSharingRequest] updateAnalyticBenchmarkSharingRequest (required):
-  Future<Response> updateAnalyticBenchmarkSharingWithHttpInfo(UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest,) async {
-    // Verify required params are set.
-    if (updateAnalyticBenchmarkSharingRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateAnalyticBenchmarkSharingRequest');
-    }
-
+  Future<Response> updateAnalyticBenchmarkSharingWithHttpInfo(UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/benchmarks/sharing';
 
     // ignore: prefer_final_locals
-    Object postBody = updateAnalyticBenchmarkSharingRequest;
+    Object? postBody = updateAnalyticBenchmarkSharingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -3091,8 +2954,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3101,19 +2964,19 @@ class AnalyticsApi {
   /// Parameters:
   ///
   /// * [UpdateAnalyticBenchmarkSharingRequest] updateAnalyticBenchmarkSharingRequest (required):
-  Future<GetAnalyticBenchmarkSharingResponse> updateAnalyticBenchmarkSharing(UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest,) async {
-    final response = await updateAnalyticBenchmarkSharingWithHttpInfo(updateAnalyticBenchmarkSharingRequest,);
+  Future<GetAnalyticBenchmarkSharingResponse?> updateAnalyticBenchmarkSharing(UpdateAnalyticBenchmarkSharingRequest updateAnalyticBenchmarkSharingRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateAnalyticBenchmarkSharingWithHttpInfo(updateAnalyticBenchmarkSharingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAnalyticBenchmarkSharingResponse',) as GetAnalyticBenchmarkSharingResponse;
     
     }
-    return Future<GetAnalyticBenchmarkSharingResponse>.value();
+    return null;
   }
 
   /// Rename an experiment or change its hypothesis, notes or planned end.
@@ -3126,27 +2989,18 @@ class AnalyticsApi {
   ///   The experiment id (a uuid; any other id is a 404).
   ///
   /// * [UpdateAnalyticExperimentRequest] updateAnalyticExperimentRequest (required):
-  Future<Response> updateAnalyticExperimentWithHttpInfo(String id, UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateAnalyticExperimentRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateAnalyticExperimentRequest');
-    }
-
+  Future<Response> updateAnalyticExperimentWithHttpInfo(String id, UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/experiments/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateAnalyticExperimentRequest;
+    Object? postBody = updateAnalyticExperimentRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -3157,8 +3011,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3170,19 +3024,19 @@ class AnalyticsApi {
   ///   The experiment id (a uuid; any other id is a 404).
   ///
   /// * [UpdateAnalyticExperimentRequest] updateAnalyticExperimentRequest (required):
-  Future<AnalyticExperimentResponse> updateAnalyticExperiment(String id, UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest,) async {
-    final response = await updateAnalyticExperimentWithHttpInfo(id, updateAnalyticExperimentRequest,);
+  Future<AnalyticExperimentResponse?> updateAnalyticExperiment(String id, UpdateAnalyticExperimentRequest updateAnalyticExperimentRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateAnalyticExperimentWithHttpInfo(id, updateAnalyticExperimentRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'AnalyticExperimentResponse',) as AnalyticExperimentResponse;
     
     }
-    return Future<AnalyticExperimentResponse>.value();
+    return null;
   }
 
   /// Change a goal’s target or start date, pause it (active false) or resume it.
@@ -3193,24 +3047,18 @@ class AnalyticsApi {
   ///
   /// * [String] id (required):
   ///   The goal id (a uuid; any other id is a 404).
-  Future<Response> updateAnalyticGoalWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updateAnalyticGoalWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/analytics/goals/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3221,8 +3069,8 @@ class AnalyticsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3232,18 +3080,18 @@ class AnalyticsApi {
   ///
   /// * [String] id (required):
   ///   The goal id (a uuid; any other id is a 404).
-  Future<CreateAnalyticGoalResponse> updateAnalyticGoal(String id,) async {
-    final response = await updateAnalyticGoalWithHttpInfo(id,);
+  Future<CreateAnalyticGoalResponse?> updateAnalyticGoal(String id, { Future<void>? abortTrigger, }) async {
+    final response = await updateAnalyticGoalWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAnalyticGoalResponse',) as CreateAnalyticGoalResponse;
     
     }
-    return Future<CreateAnalyticGoalResponse>.value();
+    return null;
   }
 }

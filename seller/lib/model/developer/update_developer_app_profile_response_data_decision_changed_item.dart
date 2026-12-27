@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,36 +11,43 @@
 part of openapi.api;
 
 
-class UpdateDeveloperAppProfileResponseDataDecisionChangedItem {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateDeveloperAppProfileResponseDataDecisionChangedItem._(this.value);
+enum UpdateDeveloperAppProfileResponseDataDecisionChangedItem {
+  nameOption._(r'name'),
+  scopes._(r'scopes'),
+  audience._(r'audience'),
+  developerName._(r'developerName'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateDeveloperAppProfileResponseDataDecisionChangedItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const nameOption = UpdateDeveloperAppProfileResponseDataDecisionChangedItem._(r'name');
-  static const scopes = UpdateDeveloperAppProfileResponseDataDecisionChangedItem._(r'scopes');
-  static const audience = UpdateDeveloperAppProfileResponseDataDecisionChangedItem._(r'audience');
+  /// Returns the instance of [UpdateDeveloperAppProfileResponseDataDecisionChangedItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateDeveloperAppProfileResponseDataDecisionChangedItem? fromJson(dynamic value) => UpdateDeveloperAppProfileResponseDataDecisionChangedItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateDeveloperAppProfileResponseDataDecisionChangedItem].
-  static const values = <UpdateDeveloperAppProfileResponseDataDecisionChangedItem>[
-    nameOption,
-    scopes,
-    audience,
-  ];
-
-  static UpdateDeveloperAppProfileResponseDataDecisionChangedItem fromJson(dynamic value) =>
-    UpdateDeveloperAppProfileResponseDataDecisionChangedItemTypeTransformer().decode(value);
-
-  static List<UpdateDeveloperAppProfileResponseDataDecisionChangedItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateDeveloperAppProfileResponseDataDecisionChangedItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateDeveloperAppProfileResponseDataDecisionChangedItem>[];
+  /// Returns a [List] containing instances of [UpdateDeveloperAppProfileResponseDataDecisionChangedItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateDeveloperAppProfileResponseDataDecisionChangedItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateDeveloperAppProfileResponseDataDecisionChangedItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateDeveloperAppProfileResponseDataDecisionChangedItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateDeveloperAppProfileResponseDataDecisionChangedItem] to String,
@@ -50,9 +57,11 @@ class UpdateDeveloperAppProfileResponseDataDecisionChangedItemTypeTransformer {
 
   const UpdateDeveloperAppProfileResponseDataDecisionChangedItemTypeTransformer._();
 
-  String encode(UpdateDeveloperAppProfileResponseDataDecisionChangedItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(UpdateDeveloperAppProfileResponseDataDecisionChangedItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateDeveloperAppProfileResponseDataDecisionChangedItem.
+  /// Returns the instance of [UpdateDeveloperAppProfileResponseDataDecisionChangedItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -60,14 +69,18 @@ class UpdateDeveloperAppProfileResponseDataDecisionChangedItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateDeveloperAppProfileResponseDataDecisionChangedItem decode(dynamic data, {bool allowNull}) {
+  UpdateDeveloperAppProfileResponseDataDecisionChangedItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateDeveloperAppProfileResponseDataDecisionChangedItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'name': return UpdateDeveloperAppProfileResponseDataDecisionChangedItem.nameOption;
         case r'scopes': return UpdateDeveloperAppProfileResponseDataDecisionChangedItem.scopes;
         case r'audience': return UpdateDeveloperAppProfileResponseDataDecisionChangedItem.audience;
+        case r'developerName': return UpdateDeveloperAppProfileResponseDataDecisionChangedItem.developerName;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -75,7 +88,7 @@ class UpdateDeveloperAppProfileResponseDataDecisionChangedItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateDeveloperAppProfileResponseDataDecisionChangedItemTypeTransformer] instance.
-  static UpdateDeveloperAppProfileResponseDataDecisionChangedItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateDeveloperAppProfileResponseDataDecisionChangedItemTypeTransformer? _instance;
 }
 

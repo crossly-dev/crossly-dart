@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,39 +13,39 @@ part of openapi.api;
 class GetWeb3LaunchStatResponseDataLaunch {
   /// Returns a new [GetWeb3LaunchStatResponseDataLaunch] instance.
   GetWeb3LaunchStatResponseDataLaunch({
-    @required this.id,
-    @required this.chain,
+    required this.id,
+    required this.chain,
     this.contract,
-    @required this.status,
-    @required this.name,
-    @required this.symbol,
+    required this.status,
+    required this.name,
+    required this.symbol,
     this.description,
     this.imageUrl,
-    @required this.maxSupply,
-    @required this.minted,
-    @required this.priceWei,
+    required this.maxSupply,
+    required this.minted,
+    required this.priceWei,
     this.holderStart,
-    @required this.publicStart,
+    required this.publicStart,
     this.endTime,
     this.holderGate,
-    @required this.maxPerWallet,
-    @required this.royaltyBps,
-    @required this.platformBps,
-    @required this.phase,
-    @required this.creator,
-    @required this.card,
-    @required this.allowlist,
-    @required this.revealed,
+    required this.maxPerWallet,
+    required this.royaltyBps,
+    required this.platformBps,
+    required this.phase,
+    required this.creator,
+    required this.card,
+    required this.allowlist,
+    required this.revealed,
     this.cardSetId,
-    this.creationRefs,
-    this.holderPerks,
+    this.creationRefs = const [],
+    this.holderPerks = const [],
   });
 
   String id;
 
   GetWeb3LaunchStatResponseDataLaunchChainEnum chain;
 
-  String contract;
+  String? contract;
 
   GetWeb3LaunchStatResponseDataLaunchStatusEnum status;
 
@@ -53,9 +53,9 @@ class GetWeb3LaunchStatResponseDataLaunch {
 
   String symbol;
 
-  String description;
+  String? description;
 
-  String imageUrl;
+  String? imageUrl;
 
   num maxSupply;
 
@@ -63,13 +63,13 @@ class GetWeb3LaunchStatResponseDataLaunch {
 
   String priceWei;
 
-  String holderStart;
+  String? holderStart;
 
   String publicStart;
 
-  String endTime;
+  String? endTime;
 
-  ContractName holderGate;
+  ContractName? holderGate;
 
   num maxPerWallet;
 
@@ -79,7 +79,7 @@ class GetWeb3LaunchStatResponseDataLaunch {
 
   GetWeb3LaunchStatResponseDataLaunchPhaseEnum phase;
 
-  NameObject2 creator;
+  NameObject creator;
 
   /// Card checkout (Crossmint) is set up and the collection is verified there.
   bool card;
@@ -91,120 +91,138 @@ class GetWeb3LaunchStatResponseDataLaunch {
   bool revealed;
 
   /// Creator Studio (migration 1163): the card set this collection takes on chain, and the creations it mints.
-  String cardSetId;
+  String? cardSetId;
 
-  List<String> creationRefs;
+  List<String>? creationRefs;
 
   /// Migration 1178 (R-studio-15): what holding a token gets you, decided at mint (shared/creator/holder-perks).
-  List<Object> holderPerks;
+  List<Object>? holderPerks;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWeb3LaunchStatResponseDataLaunch &&
-     other.id == id &&
-     other.chain == chain &&
-     other.contract == contract &&
-     other.status == status &&
-     other.name == name &&
-     other.symbol == symbol &&
-     other.description == description &&
-     other.imageUrl == imageUrl &&
-     other.maxSupply == maxSupply &&
-     other.minted == minted &&
-     other.priceWei == priceWei &&
-     other.holderStart == holderStart &&
-     other.publicStart == publicStart &&
-     other.endTime == endTime &&
-     other.holderGate == holderGate &&
-     other.maxPerWallet == maxPerWallet &&
-     other.royaltyBps == royaltyBps &&
-     other.platformBps == platformBps &&
-     other.phase == phase &&
-     other.creator == creator &&
-     other.card == card &&
-     other.allowlist == allowlist &&
-     other.revealed == revealed &&
-     other.cardSetId == cardSetId &&
-     other.creationRefs == creationRefs &&
-     other.holderPerks == holderPerks;
+    other.id == id &&
+    other.chain == chain &&
+    other.contract == contract &&
+    other.status == status &&
+    other.name == name &&
+    other.symbol == symbol &&
+    other.description == description &&
+    other.imageUrl == imageUrl &&
+    other.maxSupply == maxSupply &&
+    other.minted == minted &&
+    other.priceWei == priceWei &&
+    other.holderStart == holderStart &&
+    other.publicStart == publicStart &&
+    other.endTime == endTime &&
+    other.holderGate == holderGate &&
+    other.maxPerWallet == maxPerWallet &&
+    other.royaltyBps == royaltyBps &&
+    other.platformBps == platformBps &&
+    other.phase == phase &&
+    other.creator == creator &&
+    other.card == card &&
+    other.allowlist == allowlist &&
+    other.revealed == revealed &&
+    other.cardSetId == cardSetId &&
+    _deepEquality.equals(other.creationRefs, creationRefs) &&
+    _deepEquality.equals(other.holderPerks, holderPerks);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (chain == null ? 0 : chain.hashCode) +
-    (contract == null ? 0 : contract.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (symbol == null ? 0 : symbol.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (maxSupply == null ? 0 : maxSupply.hashCode) +
-    (minted == null ? 0 : minted.hashCode) +
-    (priceWei == null ? 0 : priceWei.hashCode) +
-    (holderStart == null ? 0 : holderStart.hashCode) +
-    (publicStart == null ? 0 : publicStart.hashCode) +
-    (endTime == null ? 0 : endTime.hashCode) +
-    (holderGate == null ? 0 : holderGate.hashCode) +
-    (maxPerWallet == null ? 0 : maxPerWallet.hashCode) +
-    (royaltyBps == null ? 0 : royaltyBps.hashCode) +
-    (platformBps == null ? 0 : platformBps.hashCode) +
-    (phase == null ? 0 : phase.hashCode) +
-    (creator == null ? 0 : creator.hashCode) +
-    (card == null ? 0 : card.hashCode) +
-    (allowlist == null ? 0 : allowlist.hashCode) +
-    (revealed == null ? 0 : revealed.hashCode) +
-    (cardSetId == null ? 0 : cardSetId.hashCode) +
-    (creationRefs == null ? 0 : creationRefs.hashCode) +
-    (holderPerks == null ? 0 : holderPerks.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (chain.hashCode) +
+    (contract == null ? 0 : contract!.hashCode) +
+    (status.hashCode) +
+    (name.hashCode) +
+    (symbol.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (maxSupply.hashCode) +
+    (minted.hashCode) +
+    (priceWei.hashCode) +
+    (holderStart == null ? 0 : holderStart!.hashCode) +
+    (publicStart.hashCode) +
+    (endTime == null ? 0 : endTime!.hashCode) +
+    (holderGate == null ? 0 : holderGate!.hashCode) +
+    (maxPerWallet.hashCode) +
+    (royaltyBps.hashCode) +
+    (platformBps.hashCode) +
+    (phase.hashCode) +
+    (creator.hashCode) +
+    (card.hashCode) +
+    (allowlist.hashCode) +
+    (revealed.hashCode) +
+    (cardSetId == null ? 0 : cardSetId!.hashCode) +
+    (creationRefs == null ? 0 : creationRefs!.hashCode) +
+    (holderPerks == null ? 0 : holderPerks!.hashCode);
 
   @override
   String toString() => 'GetWeb3LaunchStatResponseDataLaunch[id=$id, chain=$chain, contract=$contract, status=$status, name=$name, symbol=$symbol, description=$description, imageUrl=$imageUrl, maxSupply=$maxSupply, minted=$minted, priceWei=$priceWei, holderStart=$holderStart, publicStart=$publicStart, endTime=$endTime, holderGate=$holderGate, maxPerWallet=$maxPerWallet, royaltyBps=$royaltyBps, platformBps=$platformBps, phase=$phase, creator=$creator, card=$card, allowlist=$allowlist, revealed=$revealed, cardSetId=$cardSetId, creationRefs=$creationRefs, holderPerks=$holderPerks]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'chain'] = chain;
-    if (contract != null) {
-      json[r'contract'] = contract;
+      json[r'id'] = this.id;
+      json[r'chain'] = this.chain;
+    if (this.contract != null) {
+      json[r'contract'] = this.contract;
+    } else {
+      json[r'contract'] = null;
     }
-      json[r'status'] = status;
-      json[r'name'] = name;
-      json[r'symbol'] = symbol;
-    if (description != null) {
-      json[r'description'] = description;
+      json[r'status'] = this.status;
+      json[r'name'] = this.name;
+      json[r'symbol'] = this.symbol;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-      json[r'maxSupply'] = maxSupply;
-      json[r'minted'] = minted;
-      json[r'priceWei'] = priceWei;
-    if (holderStart != null) {
-      json[r'holderStart'] = holderStart;
+      json[r'maxSupply'] = this.maxSupply;
+      json[r'minted'] = this.minted;
+      json[r'priceWei'] = this.priceWei;
+    if (this.holderStart != null) {
+      json[r'holderStart'] = this.holderStart;
+    } else {
+      json[r'holderStart'] = null;
     }
-      json[r'publicStart'] = publicStart;
-    if (endTime != null) {
-      json[r'endTime'] = endTime;
+      json[r'publicStart'] = this.publicStart;
+    if (this.endTime != null) {
+      json[r'endTime'] = this.endTime;
+    } else {
+      json[r'endTime'] = null;
     }
-    if (holderGate != null) {
-      json[r'holderGate'] = holderGate;
+    if (this.holderGate != null) {
+      json[r'holderGate'] = this.holderGate;
+    } else {
+      json[r'holderGate'] = null;
     }
-      json[r'maxPerWallet'] = maxPerWallet;
-      json[r'royaltyBps'] = royaltyBps;
-      json[r'platformBps'] = platformBps;
-      json[r'phase'] = phase;
-      json[r'creator'] = creator;
-      json[r'card'] = card;
-      json[r'allowlist'] = allowlist;
-      json[r'revealed'] = revealed;
-    if (cardSetId != null) {
-      json[r'cardSetId'] = cardSetId;
+      json[r'maxPerWallet'] = this.maxPerWallet;
+      json[r'royaltyBps'] = this.royaltyBps;
+      json[r'platformBps'] = this.platformBps;
+      json[r'phase'] = this.phase;
+      json[r'creator'] = this.creator;
+      json[r'card'] = this.card;
+      json[r'allowlist'] = this.allowlist;
+      json[r'revealed'] = this.revealed;
+    if (this.cardSetId != null) {
+      json[r'cardSetId'] = this.cardSetId;
+    } else {
+      json[r'cardSetId'] = null;
     }
-    if (creationRefs != null) {
-      json[r'creationRefs'] = creationRefs;
+    if (this.creationRefs != null) {
+      json[r'creationRefs'] = this.creationRefs;
+    } else {
+      json[r'creationRefs'] = null;
     }
-    if (holderPerks != null) {
-      json[r'holderPerks'] = holderPerks;
+    if (this.holderPerks != null) {
+      json[r'holderPerks'] = this.holderPerks;
+    } else {
+      json[r'holderPerks'] = null;
     }
     return json;
   }
@@ -212,123 +230,189 @@ class GetWeb3LaunchStatResponseDataLaunch {
   /// Returns a new [GetWeb3LaunchStatResponseDataLaunch] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWeb3LaunchStatResponseDataLaunch fromJson(dynamic value) {
+  static GetWeb3LaunchStatResponseDataLaunch? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[id]" has a null value in JSON.');
+        assert(json.containsKey(r'chain'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[chain]" is missing from JSON.');
+        assert(json[r'chain'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[chain]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[status]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[name]" has a null value in JSON.');
+        assert(json.containsKey(r'symbol'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[symbol]" is missing from JSON.');
+        assert(json[r'symbol'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[symbol]" has a null value in JSON.');
+        assert(json.containsKey(r'maxSupply'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[maxSupply]" is missing from JSON.');
+        assert(json[r'maxSupply'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[maxSupply]" has a null value in JSON.');
+        assert(json.containsKey(r'minted'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[minted]" is missing from JSON.');
+        assert(json[r'minted'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[minted]" has a null value in JSON.');
+        assert(json.containsKey(r'priceWei'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[priceWei]" is missing from JSON.');
+        assert(json[r'priceWei'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[priceWei]" has a null value in JSON.');
+        assert(json.containsKey(r'publicStart'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[publicStart]" is missing from JSON.');
+        assert(json[r'publicStart'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[publicStart]" has a null value in JSON.');
+        assert(json.containsKey(r'maxPerWallet'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[maxPerWallet]" is missing from JSON.');
+        assert(json[r'maxPerWallet'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[maxPerWallet]" has a null value in JSON.');
+        assert(json.containsKey(r'royaltyBps'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[royaltyBps]" is missing from JSON.');
+        assert(json[r'royaltyBps'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[royaltyBps]" has a null value in JSON.');
+        assert(json.containsKey(r'platformBps'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[platformBps]" is missing from JSON.');
+        assert(json[r'platformBps'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[platformBps]" has a null value in JSON.');
+        assert(json.containsKey(r'phase'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[phase]" is missing from JSON.');
+        assert(json[r'phase'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[phase]" has a null value in JSON.');
+        assert(json.containsKey(r'creator'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[creator]" is missing from JSON.');
+        assert(json[r'creator'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[creator]" has a null value in JSON.');
+        assert(json.containsKey(r'card'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[card]" is missing from JSON.');
+        assert(json[r'card'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[card]" has a null value in JSON.');
+        assert(json.containsKey(r'allowlist'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[allowlist]" is missing from JSON.');
+        assert(json[r'allowlist'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[allowlist]" has a null value in JSON.');
+        assert(json.containsKey(r'revealed'), 'Required key "GetWeb3LaunchStatResponseDataLaunch[revealed]" is missing from JSON.');
+        assert(json[r'revealed'] != null, 'Required key "GetWeb3LaunchStatResponseDataLaunch[revealed]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWeb3LaunchStatResponseDataLaunch(
-        id: mapValueOfType<String>(json, r'id'),
-        chain: GetWeb3LaunchStatResponseDataLaunchChainEnum.fromJson(json[r'chain']),
+        id: mapValueOfType<String>(json, r'id')!,
+        chain: GetWeb3LaunchStatResponseDataLaunchChainEnum.fromJson(json[r'chain'])!,
         contract: mapValueOfType<String>(json, r'contract'),
-        status: GetWeb3LaunchStatResponseDataLaunchStatusEnum.fromJson(json[r'status']),
-        name: mapValueOfType<String>(json, r'name'),
-        symbol: mapValueOfType<String>(json, r'symbol'),
+        status: GetWeb3LaunchStatResponseDataLaunchStatusEnum.fromJson(json[r'status'])!,
+        name: mapValueOfType<String>(json, r'name')!,
+        symbol: mapValueOfType<String>(json, r'symbol')!,
         description: mapValueOfType<String>(json, r'description'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
-        maxSupply: json[r'maxSupply'] == null
-          ? null
-          : num.parse(json[r'maxSupply'].toString()),
-        minted: json[r'minted'] == null
-          ? null
-          : num.parse(json[r'minted'].toString()),
-        priceWei: mapValueOfType<String>(json, r'priceWei'),
+        maxSupply: num.parse('${json[r'maxSupply']}'),
+        minted: num.parse('${json[r'minted']}'),
+        priceWei: mapValueOfType<String>(json, r'priceWei')!,
         holderStart: mapValueOfType<String>(json, r'holderStart'),
-        publicStart: mapValueOfType<String>(json, r'publicStart'),
+        publicStart: mapValueOfType<String>(json, r'publicStart')!,
         endTime: mapValueOfType<String>(json, r'endTime'),
         holderGate: ContractName.fromJson(json[r'holderGate']),
-        maxPerWallet: json[r'maxPerWallet'] == null
-          ? null
-          : num.parse(json[r'maxPerWallet'].toString()),
-        royaltyBps: json[r'royaltyBps'] == null
-          ? null
-          : num.parse(json[r'royaltyBps'].toString()),
-        platformBps: json[r'platformBps'] == null
-          ? null
-          : num.parse(json[r'platformBps'].toString()),
-        phase: GetWeb3LaunchStatResponseDataLaunchPhaseEnum.fromJson(json[r'phase']),
-        creator: NameObject2.fromJson(json[r'creator']),
-        card: mapValueOfType<bool>(json, r'card'),
-        allowlist: mapValueOfType<bool>(json, r'allowlist'),
-        revealed: mapValueOfType<bool>(json, r'revealed'),
+        maxPerWallet: num.parse('${json[r'maxPerWallet']}'),
+        royaltyBps: num.parse('${json[r'royaltyBps']}'),
+        platformBps: num.parse('${json[r'platformBps']}'),
+        phase: GetWeb3LaunchStatResponseDataLaunchPhaseEnum.fromJson(json[r'phase'])!,
+        creator: NameObject.fromJson(json[r'creator'])!,
+        card: mapValueOfType<bool>(json, r'card')!,
+        allowlist: mapValueOfType<bool>(json, r'allowlist')!,
+        revealed: mapValueOfType<bool>(json, r'revealed')!,
         cardSetId: mapValueOfType<String>(json, r'cardSetId'),
-        creationRefs: json[r'creationRefs'] is List
-          ? (json[r'creationRefs'] as List).cast<String>()
-          : null,
-        holderPerks: json[r'holderPerks'] is List ? (json[r'holderPerks'] as List).cast<Object>() : const [],
+        creationRefs: json[r'creationRefs'] is Iterable
+            ? (json[r'creationRefs'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        holderPerks: json[r'holderPerks'] is Iterable
+            ? (json[r'holderPerks'] as Iterable).cast<Object>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<GetWeb3LaunchStatResponseDataLaunch> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3LaunchStatResponseDataLaunch.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3LaunchStatResponseDataLaunch>[];
+  static List<GetWeb3LaunchStatResponseDataLaunch> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3LaunchStatResponseDataLaunch>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3LaunchStatResponseDataLaunch.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWeb3LaunchStatResponseDataLaunch> mapFromJson(dynamic json) {
     final map = <String, GetWeb3LaunchStatResponseDataLaunch>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWeb3LaunchStatResponseDataLaunch.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWeb3LaunchStatResponseDataLaunch.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWeb3LaunchStatResponseDataLaunch-objects as value to a dart map
-  static Map<String, List<GetWeb3LaunchStatResponseDataLaunch>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWeb3LaunchStatResponseDataLaunch>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWeb3LaunchStatResponseDataLaunch>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWeb3LaunchStatResponseDataLaunch.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWeb3LaunchStatResponseDataLaunch.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'chain',
+    'status',
+    'name',
+    'symbol',
+    'maxSupply',
+    'minted',
+    'priceWei',
+    'publicStart',
+    'maxPerWallet',
+    'royaltyBps',
+    'platformBps',
+    'phase',
+    'creator',
+    'card',
+    'allowlist',
+    'revealed',
+  };
 }
 
 
-class GetWeb3LaunchStatResponseDataLaunchChainEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWeb3LaunchStatResponseDataLaunchChainEnum._(this.value);
+enum GetWeb3LaunchStatResponseDataLaunchChainEnum {
+  ethereum._(r'ethereum'),
+  base_._(r'base'),
+  polygon._(r'polygon'),
+  arbitrum._(r'arbitrum'),
+  optimism._(r'optimism'),
+  solana._(r'solana'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWeb3LaunchStatResponseDataLaunchChainEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ethereum = GetWeb3LaunchStatResponseDataLaunchChainEnum._(r'ethereum');
-  static const base = GetWeb3LaunchStatResponseDataLaunchChainEnum._(r'base');
-  static const polygon = GetWeb3LaunchStatResponseDataLaunchChainEnum._(r'polygon');
-  static const arbitrum = GetWeb3LaunchStatResponseDataLaunchChainEnum._(r'arbitrum');
-  static const optimism = GetWeb3LaunchStatResponseDataLaunchChainEnum._(r'optimism');
-  static const solana = GetWeb3LaunchStatResponseDataLaunchChainEnum._(r'solana');
+  /// Returns the instance of [GetWeb3LaunchStatResponseDataLaunchChainEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWeb3LaunchStatResponseDataLaunchChainEnum? fromJson(dynamic value) => GetWeb3LaunchStatResponseDataLaunchChainEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWeb3LaunchStatResponseDataLaunchChainEnum].
-  static const values = <GetWeb3LaunchStatResponseDataLaunchChainEnum>[
-    ethereum,
-    base,
-    polygon,
-    arbitrum,
-    optimism,
-    solana,
-  ];
-
-  static GetWeb3LaunchStatResponseDataLaunchChainEnum fromJson(dynamic value) =>
-    GetWeb3LaunchStatResponseDataLaunchChainEnumTypeTransformer().decode(value);
-
-  static List<GetWeb3LaunchStatResponseDataLaunchChainEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3LaunchStatResponseDataLaunchChainEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3LaunchStatResponseDataLaunchChainEnum>[];
+  /// Returns a [List] containing instances of [GetWeb3LaunchStatResponseDataLaunchChainEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWeb3LaunchStatResponseDataLaunchChainEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3LaunchStatResponseDataLaunchChainEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3LaunchStatResponseDataLaunchChainEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWeb3LaunchStatResponseDataLaunchChainEnum] to String,
@@ -338,9 +422,10 @@ class GetWeb3LaunchStatResponseDataLaunchChainEnumTypeTransformer {
 
   const GetWeb3LaunchStatResponseDataLaunchChainEnumTypeTransformer._();
 
-  String encode(GetWeb3LaunchStatResponseDataLaunchChainEnum data) => data.value;
+  String encode(GetWeb3LaunchStatResponseDataLaunchChainEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWeb3LaunchStatResponseDataLaunchChainEnum.
+  /// Returns the instance of [GetWeb3LaunchStatResponseDataLaunchChainEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -348,17 +433,20 @@ class GetWeb3LaunchStatResponseDataLaunchChainEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWeb3LaunchStatResponseDataLaunchChainEnum decode(dynamic data, {bool allowNull}) {
+  GetWeb3LaunchStatResponseDataLaunchChainEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWeb3LaunchStatResponseDataLaunchChainEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ethereum': return GetWeb3LaunchStatResponseDataLaunchChainEnum.ethereum;
-        case r'base': return GetWeb3LaunchStatResponseDataLaunchChainEnum.base;
+        case r'base': return GetWeb3LaunchStatResponseDataLaunchChainEnum.base_;
         case r'polygon': return GetWeb3LaunchStatResponseDataLaunchChainEnum.polygon;
         case r'arbitrum': return GetWeb3LaunchStatResponseDataLaunchChainEnum.arbitrum;
         case r'optimism': return GetWeb3LaunchStatResponseDataLaunchChainEnum.optimism;
         case r'solana': return GetWeb3LaunchStatResponseDataLaunchChainEnum.solana;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -366,44 +454,49 @@ class GetWeb3LaunchStatResponseDataLaunchChainEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWeb3LaunchStatResponseDataLaunchChainEnumTypeTransformer] instance.
-  static GetWeb3LaunchStatResponseDataLaunchChainEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWeb3LaunchStatResponseDataLaunchChainEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWeb3LaunchStatResponseDataLaunchStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWeb3LaunchStatResponseDataLaunchStatusEnum._(this.value);
+enum GetWeb3LaunchStatResponseDataLaunchStatusEnum {
+  draft._(r'draft'),
+  live._(r'live'),
+  failed._(r'failed'),
+  deploying._(r'deploying'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWeb3LaunchStatResponseDataLaunchStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const draft = GetWeb3LaunchStatResponseDataLaunchStatusEnum._(r'draft');
-  static const live = GetWeb3LaunchStatResponseDataLaunchStatusEnum._(r'live');
-  static const failed = GetWeb3LaunchStatResponseDataLaunchStatusEnum._(r'failed');
-  static const deploying = GetWeb3LaunchStatResponseDataLaunchStatusEnum._(r'deploying');
+  /// Returns the instance of [GetWeb3LaunchStatResponseDataLaunchStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWeb3LaunchStatResponseDataLaunchStatusEnum? fromJson(dynamic value) => GetWeb3LaunchStatResponseDataLaunchStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWeb3LaunchStatResponseDataLaunchStatusEnum].
-  static const values = <GetWeb3LaunchStatResponseDataLaunchStatusEnum>[
-    draft,
-    live,
-    failed,
-    deploying,
-  ];
-
-  static GetWeb3LaunchStatResponseDataLaunchStatusEnum fromJson(dynamic value) =>
-    GetWeb3LaunchStatResponseDataLaunchStatusEnumTypeTransformer().decode(value);
-
-  static List<GetWeb3LaunchStatResponseDataLaunchStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3LaunchStatResponseDataLaunchStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3LaunchStatResponseDataLaunchStatusEnum>[];
+  /// Returns a [List] containing instances of [GetWeb3LaunchStatResponseDataLaunchStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWeb3LaunchStatResponseDataLaunchStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3LaunchStatResponseDataLaunchStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3LaunchStatResponseDataLaunchStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWeb3LaunchStatResponseDataLaunchStatusEnum] to String,
@@ -413,9 +506,10 @@ class GetWeb3LaunchStatResponseDataLaunchStatusEnumTypeTransformer {
 
   const GetWeb3LaunchStatResponseDataLaunchStatusEnumTypeTransformer._();
 
-  String encode(GetWeb3LaunchStatResponseDataLaunchStatusEnum data) => data.value;
+  String encode(GetWeb3LaunchStatResponseDataLaunchStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWeb3LaunchStatResponseDataLaunchStatusEnum.
+  /// Returns the instance of [GetWeb3LaunchStatResponseDataLaunchStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -423,15 +517,18 @@ class GetWeb3LaunchStatResponseDataLaunchStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWeb3LaunchStatResponseDataLaunchStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetWeb3LaunchStatResponseDataLaunchStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWeb3LaunchStatResponseDataLaunchStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'draft': return GetWeb3LaunchStatResponseDataLaunchStatusEnum.draft;
         case r'live': return GetWeb3LaunchStatResponseDataLaunchStatusEnum.live;
         case r'failed': return GetWeb3LaunchStatResponseDataLaunchStatusEnum.failed;
         case r'deploying': return GetWeb3LaunchStatResponseDataLaunchStatusEnum.deploying;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -439,46 +536,50 @@ class GetWeb3LaunchStatResponseDataLaunchStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWeb3LaunchStatResponseDataLaunchStatusEnumTypeTransformer] instance.
-  static GetWeb3LaunchStatResponseDataLaunchStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWeb3LaunchStatResponseDataLaunchStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWeb3LaunchStatResponseDataLaunchPhaseEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWeb3LaunchStatResponseDataLaunchPhaseEnum._(this.value);
+enum GetWeb3LaunchStatResponseDataLaunchPhaseEnum {
+  upcoming._(r'upcoming'),
+  public._(r'public'),
+  ended._(r'ended'),
+  holder._(r'holder'),
+  soldOut._(r'sold_out'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWeb3LaunchStatResponseDataLaunchPhaseEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const upcoming = GetWeb3LaunchStatResponseDataLaunchPhaseEnum._(r'upcoming');
-  static const public = GetWeb3LaunchStatResponseDataLaunchPhaseEnum._(r'public');
-  static const ended = GetWeb3LaunchStatResponseDataLaunchPhaseEnum._(r'ended');
-  static const holder = GetWeb3LaunchStatResponseDataLaunchPhaseEnum._(r'holder');
-  static const soldOut = GetWeb3LaunchStatResponseDataLaunchPhaseEnum._(r'sold_out');
+  /// Returns the instance of [GetWeb3LaunchStatResponseDataLaunchPhaseEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWeb3LaunchStatResponseDataLaunchPhaseEnum? fromJson(dynamic value) => GetWeb3LaunchStatResponseDataLaunchPhaseEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWeb3LaunchStatResponseDataLaunchPhaseEnum].
-  static const values = <GetWeb3LaunchStatResponseDataLaunchPhaseEnum>[
-    upcoming,
-    public,
-    ended,
-    holder,
-    soldOut,
-  ];
-
-  static GetWeb3LaunchStatResponseDataLaunchPhaseEnum fromJson(dynamic value) =>
-    GetWeb3LaunchStatResponseDataLaunchPhaseEnumTypeTransformer().decode(value);
-
-  static List<GetWeb3LaunchStatResponseDataLaunchPhaseEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3LaunchStatResponseDataLaunchPhaseEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3LaunchStatResponseDataLaunchPhaseEnum>[];
+  /// Returns a [List] containing instances of [GetWeb3LaunchStatResponseDataLaunchPhaseEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWeb3LaunchStatResponseDataLaunchPhaseEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3LaunchStatResponseDataLaunchPhaseEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3LaunchStatResponseDataLaunchPhaseEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWeb3LaunchStatResponseDataLaunchPhaseEnum] to String,
@@ -488,9 +589,10 @@ class GetWeb3LaunchStatResponseDataLaunchPhaseEnumTypeTransformer {
 
   const GetWeb3LaunchStatResponseDataLaunchPhaseEnumTypeTransformer._();
 
-  String encode(GetWeb3LaunchStatResponseDataLaunchPhaseEnum data) => data.value;
+  String encode(GetWeb3LaunchStatResponseDataLaunchPhaseEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWeb3LaunchStatResponseDataLaunchPhaseEnum.
+  /// Returns the instance of [GetWeb3LaunchStatResponseDataLaunchPhaseEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -498,16 +600,19 @@ class GetWeb3LaunchStatResponseDataLaunchPhaseEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWeb3LaunchStatResponseDataLaunchPhaseEnum decode(dynamic data, {bool allowNull}) {
+  GetWeb3LaunchStatResponseDataLaunchPhaseEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWeb3LaunchStatResponseDataLaunchPhaseEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'upcoming': return GetWeb3LaunchStatResponseDataLaunchPhaseEnum.upcoming;
         case r'public': return GetWeb3LaunchStatResponseDataLaunchPhaseEnum.public;
         case r'ended': return GetWeb3LaunchStatResponseDataLaunchPhaseEnum.ended;
         case r'holder': return GetWeb3LaunchStatResponseDataLaunchPhaseEnum.holder;
         case r'sold_out': return GetWeb3LaunchStatResponseDataLaunchPhaseEnum.soldOut;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -515,8 +620,8 @@ class GetWeb3LaunchStatResponseDataLaunchPhaseEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWeb3LaunchStatResponseDataLaunchPhaseEnumTypeTransformer] instance.
-  static GetWeb3LaunchStatResponseDataLaunchPhaseEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWeb3LaunchStatResponseDataLaunchPhaseEnumTypeTransformer? _instance;
 }
 
 

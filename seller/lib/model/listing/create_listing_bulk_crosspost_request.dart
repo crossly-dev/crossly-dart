@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -28,68 +28,108 @@ class CreateListingBulkCrosspostRequest {
   List<String> platforms;
 
   /// Same opt-in escape hatch as CrosspostInputSchema — confirms the seller accepts eBay's per-listing overage fee for the listings past the free tier. The server returns 402 with details when the guard would block.
-  bool confirmOverFreeQuota;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? confirmOverFreeQuota;
 
-  CreateListingBulkDeleteRequestFilters filters;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkDeleteRequestFilters? filters;
 
-  CreateListingBulkCrosspostRequestTextModeEnum textMode;
+  CreateListingBulkCrosspostRequestTextModeEnum? textMode;
 
-  String policyPresetId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? policyPresetId;
 
-  CreateListingBulkCrosspostRequestDrip drip;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkCrosspostRequestDrip? drip;
 
   /// Leave out each (listing, marketplace) the listing is already live or pending on. Omitted = false (as before).
-  bool skipListed;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? skipListed;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingBulkCrosspostRequest &&
-     other.listingIds == listingIds &&
-     other.platforms == platforms &&
-     other.confirmOverFreeQuota == confirmOverFreeQuota &&
-     other.filters == filters &&
-     other.textMode == textMode &&
-     other.policyPresetId == policyPresetId &&
-     other.drip == drip &&
-     other.skipListed == skipListed;
+    _deepEquality.equals(other.listingIds, listingIds) &&
+    _deepEquality.equals(other.platforms, platforms) &&
+    other.confirmOverFreeQuota == confirmOverFreeQuota &&
+    other.filters == filters &&
+    other.textMode == textMode &&
+    other.policyPresetId == policyPresetId &&
+    other.drip == drip &&
+    other.skipListed == skipListed;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (listingIds == null ? 0 : listingIds.hashCode) +
-    (platforms == null ? 0 : platforms.hashCode) +
-    (confirmOverFreeQuota == null ? 0 : confirmOverFreeQuota.hashCode) +
-    (filters == null ? 0 : filters.hashCode) +
-    (textMode == null ? 0 : textMode.hashCode) +
-    (policyPresetId == null ? 0 : policyPresetId.hashCode) +
-    (drip == null ? 0 : drip.hashCode) +
-    (skipListed == null ? 0 : skipListed.hashCode);
+    // ignore: unnecessary_parenthesis
+    (listingIds.hashCode) +
+    (platforms.hashCode) +
+    (confirmOverFreeQuota == null ? 0 : confirmOverFreeQuota!.hashCode) +
+    (filters == null ? 0 : filters!.hashCode) +
+    (textMode == null ? 0 : textMode!.hashCode) +
+    (policyPresetId == null ? 0 : policyPresetId!.hashCode) +
+    (drip == null ? 0 : drip!.hashCode) +
+    (skipListed == null ? 0 : skipListed!.hashCode);
 
   @override
   String toString() => 'CreateListingBulkCrosspostRequest[listingIds=$listingIds, platforms=$platforms, confirmOverFreeQuota=$confirmOverFreeQuota, filters=$filters, textMode=$textMode, policyPresetId=$policyPresetId, drip=$drip, skipListed=$skipListed]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'listingIds'] = listingIds;
-    if (platforms != null) {
-      json[r'platforms'] = platforms;
+      json[r'listingIds'] = this.listingIds;
+      json[r'platforms'] = this.platforms;
+    if (this.confirmOverFreeQuota != null) {
+      json[r'confirmOverFreeQuota'] = this.confirmOverFreeQuota;
+    } else {
+      json[r'confirmOverFreeQuota'] = null;
     }
-    if (confirmOverFreeQuota != null) {
-      json[r'confirmOverFreeQuota'] = confirmOverFreeQuota;
+    if (this.filters != null) {
+      json[r'filters'] = this.filters;
+    } else {
+      json[r'filters'] = null;
     }
-    if (filters != null) {
-      json[r'filters'] = filters;
+    if (this.textMode != null) {
+      json[r'textMode'] = this.textMode;
+    } else {
+      json[r'textMode'] = null;
     }
-    if (textMode != null) {
-      json[r'textMode'] = textMode;
+    if (this.policyPresetId != null) {
+      json[r'policyPresetId'] = this.policyPresetId;
+    } else {
+      json[r'policyPresetId'] = null;
     }
-    if (policyPresetId != null) {
-      json[r'policyPresetId'] = policyPresetId;
+    if (this.drip != null) {
+      json[r'drip'] = this.drip;
+    } else {
+      json[r'drip'] = null;
     }
-    if (drip != null) {
-      json[r'drip'] = drip;
-    }
-    if (skipListed != null) {
-      json[r'skipListed'] = skipListed;
+    if (this.skipListed != null) {
+      json[r'skipListed'] = this.skipListed;
+    } else {
+      json[r'skipListed'] = null;
     }
     return json;
   }
@@ -97,16 +137,26 @@ class CreateListingBulkCrosspostRequest {
   /// Returns a new [CreateListingBulkCrosspostRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingBulkCrosspostRequest fromJson(dynamic value) {
+  static CreateListingBulkCrosspostRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'listingIds'), 'Required key "CreateListingBulkCrosspostRequest[listingIds]" is missing from JSON.');
+        assert(json[r'listingIds'] != null, 'Required key "CreateListingBulkCrosspostRequest[listingIds]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateListingBulkCrosspostRequest(
-        listingIds: json[r'listingIds'] is List
-          ? (json[r'listingIds'] as List).cast<String>()
-          : null,
-        platforms: json[r'platforms'] is List
-          ? (json[r'platforms'] as List).cast<String>()
-          : null,
+        listingIds: json[r'listingIds'] is Iterable
+            ? (json[r'listingIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        platforms: json[r'platforms'] is Iterable
+            ? (json[r'platforms'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         confirmOverFreeQuota: mapValueOfType<bool>(json, r'confirmOverFreeQuota'),
         filters: CreateListingBulkDeleteRequestFilters.fromJson(json[r'filters']),
         textMode: CreateListingBulkCrosspostRequestTextModeEnum.fromJson(json[r'textMode']),
@@ -118,70 +168,89 @@ class CreateListingBulkCrosspostRequest {
     return null;
   }
 
-  static List<CreateListingBulkCrosspostRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkCrosspostRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkCrosspostRequest>[];
+  static List<CreateListingBulkCrosspostRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkCrosspostRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkCrosspostRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingBulkCrosspostRequest> mapFromJson(dynamic json) {
     final map = <String, CreateListingBulkCrosspostRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingBulkCrosspostRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingBulkCrosspostRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingBulkCrosspostRequest-objects as value to a dart map
-  static Map<String, List<CreateListingBulkCrosspostRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingBulkCrosspostRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingBulkCrosspostRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingBulkCrosspostRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingBulkCrosspostRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'listingIds',
+  };
 }
 
 
-class CreateListingBulkCrosspostRequestTextModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingBulkCrosspostRequestTextModeEnum._(this.value);
+enum CreateListingBulkCrosspostRequestTextModeEnum {
+  keep._(r'keep'),
+  shortenAi._(r'shorten_ai'),
+  writeAi._(r'write_ai'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingBulkCrosspostRequestTextModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const keep = CreateListingBulkCrosspostRequestTextModeEnum._(r'keep');
-  static const shortenAi = CreateListingBulkCrosspostRequestTextModeEnum._(r'shorten_ai');
-  static const writeAi = CreateListingBulkCrosspostRequestTextModeEnum._(r'write_ai');
+  /// Returns the instance of [CreateListingBulkCrosspostRequestTextModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingBulkCrosspostRequestTextModeEnum? fromJson(dynamic value) => CreateListingBulkCrosspostRequestTextModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingBulkCrosspostRequestTextModeEnum].
-  static const values = <CreateListingBulkCrosspostRequestTextModeEnum>[
-    keep,
-    shortenAi,
-    writeAi,
-  ];
-
-  static CreateListingBulkCrosspostRequestTextModeEnum fromJson(dynamic value) =>
-    CreateListingBulkCrosspostRequestTextModeEnumTypeTransformer().decode(value);
-
-  static List<CreateListingBulkCrosspostRequestTextModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkCrosspostRequestTextModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkCrosspostRequestTextModeEnum>[];
+  /// Returns a [List] containing instances of [CreateListingBulkCrosspostRequestTextModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingBulkCrosspostRequestTextModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkCrosspostRequestTextModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkCrosspostRequestTextModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingBulkCrosspostRequestTextModeEnum] to String,
@@ -191,9 +260,10 @@ class CreateListingBulkCrosspostRequestTextModeEnumTypeTransformer {
 
   const CreateListingBulkCrosspostRequestTextModeEnumTypeTransformer._();
 
-  String encode(CreateListingBulkCrosspostRequestTextModeEnum data) => data.value;
+  String encode(CreateListingBulkCrosspostRequestTextModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingBulkCrosspostRequestTextModeEnum.
+  /// Returns the instance of [CreateListingBulkCrosspostRequestTextModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -201,14 +271,17 @@ class CreateListingBulkCrosspostRequestTextModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingBulkCrosspostRequestTextModeEnum decode(dynamic data, {bool allowNull}) {
+  CreateListingBulkCrosspostRequestTextModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingBulkCrosspostRequestTextModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'keep': return CreateListingBulkCrosspostRequestTextModeEnum.keep;
         case r'shorten_ai': return CreateListingBulkCrosspostRequestTextModeEnum.shortenAi;
         case r'write_ai': return CreateListingBulkCrosspostRequestTextModeEnum.writeAi;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -216,8 +289,8 @@ class CreateListingBulkCrosspostRequestTextModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateListingBulkCrosspostRequestTextModeEnumTypeTransformer] instance.
-  static CreateListingBulkCrosspostRequestTextModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingBulkCrosspostRequestTextModeEnumTypeTransformer? _instance;
 }
 
 

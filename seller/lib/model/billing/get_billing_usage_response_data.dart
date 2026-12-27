@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -25,97 +25,157 @@ class GetBillingUsageResponseData {
     this.limits = const [],
   });
 
-  String storefrontId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? storefrontId;
 
-  GetBillingUsageResponseDataTierEnum tier;
+  GetBillingUsageResponseDataTierEnum? tier;
 
-  String status;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? status;
 
-  GetBillingUsageResponseDataIntervalEnum interval;
+  GetBillingUsageResponseDataIntervalEnum? interval;
 
-  bool grandfathered;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? grandfathered;
 
-  bool pooled;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? pooled;
 
-  int coveredStoreCount;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  int? coveredStoreCount;
 
-  DateTime currentPeriodEnd;
+  DateTime? currentPeriodEnd;
 
-  bool cancelAtPeriodEnd;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? cancelAtPeriodEnd;
 
   List<GetBillingUsageResponseDataLimits> limits;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBillingUsageResponseData &&
-     other.storefrontId == storefrontId &&
-     other.tier == tier &&
-     other.status == status &&
-     other.interval == interval &&
-     other.grandfathered == grandfathered &&
-     other.pooled == pooled &&
-     other.coveredStoreCount == coveredStoreCount &&
-     other.currentPeriodEnd == currentPeriodEnd &&
-     other.cancelAtPeriodEnd == cancelAtPeriodEnd &&
-     other.limits == limits;
+    other.storefrontId == storefrontId &&
+    other.tier == tier &&
+    other.status == status &&
+    other.interval == interval &&
+    other.grandfathered == grandfathered &&
+    other.pooled == pooled &&
+    other.coveredStoreCount == coveredStoreCount &&
+    other.currentPeriodEnd == currentPeriodEnd &&
+    other.cancelAtPeriodEnd == cancelAtPeriodEnd &&
+    _deepEquality.equals(other.limits, limits);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (tier == null ? 0 : tier.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (interval == null ? 0 : interval.hashCode) +
-    (grandfathered == null ? 0 : grandfathered.hashCode) +
-    (pooled == null ? 0 : pooled.hashCode) +
-    (coveredStoreCount == null ? 0 : coveredStoreCount.hashCode) +
-    (currentPeriodEnd == null ? 0 : currentPeriodEnd.hashCode) +
-    (cancelAtPeriodEnd == null ? 0 : cancelAtPeriodEnd.hashCode) +
-    (limits == null ? 0 : limits.hashCode);
+    // ignore: unnecessary_parenthesis
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (tier == null ? 0 : tier!.hashCode) +
+    (status == null ? 0 : status!.hashCode) +
+    (interval == null ? 0 : interval!.hashCode) +
+    (grandfathered == null ? 0 : grandfathered!.hashCode) +
+    (pooled == null ? 0 : pooled!.hashCode) +
+    (coveredStoreCount == null ? 0 : coveredStoreCount!.hashCode) +
+    (currentPeriodEnd == null ? 0 : currentPeriodEnd!.hashCode) +
+    (cancelAtPeriodEnd == null ? 0 : cancelAtPeriodEnd!.hashCode) +
+    (limits.hashCode);
 
   @override
   String toString() => 'GetBillingUsageResponseData[storefrontId=$storefrontId, tier=$tier, status=$status, interval=$interval, grandfathered=$grandfathered, pooled=$pooled, coveredStoreCount=$coveredStoreCount, currentPeriodEnd=$currentPeriodEnd, cancelAtPeriodEnd=$cancelAtPeriodEnd, limits=$limits]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-    if (tier != null) {
-      json[r'tier'] = tier;
+    if (this.tier != null) {
+      json[r'tier'] = this.tier;
+    } else {
+      json[r'tier'] = null;
     }
-    if (status != null) {
-      json[r'status'] = status;
+    if (this.status != null) {
+      json[r'status'] = this.status;
+    } else {
+      json[r'status'] = null;
     }
-    if (interval != null) {
-      json[r'interval'] = interval;
+    if (this.interval != null) {
+      json[r'interval'] = this.interval;
+    } else {
+      json[r'interval'] = null;
     }
-    if (grandfathered != null) {
-      json[r'grandfathered'] = grandfathered;
+    if (this.grandfathered != null) {
+      json[r'grandfathered'] = this.grandfathered;
+    } else {
+      json[r'grandfathered'] = null;
     }
-    if (pooled != null) {
-      json[r'pooled'] = pooled;
+    if (this.pooled != null) {
+      json[r'pooled'] = this.pooled;
+    } else {
+      json[r'pooled'] = null;
     }
-    if (coveredStoreCount != null) {
-      json[r'coveredStoreCount'] = coveredStoreCount;
+    if (this.coveredStoreCount != null) {
+      json[r'coveredStoreCount'] = this.coveredStoreCount;
+    } else {
+      json[r'coveredStoreCount'] = null;
     }
-    if (currentPeriodEnd != null) {
-      json[r'currentPeriodEnd'] = currentPeriodEnd.toUtc().toIso8601String();
+    if (this.currentPeriodEnd != null) {
+      json[r'currentPeriodEnd'] = this.currentPeriodEnd!.toUtc().toIso8601String();
+    } else {
+      json[r'currentPeriodEnd'] = null;
     }
-    if (cancelAtPeriodEnd != null) {
-      json[r'cancelAtPeriodEnd'] = cancelAtPeriodEnd;
+    if (this.cancelAtPeriodEnd != null) {
+      json[r'cancelAtPeriodEnd'] = this.cancelAtPeriodEnd;
+    } else {
+      json[r'cancelAtPeriodEnd'] = null;
     }
-    if (limits != null) {
-      json[r'limits'] = limits;
-    }
+      json[r'limits'] = this.limits;
     return json;
   }
 
   /// Returns a new [GetBillingUsageResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBillingUsageResponseData fromJson(dynamic value) {
+  static GetBillingUsageResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetBillingUsageResponseData(
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         tier: GetBillingUsageResponseDataTierEnum.fromJson(json[r'tier']),
@@ -124,7 +184,7 @@ class GetBillingUsageResponseData {
         grandfathered: mapValueOfType<bool>(json, r'grandfathered'),
         pooled: mapValueOfType<bool>(json, r'pooled'),
         coveredStoreCount: mapValueOfType<int>(json, r'coveredStoreCount'),
-        currentPeriodEnd: mapDateTime(json, r'currentPeriodEnd', ''),
+        currentPeriodEnd: mapDateTime(json, r'currentPeriodEnd', r''),
         cancelAtPeriodEnd: mapValueOfType<bool>(json, r'cancelAtPeriodEnd'),
         limits: GetBillingUsageResponseDataLimits.listFromJson(json[r'limits']),
       );
@@ -132,74 +192,90 @@ class GetBillingUsageResponseData {
     return null;
   }
 
-  static List<GetBillingUsageResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBillingUsageResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBillingUsageResponseData>[];
+  static List<GetBillingUsageResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBillingUsageResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBillingUsageResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBillingUsageResponseData> mapFromJson(dynamic json) {
     final map = <String, GetBillingUsageResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBillingUsageResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBillingUsageResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBillingUsageResponseData-objects as value to a dart map
-  static Map<String, List<GetBillingUsageResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBillingUsageResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBillingUsageResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBillingUsageResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBillingUsageResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class GetBillingUsageResponseDataTierEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBillingUsageResponseDataTierEnum._(this.value);
+enum GetBillingUsageResponseDataTierEnum {
+  free._(r'free'),
+  starter._(r'starter'),
+  pro._(r'pro'),
+  business._(r'business'),
+  scale._(r'scale'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBillingUsageResponseDataTierEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const free = GetBillingUsageResponseDataTierEnum._(r'free');
-  static const starter = GetBillingUsageResponseDataTierEnum._(r'starter');
-  static const pro = GetBillingUsageResponseDataTierEnum._(r'pro');
-  static const business = GetBillingUsageResponseDataTierEnum._(r'business');
-  static const scale = GetBillingUsageResponseDataTierEnum._(r'scale');
+  /// Returns the instance of [GetBillingUsageResponseDataTierEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBillingUsageResponseDataTierEnum? fromJson(dynamic value) => GetBillingUsageResponseDataTierEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBillingUsageResponseDataTierEnum].
-  static const values = <GetBillingUsageResponseDataTierEnum>[
-    free,
-    starter,
-    pro,
-    business,
-    scale,
-  ];
-
-  static GetBillingUsageResponseDataTierEnum fromJson(dynamic value) =>
-    GetBillingUsageResponseDataTierEnumTypeTransformer().decode(value);
-
-  static List<GetBillingUsageResponseDataTierEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBillingUsageResponseDataTierEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBillingUsageResponseDataTierEnum>[];
+  /// Returns a [List] containing instances of [GetBillingUsageResponseDataTierEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBillingUsageResponseDataTierEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBillingUsageResponseDataTierEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBillingUsageResponseDataTierEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBillingUsageResponseDataTierEnum] to String,
@@ -209,9 +285,10 @@ class GetBillingUsageResponseDataTierEnumTypeTransformer {
 
   const GetBillingUsageResponseDataTierEnumTypeTransformer._();
 
-  String encode(GetBillingUsageResponseDataTierEnum data) => data.value;
+  String encode(GetBillingUsageResponseDataTierEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBillingUsageResponseDataTierEnum.
+  /// Returns the instance of [GetBillingUsageResponseDataTierEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -219,16 +296,19 @@ class GetBillingUsageResponseDataTierEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBillingUsageResponseDataTierEnum decode(dynamic data, {bool allowNull}) {
+  GetBillingUsageResponseDataTierEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBillingUsageResponseDataTierEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'free': return GetBillingUsageResponseDataTierEnum.free;
         case r'starter': return GetBillingUsageResponseDataTierEnum.starter;
         case r'pro': return GetBillingUsageResponseDataTierEnum.pro;
         case r'business': return GetBillingUsageResponseDataTierEnum.business;
         case r'scale': return GetBillingUsageResponseDataTierEnum.scale;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -236,40 +316,47 @@ class GetBillingUsageResponseDataTierEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBillingUsageResponseDataTierEnumTypeTransformer] instance.
-  static GetBillingUsageResponseDataTierEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBillingUsageResponseDataTierEnumTypeTransformer? _instance;
 }
 
 
 
-class GetBillingUsageResponseDataIntervalEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBillingUsageResponseDataIntervalEnum._(this.value);
+enum GetBillingUsageResponseDataIntervalEnum {
+  month._(r'month'),
+  year._(r'year'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBillingUsageResponseDataIntervalEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const month = GetBillingUsageResponseDataIntervalEnum._(r'month');
-  static const year = GetBillingUsageResponseDataIntervalEnum._(r'year');
+  /// Returns the instance of [GetBillingUsageResponseDataIntervalEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBillingUsageResponseDataIntervalEnum? fromJson(dynamic value) => GetBillingUsageResponseDataIntervalEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBillingUsageResponseDataIntervalEnum].
-  static const values = <GetBillingUsageResponseDataIntervalEnum>[
-    month,
-    year,
-  ];
-
-  static GetBillingUsageResponseDataIntervalEnum fromJson(dynamic value) =>
-    GetBillingUsageResponseDataIntervalEnumTypeTransformer().decode(value);
-
-  static List<GetBillingUsageResponseDataIntervalEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBillingUsageResponseDataIntervalEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBillingUsageResponseDataIntervalEnum>[];
+  /// Returns a [List] containing instances of [GetBillingUsageResponseDataIntervalEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBillingUsageResponseDataIntervalEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBillingUsageResponseDataIntervalEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBillingUsageResponseDataIntervalEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBillingUsageResponseDataIntervalEnum] to String,
@@ -279,9 +366,10 @@ class GetBillingUsageResponseDataIntervalEnumTypeTransformer {
 
   const GetBillingUsageResponseDataIntervalEnumTypeTransformer._();
 
-  String encode(GetBillingUsageResponseDataIntervalEnum data) => data.value;
+  String encode(GetBillingUsageResponseDataIntervalEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBillingUsageResponseDataIntervalEnum.
+  /// Returns the instance of [GetBillingUsageResponseDataIntervalEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -289,13 +377,16 @@ class GetBillingUsageResponseDataIntervalEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBillingUsageResponseDataIntervalEnum decode(dynamic data, {bool allowNull}) {
+  GetBillingUsageResponseDataIntervalEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBillingUsageResponseDataIntervalEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'month': return GetBillingUsageResponseDataIntervalEnum.month;
         case r'year': return GetBillingUsageResponseDataIntervalEnum.year;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -303,8 +394,8 @@ class GetBillingUsageResponseDataIntervalEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBillingUsageResponseDataIntervalEnumTypeTransformer] instance.
-  static GetBillingUsageResponseDataIntervalEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBillingUsageResponseDataIntervalEnumTypeTransformer? _instance;
 }
 
 

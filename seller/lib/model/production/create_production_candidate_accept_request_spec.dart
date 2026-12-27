@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class CreateProductionCandidateAcceptRequestSpec {
   /// Returns a new [CreateProductionCandidateAcceptRequestSpec] instance.
   CreateProductionCandidateAcceptRequestSpec({
-    @required this.category,
-    @required this.materialTier,
-    @required this.complexity,
-    @required this.packaging,
+    required this.category,
+    required this.materialTier,
+    required this.complexity,
+    required this.packaging,
     this.customHardware,
   });
 
@@ -28,36 +28,44 @@ class CreateProductionCandidateAcceptRequestSpec {
 
   CreateProductionCandidateAcceptRequestSpecPackagingEnum packaging;
 
-  bool customHardware;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? customHardware;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateProductionCandidateAcceptRequestSpec &&
-     other.category == category &&
-     other.materialTier == materialTier &&
-     other.complexity == complexity &&
-     other.packaging == packaging &&
-     other.customHardware == customHardware;
+    other.category == category &&
+    other.materialTier == materialTier &&
+    other.complexity == complexity &&
+    other.packaging == packaging &&
+    other.customHardware == customHardware;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (category == null ? 0 : category.hashCode) +
-    (materialTier == null ? 0 : materialTier.hashCode) +
-    (complexity == null ? 0 : complexity.hashCode) +
-    (packaging == null ? 0 : packaging.hashCode) +
-    (customHardware == null ? 0 : customHardware.hashCode);
+    // ignore: unnecessary_parenthesis
+    (category.hashCode) +
+    (materialTier.hashCode) +
+    (complexity.hashCode) +
+    (packaging.hashCode) +
+    (customHardware == null ? 0 : customHardware!.hashCode);
 
   @override
   String toString() => 'CreateProductionCandidateAcceptRequestSpec[category=$category, materialTier=$materialTier, complexity=$complexity, packaging=$packaging, customHardware=$customHardware]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'category'] = category;
-      json[r'materialTier'] = materialTier;
-      json[r'complexity'] = complexity;
-      json[r'packaging'] = packaging;
-    if (customHardware != null) {
-      json[r'customHardware'] = customHardware;
+      json[r'category'] = this.category;
+      json[r'materialTier'] = this.materialTier;
+      json[r'complexity'] = this.complexity;
+      json[r'packaging'] = this.packaging;
+    if (this.customHardware != null) {
+      json[r'customHardware'] = this.customHardware;
+    } else {
+      json[r'customHardware'] = null;
     }
     return json;
   }
@@ -65,112 +73,136 @@ class CreateProductionCandidateAcceptRequestSpec {
   /// Returns a new [CreateProductionCandidateAcceptRequestSpec] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateProductionCandidateAcceptRequestSpec fromJson(dynamic value) {
+  static CreateProductionCandidateAcceptRequestSpec? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'category'), 'Required key "CreateProductionCandidateAcceptRequestSpec[category]" is missing from JSON.');
+        assert(json[r'category'] != null, 'Required key "CreateProductionCandidateAcceptRequestSpec[category]" has a null value in JSON.');
+        assert(json.containsKey(r'materialTier'), 'Required key "CreateProductionCandidateAcceptRequestSpec[materialTier]" is missing from JSON.');
+        assert(json[r'materialTier'] != null, 'Required key "CreateProductionCandidateAcceptRequestSpec[materialTier]" has a null value in JSON.');
+        assert(json.containsKey(r'complexity'), 'Required key "CreateProductionCandidateAcceptRequestSpec[complexity]" is missing from JSON.');
+        assert(json[r'complexity'] != null, 'Required key "CreateProductionCandidateAcceptRequestSpec[complexity]" has a null value in JSON.');
+        assert(json.containsKey(r'packaging'), 'Required key "CreateProductionCandidateAcceptRequestSpec[packaging]" is missing from JSON.');
+        assert(json[r'packaging'] != null, 'Required key "CreateProductionCandidateAcceptRequestSpec[packaging]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateProductionCandidateAcceptRequestSpec(
-        category: CreateProductionCandidateAcceptRequestSpecCategoryEnum.fromJson(json[r'category']),
-        materialTier: CreateProductionCandidateAcceptRequestSpecMaterialTierEnum.fromJson(json[r'materialTier']),
-        complexity: CreateProductionCandidateAcceptRequestSpecComplexityEnum.fromJson(json[r'complexity']),
-        packaging: CreateProductionCandidateAcceptRequestSpecPackagingEnum.fromJson(json[r'packaging']),
+        category: CreateProductionCandidateAcceptRequestSpecCategoryEnum.fromJson(json[r'category'])!,
+        materialTier: CreateProductionCandidateAcceptRequestSpecMaterialTierEnum.fromJson(json[r'materialTier'])!,
+        complexity: CreateProductionCandidateAcceptRequestSpecComplexityEnum.fromJson(json[r'complexity'])!,
+        packaging: CreateProductionCandidateAcceptRequestSpecPackagingEnum.fromJson(json[r'packaging'])!,
         customHardware: mapValueOfType<bool>(json, r'customHardware'),
       );
     }
     return null;
   }
 
-  static List<CreateProductionCandidateAcceptRequestSpec> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductionCandidateAcceptRequestSpec.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductionCandidateAcceptRequestSpec>[];
+  static List<CreateProductionCandidateAcceptRequestSpec> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductionCandidateAcceptRequestSpec>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductionCandidateAcceptRequestSpec.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateProductionCandidateAcceptRequestSpec> mapFromJson(dynamic json) {
     final map = <String, CreateProductionCandidateAcceptRequestSpec>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateProductionCandidateAcceptRequestSpec.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateProductionCandidateAcceptRequestSpec.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateProductionCandidateAcceptRequestSpec-objects as value to a dart map
-  static Map<String, List<CreateProductionCandidateAcceptRequestSpec>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateProductionCandidateAcceptRequestSpec>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateProductionCandidateAcceptRequestSpec>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateProductionCandidateAcceptRequestSpec.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateProductionCandidateAcceptRequestSpec.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'category',
+    'materialTier',
+    'complexity',
+    'packaging',
+  };
 }
 
 
-class CreateProductionCandidateAcceptRequestSpecCategoryEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateProductionCandidateAcceptRequestSpecCategoryEnum._(this.value);
+enum CreateProductionCandidateAcceptRequestSpecCategoryEnum {
+  other._(r'other'),
+  tee._(r'tee'),
+  hoodie._(r'hoodie'),
+  outerwear._(r'outerwear'),
+  headwear._(r'headwear'),
+  pants._(r'pants'),
+  pins._(r'pins'),
+  jewelry._(r'jewelry'),
+  bag._(r'bag'),
+  socks._(r'socks'),
+  belt._(r'belt'),
+  eyewear._(r'eyewear'),
+  sneakers._(r'sneakers'),
+  slides._(r'slides'),
+  figureResin._(r'figure_resin'),
+  figureVinyl._(r'figure_vinyl'),
+  tradingCards._(r'trading_cards'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateProductionCandidateAcceptRequestSpecCategoryEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const other = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'other');
-  static const tee = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'tee');
-  static const hoodie = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'hoodie');
-  static const outerwear = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'outerwear');
-  static const headwear = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'headwear');
-  static const pants = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'pants');
-  static const pins = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'pins');
-  static const jewelry = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'jewelry');
-  static const bag = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'bag');
-  static const socks = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'socks');
-  static const belt = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'belt');
-  static const eyewear = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'eyewear');
-  static const sneakers = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'sneakers');
-  static const slides = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'slides');
-  static const figureResin = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'figure_resin');
-  static const figureVinyl = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'figure_vinyl');
-  static const tradingCards = CreateProductionCandidateAcceptRequestSpecCategoryEnum._(r'trading_cards');
+  /// Returns the instance of [CreateProductionCandidateAcceptRequestSpecCategoryEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateProductionCandidateAcceptRequestSpecCategoryEnum? fromJson(dynamic value) => CreateProductionCandidateAcceptRequestSpecCategoryEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateProductionCandidateAcceptRequestSpecCategoryEnum].
-  static const values = <CreateProductionCandidateAcceptRequestSpecCategoryEnum>[
-    other,
-    tee,
-    hoodie,
-    outerwear,
-    headwear,
-    pants,
-    pins,
-    jewelry,
-    bag,
-    socks,
-    belt,
-    eyewear,
-    sneakers,
-    slides,
-    figureResin,
-    figureVinyl,
-    tradingCards,
-  ];
-
-  static CreateProductionCandidateAcceptRequestSpecCategoryEnum fromJson(dynamic value) =>
-    CreateProductionCandidateAcceptRequestSpecCategoryEnumTypeTransformer().decode(value);
-
-  static List<CreateProductionCandidateAcceptRequestSpecCategoryEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductionCandidateAcceptRequestSpecCategoryEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductionCandidateAcceptRequestSpecCategoryEnum>[];
+  /// Returns a [List] containing instances of [CreateProductionCandidateAcceptRequestSpecCategoryEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateProductionCandidateAcceptRequestSpecCategoryEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductionCandidateAcceptRequestSpecCategoryEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductionCandidateAcceptRequestSpecCategoryEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateProductionCandidateAcceptRequestSpecCategoryEnum] to String,
@@ -180,9 +212,10 @@ class CreateProductionCandidateAcceptRequestSpecCategoryEnumTypeTransformer {
 
   const CreateProductionCandidateAcceptRequestSpecCategoryEnumTypeTransformer._();
 
-  String encode(CreateProductionCandidateAcceptRequestSpecCategoryEnum data) => data.value;
+  String encode(CreateProductionCandidateAcceptRequestSpecCategoryEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateProductionCandidateAcceptRequestSpecCategoryEnum.
+  /// Returns the instance of [CreateProductionCandidateAcceptRequestSpecCategoryEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -190,9 +223,12 @@ class CreateProductionCandidateAcceptRequestSpecCategoryEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateProductionCandidateAcceptRequestSpecCategoryEnum decode(dynamic data, {bool allowNull}) {
+  CreateProductionCandidateAcceptRequestSpecCategoryEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateProductionCandidateAcceptRequestSpecCategoryEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'other': return CreateProductionCandidateAcceptRequestSpecCategoryEnum.other;
         case r'tee': return CreateProductionCandidateAcceptRequestSpecCategoryEnum.tee;
         case r'hoodie': return CreateProductionCandidateAcceptRequestSpecCategoryEnum.hoodie;
@@ -211,7 +247,7 @@ class CreateProductionCandidateAcceptRequestSpecCategoryEnumTypeTransformer {
         case r'figure_vinyl': return CreateProductionCandidateAcceptRequestSpecCategoryEnum.figureVinyl;
         case r'trading_cards': return CreateProductionCandidateAcceptRequestSpecCategoryEnum.tradingCards;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -219,42 +255,48 @@ class CreateProductionCandidateAcceptRequestSpecCategoryEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateProductionCandidateAcceptRequestSpecCategoryEnumTypeTransformer] instance.
-  static CreateProductionCandidateAcceptRequestSpecCategoryEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateProductionCandidateAcceptRequestSpecCategoryEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateProductionCandidateAcceptRequestSpecMaterialTierEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateProductionCandidateAcceptRequestSpecMaterialTierEnum._(this.value);
+enum CreateProductionCandidateAcceptRequestSpecMaterialTierEnum {
+  standard._(r'standard'),
+  premium._(r'premium'),
+  luxury._(r'luxury'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateProductionCandidateAcceptRequestSpecMaterialTierEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const standard = CreateProductionCandidateAcceptRequestSpecMaterialTierEnum._(r'standard');
-  static const premium = CreateProductionCandidateAcceptRequestSpecMaterialTierEnum._(r'premium');
-  static const luxury = CreateProductionCandidateAcceptRequestSpecMaterialTierEnum._(r'luxury');
+  /// Returns the instance of [CreateProductionCandidateAcceptRequestSpecMaterialTierEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateProductionCandidateAcceptRequestSpecMaterialTierEnum? fromJson(dynamic value) => CreateProductionCandidateAcceptRequestSpecMaterialTierEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateProductionCandidateAcceptRequestSpecMaterialTierEnum].
-  static const values = <CreateProductionCandidateAcceptRequestSpecMaterialTierEnum>[
-    standard,
-    premium,
-    luxury,
-  ];
-
-  static CreateProductionCandidateAcceptRequestSpecMaterialTierEnum fromJson(dynamic value) =>
-    CreateProductionCandidateAcceptRequestSpecMaterialTierEnumTypeTransformer().decode(value);
-
-  static List<CreateProductionCandidateAcceptRequestSpecMaterialTierEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductionCandidateAcceptRequestSpecMaterialTierEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductionCandidateAcceptRequestSpecMaterialTierEnum>[];
+  /// Returns a [List] containing instances of [CreateProductionCandidateAcceptRequestSpecMaterialTierEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateProductionCandidateAcceptRequestSpecMaterialTierEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductionCandidateAcceptRequestSpecMaterialTierEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductionCandidateAcceptRequestSpecMaterialTierEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateProductionCandidateAcceptRequestSpecMaterialTierEnum] to String,
@@ -264,9 +306,10 @@ class CreateProductionCandidateAcceptRequestSpecMaterialTierEnumTypeTransformer 
 
   const CreateProductionCandidateAcceptRequestSpecMaterialTierEnumTypeTransformer._();
 
-  String encode(CreateProductionCandidateAcceptRequestSpecMaterialTierEnum data) => data.value;
+  String encode(CreateProductionCandidateAcceptRequestSpecMaterialTierEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateProductionCandidateAcceptRequestSpecMaterialTierEnum.
+  /// Returns the instance of [CreateProductionCandidateAcceptRequestSpecMaterialTierEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -274,14 +317,17 @@ class CreateProductionCandidateAcceptRequestSpecMaterialTierEnumTypeTransformer 
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateProductionCandidateAcceptRequestSpecMaterialTierEnum decode(dynamic data, {bool allowNull}) {
+  CreateProductionCandidateAcceptRequestSpecMaterialTierEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateProductionCandidateAcceptRequestSpecMaterialTierEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'standard': return CreateProductionCandidateAcceptRequestSpecMaterialTierEnum.standard;
         case r'premium': return CreateProductionCandidateAcceptRequestSpecMaterialTierEnum.premium;
         case r'luxury': return CreateProductionCandidateAcceptRequestSpecMaterialTierEnum.luxury;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -289,42 +335,48 @@ class CreateProductionCandidateAcceptRequestSpecMaterialTierEnumTypeTransformer 
     return null;
   }
 
-  /// Singleton [CreateProductionCandidateAcceptRequestSpecMaterialTierEnumTypeTransformer] instance.
-  static CreateProductionCandidateAcceptRequestSpecMaterialTierEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateProductionCandidateAcceptRequestSpecMaterialTierEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateProductionCandidateAcceptRequestSpecComplexityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateProductionCandidateAcceptRequestSpecComplexityEnum._(this.value);
+enum CreateProductionCandidateAcceptRequestSpecComplexityEnum {
+  simple._(r'simple'),
+  moderate._(r'moderate'),
+  complex._(r'complex'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateProductionCandidateAcceptRequestSpecComplexityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const simple = CreateProductionCandidateAcceptRequestSpecComplexityEnum._(r'simple');
-  static const moderate = CreateProductionCandidateAcceptRequestSpecComplexityEnum._(r'moderate');
-  static const complex = CreateProductionCandidateAcceptRequestSpecComplexityEnum._(r'complex');
+  /// Returns the instance of [CreateProductionCandidateAcceptRequestSpecComplexityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateProductionCandidateAcceptRequestSpecComplexityEnum? fromJson(dynamic value) => CreateProductionCandidateAcceptRequestSpecComplexityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateProductionCandidateAcceptRequestSpecComplexityEnum].
-  static const values = <CreateProductionCandidateAcceptRequestSpecComplexityEnum>[
-    simple,
-    moderate,
-    complex,
-  ];
-
-  static CreateProductionCandidateAcceptRequestSpecComplexityEnum fromJson(dynamic value) =>
-    CreateProductionCandidateAcceptRequestSpecComplexityEnumTypeTransformer().decode(value);
-
-  static List<CreateProductionCandidateAcceptRequestSpecComplexityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductionCandidateAcceptRequestSpecComplexityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductionCandidateAcceptRequestSpecComplexityEnum>[];
+  /// Returns a [List] containing instances of [CreateProductionCandidateAcceptRequestSpecComplexityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateProductionCandidateAcceptRequestSpecComplexityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductionCandidateAcceptRequestSpecComplexityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductionCandidateAcceptRequestSpecComplexityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateProductionCandidateAcceptRequestSpecComplexityEnum] to String,
@@ -334,9 +386,10 @@ class CreateProductionCandidateAcceptRequestSpecComplexityEnumTypeTransformer {
 
   const CreateProductionCandidateAcceptRequestSpecComplexityEnumTypeTransformer._();
 
-  String encode(CreateProductionCandidateAcceptRequestSpecComplexityEnum data) => data.value;
+  String encode(CreateProductionCandidateAcceptRequestSpecComplexityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateProductionCandidateAcceptRequestSpecComplexityEnum.
+  /// Returns the instance of [CreateProductionCandidateAcceptRequestSpecComplexityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -344,14 +397,17 @@ class CreateProductionCandidateAcceptRequestSpecComplexityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateProductionCandidateAcceptRequestSpecComplexityEnum decode(dynamic data, {bool allowNull}) {
+  CreateProductionCandidateAcceptRequestSpecComplexityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateProductionCandidateAcceptRequestSpecComplexityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'simple': return CreateProductionCandidateAcceptRequestSpecComplexityEnum.simple;
         case r'moderate': return CreateProductionCandidateAcceptRequestSpecComplexityEnum.moderate;
         case r'complex': return CreateProductionCandidateAcceptRequestSpecComplexityEnum.complex;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -359,42 +415,48 @@ class CreateProductionCandidateAcceptRequestSpecComplexityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateProductionCandidateAcceptRequestSpecComplexityEnumTypeTransformer] instance.
-  static CreateProductionCandidateAcceptRequestSpecComplexityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateProductionCandidateAcceptRequestSpecComplexityEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateProductionCandidateAcceptRequestSpecPackagingEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateProductionCandidateAcceptRequestSpecPackagingEnum._(this.value);
+enum CreateProductionCandidateAcceptRequestSpecPackagingEnum {
+  poly._(r'poly'),
+  box._(r'box'),
+  premiumBox._(r'premium_box'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateProductionCandidateAcceptRequestSpecPackagingEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const box = CreateProductionCandidateAcceptRequestSpecPackagingEnum._(r'box');
-  static const poly = CreateProductionCandidateAcceptRequestSpecPackagingEnum._(r'poly');
-  static const premiumBox = CreateProductionCandidateAcceptRequestSpecPackagingEnum._(r'premium_box');
+  /// Returns the instance of [CreateProductionCandidateAcceptRequestSpecPackagingEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateProductionCandidateAcceptRequestSpecPackagingEnum? fromJson(dynamic value) => CreateProductionCandidateAcceptRequestSpecPackagingEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateProductionCandidateAcceptRequestSpecPackagingEnum].
-  static const values = <CreateProductionCandidateAcceptRequestSpecPackagingEnum>[
-    box,
-    poly,
-    premiumBox,
-  ];
-
-  static CreateProductionCandidateAcceptRequestSpecPackagingEnum fromJson(dynamic value) =>
-    CreateProductionCandidateAcceptRequestSpecPackagingEnumTypeTransformer().decode(value);
-
-  static List<CreateProductionCandidateAcceptRequestSpecPackagingEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductionCandidateAcceptRequestSpecPackagingEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductionCandidateAcceptRequestSpecPackagingEnum>[];
+  /// Returns a [List] containing instances of [CreateProductionCandidateAcceptRequestSpecPackagingEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateProductionCandidateAcceptRequestSpecPackagingEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductionCandidateAcceptRequestSpecPackagingEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductionCandidateAcceptRequestSpecPackagingEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateProductionCandidateAcceptRequestSpecPackagingEnum] to String,
@@ -404,9 +466,10 @@ class CreateProductionCandidateAcceptRequestSpecPackagingEnumTypeTransformer {
 
   const CreateProductionCandidateAcceptRequestSpecPackagingEnumTypeTransformer._();
 
-  String encode(CreateProductionCandidateAcceptRequestSpecPackagingEnum data) => data.value;
+  String encode(CreateProductionCandidateAcceptRequestSpecPackagingEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateProductionCandidateAcceptRequestSpecPackagingEnum.
+  /// Returns the instance of [CreateProductionCandidateAcceptRequestSpecPackagingEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -414,14 +477,17 @@ class CreateProductionCandidateAcceptRequestSpecPackagingEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateProductionCandidateAcceptRequestSpecPackagingEnum decode(dynamic data, {bool allowNull}) {
+  CreateProductionCandidateAcceptRequestSpecPackagingEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateProductionCandidateAcceptRequestSpecPackagingEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'box': return CreateProductionCandidateAcceptRequestSpecPackagingEnum.box;
+      switch (data) {
         case r'poly': return CreateProductionCandidateAcceptRequestSpecPackagingEnum.poly;
+        case r'box': return CreateProductionCandidateAcceptRequestSpecPackagingEnum.box;
         case r'premium_box': return CreateProductionCandidateAcceptRequestSpecPackagingEnum.premiumBox;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -429,8 +495,8 @@ class CreateProductionCandidateAcceptRequestSpecPackagingEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateProductionCandidateAcceptRequestSpecPackagingEnumTypeTransformer] instance.
-  static CreateProductionCandidateAcceptRequestSpecPackagingEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateProductionCandidateAcceptRequestSpecPackagingEnumTypeTransformer? _instance;
 }
 
 

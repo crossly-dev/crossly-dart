@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,19 +13,19 @@ part of openapi.api;
 class ListConnectionHealthItem {
   /// Returns a new [ListConnectionHealthItem] instance.
   ListConnectionHealthItem({
-    @required this.id,
-    @required this.track,
-    @required this.platform,
+    required this.id,
+    required this.track,
+    required this.platform,
     this.slot,
     this.handle,
-    @required this.authKind,
-    @required this.status,
+    required this.authKind,
+    required this.status,
     this.lastVerifiedAt,
-    @required this.forecast,
+    required this.forecast,
     this.lifetimeNote,
     this.workflows = const [],
     this.rules = const [],
-    @required this.listingsAtRisk,
+    required this.listingsAtRisk,
   });
 
   String id;
@@ -34,9 +34,9 @@ class ListConnectionHealthItem {
 
   String platform;
 
-  num slot;
+  num? slot;
 
-  String handle;
+  String? handle;
 
   /// How the account is signed in: an OAuth / API key grant, or a browser session (cookies).
   ListConnectionHealthItemAuthKindEnum authKind;
@@ -44,12 +44,12 @@ class ListConnectionHealthItem {
   ListConnectionHealthItemStatusEnum status;
 
   /// The last time Crossly saw the account work (a successful call or health check). ISO.
-  String lastVerifiedAt;
+  String? lastVerifiedAt;
 
   ListConnectionHealthItemForecast forecast;
 
   /// Why it ends (CONNECTION_LIFETIMES note), when the platform has a typical lifetime.
-  String lifetimeNote;
+  String? lifetimeNote;
 
   List<ListConnectionHealthItemWorkflows> workflows;
 
@@ -60,157 +60,217 @@ class ListConnectionHealthItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListConnectionHealthItem &&
-     other.id == id &&
-     other.track == track &&
-     other.platform == platform &&
-     other.slot == slot &&
-     other.handle == handle &&
-     other.authKind == authKind &&
-     other.status == status &&
-     other.lastVerifiedAt == lastVerifiedAt &&
-     other.forecast == forecast &&
-     other.lifetimeNote == lifetimeNote &&
-     other.workflows == workflows &&
-     other.rules == rules &&
-     other.listingsAtRisk == listingsAtRisk;
+    other.id == id &&
+    other.track == track &&
+    other.platform == platform &&
+    other.slot == slot &&
+    other.handle == handle &&
+    other.authKind == authKind &&
+    other.status == status &&
+    other.lastVerifiedAt == lastVerifiedAt &&
+    other.forecast == forecast &&
+    other.lifetimeNote == lifetimeNote &&
+    _deepEquality.equals(other.workflows, workflows) &&
+    _deepEquality.equals(other.rules, rules) &&
+    other.listingsAtRisk == listingsAtRisk;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (track == null ? 0 : track.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (slot == null ? 0 : slot.hashCode) +
-    (handle == null ? 0 : handle.hashCode) +
-    (authKind == null ? 0 : authKind.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (lastVerifiedAt == null ? 0 : lastVerifiedAt.hashCode) +
-    (forecast == null ? 0 : forecast.hashCode) +
-    (lifetimeNote == null ? 0 : lifetimeNote.hashCode) +
-    (workflows == null ? 0 : workflows.hashCode) +
-    (rules == null ? 0 : rules.hashCode) +
-    (listingsAtRisk == null ? 0 : listingsAtRisk.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (track.hashCode) +
+    (platform.hashCode) +
+    (slot == null ? 0 : slot!.hashCode) +
+    (handle == null ? 0 : handle!.hashCode) +
+    (authKind.hashCode) +
+    (status.hashCode) +
+    (lastVerifiedAt == null ? 0 : lastVerifiedAt!.hashCode) +
+    (forecast.hashCode) +
+    (lifetimeNote == null ? 0 : lifetimeNote!.hashCode) +
+    (workflows.hashCode) +
+    (rules.hashCode) +
+    (listingsAtRisk.hashCode);
 
   @override
   String toString() => 'ListConnectionHealthItem[id=$id, track=$track, platform=$platform, slot=$slot, handle=$handle, authKind=$authKind, status=$status, lastVerifiedAt=$lastVerifiedAt, forecast=$forecast, lifetimeNote=$lifetimeNote, workflows=$workflows, rules=$rules, listingsAtRisk=$listingsAtRisk]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'track'] = track;
-      json[r'platform'] = platform;
-    if (slot != null) {
-      json[r'slot'] = slot;
+      json[r'id'] = this.id;
+      json[r'track'] = this.track;
+      json[r'platform'] = this.platform;
+    if (this.slot != null) {
+      json[r'slot'] = this.slot;
+    } else {
+      json[r'slot'] = null;
     }
-    if (handle != null) {
-      json[r'handle'] = handle;
+    if (this.handle != null) {
+      json[r'handle'] = this.handle;
+    } else {
+      json[r'handle'] = null;
     }
-      json[r'authKind'] = authKind;
-      json[r'status'] = status;
-    if (lastVerifiedAt != null) {
-      json[r'lastVerifiedAt'] = lastVerifiedAt;
+      json[r'authKind'] = this.authKind;
+      json[r'status'] = this.status;
+    if (this.lastVerifiedAt != null) {
+      json[r'lastVerifiedAt'] = this.lastVerifiedAt;
+    } else {
+      json[r'lastVerifiedAt'] = null;
     }
-      json[r'forecast'] = forecast;
-    if (lifetimeNote != null) {
-      json[r'lifetimeNote'] = lifetimeNote;
+      json[r'forecast'] = this.forecast;
+    if (this.lifetimeNote != null) {
+      json[r'lifetimeNote'] = this.lifetimeNote;
+    } else {
+      json[r'lifetimeNote'] = null;
     }
-      json[r'workflows'] = workflows;
-      json[r'rules'] = rules;
-      json[r'listingsAtRisk'] = listingsAtRisk;
+      json[r'workflows'] = this.workflows;
+      json[r'rules'] = this.rules;
+      json[r'listingsAtRisk'] = this.listingsAtRisk;
     return json;
   }
 
   /// Returns a new [ListConnectionHealthItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListConnectionHealthItem fromJson(dynamic value) {
+  static ListConnectionHealthItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListConnectionHealthItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListConnectionHealthItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'track'), 'Required key "ListConnectionHealthItem[track]" is missing from JSON.');
+        assert(json[r'track'] != null, 'Required key "ListConnectionHealthItem[track]" has a null value in JSON.');
+        assert(json.containsKey(r'platform'), 'Required key "ListConnectionHealthItem[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "ListConnectionHealthItem[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'authKind'), 'Required key "ListConnectionHealthItem[authKind]" is missing from JSON.');
+        assert(json[r'authKind'] != null, 'Required key "ListConnectionHealthItem[authKind]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListConnectionHealthItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListConnectionHealthItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'forecast'), 'Required key "ListConnectionHealthItem[forecast]" is missing from JSON.');
+        assert(json[r'forecast'] != null, 'Required key "ListConnectionHealthItem[forecast]" has a null value in JSON.');
+        assert(json.containsKey(r'workflows'), 'Required key "ListConnectionHealthItem[workflows]" is missing from JSON.');
+        assert(json[r'workflows'] != null, 'Required key "ListConnectionHealthItem[workflows]" has a null value in JSON.');
+        assert(json.containsKey(r'rules'), 'Required key "ListConnectionHealthItem[rules]" is missing from JSON.');
+        assert(json[r'rules'] != null, 'Required key "ListConnectionHealthItem[rules]" has a null value in JSON.');
+        assert(json.containsKey(r'listingsAtRisk'), 'Required key "ListConnectionHealthItem[listingsAtRisk]" is missing from JSON.');
+        assert(json[r'listingsAtRisk'] != null, 'Required key "ListConnectionHealthItem[listingsAtRisk]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListConnectionHealthItem(
-        id: mapValueOfType<String>(json, r'id'),
-        track: ListConnectionHealthItemTrackEnum.fromJson(json[r'track']),
-        platform: mapValueOfType<String>(json, r'platform'),
+        id: mapValueOfType<String>(json, r'id')!,
+        track: ListConnectionHealthItemTrackEnum.fromJson(json[r'track'])!,
+        platform: mapValueOfType<String>(json, r'platform')!,
         slot: json[r'slot'] == null
-          ? null
-          : num.parse(json[r'slot'].toString()),
+            ? null
+            : num.parse('${json[r'slot']}'),
         handle: mapValueOfType<String>(json, r'handle'),
-        authKind: ListConnectionHealthItemAuthKindEnum.fromJson(json[r'authKind']),
-        status: ListConnectionHealthItemStatusEnum.fromJson(json[r'status']),
+        authKind: ListConnectionHealthItemAuthKindEnum.fromJson(json[r'authKind'])!,
+        status: ListConnectionHealthItemStatusEnum.fromJson(json[r'status'])!,
         lastVerifiedAt: mapValueOfType<String>(json, r'lastVerifiedAt'),
-        forecast: ListConnectionHealthItemForecast.fromJson(json[r'forecast']),
+        forecast: ListConnectionHealthItemForecast.fromJson(json[r'forecast'])!,
         lifetimeNote: mapValueOfType<String>(json, r'lifetimeNote'),
         workflows: ListConnectionHealthItemWorkflows.listFromJson(json[r'workflows']),
         rules: ListIntegrationQuickbookTaxCodesItem.listFromJson(json[r'rules']),
-        listingsAtRisk: json[r'listingsAtRisk'] == null
-          ? null
-          : num.parse(json[r'listingsAtRisk'].toString()),
+        listingsAtRisk: num.parse('${json[r'listingsAtRisk']}'),
       );
     }
     return null;
   }
 
-  static List<ListConnectionHealthItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListConnectionHealthItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListConnectionHealthItem>[];
+  static List<ListConnectionHealthItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListConnectionHealthItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListConnectionHealthItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListConnectionHealthItem> mapFromJson(dynamic json) {
     final map = <String, ListConnectionHealthItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListConnectionHealthItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListConnectionHealthItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListConnectionHealthItem-objects as value to a dart map
-  static Map<String, List<ListConnectionHealthItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListConnectionHealthItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListConnectionHealthItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListConnectionHealthItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListConnectionHealthItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'track',
+    'platform',
+    'authKind',
+    'status',
+    'forecast',
+    'workflows',
+    'rules',
+    'listingsAtRisk',
+  };
 }
 
 
-class ListConnectionHealthItemTrackEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListConnectionHealthItemTrackEnum._(this.value);
+enum ListConnectionHealthItemTrackEnum {
+  cookie._(r'cookie'),
+  oauth._(r'oauth'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListConnectionHealthItemTrackEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cookie = ListConnectionHealthItemTrackEnum._(r'cookie');
-  static const oauth = ListConnectionHealthItemTrackEnum._(r'oauth');
+  /// Returns the instance of [ListConnectionHealthItemTrackEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListConnectionHealthItemTrackEnum? fromJson(dynamic value) => ListConnectionHealthItemTrackEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListConnectionHealthItemTrackEnum].
-  static const values = <ListConnectionHealthItemTrackEnum>[
-    cookie,
-    oauth,
-  ];
-
-  static ListConnectionHealthItemTrackEnum fromJson(dynamic value) =>
-    ListConnectionHealthItemTrackEnumTypeTransformer().decode(value);
-
-  static List<ListConnectionHealthItemTrackEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListConnectionHealthItemTrackEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListConnectionHealthItemTrackEnum>[];
+  /// Returns a [List] containing instances of [ListConnectionHealthItemTrackEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListConnectionHealthItemTrackEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListConnectionHealthItemTrackEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListConnectionHealthItemTrackEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListConnectionHealthItemTrackEnum] to String,
@@ -220,9 +280,10 @@ class ListConnectionHealthItemTrackEnumTypeTransformer {
 
   const ListConnectionHealthItemTrackEnumTypeTransformer._();
 
-  String encode(ListConnectionHealthItemTrackEnum data) => data.value;
+  String encode(ListConnectionHealthItemTrackEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListConnectionHealthItemTrackEnum.
+  /// Returns the instance of [ListConnectionHealthItemTrackEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -230,13 +291,16 @@ class ListConnectionHealthItemTrackEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListConnectionHealthItemTrackEnum decode(dynamic data, {bool allowNull}) {
+  ListConnectionHealthItemTrackEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListConnectionHealthItemTrackEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cookie': return ListConnectionHealthItemTrackEnum.cookie;
         case r'oauth': return ListConnectionHealthItemTrackEnum.oauth;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -244,40 +308,47 @@ class ListConnectionHealthItemTrackEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListConnectionHealthItemTrackEnumTypeTransformer] instance.
-  static ListConnectionHealthItemTrackEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListConnectionHealthItemTrackEnumTypeTransformer? _instance;
 }
 
 
 /// How the account is signed in: an OAuth / API key grant, or a browser session (cookies).
-class ListConnectionHealthItemAuthKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListConnectionHealthItemAuthKindEnum._(this.value);
+enum ListConnectionHealthItemAuthKindEnum {
+  oauth._(r'oauth'),
+  browserSession._(r'browser_session'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListConnectionHealthItemAuthKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const oauth = ListConnectionHealthItemAuthKindEnum._(r'oauth');
-  static const browserSession = ListConnectionHealthItemAuthKindEnum._(r'browser_session');
+  /// Returns the instance of [ListConnectionHealthItemAuthKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListConnectionHealthItemAuthKindEnum? fromJson(dynamic value) => ListConnectionHealthItemAuthKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListConnectionHealthItemAuthKindEnum].
-  static const values = <ListConnectionHealthItemAuthKindEnum>[
-    oauth,
-    browserSession,
-  ];
-
-  static ListConnectionHealthItemAuthKindEnum fromJson(dynamic value) =>
-    ListConnectionHealthItemAuthKindEnumTypeTransformer().decode(value);
-
-  static List<ListConnectionHealthItemAuthKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListConnectionHealthItemAuthKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListConnectionHealthItemAuthKindEnum>[];
+  /// Returns a [List] containing instances of [ListConnectionHealthItemAuthKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListConnectionHealthItemAuthKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListConnectionHealthItemAuthKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListConnectionHealthItemAuthKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListConnectionHealthItemAuthKindEnum] to String,
@@ -287,9 +358,10 @@ class ListConnectionHealthItemAuthKindEnumTypeTransformer {
 
   const ListConnectionHealthItemAuthKindEnumTypeTransformer._();
 
-  String encode(ListConnectionHealthItemAuthKindEnum data) => data.value;
+  String encode(ListConnectionHealthItemAuthKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListConnectionHealthItemAuthKindEnum.
+  /// Returns the instance of [ListConnectionHealthItemAuthKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -297,13 +369,16 @@ class ListConnectionHealthItemAuthKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListConnectionHealthItemAuthKindEnum decode(dynamic data, {bool allowNull}) {
+  ListConnectionHealthItemAuthKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListConnectionHealthItemAuthKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'oauth': return ListConnectionHealthItemAuthKindEnum.oauth;
         case r'browser_session': return ListConnectionHealthItemAuthKindEnum.browserSession;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -311,40 +386,47 @@ class ListConnectionHealthItemAuthKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListConnectionHealthItemAuthKindEnumTypeTransformer] instance.
-  static ListConnectionHealthItemAuthKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListConnectionHealthItemAuthKindEnumTypeTransformer? _instance;
 }
 
 
 
-class ListConnectionHealthItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListConnectionHealthItemStatusEnum._(this.value);
+enum ListConnectionHealthItemStatusEnum {
+  active._(r'active'),
+  dead._(r'dead'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListConnectionHealthItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = ListConnectionHealthItemStatusEnum._(r'active');
-  static const dead = ListConnectionHealthItemStatusEnum._(r'dead');
+  /// Returns the instance of [ListConnectionHealthItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListConnectionHealthItemStatusEnum? fromJson(dynamic value) => ListConnectionHealthItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListConnectionHealthItemStatusEnum].
-  static const values = <ListConnectionHealthItemStatusEnum>[
-    active,
-    dead,
-  ];
-
-  static ListConnectionHealthItemStatusEnum fromJson(dynamic value) =>
-    ListConnectionHealthItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListConnectionHealthItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListConnectionHealthItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListConnectionHealthItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListConnectionHealthItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListConnectionHealthItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListConnectionHealthItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListConnectionHealthItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListConnectionHealthItemStatusEnum] to String,
@@ -354,9 +436,10 @@ class ListConnectionHealthItemStatusEnumTypeTransformer {
 
   const ListConnectionHealthItemStatusEnumTypeTransformer._();
 
-  String encode(ListConnectionHealthItemStatusEnum data) => data.value;
+  String encode(ListConnectionHealthItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListConnectionHealthItemStatusEnum.
+  /// Returns the instance of [ListConnectionHealthItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -364,13 +447,16 @@ class ListConnectionHealthItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListConnectionHealthItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListConnectionHealthItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListConnectionHealthItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return ListConnectionHealthItemStatusEnum.active;
         case r'dead': return ListConnectionHealthItemStatusEnum.dead;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -378,8 +464,8 @@ class ListConnectionHealthItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListConnectionHealthItemStatusEnumTypeTransformer] instance.
-  static ListConnectionHealthItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListConnectionHealthItemStatusEnumTypeTransformer? _instance;
 }
 
 

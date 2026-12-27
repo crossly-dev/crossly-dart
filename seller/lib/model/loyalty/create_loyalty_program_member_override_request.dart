@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,33 +13,39 @@ part of openapi.api;
 class CreateLoyaltyProgramMemberOverrideRequest {
   /// Returns a new [CreateLoyaltyProgramMemberOverrideRequest] instance.
   CreateLoyaltyProgramMemberOverrideRequest({
-    this.tierId,
+    required this.tierId,
     this.reason,
   });
 
-  String tierId;
+  String? tierId;
 
-  String reason;
+  String? reason;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateLoyaltyProgramMemberOverrideRequest &&
-     other.tierId == tierId &&
-     other.reason == reason;
+    other.tierId == tierId &&
+    other.reason == reason;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (tierId == null ? 0 : tierId.hashCode) +
-    (reason == null ? 0 : reason.hashCode);
+    // ignore: unnecessary_parenthesis
+    (tierId == null ? 0 : tierId!.hashCode) +
+    (reason == null ? 0 : reason!.hashCode);
 
   @override
   String toString() => 'CreateLoyaltyProgramMemberOverrideRequest[tierId=$tierId, reason=$reason]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'tierId'] = tierId == null ? null : tierId;
-    if (reason != null) {
-      json[r'reason'] = reason;
+    if (this.tierId != null) {
+      json[r'tierId'] = this.tierId;
+    } else {
+      json[r'tierId'] = null;
+    }
+    if (this.reason != null) {
+      json[r'reason'] = this.reason;
+    } else {
+      json[r'reason'] = null;
     }
     return json;
   }
@@ -47,9 +53,18 @@ class CreateLoyaltyProgramMemberOverrideRequest {
   /// Returns a new [CreateLoyaltyProgramMemberOverrideRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateLoyaltyProgramMemberOverrideRequest fromJson(dynamic value) {
+  static CreateLoyaltyProgramMemberOverrideRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'tierId'), 'Required key "CreateLoyaltyProgramMemberOverrideRequest[tierId]" is missing from JSON.');
+        return true;
+      }());
+
       return CreateLoyaltyProgramMemberOverrideRequest(
         tierId: mapValueOfType<String>(json, r'tierId'),
         reason: mapValueOfType<String>(json, r'reason'),
@@ -58,36 +73,49 @@ class CreateLoyaltyProgramMemberOverrideRequest {
     return null;
   }
 
-  static List<CreateLoyaltyProgramMemberOverrideRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateLoyaltyProgramMemberOverrideRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateLoyaltyProgramMemberOverrideRequest>[];
+  static List<CreateLoyaltyProgramMemberOverrideRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateLoyaltyProgramMemberOverrideRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateLoyaltyProgramMemberOverrideRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateLoyaltyProgramMemberOverrideRequest> mapFromJson(dynamic json) {
     final map = <String, CreateLoyaltyProgramMemberOverrideRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateLoyaltyProgramMemberOverrideRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateLoyaltyProgramMemberOverrideRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateLoyaltyProgramMemberOverrideRequest-objects as value to a dart map
-  static Map<String, List<CreateLoyaltyProgramMemberOverrideRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateLoyaltyProgramMemberOverrideRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateLoyaltyProgramMemberOverrideRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateLoyaltyProgramMemberOverrideRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateLoyaltyProgramMemberOverrideRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'tierId',
+  };
 }
 

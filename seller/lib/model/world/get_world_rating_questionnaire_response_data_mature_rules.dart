@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,7 +14,7 @@ class GetWorldRatingQuestionnaireResponseDataMatureRules {
   /// Returns a new [GetWorldRatingQuestionnaireResponseDataMatureRules] instance.
   GetWorldRatingQuestionnaireResponseDataMatureRules({
     this.requires = const [],
-    @required this.humanReview,
+    required this.humanReview,
     this.regions = const [],
   });
 
@@ -26,75 +26,104 @@ class GetWorldRatingQuestionnaireResponseDataMatureRules {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldRatingQuestionnaireResponseDataMatureRules &&
-     other.requires == requires &&
-     other.humanReview == humanReview &&
-     other.regions == regions;
+    _deepEquality.equals(other.requires, requires) &&
+    other.humanReview == humanReview &&
+    _deepEquality.equals(other.regions, regions);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (requires == null ? 0 : requires.hashCode) +
-    (humanReview == null ? 0 : humanReview.hashCode) +
-    (regions == null ? 0 : regions.hashCode);
+    // ignore: unnecessary_parenthesis
+    (requires.hashCode) +
+    (humanReview.hashCode) +
+    (regions.hashCode);
 
   @override
   String toString() => 'GetWorldRatingQuestionnaireResponseDataMatureRules[requires=$requires, humanReview=$humanReview, regions=$regions]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'requires'] = requires;
-      json[r'humanReview'] = humanReview;
-      json[r'regions'] = regions;
+      json[r'requires'] = this.requires;
+      json[r'humanReview'] = this.humanReview;
+      json[r'regions'] = this.regions;
     return json;
   }
 
   /// Returns a new [GetWorldRatingQuestionnaireResponseDataMatureRules] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldRatingQuestionnaireResponseDataMatureRules fromJson(dynamic value) {
+  static GetWorldRatingQuestionnaireResponseDataMatureRules? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'requires'), 'Required key "GetWorldRatingQuestionnaireResponseDataMatureRules[requires]" is missing from JSON.');
+        assert(json[r'requires'] != null, 'Required key "GetWorldRatingQuestionnaireResponseDataMatureRules[requires]" has a null value in JSON.');
+        assert(json.containsKey(r'humanReview'), 'Required key "GetWorldRatingQuestionnaireResponseDataMatureRules[humanReview]" is missing from JSON.');
+        assert(json[r'humanReview'] != null, 'Required key "GetWorldRatingQuestionnaireResponseDataMatureRules[humanReview]" has a null value in JSON.');
+        assert(json.containsKey(r'regions'), 'Required key "GetWorldRatingQuestionnaireResponseDataMatureRules[regions]" is missing from JSON.');
+        assert(json[r'regions'] != null, 'Required key "GetWorldRatingQuestionnaireResponseDataMatureRules[regions]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldRatingQuestionnaireResponseDataMatureRules(
-        requires: json[r'requires'] is List
-          ? (json[r'requires'] as List).cast<String>()
-          : null,
-        humanReview: mapValueOfType<String>(json, r'humanReview'),
+        requires: json[r'requires'] is Iterable
+            ? (json[r'requires'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        humanReview: mapValueOfType<String>(json, r'humanReview')!,
         regions: GetWorldRatingQuestionnaireResponseDataMatureRulesRegions.listFromJson(json[r'regions']),
       );
     }
     return null;
   }
 
-  static List<GetWorldRatingQuestionnaireResponseDataMatureRules> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldRatingQuestionnaireResponseDataMatureRules.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldRatingQuestionnaireResponseDataMatureRules>[];
+  static List<GetWorldRatingQuestionnaireResponseDataMatureRules> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldRatingQuestionnaireResponseDataMatureRules>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldRatingQuestionnaireResponseDataMatureRules.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldRatingQuestionnaireResponseDataMatureRules> mapFromJson(dynamic json) {
     final map = <String, GetWorldRatingQuestionnaireResponseDataMatureRules>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldRatingQuestionnaireResponseDataMatureRules.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldRatingQuestionnaireResponseDataMatureRules.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldRatingQuestionnaireResponseDataMatureRules-objects as value to a dart map
-  static Map<String, List<GetWorldRatingQuestionnaireResponseDataMatureRules>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldRatingQuestionnaireResponseDataMatureRules>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldRatingQuestionnaireResponseDataMatureRules>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldRatingQuestionnaireResponseDataMatureRules.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldRatingQuestionnaireResponseDataMatureRules.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'requires',
+    'humanReview',
+    'regions',
+  };
 }
 

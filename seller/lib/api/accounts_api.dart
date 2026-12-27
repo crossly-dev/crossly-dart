@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class AccountsApi {
-  AccountsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  AccountsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateAccountRequest] createAccountRequest (required):
-  Future<Response> createAccountWithHttpInfo(CreateAccountRequest createAccountRequest,) async {
-    // Verify required params are set.
-    if (createAccountRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAccountRequest');
-    }
-
+  Future<Response> createAccountWithHttpInfo(CreateAccountRequest createAccountRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/accounts';
 
     // ignore: prefer_final_locals
-    Object postBody = createAccountRequest;
+    Object? postBody = createAccountRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateAccountRequest] createAccountRequest (required):
-  Future<CreateAccountResponse> createAccount(CreateAccountRequest createAccountRequest,) async {
-    final response = await createAccountWithHttpInfo(createAccountRequest,);
+  Future<CreateAccountResponse?> createAccount(CreateAccountRequest createAccountRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAccountWithHttpInfo(createAccountRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAccountResponse',) as CreateAccountResponse;
     
     }
-    return Future<CreateAccountResponse>.value();
+    return null;
   }
 
   /// Connect CardNexus with a personal API key (validated live before it is stored).
@@ -82,23 +76,17 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [UpdateWeb3MarketplaceKeyRequest] updateWeb3MarketplaceKeyRequest (required):
-  Future<Response> createConnectionCardnexusApiKeyWithHttpInfo(UpdateWeb3MarketplaceKeyRequest updateWeb3MarketplaceKeyRequest,) async {
-    // Verify required params are set.
-    if (updateWeb3MarketplaceKeyRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateWeb3MarketplaceKeyRequest');
-    }
-
+  Future<Response> createConnectionCardnexusApiKeyWithHttpInfo(UpdateWeb3MarketplaceKeyRequest updateWeb3MarketplaceKeyRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/cardnexus/api-key';
 
     // ignore: prefer_final_locals
-    Object postBody = updateWeb3MarketplaceKeyRequest;
+    Object? postBody = updateWeb3MarketplaceKeyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -109,8 +97,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -119,46 +107,41 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [UpdateWeb3MarketplaceKeyRequest] updateWeb3MarketplaceKeyRequest (required):
-  Future<CreateConnectionCardnexusApiKeyResponse> createConnectionCardnexusApiKey(UpdateWeb3MarketplaceKeyRequest updateWeb3MarketplaceKeyRequest,) async {
-    final response = await createConnectionCardnexusApiKeyWithHttpInfo(updateWeb3MarketplaceKeyRequest,);
+  Future<CreateConnectionCardnexusApiKeyResponse?> createConnectionCardnexusApiKey(UpdateWeb3MarketplaceKeyRequest updateWeb3MarketplaceKeyRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createConnectionCardnexusApiKeyWithHttpInfo(updateWeb3MarketplaceKeyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateConnectionCardnexusApiKeyResponse',) as CreateConnectionCardnexusApiKeyResponse;
     
     }
-    return Future<CreateConnectionCardnexusApiKeyResponse>.value();
+    return null;
   }
 
-  /// Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
+  /// Turn on eBay Business Policies for an eBay account: opts it in (eBay can take up to 24 h), then Crossly sets up shipping, return and payment policies and publishes the listings that were waiting. Already on: no change.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
-  /// * [String] id (required):
-  Future<Response> createConnectionEmailCheckWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  /// * [String] accountId (required):
+  ///   The eBay OAuth connection id (GET /v1/connections).
+  Future<Response> createConnectionEbayBusinessPolicyTurnOnWithHttpInfo(String accountId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
-    final path = r'/v1/connections/email/{id}/check'
-      .replaceAll('{id}', id);
+    final path = r'/v1/connections/{accountId}/ebay-business-policies/turn-on'
+      .replaceAll('{accountId}', accountId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -169,8 +152,63 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
+    );
+  }
+
+  /// Turn on eBay Business Policies for an eBay account: opts it in (eBay can take up to 24 h), then Crossly sets up shipping, return and payment policies and publishes the listings that were waiting. Already on: no change.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] accountId (required):
+  ///   The eBay OAuth connection id (GET /v1/connections).
+  Future<GetConnectionEbayBusinessPolicyResponse?> createConnectionEbayBusinessPolicyTurnOn(String accountId, { Future<void>? abortTrigger, }) async {
+    final response = await createConnectionEbayBusinessPolicyTurnOnWithHttpInfo(accountId, abortTrigger: abortTrigger,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetConnectionEbayBusinessPolicyResponse',) as GetConnectionEbayBusinessPolicyResponse;
+    
+    }
+    return null;
+  }
+
+  /// Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] id (required):
+  Future<Response> createConnectionEmailCheckWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/connections/email/{id}/check'
+      .replaceAll('{id}', id);
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -179,19 +217,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateConnectionEmailCheckResponse> createConnectionEmailCheck(String id,) async {
-    final response = await createConnectionEmailCheckWithHttpInfo(id,);
+  Future<CreateConnectionEmailCheckResponse?> createConnectionEmailCheck(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createConnectionEmailCheckWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateConnectionEmailCheckResponse',) as CreateConnectionEmailCheckResponse;
     
     }
-    return Future<CreateConnectionEmailCheckResponse>.value();
+    return null;
   }
 
   /// Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null = all).
@@ -201,23 +239,17 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateConnectionEmailImapRequest] createConnectionEmailImapRequest (required):
-  Future<Response> createConnectionEmailImapWithHttpInfo(CreateConnectionEmailImapRequest createConnectionEmailImapRequest,) async {
-    // Verify required params are set.
-    if (createConnectionEmailImapRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createConnectionEmailImapRequest');
-    }
-
+  Future<Response> createConnectionEmailImapWithHttpInfo(CreateConnectionEmailImapRequest createConnectionEmailImapRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/email/imap';
 
     // ignore: prefer_final_locals
-    Object postBody = createConnectionEmailImapRequest;
+    Object? postBody = createConnectionEmailImapRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -228,8 +260,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -238,19 +270,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateConnectionEmailImapRequest] createConnectionEmailImapRequest (required):
-  Future<CreateConnectionEmailImapResponse> createConnectionEmailImap(CreateConnectionEmailImapRequest createConnectionEmailImapRequest,) async {
-    final response = await createConnectionEmailImapWithHttpInfo(createConnectionEmailImapRequest,);
+  Future<CreateConnectionEmailImapResponse?> createConnectionEmailImap(CreateConnectionEmailImapRequest createConnectionEmailImapRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createConnectionEmailImapWithHttpInfo(createConnectionEmailImapRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateConnectionEmailImapResponse',) as CreateConnectionEmailImapResponse;
     
     }
-    return Future<CreateConnectionEmailImapResponse>.value();
+    return null;
   }
 
   /// Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
@@ -260,23 +292,17 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateConnectionEmailImapTestRequest] createConnectionEmailImapTestRequest (required):
-  Future<Response> createConnectionEmailImapTestWithHttpInfo(CreateConnectionEmailImapTestRequest createConnectionEmailImapTestRequest,) async {
-    // Verify required params are set.
-    if (createConnectionEmailImapTestRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createConnectionEmailImapTestRequest');
-    }
-
+  Future<Response> createConnectionEmailImapTestWithHttpInfo(CreateConnectionEmailImapTestRequest createConnectionEmailImapTestRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/email/imap/test';
 
     // ignore: prefer_final_locals
-    Object postBody = createConnectionEmailImapTestRequest;
+    Object? postBody = createConnectionEmailImapTestRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -287,8 +313,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -297,19 +323,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateConnectionEmailImapTestRequest] createConnectionEmailImapTestRequest (required):
-  Future<CreateConnectionEmailImapTestResponse> createConnectionEmailImapTest(CreateConnectionEmailImapTestRequest createConnectionEmailImapTestRequest,) async {
-    final response = await createConnectionEmailImapTestWithHttpInfo(createConnectionEmailImapTestRequest,);
+  Future<CreateConnectionEmailImapTestResponse?> createConnectionEmailImapTest(CreateConnectionEmailImapTestRequest createConnectionEmailImapTestRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createConnectionEmailImapTestWithHttpInfo(createConnectionEmailImapTestRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateConnectionEmailImapTestResponse',) as CreateConnectionEmailImapTestResponse;
     
     }
-    return Future<CreateConnectionEmailImapTestResponse>.value();
+    return null;
   }
 
   /// Connect Lightspeed X-Series with a personal token (Setup → Personal tokens, Plus plan) and the store prefix.
@@ -319,23 +345,17 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateConnectionLightspeedXTokenRequest] createConnectionLightspeedXTokenRequest (required):
-  Future<Response> createConnectionLightspeedXTokenWithHttpInfo(CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest,) async {
-    // Verify required params are set.
-    if (createConnectionLightspeedXTokenRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createConnectionLightspeedXTokenRequest');
-    }
-
+  Future<Response> createConnectionLightspeedXTokenWithHttpInfo(CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/lightspeed_x/token';
 
     // ignore: prefer_final_locals
-    Object postBody = createConnectionLightspeedXTokenRequest;
+    Object? postBody = createConnectionLightspeedXTokenRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -346,8 +366,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -356,19 +376,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateConnectionLightspeedXTokenRequest] createConnectionLightspeedXTokenRequest (required):
-  Future<CreateConnectionLightspeedXTokenResponse> createConnectionLightspeedXToken(CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest,) async {
-    final response = await createConnectionLightspeedXTokenWithHttpInfo(createConnectionLightspeedXTokenRequest,);
+  Future<CreateConnectionLightspeedXTokenResponse?> createConnectionLightspeedXToken(CreateConnectionLightspeedXTokenRequest createConnectionLightspeedXTokenRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createConnectionLightspeedXTokenWithHttpInfo(createConnectionLightspeedXTokenRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateConnectionLightspeedXTokenResponse',) as CreateConnectionLightspeedXTokenResponse;
     
     }
-    return Future<CreateConnectionLightspeedXTokenResponse>.value();
+    return null;
   }
 
   /// Run a settings panel's action (sync_business_policies: import the eBay account's business policies as Crossly policies).
@@ -384,18 +404,7 @@ class AccountsApi {
   ///   The settings panel; which ones an account has depends on its marketplace.
   ///
   /// * [String] actionId (required):
-  Future<Response> createConnectionSettingActionWithHttpInfo(String accountId, String panelId, String actionId,) async {
-    // Verify required params are set.
-    if (accountId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: accountId');
-    }
-    if (panelId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: panelId');
-    }
-    if (actionId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: actionId');
-    }
-
+  Future<Response> createConnectionSettingActionWithHttpInfo(String accountId, String panelId, String actionId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/{accountId}/settings/{panelId}/actions/{actionId}'
       .replaceAll('{accountId}', accountId)
@@ -403,13 +412,12 @@ class AccountsApi {
       .replaceAll('{actionId}', actionId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -420,8 +428,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -436,19 +444,19 @@ class AccountsApi {
   ///   The settings panel; which ones an account has depends on its marketplace.
   ///
   /// * [String] actionId (required):
-  Future<CreateConnectionSettingActionResponse> createConnectionSettingAction(String accountId, String panelId, String actionId,) async {
-    final response = await createConnectionSettingActionWithHttpInfo(accountId, panelId, actionId,);
+  Future<CreateConnectionSettingActionResponse?> createConnectionSettingAction(String accountId, String panelId, String actionId, { Future<void>? abortTrigger, }) async {
+    final response = await createConnectionSettingActionWithHttpInfo(accountId, panelId, actionId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateConnectionSettingActionResponse',) as CreateConnectionSettingActionResponse;
     
     }
-    return Future<CreateConnectionSettingActionResponse>.value();
+    return null;
   }
 
   /// Let this store (X-Storefront-Id) use one of your marketplace accounts.
@@ -458,20 +466,17 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateConnectionStoreAttachRequest] createConnectionStoreAttachRequest:
-  Future<Response> createConnectionStoreAttachWithHttpInfo({ CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createConnectionStoreAttachWithHttpInfo({ CreateConnectionStoreAttachRequest? createConnectionStoreAttachRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/stores/attach';
 
     // ignore: prefer_final_locals
-    Object postBody = createConnectionStoreAttachRequest;
+    Object? postBody = createConnectionStoreAttachRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -482,8 +487,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -492,19 +497,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateConnectionStoreAttachRequest] createConnectionStoreAttachRequest:
-  Future<CreateConnectionStoreAttachResponse> createConnectionStoreAttach({ CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest, }) async {
-    final response = await createConnectionStoreAttachWithHttpInfo( createConnectionStoreAttachRequest: createConnectionStoreAttachRequest, );
+  Future<CreateConnectionStoreAttachResponse?> createConnectionStoreAttach({ CreateConnectionStoreAttachRequest? createConnectionStoreAttachRequest, Future<void>? abortTrigger, }) async {
+    final response = await createConnectionStoreAttachWithHttpInfo(createConnectionStoreAttachRequest: createConnectionStoreAttachRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateConnectionStoreAttachResponse',) as CreateConnectionStoreAttachResponse;
     
     }
-    return Future<CreateConnectionStoreAttachResponse>.value();
+    return null;
   }
 
   /// Let several of your stores use a marketplace account at once.
@@ -514,20 +519,17 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateConnectionStoreCopyRequest] createConnectionStoreCopyRequest:
-  Future<Response> createConnectionStoreCopyWithHttpInfo({ CreateConnectionStoreCopyRequest createConnectionStoreCopyRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createConnectionStoreCopyWithHttpInfo({ CreateConnectionStoreCopyRequest? createConnectionStoreCopyRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/stores/copy';
 
     // ignore: prefer_final_locals
-    Object postBody = createConnectionStoreCopyRequest;
+    Object? postBody = createConnectionStoreCopyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -538,8 +540,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -548,19 +550,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateConnectionStoreCopyRequest] createConnectionStoreCopyRequest:
-  Future<CreateConnectionStoreCopyResponse> createConnectionStoreCopy({ CreateConnectionStoreCopyRequest createConnectionStoreCopyRequest, }) async {
-    final response = await createConnectionStoreCopyWithHttpInfo( createConnectionStoreCopyRequest: createConnectionStoreCopyRequest, );
+  Future<CreateConnectionStoreCopyResponse?> createConnectionStoreCopy({ CreateConnectionStoreCopyRequest? createConnectionStoreCopyRequest, Future<void>? abortTrigger, }) async {
+    final response = await createConnectionStoreCopyWithHttpInfo(createConnectionStoreCopyRequest: createConnectionStoreCopyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateConnectionStoreCopyResponse',) as CreateConnectionStoreCopyResponse;
     
     }
-    return Future<CreateConnectionStoreCopyResponse>.value();
+    return null;
   }
 
   /// Stop this store using a marketplace account. The account stays connected for your other stores.
@@ -570,20 +572,17 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateConnectionStoreAttachRequest] createConnectionStoreAttachRequest:
-  Future<Response> createConnectionStoreDetachWithHttpInfo({ CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createConnectionStoreDetachWithHttpInfo({ CreateConnectionStoreAttachRequest? createConnectionStoreAttachRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/stores/detach';
 
     // ignore: prefer_final_locals
-    Object postBody = createConnectionStoreAttachRequest;
+    Object? postBody = createConnectionStoreAttachRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -594,8 +593,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -604,19 +603,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [CreateConnectionStoreAttachRequest] createConnectionStoreAttachRequest:
-  Future<CreateConnectionStoreDetachResponse> createConnectionStoreDetach({ CreateConnectionStoreAttachRequest createConnectionStoreAttachRequest, }) async {
-    final response = await createConnectionStoreDetachWithHttpInfo( createConnectionStoreAttachRequest: createConnectionStoreAttachRequest, );
+  Future<CreateConnectionStoreDetachResponse?> createConnectionStoreDetach({ CreateConnectionStoreAttachRequest? createConnectionStoreAttachRequest, Future<void>? abortTrigger, }) async {
+    final response = await createConnectionStoreDetachWithHttpInfo(createConnectionStoreAttachRequest: createConnectionStoreAttachRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateConnectionStoreDetachResponse',) as CreateConnectionStoreDetachResponse;
     
     }
-    return Future<CreateConnectionStoreDetachResponse>.value();
+    return null;
   }
 
   /// Revive or initiate connection for a cookie platform.
@@ -628,24 +627,18 @@ class AccountsApi {
   /// * [String] platform (required):
   ///
   /// * [CreatePlatformAccountConnectRequest] createPlatformAccountConnectRequest:
-  Future<Response> createPlatformAccountConnectWithHttpInfo(String platform, { CreatePlatformAccountConnectRequest createPlatformAccountConnectRequest, }) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> createPlatformAccountConnectWithHttpInfo(String platform, { CreatePlatformAccountConnectRequest? createPlatformAccountConnectRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/platform-accounts/{platform}/connect'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody = createPlatformAccountConnectRequest;
+    Object? postBody = createPlatformAccountConnectRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -656,8 +649,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -668,19 +661,19 @@ class AccountsApi {
   /// * [String] platform (required):
   ///
   /// * [CreatePlatformAccountConnectRequest] createPlatformAccountConnectRequest:
-  Future<CreatePlatformAccountConnectResponse> createPlatformAccountConnect(String platform, { CreatePlatformAccountConnectRequest createPlatformAccountConnectRequest, }) async {
-    final response = await createPlatformAccountConnectWithHttpInfo(platform,  createPlatformAccountConnectRequest: createPlatformAccountConnectRequest, );
+  Future<CreatePlatformAccountConnectResponse?> createPlatformAccountConnect(String platform, { CreatePlatformAccountConnectRequest? createPlatformAccountConnectRequest, Future<void>? abortTrigger, }) async {
+    final response = await createPlatformAccountConnectWithHttpInfo(platform, createPlatformAccountConnectRequest: createPlatformAccountConnectRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePlatformAccountConnectResponse',) as CreatePlatformAccountConnectResponse;
     
     }
-    return Future<CreatePlatformAccountConnectResponse>.value();
+    return null;
   }
 
   /// Disconnect every account of a platform (archives the rows and deletes their stored sessions).
@@ -690,24 +683,18 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] platform (required):
-  Future<Response> createPlatformAccountDisconnectWithHttpInfo(String platform,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> createPlatformAccountDisconnectWithHttpInfo(String platform, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/platform-accounts/{platform}/disconnect'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -718,8 +705,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -728,19 +715,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] platform (required):
-  Future<CreatePlatformAccountDisconnectResponse> createPlatformAccountDisconnect(String platform,) async {
-    final response = await createPlatformAccountDisconnectWithHttpInfo(platform,);
+  Future<CreatePlatformAccountDisconnectResponse?> createPlatformAccountDisconnect(String platform, { Future<void>? abortTrigger, }) async {
+    final response = await createPlatformAccountDisconnectWithHttpInfo(platform, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePlatformAccountDisconnectResponse',) as CreatePlatformAccountDisconnectResponse;
     
     }
-    return Future<CreatePlatformAccountDisconnectResponse>.value();
+    return null;
   }
 
   /// Set how far back to backfill order history + active listings for a platform account (or every pending account of the platform), and run it now.
@@ -752,27 +739,18 @@ class AccountsApi {
   /// * [String] platform (required):
   ///
   /// * [CreatePlatformAccountHistoryImportRequest] createPlatformAccountHistoryImportRequest (required):
-  Future<Response> createPlatformAccountHistoryImportWithHttpInfo(String platform, CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (createPlatformAccountHistoryImportRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createPlatformAccountHistoryImportRequest');
-    }
-
+  Future<Response> createPlatformAccountHistoryImportWithHttpInfo(String platform, CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/platform-accounts/{platform}/history-import'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody = createPlatformAccountHistoryImportRequest;
+    Object? postBody = createPlatformAccountHistoryImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -783,8 +761,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -795,36 +773,35 @@ class AccountsApi {
   /// * [String] platform (required):
   ///
   /// * [CreatePlatformAccountHistoryImportRequest] createPlatformAccountHistoryImportRequest (required):
-  Future<CreatePlatformAccountHistoryImportResponse> createPlatformAccountHistoryImport(String platform, CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest,) async {
-    final response = await createPlatformAccountHistoryImportWithHttpInfo(platform, createPlatformAccountHistoryImportRequest,);
+  Future<CreatePlatformAccountHistoryImportResponse?> createPlatformAccountHistoryImport(String platform, CreatePlatformAccountHistoryImportRequest createPlatformAccountHistoryImportRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createPlatformAccountHistoryImportWithHttpInfo(platform, createPlatformAccountHistoryImportRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePlatformAccountHistoryImportResponse',) as CreatePlatformAccountHistoryImportResponse;
     
     }
-    return Future<CreatePlatformAccountHistoryImportResponse>.value();
+    return null;
   }
 
   /// Run on-demand healthchecks across cookie accounts.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createPlatformAccountRefreshStatusWithHttpInfo() async {
+  Future<Response> createPlatformAccountRefreshStatusWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/platform-accounts/refresh-status';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -835,25 +812,25 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Run on-demand healthchecks across cookie accounts.
-  Future<CreatePlatformAccountRefreshStatusResponse> createPlatformAccountRefreshStatus() async {
-    final response = await createPlatformAccountRefreshStatusWithHttpInfo();
+  Future<CreatePlatformAccountRefreshStatusResponse?> createPlatformAccountRefreshStatus({ Future<void>? abortTrigger, }) async {
+    final response = await createPlatformAccountRefreshStatusWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePlatformAccountRefreshStatusResponse',) as CreatePlatformAccountRefreshStatusResponse;
     
     }
-    return Future<CreatePlatformAccountRefreshStatusResponse>.value();
+    return null;
   }
 
   /// Disconnect a platform account.
@@ -863,24 +840,18 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteAccountWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteAccountWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/accounts/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -891,8 +862,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -901,19 +872,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteAccount(String id,) async {
-    final response = await deleteAccountWithHttpInfo(id,);
+  Future<OkResponse?> deleteAccount(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteAccountWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Disconnect a specific OAuth connection by id.
@@ -923,24 +894,18 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteConnectionByIdWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteConnectionByIdWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/by-id/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -951,8 +916,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -961,19 +926,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<SuccessResponse> deleteConnectionById(String id,) async {
-    final response = await deleteConnectionByIdWithHttpInfo(id,);
+  Future<SuccessResponse?> deleteConnectionById(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteConnectionByIdWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SuccessResponse',) as SuccessResponse;
     
     }
-    return Future<SuccessResponse>.value();
+    return null;
   }
 
   /// Disconnect an email connection.
@@ -983,24 +948,18 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteConnectionEmailWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteConnectionEmailWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/email/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1011,8 +970,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1021,19 +980,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteConnectionEmailResponse> deleteConnectionEmail(String id,) async {
-    final response = await deleteConnectionEmailWithHttpInfo(id,);
+  Future<DeleteConnectionEmailResponse?> deleteConnectionEmail(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteConnectionEmailWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteConnectionEmailResponse',) as DeleteConnectionEmailResponse;
     
     }
-    return Future<DeleteConnectionEmailResponse>.value();
+    return null;
   }
 
   /// Disconnect an email connection.
@@ -1043,24 +1002,18 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteConnectionEmailImapWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteConnectionEmailImapWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/email/imap/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1071,8 +1024,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1081,19 +1034,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteConnectionEmailResponse> deleteConnectionEmailImap(String id,) async {
-    final response = await deleteConnectionEmailImapWithHttpInfo(id,);
+  Future<DeleteConnectionEmailResponse?> deleteConnectionEmailImap(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteConnectionEmailImapWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteConnectionEmailResponse',) as DeleteConnectionEmailResponse;
     
     }
-    return Future<DeleteConnectionEmailResponse>.value();
+    return null;
   }
 
   /// Remove your own developer app for a marketplace; the connections it authorized are switched off.
@@ -1103,24 +1056,18 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] platform (required):
-  Future<Response> deleteConnectionOwnAppWithHttpInfo(String platform,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> deleteConnectionOwnAppWithHttpInfo(String platform, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/own-apps/{platform}'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1131,8 +1078,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1141,19 +1088,19 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] platform (required):
-  Future<DeleteConnectionOwnAppResponse> deleteConnectionOwnApp(String platform,) async {
-    final response = await deleteConnectionOwnAppWithHttpInfo(platform,);
+  Future<DeleteConnectionOwnAppResponse?> deleteConnectionOwnApp(String platform, { Future<void>? abortTrigger, }) async {
+    final response = await deleteConnectionOwnAppWithHttpInfo(platform, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteConnectionOwnAppResponse',) as DeleteConnectionOwnAppResponse;
     
     }
-    return Future<DeleteConnectionOwnAppResponse>.value();
+    return null;
   }
 
   /// Get one platform account's order-history import window (how far back its past sales and active listings import): days null = All time, 0 = None, N = the last N days; chosen=false = never chosen.
@@ -1163,24 +1110,18 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] accountId (required):
-  Future<Response> getChannelAccountHistoryImportWithHttpInfo(String accountId,) async {
-    // Verify required params are set.
-    if (accountId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: accountId');
-    }
-
+  Future<Response> getChannelAccountHistoryImportWithHttpInfo(String accountId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/channel-accounts/{accountId}/history-import'
       .replaceAll('{accountId}', accountId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1191,8 +1132,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1201,19 +1142,75 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] accountId (required):
-  Future<GetChannelAccountHistoryImportResponse> getChannelAccountHistoryImport(String accountId,) async {
-    final response = await getChannelAccountHistoryImportWithHttpInfo(accountId,);
+  Future<GetChannelAccountHistoryImportResponse?> getChannelAccountHistoryImport(String accountId, { Future<void>? abortTrigger, }) async {
+    final response = await getChannelAccountHistoryImportWithHttpInfo(accountId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetChannelAccountHistoryImportResponse',) as GetChannelAccountHistoryImportResponse;
     
     }
-    return Future<GetChannelAccountHistoryImportResponse>.value();
+    return null;
+  }
+
+  /// Whether an eBay account uses Business Policies (off, turning_on, on), and the publishes waiting for them.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [String] accountId (required):
+  ///   The eBay OAuth connection id (GET /v1/connections).
+  Future<Response> getConnectionEbayBusinessPolicyWithHttpInfo(String accountId, { Future<void>? abortTrigger, }) async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/connections/{accountId}/ebay-business-policies'
+      .replaceAll('{accountId}', accountId);
+
+    // ignore: prefer_final_locals
+    Object? postBody;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const contentTypes = <String>[];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'GET',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
+    );
+  }
+
+  /// Whether an eBay account uses Business Policies (off, turning_on, on), and the publishes waiting for them.
+  ///
+  /// Parameters:
+  ///
+  /// * [String] accountId (required):
+  ///   The eBay OAuth connection id (GET /v1/connections).
+  Future<GetConnectionEbayBusinessPolicyResponse?> getConnectionEbayBusinessPolicy(String accountId, { Future<void>? abortTrigger, }) async {
+    final response = await getConnectionEbayBusinessPolicyWithHttpInfo(accountId, abortTrigger: abortTrigger,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetConnectionEbayBusinessPolicyResponse',) as GetConnectionEbayBusinessPolicyResponse;
+    
+    }
+    return null;
   }
 
   /// One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
@@ -1223,24 +1220,18 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getConnectionEmailWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getConnectionEmailWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/email/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1251,8 +1242,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1261,36 +1252,35 @@ class AccountsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetConnectionEmailResponse> getConnectionEmail(String id,) async {
-    final response = await getConnectionEmailWithHttpInfo(id,);
+  Future<GetConnectionEmailResponse?> getConnectionEmail(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getConnectionEmailWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetConnectionEmailResponse',) as GetConnectionEmailResponse;
     
     }
-    return Future<GetConnectionEmailResponse>.value();
+    return null;
   }
 
   /// Check if the browser extension is online.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getConnectionExtensionOnlineWithHttpInfo() async {
+  Future<Response> getConnectionExtensionOnlineWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/extension-online';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1301,25 +1291,25 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Check if the browser extension is online.
-  Future<GetConnectionExtensionOnlineResponse> getConnectionExtensionOnline() async {
-    final response = await getConnectionExtensionOnlineWithHttpInfo();
+  Future<GetConnectionExtensionOnlineResponse?> getConnectionExtensionOnline({ Future<void>? abortTrigger, }) async {
+    final response = await getConnectionExtensionOnlineWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetConnectionExtensionOnlineResponse',) as GetConnectionExtensionOnlineResponse;
     
     }
-    return Future<GetConnectionExtensionOnlineResponse>.value();
+    return null;
   }
 
   /// List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
@@ -1333,28 +1323,19 @@ class AccountsApi {
   /// * [String] connectionId (required):
   ///
   /// * [String] source_ (required):
-  Future<Response> getConnectionPolicyManagementOptionWithHttpInfo(String connectionId, String source_,) async {
-    // Verify required params are set.
-    if (connectionId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: connectionId');
-    }
-    if (source_ == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: source_');
-    }
-
+  Future<Response> getConnectionPolicyManagementOptionWithHttpInfo(String connectionId, String source_, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/policy-management/{connectionId}/options/{source}'
       .replaceAll('{connectionId}', connectionId)
       .replaceAll('{source}', source_);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1365,8 +1346,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1379,19 +1360,19 @@ class AccountsApi {
   /// * [String] connectionId (required):
   ///
   /// * [String] source_ (required):
-  Future<GetConnectionPolicyManagementOptionResponse> getConnectionPolicyManagementOption(String connectionId, String source_,) async {
-    final response = await getConnectionPolicyManagementOptionWithHttpInfo(connectionId, source_,);
+  Future<GetConnectionPolicyManagementOptionResponse?> getConnectionPolicyManagementOption(String connectionId, String source_, { Future<void>? abortTrigger, }) async {
+    final response = await getConnectionPolicyManagementOptionWithHttpInfo(connectionId, source_, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetConnectionPolicyManagementOptionResponse',) as GetConnectionPolicyManagementOptionResponse;
     
     }
-    return Future<GetConnectionPolicyManagementOptionResponse>.value();
+    return null;
   }
 
   /// One of a marketplace account's settings panels: every field's saved value, else its default.
@@ -1405,28 +1386,19 @@ class AccountsApi {
   ///
   /// * [String] panelId (required):
   ///   The settings panel; which ones an account has depends on its marketplace.
-  Future<Response> getConnectionSettingWithHttpInfo(String accountId, String panelId,) async {
-    // Verify required params are set.
-    if (accountId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: accountId');
-    }
-    if (panelId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: panelId');
-    }
-
+  Future<Response> getConnectionSettingWithHttpInfo(String accountId, String panelId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/{accountId}/settings/{panelId}'
       .replaceAll('{accountId}', accountId)
       .replaceAll('{panelId}', panelId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1437,8 +1409,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1451,36 +1423,35 @@ class AccountsApi {
   ///
   /// * [String] panelId (required):
   ///   The settings panel; which ones an account has depends on its marketplace.
-  Future<GetConnectionSettingResponse> getConnectionSetting(String accountId, String panelId,) async {
-    final response = await getConnectionSettingWithHttpInfo(accountId, panelId,);
+  Future<GetConnectionSettingResponse?> getConnectionSetting(String accountId, String panelId, { Future<void>? abortTrigger, }) async {
+    final response = await getConnectionSettingWithHttpInfo(accountId, panelId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetConnectionSettingResponse',) as GetConnectionSettingResponse;
     
     }
-    return Future<GetConnectionSettingResponse>.value();
+    return null;
   }
 
   /// Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getConnectionStoreWithHttpInfo() async {
+  Future<Response> getConnectionStoreWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/stores';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1491,25 +1462,25 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your stores and which marketplace accounts each may use (its default per platform, and the store each account was connected from).
-  Future<GetConnectionStoreResponse> getConnectionStore() async {
-    final response = await getConnectionStoreWithHttpInfo();
+  Future<GetConnectionStoreResponse?> getConnectionStore({ Future<void>? abortTrigger, }) async {
+    final response = await getConnectionStoreWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetConnectionStoreResponse',) as GetConnectionStoreResponse;
     
     }
-    return Future<GetConnectionStoreResponse>.value();
+    return null;
   }
 
   /// Return the OAuth authorize URL for an API-track platform.
@@ -1527,34 +1498,28 @@ class AccountsApi {
   /// * [String] region:
   ///
   /// * [String] siteUrl:
-  Future<Response> getOauthInitWithHttpInfo(String platform, { String shop, String region, String siteUrl, }) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> getOauthInitWithHttpInfo(String platform, { String? shop, String? region, String? siteUrl, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/oauth/{platform}/init'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (shop != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'shop', shop));
+      queryParams.addAll(_queryParams('', 'shop', shop));
     }
     if (region != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'region', region));
+      queryParams.addAll(_queryParams('', 'region', region));
     }
     if (siteUrl != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'siteUrl', siteUrl));
+      queryParams.addAll(_queryParams('', 'siteUrl', siteUrl));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1565,8 +1530,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1583,36 +1548,35 @@ class AccountsApi {
   /// * [String] region:
   ///
   /// * [String] siteUrl:
-  Future<GetOauthInitResponse> getOauthInit(String platform, { String shop, String region, String siteUrl, }) async {
-    final response = await getOauthInitWithHttpInfo(platform,  shop: shop, region: region, siteUrl: siteUrl, );
+  Future<GetOauthInitResponse?> getOauthInit(String platform, { String? shop, String? region, String? siteUrl, Future<void>? abortTrigger, }) async {
+    final response = await getOauthInitWithHttpInfo(platform, shop: shop, region: region, siteUrl: siteUrl, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetOauthInitResponse',) as GetOauthInitResponse;
     
     }
-    return Future<GetOauthInitResponse>.value();
+    return null;
   }
 
   /// eBay free-tier + Etsy fees aggregate.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getPlatformLimitWithHttpInfo() async {
+  Future<Response> getPlatformLimitWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/platforms/limits';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1623,42 +1587,41 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// eBay free-tier + Etsy fees aggregate.
-  Future<GetPlatformLimitResponse> getPlatformLimit() async {
-    final response = await getPlatformLimitWithHttpInfo();
+  Future<GetPlatformLimitResponse?> getPlatformLimit({ Future<void>? abortTrigger, }) async {
+    final response = await getPlatformLimitWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPlatformLimitResponse',) as GetPlatformLimitResponse;
     
     }
-    return Future<GetPlatformLimitResponse>.value();
+    return null;
   }
 
   /// List your connected platform accounts.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listAccountsWithHttpInfo() async {
+  Future<Response> listAccountsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/accounts';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1669,42 +1632,41 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List your connected platform accounts.
-  Future<ListAccountsResponse> listAccounts() async {
-    final response = await listAccountsWithHttpInfo();
+  Future<ListAccountsResponse?> listAccounts({ Future<void>? abortTrigger, }) async {
+    final response = await listAccountsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListAccountsResponse',) as ListAccountsResponse;
     
     }
-    return Future<ListAccountsResponse>.value();
+    return null;
   }
 
   /// List email connections (mailboxes Crossly reads marketplace email from).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listConnectionEmailWithHttpInfo() async {
+  Future<Response> listConnectionEmailWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/email';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1715,25 +1677,25 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List email connections (mailboxes Crossly reads marketplace email from).
-  Future<ListConnectionEmailResponse> listConnectionEmail() async {
-    final response = await listConnectionEmailWithHttpInfo();
+  Future<ListConnectionEmailResponse?> listConnectionEmail({ Future<void>? abortTrigger, }) async {
+    final response = await listConnectionEmailWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListConnectionEmailResponse',) as ListConnectionEmailResponse;
     
     }
-    return Future<ListConnectionEmailResponse>.value();
+    return null;
   }
 
   /// An email connection's inbox: the marketplace emails Crossly picked up from it and what it did with each, newest first. Filter by platform, type, matched/unmatched and date; page with next_cursor.
@@ -1759,49 +1721,43 @@ class AccountsApi {
   /// * [String] cursor:
   ///
   /// * [int] limit:
-  Future<Response> listConnectionEmailEmailsWithHttpInfo(String id, { String q, String platform, String type, String match, DateTime from, DateTime to, String cursor, int limit, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listConnectionEmailEmailsWithHttpInfo(String id, { String? q, String? platform, String? type, String? match, DateTime? from, DateTime? to, String? cursor, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/email/{id}/emails'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (platform != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+      queryParams.addAll(_queryParams('', 'platform', platform));
     }
     if (type != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'type', type));
+      queryParams.addAll(_queryParams('', 'type', type));
     }
     if (match != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'match', match));
+      queryParams.addAll(_queryParams('', 'match', match));
     }
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
     if (cursor != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cursor', cursor));
+      queryParams.addAll(_queryParams('', 'cursor', cursor));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1812,8 +1768,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1838,36 +1794,35 @@ class AccountsApi {
   /// * [String] cursor:
   ///
   /// * [int] limit:
-  Future<ListConnectionEmailEmailsResponse> listConnectionEmailEmails(String id, { String q, String platform, String type, String match, DateTime from, DateTime to, String cursor, int limit, }) async {
-    final response = await listConnectionEmailEmailsWithHttpInfo(id,  q: q, platform: platform, type: type, match: match, from: from, to: to, cursor: cursor, limit: limit, );
+  Future<ListConnectionEmailEmailsResponse?> listConnectionEmailEmails(String id, { String? q, String? platform, String? type, String? match, DateTime? from, DateTime? to, String? cursor, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listConnectionEmailEmailsWithHttpInfo(id, q: q, platform: platform, type: type, match: match, from: from, to: to, cursor: cursor, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListConnectionEmailEmailsResponse',) as ListConnectionEmailEmailsResponse;
     
     }
-    return Future<ListConnectionEmailEmailsResponse>.value();
+    return null;
   }
 
   /// Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listConnectionHealthWithHttpInfo() async {
+  Future<Response> listConnectionHealthWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/health';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1878,42 +1833,41 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Each marketplace account with its expiry forecast and what depends on it (automations, detection rules, listings at risk).
-  Future<ListConnectionHealthResponse> listConnectionHealth() async {
-    final response = await listConnectionHealthWithHttpInfo();
+  Future<ListConnectionHealthResponse?> listConnectionHealth({ Future<void>? abortTrigger, }) async {
+    final response = await listConnectionHealthWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListConnectionHealthResponse',) as ListConnectionHealthResponse;
     
     }
-    return Future<ListConnectionHealthResponse>.value();
+    return null;
   }
 
   /// List the marketplaces you can connect with your own developer app, and what you've saved.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listConnectionOwnAppsWithHttpInfo() async {
+  Future<Response> listConnectionOwnAppsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/own-apps';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1924,25 +1878,25 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List the marketplaces you can connect with your own developer app, and what you've saved.
-  Future<ListConnectionOwnAppsResponse> listConnectionOwnApps() async {
-    final response = await listConnectionOwnAppsWithHttpInfo();
+  Future<ListConnectionOwnAppsResponse?> listConnectionOwnApps({ Future<void>? abortTrigger, }) async {
+    final response = await listConnectionOwnAppsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListConnectionOwnAppsResponse',) as ListConnectionOwnAppsResponse;
     
     }
-    return Future<ListConnectionOwnAppsResponse>.value();
+    return null;
   }
 
   /// List eBay and Etsy accounts with whether Crossly manages their policies.
@@ -1950,18 +1904,17 @@ class AccountsApi {
   /// One row per connected eBay or Etsy account: `eligible` (eBay only on EBAY_US), `managed` (Crossly keeps its policies / shipping profiles in step with your default presets) and sync `notes`.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listConnectionPolicyManagementWithHttpInfo() async {
+  Future<Response> listConnectionPolicyManagementWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/policy-management';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1972,44 +1925,43 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List eBay and Etsy accounts with whether Crossly manages their policies.
   ///
   /// One row per connected eBay or Etsy account: `eligible` (eBay only on EBAY_US), `managed` (Crossly keeps its policies / shipping profiles in step with your default presets) and sync `notes`.
-  Future<ListConnectionPolicyManagementResponse> listConnectionPolicyManagement() async {
-    final response = await listConnectionPolicyManagementWithHttpInfo();
+  Future<ListConnectionPolicyManagementResponse?> listConnectionPolicyManagement({ Future<void>? abortTrigger, }) async {
+    final response = await listConnectionPolicyManagementWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListConnectionPolicyManagementResponse',) as ListConnectionPolicyManagementResponse;
     
     }
-    return Future<ListConnectionPolicyManagementResponse>.value();
+    return null;
   }
 
   /// List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listConnectionsWithHttpInfo() async {
+  Future<Response> listConnectionsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2020,42 +1972,41 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List OAuth-connected API platforms, each flagged with whether this store (X-Storefront-Id) uses it.
-  Future<ListConnectionsResponse> listConnections() async {
-    final response = await listConnectionsWithHttpInfo();
+  Future<ListConnectionsResponse?> listConnections({ Future<void>? abortTrigger, }) async {
+    final response = await listConnectionsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListConnectionsResponse',) as ListConnectionsResponse;
     
     }
-    return Future<ListConnectionsResponse>.value();
+    return null;
   }
 
   /// List marketplaces with their availability (connect, own_app, coming_soon) and capability chips.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listPlatformsWithHttpInfo() async {
+  Future<Response> listPlatformsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/platforms';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2066,25 +2017,25 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List marketplaces with their availability (connect, own_app, coming_soon) and capability chips.
-  Future<ListPlatformsResponse> listPlatforms() async {
-    final response = await listPlatformsWithHttpInfo();
+  Future<ListPlatformsResponse?> listPlatforms({ Future<void>? abortTrigger, }) async {
+    final response = await listPlatformsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListPlatformsResponse',) as ListPlatformsResponse;
     
     }
-    return Future<ListPlatformsResponse>.value();
+    return null;
   }
 
   /// Set one platform account's order-history import window (how far back its past sales and active listings import). Runs the one-time backfill now when the account has not had it yet.
@@ -2096,27 +2047,18 @@ class AccountsApi {
   /// * [String] accountId (required):
   ///
   /// * [UpdateChannelAccountHistoryImportRequest] updateChannelAccountHistoryImportRequest (required):
-  Future<Response> updateChannelAccountHistoryImportWithHttpInfo(String accountId, UpdateChannelAccountHistoryImportRequest updateChannelAccountHistoryImportRequest,) async {
-    // Verify required params are set.
-    if (accountId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: accountId');
-    }
-    if (updateChannelAccountHistoryImportRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateChannelAccountHistoryImportRequest');
-    }
-
+  Future<Response> updateChannelAccountHistoryImportWithHttpInfo(String accountId, UpdateChannelAccountHistoryImportRequest updateChannelAccountHistoryImportRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/channel-accounts/{accountId}/history-import'
       .replaceAll('{accountId}', accountId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateChannelAccountHistoryImportRequest;
+    Object? postBody = updateChannelAccountHistoryImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2127,8 +2069,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2139,19 +2081,19 @@ class AccountsApi {
   /// * [String] accountId (required):
   ///
   /// * [UpdateChannelAccountHistoryImportRequest] updateChannelAccountHistoryImportRequest (required):
-  Future<UpdateChannelAccountHistoryImportResponse> updateChannelAccountHistoryImport(String accountId, UpdateChannelAccountHistoryImportRequest updateChannelAccountHistoryImportRequest,) async {
-    final response = await updateChannelAccountHistoryImportWithHttpInfo(accountId, updateChannelAccountHistoryImportRequest,);
+  Future<UpdateChannelAccountHistoryImportResponse?> updateChannelAccountHistoryImport(String accountId, UpdateChannelAccountHistoryImportRequest updateChannelAccountHistoryImportRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateChannelAccountHistoryImportWithHttpInfo(accountId, updateChannelAccountHistoryImportRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateChannelAccountHistoryImportResponse',) as UpdateChannelAccountHistoryImportResponse;
     
     }
-    return Future<UpdateChannelAccountHistoryImportResponse>.value();
+    return null;
   }
 
   /// Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
@@ -2163,27 +2105,18 @@ class AccountsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateConnectionEmailImapRequest] updateConnectionEmailImapRequest (required):
-  Future<Response> updateConnectionEmailWithHttpInfo(String id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateConnectionEmailImapRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateConnectionEmailImapRequest');
-    }
-
+  Future<Response> updateConnectionEmailWithHttpInfo(String id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/email/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateConnectionEmailImapRequest;
+    Object? postBody = updateConnectionEmailImapRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2194,8 +2127,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2206,19 +2139,19 @@ class AccountsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateConnectionEmailImapRequest] updateConnectionEmailImapRequest (required):
-  Future<UpdateConnectionEmailResponse> updateConnectionEmail(String id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest,) async {
-    final response = await updateConnectionEmailWithHttpInfo(id, updateConnectionEmailImapRequest,);
+  Future<UpdateConnectionEmailResponse?> updateConnectionEmail(String id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateConnectionEmailWithHttpInfo(id, updateConnectionEmailImapRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateConnectionEmailResponse',) as UpdateConnectionEmailResponse;
     
     }
-    return Future<UpdateConnectionEmailResponse>.value();
+    return null;
   }
 
   /// Change an email connection: label, watchedPlatforms (null = every marketplace), isActive (false pauses it), or an IMAP server / username / password (the sign-in is verified first).
@@ -2230,27 +2163,18 @@ class AccountsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateConnectionEmailImapRequest] updateConnectionEmailImapRequest (required):
-  Future<Response> updateConnectionEmailImapWithHttpInfo(String id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateConnectionEmailImapRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateConnectionEmailImapRequest');
-    }
-
+  Future<Response> updateConnectionEmailImapWithHttpInfo(String id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/email/imap/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateConnectionEmailImapRequest;
+    Object? postBody = updateConnectionEmailImapRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2261,8 +2185,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2273,19 +2197,19 @@ class AccountsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateConnectionEmailImapRequest] updateConnectionEmailImapRequest (required):
-  Future<UpdateConnectionEmailResponse> updateConnectionEmailImap(String id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest,) async {
-    final response = await updateConnectionEmailImapWithHttpInfo(id, updateConnectionEmailImapRequest,);
+  Future<UpdateConnectionEmailResponse?> updateConnectionEmailImap(String id, UpdateConnectionEmailImapRequest updateConnectionEmailImapRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateConnectionEmailImapWithHttpInfo(id, updateConnectionEmailImapRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateConnectionEmailResponse',) as UpdateConnectionEmailResponse;
     
     }
-    return Future<UpdateConnectionEmailResponse>.value();
+    return null;
   }
 
   /// Save your own developer app for a marketplace (client id, secret and any required parameters).
@@ -2297,27 +2221,18 @@ class AccountsApi {
   /// * [String] platform (required):
   ///
   /// * [UpdateConnectionOwnAppRequest] updateConnectionOwnAppRequest (required):
-  Future<Response> updateConnectionOwnAppWithHttpInfo(String platform, UpdateConnectionOwnAppRequest updateConnectionOwnAppRequest,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (updateConnectionOwnAppRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateConnectionOwnAppRequest');
-    }
-
+  Future<Response> updateConnectionOwnAppWithHttpInfo(String platform, UpdateConnectionOwnAppRequest updateConnectionOwnAppRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/own-apps/{platform}'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody = updateConnectionOwnAppRequest;
+    Object? postBody = updateConnectionOwnAppRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2328,8 +2243,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2340,19 +2255,19 @@ class AccountsApi {
   /// * [String] platform (required):
   ///
   /// * [UpdateConnectionOwnAppRequest] updateConnectionOwnAppRequest (required):
-  Future<UpdateConnectionOwnAppResponse> updateConnectionOwnApp(String platform, UpdateConnectionOwnAppRequest updateConnectionOwnAppRequest,) async {
-    final response = await updateConnectionOwnAppWithHttpInfo(platform, updateConnectionOwnAppRequest,);
+  Future<UpdateConnectionOwnAppResponse?> updateConnectionOwnApp(String platform, UpdateConnectionOwnAppRequest updateConnectionOwnAppRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateConnectionOwnAppWithHttpInfo(platform, updateConnectionOwnAppRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateConnectionOwnAppResponse',) as UpdateConnectionOwnAppResponse;
     
     }
-    return Future<UpdateConnectionOwnAppResponse>.value();
+    return null;
   }
 
   /// Turn Crossly policy management on or off for one eBay or Etsy account.
@@ -2366,27 +2281,18 @@ class AccountsApi {
   /// * [String] connectionId (required):
   ///
   /// * [UpdateConnectionPolicyManagementRequest] updateConnectionPolicyManagementRequest (required):
-  Future<Response> updateConnectionPolicyManagementWithHttpInfo(String connectionId, UpdateConnectionPolicyManagementRequest updateConnectionPolicyManagementRequest,) async {
-    // Verify required params are set.
-    if (connectionId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: connectionId');
-    }
-    if (updateConnectionPolicyManagementRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateConnectionPolicyManagementRequest');
-    }
-
+  Future<Response> updateConnectionPolicyManagementWithHttpInfo(String connectionId, UpdateConnectionPolicyManagementRequest updateConnectionPolicyManagementRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/policy-management/{connectionId}'
       .replaceAll('{connectionId}', connectionId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateConnectionPolicyManagementRequest;
+    Object? postBody = updateConnectionPolicyManagementRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2397,8 +2303,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2411,19 +2317,19 @@ class AccountsApi {
   /// * [String] connectionId (required):
   ///
   /// * [UpdateConnectionPolicyManagementRequest] updateConnectionPolicyManagementRequest (required):
-  Future<ListConnectionPolicyManagementItem> updateConnectionPolicyManagement(String connectionId, UpdateConnectionPolicyManagementRequest updateConnectionPolicyManagementRequest,) async {
-    final response = await updateConnectionPolicyManagementWithHttpInfo(connectionId, updateConnectionPolicyManagementRequest,);
+  Future<ListConnectionPolicyManagementItem?> updateConnectionPolicyManagement(String connectionId, UpdateConnectionPolicyManagementRequest updateConnectionPolicyManagementRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateConnectionPolicyManagementWithHttpInfo(connectionId, updateConnectionPolicyManagementRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListConnectionPolicyManagementItem',) as ListConnectionPolicyManagementItem;
     
     }
-    return Future<ListConnectionPolicyManagementItem>.value();
+    return null;
   }
 
   /// Change some fields of a marketplace account's settings panel (null puts a field back to its default).
@@ -2439,31 +2345,19 @@ class AccountsApi {
   ///   The settings panel; which ones an account has depends on its marketplace.
   ///
   /// * [Map<String, Object>] requestBody (required):
-  Future<Response> updateConnectionSettingWithHttpInfo(String accountId, String panelId, Map<String, Object> requestBody,) async {
-    // Verify required params are set.
-    if (accountId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: accountId');
-    }
-    if (panelId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: panelId');
-    }
-    if (requestBody == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: requestBody');
-    }
-
+  Future<Response> updateConnectionSettingWithHttpInfo(String accountId, String panelId, Map<String, Object> requestBody, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connections/{accountId}/settings/{panelId}'
       .replaceAll('{accountId}', accountId)
       .replaceAll('{panelId}', panelId);
 
     // ignore: prefer_final_locals
-    Object postBody = requestBody;
+    Object? postBody = requestBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2474,8 +2368,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2490,19 +2384,19 @@ class AccountsApi {
   ///   The settings panel; which ones an account has depends on its marketplace.
   ///
   /// * [Map<String, Object>] requestBody (required):
-  Future<GetConnectionSettingResponse> updateConnectionSetting(String accountId, String panelId, Map<String, Object> requestBody,) async {
-    final response = await updateConnectionSettingWithHttpInfo(accountId, panelId, requestBody,);
+  Future<GetConnectionSettingResponse?> updateConnectionSetting(String accountId, String panelId, Map<String, Object> requestBody, { Future<void>? abortTrigger, }) async {
+    final response = await updateConnectionSettingWithHttpInfo(accountId, panelId, requestBody, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetConnectionSettingResponse',) as GetConnectionSettingResponse;
     
     }
-    return Future<GetConnectionSettingResponse>.value();
+    return null;
   }
 
   /// Update per-platform connection preferences.
@@ -2516,31 +2410,22 @@ class AccountsApi {
   /// * [UpdatePlatformPreferenceRequest] updatePlatformPreferenceRequest (required):
   ///
   /// * [String] connectionId:
-  Future<Response> updatePlatformPreferenceWithHttpInfo(String platform, UpdatePlatformPreferenceRequest updatePlatformPreferenceRequest, { String connectionId, }) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (updatePlatformPreferenceRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updatePlatformPreferenceRequest');
-    }
-
+  Future<Response> updatePlatformPreferenceWithHttpInfo(String platform, UpdatePlatformPreferenceRequest updatePlatformPreferenceRequest, { String? connectionId, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/platforms/{platform}/preferences'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody = updatePlatformPreferenceRequest;
+    Object? postBody = updatePlatformPreferenceRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (connectionId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'connection_id', connectionId));
+      queryParams.addAll(_queryParams('', 'connection_id', connectionId));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2551,8 +2436,8 @@ class AccountsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2565,18 +2450,18 @@ class AccountsApi {
   /// * [UpdatePlatformPreferenceRequest] updatePlatformPreferenceRequest (required):
   ///
   /// * [String] connectionId:
-  Future<UpdatePlatformPreferenceResponse> updatePlatformPreference(String platform, UpdatePlatformPreferenceRequest updatePlatformPreferenceRequest, { String connectionId, }) async {
-    final response = await updatePlatformPreferenceWithHttpInfo(platform, updatePlatformPreferenceRequest,  connectionId: connectionId, );
+  Future<UpdatePlatformPreferenceResponse?> updatePlatformPreference(String platform, UpdatePlatformPreferenceRequest updatePlatformPreferenceRequest, { String? connectionId, Future<void>? abortTrigger, }) async {
+    final response = await updatePlatformPreferenceWithHttpInfo(platform, updatePlatformPreferenceRequest, connectionId: connectionId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdatePlatformPreferenceResponse',) as UpdatePlatformPreferenceResponse;
     
     }
-    return Future<UpdatePlatformPreferenceResponse>.value();
+    return null;
   }
 }

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class GetVaultMarketTaxShareResponse {
   /// Returns a new [GetVaultMarketTaxShareResponse] instance.
   GetVaultMarketTaxShareResponse({
-    @required this.totals,
+    required this.totals,
     this.sales = const [],
     this.open = const [],
-    @required this.note,
-    @required this.year,
-    @required this.product,
+    required this.note,
+    required this.year,
+    required this.product,
   });
 
   GetVaultMarketTaxResponseSharesTotals totals;
@@ -35,87 +35,123 @@ class GetVaultMarketTaxShareResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketTaxShareResponse &&
-     other.totals == totals &&
-     other.sales == sales &&
-     other.open == open &&
-     other.note == note &&
-     other.year == year &&
-     other.product == product;
+    other.totals == totals &&
+    _deepEquality.equals(other.sales, sales) &&
+    _deepEquality.equals(other.open, open) &&
+    other.note == note &&
+    other.year == year &&
+    other.product == product;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (totals == null ? 0 : totals.hashCode) +
-    (sales == null ? 0 : sales.hashCode) +
-    (open == null ? 0 : open.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (year == null ? 0 : year.hashCode) +
-    (product == null ? 0 : product.hashCode);
+    // ignore: unnecessary_parenthesis
+    (totals.hashCode) +
+    (sales.hashCode) +
+    (open.hashCode) +
+    (note.hashCode) +
+    (year.hashCode) +
+    (product.hashCode);
 
   @override
   String toString() => 'GetVaultMarketTaxShareResponse[totals=$totals, sales=$sales, open=$open, note=$note, year=$year, product=$product]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'totals'] = totals;
-      json[r'sales'] = sales;
-      json[r'open'] = open;
-      json[r'note'] = note;
-      json[r'year'] = year;
-      json[r'product'] = product;
+      json[r'totals'] = this.totals;
+      json[r'sales'] = this.sales;
+      json[r'open'] = this.open;
+      json[r'note'] = this.note;
+      json[r'year'] = this.year;
+      json[r'product'] = this.product;
     return json;
   }
 
   /// Returns a new [GetVaultMarketTaxShareResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketTaxShareResponse fromJson(dynamic value) {
+  static GetVaultMarketTaxShareResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'totals'), 'Required key "GetVaultMarketTaxShareResponse[totals]" is missing from JSON.');
+        assert(json[r'totals'] != null, 'Required key "GetVaultMarketTaxShareResponse[totals]" has a null value in JSON.');
+        assert(json.containsKey(r'sales'), 'Required key "GetVaultMarketTaxShareResponse[sales]" is missing from JSON.');
+        assert(json[r'sales'] != null, 'Required key "GetVaultMarketTaxShareResponse[sales]" has a null value in JSON.');
+        assert(json.containsKey(r'open'), 'Required key "GetVaultMarketTaxShareResponse[open]" is missing from JSON.');
+        assert(json[r'open'] != null, 'Required key "GetVaultMarketTaxShareResponse[open]" has a null value in JSON.');
+        assert(json.containsKey(r'note'), 'Required key "GetVaultMarketTaxShareResponse[note]" is missing from JSON.');
+        assert(json[r'note'] != null, 'Required key "GetVaultMarketTaxShareResponse[note]" has a null value in JSON.');
+        assert(json.containsKey(r'year'), 'Required key "GetVaultMarketTaxShareResponse[year]" is missing from JSON.');
+        assert(json[r'year'] != null, 'Required key "GetVaultMarketTaxShareResponse[year]" has a null value in JSON.');
+        assert(json.containsKey(r'product'), 'Required key "GetVaultMarketTaxShareResponse[product]" is missing from JSON.');
+        assert(json[r'product'] != null, 'Required key "GetVaultMarketTaxShareResponse[product]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketTaxShareResponse(
-        totals: GetVaultMarketTaxResponseSharesTotals.fromJson(json[r'totals']),
+        totals: GetVaultMarketTaxResponseSharesTotals.fromJson(json[r'totals'])!,
         sales: GetVaultMarketTaxResponseSharesSales.listFromJson(json[r'sales']),
         open: GetVaultMarketTaxResponseSharesOpen.listFromJson(json[r'open']),
-        note: mapValueOfType<String>(json, r'note'),
-        year: json[r'year'] == null
-          ? null
-          : num.parse(json[r'year'].toString()),
-        product: mapValueOfType<String>(json, r'product'),
+        note: mapValueOfType<String>(json, r'note')!,
+        year: num.parse('${json[r'year']}'),
+        product: mapValueOfType<String>(json, r'product')!,
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketTaxShareResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketTaxShareResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketTaxShareResponse>[];
+  static List<GetVaultMarketTaxShareResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketTaxShareResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketTaxShareResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketTaxShareResponse> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketTaxShareResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketTaxShareResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketTaxShareResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketTaxShareResponse-objects as value to a dart map
-  static Map<String, List<GetVaultMarketTaxShareResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketTaxShareResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketTaxShareResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketTaxShareResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketTaxShareResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'totals',
+    'sales',
+    'open',
+    'note',
+    'year',
+    'product',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,64 +11,56 @@
 part of openapi.api;
 
 
-class UpdateShowroom2ResponseDataSettingsSortByItem {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroom2ResponseDataSettingsSortByItem._(this.value);
+enum UpdateShowroom2ResponseDataSettingsSortByItem {
+  condition._(r'condition'),
+  age._(r'age'),
+  status._(r'status'),
+  valueOption._(r'value'),
+  brand._(r'brand'),
+  label._(r'label'),
+  title._(r'title'),
+  size._(r'size'),
+  set._(r'set'),
+  year._(r'year'),
+  grade._(r'grade'),
+  game._(r'game'),
+  team._(r'team'),
+  franchise._(r'franchise'),
+  era._(r'era'),
+  genre._(r'genre'),
+  colour._(r'colour'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroom2ResponseDataSettingsSortByItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const brand = UpdateShowroom2ResponseDataSettingsSortByItem._(r'brand');
-  static const label = UpdateShowroom2ResponseDataSettingsSortByItem._(r'label');
-  static const status = UpdateShowroom2ResponseDataSettingsSortByItem._(r'status');
-  static const age = UpdateShowroom2ResponseDataSettingsSortByItem._(r'age');
-  static const condition = UpdateShowroom2ResponseDataSettingsSortByItem._(r'condition');
-  static const size = UpdateShowroom2ResponseDataSettingsSortByItem._(r'size');
-  static const title = UpdateShowroom2ResponseDataSettingsSortByItem._(r'title');
-  static const valueOption = UpdateShowroom2ResponseDataSettingsSortByItem._(r'value');
-  static const set = UpdateShowroom2ResponseDataSettingsSortByItem._(r'set');
-  static const year = UpdateShowroom2ResponseDataSettingsSortByItem._(r'year');
-  static const team = UpdateShowroom2ResponseDataSettingsSortByItem._(r'team');
-  static const grade = UpdateShowroom2ResponseDataSettingsSortByItem._(r'grade');
-  static const game = UpdateShowroom2ResponseDataSettingsSortByItem._(r'game');
-  static const franchise = UpdateShowroom2ResponseDataSettingsSortByItem._(r'franchise');
-  static const era = UpdateShowroom2ResponseDataSettingsSortByItem._(r'era');
-  static const genre = UpdateShowroom2ResponseDataSettingsSortByItem._(r'genre');
-  static const colour = UpdateShowroom2ResponseDataSettingsSortByItem._(r'colour');
+  /// Returns the instance of [UpdateShowroom2ResponseDataSettingsSortByItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroom2ResponseDataSettingsSortByItem? fromJson(dynamic value) => UpdateShowroom2ResponseDataSettingsSortByItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroom2ResponseDataSettingsSortByItem].
-  static const values = <UpdateShowroom2ResponseDataSettingsSortByItem>[
-    brand,
-    label,
-    status,
-    age,
-    condition,
-    size,
-    title,
-    valueOption,
-    set,
-    year,
-    team,
-    grade,
-    game,
-    franchise,
-    era,
-    genre,
-    colour,
-  ];
-
-  static UpdateShowroom2ResponseDataSettingsSortByItem fromJson(dynamic value) =>
-    UpdateShowroom2ResponseDataSettingsSortByItemTypeTransformer().decode(value);
-
-  static List<UpdateShowroom2ResponseDataSettingsSortByItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroom2ResponseDataSettingsSortByItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroom2ResponseDataSettingsSortByItem>[];
+  /// Returns a [List] containing instances of [UpdateShowroom2ResponseDataSettingsSortByItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroom2ResponseDataSettingsSortByItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroom2ResponseDataSettingsSortByItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroom2ResponseDataSettingsSortByItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroom2ResponseDataSettingsSortByItem] to String,
@@ -78,9 +70,11 @@ class UpdateShowroom2ResponseDataSettingsSortByItemTypeTransformer {
 
   const UpdateShowroom2ResponseDataSettingsSortByItemTypeTransformer._();
 
-  String encode(UpdateShowroom2ResponseDataSettingsSortByItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(UpdateShowroom2ResponseDataSettingsSortByItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroom2ResponseDataSettingsSortByItem.
+  /// Returns the instance of [UpdateShowroom2ResponseDataSettingsSortByItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -88,28 +82,31 @@ class UpdateShowroom2ResponseDataSettingsSortByItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroom2ResponseDataSettingsSortByItem decode(dynamic data, {bool allowNull}) {
+  UpdateShowroom2ResponseDataSettingsSortByItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroom2ResponseDataSettingsSortByItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'condition': return UpdateShowroom2ResponseDataSettingsSortByItem.condition;
+        case r'age': return UpdateShowroom2ResponseDataSettingsSortByItem.age;
+        case r'status': return UpdateShowroom2ResponseDataSettingsSortByItem.status;
+        case r'value': return UpdateShowroom2ResponseDataSettingsSortByItem.valueOption;
         case r'brand': return UpdateShowroom2ResponseDataSettingsSortByItem.brand;
         case r'label': return UpdateShowroom2ResponseDataSettingsSortByItem.label;
-        case r'status': return UpdateShowroom2ResponseDataSettingsSortByItem.status;
-        case r'age': return UpdateShowroom2ResponseDataSettingsSortByItem.age;
-        case r'condition': return UpdateShowroom2ResponseDataSettingsSortByItem.condition;
-        case r'size': return UpdateShowroom2ResponseDataSettingsSortByItem.size;
         case r'title': return UpdateShowroom2ResponseDataSettingsSortByItem.title;
-        case r'value': return UpdateShowroom2ResponseDataSettingsSortByItem.valueOption;
+        case r'size': return UpdateShowroom2ResponseDataSettingsSortByItem.size;
         case r'set': return UpdateShowroom2ResponseDataSettingsSortByItem.set;
         case r'year': return UpdateShowroom2ResponseDataSettingsSortByItem.year;
-        case r'team': return UpdateShowroom2ResponseDataSettingsSortByItem.team;
         case r'grade': return UpdateShowroom2ResponseDataSettingsSortByItem.grade;
         case r'game': return UpdateShowroom2ResponseDataSettingsSortByItem.game;
+        case r'team': return UpdateShowroom2ResponseDataSettingsSortByItem.team;
         case r'franchise': return UpdateShowroom2ResponseDataSettingsSortByItem.franchise;
         case r'era': return UpdateShowroom2ResponseDataSettingsSortByItem.era;
         case r'genre': return UpdateShowroom2ResponseDataSettingsSortByItem.genre;
         case r'colour': return UpdateShowroom2ResponseDataSettingsSortByItem.colour;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -117,7 +114,7 @@ class UpdateShowroom2ResponseDataSettingsSortByItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroom2ResponseDataSettingsSortByItemTypeTransformer] instance.
-  static UpdateShowroom2ResponseDataSettingsSortByItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroom2ResponseDataSettingsSortByItemTypeTransformer? _instance;
 }
 

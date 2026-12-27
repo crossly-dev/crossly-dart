@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetWeb3PortfolioTaxResponse {
   /// Returns a new [GetWeb3PortfolioTaxResponse] instance.
   GetWeb3PortfolioTaxResponse({
-    @required this.year,
-    @required this.filename,
-    @required this.csv,
+    required this.year,
+    required this.filename,
+    required this.csv,
   });
 
   num year;
@@ -26,75 +26,102 @@ class GetWeb3PortfolioTaxResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWeb3PortfolioTaxResponse &&
-     other.year == year &&
-     other.filename == filename &&
-     other.csv == csv;
+    other.year == year &&
+    other.filename == filename &&
+    other.csv == csv;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (year == null ? 0 : year.hashCode) +
-    (filename == null ? 0 : filename.hashCode) +
-    (csv == null ? 0 : csv.hashCode);
+    // ignore: unnecessary_parenthesis
+    (year.hashCode) +
+    (filename.hashCode) +
+    (csv.hashCode);
 
   @override
   String toString() => 'GetWeb3PortfolioTaxResponse[year=$year, filename=$filename, csv=$csv]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'year'] = year;
-      json[r'filename'] = filename;
-      json[r'csv'] = csv;
+      json[r'year'] = this.year;
+      json[r'filename'] = this.filename;
+      json[r'csv'] = this.csv;
     return json;
   }
 
   /// Returns a new [GetWeb3PortfolioTaxResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWeb3PortfolioTaxResponse fromJson(dynamic value) {
+  static GetWeb3PortfolioTaxResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'year'), 'Required key "GetWeb3PortfolioTaxResponse[year]" is missing from JSON.');
+        assert(json[r'year'] != null, 'Required key "GetWeb3PortfolioTaxResponse[year]" has a null value in JSON.');
+        assert(json.containsKey(r'filename'), 'Required key "GetWeb3PortfolioTaxResponse[filename]" is missing from JSON.');
+        assert(json[r'filename'] != null, 'Required key "GetWeb3PortfolioTaxResponse[filename]" has a null value in JSON.');
+        assert(json.containsKey(r'csv'), 'Required key "GetWeb3PortfolioTaxResponse[csv]" is missing from JSON.');
+        assert(json[r'csv'] != null, 'Required key "GetWeb3PortfolioTaxResponse[csv]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWeb3PortfolioTaxResponse(
-        year: json[r'year'] == null
-          ? null
-          : num.parse(json[r'year'].toString()),
-        filename: mapValueOfType<String>(json, r'filename'),
-        csv: mapValueOfType<String>(json, r'csv'),
+        year: num.parse('${json[r'year']}'),
+        filename: mapValueOfType<String>(json, r'filename')!,
+        csv: mapValueOfType<String>(json, r'csv')!,
       );
     }
     return null;
   }
 
-  static List<GetWeb3PortfolioTaxResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3PortfolioTaxResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3PortfolioTaxResponse>[];
+  static List<GetWeb3PortfolioTaxResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3PortfolioTaxResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3PortfolioTaxResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWeb3PortfolioTaxResponse> mapFromJson(dynamic json) {
     final map = <String, GetWeb3PortfolioTaxResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWeb3PortfolioTaxResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWeb3PortfolioTaxResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWeb3PortfolioTaxResponse-objects as value to a dart map
-  static Map<String, List<GetWeb3PortfolioTaxResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWeb3PortfolioTaxResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWeb3PortfolioTaxResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWeb3PortfolioTaxResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWeb3PortfolioTaxResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'year',
+    'filename',
+    'csv',
+  };
 }
 

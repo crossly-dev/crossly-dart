@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class WorldStaffPostingResponseDataBreaks {
   /// Returns a new [WorldStaffPostingResponseDataBreaks] instance.
   WorldStaffPostingResponseDataBreaks({
-    @required this.everyMinutes,
-    @required this.minutes,
-    @required this.paid,
+    required this.everyMinutes,
+    required this.minutes,
+    required this.paid,
   });
 
   num everyMinutes;
@@ -26,77 +26,102 @@ class WorldStaffPostingResponseDataBreaks {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is WorldStaffPostingResponseDataBreaks &&
-     other.everyMinutes == everyMinutes &&
-     other.minutes == minutes &&
-     other.paid == paid;
+    other.everyMinutes == everyMinutes &&
+    other.minutes == minutes &&
+    other.paid == paid;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (everyMinutes == null ? 0 : everyMinutes.hashCode) +
-    (minutes == null ? 0 : minutes.hashCode) +
-    (paid == null ? 0 : paid.hashCode);
+    // ignore: unnecessary_parenthesis
+    (everyMinutes.hashCode) +
+    (minutes.hashCode) +
+    (paid.hashCode);
 
   @override
   String toString() => 'WorldStaffPostingResponseDataBreaks[everyMinutes=$everyMinutes, minutes=$minutes, paid=$paid]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'everyMinutes'] = everyMinutes;
-      json[r'minutes'] = minutes;
-      json[r'paid'] = paid;
+      json[r'everyMinutes'] = this.everyMinutes;
+      json[r'minutes'] = this.minutes;
+      json[r'paid'] = this.paid;
     return json;
   }
 
   /// Returns a new [WorldStaffPostingResponseDataBreaks] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static WorldStaffPostingResponseDataBreaks fromJson(dynamic value) {
+  static WorldStaffPostingResponseDataBreaks? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'everyMinutes'), 'Required key "WorldStaffPostingResponseDataBreaks[everyMinutes]" is missing from JSON.');
+        assert(json[r'everyMinutes'] != null, 'Required key "WorldStaffPostingResponseDataBreaks[everyMinutes]" has a null value in JSON.');
+        assert(json.containsKey(r'minutes'), 'Required key "WorldStaffPostingResponseDataBreaks[minutes]" is missing from JSON.');
+        assert(json[r'minutes'] != null, 'Required key "WorldStaffPostingResponseDataBreaks[minutes]" has a null value in JSON.');
+        assert(json.containsKey(r'paid'), 'Required key "WorldStaffPostingResponseDataBreaks[paid]" is missing from JSON.');
+        assert(json[r'paid'] != null, 'Required key "WorldStaffPostingResponseDataBreaks[paid]" has a null value in JSON.');
+        return true;
+      }());
+
       return WorldStaffPostingResponseDataBreaks(
-        everyMinutes: json[r'everyMinutes'] == null
-          ? null
-          : num.parse(json[r'everyMinutes'].toString()),
-        minutes: json[r'minutes'] == null
-          ? null
-          : num.parse(json[r'minutes'].toString()),
-        paid: mapValueOfType<bool>(json, r'paid'),
+        everyMinutes: num.parse('${json[r'everyMinutes']}'),
+        minutes: num.parse('${json[r'minutes']}'),
+        paid: mapValueOfType<bool>(json, r'paid')!,
       );
     }
     return null;
   }
 
-  static List<WorldStaffPostingResponseDataBreaks> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(WorldStaffPostingResponseDataBreaks.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <WorldStaffPostingResponseDataBreaks>[];
+  static List<WorldStaffPostingResponseDataBreaks> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <WorldStaffPostingResponseDataBreaks>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = WorldStaffPostingResponseDataBreaks.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, WorldStaffPostingResponseDataBreaks> mapFromJson(dynamic json) {
     final map = <String, WorldStaffPostingResponseDataBreaks>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = WorldStaffPostingResponseDataBreaks.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = WorldStaffPostingResponseDataBreaks.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of WorldStaffPostingResponseDataBreaks-objects as value to a dart map
-  static Map<String, List<WorldStaffPostingResponseDataBreaks>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<WorldStaffPostingResponseDataBreaks>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<WorldStaffPostingResponseDataBreaks>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = WorldStaffPostingResponseDataBreaks.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = WorldStaffPostingResponseDataBreaks.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'everyMinutes',
+    'minutes',
+    'paid',
+  };
 }
 

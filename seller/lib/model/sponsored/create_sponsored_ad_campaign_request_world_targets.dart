@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,131 +13,164 @@ part of openapi.api;
 class CreateSponsoredAdCampaignRequestWorldTargets {
   /// Returns a new [CreateSponsoredAdCampaignRequestWorldTargets] instance.
   CreateSponsoredAdCampaignRequestWorldTargets({
-    @required this.kind,
-    @required this.id,
+    required this.kind,
+    required this.id,
     this.bidCents,
-    this.status = const CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum._('active'),
+    this.status = CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum.active,
   });
 
   CreateSponsoredAdCampaignRequestWorldTargetsKindEnum kind;
 
   String id;
 
-  // minimum: 5
-  // maximum: 10000
-  int bidCents;
+  /// Minimum value: 5
+  /// Maximum value: 10000
+  int? bidCents;
 
   CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum status;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateSponsoredAdCampaignRequestWorldTargets &&
-     other.kind == kind &&
-     other.id == id &&
-     other.bidCents == bidCents &&
-     other.status == status;
+    other.kind == kind &&
+    other.id == id &&
+    other.bidCents == bidCents &&
+    other.status == status;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (bidCents == null ? 0 : bidCents.hashCode) +
-    (status == null ? 0 : status.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (id.hashCode) +
+    (bidCents == null ? 0 : bidCents!.hashCode) +
+    (status.hashCode);
 
   @override
   String toString() => 'CreateSponsoredAdCampaignRequestWorldTargets[kind=$kind, id=$id, bidCents=$bidCents, status=$status]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'id'] = id;
-    if (bidCents != null) {
-      json[r'bidCents'] = bidCents;
+      json[r'kind'] = this.kind;
+      json[r'id'] = this.id;
+    if (this.bidCents != null) {
+      json[r'bidCents'] = this.bidCents;
+    } else {
+      json[r'bidCents'] = null;
     }
-    if (status != null) {
-      json[r'status'] = status;
-    }
+      json[r'status'] = this.status;
     return json;
   }
 
   /// Returns a new [CreateSponsoredAdCampaignRequestWorldTargets] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateSponsoredAdCampaignRequestWorldTargets fromJson(dynamic value) {
+  static CreateSponsoredAdCampaignRequestWorldTargets? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "CreateSponsoredAdCampaignRequestWorldTargets[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreateSponsoredAdCampaignRequestWorldTargets[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "CreateSponsoredAdCampaignRequestWorldTargets[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateSponsoredAdCampaignRequestWorldTargets[id]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateSponsoredAdCampaignRequestWorldTargets(
-        kind: CreateSponsoredAdCampaignRequestWorldTargetsKindEnum.fromJson(json[r'kind']),
-        id: mapValueOfType<String>(json, r'id'),
+        kind: CreateSponsoredAdCampaignRequestWorldTargetsKindEnum.fromJson(json[r'kind'])!,
+        id: mapValueOfType<String>(json, r'id')!,
         bidCents: mapValueOfType<int>(json, r'bidCents'),
-        status: CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum.fromJson(json[r'status']),
+        status: CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum.fromJson(json[r'status']) ?? CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum.active,
       );
     }
     return null;
   }
 
-  static List<CreateSponsoredAdCampaignRequestWorldTargets> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSponsoredAdCampaignRequestWorldTargets.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSponsoredAdCampaignRequestWorldTargets>[];
+  static List<CreateSponsoredAdCampaignRequestWorldTargets> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSponsoredAdCampaignRequestWorldTargets>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSponsoredAdCampaignRequestWorldTargets.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateSponsoredAdCampaignRequestWorldTargets> mapFromJson(dynamic json) {
     final map = <String, CreateSponsoredAdCampaignRequestWorldTargets>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateSponsoredAdCampaignRequestWorldTargets.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateSponsoredAdCampaignRequestWorldTargets.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateSponsoredAdCampaignRequestWorldTargets-objects as value to a dart map
-  static Map<String, List<CreateSponsoredAdCampaignRequestWorldTargets>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateSponsoredAdCampaignRequestWorldTargets>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateSponsoredAdCampaignRequestWorldTargets>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateSponsoredAdCampaignRequestWorldTargets.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateSponsoredAdCampaignRequestWorldTargets.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'id',
+  };
 }
 
 
-class CreateSponsoredAdCampaignRequestWorldTargetsKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateSponsoredAdCampaignRequestWorldTargetsKindEnum._(this.value);
+enum CreateSponsoredAdCampaignRequestWorldTargetsKindEnum {
+  showroom._(r'showroom'),
+  convention._(r'convention'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateSponsoredAdCampaignRequestWorldTargetsKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const showroom = CreateSponsoredAdCampaignRequestWorldTargetsKindEnum._(r'showroom');
-  static const convention = CreateSponsoredAdCampaignRequestWorldTargetsKindEnum._(r'convention');
+  /// Returns the instance of [CreateSponsoredAdCampaignRequestWorldTargetsKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateSponsoredAdCampaignRequestWorldTargetsKindEnum? fromJson(dynamic value) => CreateSponsoredAdCampaignRequestWorldTargetsKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateSponsoredAdCampaignRequestWorldTargetsKindEnum].
-  static const values = <CreateSponsoredAdCampaignRequestWorldTargetsKindEnum>[
-    showroom,
-    convention,
-  ];
-
-  static CreateSponsoredAdCampaignRequestWorldTargetsKindEnum fromJson(dynamic value) =>
-    CreateSponsoredAdCampaignRequestWorldTargetsKindEnumTypeTransformer().decode(value);
-
-  static List<CreateSponsoredAdCampaignRequestWorldTargetsKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSponsoredAdCampaignRequestWorldTargetsKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSponsoredAdCampaignRequestWorldTargetsKindEnum>[];
+  /// Returns a [List] containing instances of [CreateSponsoredAdCampaignRequestWorldTargetsKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateSponsoredAdCampaignRequestWorldTargetsKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSponsoredAdCampaignRequestWorldTargetsKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSponsoredAdCampaignRequestWorldTargetsKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateSponsoredAdCampaignRequestWorldTargetsKindEnum] to String,
@@ -147,9 +180,10 @@ class CreateSponsoredAdCampaignRequestWorldTargetsKindEnumTypeTransformer {
 
   const CreateSponsoredAdCampaignRequestWorldTargetsKindEnumTypeTransformer._();
 
-  String encode(CreateSponsoredAdCampaignRequestWorldTargetsKindEnum data) => data.value;
+  String encode(CreateSponsoredAdCampaignRequestWorldTargetsKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateSponsoredAdCampaignRequestWorldTargetsKindEnum.
+  /// Returns the instance of [CreateSponsoredAdCampaignRequestWorldTargetsKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -157,13 +191,16 @@ class CreateSponsoredAdCampaignRequestWorldTargetsKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateSponsoredAdCampaignRequestWorldTargetsKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateSponsoredAdCampaignRequestWorldTargetsKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateSponsoredAdCampaignRequestWorldTargetsKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'showroom': return CreateSponsoredAdCampaignRequestWorldTargetsKindEnum.showroom;
         case r'convention': return CreateSponsoredAdCampaignRequestWorldTargetsKindEnum.convention;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -171,40 +208,47 @@ class CreateSponsoredAdCampaignRequestWorldTargetsKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateSponsoredAdCampaignRequestWorldTargetsKindEnumTypeTransformer] instance.
-  static CreateSponsoredAdCampaignRequestWorldTargetsKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateSponsoredAdCampaignRequestWorldTargetsKindEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum._(this.value);
+enum CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum {
+  active._(r'active'),
+  paused._(r'paused'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum._(r'active');
-  static const paused = CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum._(r'paused');
+  /// Returns the instance of [CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum? fromJson(dynamic value) => CreateSponsoredAdCampaignRequestWorldTargetsStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum].
-  static const values = <CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum>[
-    active,
-    paused,
-  ];
-
-  static CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum fromJson(dynamic value) =>
-    CreateSponsoredAdCampaignRequestWorldTargetsStatusEnumTypeTransformer().decode(value);
-
-  static List<CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum>[];
+  /// Returns a [List] containing instances of [CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum] to String,
@@ -214,9 +258,10 @@ class CreateSponsoredAdCampaignRequestWorldTargetsStatusEnumTypeTransformer {
 
   const CreateSponsoredAdCampaignRequestWorldTargetsStatusEnumTypeTransformer._();
 
-  String encode(CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum data) => data.value;
+  String encode(CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum.
+  /// Returns the instance of [CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -224,13 +269,16 @@ class CreateSponsoredAdCampaignRequestWorldTargetsStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum.active;
         case r'paused': return CreateSponsoredAdCampaignRequestWorldTargetsStatusEnum.paused;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -238,8 +286,8 @@ class CreateSponsoredAdCampaignRequestWorldTargetsStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateSponsoredAdCampaignRequestWorldTargetsStatusEnumTypeTransformer] instance.
-  static CreateSponsoredAdCampaignRequestWorldTargetsStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateSponsoredAdCampaignRequestWorldTargetsStatusEnumTypeTransformer? _instance;
 }
 
 

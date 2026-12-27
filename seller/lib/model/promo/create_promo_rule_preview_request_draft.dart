@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreatePromoRulePreviewRequestDraft {
   /// Returns a new [CreatePromoRulePreviewRequestDraft] instance.
   CreatePromoRulePreviewRequestDraft({
-    @required this.name,
-    @required this.kind,
-    @required this.reward,
+    required this.name,
+    required this.kind,
+    required this.reward,
     this.conditions,
     this.startsAt,
     this.endsAt,
@@ -30,70 +30,100 @@ class CreatePromoRulePreviewRequestDraft {
 
   CreatePromoRulePreviewRequestDraftReward reward;
 
-  CreatePromoRuleRequestConditions conditions;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreatePromoRuleRequestConditions? conditions;
 
-  String startsAt;
+  String? startsAt;
 
-  String endsAt;
+  String? endsAt;
 
   /// Combines with the store's other stackable rules and with discount codes.
-  bool stackable;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? stackable;
 
   /// Lower runs first among stackable rules, and wins a tie between non-stackable ones (0..100).
-  num priority;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? priority;
 
-  CreatePromoRulePreviewRequestDraftStatusEnum status;
+  CreatePromoRulePreviewRequestDraftStatusEnum? status;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreatePromoRulePreviewRequestDraft &&
-     other.name == name &&
-     other.kind == kind &&
-     other.reward == reward &&
-     other.conditions == conditions &&
-     other.startsAt == startsAt &&
-     other.endsAt == endsAt &&
-     other.stackable == stackable &&
-     other.priority == priority &&
-     other.status == status;
+    other.name == name &&
+    other.kind == kind &&
+    other.reward == reward &&
+    other.conditions == conditions &&
+    other.startsAt == startsAt &&
+    other.endsAt == endsAt &&
+    other.stackable == stackable &&
+    other.priority == priority &&
+    other.status == status;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (reward == null ? 0 : reward.hashCode) +
-    (conditions == null ? 0 : conditions.hashCode) +
-    (startsAt == null ? 0 : startsAt.hashCode) +
-    (endsAt == null ? 0 : endsAt.hashCode) +
-    (stackable == null ? 0 : stackable.hashCode) +
-    (priority == null ? 0 : priority.hashCode) +
-    (status == null ? 0 : status.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name.hashCode) +
+    (kind.hashCode) +
+    (reward.hashCode) +
+    (conditions == null ? 0 : conditions!.hashCode) +
+    (startsAt == null ? 0 : startsAt!.hashCode) +
+    (endsAt == null ? 0 : endsAt!.hashCode) +
+    (stackable == null ? 0 : stackable!.hashCode) +
+    (priority == null ? 0 : priority!.hashCode) +
+    (status == null ? 0 : status!.hashCode);
 
   @override
   String toString() => 'CreatePromoRulePreviewRequestDraft[name=$name, kind=$kind, reward=$reward, conditions=$conditions, startsAt=$startsAt, endsAt=$endsAt, stackable=$stackable, priority=$priority, status=$status]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'name'] = name;
-      json[r'kind'] = kind;
-      json[r'reward'] = reward;
-    if (conditions != null) {
-      json[r'conditions'] = conditions;
+      json[r'name'] = this.name;
+      json[r'kind'] = this.kind;
+      json[r'reward'] = this.reward;
+    if (this.conditions != null) {
+      json[r'conditions'] = this.conditions;
+    } else {
+      json[r'conditions'] = null;
     }
-    if (startsAt != null) {
-      json[r'startsAt'] = startsAt;
+    if (this.startsAt != null) {
+      json[r'startsAt'] = this.startsAt;
+    } else {
+      json[r'startsAt'] = null;
     }
-    if (endsAt != null) {
-      json[r'endsAt'] = endsAt;
+    if (this.endsAt != null) {
+      json[r'endsAt'] = this.endsAt;
+    } else {
+      json[r'endsAt'] = null;
     }
-    if (stackable != null) {
-      json[r'stackable'] = stackable;
+    if (this.stackable != null) {
+      json[r'stackable'] = this.stackable;
+    } else {
+      json[r'stackable'] = null;
     }
-    if (priority != null) {
-      json[r'priority'] = priority;
+    if (this.priority != null) {
+      json[r'priority'] = this.priority;
+    } else {
+      json[r'priority'] = null;
     }
-    if (status != null) {
-      json[r'status'] = status;
+    if (this.status != null) {
+      json[r'status'] = this.status;
+    } else {
+      json[r'status'] = null;
     }
     return json;
   }
@@ -101,94 +131,127 @@ class CreatePromoRulePreviewRequestDraft {
   /// Returns a new [CreatePromoRulePreviewRequestDraft] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreatePromoRulePreviewRequestDraft fromJson(dynamic value) {
+  static CreatePromoRulePreviewRequestDraft? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'name'), 'Required key "CreatePromoRulePreviewRequestDraft[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreatePromoRulePreviewRequestDraft[name]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "CreatePromoRulePreviewRequestDraft[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreatePromoRulePreviewRequestDraft[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'reward'), 'Required key "CreatePromoRulePreviewRequestDraft[reward]" is missing from JSON.');
+        assert(json[r'reward'] != null, 'Required key "CreatePromoRulePreviewRequestDraft[reward]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreatePromoRulePreviewRequestDraft(
-        name: mapValueOfType<String>(json, r'name'),
-        kind: CreatePromoRulePreviewRequestDraftKindEnum.fromJson(json[r'kind']),
-        reward: CreatePromoRulePreviewRequestDraftReward.fromJson(json[r'reward']),
+        name: mapValueOfType<String>(json, r'name')!,
+        kind: CreatePromoRulePreviewRequestDraftKindEnum.fromJson(json[r'kind'])!,
+        reward: CreatePromoRulePreviewRequestDraftReward.fromJson(json[r'reward'])!,
         conditions: CreatePromoRuleRequestConditions.fromJson(json[r'conditions']),
         startsAt: mapValueOfType<String>(json, r'startsAt'),
         endsAt: mapValueOfType<String>(json, r'endsAt'),
         stackable: mapValueOfType<bool>(json, r'stackable'),
         priority: json[r'priority'] == null
-          ? null
-          : num.parse(json[r'priority'].toString()),
+            ? null
+            : num.parse('${json[r'priority']}'),
         status: CreatePromoRulePreviewRequestDraftStatusEnum.fromJson(json[r'status']),
       );
     }
     return null;
   }
 
-  static List<CreatePromoRulePreviewRequestDraft> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePromoRulePreviewRequestDraft.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePromoRulePreviewRequestDraft>[];
+  static List<CreatePromoRulePreviewRequestDraft> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePromoRulePreviewRequestDraft>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePromoRulePreviewRequestDraft.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreatePromoRulePreviewRequestDraft> mapFromJson(dynamic json) {
     final map = <String, CreatePromoRulePreviewRequestDraft>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreatePromoRulePreviewRequestDraft.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreatePromoRulePreviewRequestDraft.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreatePromoRulePreviewRequestDraft-objects as value to a dart map
-  static Map<String, List<CreatePromoRulePreviewRequestDraft>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreatePromoRulePreviewRequestDraft>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreatePromoRulePreviewRequestDraft>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreatePromoRulePreviewRequestDraft.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreatePromoRulePreviewRequestDraft.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'name',
+    'kind',
+    'reward',
+  };
 }
 
 
-class CreatePromoRulePreviewRequestDraftKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreatePromoRulePreviewRequestDraftKindEnum._(this.value);
+enum CreatePromoRulePreviewRequestDraftKindEnum {
+  tieredBundle._(r'tiered_bundle'),
+  bogo._(r'bogo'),
+  freeGift._(r'free_gift'),
+  spendThreshold._(r'spend_threshold'),
+  freeShippingThreshold._(r'free_shipping_threshold'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreatePromoRulePreviewRequestDraftKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const tieredBundle = CreatePromoRulePreviewRequestDraftKindEnum._(r'tiered_bundle');
-  static const bogo = CreatePromoRulePreviewRequestDraftKindEnum._(r'bogo');
-  static const freeGift = CreatePromoRulePreviewRequestDraftKindEnum._(r'free_gift');
-  static const spendThreshold = CreatePromoRulePreviewRequestDraftKindEnum._(r'spend_threshold');
-  static const freeShippingThreshold = CreatePromoRulePreviewRequestDraftKindEnum._(r'free_shipping_threshold');
+  /// Returns the instance of [CreatePromoRulePreviewRequestDraftKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreatePromoRulePreviewRequestDraftKindEnum? fromJson(dynamic value) => CreatePromoRulePreviewRequestDraftKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreatePromoRulePreviewRequestDraftKindEnum].
-  static const values = <CreatePromoRulePreviewRequestDraftKindEnum>[
-    tieredBundle,
-    bogo,
-    freeGift,
-    spendThreshold,
-    freeShippingThreshold,
-  ];
-
-  static CreatePromoRulePreviewRequestDraftKindEnum fromJson(dynamic value) =>
-    CreatePromoRulePreviewRequestDraftKindEnumTypeTransformer().decode(value);
-
-  static List<CreatePromoRulePreviewRequestDraftKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePromoRulePreviewRequestDraftKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePromoRulePreviewRequestDraftKindEnum>[];
+  /// Returns a [List] containing instances of [CreatePromoRulePreviewRequestDraftKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreatePromoRulePreviewRequestDraftKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePromoRulePreviewRequestDraftKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePromoRulePreviewRequestDraftKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreatePromoRulePreviewRequestDraftKindEnum] to String,
@@ -198,9 +261,10 @@ class CreatePromoRulePreviewRequestDraftKindEnumTypeTransformer {
 
   const CreatePromoRulePreviewRequestDraftKindEnumTypeTransformer._();
 
-  String encode(CreatePromoRulePreviewRequestDraftKindEnum data) => data.value;
+  String encode(CreatePromoRulePreviewRequestDraftKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreatePromoRulePreviewRequestDraftKindEnum.
+  /// Returns the instance of [CreatePromoRulePreviewRequestDraftKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -208,16 +272,19 @@ class CreatePromoRulePreviewRequestDraftKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreatePromoRulePreviewRequestDraftKindEnum decode(dynamic data, {bool allowNull}) {
+  CreatePromoRulePreviewRequestDraftKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreatePromoRulePreviewRequestDraftKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'tiered_bundle': return CreatePromoRulePreviewRequestDraftKindEnum.tieredBundle;
         case r'bogo': return CreatePromoRulePreviewRequestDraftKindEnum.bogo;
         case r'free_gift': return CreatePromoRulePreviewRequestDraftKindEnum.freeGift;
         case r'spend_threshold': return CreatePromoRulePreviewRequestDraftKindEnum.spendThreshold;
         case r'free_shipping_threshold': return CreatePromoRulePreviewRequestDraftKindEnum.freeShippingThreshold;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -225,42 +292,48 @@ class CreatePromoRulePreviewRequestDraftKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreatePromoRulePreviewRequestDraftKindEnumTypeTransformer] instance.
-  static CreatePromoRulePreviewRequestDraftKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreatePromoRulePreviewRequestDraftKindEnumTypeTransformer? _instance;
 }
 
 
 
-class CreatePromoRulePreviewRequestDraftStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreatePromoRulePreviewRequestDraftStatusEnum._(this.value);
+enum CreatePromoRulePreviewRequestDraftStatusEnum {
+  active._(r'active'),
+  paused._(r'paused'),
+  archived._(r'archived'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreatePromoRulePreviewRequestDraftStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = CreatePromoRulePreviewRequestDraftStatusEnum._(r'active');
-  static const paused = CreatePromoRulePreviewRequestDraftStatusEnum._(r'paused');
-  static const archived = CreatePromoRulePreviewRequestDraftStatusEnum._(r'archived');
+  /// Returns the instance of [CreatePromoRulePreviewRequestDraftStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreatePromoRulePreviewRequestDraftStatusEnum? fromJson(dynamic value) => CreatePromoRulePreviewRequestDraftStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreatePromoRulePreviewRequestDraftStatusEnum].
-  static const values = <CreatePromoRulePreviewRequestDraftStatusEnum>[
-    active,
-    paused,
-    archived,
-  ];
-
-  static CreatePromoRulePreviewRequestDraftStatusEnum fromJson(dynamic value) =>
-    CreatePromoRulePreviewRequestDraftStatusEnumTypeTransformer().decode(value);
-
-  static List<CreatePromoRulePreviewRequestDraftStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePromoRulePreviewRequestDraftStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePromoRulePreviewRequestDraftStatusEnum>[];
+  /// Returns a [List] containing instances of [CreatePromoRulePreviewRequestDraftStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreatePromoRulePreviewRequestDraftStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePromoRulePreviewRequestDraftStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePromoRulePreviewRequestDraftStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreatePromoRulePreviewRequestDraftStatusEnum] to String,
@@ -270,9 +343,10 @@ class CreatePromoRulePreviewRequestDraftStatusEnumTypeTransformer {
 
   const CreatePromoRulePreviewRequestDraftStatusEnumTypeTransformer._();
 
-  String encode(CreatePromoRulePreviewRequestDraftStatusEnum data) => data.value;
+  String encode(CreatePromoRulePreviewRequestDraftStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreatePromoRulePreviewRequestDraftStatusEnum.
+  /// Returns the instance of [CreatePromoRulePreviewRequestDraftStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -280,14 +354,17 @@ class CreatePromoRulePreviewRequestDraftStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreatePromoRulePreviewRequestDraftStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreatePromoRulePreviewRequestDraftStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreatePromoRulePreviewRequestDraftStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return CreatePromoRulePreviewRequestDraftStatusEnum.active;
         case r'paused': return CreatePromoRulePreviewRequestDraftStatusEnum.paused;
         case r'archived': return CreatePromoRulePreviewRequestDraftStatusEnum.archived;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -295,8 +372,8 @@ class CreatePromoRulePreviewRequestDraftStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreatePromoRulePreviewRequestDraftStatusEnumTypeTransformer] instance.
-  static CreatePromoRulePreviewRequestDraftStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreatePromoRulePreviewRequestDraftStatusEnumTypeTransformer? _instance;
 }
 
 

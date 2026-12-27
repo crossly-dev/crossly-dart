@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,38 +11,43 @@
 part of openapi.api;
 
 
-class ListListingProposalsItemFieldsItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListListingProposalsItemFieldsItem._(this.value);
+enum ListListingProposalsItemFieldsItem {
+  tags._(r'tags'),
+  description._(r'description'),
+  title._(r'title'),
+  specifics._(r'specifics'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListListingProposalsItemFieldsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const description = ListListingProposalsItemFieldsItem._(r'description');
-  static const tags = ListListingProposalsItemFieldsItem._(r'tags');
-  static const title = ListListingProposalsItemFieldsItem._(r'title');
-  static const specifics = ListListingProposalsItemFieldsItem._(r'specifics');
+  /// Returns the instance of [ListListingProposalsItemFieldsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListListingProposalsItemFieldsItem? fromJson(dynamic value) => ListListingProposalsItemFieldsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListListingProposalsItemFieldsItem].
-  static const values = <ListListingProposalsItemFieldsItem>[
-    description,
-    tags,
-    title,
-    specifics,
-  ];
-
-  static ListListingProposalsItemFieldsItem fromJson(dynamic value) =>
-    ListListingProposalsItemFieldsItemTypeTransformer().decode(value);
-
-  static List<ListListingProposalsItemFieldsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListListingProposalsItemFieldsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListListingProposalsItemFieldsItem>[];
+  /// Returns a [List] containing instances of [ListListingProposalsItemFieldsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListListingProposalsItemFieldsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListListingProposalsItemFieldsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListListingProposalsItemFieldsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListListingProposalsItemFieldsItem] to String,
@@ -52,9 +57,11 @@ class ListListingProposalsItemFieldsItemTypeTransformer {
 
   const ListListingProposalsItemFieldsItemTypeTransformer._();
 
-  String encode(ListListingProposalsItemFieldsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListListingProposalsItemFieldsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListListingProposalsItemFieldsItem.
+  /// Returns the instance of [ListListingProposalsItemFieldsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -62,15 +69,18 @@ class ListListingProposalsItemFieldsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListListingProposalsItemFieldsItem decode(dynamic data, {bool allowNull}) {
+  ListListingProposalsItemFieldsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListListingProposalsItemFieldsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'description': return ListListingProposalsItemFieldsItem.description;
+      switch (data) {
         case r'tags': return ListListingProposalsItemFieldsItem.tags;
+        case r'description': return ListListingProposalsItemFieldsItem.description;
         case r'title': return ListListingProposalsItemFieldsItem.title;
         case r'specifics': return ListListingProposalsItemFieldsItem.specifics;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -78,7 +88,7 @@ class ListListingProposalsItemFieldsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListListingProposalsItemFieldsItemTypeTransformer] instance.
-  static ListListingProposalsItemFieldsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListListingProposalsItemFieldsItemTypeTransformer? _instance;
 }
 

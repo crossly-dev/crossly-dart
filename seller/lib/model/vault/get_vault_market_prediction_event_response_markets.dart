@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,17 +13,17 @@ part of openapi.api;
 class GetVaultMarketPredictionEventResponseMarkets {
   /// Returns a new [GetVaultMarketPredictionEventResponseMarkets] instance.
   GetVaultMarketPredictionEventResponseMarkets({
-    @required this.id,
-    @required this.ticker,
-    @required this.title,
-    @required this.shape,
+    required this.id,
+    required this.ticker,
+    required this.title,
+    required this.shape,
     this.strike,
     this.strikeLow,
     this.strikeHigh,
-    @required this.status,
-    @required this.yes,
-    @required this.no,
-    @required this.costCents,
+    required this.status,
+    required this.yes,
+    required this.no,
+    required this.costCents,
   });
 
   String id;
@@ -34,11 +34,11 @@ class GetVaultMarketPredictionEventResponseMarkets {
 
   GetVaultMarketPredictionEventResponseMarketsShapeEnum shape;
 
-  num strike;
+  num? strike;
 
-  num strikeLow;
+  num? strikeLow;
 
-  num strikeHigh;
+  num? strikeHigh;
 
   String status;
 
@@ -50,163 +50,210 @@ class GetVaultMarketPredictionEventResponseMarkets {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketPredictionEventResponseMarkets &&
-     other.id == id &&
-     other.ticker == ticker &&
-     other.title == title &&
-     other.shape == shape &&
-     other.strike == strike &&
-     other.strikeLow == strikeLow &&
-     other.strikeHigh == strikeHigh &&
-     other.status == status &&
-     other.yes == yes &&
-     other.no == no &&
-     other.costCents == costCents;
+    other.id == id &&
+    other.ticker == ticker &&
+    other.title == title &&
+    other.shape == shape &&
+    other.strike == strike &&
+    other.strikeLow == strikeLow &&
+    other.strikeHigh == strikeHigh &&
+    other.status == status &&
+    other.yes == yes &&
+    other.no == no &&
+    other.costCents == costCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (ticker == null ? 0 : ticker.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (shape == null ? 0 : shape.hashCode) +
-    (strike == null ? 0 : strike.hashCode) +
-    (strikeLow == null ? 0 : strikeLow.hashCode) +
-    (strikeHigh == null ? 0 : strikeHigh.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (yes == null ? 0 : yes.hashCode) +
-    (no == null ? 0 : no.hashCode) +
-    (costCents == null ? 0 : costCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (ticker.hashCode) +
+    (title.hashCode) +
+    (shape.hashCode) +
+    (strike == null ? 0 : strike!.hashCode) +
+    (strikeLow == null ? 0 : strikeLow!.hashCode) +
+    (strikeHigh == null ? 0 : strikeHigh!.hashCode) +
+    (status.hashCode) +
+    (yes.hashCode) +
+    (no.hashCode) +
+    (costCents.hashCode);
 
   @override
   String toString() => 'GetVaultMarketPredictionEventResponseMarkets[id=$id, ticker=$ticker, title=$title, shape=$shape, strike=$strike, strikeLow=$strikeLow, strikeHigh=$strikeHigh, status=$status, yes=$yes, no=$no, costCents=$costCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'ticker'] = ticker;
-      json[r'title'] = title;
-      json[r'shape'] = shape;
-    if (strike != null) {
-      json[r'strike'] = strike;
+      json[r'id'] = this.id;
+      json[r'ticker'] = this.ticker;
+      json[r'title'] = this.title;
+      json[r'shape'] = this.shape;
+    if (this.strike != null) {
+      json[r'strike'] = this.strike;
+    } else {
+      json[r'strike'] = null;
     }
-    if (strikeLow != null) {
-      json[r'strikeLow'] = strikeLow;
+    if (this.strikeLow != null) {
+      json[r'strikeLow'] = this.strikeLow;
+    } else {
+      json[r'strikeLow'] = null;
     }
-    if (strikeHigh != null) {
-      json[r'strikeHigh'] = strikeHigh;
+    if (this.strikeHigh != null) {
+      json[r'strikeHigh'] = this.strikeHigh;
+    } else {
+      json[r'strikeHigh'] = null;
     }
-      json[r'status'] = status;
-      json[r'yes'] = yes;
-      json[r'no'] = no;
-      json[r'costCents'] = costCents;
+      json[r'status'] = this.status;
+      json[r'yes'] = this.yes;
+      json[r'no'] = this.no;
+      json[r'costCents'] = this.costCents;
     return json;
   }
 
   /// Returns a new [GetVaultMarketPredictionEventResponseMarkets] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketPredictionEventResponseMarkets fromJson(dynamic value) {
+  static GetVaultMarketPredictionEventResponseMarkets? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetVaultMarketPredictionEventResponseMarkets[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetVaultMarketPredictionEventResponseMarkets[id]" has a null value in JSON.');
+        assert(json.containsKey(r'ticker'), 'Required key "GetVaultMarketPredictionEventResponseMarkets[ticker]" is missing from JSON.');
+        assert(json[r'ticker'] != null, 'Required key "GetVaultMarketPredictionEventResponseMarkets[ticker]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "GetVaultMarketPredictionEventResponseMarkets[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "GetVaultMarketPredictionEventResponseMarkets[title]" has a null value in JSON.');
+        assert(json.containsKey(r'shape'), 'Required key "GetVaultMarketPredictionEventResponseMarkets[shape]" is missing from JSON.');
+        assert(json[r'shape'] != null, 'Required key "GetVaultMarketPredictionEventResponseMarkets[shape]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetVaultMarketPredictionEventResponseMarkets[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetVaultMarketPredictionEventResponseMarkets[status]" has a null value in JSON.');
+        assert(json.containsKey(r'yes'), 'Required key "GetVaultMarketPredictionEventResponseMarkets[yes]" is missing from JSON.');
+        assert(json[r'yes'] != null, 'Required key "GetVaultMarketPredictionEventResponseMarkets[yes]" has a null value in JSON.');
+        assert(json.containsKey(r'no'), 'Required key "GetVaultMarketPredictionEventResponseMarkets[no]" is missing from JSON.');
+        assert(json[r'no'] != null, 'Required key "GetVaultMarketPredictionEventResponseMarkets[no]" has a null value in JSON.');
+        assert(json.containsKey(r'costCents'), 'Required key "GetVaultMarketPredictionEventResponseMarkets[costCents]" is missing from JSON.');
+        assert(json[r'costCents'] != null, 'Required key "GetVaultMarketPredictionEventResponseMarkets[costCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketPredictionEventResponseMarkets(
-        id: mapValueOfType<String>(json, r'id'),
-        ticker: mapValueOfType<String>(json, r'ticker'),
-        title: mapValueOfType<String>(json, r'title'),
-        shape: GetVaultMarketPredictionEventResponseMarketsShapeEnum.fromJson(json[r'shape']),
+        id: mapValueOfType<String>(json, r'id')!,
+        ticker: mapValueOfType<String>(json, r'ticker')!,
+        title: mapValueOfType<String>(json, r'title')!,
+        shape: GetVaultMarketPredictionEventResponseMarketsShapeEnum.fromJson(json[r'shape'])!,
         strike: json[r'strike'] == null
-          ? null
-          : num.parse(json[r'strike'].toString()),
+            ? null
+            : num.parse('${json[r'strike']}'),
         strikeLow: json[r'strikeLow'] == null
-          ? null
-          : num.parse(json[r'strikeLow'].toString()),
+            ? null
+            : num.parse('${json[r'strikeLow']}'),
         strikeHigh: json[r'strikeHigh'] == null
-          ? null
-          : num.parse(json[r'strikeHigh'].toString()),
-        status: mapValueOfType<String>(json, r'status'),
-        yes: json[r'yes'] == null
-          ? null
-          : num.parse(json[r'yes'].toString()),
-        no: json[r'no'] == null
-          ? null
-          : num.parse(json[r'no'].toString()),
-        costCents: json[r'costCents'] == null
-          ? null
-          : num.parse(json[r'costCents'].toString()),
+            ? null
+            : num.parse('${json[r'strikeHigh']}'),
+        status: mapValueOfType<String>(json, r'status')!,
+        yes: num.parse('${json[r'yes']}'),
+        no: num.parse('${json[r'no']}'),
+        costCents: num.parse('${json[r'costCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketPredictionEventResponseMarkets> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPredictionEventResponseMarkets.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPredictionEventResponseMarkets>[];
+  static List<GetVaultMarketPredictionEventResponseMarkets> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPredictionEventResponseMarkets>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPredictionEventResponseMarkets.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketPredictionEventResponseMarkets> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketPredictionEventResponseMarkets>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketPredictionEventResponseMarkets.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketPredictionEventResponseMarkets.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketPredictionEventResponseMarkets-objects as value to a dart map
-  static Map<String, List<GetVaultMarketPredictionEventResponseMarkets>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketPredictionEventResponseMarkets>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketPredictionEventResponseMarkets>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketPredictionEventResponseMarkets.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketPredictionEventResponseMarkets.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'ticker',
+    'title',
+    'shape',
+    'status',
+    'yes',
+    'no',
+    'costCents',
+  };
 }
 
 
-class GetVaultMarketPredictionEventResponseMarketsShapeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketPredictionEventResponseMarketsShapeEnum._(this.value);
+enum GetVaultMarketPredictionEventResponseMarketsShapeEnum {
+  range._(r'range'),
+  bucket._(r'bucket'),
+  closeAbove._(r'close_above'),
+  closeBelow._(r'close_below'),
+  touch._(r'touch'),
+  outperform._(r'outperform'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketPredictionEventResponseMarketsShapeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const range = GetVaultMarketPredictionEventResponseMarketsShapeEnum._(r'range');
-  static const bucket = GetVaultMarketPredictionEventResponseMarketsShapeEnum._(r'bucket');
-  static const closeAbove = GetVaultMarketPredictionEventResponseMarketsShapeEnum._(r'close_above');
-  static const closeBelow = GetVaultMarketPredictionEventResponseMarketsShapeEnum._(r'close_below');
-  static const touch = GetVaultMarketPredictionEventResponseMarketsShapeEnum._(r'touch');
-  static const outperform = GetVaultMarketPredictionEventResponseMarketsShapeEnum._(r'outperform');
+  /// Returns the instance of [GetVaultMarketPredictionEventResponseMarketsShapeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketPredictionEventResponseMarketsShapeEnum? fromJson(dynamic value) => GetVaultMarketPredictionEventResponseMarketsShapeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketPredictionEventResponseMarketsShapeEnum].
-  static const values = <GetVaultMarketPredictionEventResponseMarketsShapeEnum>[
-    range,
-    bucket,
-    closeAbove,
-    closeBelow,
-    touch,
-    outperform,
-  ];
-
-  static GetVaultMarketPredictionEventResponseMarketsShapeEnum fromJson(dynamic value) =>
-    GetVaultMarketPredictionEventResponseMarketsShapeEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketPredictionEventResponseMarketsShapeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPredictionEventResponseMarketsShapeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPredictionEventResponseMarketsShapeEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketPredictionEventResponseMarketsShapeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketPredictionEventResponseMarketsShapeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPredictionEventResponseMarketsShapeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPredictionEventResponseMarketsShapeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketPredictionEventResponseMarketsShapeEnum] to String,
@@ -216,9 +263,10 @@ class GetVaultMarketPredictionEventResponseMarketsShapeEnumTypeTransformer {
 
   const GetVaultMarketPredictionEventResponseMarketsShapeEnumTypeTransformer._();
 
-  String encode(GetVaultMarketPredictionEventResponseMarketsShapeEnum data) => data.value;
+  String encode(GetVaultMarketPredictionEventResponseMarketsShapeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketPredictionEventResponseMarketsShapeEnum.
+  /// Returns the instance of [GetVaultMarketPredictionEventResponseMarketsShapeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -226,9 +274,12 @@ class GetVaultMarketPredictionEventResponseMarketsShapeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketPredictionEventResponseMarketsShapeEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketPredictionEventResponseMarketsShapeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketPredictionEventResponseMarketsShapeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'range': return GetVaultMarketPredictionEventResponseMarketsShapeEnum.range;
         case r'bucket': return GetVaultMarketPredictionEventResponseMarketsShapeEnum.bucket;
         case r'close_above': return GetVaultMarketPredictionEventResponseMarketsShapeEnum.closeAbove;
@@ -236,7 +287,7 @@ class GetVaultMarketPredictionEventResponseMarketsShapeEnumTypeTransformer {
         case r'touch': return GetVaultMarketPredictionEventResponseMarketsShapeEnum.touch;
         case r'outperform': return GetVaultMarketPredictionEventResponseMarketsShapeEnum.outperform;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -244,8 +295,8 @@ class GetVaultMarketPredictionEventResponseMarketsShapeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketPredictionEventResponseMarketsShapeEnumTypeTransformer] instance.
-  static GetVaultMarketPredictionEventResponseMarketsShapeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketPredictionEventResponseMarketsShapeEnumTypeTransformer? _instance;
 }
 
 

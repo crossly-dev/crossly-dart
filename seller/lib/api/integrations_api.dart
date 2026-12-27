@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class IntegrationsApi {
-  IntegrationsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  IntegrationsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,20 +23,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreateCrmIntegrationRequest] createCrmIntegrationRequest:
-  Future<Response> createCrmIntegrationWithHttpInfo({ CreateCrmIntegrationRequest createCrmIntegrationRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createCrmIntegrationWithHttpInfo({ CreateCrmIntegrationRequest? createCrmIntegrationRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/crm/integrations';
 
     // ignore: prefer_final_locals
-    Object postBody = createCrmIntegrationRequest;
+    Object? postBody = createCrmIntegrationRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -47,8 +44,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -57,19 +54,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreateCrmIntegrationRequest] createCrmIntegrationRequest:
-  Future<CreateCrmIntegrationResponse> createCrmIntegration({ CreateCrmIntegrationRequest createCrmIntegrationRequest, }) async {
-    final response = await createCrmIntegrationWithHttpInfo( createCrmIntegrationRequest: createCrmIntegrationRequest, );
+  Future<CreateCrmIntegrationResponse?> createCrmIntegration({ CreateCrmIntegrationRequest? createCrmIntegrationRequest, Future<void>? abortTrigger, }) async {
+    final response = await createCrmIntegrationWithHttpInfo(createCrmIntegrationRequest: createCrmIntegrationRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCrmIntegrationResponse',) as CreateCrmIntegrationResponse;
     
     }
-    return Future<CreateCrmIntegrationResponse>.value();
+    return null;
   }
 
   /// Send a sample buyer to the CRM and report whether it arrived, in one sanitized line.
@@ -79,24 +76,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createCrmIntegrationTestWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createCrmIntegrationTestWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/crm/integrations/{id}/test'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -107,8 +98,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -117,19 +108,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateCrmIntegrationTestResponse> createCrmIntegrationTest(String id,) async {
-    final response = await createCrmIntegrationTestWithHttpInfo(id,);
+  Future<CreateCrmIntegrationTestResponse?> createCrmIntegrationTest(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createCrmIntegrationTestWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCrmIntegrationTestResponse',) as CreateCrmIntegrationTestResponse;
     
     }
-    return Future<CreateCrmIntegrationTestResponse>.value();
+    return null;
   }
 
   /// Import Figma frames or Canva pages as images on the Crossly CDN, for the site editor, share cards, ad creatives, Branding drops or lookbooks.
@@ -139,20 +130,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreateDesignToolImportRequest] createDesignToolImportRequest:
-  Future<Response> createDesignToolImportWithHttpInfo({ CreateDesignToolImportRequest createDesignToolImportRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createDesignToolImportWithHttpInfo({ CreateDesignToolImportRequest? createDesignToolImportRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/design-tools/import';
 
     // ignore: prefer_final_locals
-    Object postBody = createDesignToolImportRequest;
+    Object? postBody = createDesignToolImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -163,8 +151,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -173,19 +161,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreateDesignToolImportRequest] createDesignToolImportRequest:
-  Future<CreateDesignToolImportResponse> createDesignToolImport({ CreateDesignToolImportRequest createDesignToolImportRequest, }) async {
-    final response = await createDesignToolImportWithHttpInfo( createDesignToolImportRequest: createDesignToolImportRequest, );
+  Future<CreateDesignToolImportResponse?> createDesignToolImport({ CreateDesignToolImportRequest? createDesignToolImportRequest, Future<void>? abortTrigger, }) async {
+    final response = await createDesignToolImportWithHttpInfo(createDesignToolImportRequest: createDesignToolImportRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDesignToolImportResponse',) as CreateDesignToolImportResponse;
     
     }
-    return Future<CreateDesignToolImportResponse>.value();
+    return null;
   }
 
   /// Connect an email sender (16 providers). The key is encrypted; the event webhook URL is returned once.
@@ -195,20 +183,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreateEmailProviderRequest] createEmailProviderRequest:
-  Future<Response> createEmailProviderWithHttpInfo({ CreateEmailProviderRequest createEmailProviderRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createEmailProviderWithHttpInfo({ CreateEmailProviderRequest? createEmailProviderRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/email-providers';
 
     // ignore: prefer_final_locals
-    Object postBody = createEmailProviderRequest;
+    Object? postBody = createEmailProviderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -219,8 +204,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -229,19 +214,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreateEmailProviderRequest] createEmailProviderRequest:
-  Future<CreateEmailProviderResponse> createEmailProvider({ CreateEmailProviderRequest createEmailProviderRequest, }) async {
-    final response = await createEmailProviderWithHttpInfo( createEmailProviderRequest: createEmailProviderRequest, );
+  Future<CreateEmailProviderResponse?> createEmailProvider({ CreateEmailProviderRequest? createEmailProviderRequest, Future<void>? abortTrigger, }) async {
+    final response = await createEmailProviderWithHttpInfo(createEmailProviderRequest: createEmailProviderRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateEmailProviderResponse',) as CreateEmailProviderResponse;
     
     }
-    return Future<CreateEmailProviderResponse>.value();
+    return null;
   }
 
   /// Send a real test email through the sender; the result is one sanitized line.
@@ -253,24 +238,18 @@ class IntegrationsApi {
   /// * [String] id (required):
   ///
   /// * [CreateEmailProviderTestRequest] createEmailProviderTestRequest:
-  Future<Response> createEmailProviderTestWithHttpInfo(String id, { CreateEmailProviderTestRequest createEmailProviderTestRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createEmailProviderTestWithHttpInfo(String id, { CreateEmailProviderTestRequest? createEmailProviderTestRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/email-providers/{id}/test'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createEmailProviderTestRequest;
+    Object? postBody = createEmailProviderTestRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -281,8 +260,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -293,19 +272,19 @@ class IntegrationsApi {
   /// * [String] id (required):
   ///
   /// * [CreateEmailProviderTestRequest] createEmailProviderTestRequest:
-  Future<CreateEmailProviderTestResponse> createEmailProviderTest(String id, { CreateEmailProviderTestRequest createEmailProviderTestRequest, }) async {
-    final response = await createEmailProviderTestWithHttpInfo(id,  createEmailProviderTestRequest: createEmailProviderTestRequest, );
+  Future<CreateEmailProviderTestResponse?> createEmailProviderTest(String id, { CreateEmailProviderTestRequest? createEmailProviderTestRequest, Future<void>? abortTrigger, }) async {
+    final response = await createEmailProviderTestWithHttpInfo(id, createEmailProviderTestRequest: createEmailProviderTestRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateEmailProviderTestResponse',) as CreateEmailProviderTestResponse;
     
     }
-    return Future<CreateEmailProviderTestResponse>.value();
+    return null;
   }
 
   /// Make a new event webhook URL for the sender (the old one stops working). It is returned once.
@@ -315,24 +294,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createEmailProviderWebhookUrlWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createEmailProviderWebhookUrlWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/email-providers/{id}/webhook-url'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -343,8 +316,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -353,19 +326,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateEmailProviderWebhookUrlResponse> createEmailProviderWebhookUrl(String id,) async {
-    final response = await createEmailProviderWebhookUrlWithHttpInfo(id,);
+  Future<CreateEmailProviderWebhookUrlResponse?> createEmailProviderWebhookUrl(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createEmailProviderWebhookUrlWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateEmailProviderWebhookUrlResponse',) as CreateEmailProviderWebhookUrlResponse;
     
     }
-    return Future<CreateEmailProviderWebhookUrlResponse>.value();
+    return null;
   }
 
   /// Create a Linear issue from a listing, order, inventory item, workflow or marketplace connection, in the connection's team (or `teamId`). The body links back to the record in Crossly.
@@ -375,20 +348,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreateIntegrationLinearIssueRequest] createIntegrationLinearIssueRequest:
-  Future<Response> createIntegrationLinearIssueWithHttpInfo({ CreateIntegrationLinearIssueRequest createIntegrationLinearIssueRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createIntegrationLinearIssueWithHttpInfo({ CreateIntegrationLinearIssueRequest? createIntegrationLinearIssueRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/linear/issues';
 
     // ignore: prefer_final_locals
-    Object postBody = createIntegrationLinearIssueRequest;
+    Object? postBody = createIntegrationLinearIssueRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -399,8 +369,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -409,36 +379,35 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreateIntegrationLinearIssueRequest] createIntegrationLinearIssueRequest:
-  Future<CreateIntegrationLinearIssueResponse> createIntegrationLinearIssue({ CreateIntegrationLinearIssueRequest createIntegrationLinearIssueRequest, }) async {
-    final response = await createIntegrationLinearIssueWithHttpInfo( createIntegrationLinearIssueRequest: createIntegrationLinearIssueRequest, );
+  Future<CreateIntegrationLinearIssueResponse?> createIntegrationLinearIssue({ CreateIntegrationLinearIssueRequest? createIntegrationLinearIssueRequest, Future<void>? abortTrigger, }) async {
+    final response = await createIntegrationLinearIssueWithHttpInfo(createIntegrationLinearIssueRequest: createIntegrationLinearIssueRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateIntegrationLinearIssueResponse',) as CreateIntegrationLinearIssueResponse;
     
     }
-    return Future<CreateIntegrationLinearIssueResponse>.value();
+    return null;
   }
 
   /// The Notion consent URL to open in a browser. Share one page in Notion's picker; Crossly makes its databases there.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createIntegrationNotionConnectUrlWithHttpInfo() async {
+  Future<Response> createIntegrationNotionConnectUrlWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/notion/connect-url';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -449,42 +418,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The Notion consent URL to open in a browser. Share one page in Notion's picker; Crossly makes its databases there.
-  Future<IntegrationResponse> createIntegrationNotionConnectUrl() async {
-    final response = await createIntegrationNotionConnectUrlWithHttpInfo();
+  Future<IntegrationResponse?> createIntegrationNotionConnectUrl({ Future<void>? abortTrigger, }) async {
+    final response = await createIntegrationNotionConnectUrlWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IntegrationResponse',) as IntegrationResponse;
     
     }
-    return Future<IntegrationResponse>.value();
+    return null;
   }
 
   /// Sync now: queue a full sync (changed rows written, rows gone from Crossly moved to the Notion trash).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createIntegrationNotionSyncWithHttpInfo() async {
+  Future<Response> createIntegrationNotionSyncWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/notion/sync';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -495,42 +463,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Sync now: queue a full sync (changed rows written, rows gone from Crossly moved to the Notion trash).
-  Future<IntegrationResponse2> createIntegrationNotionSync() async {
-    final response = await createIntegrationNotionSyncWithHttpInfo();
+  Future<IntegrationResponse2?> createIntegrationNotionSync({ Future<void>? abortTrigger, }) async {
+    final response = await createIntegrationNotionSyncWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IntegrationResponse2',) as IntegrationResponse2;
     
     }
-    return Future<IntegrationResponse2>.value();
+    return null;
   }
 
   /// Create the default accounts and items the company is missing (Marketplace Sales, Marketplace Fees, …) and map them.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createIntegrationQuickbookAccountDefaultWithHttpInfo() async {
+  Future<Response> createIntegrationQuickbookAccountDefaultWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/quickbooks/accounts/defaults';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -541,42 +508,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Create the default accounts and items the company is missing (Marketplace Sales, Marketplace Fees, …) and map them.
-  Future<CreateIntegrationQuickbookStartResponse> createIntegrationQuickbookAccountDefault() async {
-    final response = await createIntegrationQuickbookAccountDefaultWithHttpInfo();
+  Future<CreateIntegrationQuickbookStartResponse?> createIntegrationQuickbookAccountDefault({ Future<void>? abortTrigger, }) async {
+    final response = await createIntegrationQuickbookAccountDefaultWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateIntegrationQuickbookStartResponse',) as CreateIntegrationQuickbookStartResponse;
     
     }
-    return Future<CreateIntegrationQuickbookStartResponse>.value();
+    return null;
   }
 
   /// Intuit's consent URL to open in a browser. Connecting lands on the QuickBooks settings page.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createIntegrationQuickbookConnectUrlWithHttpInfo() async {
+  Future<Response> createIntegrationQuickbookConnectUrlWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/quickbooks/connect-url';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -587,25 +553,25 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Intuit's consent URL to open in a browser. Connecting lands on the QuickBooks settings page.
-  Future<IntegrationResponse> createIntegrationQuickbookConnectUrl() async {
-    final response = await createIntegrationQuickbookConnectUrlWithHttpInfo();
+  Future<IntegrationResponse?> createIntegrationQuickbookConnectUrl({ Future<void>? abortTrigger, }) async {
+    final response = await createIntegrationQuickbookConnectUrlWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IntegrationResponse',) as IntegrationResponse;
     
     }
-    return Future<IntegrationResponse>.value();
+    return null;
   }
 
   /// Post a failed document, or one deleted or voided in QuickBooks, again (queued with the next sync).
@@ -615,24 +581,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createIntegrationQuickbookDocRepostWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createIntegrationQuickbookDocRepostWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/quickbooks/docs/{id}/repost'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -643,8 +603,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -653,36 +613,35 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateIntegrationQuickbookDocRepostResponse> createIntegrationQuickbookDocRepost(String id,) async {
-    final response = await createIntegrationQuickbookDocRepostWithHttpInfo(id,);
+  Future<CreateIntegrationQuickbookDocRepostResponse?> createIntegrationQuickbookDocRepost(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createIntegrationQuickbookDocRepostWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateIntegrationQuickbookDocRepostResponse',) as CreateIntegrationQuickbookDocRepostResponse;
     
     }
-    return Future<CreateIntegrationQuickbookDocRepostResponse>.value();
+    return null;
   }
 
   /// Start syncing with the current settings: posts every sale since the start date, then keeps posting daily.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createIntegrationQuickbookStartWithHttpInfo() async {
+  Future<Response> createIntegrationQuickbookStartWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/quickbooks/start';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -693,42 +652,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Start syncing with the current settings: posts every sale since the start date, then keeps posting daily.
-  Future<CreateIntegrationQuickbookStartResponse> createIntegrationQuickbookStart() async {
-    final response = await createIntegrationQuickbookStartWithHttpInfo();
+  Future<CreateIntegrationQuickbookStartResponse?> createIntegrationQuickbookStart({ Future<void>? abortTrigger, }) async {
+    final response = await createIntegrationQuickbookStartWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateIntegrationQuickbookStartResponse',) as CreateIntegrationQuickbookStartResponse;
     
     }
-    return Future<CreateIntegrationQuickbookStartResponse>.value();
+    return null;
   }
 
   /// Sync now: queue a sync (new sales and refunds assigned and posted, failed documents retried).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createIntegrationQuickbookSyncWithHttpInfo() async {
+  Future<Response> createIntegrationQuickbookSyncWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/quickbooks/sync';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -739,25 +697,25 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Sync now: queue a sync (new sales and refunds assigned and posted, failed documents retried).
-  Future<IntegrationResponse2> createIntegrationQuickbookSync() async {
-    final response = await createIntegrationQuickbookSyncWithHttpInfo();
+  Future<IntegrationResponse2?> createIntegrationQuickbookSync({ Future<void>? abortTrigger, }) async {
+    final response = await createIntegrationQuickbookSyncWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IntegrationResponse2',) as IntegrationResponse2;
     
     }
-    return Future<IntegrationResponse2>.value();
+    return null;
   }
 
   /// Post a test message to the chosen channel.
@@ -767,24 +725,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createIntegrationSlackTestWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createIntegrationSlackTestWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/slack/{id}/test'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -795,8 +747,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -805,36 +757,35 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateIntegrationSlackTestResponse> createIntegrationSlackTest(String id,) async {
-    final response = await createIntegrationSlackTestWithHttpInfo(id,);
+  Future<CreateIntegrationSlackTestResponse?> createIntegrationSlackTest(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createIntegrationSlackTestWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateIntegrationSlackTestResponse',) as CreateIntegrationSlackTestResponse;
     
     }
-    return Future<CreateIntegrationSlackTestResponse>.value();
+    return null;
   }
 
   /// The Supabase consent URL to open in a browser. After consent the seller lands on Settings › Integrations › Supabase to pick a project.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createIntegrationSupabaseConnectUrlWithHttpInfo() async {
+  Future<Response> createIntegrationSupabaseConnectUrlWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/supabase/connect-url';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -845,42 +796,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The Supabase consent URL to open in a browser. After consent the seller lands on Settings › Integrations › Supabase to pick a project.
-  Future<IntegrationResponse> createIntegrationSupabaseConnectUrl() async {
-    final response = await createIntegrationSupabaseConnectUrlWithHttpInfo();
+  Future<IntegrationResponse?> createIntegrationSupabaseConnectUrl({ Future<void>? abortTrigger, }) async {
+    final response = await createIntegrationSupabaseConnectUrlWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IntegrationResponse',) as IntegrationResponse;
     
     }
-    return Future<IntegrationResponse>.value();
+    return null;
   }
 
   /// Sync now: queue a full sync (every row upserted, rows gone from Crossly removed).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createIntegrationSupabaseSyncWithHttpInfo() async {
+  Future<Response> createIntegrationSupabaseSyncWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/supabase/sync';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -891,25 +841,25 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Sync now: queue a full sync (every row upserted, rows gone from Crossly removed).
-  Future<IntegrationResponse2> createIntegrationSupabaseSync() async {
-    final response = await createIntegrationSupabaseSyncWithHttpInfo();
+  Future<IntegrationResponse2?> createIntegrationSupabaseSync({ Future<void>? abortTrigger, }) async {
+    final response = await createIntegrationSupabaseSyncWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IntegrationResponse2',) as IntegrationResponse2;
     
     }
-    return Future<IntegrationResponse2>.value();
+    return null;
   }
 
   /// Deprecated alias: add a Slack/Discord/JSON webhook for automations. Use POST /api/v1/webhooks with kind.
@@ -919,23 +869,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreateNotificationIntegrationRequest] createNotificationIntegrationRequest (required):
-  Future<Response> createNotificationIntegrationWithHttpInfo(CreateNotificationIntegrationRequest createNotificationIntegrationRequest,) async {
-    // Verify required params are set.
-    if (createNotificationIntegrationRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createNotificationIntegrationRequest');
-    }
-
+  Future<Response> createNotificationIntegrationWithHttpInfo(CreateNotificationIntegrationRequest createNotificationIntegrationRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/notification-integrations';
 
     // ignore: prefer_final_locals
-    Object postBody = createNotificationIntegrationRequest;
+    Object? postBody = createNotificationIntegrationRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -946,8 +890,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -956,19 +900,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreateNotificationIntegrationRequest] createNotificationIntegrationRequest (required):
-  Future<CreateNotificationIntegrationResponse> createNotificationIntegration(CreateNotificationIntegrationRequest createNotificationIntegrationRequest,) async {
-    final response = await createNotificationIntegrationWithHttpInfo(createNotificationIntegrationRequest,);
+  Future<CreateNotificationIntegrationResponse?> createNotificationIntegration(CreateNotificationIntegrationRequest createNotificationIntegrationRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createNotificationIntegrationWithHttpInfo(createNotificationIntegrationRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateNotificationIntegrationResponse',) as CreateNotificationIntegrationResponse;
     
     }
-    return Future<CreateNotificationIntegrationResponse>.value();
+    return null;
   }
 
   /// Deprecated alias: send a test message to a destination. Use POST /api/v1/webhooks/{id}/test.
@@ -978,24 +922,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createNotificationIntegrationTestWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createNotificationIntegrationTestWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/notification-integrations/{id}/test'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1006,8 +944,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1016,19 +954,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateNotificationIntegrationTestResponse> createNotificationIntegrationTest(String id,) async {
-    final response = await createNotificationIntegrationTestWithHttpInfo(id,);
+  Future<CreateNotificationIntegrationTestResponse?> createNotificationIntegrationTest(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createNotificationIntegrationTestWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateNotificationIntegrationTestResponse',) as CreateNotificationIntegrationTestResponse;
     
     }
-    return Future<CreateNotificationIntegrationTestResponse>.value();
+    return null;
   }
 
   /// Decide a notification action from its signed token (an offer, a reprice, a label buy, a workflow approval). Single use; the token must be your own. Errors: expired (410), already decided (409).
@@ -1038,23 +976,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [TokenObject] tokenObject (required):
-  Future<Response> createNotifyActionWithHttpInfo(TokenObject tokenObject,) async {
-    // Verify required params are set.
-    if (tokenObject == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: tokenObject');
-    }
-
+  Future<Response> createNotifyActionWithHttpInfo(TokenObject tokenObject, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/notify/actions';
 
     // ignore: prefer_final_locals
-    Object postBody = tokenObject;
+    Object? postBody = tokenObject;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1065,8 +997,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1075,19 +1007,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [TokenObject] tokenObject (required):
-  Future<CreateNotifyActionResponse> createNotifyAction(TokenObject tokenObject,) async {
-    final response = await createNotifyActionWithHttpInfo(tokenObject,);
+  Future<CreateNotifyActionResponse?> createNotifyAction(TokenObject tokenObject, { Future<void>? abortTrigger, }) async {
+    final response = await createNotifyActionWithHttpInfo(tokenObject, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateNotifyActionResponse',) as CreateNotifyActionResponse;
     
     }
-    return Future<CreateNotifyActionResponse>.value();
+    return null;
   }
 
   /// Save a Lob or PostGrid key (tested against the provider first), with the return address and your per-piece prices.
@@ -1097,20 +1029,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreatePrintMailCredentialRequest] createPrintMailCredentialRequest:
-  Future<Response> createPrintMailCredentialWithHttpInfo({ CreatePrintMailCredentialRequest createPrintMailCredentialRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createPrintMailCredentialWithHttpInfo({ CreatePrintMailCredentialRequest? createPrintMailCredentialRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/print-mail/credentials';
 
     // ignore: prefer_final_locals
-    Object postBody = createPrintMailCredentialRequest;
+    Object? postBody = createPrintMailCredentialRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1121,8 +1050,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1131,19 +1060,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreatePrintMailCredentialRequest] createPrintMailCredentialRequest:
-  Future<CreatePrintMailCredentialResponse> createPrintMailCredential({ CreatePrintMailCredentialRequest createPrintMailCredentialRequest, }) async {
-    final response = await createPrintMailCredentialWithHttpInfo( createPrintMailCredentialRequest: createPrintMailCredentialRequest, );
+  Future<CreatePrintMailCredentialResponse?> createPrintMailCredential({ CreatePrintMailCredentialRequest? createPrintMailCredentialRequest, Future<void>? abortTrigger, }) async {
+    final response = await createPrintMailCredentialWithHttpInfo(createPrintMailCredentialRequest: createPrintMailCredentialRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePrintMailCredentialResponse',) as CreatePrintMailCredentialResponse;
     
     }
-    return Future<CreatePrintMailCredentialResponse>.value();
+    return null;
   }
 
   /// Check a Lob or PostGrid key with the provider before saving it. Saves nothing, mails nothing.
@@ -1153,20 +1082,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreatePrintMailCredentialTestRequest] createPrintMailCredentialTestRequest:
-  Future<Response> createPrintMailCredentialTestWithHttpInfo({ CreatePrintMailCredentialTestRequest createPrintMailCredentialTestRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createPrintMailCredentialTestWithHttpInfo({ CreatePrintMailCredentialTestRequest? createPrintMailCredentialTestRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/print-mail/credentials/test';
 
     // ignore: prefer_final_locals
-    Object postBody = createPrintMailCredentialTestRequest;
+    Object? postBody = createPrintMailCredentialTestRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1177,8 +1103,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1187,19 +1113,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [CreatePrintMailCredentialTestRequest] createPrintMailCredentialTestRequest:
-  Future<CreatePrintMailCredentialTestResponse> createPrintMailCredentialTest({ CreatePrintMailCredentialTestRequest createPrintMailCredentialTestRequest, }) async {
-    final response = await createPrintMailCredentialTestWithHttpInfo( createPrintMailCredentialTestRequest: createPrintMailCredentialTestRequest, );
+  Future<CreatePrintMailCredentialTestResponse?> createPrintMailCredentialTest({ CreatePrintMailCredentialTestRequest? createPrintMailCredentialTestRequest, Future<void>? abortTrigger, }) async {
+    final response = await createPrintMailCredentialTestWithHttpInfo(createPrintMailCredentialTestRequest: createPrintMailCredentialTestRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePrintMailCredentialTestResponse',) as CreatePrintMailCredentialTestResponse;
     
     }
-    return Future<CreatePrintMailCredentialTestResponse>.value();
+    return null;
   }
 
   /// Re-check a saved Lob or PostGrid key; the result is one sanitized line.
@@ -1209,24 +1135,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createPrintMailCredentialTestByIdWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createPrintMailCredentialTestByIdWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/print-mail/credentials/{id}/test'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1237,8 +1157,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1247,19 +1167,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreatePrintMailCredentialTestByIdResponse> createPrintMailCredentialTestById(String id,) async {
-    final response = await createPrintMailCredentialTestByIdWithHttpInfo(id,);
+  Future<CreatePrintMailCredentialTestByIdResponse?> createPrintMailCredentialTestById(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createPrintMailCredentialTestByIdWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePrintMailCredentialTestByIdResponse',) as CreatePrintMailCredentialTestByIdResponse;
     
     }
-    return Future<CreatePrintMailCredentialTestByIdResponse>.value();
+    return null;
   }
 
   /// Disconnect a CRM. Buyers stop flowing to it; its delivery log goes with it.
@@ -1269,24 +1189,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteCrmIntegrationWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteCrmIntegrationWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/crm/integrations/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1297,8 +1211,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1307,19 +1221,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteLiveClipResponse> deleteCrmIntegration(String id,) async {
-    final response = await deleteCrmIntegrationWithHttpInfo(id,);
+  Future<DeleteLiveClipResponse?> deleteCrmIntegration(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteCrmIntegrationWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<DeleteLiveClipResponse>.value();
+    return null;
   }
 
   /// Disconnect Figma or Canva for the store.
@@ -1329,24 +1243,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] tool (required):
-  Future<Response> deleteDesignToolWithHttpInfo(String tool,) async {
-    // Verify required params are set.
-    if (tool == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: tool');
-    }
-
+  Future<Response> deleteDesignToolWithHttpInfo(String tool, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/design-tools/{tool}'
       .replaceAll('{tool}', tool);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1357,8 +1265,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1367,36 +1275,35 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] tool (required):
-  Future<DeleteLiveClipResponse> deleteDesignTool(String tool,) async {
-    final response = await deleteDesignToolWithHttpInfo(tool,);
+  Future<DeleteLiveClipResponse?> deleteDesignTool(String tool, { Future<void>? abortTrigger, }) async {
+    final response = await deleteDesignToolWithHttpInfo(tool, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<DeleteLiveClipResponse>.value();
+    return null;
   }
 
   /// Disconnect your Discord account: alerts and store commands stop.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> deleteDiscordWithHttpInfo() async {
+  Future<Response> deleteDiscordWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discord';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1407,25 +1314,25 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Disconnect your Discord account: alerts and store commands stop.
-  Future<DeleteDiscordResponse> deleteDiscord() async {
-    final response = await deleteDiscordWithHttpInfo();
+  Future<DeleteDiscordResponse?> deleteDiscord({ Future<void>? abortTrigger, }) async {
+    final response = await deleteDiscordWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteDiscordResponse',) as DeleteDiscordResponse;
     
     }
-    return Future<DeleteDiscordResponse>.value();
+    return null;
   }
 
   /// Turn off a store feed you set up in a Discord channel.
@@ -1435,24 +1342,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteDiscordFeedWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteDiscordFeedWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discord/feeds/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1463,8 +1364,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1473,19 +1374,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteLiveClipResponse> deleteDiscordFeed(String id,) async {
-    final response = await deleteDiscordFeedWithHttpInfo(id,);
+  Future<DeleteLiveClipResponse?> deleteDiscordFeed(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteDiscordFeedWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<DeleteLiveClipResponse>.value();
+    return null;
   }
 
   /// Disconnect an email sender. The next newest becomes the default.
@@ -1495,24 +1396,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteEmailProviderWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteEmailProviderWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/email-providers/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1523,8 +1418,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1533,36 +1428,35 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteLiveClipResponse> deleteEmailProvider(String id,) async {
-    final response = await deleteEmailProviderWithHttpInfo(id,);
+  Future<DeleteLiveClipResponse?> deleteEmailProvider(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteEmailProviderWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<DeleteLiveClipResponse>.value();
+    return null;
   }
 
   /// Disconnect Linear from the store: the token is revoked at Linear and deleted from Crossly.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> deleteIntegrationLinearWithHttpInfo() async {
+  Future<Response> deleteIntegrationLinearWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/linear';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1573,42 +1467,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Disconnect Linear from the store: the token is revoked at Linear and deleted from Crossly.
-  Future<DeleteIntegrationLinearResponse> deleteIntegrationLinear() async {
-    final response = await deleteIntegrationLinearWithHttpInfo();
+  Future<DeleteIntegrationLinearResponse?> deleteIntegrationLinear({ Future<void>? abortTrigger, }) async {
+    final response = await deleteIntegrationLinearWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteIntegrationLinearResponse',) as DeleteIntegrationLinearResponse;
     
     }
-    return Future<DeleteIntegrationLinearResponse>.value();
+    return null;
   }
 
   /// Disconnect Notion for this store: Crossly revokes and forgets its token and stops syncing. The databases stay in Notion.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> deleteIntegrationNotionWithHttpInfo() async {
+  Future<Response> deleteIntegrationNotionWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/notion';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1619,42 +1512,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Disconnect Notion for this store: Crossly revokes and forgets its token and stops syncing. The databases stay in Notion.
-  Future<IntegrationResponse3> deleteIntegrationNotion() async {
-    final response = await deleteIntegrationNotionWithHttpInfo();
+  Future<IntegrationResponse3?> deleteIntegrationNotion({ Future<void>? abortTrigger, }) async {
+    final response = await deleteIntegrationNotionWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IntegrationResponse3',) as IntegrationResponse3;
     
     }
-    return Future<IntegrationResponse3>.value();
+    return null;
   }
 
   /// Disconnect QuickBooks for this store: Crossly revokes and forgets its tokens and stops posting. Posted documents stay in QuickBooks.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> deleteIntegrationQuickbookWithHttpInfo() async {
+  Future<Response> deleteIntegrationQuickbookWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/quickbooks';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1665,42 +1557,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Disconnect QuickBooks for this store: Crossly revokes and forgets its tokens and stops posting. Posted documents stay in QuickBooks.
-  Future<IntegrationResponse3> deleteIntegrationQuickbook() async {
-    final response = await deleteIntegrationQuickbookWithHttpInfo();
+  Future<IntegrationResponse3?> deleteIntegrationQuickbook({ Future<void>? abortTrigger, }) async {
+    final response = await deleteIntegrationQuickbookWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IntegrationResponse3',) as IntegrationResponse3;
     
     }
-    return Future<IntegrationResponse3>.value();
+    return null;
   }
 
   /// Disconnect the store's Sentry integration (its tokens are deleted).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> deleteIntegrationSentryWithHttpInfo() async {
+  Future<Response> deleteIntegrationSentryWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/sentry';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1711,25 +1602,25 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Disconnect the store's Sentry integration (its tokens are deleted).
-  Future<DeleteIntegrationSentryResponse> deleteIntegrationSentry() async {
-    final response = await deleteIntegrationSentryWithHttpInfo();
+  Future<DeleteIntegrationSentryResponse?> deleteIntegrationSentry({ Future<void>? abortTrigger, }) async {
+    final response = await deleteIntegrationSentryWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteIntegrationSentryResponse',) as DeleteIntegrationSentryResponse;
     
     }
-    return Future<DeleteIntegrationSentryResponse>.value();
+    return null;
   }
 
   /// Unlink one Sentry issue from its Crossly record.
@@ -1739,24 +1630,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteIntegrationSentryLinkWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteIntegrationSentryLinkWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/sentry/links/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1767,8 +1652,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1777,19 +1662,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<SuccessResponse> deleteIntegrationSentryLink(String id,) async {
-    final response = await deleteIntegrationSentryLinkWithHttpInfo(id,);
+  Future<SuccessResponse?> deleteIntegrationSentryLink(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteIntegrationSentryLinkWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SuccessResponse',) as SuccessResponse;
     
     }
-    return Future<SuccessResponse>.value();
+    return null;
   }
 
   /// Disconnect a Slack workspace from the store: Slack revokes the bot token and Crossly deletes it.
@@ -1799,24 +1684,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteIntegrationSlackWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteIntegrationSlackWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/slack/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1827,8 +1706,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1837,36 +1716,35 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteIntegrationSlack(String id,) async {
-    final response = await deleteIntegrationSlackWithHttpInfo(id,);
+  Future<OkResponse?> deleteIntegrationSlack(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteIntegrationSlackWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Disconnect Supabase: Crossly forgets its tokens and stops syncing. The crossly tables stay in the project.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> deleteIntegrationSupabaseWithHttpInfo() async {
+  Future<Response> deleteIntegrationSupabaseWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/supabase';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1877,25 +1755,25 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Disconnect Supabase: Crossly forgets its tokens and stops syncing. The crossly tables stay in the project.
-  Future<IntegrationResponse3> deleteIntegrationSupabase() async {
-    final response = await deleteIntegrationSupabaseWithHttpInfo();
+  Future<IntegrationResponse3?> deleteIntegrationSupabase({ Future<void>? abortTrigger, }) async {
+    final response = await deleteIntegrationSupabaseWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IntegrationResponse3',) as IntegrationResponse3;
     
     }
-    return Future<IntegrationResponse3>.value();
+    return null;
   }
 
   /// Deprecated alias: delete a notification destination. Use DELETE /api/v1/webhooks/{id}.
@@ -1905,24 +1783,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteNotificationIntegrationWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteNotificationIntegrationWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/notification-integrations/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1933,8 +1805,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1943,19 +1815,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteNotificationIntegration(String id,) async {
-    final response = await deleteNotificationIntegrationWithHttpInfo(id,);
+  Future<OkResponse?> deleteNotificationIntegration(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteNotificationIntegrationWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Remove a print and mail account.
@@ -1965,24 +1837,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deletePrintMailCredentialWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deletePrintMailCredentialWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/print-mail/credentials/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1993,8 +1859,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2003,19 +1869,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteLiveClipResponse> deletePrintMailCredential(String id,) async {
-    final response = await deletePrintMailCredentialWithHttpInfo(id,);
+  Future<DeleteLiveClipResponse?> deletePrintMailCredential(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deletePrintMailCredentialWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<DeleteLiveClipResponse>.value();
+    return null;
   }
 
   /// Whether Figma or Canva is connected for the store, and as whom. Never the token.
@@ -2025,24 +1891,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] tool (required):
-  Future<Response> getDesignToolWithHttpInfo(String tool,) async {
-    // Verify required params are set.
-    if (tool == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: tool');
-    }
-
+  Future<Response> getDesignToolWithHttpInfo(String tool, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/design-tools/{tool}'
       .replaceAll('{tool}', tool);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2053,8 +1913,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2063,36 +1923,35 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] tool (required):
-  Future<GetDesignToolResponse> getDesignTool(String tool,) async {
-    final response = await getDesignToolWithHttpInfo(tool,);
+  Future<GetDesignToolResponse?> getDesignTool(String tool, { Future<void>? abortTrigger, }) async {
+    final response = await getDesignToolWithHttpInfo(tool, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDesignToolResponse',) as GetDesignToolResponse;
     
     }
-    return Future<GetDesignToolResponse>.value();
+    return null;
   }
 
   /// Your Crossly Discord app link: Discord account, whether DMs reach you, install links, alert settings and channel feeds.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getDiscordWithHttpInfo() async {
+  Future<Response> getDiscordWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discord';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2103,42 +1962,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your Crossly Discord app link: Discord account, whether DMs reach you, install links, alert settings and channel feeds.
-  Future<GetDiscordResponse> getDiscord() async {
-    final response = await getDiscordWithHttpInfo();
+  Future<GetDiscordResponse?> getDiscord({ Future<void>? abortTrigger, }) async {
+    final response = await getDiscordWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDiscordResponse',) as GetDiscordResponse;
     
     }
-    return Future<GetDiscordResponse>.value();
+    return null;
   }
 
   /// Every connected integration of the store (AI, CRM, email senders, design apps) as uniform rows.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getIntegrationWithHttpInfo() async {
+  Future<Response> getIntegrationWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2149,42 +2007,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Every connected integration of the store (AI, CRM, email senders, design apps) as uniform rows.
-  Future<GetIntegrationResponse> getIntegration() async {
-    final response = await getIntegrationWithHttpInfo();
+  Future<GetIntegrationResponse?> getIntegration({ Future<void>? abortTrigger, }) async {
+    final response = await getIntegrationWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetIntegrationResponse',) as GetIntegrationResponse;
     
     }
-    return Future<GetIntegrationResponse>.value();
+    return null;
   }
 
   /// The store's Linear connection: workspace, team, project, labels, event toggles and status (never a token). `configured` is false when this deployment has no Linear app.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getIntegrationLinearWithHttpInfo() async {
+  Future<Response> getIntegrationLinearWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/linear';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2195,42 +2052,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store's Linear connection: workspace, team, project, labels, event toggles and status (never a token). `configured` is false when this deployment has no Linear app.
-  Future<GetIntegrationLinearResponse> getIntegrationLinear() async {
-    final response = await getIntegrationLinearWithHttpInfo();
+  Future<GetIntegrationLinearResponse?> getIntegrationLinear({ Future<void>? abortTrigger, }) async {
+    final response = await getIntegrationLinearWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetIntegrationLinearResponse',) as GetIntegrationLinearResponse;
     
     }
-    return Future<GetIntegrationLinearResponse>.value();
+    return null;
   }
 
   /// The store's Notion sync: workspace, parent page, the Crossly databases, last sync, rows per database, the last error.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getIntegrationNotionWithHttpInfo() async {
+  Future<Response> getIntegrationNotionWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/notion';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2241,42 +2097,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store's Notion sync: workspace, parent page, the Crossly databases, last sync, rows per database, the last error.
-  Future<IntegrationNotionResponse> getIntegrationNotion() async {
-    final response = await getIntegrationNotionWithHttpInfo();
+  Future<IntegrationNotionResponse?> getIntegrationNotion({ Future<void>? abortTrigger, }) async {
+    final response = await getIntegrationNotionWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IntegrationNotionResponse',) as IntegrationNotionResponse;
     
     }
-    return Future<IntegrationNotionResponse>.value();
+    return null;
   }
 
   /// The store's QuickBooks Online connection: company, settings, last sync, failed and out-of-sync documents, the last error.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getIntegrationQuickbookWithHttpInfo() async {
+  Future<Response> getIntegrationQuickbookWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/quickbooks';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2287,42 +2142,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store's QuickBooks Online connection: company, settings, last sync, failed and out-of-sync documents, the last error.
-  Future<GetIntegrationQuickbookResponse> getIntegrationQuickbook() async {
-    final response = await getIntegrationQuickbookWithHttpInfo();
+  Future<GetIntegrationQuickbookResponse?> getIntegrationQuickbook({ Future<void>? abortTrigger, }) async {
+    final response = await getIntegrationQuickbookWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetIntegrationQuickbookResponse',) as GetIntegrationQuickbookResponse;
     
     }
-    return Future<GetIntegrationQuickbookResponse>.value();
+    return null;
   }
 
   /// The store's Sentry integration: configured, install link, linked org and status.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getIntegrationSentryWithHttpInfo() async {
+  Future<Response> getIntegrationSentryWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/sentry';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2333,42 +2187,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store's Sentry integration: configured, install link, linked org and status.
-  Future<GetIntegrationSentryResponse> getIntegrationSentry() async {
-    final response = await getIntegrationSentryWithHttpInfo();
+  Future<GetIntegrationSentryResponse?> getIntegrationSentry({ Future<void>? abortTrigger, }) async {
+    final response = await getIntegrationSentryWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetIntegrationSentryResponse',) as GetIntegrationSentryResponse;
     
     }
-    return Future<GetIntegrationSentryResponse>.value();
+    return null;
   }
 
   /// The store's Slack workspaces: channel, event toggles and status (never a token). `configured` is false when this deployment has no Slack app.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getIntegrationSlackWithHttpInfo() async {
+  Future<Response> getIntegrationSlackWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/slack';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2379,25 +2232,25 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store's Slack workspaces: channel, event toggles and status (never a token). `configured` is false when this deployment has no Slack app.
-  Future<GetIntegrationSlackResponse> getIntegrationSlack() async {
-    final response = await getIntegrationSlackWithHttpInfo();
+  Future<GetIntegrationSlackResponse?> getIntegrationSlack({ Future<void>? abortTrigger, }) async {
+    final response = await getIntegrationSlackWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetIntegrationSlackResponse',) as GetIntegrationSlackResponse;
     
     }
-    return Future<GetIntegrationSlackResponse>.value();
+    return null;
   }
 
   /// Channels the Crossly bot can see in that workspace (public, and private ones it was invited to).
@@ -2407,24 +2260,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getIntegrationSlackChannelWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getIntegrationSlackChannelWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/slack/{id}/channels'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2435,8 +2282,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2445,36 +2292,35 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetIntegrationSlackChannelResponse> getIntegrationSlackChannel(String id,) async {
-    final response = await getIntegrationSlackChannelWithHttpInfo(id,);
+  Future<GetIntegrationSlackChannelResponse?> getIntegrationSlackChannel(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getIntegrationSlackChannelWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetIntegrationSlackChannelResponse',) as GetIntegrationSlackChannelResponse;
     
     }
-    return Future<GetIntegrationSlackChannelResponse>.value();
+    return null;
   }
 
   /// Supabase sync status: the project, the crossly schema version, last sync, row counts per table, the last error.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getIntegrationSupabaseWithHttpInfo() async {
+  Future<Response> getIntegrationSupabaseWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/supabase';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2485,25 +2331,25 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Supabase sync status: the project, the crossly schema version, last sync, row counts per table, the last error.
-  Future<GetIntegrationSupabaseResponse> getIntegrationSupabase() async {
-    final response = await getIntegrationSupabaseWithHttpInfo();
+  Future<GetIntegrationSupabaseResponse?> getIntegrationSupabase({ Future<void>? abortTrigger, }) async {
+    final response = await getIntegrationSupabaseWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetIntegrationSupabaseResponse',) as GetIntegrationSupabaseResponse;
     
     }
-    return Future<GetIntegrationSupabaseResponse>.value();
+    return null;
   }
 
   /// Estimate a printed lookbook send: pieces × the seller's own per-piece price, per format the account's provider prints.
@@ -2519,35 +2365,26 @@ class IntegrationsApi {
   /// * [String] credentialId:
   ///
   /// * [String] format:
-  Future<Response> getPrintMailEstimateWithHttpInfo(String lookbookId, num count, { String credentialId, String format, }) async {
-    // Verify required params are set.
-    if (lookbookId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: lookbookId');
-    }
-    if (count == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: count');
-    }
-
+  Future<Response> getPrintMailEstimateWithHttpInfo(String lookbookId, num count, { String? credentialId, String? format, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/print-mail/estimate';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'lookbookId', lookbookId));
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'count', count));
+      queryParams.addAll(_queryParams('', 'lookbookId', lookbookId));
+      queryParams.addAll(_queryParams('', 'count', count));
     if (credentialId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'credentialId', credentialId));
+      queryParams.addAll(_queryParams('', 'credentialId', credentialId));
     }
     if (format != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'format', format));
+      queryParams.addAll(_queryParams('', 'format', format));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2558,8 +2395,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2574,19 +2411,19 @@ class IntegrationsApi {
   /// * [String] credentialId:
   ///
   /// * [String] format:
-  Future<GetPrintMailEstimateResponse> getPrintMailEstimate(String lookbookId, num count, { String credentialId, String format, }) async {
-    final response = await getPrintMailEstimateWithHttpInfo(lookbookId, count,  credentialId: credentialId, format: format, );
+  Future<GetPrintMailEstimateResponse?> getPrintMailEstimate(String lookbookId, num count, { String? credentialId, String? format, Future<void>? abortTrigger, }) async {
+    final response = await getPrintMailEstimateWithHttpInfo(lookbookId, count, credentialId: credentialId, format: format, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPrintMailEstimateResponse',) as GetPrintMailEstimateResponse;
     
     }
-    return Future<GetPrintMailEstimateResponse>.value();
+    return null;
   }
 
   /// A CRM connection's delivery log, newest first, paged; filter by status.
@@ -2602,34 +2439,28 @@ class IntegrationsApi {
   /// * [num] pageSize:
   ///
   /// * [String] status:
-  Future<Response> listCrmIntegrationLogsWithHttpInfo(String id, { num page, num pageSize, String status, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listCrmIntegrationLogsWithHttpInfo(String id, { num? page, num? pageSize, String? status, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/crm/integrations/{id}/logs'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (pageSize != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+      queryParams.addAll(_queryParams('', 'pageSize', pageSize));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2640,8 +2471,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2656,36 +2487,35 @@ class IntegrationsApi {
   /// * [num] pageSize:
   ///
   /// * [String] status:
-  Future<ListCrmIntegrationLogsResponse> listCrmIntegrationLogs(String id, { num page, num pageSize, String status, }) async {
-    final response = await listCrmIntegrationLogsWithHttpInfo(id,  page: page, pageSize: pageSize, status: status, );
+  Future<ListCrmIntegrationLogsResponse?> listCrmIntegrationLogs(String id, { num? page, num? pageSize, String? status, Future<void>? abortTrigger, }) async {
+    final response = await listCrmIntegrationLogsWithHttpInfo(id, page: page, pageSize: pageSize, status: status, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCrmIntegrationLogsResponse',) as ListCrmIntegrationLogsResponse;
     
     }
-    return Future<ListCrmIntegrationLogsResponse>.value();
+    return null;
   }
 
   /// The store's CRM connections: provider, name, sync settings, health. Secrets are redacted.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCrmIntegrationsWithHttpInfo() async {
+  Future<Response> listCrmIntegrationsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/crm/integrations';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2696,25 +2526,25 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store's CRM connections: provider, name, sync settings, health. Secrets are redacted.
-  Future<ListCrmIntegrationsResponse> listCrmIntegrations() async {
-    final response = await listCrmIntegrationsWithHttpInfo();
+  Future<ListCrmIntegrationsResponse?> listCrmIntegrations({ Future<void>? abortTrigger, }) async {
+    final response = await listCrmIntegrationsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCrmIntegrationsResponse',) as ListCrmIntegrationsResponse;
     
     }
-    return Future<ListCrmIntegrationsResponse>.value();
+    return null;
   }
 
   /// Linear issues Crossly filed for the store (newest first): by store events and by hand. Filter by `recordType` + `recordId`, or `state`.
@@ -2730,33 +2560,30 @@ class IntegrationsApi {
   /// * [String] state:
   ///
   /// * [num] limit:
-  Future<Response> listIntegrationLinearIssuesWithHttpInfo({ String recordType, String recordId, String state, num limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listIntegrationLinearIssuesWithHttpInfo({ String? recordType, String? recordId, String? state, num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/linear/issues';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (recordType != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'recordType', recordType));
+      queryParams.addAll(_queryParams('', 'recordType', recordType));
     }
     if (recordId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'recordId', recordId));
+      queryParams.addAll(_queryParams('', 'recordId', recordId));
     }
     if (state != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'state', state));
+      queryParams.addAll(_queryParams('', 'state', state));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2767,8 +2594,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2783,19 +2610,19 @@ class IntegrationsApi {
   /// * [String] state:
   ///
   /// * [num] limit:
-  Future<ListIntegrationLinearIssuesResponse> listIntegrationLinearIssues({ String recordType, String recordId, String state, num limit, }) async {
-    final response = await listIntegrationLinearIssuesWithHttpInfo( recordType: recordType, recordId: recordId, state: state, limit: limit, );
+  Future<ListIntegrationLinearIssuesResponse?> listIntegrationLinearIssues({ String? recordType, String? recordId, String? state, num? limit, Future<void>? abortTrigger, }) async {
+    final response = await listIntegrationLinearIssuesWithHttpInfo(recordType: recordType, recordId: recordId, state: state, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListIntegrationLinearIssuesResponse',) as ListIntegrationLinearIssuesResponse;
     
     }
-    return Future<ListIntegrationLinearIssuesResponse>.value();
+    return null;
   }
 
   /// A Linear team's labels and the workspace's labels, for `labelIds`.
@@ -2805,24 +2632,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] teamId (required):
-  Future<Response> listIntegrationLinearTeamLabelsWithHttpInfo(String teamId,) async {
-    // Verify required params are set.
-    if (teamId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: teamId');
-    }
-
+  Future<Response> listIntegrationLinearTeamLabelsWithHttpInfo(String teamId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/linear/teams/{teamId}/labels'
       .replaceAll('{teamId}', teamId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2833,8 +2654,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2843,19 +2664,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] teamId (required):
-  Future<ListIntegrationLinearTeamLabelsResponse> listIntegrationLinearTeamLabels(String teamId,) async {
-    final response = await listIntegrationLinearTeamLabelsWithHttpInfo(teamId,);
+  Future<ListIntegrationLinearTeamLabelsResponse?> listIntegrationLinearTeamLabels(String teamId, { Future<void>? abortTrigger, }) async {
+    final response = await listIntegrationLinearTeamLabelsWithHttpInfo(teamId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListIntegrationLinearTeamLabelsResponse',) as ListIntegrationLinearTeamLabelsResponse;
     
     }
-    return Future<ListIntegrationLinearTeamLabelsResponse>.value();
+    return null;
   }
 
   /// A Linear team's projects, for `projectId`.
@@ -2865,24 +2686,18 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] teamId (required):
-  Future<Response> listIntegrationLinearTeamProjectsWithHttpInfo(String teamId,) async {
-    // Verify required params are set.
-    if (teamId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: teamId');
-    }
-
+  Future<Response> listIntegrationLinearTeamProjectsWithHttpInfo(String teamId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/linear/teams/{teamId}/projects'
       .replaceAll('{teamId}', teamId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2893,8 +2708,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2903,36 +2718,35 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [String] teamId (required):
-  Future<ListIntegrationQuickbookTaxCodesResponse> listIntegrationLinearTeamProjects(String teamId,) async {
-    final response = await listIntegrationLinearTeamProjectsWithHttpInfo(teamId,);
+  Future<ListIntegrationQuickbookTaxCodesResponse?> listIntegrationLinearTeamProjects(String teamId, { Future<void>? abortTrigger, }) async {
+    final response = await listIntegrationLinearTeamProjectsWithHttpInfo(teamId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListIntegrationQuickbookTaxCodesResponse',) as ListIntegrationQuickbookTaxCodesResponse;
     
     }
-    return Future<ListIntegrationQuickbookTaxCodesResponse>.value();
+    return null;
   }
 
   /// Teams in the connected Linear workspace, for `teamId`.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listIntegrationLinearTeamsWithHttpInfo() async {
+  Future<Response> listIntegrationLinearTeamsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/linear/teams';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2943,42 +2757,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Teams in the connected Linear workspace, for `teamId`.
-  Future<ListIntegrationLinearTeamsResponse> listIntegrationLinearTeams() async {
-    final response = await listIntegrationLinearTeamsWithHttpInfo();
+  Future<ListIntegrationLinearTeamsResponse?> listIntegrationLinearTeams({ Future<void>? abortTrigger, }) async {
+    final response = await listIntegrationLinearTeamsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListIntegrationLinearTeamsResponse',) as ListIntegrationLinearTeamsResponse;
     
     }
-    return Future<ListIntegrationLinearTeamsResponse>.value();
+    return null;
   }
 
   /// The Notion pages shared with Crossly (id, title, url, icon), to pick the one the databases go under.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listIntegrationNotionPagesWithHttpInfo() async {
+  Future<Response> listIntegrationNotionPagesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/notion/pages';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2989,42 +2802,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The Notion pages shared with Crossly (id, title, url, icon), to pick the one the databases go under.
-  Future<ListIntegrationNotionPagesResponse> listIntegrationNotionPages() async {
-    final response = await listIntegrationNotionPagesWithHttpInfo();
+  Future<ListIntegrationNotionPagesResponse?> listIntegrationNotionPages({ Future<void>? abortTrigger, }) async {
+    final response = await listIntegrationNotionPagesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListIntegrationNotionPagesResponse',) as ListIntegrationNotionPagesResponse;
     
     }
-    return Future<ListIntegrationNotionPagesResponse>.value();
+    return null;
   }
 
   /// The QuickBooks company's active accounts (id, name, type), for the account mapping.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listIntegrationQuickbookAccountsWithHttpInfo() async {
+  Future<Response> listIntegrationQuickbookAccountsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/quickbooks/accounts';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3035,25 +2847,25 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The QuickBooks company's active accounts (id, name, type), for the account mapping.
-  Future<ListIntegrationQuickbookAccountsResponse> listIntegrationQuickbookAccounts() async {
-    final response = await listIntegrationQuickbookAccountsWithHttpInfo();
+  Future<ListIntegrationQuickbookAccountsResponse?> listIntegrationQuickbookAccounts({ Future<void>? abortTrigger, }) async {
+    final response = await listIntegrationQuickbookAccountsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListIntegrationQuickbookAccountsResponse',) as ListIntegrationQuickbookAccountsResponse;
     
     }
-    return Future<ListIntegrationQuickbookAccountsResponse>.value();
+    return null;
   }
 
   /// Sync history: the QuickBooks documents Crossly posted or will post, newest first, with status and error. Page with `cursor`.
@@ -3067,30 +2879,27 @@ class IntegrationsApi {
   /// * [num] limit:
   ///
   /// * [String] cursor:
-  Future<Response> listIntegrationQuickbookDocsWithHttpInfo({ String status, num limit, String cursor, }) async {
-    // Verify required params are set.
-
+  Future<Response> listIntegrationQuickbookDocsWithHttpInfo({ String? status, num? limit, String? cursor, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/quickbooks/docs';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (cursor != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cursor', cursor));
+      queryParams.addAll(_queryParams('', 'cursor', cursor));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3101,8 +2910,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3115,36 +2924,35 @@ class IntegrationsApi {
   /// * [num] limit:
   ///
   /// * [String] cursor:
-  Future<ListIntegrationQuickbookDocsResponse> listIntegrationQuickbookDocs({ String status, num limit, String cursor, }) async {
-    final response = await listIntegrationQuickbookDocsWithHttpInfo( status: status, limit: limit, cursor: cursor, );
+  Future<ListIntegrationQuickbookDocsResponse?> listIntegrationQuickbookDocs({ String? status, num? limit, String? cursor, Future<void>? abortTrigger, }) async {
+    final response = await listIntegrationQuickbookDocsWithHttpInfo(status: status, limit: limit, cursor: cursor, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListIntegrationQuickbookDocsResponse',) as ListIntegrationQuickbookDocsResponse;
     
     }
-    return Future<ListIntegrationQuickbookDocsResponse>.value();
+    return null;
   }
 
   /// The QuickBooks company's tax codes (companies outside the US pick the exempt one every line carries).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listIntegrationQuickbookTaxCodesWithHttpInfo() async {
+  Future<Response> listIntegrationQuickbookTaxCodesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/quickbooks/tax-codes';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3155,42 +2963,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The QuickBooks company's tax codes (companies outside the US pick the exempt one every line carries).
-  Future<ListIntegrationQuickbookTaxCodesResponse> listIntegrationQuickbookTaxCodes() async {
-    final response = await listIntegrationQuickbookTaxCodesWithHttpInfo();
+  Future<ListIntegrationQuickbookTaxCodesResponse?> listIntegrationQuickbookTaxCodes({ Future<void>? abortTrigger, }) async {
+    final response = await listIntegrationQuickbookTaxCodesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListIntegrationQuickbookTaxCodesResponse',) as ListIntegrationQuickbookTaxCodesResponse;
     
     }
-    return Future<ListIntegrationQuickbookTaxCodesResponse>.value();
+    return null;
   }
 
   /// The Sentry Alert Action log: each alert event Crossly acted on and what it did.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listIntegrationSentryActionsWithHttpInfo() async {
+  Future<Response> listIntegrationSentryActionsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/sentry/actions';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3201,25 +3008,25 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The Sentry Alert Action log: each alert event Crossly acted on and what it did.
-  Future<ListIntegrationSentryActionsResponse> listIntegrationSentryActions() async {
-    final response = await listIntegrationSentryActionsWithHttpInfo();
+  Future<ListIntegrationSentryActionsResponse?> listIntegrationSentryActions({ Future<void>? abortTrigger, }) async {
+    final response = await listIntegrationSentryActionsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListIntegrationSentryActionsResponse',) as ListIntegrationSentryActionsResponse;
     
     }
-    return Future<ListIntegrationSentryActionsResponse>.value();
+    return null;
   }
 
   /// Sentry issues linked to the store's listings, orders and workflow runs.
@@ -3233,30 +3040,27 @@ class IntegrationsApi {
   /// * [String] recordId:
   ///
   /// * [num] limit:
-  Future<Response> listIntegrationSentryLinksWithHttpInfo({ String recordType, String recordId, num limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listIntegrationSentryLinksWithHttpInfo({ String? recordType, String? recordId, num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/sentry/links';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (recordType != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'recordType', recordType));
+      queryParams.addAll(_queryParams('', 'recordType', recordType));
     }
     if (recordId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'recordId', recordId));
+      queryParams.addAll(_queryParams('', 'recordId', recordId));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3267,8 +3071,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3281,36 +3085,35 @@ class IntegrationsApi {
   /// * [String] recordId:
   ///
   /// * [num] limit:
-  Future<ListIntegrationSentryLinksResponse> listIntegrationSentryLinks({ String recordType, String recordId, num limit, }) async {
-    final response = await listIntegrationSentryLinksWithHttpInfo( recordType: recordType, recordId: recordId, limit: limit, );
+  Future<ListIntegrationSentryLinksResponse?> listIntegrationSentryLinks({ String? recordType, String? recordId, num? limit, Future<void>? abortTrigger, }) async {
+    final response = await listIntegrationSentryLinksWithHttpInfo(recordType: recordType, recordId: recordId, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListIntegrationSentryLinksResponse',) as ListIntegrationSentryLinksResponse;
     
     }
-    return Future<ListIntegrationSentryLinksResponse>.value();
+    return null;
   }
 
   /// The connected Supabase account's projects (ref, name, region, status), to pick one.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listIntegrationSupabaseProjectsWithHttpInfo() async {
+  Future<Response> listIntegrationSupabaseProjectsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/supabase/projects';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3321,42 +3124,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The connected Supabase account's projects (ref, name, region, status), to pick one.
-  Future<ListIntegrationSupabaseProjectsResponse> listIntegrationSupabaseProjects() async {
-    final response = await listIntegrationSupabaseProjectsWithHttpInfo();
+  Future<ListIntegrationSupabaseProjectsResponse?> listIntegrationSupabaseProjects({ Future<void>? abortTrigger, }) async {
+    final response = await listIntegrationSupabaseProjectsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListIntegrationSupabaseProjectsResponse',) as ListIntegrationSupabaseProjectsResponse;
     
     }
-    return Future<ListIntegrationSupabaseProjectsResponse>.value();
+    return null;
   }
 
   /// Deprecated (one release; use GET /api/v1/webhooks): every webhook of the seller as an old-style notification destination (provider slack/discord/webhook, plus kind), and any destination not yet copied to webhooks.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listNotificationIntegrationsWithHttpInfo() async {
+  Future<Response> listNotificationIntegrationsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/notification-integrations';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3367,42 +3169,41 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Deprecated (one release; use GET /api/v1/webhooks): every webhook of the seller as an old-style notification destination (provider slack/discord/webhook, plus kind), and any destination not yet copied to webhooks.
-  Future<ListNotificationIntegrationsResponse> listNotificationIntegrations() async {
-    final response = await listNotificationIntegrationsWithHttpInfo();
+  Future<ListNotificationIntegrationsResponse?> listNotificationIntegrations({ Future<void>? abortTrigger, }) async {
+    final response = await listNotificationIntegrationsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListNotificationIntegrationsResponse',) as ListNotificationIntegrationsResponse;
     
     }
-    return Future<ListNotificationIntegrationsResponse>.value();
+    return null;
   }
 
   /// The store's Lob and PostGrid accounts: mode, key as last 4, return address, per-piece prices.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listPrintMailCredentialsWithHttpInfo() async {
+  Future<Response> listPrintMailCredentialsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/print-mail/credentials';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3413,25 +3214,25 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store's Lob and PostGrid accounts: mode, key as last 4, return address, per-piece prices.
-  Future<ListPrintMailCredentialsResponse> listPrintMailCredentials() async {
-    final response = await listPrintMailCredentialsWithHttpInfo();
+  Future<ListPrintMailCredentialsResponse?> listPrintMailCredentials({ Future<void>? abortTrigger, }) async {
+    final response = await listPrintMailCredentialsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListPrintMailCredentialsResponse',) as ListPrintMailCredentialsResponse;
     
     }
-    return Future<ListPrintMailCredentialsResponse>.value();
+    return null;
   }
 
   /// Rename, pause, re-key or change what a CRM receives (sources, opted-in only, field mapping). Blank secrets keep the stored ones.
@@ -3443,24 +3244,18 @@ class IntegrationsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateCrmIntegrationRequest] updateCrmIntegrationRequest:
-  Future<Response> updateCrmIntegrationWithHttpInfo(String id, { UpdateCrmIntegrationRequest updateCrmIntegrationRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updateCrmIntegrationWithHttpInfo(String id, { UpdateCrmIntegrationRequest? updateCrmIntegrationRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/crm/integrations/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateCrmIntegrationRequest;
+    Object? postBody = updateCrmIntegrationRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -3471,8 +3266,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3483,19 +3278,19 @@ class IntegrationsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateCrmIntegrationRequest] updateCrmIntegrationRequest:
-  Future<CreateCrmIntegrationResponse> updateCrmIntegration(String id, { UpdateCrmIntegrationRequest updateCrmIntegrationRequest, }) async {
-    final response = await updateCrmIntegrationWithHttpInfo(id,  updateCrmIntegrationRequest: updateCrmIntegrationRequest, );
+  Future<CreateCrmIntegrationResponse?> updateCrmIntegration(String id, { UpdateCrmIntegrationRequest? updateCrmIntegrationRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateCrmIntegrationWithHttpInfo(id, updateCrmIntegrationRequest: updateCrmIntegrationRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCrmIntegrationResponse',) as CreateCrmIntegrationResponse;
     
     }
-    return Future<CreateCrmIntegrationResponse>.value();
+    return null;
   }
 
   /// Connect Figma with a personal access token, or save your own Canva Connect app (client id + secret; finish the Canva sign-in in the dashboard).
@@ -3507,24 +3302,18 @@ class IntegrationsApi {
   /// * [String] tool (required):
   ///
   /// * [TokenObject] tokenObject:
-  Future<Response> updateDesignToolWithHttpInfo(String tool, { TokenObject tokenObject, }) async {
-    // Verify required params are set.
-    if (tool == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: tool');
-    }
-
+  Future<Response> updateDesignToolWithHttpInfo(String tool, { TokenObject? tokenObject, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/design-tools/{tool}'
       .replaceAll('{tool}', tool);
 
     // ignore: prefer_final_locals
-    Object postBody = tokenObject;
+    Object? postBody = tokenObject;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -3535,8 +3324,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3547,19 +3336,19 @@ class IntegrationsApi {
   /// * [String] tool (required):
   ///
   /// * [TokenObject] tokenObject:
-  Future<UpdateDesignToolResponse> updateDesignTool(String tool, { TokenObject tokenObject, }) async {
-    final response = await updateDesignToolWithHttpInfo(tool,  tokenObject: tokenObject, );
+  Future<UpdateDesignToolResponse?> updateDesignTool(String tool, { TokenObject? tokenObject, Future<void>? abortTrigger, }) async {
+    final response = await updateDesignToolWithHttpInfo(tool, tokenObject: tokenObject, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateDesignToolResponse',) as UpdateDesignToolResponse;
     
     }
-    return Future<UpdateDesignToolResponse>.value();
+    return null;
   }
 
   /// Which alerts reach you in Discord, and instant or one daily summary at an hour of your timezone.
@@ -3569,20 +3358,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [UpdateDiscordAlertRequest] updateDiscordAlertRequest:
-  Future<Response> updateDiscordAlertWithHttpInfo({ UpdateDiscordAlertRequest updateDiscordAlertRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> updateDiscordAlertWithHttpInfo({ UpdateDiscordAlertRequest? updateDiscordAlertRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/discord/alerts';
 
     // ignore: prefer_final_locals
-    Object postBody = updateDiscordAlertRequest;
+    Object? postBody = updateDiscordAlertRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -3593,8 +3379,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3603,19 +3389,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [UpdateDiscordAlertRequest] updateDiscordAlertRequest:
-  Future<UpdateDiscordAlertResponse> updateDiscordAlert({ UpdateDiscordAlertRequest updateDiscordAlertRequest, }) async {
-    final response = await updateDiscordAlertWithHttpInfo( updateDiscordAlertRequest: updateDiscordAlertRequest, );
+  Future<UpdateDiscordAlertResponse?> updateDiscordAlert({ UpdateDiscordAlertRequest? updateDiscordAlertRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateDiscordAlertWithHttpInfo(updateDiscordAlertRequest: updateDiscordAlertRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateDiscordAlertResponse',) as UpdateDiscordAlertResponse;
     
     }
-    return Future<UpdateDiscordAlertResponse>.value();
+    return null;
   }
 
   /// Edit an email sender: label, from address, reply-to, default, settings. Blank secrets keep the stored ones.
@@ -3627,24 +3413,18 @@ class IntegrationsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateEmailProviderRequest] updateEmailProviderRequest:
-  Future<Response> updateEmailProviderWithHttpInfo(String id, { UpdateEmailProviderRequest updateEmailProviderRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updateEmailProviderWithHttpInfo(String id, { UpdateEmailProviderRequest? updateEmailProviderRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/email-providers/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateEmailProviderRequest;
+    Object? postBody = updateEmailProviderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -3655,8 +3435,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3667,19 +3447,19 @@ class IntegrationsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateEmailProviderRequest] updateEmailProviderRequest:
-  Future<UpdateEmailProviderResponse> updateEmailProvider(String id, { UpdateEmailProviderRequest updateEmailProviderRequest, }) async {
-    final response = await updateEmailProviderWithHttpInfo(id,  updateEmailProviderRequest: updateEmailProviderRequest, );
+  Future<UpdateEmailProviderResponse?> updateEmailProvider(String id, { UpdateEmailProviderRequest? updateEmailProviderRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateEmailProviderWithHttpInfo(id, updateEmailProviderRequest: updateEmailProviderRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateEmailProviderResponse',) as UpdateEmailProviderResponse;
     
     }
-    return Future<UpdateEmailProviderResponse>.value();
+    return null;
   }
 
   /// Set the team issues are filed in (`teamId`, null stops automatic issues), the project and labels, and which store events file an issue (`events`).
@@ -3689,20 +3469,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [UpdateIntegrationLinearRequest] updateIntegrationLinearRequest:
-  Future<Response> updateIntegrationLinearWithHttpInfo({ UpdateIntegrationLinearRequest updateIntegrationLinearRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> updateIntegrationLinearWithHttpInfo({ UpdateIntegrationLinearRequest? updateIntegrationLinearRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/linear';
 
     // ignore: prefer_final_locals
-    Object postBody = updateIntegrationLinearRequest;
+    Object? postBody = updateIntegrationLinearRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -3713,8 +3490,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3723,19 +3500,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [UpdateIntegrationLinearRequest] updateIntegrationLinearRequest:
-  Future<UpdateIntegrationLinearResponse> updateIntegrationLinear({ UpdateIntegrationLinearRequest updateIntegrationLinearRequest, }) async {
-    final response = await updateIntegrationLinearWithHttpInfo( updateIntegrationLinearRequest: updateIntegrationLinearRequest, );
+  Future<UpdateIntegrationLinearResponse?> updateIntegrationLinear({ UpdateIntegrationLinearRequest? updateIntegrationLinearRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateIntegrationLinearWithHttpInfo(updateIntegrationLinearRequest: updateIntegrationLinearRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateIntegrationLinearResponse',) as UpdateIntegrationLinearResponse;
     
     }
-    return Future<UpdateIntegrationLinearResponse>.value();
+    return null;
   }
 
   /// Sync under this Notion page: makes the Crossly Sales and Inventory databases (and Listings, when on) there now and queues the first full sync.
@@ -3745,20 +3522,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [UpdateIntegrationNotionPageRequest] updateIntegrationNotionPageRequest:
-  Future<Response> updateIntegrationNotionPageWithHttpInfo({ UpdateIntegrationNotionPageRequest updateIntegrationNotionPageRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> updateIntegrationNotionPageWithHttpInfo({ UpdateIntegrationNotionPageRequest? updateIntegrationNotionPageRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/notion/page';
 
     // ignore: prefer_final_locals
-    Object postBody = updateIntegrationNotionPageRequest;
+    Object? postBody = updateIntegrationNotionPageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -3769,8 +3543,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3779,19 +3553,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [UpdateIntegrationNotionPageRequest] updateIntegrationNotionPageRequest:
-  Future<IntegrationNotionResponse> updateIntegrationNotionPage({ UpdateIntegrationNotionPageRequest updateIntegrationNotionPageRequest, }) async {
-    final response = await updateIntegrationNotionPageWithHttpInfo( updateIntegrationNotionPageRequest: updateIntegrationNotionPageRequest, );
+  Future<IntegrationNotionResponse?> updateIntegrationNotionPage({ UpdateIntegrationNotionPageRequest? updateIntegrationNotionPageRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateIntegrationNotionPageWithHttpInfo(updateIntegrationNotionPageRequest: updateIntegrationNotionPageRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IntegrationNotionResponse',) as IntegrationNotionResponse;
     
     }
-    return Future<IntegrationNotionResponse>.value();
+    return null;
   }
 
   /// Turn the optional Crossly Listings database on or off.
@@ -3801,20 +3575,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [UpdateIntegrationNotionSettingRequest] updateIntegrationNotionSettingRequest:
-  Future<Response> updateIntegrationNotionSettingWithHttpInfo({ UpdateIntegrationNotionSettingRequest updateIntegrationNotionSettingRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> updateIntegrationNotionSettingWithHttpInfo({ UpdateIntegrationNotionSettingRequest? updateIntegrationNotionSettingRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/notion/settings';
 
     // ignore: prefer_final_locals
-    Object postBody = updateIntegrationNotionSettingRequest;
+    Object? postBody = updateIntegrationNotionSettingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -3825,8 +3596,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3835,19 +3606,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [UpdateIntegrationNotionSettingRequest] updateIntegrationNotionSettingRequest:
-  Future<IntegrationNotionResponse> updateIntegrationNotionSetting({ UpdateIntegrationNotionSettingRequest updateIntegrationNotionSettingRequest, }) async {
-    final response = await updateIntegrationNotionSettingWithHttpInfo( updateIntegrationNotionSettingRequest: updateIntegrationNotionSettingRequest, );
+  Future<IntegrationNotionResponse?> updateIntegrationNotionSetting({ UpdateIntegrationNotionSettingRequest? updateIntegrationNotionSettingRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateIntegrationNotionSettingWithHttpInfo(updateIntegrationNotionSettingRequest: updateIntegrationNotionSettingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IntegrationNotionResponse',) as IntegrationNotionResponse;
     
     }
-    return Future<IntegrationNotionResponse>.value();
+    return null;
   }
 
   /// Change the sync settings: summary or per-order mode, start date, time zone, clearing account mode, COGS posting, the account mapping (role → QuickBooks account id) and the tax code.
@@ -3857,20 +3628,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [UpdateIntegrationQuickbookSettingRequest] updateIntegrationQuickbookSettingRequest:
-  Future<Response> updateIntegrationQuickbookSettingWithHttpInfo({ UpdateIntegrationQuickbookSettingRequest updateIntegrationQuickbookSettingRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> updateIntegrationQuickbookSettingWithHttpInfo({ UpdateIntegrationQuickbookSettingRequest? updateIntegrationQuickbookSettingRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/quickbooks/settings';
 
     // ignore: prefer_final_locals
-    Object postBody = updateIntegrationQuickbookSettingRequest;
+    Object? postBody = updateIntegrationQuickbookSettingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -3881,8 +3649,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3891,19 +3659,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [UpdateIntegrationQuickbookSettingRequest] updateIntegrationQuickbookSettingRequest:
-  Future<GetIntegrationQuickbookResponse> updateIntegrationQuickbookSetting({ UpdateIntegrationQuickbookSettingRequest updateIntegrationQuickbookSettingRequest, }) async {
-    final response = await updateIntegrationQuickbookSettingWithHttpInfo( updateIntegrationQuickbookSettingRequest: updateIntegrationQuickbookSettingRequest, );
+  Future<GetIntegrationQuickbookResponse?> updateIntegrationQuickbookSetting({ UpdateIntegrationQuickbookSettingRequest? updateIntegrationQuickbookSettingRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateIntegrationQuickbookSettingWithHttpInfo(updateIntegrationQuickbookSettingRequest: updateIntegrationQuickbookSettingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetIntegrationQuickbookResponse',) as GetIntegrationQuickbookResponse;
     
     }
-    return Future<GetIntegrationQuickbookResponse>.value();
+    return null;
   }
 
   /// Set the channel Crossly posts to (`channelId`, null to stop) and which events it posts (`notify`).
@@ -3915,24 +3683,18 @@ class IntegrationsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateIntegrationSlackRequest] updateIntegrationSlackRequest:
-  Future<Response> updateIntegrationSlackWithHttpInfo(String id, { UpdateIntegrationSlackRequest updateIntegrationSlackRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updateIntegrationSlackWithHttpInfo(String id, { UpdateIntegrationSlackRequest? updateIntegrationSlackRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/slack/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateIntegrationSlackRequest;
+    Object? postBody = updateIntegrationSlackRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -3943,8 +3705,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3955,19 +3717,19 @@ class IntegrationsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateIntegrationSlackRequest] updateIntegrationSlackRequest:
-  Future<UpdateIntegrationSlackResponse> updateIntegrationSlack(String id, { UpdateIntegrationSlackRequest updateIntegrationSlackRequest, }) async {
-    final response = await updateIntegrationSlackWithHttpInfo(id,  updateIntegrationSlackRequest: updateIntegrationSlackRequest, );
+  Future<UpdateIntegrationSlackResponse?> updateIntegrationSlack(String id, { UpdateIntegrationSlackRequest? updateIntegrationSlackRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateIntegrationSlackWithHttpInfo(id, updateIntegrationSlackRequest: updateIntegrationSlackRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateIntegrationSlackResponse',) as UpdateIntegrationSlackResponse;
     
     }
-    return Future<UpdateIntegrationSlackResponse>.value();
+    return null;
   }
 
   /// Sync into this Supabase project: creates the crossly schema there now and queues the first full sync.
@@ -3977,20 +3739,17 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [UpdateIntegrationSupabaseProjectRequest] updateIntegrationSupabaseProjectRequest:
-  Future<Response> updateIntegrationSupabaseProjectWithHttpInfo({ UpdateIntegrationSupabaseProjectRequest updateIntegrationSupabaseProjectRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> updateIntegrationSupabaseProjectWithHttpInfo({ UpdateIntegrationSupabaseProjectRequest? updateIntegrationSupabaseProjectRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/integrations/supabase/project';
 
     // ignore: prefer_final_locals
-    Object postBody = updateIntegrationSupabaseProjectRequest;
+    Object? postBody = updateIntegrationSupabaseProjectRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -4001,8 +3760,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4011,19 +3770,19 @@ class IntegrationsApi {
   /// Parameters:
   ///
   /// * [UpdateIntegrationSupabaseProjectRequest] updateIntegrationSupabaseProjectRequest:
-  Future<GetIntegrationSupabaseResponse> updateIntegrationSupabaseProject({ UpdateIntegrationSupabaseProjectRequest updateIntegrationSupabaseProjectRequest, }) async {
-    final response = await updateIntegrationSupabaseProjectWithHttpInfo( updateIntegrationSupabaseProjectRequest: updateIntegrationSupabaseProjectRequest, );
+  Future<GetIntegrationSupabaseResponse?> updateIntegrationSupabaseProject({ UpdateIntegrationSupabaseProjectRequest? updateIntegrationSupabaseProjectRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateIntegrationSupabaseProjectWithHttpInfo(updateIntegrationSupabaseProjectRequest: updateIntegrationSupabaseProjectRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetIntegrationSupabaseResponse',) as GetIntegrationSupabaseResponse;
     
     }
-    return Future<GetIntegrationSupabaseResponse>.value();
+    return null;
   }
 
   /// Deprecated alias: edit a notification destination. Use PATCH /api/v1/webhooks/{id}.
@@ -4035,27 +3794,18 @@ class IntegrationsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateNotificationIntegrationRequest] updateNotificationIntegrationRequest (required):
-  Future<Response> updateNotificationIntegrationWithHttpInfo(String id, UpdateNotificationIntegrationRequest updateNotificationIntegrationRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateNotificationIntegrationRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateNotificationIntegrationRequest');
-    }
-
+  Future<Response> updateNotificationIntegrationWithHttpInfo(String id, UpdateNotificationIntegrationRequest updateNotificationIntegrationRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/notification-integrations/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateNotificationIntegrationRequest;
+    Object? postBody = updateNotificationIntegrationRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -4066,8 +3816,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4078,19 +3828,19 @@ class IntegrationsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateNotificationIntegrationRequest] updateNotificationIntegrationRequest (required):
-  Future<OkResponse> updateNotificationIntegration(String id, UpdateNotificationIntegrationRequest updateNotificationIntegrationRequest,) async {
-    final response = await updateNotificationIntegrationWithHttpInfo(id, updateNotificationIntegrationRequest,);
+  Future<OkResponse?> updateNotificationIntegration(String id, UpdateNotificationIntegrationRequest updateNotificationIntegrationRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateNotificationIntegrationWithHttpInfo(id, updateNotificationIntegrationRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Change a print and mail account: label, return address, per-piece prices (cents per format).
@@ -4102,24 +3852,18 @@ class IntegrationsApi {
   /// * [String] id (required):
   ///
   /// * [UpdatePrintMailCredentialRequest] updatePrintMailCredentialRequest:
-  Future<Response> updatePrintMailCredentialWithHttpInfo(String id, { UpdatePrintMailCredentialRequest updatePrintMailCredentialRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updatePrintMailCredentialWithHttpInfo(String id, { UpdatePrintMailCredentialRequest? updatePrintMailCredentialRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/print-mail/credentials/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updatePrintMailCredentialRequest;
+    Object? postBody = updatePrintMailCredentialRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -4130,8 +3874,8 @@ class IntegrationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4142,18 +3886,18 @@ class IntegrationsApi {
   /// * [String] id (required):
   ///
   /// * [UpdatePrintMailCredentialRequest] updatePrintMailCredentialRequest:
-  Future<CreatePrintMailCredentialResponse> updatePrintMailCredential(String id, { UpdatePrintMailCredentialRequest updatePrintMailCredentialRequest, }) async {
-    final response = await updatePrintMailCredentialWithHttpInfo(id,  updatePrintMailCredentialRequest: updatePrintMailCredentialRequest, );
+  Future<CreatePrintMailCredentialResponse?> updatePrintMailCredential(String id, { UpdatePrintMailCredentialRequest? updatePrintMailCredentialRequest, Future<void>? abortTrigger, }) async {
+    final response = await updatePrintMailCredentialWithHttpInfo(id, updatePrintMailCredentialRequest: updatePrintMailCredentialRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePrintMailCredentialResponse',) as CreatePrintMailCredentialResponse;
     
     }
-    return Future<CreatePrintMailCredentialResponse>.value();
+    return null;
   }
 }

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class WorkflowsApi {
-  WorkflowsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  WorkflowsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -29,31 +29,19 @@ class WorkflowsApi {
   ///   The item id from GET /v1/approvals.
   ///
   /// * [CreateApprovalDecideRequest] createApprovalDecideRequest (required):
-  Future<Response> createApprovalDecideWithHttpInfo(String kind, String id, CreateApprovalDecideRequest createApprovalDecideRequest,) async {
-    // Verify required params are set.
-    if (kind == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: kind');
-    }
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createApprovalDecideRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createApprovalDecideRequest');
-    }
-
+  Future<Response> createApprovalDecideWithHttpInfo(String kind, String id, CreateApprovalDecideRequest createApprovalDecideRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/approvals/{kind}/{id}/decide'
       .replaceAll('{kind}', kind)
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createApprovalDecideRequest;
+    Object? postBody = createApprovalDecideRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -64,8 +52,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -80,19 +68,19 @@ class WorkflowsApi {
   ///   The item id from GET /v1/approvals.
   ///
   /// * [CreateApprovalDecideRequest] createApprovalDecideRequest (required):
-  Future<CreateApprovalDecideResponse> createApprovalDecide(String kind, String id, CreateApprovalDecideRequest createApprovalDecideRequest,) async {
-    final response = await createApprovalDecideWithHttpInfo(kind, id, createApprovalDecideRequest,);
+  Future<CreateApprovalDecideResponse?> createApprovalDecide(String kind, String id, CreateApprovalDecideRequest createApprovalDecideRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createApprovalDecideWithHttpInfo(kind, id, createApprovalDecideRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateApprovalDecideResponse',) as CreateApprovalDecideResponse;
     
     }
-    return Future<CreateApprovalDecideResponse>.value();
+    return null;
   }
 
   /// Create a workflow: from blank ({ name, graph? }), from a template ({ from: \"template\", templateId, setup?, activate? }) or from an export document ({ from: \"import\", document }). New workflows start paused; activate one with POST /v1/workflows/{id}/activate. Returns the workflow and its validation issues.
@@ -102,23 +90,17 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowRequest] createWorkflowRequest (required):
-  Future<Response> createWorkflowWithHttpInfo(CreateWorkflowRequest createWorkflowRequest,) async {
-    // Verify required params are set.
-    if (createWorkflowRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowRequest');
-    }
-
+  Future<Response> createWorkflowWithHttpInfo(CreateWorkflowRequest createWorkflowRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows';
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowRequest;
+    Object? postBody = createWorkflowRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -129,8 +111,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -139,19 +121,19 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowRequest] createWorkflowRequest (required):
-  Future<CreateWorkflowResponse> createWorkflow(CreateWorkflowRequest createWorkflowRequest,) async {
-    final response = await createWorkflowWithHttpInfo(createWorkflowRequest,);
+  Future<CreateWorkflowResponse?> createWorkflow(CreateWorkflowRequest createWorkflowRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowWithHttpInfo(createWorkflowRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowResponse',) as CreateWorkflowResponse;
     
     }
-    return Future<CreateWorkflowResponse>.value();
+    return null;
   }
 
   /// Activate a workflow: its triggers start firing. A graph with blocking issues is refused (422, details.issues).
@@ -162,24 +144,18 @@ class WorkflowsApi {
   ///
   /// * [String] id (required):
   ///   Workflow id.
-  Future<Response> createWorkflowActivateWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createWorkflowActivateWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/{id}/activate'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -190,8 +166,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -201,19 +177,19 @@ class WorkflowsApi {
   ///
   /// * [String] id (required):
   ///   Workflow id.
-  Future<WorkflowResponse> createWorkflowActivate(String id,) async {
-    final response = await createWorkflowActivateWithHttpInfo(id,);
+  Future<WorkflowResponse?> createWorkflowActivate(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowActivateWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'WorkflowResponse',) as WorkflowResponse;
     
     }
-    return Future<WorkflowResponse>.value();
+    return null;
   }
 
   /// Approve or reject a pending flow.approval request: the waiting run resumes down the approved or rejected port. 409 when it was already decided (another device, Telegram, or the timeout).
@@ -226,27 +202,18 @@ class WorkflowsApi {
   ///   Approval id from GET /v1/workflow-approvals.
   ///
   /// * [CreateWorkflowApprovalDecideRequest] createWorkflowApprovalDecideRequest (required):
-  Future<Response> createWorkflowApprovalDecideWithHttpInfo(String id, CreateWorkflowApprovalDecideRequest createWorkflowApprovalDecideRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createWorkflowApprovalDecideRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowApprovalDecideRequest');
-    }
-
+  Future<Response> createWorkflowApprovalDecideWithHttpInfo(String id, CreateWorkflowApprovalDecideRequest createWorkflowApprovalDecideRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-approvals/{id}/decide'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowApprovalDecideRequest;
+    Object? postBody = createWorkflowApprovalDecideRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -257,8 +224,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -270,19 +237,19 @@ class WorkflowsApi {
   ///   Approval id from GET /v1/workflow-approvals.
   ///
   /// * [CreateWorkflowApprovalDecideRequest] createWorkflowApprovalDecideRequest (required):
-  Future<CreateWorkflowApprovalDecideResponse> createWorkflowApprovalDecide(String id, CreateWorkflowApprovalDecideRequest createWorkflowApprovalDecideRequest,) async {
-    final response = await createWorkflowApprovalDecideWithHttpInfo(id, createWorkflowApprovalDecideRequest,);
+  Future<CreateWorkflowApprovalDecideResponse?> createWorkflowApprovalDecide(String id, CreateWorkflowApprovalDecideRequest createWorkflowApprovalDecideRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowApprovalDecideWithHttpInfo(id, createWorkflowApprovalDecideRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowApprovalDecideResponse',) as CreateWorkflowApprovalDecideResponse;
     
     }
-    return Future<CreateWorkflowApprovalDecideResponse>.value();
+    return null;
   }
 
   /// Create a multi-step workflow chain.
@@ -294,23 +261,17 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowChainRequest] createWorkflowChainRequest (required):
-  Future<Response> createWorkflowChainWithHttpInfo(CreateWorkflowChainRequest createWorkflowChainRequest,) async {
-    // Verify required params are set.
-    if (createWorkflowChainRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowChainRequest');
-    }
-
+  Future<Response> createWorkflowChainWithHttpInfo(CreateWorkflowChainRequest createWorkflowChainRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-chains';
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowChainRequest;
+    Object? postBody = createWorkflowChainRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -321,8 +282,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -333,19 +294,19 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowChainRequest] createWorkflowChainRequest (required):
-  Future<IdResponse> createWorkflowChain(CreateWorkflowChainRequest createWorkflowChainRequest,) async {
-    final response = await createWorkflowChainWithHttpInfo(createWorkflowChainRequest,);
+  Future<IdResponse?> createWorkflowChain(CreateWorkflowChainRequest createWorkflowChainRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowChainWithHttpInfo(createWorkflowChainRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IdResponse',) as IdResponse;
     
     }
-    return Future<IdResponse>.value();
+    return null;
   }
 
   /// Enqueue an ad-hoc run of a workflow chain.
@@ -357,24 +318,18 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorkflowChainRunNowWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createWorkflowChainRunNowWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-chains/{id}/run-now'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -385,8 +340,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -397,19 +352,19 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorkflowChainRunNowResponse> createWorkflowChainRunNow(String id,) async {
-    final response = await createWorkflowChainRunNowWithHttpInfo(id,);
+  Future<CreateWorkflowChainRunNowResponse?> createWorkflowChainRunNow(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowChainRunNowWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowChainRunNowResponse',) as CreateWorkflowChainRunNowResponse;
     
     }
-    return Future<CreateWorkflowChainRunNowResponse>.value();
+    return null;
   }
 
   /// Flip a workflow chain between active and inactive.
@@ -421,24 +376,18 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createWorkflowChainToggleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createWorkflowChainToggleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-chains/{id}/toggle'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -449,8 +398,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -461,19 +410,19 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorkflowChainToggleResponse> createWorkflowChainToggle(String id,) async {
-    final response = await createWorkflowChainToggleWithHttpInfo(id,);
+  Future<CreateWorkflowChainToggleResponse?> createWorkflowChainToggle(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowChainToggleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowChainToggleResponse',) as CreateWorkflowChainToggleResponse;
     
     }
-    return Future<CreateWorkflowChainToggleResponse>.value();
+    return null;
   }
 
   /// Pause a workflow: its triggers stop firing. Runs already started finish.
@@ -484,24 +433,18 @@ class WorkflowsApi {
   ///
   /// * [String] id (required):
   ///   Workflow id.
-  Future<Response> createWorkflowDeactivateWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createWorkflowDeactivateWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/{id}/deactivate'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -512,8 +455,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -523,19 +466,19 @@ class WorkflowsApi {
   ///
   /// * [String] id (required):
   ///   Workflow id.
-  Future<WorkflowResponse> createWorkflowDeactivate(String id,) async {
-    final response = await createWorkflowDeactivateWithHttpInfo(id,);
+  Future<WorkflowResponse?> createWorkflowDeactivate(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowDeactivateWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'WorkflowResponse',) as WorkflowResponse;
     
     }
-    return Future<WorkflowResponse>.value();
+    return null;
   }
 
   /// Draft a workflow from a plain-language description (\"every Monday drop 10% on Poshmark items listed 60+ days, never below cost + $5\"), on the store's AI provider (Settings › Integrations, \"Describe an automation\"). Returns a validated graph, a plain summary of each step, the validation issues and what could not be expressed. Saves nothing and never activates: create it with POST /v1/workflows.
@@ -545,23 +488,17 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowDraftFromPromptRequest] createWorkflowDraftFromPromptRequest (required):
-  Future<Response> createWorkflowDraftFromPromptWithHttpInfo(CreateWorkflowDraftFromPromptRequest createWorkflowDraftFromPromptRequest,) async {
-    // Verify required params are set.
-    if (createWorkflowDraftFromPromptRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowDraftFromPromptRequest');
-    }
-
+  Future<Response> createWorkflowDraftFromPromptWithHttpInfo(CreateWorkflowDraftFromPromptRequest createWorkflowDraftFromPromptRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/draft-from-prompt';
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowDraftFromPromptRequest;
+    Object? postBody = createWorkflowDraftFromPromptRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -572,8 +509,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -582,19 +519,19 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowDraftFromPromptRequest] createWorkflowDraftFromPromptRequest (required):
-  Future<CreateWorkflowDraftFromPromptResponse> createWorkflowDraftFromPrompt(CreateWorkflowDraftFromPromptRequest createWorkflowDraftFromPromptRequest,) async {
-    final response = await createWorkflowDraftFromPromptWithHttpInfo(createWorkflowDraftFromPromptRequest,);
+  Future<CreateWorkflowDraftFromPromptResponse?> createWorkflowDraftFromPrompt(CreateWorkflowDraftFromPromptRequest createWorkflowDraftFromPromptRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowDraftFromPromptWithHttpInfo(createWorkflowDraftFromPromptRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowDraftFromPromptResponse',) as CreateWorkflowDraftFromPromptResponse;
     
     }
-    return Future<CreateWorkflowDraftFromPromptResponse>.value();
+    return null;
   }
 
   /// Copy a workflow (graph, description, tags) into a new paused workflow.
@@ -607,27 +544,18 @@ class WorkflowsApi {
   ///   Workflow id.
   ///
   /// * [CreateWorkflowDuplicateRequest] createWorkflowDuplicateRequest (required):
-  Future<Response> createWorkflowDuplicateWithHttpInfo(String id, CreateWorkflowDuplicateRequest createWorkflowDuplicateRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createWorkflowDuplicateRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowDuplicateRequest');
-    }
-
+  Future<Response> createWorkflowDuplicateWithHttpInfo(String id, CreateWorkflowDuplicateRequest createWorkflowDuplicateRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/{id}/duplicate'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowDuplicateRequest;
+    Object? postBody = createWorkflowDuplicateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -638,8 +566,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -651,19 +579,19 @@ class WorkflowsApi {
   ///   Workflow id.
   ///
   /// * [CreateWorkflowDuplicateRequest] createWorkflowDuplicateRequest (required):
-  Future<CreateWorkflowDuplicateResponse> createWorkflowDuplicate(String id, CreateWorkflowDuplicateRequest createWorkflowDuplicateRequest,) async {
-    final response = await createWorkflowDuplicateWithHttpInfo(id, createWorkflowDuplicateRequest,);
+  Future<CreateWorkflowDuplicateResponse?> createWorkflowDuplicate(String id, CreateWorkflowDuplicateRequest createWorkflowDuplicateRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowDuplicateWithHttpInfo(id, createWorkflowDuplicateRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowDuplicateResponse',) as CreateWorkflowDuplicateResponse;
     
     }
-    return Future<CreateWorkflowDuplicateResponse>.value();
+    return null;
   }
 
   /// Resolve one param value (\"{{ $json.priceCents * 0.9 }}\") with the engine's evaluator against an item, the trigger item, earlier nodes' items or a stored run. A bad expression is an answer (ok=false with the message), not an HTTP error. Changes nothing.
@@ -673,23 +601,17 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowExpressionPreviewRequest] createWorkflowExpressionPreviewRequest (required):
-  Future<Response> createWorkflowExpressionPreviewWithHttpInfo(CreateWorkflowExpressionPreviewRequest createWorkflowExpressionPreviewRequest,) async {
-    // Verify required params are set.
-    if (createWorkflowExpressionPreviewRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowExpressionPreviewRequest');
-    }
-
+  Future<Response> createWorkflowExpressionPreviewWithHttpInfo(CreateWorkflowExpressionPreviewRequest createWorkflowExpressionPreviewRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/expressions/preview';
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowExpressionPreviewRequest;
+    Object? postBody = createWorkflowExpressionPreviewRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -700,8 +622,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -710,19 +632,19 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowExpressionPreviewRequest] createWorkflowExpressionPreviewRequest (required):
-  Future<CreateWorkflowExpressionPreviewResponse> createWorkflowExpressionPreview(CreateWorkflowExpressionPreviewRequest createWorkflowExpressionPreviewRequest,) async {
-    final response = await createWorkflowExpressionPreviewWithHttpInfo(createWorkflowExpressionPreviewRequest,);
+  Future<CreateWorkflowExpressionPreviewResponse?> createWorkflowExpressionPreview(CreateWorkflowExpressionPreviewRequest createWorkflowExpressionPreviewRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowExpressionPreviewWithHttpInfo(createWorkflowExpressionPreviewRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowExpressionPreviewResponse',) as CreateWorkflowExpressionPreviewResponse;
     
     }
-    return Future<CreateWorkflowExpressionPreviewResponse>.value();
+    return null;
   }
 
   /// Import a crossly.workflow export document (or { document, name }) as a new, paused workflow. Integration and workflow references are cleared (they belong to the exporting account) and listed in stripped.
@@ -732,20 +654,17 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowImportRequest] createWorkflowImportRequest:
-  Future<Response> createWorkflowImportWithHttpInfo({ CreateWorkflowImportRequest createWorkflowImportRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createWorkflowImportWithHttpInfo({ CreateWorkflowImportRequest? createWorkflowImportRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/import';
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowImportRequest;
+    Object? postBody = createWorkflowImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -756,8 +675,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -766,19 +685,19 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowImportRequest] createWorkflowImportRequest:
-  Future<CreateWorkflowImportResponse> createWorkflowImport({ CreateWorkflowImportRequest createWorkflowImportRequest, }) async {
-    final response = await createWorkflowImportWithHttpInfo( createWorkflowImportRequest: createWorkflowImportRequest, );
+  Future<CreateWorkflowImportResponse?> createWorkflowImport({ CreateWorkflowImportRequest? createWorkflowImportRequest, Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowImportWithHttpInfo(createWorkflowImportRequest: createWorkflowImportRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowImportResponse',) as CreateWorkflowImportResponse;
     
     }
-    return Future<CreateWorkflowImportResponse>.value();
+    return null;
   }
 
   /// Run a workflow (active or paused) live now, on items you pass or on selected listings / orders / inventory items (one kind per call, up to 1,000). The graph must validate (422 with issues otherwise).
@@ -791,27 +710,18 @@ class WorkflowsApi {
   ///   Workflow id.
   ///
   /// * [CreateWorkflowRunRequest] createWorkflowRunRequest (required):
-  Future<Response> createWorkflowRunWithHttpInfo(String id, CreateWorkflowRunRequest createWorkflowRunRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createWorkflowRunRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowRunRequest');
-    }
-
+  Future<Response> createWorkflowRunWithHttpInfo(String id, CreateWorkflowRunRequest createWorkflowRunRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/{id}/run'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowRunRequest;
+    Object? postBody = createWorkflowRunRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -822,8 +732,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -835,19 +745,19 @@ class WorkflowsApi {
   ///   Workflow id.
   ///
   /// * [CreateWorkflowRunRequest] createWorkflowRunRequest (required):
-  Future<CreateWorkflowRunResponse> createWorkflowRun(String id, CreateWorkflowRunRequest createWorkflowRunRequest,) async {
-    final response = await createWorkflowRunWithHttpInfo(id, createWorkflowRunRequest,);
+  Future<CreateWorkflowRunResponse?> createWorkflowRun(String id, CreateWorkflowRunRequest createWorkflowRunRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowRunWithHttpInfo(id, createWorkflowRunRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowRunResponse',) as CreateWorkflowRunResponse;
     
     }
-    return Future<CreateWorkflowRunResponse>.value();
+    return null;
   }
 
   /// Cancel a queued, running or waiting run. 409 when it already finished.
@@ -858,24 +768,18 @@ class WorkflowsApi {
   ///
   /// * [String] runId (required):
   ///   Workflow run id.
-  Future<Response> createWorkflowRunCancelWithHttpInfo(String runId,) async {
-    // Verify required params are set.
-    if (runId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: runId');
-    }
-
+  Future<Response> createWorkflowRunCancelWithHttpInfo(String runId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-runs/{runId}/cancel'
       .replaceAll('{runId}', runId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -886,8 +790,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -897,19 +801,19 @@ class WorkflowsApi {
   ///
   /// * [String] runId (required):
   ///   Workflow run id.
-  Future<CreateWorkflowRunCancelResponse> createWorkflowRunCancel(String runId,) async {
-    final response = await createWorkflowRunCancelWithHttpInfo(runId,);
+  Future<CreateWorkflowRunCancelResponse?> createWorkflowRunCancel(String runId, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowRunCancelWithHttpInfo(runId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowRunCancelResponse',) as CreateWorkflowRunCancelResponse;
     
     }
-    return Future<CreateWorkflowRunCancelResponse>.value();
+    return null;
   }
 
   /// \"Run workflow on…\": the same as POST /v1/workflows/{id}/run with the workflow named in the body.
@@ -919,23 +823,17 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowRunOnRequest] createWorkflowRunOnRequest (required):
-  Future<Response> createWorkflowRunOnWithHttpInfo(CreateWorkflowRunOnRequest createWorkflowRunOnRequest,) async {
-    // Verify required params are set.
-    if (createWorkflowRunOnRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowRunOnRequest');
-    }
-
+  Future<Response> createWorkflowRunOnWithHttpInfo(CreateWorkflowRunOnRequest createWorkflowRunOnRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/run-on';
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowRunOnRequest;
+    Object? postBody = createWorkflowRunOnRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -946,8 +844,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -956,19 +854,19 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowRunOnRequest] createWorkflowRunOnRequest (required):
-  Future<CreateWorkflowRunOnResponse> createWorkflowRunOn(CreateWorkflowRunOnRequest createWorkflowRunOnRequest,) async {
-    final response = await createWorkflowRunOnWithHttpInfo(createWorkflowRunOnRequest,);
+  Future<CreateWorkflowRunOnResponse?> createWorkflowRunOn(CreateWorkflowRunOnRequest createWorkflowRunOnRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowRunOnWithHttpInfo(createWorkflowRunOnRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowRunOnResponse',) as CreateWorkflowRunOnResponse;
     
     }
-    return Future<CreateWorkflowRunOnResponse>.value();
+    return null;
   }
 
   /// Retry a failed run from the node that failed: a new run (retryOfRunId) seeded from the failed run's checkpoint, so nodes that succeeded are not repeated. 409 unless the run failed.
@@ -979,24 +877,18 @@ class WorkflowsApi {
   ///
   /// * [String] runId (required):
   ///   Workflow run id.
-  Future<Response> createWorkflowRunRetryWithHttpInfo(String runId,) async {
-    // Verify required params are set.
-    if (runId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: runId');
-    }
-
+  Future<Response> createWorkflowRunRetryWithHttpInfo(String runId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-runs/{runId}/retry'
       .replaceAll('{runId}', runId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1007,8 +899,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1018,19 +910,19 @@ class WorkflowsApi {
   ///
   /// * [String] runId (required):
   ///   Workflow run id.
-  Future<CreateWorkflowRunRetryResponse> createWorkflowRunRetry(String runId,) async {
-    final response = await createWorkflowRunRetryWithHttpInfo(runId,);
+  Future<CreateWorkflowRunRetryResponse?> createWorkflowRunRetry(String runId, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowRunRetryWithHttpInfo(runId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowRunRetryResponse',) as CreateWorkflowRunRetryResponse;
     
     }
-    return Future<CreateWorkflowRunRetryResponse>.value();
+    return null;
   }
 
   /// End a sale now. A sale that has not started is cancelled; a live one closes and every discounted price is put back now (reverted = how many listings were restored). 404 for a sale that is not yours.
@@ -1041,24 +933,18 @@ class WorkflowsApi {
   ///
   /// * [String] saleEventId (required):
   ///   Sale id from GET /v1/workflows/sales/active.
-  Future<Response> createWorkflowSaleEndWithHttpInfo(String saleEventId,) async {
-    // Verify required params are set.
-    if (saleEventId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: saleEventId');
-    }
-
+  Future<Response> createWorkflowSaleEndWithHttpInfo(String saleEventId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/sales/{saleEventId}/end'
       .replaceAll('{saleEventId}', saleEventId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1069,8 +955,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1080,19 +966,19 @@ class WorkflowsApi {
   ///
   /// * [String] saleEventId (required):
   ///   Sale id from GET /v1/workflows/sales/active.
-  Future<CreateDiscountSaleEndResponse> createWorkflowSaleEnd(String saleEventId,) async {
-    final response = await createWorkflowSaleEndWithHttpInfo(saleEventId,);
+  Future<CreateDiscountSaleEndResponse?> createWorkflowSaleEnd(String saleEventId, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowSaleEndWithHttpInfo(saleEventId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDiscountSaleEndResponse',) as CreateDiscountSaleEndResponse;
     
     }
-    return Future<CreateDiscountSaleEndResponse>.value();
+    return null;
   }
 
   /// Create a workflow from a template, filling its setup fields; activate=true activates it when it validates.
@@ -1105,27 +991,18 @@ class WorkflowsApi {
   ///   Template id from GET /v1/workflows/templates.
   ///
   /// * [CreateWorkflowTemplateUseRequest] createWorkflowTemplateUseRequest (required):
-  Future<Response> createWorkflowTemplateUseWithHttpInfo(String id, CreateWorkflowTemplateUseRequest createWorkflowTemplateUseRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createWorkflowTemplateUseRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowTemplateUseRequest');
-    }
-
+  Future<Response> createWorkflowTemplateUseWithHttpInfo(String id, CreateWorkflowTemplateUseRequest createWorkflowTemplateUseRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/templates/{id}/use'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowTemplateUseRequest;
+    Object? postBody = createWorkflowTemplateUseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1136,8 +1013,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1149,19 +1026,19 @@ class WorkflowsApi {
   ///   Template id from GET /v1/workflows/templates.
   ///
   /// * [CreateWorkflowTemplateUseRequest] createWorkflowTemplateUseRequest (required):
-  Future<CreateWorkflowResponse> createWorkflowTemplateUse(String id, CreateWorkflowTemplateUseRequest createWorkflowTemplateUseRequest,) async {
-    final response = await createWorkflowTemplateUseWithHttpInfo(id, createWorkflowTemplateUseRequest,);
+  Future<CreateWorkflowResponse?> createWorkflowTemplateUse(String id, CreateWorkflowTemplateUseRequest createWorkflowTemplateUseRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowTemplateUseWithHttpInfo(id, createWorkflowTemplateUseRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowResponse',) as CreateWorkflowResponse;
     
     }
-    return Future<CreateWorkflowResponse>.value();
+    return null;
   }
 
   /// Test a workflow (the saved graph, or a draft graph you pass). mode=test runs it for real, using pinned data where a node has it; mode=dry is a safe test: write, destructive and money nodes report what they would do and change nothing. Trigger items: the ones you pass, else pinned, else the last real ones, else the trigger sample.
@@ -1174,27 +1051,18 @@ class WorkflowsApi {
   ///   Workflow id.
   ///
   /// * [CreateWorkflowTestRequest] createWorkflowTestRequest (required):
-  Future<Response> createWorkflowTestWithHttpInfo(String id, CreateWorkflowTestRequest createWorkflowTestRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createWorkflowTestRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowTestRequest');
-    }
-
+  Future<Response> createWorkflowTestWithHttpInfo(String id, CreateWorkflowTestRequest createWorkflowTestRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/{id}/test'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowTestRequest;
+    Object? postBody = createWorkflowTestRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1205,8 +1073,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1218,19 +1086,19 @@ class WorkflowsApi {
   ///   Workflow id.
   ///
   /// * [CreateWorkflowTestRequest] createWorkflowTestRequest (required):
-  Future<CreateWorkflowTestResponse> createWorkflowTest(String id, CreateWorkflowTestRequest createWorkflowTestRequest,) async {
-    final response = await createWorkflowTestWithHttpInfo(id, createWorkflowTestRequest,);
+  Future<CreateWorkflowTestResponse?> createWorkflowTest(String id, CreateWorkflowTestRequest createWorkflowTestRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowTestWithHttpInfo(id, createWorkflowTestRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowTestResponse',) as CreateWorkflowTestResponse;
     
     }
-    return Future<CreateWorkflowTestResponse>.value();
+    return null;
   }
 
   /// Validate a graph without saving it: unknown node types, missing required params, bad ports, cycles, expression errors. blocking=true means activation would be refused.
@@ -1240,23 +1108,17 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowValidateRequest] createWorkflowValidateRequest (required):
-  Future<Response> createWorkflowValidateWithHttpInfo(CreateWorkflowValidateRequest createWorkflowValidateRequest,) async {
-    // Verify required params are set.
-    if (createWorkflowValidateRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowValidateRequest');
-    }
-
+  Future<Response> createWorkflowValidateWithHttpInfo(CreateWorkflowValidateRequest createWorkflowValidateRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/validate';
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowValidateRequest;
+    Object? postBody = createWorkflowValidateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1267,8 +1129,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1277,19 +1139,19 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [CreateWorkflowValidateRequest] createWorkflowValidateRequest (required):
-  Future<CreateWorkflowValidateResponse> createWorkflowValidate(CreateWorkflowValidateRequest createWorkflowValidateRequest,) async {
-    final response = await createWorkflowValidateWithHttpInfo(createWorkflowValidateRequest,);
+  Future<CreateWorkflowValidateResponse?> createWorkflowValidate(CreateWorkflowValidateRequest createWorkflowValidateRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowValidateWithHttpInfo(createWorkflowValidateRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowValidateResponse',) as CreateWorkflowValidateResponse;
     
     }
-    return Future<CreateWorkflowValidateResponse>.value();
+    return null;
   }
 
   /// Restore an earlier version's graph as a new version. Pass version (the current one you read) to refuse the restore when someone saved meanwhile (409). Body optional: { version?: integer }.
@@ -1305,28 +1167,19 @@ class WorkflowsApi {
   ///   The version number to restore.
   ///
   /// * [CreateWorkflowVersionRestoreRequest] createWorkflowVersionRestoreRequest:
-  Future<Response> createWorkflowVersionRestoreWithHttpInfo(String id, int v, { CreateWorkflowVersionRestoreRequest createWorkflowVersionRestoreRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (v == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: v');
-    }
-
+  Future<Response> createWorkflowVersionRestoreWithHttpInfo(String id, int v, { CreateWorkflowVersionRestoreRequest? createWorkflowVersionRestoreRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/{id}/versions/{v}/restore'
       .replaceAll('{id}', id)
       .replaceAll('{v}', v.toString());
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowVersionRestoreRequest;
+    Object? postBody = createWorkflowVersionRestoreRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1337,8 +1190,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1353,19 +1206,19 @@ class WorkflowsApi {
   ///   The version number to restore.
   ///
   /// * [CreateWorkflowVersionRestoreRequest] createWorkflowVersionRestoreRequest:
-  Future<WorkflowResponse> createWorkflowVersionRestore(String id, int v, { CreateWorkflowVersionRestoreRequest createWorkflowVersionRestoreRequest, }) async {
-    final response = await createWorkflowVersionRestoreWithHttpInfo(id, v,  createWorkflowVersionRestoreRequest: createWorkflowVersionRestoreRequest, );
+  Future<WorkflowResponse?> createWorkflowVersionRestore(String id, int v, { CreateWorkflowVersionRestoreRequest? createWorkflowVersionRestoreRequest, Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowVersionRestoreWithHttpInfo(id, v, createWorkflowVersionRestoreRequest: createWorkflowVersionRestoreRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'WorkflowResponse',) as WorkflowResponse;
     
     }
-    return Future<WorkflowResponse>.value();
+    return null;
   }
 
   /// Issue a new inbound URL for an on.webhook trigger node (the old one stops working). The URL, and the signing secret when withSecret=true, are returned ONCE: store them now.
@@ -1381,31 +1234,19 @@ class WorkflowsApi {
   ///   The on.webhook trigger node id.
   ///
   /// * [CreateWorkflowWebhookRotateRequest] createWorkflowWebhookRotateRequest (required):
-  Future<Response> createWorkflowWebhookRotateWithHttpInfo(String id, String nodeId, CreateWorkflowWebhookRotateRequest createWorkflowWebhookRotateRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (nodeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: nodeId');
-    }
-    if (createWorkflowWebhookRotateRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowWebhookRotateRequest');
-    }
-
+  Future<Response> createWorkflowWebhookRotateWithHttpInfo(String id, String nodeId, CreateWorkflowWebhookRotateRequest createWorkflowWebhookRotateRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/{id}/webhooks/{nodeId}/rotate'
       .replaceAll('{id}', id)
       .replaceAll('{nodeId}', nodeId);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowWebhookRotateRequest;
+    Object? postBody = createWorkflowWebhookRotateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1416,8 +1257,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1432,19 +1273,19 @@ class WorkflowsApi {
   ///   The on.webhook trigger node id.
   ///
   /// * [CreateWorkflowWebhookRotateRequest] createWorkflowWebhookRotateRequest (required):
-  Future<CreateWorkflowWebhookRotateResponse> createWorkflowWebhookRotate(String id, String nodeId, CreateWorkflowWebhookRotateRequest createWorkflowWebhookRotateRequest,) async {
-    final response = await createWorkflowWebhookRotateWithHttpInfo(id, nodeId, createWorkflowWebhookRotateRequest,);
+  Future<CreateWorkflowWebhookRotateResponse?> createWorkflowWebhookRotate(String id, String nodeId, CreateWorkflowWebhookRotateRequest createWorkflowWebhookRotateRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createWorkflowWebhookRotateWithHttpInfo(id, nodeId, createWorkflowWebhookRotateRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorkflowWebhookRotateResponse',) as CreateWorkflowWebhookRotateResponse;
     
     }
-    return Future<CreateWorkflowWebhookRotateResponse>.value();
+    return null;
   }
 
   /// Delete (archive) a workflow: its triggers stop, open runs are cancelled, run history stays readable.
@@ -1455,24 +1296,18 @@ class WorkflowsApi {
   ///
   /// * [String] id (required):
   ///   Workflow id.
-  Future<Response> deleteWorkflowWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteWorkflowWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1483,8 +1318,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1494,19 +1329,19 @@ class WorkflowsApi {
   ///
   /// * [String] id (required):
   ///   Workflow id.
-  Future<DeleteWorkflowResponse> deleteWorkflow(String id,) async {
-    final response = await deleteWorkflowWithHttpInfo(id,);
+  Future<DeleteWorkflowResponse?> deleteWorkflow(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteWorkflowWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteWorkflowResponse',) as DeleteWorkflowResponse;
     
     }
-    return Future<DeleteWorkflowResponse>.value();
+    return null;
   }
 
   /// Delete a workflow chain (cascades steps + runs).
@@ -1518,24 +1353,18 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteWorkflowChainWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteWorkflowChainWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-chains/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1546,8 +1375,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1558,19 +1387,19 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteWorkflowChain(String id,) async {
-    final response = await deleteWorkflowChainWithHttpInfo(id,);
+  Future<OkResponse?> deleteWorkflowChain(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteWorkflowChainWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Get one workflow with its full graph and current version.
@@ -1581,24 +1410,18 @@ class WorkflowsApi {
   ///
   /// * [String] id (required):
   ///   Workflow id.
-  Future<Response> getWorkflowWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getWorkflowWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1609,8 +1432,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1620,36 +1443,35 @@ class WorkflowsApi {
   ///
   /// * [String] id (required):
   ///   Workflow id.
-  Future<GetWorkflowResponse> getWorkflow(String id,) async {
-    final response = await getWorkflowWithHttpInfo(id,);
+  Future<GetWorkflowResponse?> getWorkflow(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getWorkflowWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorkflowResponse',) as GetWorkflowResponse;
     
     }
-    return Future<GetWorkflowResponse>.value();
+    return null;
   }
 
   /// Everything needed to build a workflow: every node type (params, ports, output fields, risk, platforms capability), which platforms each capability covers and which of those you have connected, the expression helpers and bindings ({{ $json.listingId }}…) and the condition operators. Read this before composing a graph rather than guessing node types or param keys.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getWorkflowCatalogWithHttpInfo() async {
+  Future<Response> getWorkflowCatalogWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/catalog';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1660,25 +1482,25 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Everything needed to build a workflow: every node type (params, ports, output fields, risk, platforms capability), which platforms each capability covers and which of those you have connected, the expression helpers and bindings ({{ $json.listingId }}…) and the condition operators. Read this before composing a graph rather than guessing node types or param keys.
-  Future<GetWorkflowCatalogResponse> getWorkflowCatalog() async {
-    final response = await getWorkflowCatalogWithHttpInfo();
+  Future<GetWorkflowCatalogResponse?> getWorkflowCatalog({ Future<void>? abortTrigger, }) async {
+    final response = await getWorkflowCatalogWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorkflowCatalogResponse',) as GetWorkflowCatalogResponse;
     
     }
-    return Future<GetWorkflowCatalogResponse>.value();
+    return null;
   }
 
   /// Get one workflow chain with its steps.
@@ -1690,24 +1512,18 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getWorkflowChainWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getWorkflowChainWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-chains/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1718,8 +1534,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1730,19 +1546,19 @@ class WorkflowsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetWorkflowChainResponse> getWorkflowChain(String id,) async {
-    final response = await getWorkflowChainWithHttpInfo(id,);
+  Future<GetWorkflowChainResponse?> getWorkflowChain(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getWorkflowChainWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorkflowChainResponse',) as GetWorkflowChainResponse;
     
     }
-    return Future<GetWorkflowChainResponse>.value();
+    return null;
   }
 
   /// Export a workflow as a portable document (format crossly.workflow) that POST /v1/workflows/import accepts. Credentials and account handles are stripped; pinned test data only with pinnedData=true. The document carries \"$schema\": \"https://crossly.net/schemas/workflow-v1.json\" and downloads as <name>.crossly-workflow.json, so editors validate the saved file.
@@ -1756,28 +1572,22 @@ class WorkflowsApi {
   ///
   /// * [String] pinnedData:
   ///   Keep the nodes' pinned test data.
-  Future<Response> getWorkflowExportWithHttpInfo(String id, { String pinnedData, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getWorkflowExportWithHttpInfo(String id, { String? pinnedData, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/{id}/export'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (pinnedData != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pinnedData', pinnedData));
+      queryParams.addAll(_queryParams('', 'pinnedData', pinnedData));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1788,8 +1598,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1802,19 +1612,19 @@ class WorkflowsApi {
   ///
   /// * [String] pinnedData:
   ///   Keep the nodes' pinned test data.
-  Future<GetWorkflowExportResponse> getWorkflowExport(String id, { String pinnedData, }) async {
-    final response = await getWorkflowExportWithHttpInfo(id,  pinnedData: pinnedData, );
+  Future<GetWorkflowExportResponse?> getWorkflowExport(String id, { String? pinnedData, Future<void>? abortTrigger, }) async {
+    final response = await getWorkflowExportWithHttpInfo(id, pinnedData: pinnedData, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorkflowExportResponse',) as GetWorkflowExportResponse;
     
     }
-    return Future<GetWorkflowExportResponse>.value();
+    return null;
   }
 
   /// One run: its summary, the graph version it ran, and every node execution (status, item counts per port, timing, errors). Item data per node: GET …/nodes/{nodeId}.
@@ -1825,24 +1635,18 @@ class WorkflowsApi {
   ///
   /// * [String] runId (required):
   ///   Workflow run id.
-  Future<Response> getWorkflowRunWithHttpInfo(String runId,) async {
-    // Verify required params are set.
-    if (runId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: runId');
-    }
-
+  Future<Response> getWorkflowRunWithHttpInfo(String runId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-runs/{runId}'
       .replaceAll('{runId}', runId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1853,8 +1657,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1864,19 +1668,19 @@ class WorkflowsApi {
   ///
   /// * [String] runId (required):
   ///   Workflow run id.
-  Future<GetWorkflowRunResponse> getWorkflowRun(String runId,) async {
-    final response = await getWorkflowRunWithHttpInfo(runId,);
+  Future<GetWorkflowRunResponse?> getWorkflowRun(String runId, { Future<void>? abortTrigger, }) async {
+    final response = await getWorkflowRunWithHttpInfo(runId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorkflowRunResponse',) as GetWorkflowRunResponse;
     
     }
-    return Future<GetWorkflowRunResponse>.value();
+    return null;
   }
 
   /// Every execution of one node in a run with its input and output items (each port keeps the first 50 items, 16 KB per item; truncated=true when cut). Data older than the retention window, or not kept by settings.saveSuccessData=false, is pruned: that execution has input/output null and pruned=true, and when every execution is pruned the response is { data: null, meta: { pruned: true } } (never an empty list).
@@ -1890,28 +1694,19 @@ class WorkflowsApi {
   ///
   /// * [String] nodeId (required):
   ///   Node id within the run's graph.
-  Future<Response> getWorkflowRunNodeWithHttpInfo(String runId, String nodeId,) async {
-    // Verify required params are set.
-    if (runId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: runId');
-    }
-    if (nodeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: nodeId');
-    }
-
+  Future<Response> getWorkflowRunNodeWithHttpInfo(String runId, String nodeId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-runs/{runId}/nodes/{nodeId}'
       .replaceAll('{runId}', runId)
       .replaceAll('{nodeId}', nodeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1922,8 +1717,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1936,19 +1731,19 @@ class WorkflowsApi {
   ///
   /// * [String] nodeId (required):
   ///   Node id within the run's graph.
-  Future<GetWorkflowRunNodeResponse> getWorkflowRunNode(String runId, String nodeId,) async {
-    final response = await getWorkflowRunNodeWithHttpInfo(runId, nodeId,);
+  Future<GetWorkflowRunNodeResponse?> getWorkflowRunNode(String runId, String nodeId, { Future<void>? abortTrigger, }) async {
+    final response = await getWorkflowRunNodeWithHttpInfo(runId, nodeId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorkflowRunNodeResponse',) as GetWorkflowRunNodeResponse;
     
     }
-    return Future<GetWorkflowRunNodeResponse>.value();
+    return null;
   }
 
   /// Everything waiting on the seller in one queue, newest first: workflow approval steps, reprice proposals from rules that ask first, and detected events whose rule asked before acting. Each item has a `kind`. Decide one with POST /v1/approvals/{kind}/{id}/decide.
@@ -1968,33 +1763,30 @@ class WorkflowsApi {
   ///
   /// * [int] limit:
   ///   Rows per page (1-100).
-  Future<Response> listApprovalsWithHttpInfo({ String kinds, String state, int page, int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listApprovalsWithHttpInfo({ String? kinds, String? state, int? page, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/approvals';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (kinds != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'kinds', kinds));
+      queryParams.addAll(_queryParams('', 'kinds', kinds));
     }
     if (state != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'state', state));
+      queryParams.addAll(_queryParams('', 'state', state));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2005,8 +1797,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2025,19 +1817,19 @@ class WorkflowsApi {
   ///
   /// * [int] limit:
   ///   Rows per page (1-100).
-  Future<ListApprovalsResponse> listApprovals({ String kinds, String state, int page, int limit, }) async {
-    final response = await listApprovalsWithHttpInfo( kinds: kinds, state: state, page: page, limit: limit, );
+  Future<ListApprovalsResponse?> listApprovals({ String? kinds, String? state, int? page, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listApprovalsWithHttpInfo(kinds: kinds, state: state, page: page, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListApprovalsResponse',) as ListApprovalsResponse;
     
     }
-    return Future<ListApprovalsResponse>.value();
+    return null;
   }
 
   /// Approval requests from flow.approval nodes, newest first (pending only unless status says otherwise). Decide one with POST /v1/workflow-approvals/{id}/decide.
@@ -2057,33 +1849,30 @@ class WorkflowsApi {
   ///
   /// * [int] limit:
   ///   Rows per page (1-100).
-  Future<Response> listWorkflowApprovalsWithHttpInfo({ String status, String workflowId, int page, int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listWorkflowApprovalsWithHttpInfo({ String? status, String? workflowId, int? page, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-approvals';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (workflowId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'workflowId', workflowId));
+      queryParams.addAll(_queryParams('', 'workflowId', workflowId));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2094,8 +1883,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2114,19 +1903,19 @@ class WorkflowsApi {
   ///
   /// * [int] limit:
   ///   Rows per page (1-100).
-  Future<ListWorkflowApprovalsResponse> listWorkflowApprovals({ String status, String workflowId, int page, int limit, }) async {
-    final response = await listWorkflowApprovalsWithHttpInfo( status: status, workflowId: workflowId, page: page, limit: limit, );
+  Future<ListWorkflowApprovalsResponse?> listWorkflowApprovals({ String? status, String? workflowId, int? page, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listWorkflowApprovalsWithHttpInfo(status: status, workflowId: workflowId, page: page, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWorkflowApprovalsResponse',) as ListWorkflowApprovalsResponse;
     
     }
-    return Future<ListWorkflowApprovalsResponse>.value();
+    return null;
   }
 
   /// List workflow chains with their step graph.
@@ -2134,18 +1923,17 @@ class WorkflowsApi {
   /// Deprecated: workflow chains are workflows now. Use /v1/workflows.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWorkflowChainsWithHttpInfo() async {
+  Future<Response> listWorkflowChainsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-chains';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2156,27 +1944,27 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List workflow chains with their step graph.
   ///
   /// Deprecated: workflow chains are workflows now. Use /v1/workflows.
-  Future<ListWorkflowChainsResponse> listWorkflowChains() async {
-    final response = await listWorkflowChainsWithHttpInfo();
+  Future<ListWorkflowChainsResponse?> listWorkflowChains({ Future<void>? abortTrigger, }) async {
+    final response = await listWorkflowChainsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWorkflowChainsResponse',) as ListWorkflowChainsResponse;
     
     }
-    return Future<ListWorkflowChainsResponse>.value();
+    return null;
   }
 
   /// Run history of one workflow, newest first, with per-node status and item counts.
@@ -2205,43 +1993,37 @@ class WorkflowsApi {
   ///
   /// * [int] limit:
   ///   Rows per page (1-100).
-  Future<Response> listWorkflowRunsWithHttpInfo(String id, { String status, String mode, DateTime since, DateTime until, int page, int limit, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listWorkflowRunsWithHttpInfo(String id, { String? status, String? mode, DateTime? since, DateTime? until, int? page, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/{id}/runs'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (mode != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'mode', mode));
+      queryParams.addAll(_queryParams('', 'mode', mode));
     }
     if (since != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'since', since));
+      queryParams.addAll(_queryParams('', 'since', since));
     }
     if (until != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'until', until));
+      queryParams.addAll(_queryParams('', 'until', until));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2252,8 +2034,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2281,19 +2063,19 @@ class WorkflowsApi {
   ///
   /// * [int] limit:
   ///   Rows per page (1-100).
-  Future<ListWorkflowRunsResponse> listWorkflowRuns(String id, { String status, String mode, DateTime since, DateTime until, int page, int limit, }) async {
-    final response = await listWorkflowRunsWithHttpInfo(id,  status: status, mode: mode, since: since, until: until, page: page, limit: limit, );
+  Future<ListWorkflowRunsResponse?> listWorkflowRuns(String id, { String? status, String? mode, DateTime? since, DateTime? until, int? page, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listWorkflowRunsWithHttpInfo(id, status: status, mode: mode, since: since, until: until, page: page, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWorkflowRunsResponse',) as ListWorkflowRunsResponse;
     
     }
-    return Future<ListWorkflowRunsResponse>.value();
+    return null;
   }
 
   /// Runs of every workflow, newest first. Filter by workflow, status, mode and time.
@@ -2322,42 +2104,39 @@ class WorkflowsApi {
   ///
   /// * [int] limit:
   ///   Rows per page (1-100).
-  Future<Response> listWorkflowRuns2WithHttpInfo({ String workflowId, String status, String mode, DateTime since, DateTime until, int page, int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listWorkflowRuns2WithHttpInfo({ String? workflowId, String? status, String? mode, DateTime? since, DateTime? until, int? page, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-runs';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (workflowId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'workflowId', workflowId));
+      queryParams.addAll(_queryParams('', 'workflowId', workflowId));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (mode != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'mode', mode));
+      queryParams.addAll(_queryParams('', 'mode', mode));
     }
     if (since != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'since', since));
+      queryParams.addAll(_queryParams('', 'since', since));
     }
     if (until != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'until', until));
+      queryParams.addAll(_queryParams('', 'until', until));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2368,8 +2147,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2397,36 +2176,35 @@ class WorkflowsApi {
   ///
   /// * [int] limit:
   ///   Rows per page (1-100).
-  Future<ListWorkflowRunsResponse> listWorkflowRuns2({ String workflowId, String status, String mode, DateTime since, DateTime until, int page, int limit, }) async {
-    final response = await listWorkflowRuns2WithHttpInfo( workflowId: workflowId, status: status, mode: mode, since: since, until: until, page: page, limit: limit, );
+  Future<ListWorkflowRunsResponse?> listWorkflowRuns2({ String? workflowId, String? status, String? mode, DateTime? since, DateTime? until, int? page, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listWorkflowRuns2WithHttpInfo(workflowId: workflowId, status: status, mode: mode, since: since, until: until, page: page, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWorkflowRunsResponse',) as ListWorkflowRunsResponse;
     
     }
-    return Future<ListWorkflowRunsResponse>.value();
+    return null;
   }
 
   /// Every live or upcoming sale (a sales event started by a sale.start node) with the workflow that runs it: percent off, window, and how many listings it applies to.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWorkflowSaleActiveWithHttpInfo() async {
+  Future<Response> listWorkflowSaleActiveWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/sales/active';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2437,25 +2215,25 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Every live or upcoming sale (a sales event started by a sale.start node) with the workflow that runs it: percent off, window, and how many listings it applies to.
-  Future<ListWorkflowSaleActiveResponse> listWorkflowSaleActive() async {
-    final response = await listWorkflowSaleActiveWithHttpInfo();
+  Future<ListWorkflowSaleActiveResponse?> listWorkflowSaleActive({ Future<void>? abortTrigger, }) async {
+    final response = await listWorkflowSaleActiveWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWorkflowSaleActiveResponse',) as ListWorkflowSaleActiveResponse;
     
     }
-    return Future<ListWorkflowSaleActiveResponse>.value();
+    return null;
   }
 
   /// Ready-made workflows (weekend sale, stale-listing markdowns, offer responder, ship-by alerts…), each a complete graph plus the setup fields its \"use\" call asks for.
@@ -2469,27 +2247,24 @@ class WorkflowsApi {
   ///
   /// * [String] q:
   ///   Matches name, description, category or tags.
-  Future<Response> listWorkflowTemplatesWithHttpInfo({ String category, String q, }) async {
-    // Verify required params are set.
-
+  Future<Response> listWorkflowTemplatesWithHttpInfo({ String? category, String? q, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/templates';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2500,8 +2275,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2514,19 +2289,19 @@ class WorkflowsApi {
   ///
   /// * [String] q:
   ///   Matches name, description, category or tags.
-  Future<ListWorkflowTemplatesResponse> listWorkflowTemplates({ String category, String q, }) async {
-    final response = await listWorkflowTemplatesWithHttpInfo( category: category, q: q, );
+  Future<ListWorkflowTemplatesResponse?> listWorkflowTemplates({ String? category, String? q, Future<void>? abortTrigger, }) async {
+    final response = await listWorkflowTemplatesWithHttpInfo(category: category, q: q, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWorkflowTemplatesResponse',) as ListWorkflowTemplatesResponse;
     
     }
-    return Future<ListWorkflowTemplatesResponse>.value();
+    return null;
   }
 
   /// The saved versions of a workflow, newest first (restore one with POST …/versions/{v}/restore).
@@ -2537,24 +2312,18 @@ class WorkflowsApi {
   ///
   /// * [String] id (required):
   ///   Workflow id.
-  Future<Response> listWorkflowVersionsWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listWorkflowVersionsWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/{id}/versions'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2565,8 +2334,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2576,19 +2345,19 @@ class WorkflowsApi {
   ///
   /// * [String] id (required):
   ///   Workflow id.
-  Future<ListWorkflowVersionsResponse> listWorkflowVersions(String id,) async {
-    final response = await listWorkflowVersionsWithHttpInfo(id,);
+  Future<ListWorkflowVersionsResponse?> listWorkflowVersions(String id, { Future<void>? abortTrigger, }) async {
+    final response = await listWorkflowVersionsWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWorkflowVersionsResponse',) as ListWorkflowVersionsResponse;
     
     }
-    return Future<ListWorkflowVersionsResponse>.value();
+    return null;
   }
 
   /// List workflows, newest change first. A workflow is a graph of nodes: one or more triggers, then actions, lookups and flow nodes (if, switch, wait, approval…). Each row carries its trigger and node types and a 7-day run sparkline, not the graph (GET /v1/workflows/{id} has it).
@@ -2614,39 +2383,36 @@ class WorkflowsApi {
   ///
   /// * [String] legacyRef:
   ///   The workflow an old automation became: rule:<id>, chain:<id> or sale_event:<id>.
-  Future<Response> listWorkflowsWithHttpInfo({ String active, String tag, String trigger, String triggerFamily, String q, String legacyRef, }) async {
-    // Verify required params are set.
-
+  Future<Response> listWorkflowsWithHttpInfo({ String? active, String? tag, String? trigger, String? triggerFamily, String? q, String? legacyRef, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (active != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'active', active));
+      queryParams.addAll(_queryParams('', 'active', active));
     }
     if (tag != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tag', tag));
+      queryParams.addAll(_queryParams('', 'tag', tag));
     }
     if (trigger != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'trigger', trigger));
+      queryParams.addAll(_queryParams('', 'trigger', trigger));
     }
     if (triggerFamily != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'triggerFamily', triggerFamily));
+      queryParams.addAll(_queryParams('', 'triggerFamily', triggerFamily));
     }
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (legacyRef != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'legacyRef', legacyRef));
+      queryParams.addAll(_queryParams('', 'legacyRef', legacyRef));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2657,8 +2423,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2683,19 +2449,19 @@ class WorkflowsApi {
   ///
   /// * [String] legacyRef:
   ///   The workflow an old automation became: rule:<id>, chain:<id> or sale_event:<id>.
-  Future<ListWorkflowsResponse> listWorkflows({ String active, String tag, String trigger, String triggerFamily, String q, String legacyRef, }) async {
-    final response = await listWorkflowsWithHttpInfo( active: active, tag: tag, trigger: trigger, triggerFamily: triggerFamily, q: q, legacyRef: legacyRef, );
+  Future<ListWorkflowsResponse?> listWorkflows({ String? active, String? tag, String? trigger, String? triggerFamily, String? q, String? legacyRef, Future<void>? abortTrigger, }) async {
+    final response = await listWorkflowsWithHttpInfo(active: active, tag: tag, trigger: trigger, triggerFamily: triggerFamily, q: q, legacyRef: legacyRef, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWorkflowsResponse',) as ListWorkflowsResponse;
     
     }
-    return Future<ListWorkflowsResponse>.value();
+    return null;
   }
 
   /// Save a workflow. Pass the version you edited: a save over a newer version is 409 version_conflict (re-read and merge). Saving an active workflow validates it like activation does (422 with issues).
@@ -2708,27 +2474,18 @@ class WorkflowsApi {
   ///   Workflow id.
   ///
   /// * [UpdateWorkflowRequest] updateWorkflowRequest (required):
-  Future<Response> updateWorkflowWithHttpInfo(String id, UpdateWorkflowRequest updateWorkflowRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateWorkflowRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateWorkflowRequest');
-    }
-
+  Future<Response> updateWorkflowWithHttpInfo(String id, UpdateWorkflowRequest updateWorkflowRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflows/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateWorkflowRequest;
+    Object? postBody = updateWorkflowRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2739,8 +2496,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2752,19 +2509,19 @@ class WorkflowsApi {
   ///   Workflow id.
   ///
   /// * [UpdateWorkflowRequest] updateWorkflowRequest (required):
-  Future<WorkflowResponse> updateWorkflow(String id, UpdateWorkflowRequest updateWorkflowRequest,) async {
-    final response = await updateWorkflowWithHttpInfo(id, updateWorkflowRequest,);
+  Future<WorkflowResponse?> updateWorkflow(String id, UpdateWorkflowRequest updateWorkflowRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateWorkflowWithHttpInfo(id, updateWorkflowRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'WorkflowResponse',) as WorkflowResponse;
     
     }
-    return Future<WorkflowResponse>.value();
+    return null;
   }
 
   /// Replace a workflow chain wholesale.
@@ -2778,27 +2535,18 @@ class WorkflowsApi {
   /// * [String] id (required):
   ///
   /// * [CreateWorkflowChainRequest] createWorkflowChainRequest (required):
-  Future<Response> updateWorkflowChainWithHttpInfo(String id, CreateWorkflowChainRequest createWorkflowChainRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createWorkflowChainRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createWorkflowChainRequest');
-    }
-
+  Future<Response> updateWorkflowChainWithHttpInfo(String id, CreateWorkflowChainRequest createWorkflowChainRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/workflow-chains/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorkflowChainRequest;
+    Object? postBody = createWorkflowChainRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2809,8 +2557,8 @@ class WorkflowsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2823,18 +2571,18 @@ class WorkflowsApi {
   /// * [String] id (required):
   ///
   /// * [CreateWorkflowChainRequest] createWorkflowChainRequest (required):
-  Future<OkResponse> updateWorkflowChain(String id, CreateWorkflowChainRequest createWorkflowChainRequest,) async {
-    final response = await updateWorkflowChainWithHttpInfo(id, createWorkflowChainRequest,);
+  Future<OkResponse?> updateWorkflowChain(String id, CreateWorkflowChainRequest createWorkflowChainRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateWorkflowChainWithHttpInfo(id, createWorkflowChainRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 }

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class ListActionLogHistogramItem {
   /// Returns a new [ListActionLogHistogramItem] instance.
   ListActionLogHistogramItem({
-    @required this.at,
-    @required this.count,
+    required this.at,
+    required this.count,
   });
 
   String at;
@@ -23,71 +23,95 @@ class ListActionLogHistogramItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListActionLogHistogramItem &&
-     other.at == at &&
-     other.count == count;
+    other.at == at &&
+    other.count == count;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (at == null ? 0 : at.hashCode) +
-    (count == null ? 0 : count.hashCode);
+    // ignore: unnecessary_parenthesis
+    (at.hashCode) +
+    (count.hashCode);
 
   @override
   String toString() => 'ListActionLogHistogramItem[at=$at, count=$count]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'at'] = at;
-      json[r'count'] = count;
+      json[r'at'] = this.at;
+      json[r'count'] = this.count;
     return json;
   }
 
   /// Returns a new [ListActionLogHistogramItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListActionLogHistogramItem fromJson(dynamic value) {
+  static ListActionLogHistogramItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'at'), 'Required key "ListActionLogHistogramItem[at]" is missing from JSON.');
+        assert(json[r'at'] != null, 'Required key "ListActionLogHistogramItem[at]" has a null value in JSON.');
+        assert(json.containsKey(r'count'), 'Required key "ListActionLogHistogramItem[count]" is missing from JSON.');
+        assert(json[r'count'] != null, 'Required key "ListActionLogHistogramItem[count]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListActionLogHistogramItem(
-        at: mapValueOfType<String>(json, r'at'),
-        count: json[r'count'] == null
-          ? null
-          : num.parse(json[r'count'].toString()),
+        at: mapValueOfType<String>(json, r'at')!,
+        count: num.parse('${json[r'count']}'),
       );
     }
     return null;
   }
 
-  static List<ListActionLogHistogramItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListActionLogHistogramItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListActionLogHistogramItem>[];
+  static List<ListActionLogHistogramItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListActionLogHistogramItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListActionLogHistogramItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListActionLogHistogramItem> mapFromJson(dynamic json) {
     final map = <String, ListActionLogHistogramItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListActionLogHistogramItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListActionLogHistogramItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListActionLogHistogramItem-objects as value to a dart map
-  static Map<String, List<ListActionLogHistogramItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListActionLogHistogramItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListActionLogHistogramItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListActionLogHistogramItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListActionLogHistogramItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'at',
+    'count',
+  };
 }
 

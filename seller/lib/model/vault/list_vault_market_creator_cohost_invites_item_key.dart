@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,14 +13,14 @@ part of openapi.api;
 class ListVaultMarketCreatorCohostInvitesItemKey {
   /// Returns a new [ListVaultMarketCreatorCohostInvitesItemKey] instance.
   ListVaultMarketCreatorCohostInvitesItemKey({
-    @required this.id,
-    @required this.slug,
-    @required this.title,
-    @required this.status,
-    @required this.bookKey,
+    required this.id,
+    required this.slug,
+    required this.title,
+    required this.status,
+    required this.bookKey,
     this.opensAt,
     this.liveStreamId,
-    @required this.openingHref,
+    required this.openingHref,
     this.showHref,
   });
 
@@ -34,58 +34,64 @@ class ListVaultMarketCreatorCohostInvitesItemKey {
 
   String bookKey;
 
-  String opensAt;
+  String? opensAt;
 
-  String liveStreamId;
+  String? liveStreamId;
 
   String openingHref;
 
-  String showHref;
+  String? showHref;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketCreatorCohostInvitesItemKey &&
-     other.id == id &&
-     other.slug == slug &&
-     other.title == title &&
-     other.status == status &&
-     other.bookKey == bookKey &&
-     other.opensAt == opensAt &&
-     other.liveStreamId == liveStreamId &&
-     other.openingHref == openingHref &&
-     other.showHref == showHref;
+    other.id == id &&
+    other.slug == slug &&
+    other.title == title &&
+    other.status == status &&
+    other.bookKey == bookKey &&
+    other.opensAt == opensAt &&
+    other.liveStreamId == liveStreamId &&
+    other.openingHref == openingHref &&
+    other.showHref == showHref;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (opensAt == null ? 0 : opensAt.hashCode) +
-    (liveStreamId == null ? 0 : liveStreamId.hashCode) +
-    (openingHref == null ? 0 : openingHref.hashCode) +
-    (showHref == null ? 0 : showHref.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (slug.hashCode) +
+    (title.hashCode) +
+    (status.hashCode) +
+    (bookKey.hashCode) +
+    (opensAt == null ? 0 : opensAt!.hashCode) +
+    (liveStreamId == null ? 0 : liveStreamId!.hashCode) +
+    (openingHref.hashCode) +
+    (showHref == null ? 0 : showHref!.hashCode);
 
   @override
   String toString() => 'ListVaultMarketCreatorCohostInvitesItemKey[id=$id, slug=$slug, title=$title, status=$status, bookKey=$bookKey, opensAt=$opensAt, liveStreamId=$liveStreamId, openingHref=$openingHref, showHref=$showHref]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'slug'] = slug;
-      json[r'title'] = title;
-      json[r'status'] = status;
-      json[r'bookKey'] = bookKey;
-    if (opensAt != null) {
-      json[r'opensAt'] = opensAt;
+      json[r'id'] = this.id;
+      json[r'slug'] = this.slug;
+      json[r'title'] = this.title;
+      json[r'status'] = this.status;
+      json[r'bookKey'] = this.bookKey;
+    if (this.opensAt != null) {
+      json[r'opensAt'] = this.opensAt;
+    } else {
+      json[r'opensAt'] = null;
     }
-    if (liveStreamId != null) {
-      json[r'liveStreamId'] = liveStreamId;
+    if (this.liveStreamId != null) {
+      json[r'liveStreamId'] = this.liveStreamId;
+    } else {
+      json[r'liveStreamId'] = null;
     }
-      json[r'openingHref'] = openingHref;
-    if (showHref != null) {
-      json[r'showHref'] = showHref;
+      json[r'openingHref'] = this.openingHref;
+    if (this.showHref != null) {
+      json[r'showHref'] = this.showHref;
+    } else {
+      json[r'showHref'] = null;
     }
     return json;
   }
@@ -93,92 +99,134 @@ class ListVaultMarketCreatorCohostInvitesItemKey {
   /// Returns a new [ListVaultMarketCreatorCohostInvitesItemKey] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketCreatorCohostInvitesItemKey fromJson(dynamic value) {
+  static ListVaultMarketCreatorCohostInvitesItemKey? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListVaultMarketCreatorCohostInvitesItemKey[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListVaultMarketCreatorCohostInvitesItemKey[id]" has a null value in JSON.');
+        assert(json.containsKey(r'slug'), 'Required key "ListVaultMarketCreatorCohostInvitesItemKey[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "ListVaultMarketCreatorCohostInvitesItemKey[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "ListVaultMarketCreatorCohostInvitesItemKey[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "ListVaultMarketCreatorCohostInvitesItemKey[title]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListVaultMarketCreatorCohostInvitesItemKey[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListVaultMarketCreatorCohostInvitesItemKey[status]" has a null value in JSON.');
+        assert(json.containsKey(r'bookKey'), 'Required key "ListVaultMarketCreatorCohostInvitesItemKey[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "ListVaultMarketCreatorCohostInvitesItemKey[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'openingHref'), 'Required key "ListVaultMarketCreatorCohostInvitesItemKey[openingHref]" is missing from JSON.');
+        assert(json[r'openingHref'] != null, 'Required key "ListVaultMarketCreatorCohostInvitesItemKey[openingHref]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketCreatorCohostInvitesItemKey(
-        id: mapValueOfType<String>(json, r'id'),
-        slug: mapValueOfType<String>(json, r'slug'),
-        title: mapValueOfType<String>(json, r'title'),
-        status: ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum.fromJson(json[r'status']),
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
+        id: mapValueOfType<String>(json, r'id')!,
+        slug: mapValueOfType<String>(json, r'slug')!,
+        title: mapValueOfType<String>(json, r'title')!,
+        status: ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum.fromJson(json[r'status'])!,
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
         opensAt: mapValueOfType<String>(json, r'opensAt'),
         liveStreamId: mapValueOfType<String>(json, r'liveStreamId'),
-        openingHref: mapValueOfType<String>(json, r'openingHref'),
+        openingHref: mapValueOfType<String>(json, r'openingHref')!,
         showHref: mapValueOfType<String>(json, r'showHref'),
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketCreatorCohostInvitesItemKey> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketCreatorCohostInvitesItemKey.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketCreatorCohostInvitesItemKey>[];
+  static List<ListVaultMarketCreatorCohostInvitesItemKey> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketCreatorCohostInvitesItemKey>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketCreatorCohostInvitesItemKey.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketCreatorCohostInvitesItemKey> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketCreatorCohostInvitesItemKey>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketCreatorCohostInvitesItemKey.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketCreatorCohostInvitesItemKey.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketCreatorCohostInvitesItemKey-objects as value to a dart map
-  static Map<String, List<ListVaultMarketCreatorCohostInvitesItemKey>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketCreatorCohostInvitesItemKey>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketCreatorCohostInvitesItemKey>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketCreatorCohostInvitesItemKey.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketCreatorCohostInvitesItemKey.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'slug',
+    'title',
+    'status',
+    'bookKey',
+    'openingHref',
+  };
 }
 
 
-class ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum._(this.value);
+enum ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum {
+  live._(r'live'),
+  cancelled._(r'cancelled'),
+  opening._(r'opening'),
+  planned._(r'planned'),
+  inviting._(r'inviting'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const live = ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum._(r'live');
-  static const cancelled = ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum._(r'cancelled');
-  static const opening = ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum._(r'opening');
-  static const planned = ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum._(r'planned');
-  static const inviting = ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum._(r'inviting');
+  /// Returns the instance of [ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum? fromJson(dynamic value) => ListVaultMarketCreatorCohostInvitesItemKeyStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum].
-  static const values = <ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum>[
-    live,
-    cancelled,
-    opening,
-    planned,
-    inviting,
-  ];
-
-  static ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum fromJson(dynamic value) =>
-    ListVaultMarketCreatorCohostInvitesItemKeyStatusEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum] to String,
@@ -188,9 +236,10 @@ class ListVaultMarketCreatorCohostInvitesItemKeyStatusEnumTypeTransformer {
 
   const ListVaultMarketCreatorCohostInvitesItemKeyStatusEnumTypeTransformer._();
 
-  String encode(ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum data) => data.value;
+  String encode(ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum.
+  /// Returns the instance of [ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -198,16 +247,19 @@ class ListVaultMarketCreatorCohostInvitesItemKeyStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'live': return ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum.live;
         case r'cancelled': return ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum.cancelled;
         case r'opening': return ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum.opening;
         case r'planned': return ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum.planned;
         case r'inviting': return ListVaultMarketCreatorCohostInvitesItemKeyStatusEnum.inviting;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -215,8 +267,8 @@ class ListVaultMarketCreatorCohostInvitesItemKeyStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketCreatorCohostInvitesItemKeyStatusEnumTypeTransformer] instance.
-  static ListVaultMarketCreatorCohostInvitesItemKeyStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketCreatorCohostInvitesItemKeyStatusEnumTypeTransformer? _instance;
 }
 
 

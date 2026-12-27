@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class WorldsGalleryApi {
-  WorldsGalleryApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  WorldsGalleryApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,24 +25,18 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [CreateWorldExperienceGalleryRequest] createWorldExperienceGalleryRequest:
-  Future<Response> createWorldExperienceGalleryWithHttpInfo(String experienceId, { CreateWorldExperienceGalleryRequest createWorldExperienceGalleryRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-
+  Future<Response> createWorldExperienceGalleryWithHttpInfo(String experienceId, { CreateWorldExperienceGalleryRequest? createWorldExperienceGalleryRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/gallery'
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorldExperienceGalleryRequest;
+    Object? postBody = createWorldExperienceGalleryRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -53,8 +47,8 @@ class WorldsGalleryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -65,19 +59,19 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [CreateWorldExperienceGalleryRequest] createWorldExperienceGalleryRequest:
-  Future<WorldExperienceGalleryResponse> createWorldExperienceGallery(String experienceId, { CreateWorldExperienceGalleryRequest createWorldExperienceGalleryRequest, }) async {
-    final response = await createWorldExperienceGalleryWithHttpInfo(experienceId,  createWorldExperienceGalleryRequest: createWorldExperienceGalleryRequest, );
+  Future<WorldExperienceGalleryResponse?> createWorldExperienceGallery(String experienceId, { CreateWorldExperienceGalleryRequest? createWorldExperienceGalleryRequest, Future<void>? abortTrigger, }) async {
+    final response = await createWorldExperienceGalleryWithHttpInfo(experienceId, createWorldExperienceGalleryRequest: createWorldExperienceGalleryRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'WorldExperienceGalleryResponse',) as WorldExperienceGalleryResponse;
     
     }
-    return Future<WorldExperienceGalleryResponse>.value();
+    return null;
   }
 
   /// A presigned upload for a gallery screenshot (JPEG/PNG/WebP/GIF, ≤ 10 MB) or video (MP4/QuickTime/WebM): PUT the file to uploadUrl with the same Content-Type and exact Content-Length, then add publicUrl to the gallery.
@@ -89,24 +83,18 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [CreateWorldExperienceGalleryUploadUrlRequest] createWorldExperienceGalleryUploadUrlRequest:
-  Future<Response> createWorldExperienceGalleryUploadUrlWithHttpInfo(String experienceId, { CreateWorldExperienceGalleryUploadUrlRequest createWorldExperienceGalleryUploadUrlRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-
+  Future<Response> createWorldExperienceGalleryUploadUrlWithHttpInfo(String experienceId, { CreateWorldExperienceGalleryUploadUrlRequest? createWorldExperienceGalleryUploadUrlRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/gallery/upload-url'
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorldExperienceGalleryUploadUrlRequest;
+    Object? postBody = createWorldExperienceGalleryUploadUrlRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -117,8 +105,8 @@ class WorldsGalleryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -129,19 +117,19 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [CreateWorldExperienceGalleryUploadUrlRequest] createWorldExperienceGalleryUploadUrlRequest:
-  Future<CreateWorldExperienceGalleryUploadUrlResponse> createWorldExperienceGalleryUploadUrl(String experienceId, { CreateWorldExperienceGalleryUploadUrlRequest createWorldExperienceGalleryUploadUrlRequest, }) async {
-    final response = await createWorldExperienceGalleryUploadUrlWithHttpInfo(experienceId,  createWorldExperienceGalleryUploadUrlRequest: createWorldExperienceGalleryUploadUrlRequest, );
+  Future<CreateWorldExperienceGalleryUploadUrlResponse?> createWorldExperienceGalleryUploadUrl(String experienceId, { CreateWorldExperienceGalleryUploadUrlRequest? createWorldExperienceGalleryUploadUrlRequest, Future<void>? abortTrigger, }) async {
+    final response = await createWorldExperienceGalleryUploadUrlWithHttpInfo(experienceId, createWorldExperienceGalleryUploadUrlRequest: createWorldExperienceGalleryUploadUrlRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldExperienceGalleryUploadUrlResponse',) as CreateWorldExperienceGalleryUploadUrlResponse;
     
     }
-    return Future<CreateWorldExperienceGalleryUploadUrlResponse>.value();
+    return null;
   }
 
   /// Take an item off the game's page now.
@@ -153,28 +141,19 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] mediaId (required):
-  Future<Response> deleteWorldExperienceGalleryWithHttpInfo(String experienceId, String mediaId,) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (mediaId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: mediaId');
-    }
-
+  Future<Response> deleteWorldExperienceGalleryWithHttpInfo(String experienceId, String mediaId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/gallery/{mediaId}'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{mediaId}', mediaId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -185,8 +164,8 @@ class WorldsGalleryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -197,19 +176,19 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] mediaId (required):
-  Future<DeleteSpatialSceneGrantResponse> deleteWorldExperienceGallery(String experienceId, String mediaId,) async {
-    final response = await deleteWorldExperienceGalleryWithHttpInfo(experienceId, mediaId,);
+  Future<DeleteSpatialSceneGrantResponse?> deleteWorldExperienceGallery(String experienceId, String mediaId, { Future<void>? abortTrigger, }) async {
+    final response = await deleteWorldExperienceGalleryWithHttpInfo(experienceId, mediaId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteSpatialSceneGrantResponse',) as DeleteSpatialSceneGrantResponse;
     
     }
-    return Future<DeleteSpatialSceneGrantResponse>.value();
+    return null;
   }
 
   /// The game's gallery: every screenshot and video with its review state (pending / approved / rejected with the reviewer's note), position and caption, plus the limits.
@@ -219,24 +198,18 @@ class WorldsGalleryApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> getWorldExperienceGalleryWithHttpInfo(String experienceId,) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-
+  Future<Response> getWorldExperienceGalleryWithHttpInfo(String experienceId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/gallery'
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -247,8 +220,8 @@ class WorldsGalleryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -257,19 +230,19 @@ class WorldsGalleryApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<GetWorldExperienceGalleryResponse> getWorldExperienceGallery(String experienceId,) async {
-    final response = await getWorldExperienceGalleryWithHttpInfo(experienceId,);
+  Future<GetWorldExperienceGalleryResponse?> getWorldExperienceGallery(String experienceId, { Future<void>? abortTrigger, }) async {
+    final response = await getWorldExperienceGalleryWithHttpInfo(experienceId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldExperienceGalleryResponse',) as GetWorldExperienceGalleryResponse;
     
     }
-    return Future<GetWorldExperienceGalleryResponse>.value();
+    return null;
   }
 
   /// Change an item's caption (filtered; an approved item with a new caption goes back to review).
@@ -283,28 +256,19 @@ class WorldsGalleryApi {
   /// * [String] mediaId (required):
   ///
   /// * [UpdateWorldExperienceGalleryRequest] updateWorldExperienceGalleryRequest:
-  Future<Response> updateWorldExperienceGalleryWithHttpInfo(String experienceId, String mediaId, { UpdateWorldExperienceGalleryRequest updateWorldExperienceGalleryRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (mediaId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: mediaId');
-    }
-
+  Future<Response> updateWorldExperienceGalleryWithHttpInfo(String experienceId, String mediaId, { UpdateWorldExperienceGalleryRequest? updateWorldExperienceGalleryRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/gallery/{mediaId}'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{mediaId}', mediaId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateWorldExperienceGalleryRequest;
+    Object? postBody = updateWorldExperienceGalleryRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -315,8 +279,8 @@ class WorldsGalleryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -329,19 +293,19 @@ class WorldsGalleryApi {
   /// * [String] mediaId (required):
   ///
   /// * [UpdateWorldExperienceGalleryRequest] updateWorldExperienceGalleryRequest:
-  Future<WorldExperienceGalleryResponse> updateWorldExperienceGallery(String experienceId, String mediaId, { UpdateWorldExperienceGalleryRequest updateWorldExperienceGalleryRequest, }) async {
-    final response = await updateWorldExperienceGalleryWithHttpInfo(experienceId, mediaId,  updateWorldExperienceGalleryRequest: updateWorldExperienceGalleryRequest, );
+  Future<WorldExperienceGalleryResponse?> updateWorldExperienceGallery(String experienceId, String mediaId, { UpdateWorldExperienceGalleryRequest? updateWorldExperienceGalleryRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateWorldExperienceGalleryWithHttpInfo(experienceId, mediaId, updateWorldExperienceGalleryRequest: updateWorldExperienceGalleryRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'WorldExperienceGalleryResponse',) as WorldExperienceGalleryResponse;
     
     }
-    return Future<WorldExperienceGalleryResponse>.value();
+    return null;
   }
 
   /// Set the order on the game's page: the ids you list first, the rest after in their current order.
@@ -353,24 +317,18 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest:
-  Future<Response> updateWorldExperienceGalleryOrderWithHttpInfo(String experienceId, { CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-
+  Future<Response> updateWorldExperienceGalleryOrderWithHttpInfo(String experienceId, { CreateSaleBulkDeleteRequest? createSaleBulkDeleteRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/gallery/order'
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody = createSaleBulkDeleteRequest;
+    Object? postBody = createSaleBulkDeleteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -381,8 +339,8 @@ class WorldsGalleryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -393,19 +351,19 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest:
-  Future<UpdateWorldExperienceGalleryRoleResponse> updateWorldExperienceGalleryOrder(String experienceId, { CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, }) async {
-    final response = await updateWorldExperienceGalleryOrderWithHttpInfo(experienceId,  createSaleBulkDeleteRequest: createSaleBulkDeleteRequest, );
+  Future<UpdateWorldExperienceGalleryRoleResponse?> updateWorldExperienceGalleryOrder(String experienceId, { CreateSaleBulkDeleteRequest? createSaleBulkDeleteRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateWorldExperienceGalleryOrderWithHttpInfo(experienceId, createSaleBulkDeleteRequest: createSaleBulkDeleteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateWorldExperienceGalleryRoleResponse',) as UpdateWorldExperienceGalleryRoleResponse;
     
     }
-    return Future<UpdateWorldExperienceGalleryRoleResponse>.value();
+    return null;
   }
 
   /// Make an item the game's icon or thumbnail (an image), its trailer (a video), or put it back in the gallery. The previous holder of that role goes back to the gallery.
@@ -419,28 +377,19 @@ class WorldsGalleryApi {
   /// * [String] mediaId (required):
   ///
   /// * [UpdateWorldExperienceGalleryRoleRequest] updateWorldExperienceGalleryRoleRequest:
-  Future<Response> updateWorldExperienceGalleryRoleWithHttpInfo(String experienceId, String mediaId, { UpdateWorldExperienceGalleryRoleRequest updateWorldExperienceGalleryRoleRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (mediaId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: mediaId');
-    }
-
+  Future<Response> updateWorldExperienceGalleryRoleWithHttpInfo(String experienceId, String mediaId, { UpdateWorldExperienceGalleryRoleRequest? updateWorldExperienceGalleryRoleRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/gallery/{mediaId}/role'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{mediaId}', mediaId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateWorldExperienceGalleryRoleRequest;
+    Object? postBody = updateWorldExperienceGalleryRoleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -451,8 +400,8 @@ class WorldsGalleryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -465,19 +414,19 @@ class WorldsGalleryApi {
   /// * [String] mediaId (required):
   ///
   /// * [UpdateWorldExperienceGalleryRoleRequest] updateWorldExperienceGalleryRoleRequest:
-  Future<UpdateWorldExperienceGalleryRoleResponse> updateWorldExperienceGalleryRole(String experienceId, String mediaId, { UpdateWorldExperienceGalleryRoleRequest updateWorldExperienceGalleryRoleRequest, }) async {
-    final response = await updateWorldExperienceGalleryRoleWithHttpInfo(experienceId, mediaId,  updateWorldExperienceGalleryRoleRequest: updateWorldExperienceGalleryRoleRequest, );
+  Future<UpdateWorldExperienceGalleryRoleResponse?> updateWorldExperienceGalleryRole(String experienceId, String mediaId, { UpdateWorldExperienceGalleryRoleRequest? updateWorldExperienceGalleryRoleRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateWorldExperienceGalleryRoleWithHttpInfo(experienceId, mediaId, updateWorldExperienceGalleryRoleRequest: updateWorldExperienceGalleryRoleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateWorldExperienceGalleryRoleResponse',) as UpdateWorldExperienceGalleryRoleResponse;
     
     }
-    return Future<UpdateWorldExperienceGalleryRoleResponse>.value();
+    return null;
   }
 
   /// Set the game's trailer to a YouTube or Vimeo video link (https; youtube.com, youtu.be, vimeo.com, player.vimeo.com only; any other host is 400 trailer_host_not_allowed). It waits for a person like any gallery item; the current trailer goes back to the gallery (an uploaded clip) or off the page (a link).
@@ -489,24 +438,18 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [UpdateWorldExperienceGalleryTrailerUrlRequest] updateWorldExperienceGalleryTrailerUrlRequest:
-  Future<Response> updateWorldExperienceGalleryTrailerUrlWithHttpInfo(String experienceId, { UpdateWorldExperienceGalleryTrailerUrlRequest updateWorldExperienceGalleryTrailerUrlRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-
+  Future<Response> updateWorldExperienceGalleryTrailerUrlWithHttpInfo(String experienceId, { UpdateWorldExperienceGalleryTrailerUrlRequest? updateWorldExperienceGalleryTrailerUrlRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/gallery/trailer-url'
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateWorldExperienceGalleryTrailerUrlRequest;
+    Object? postBody = updateWorldExperienceGalleryTrailerUrlRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -517,8 +460,8 @@ class WorldsGalleryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -529,18 +472,18 @@ class WorldsGalleryApi {
   /// * [String] experienceId (required):
   ///
   /// * [UpdateWorldExperienceGalleryTrailerUrlRequest] updateWorldExperienceGalleryTrailerUrlRequest:
-  Future<WorldExperienceGalleryResponse> updateWorldExperienceGalleryTrailerUrl(String experienceId, { UpdateWorldExperienceGalleryTrailerUrlRequest updateWorldExperienceGalleryTrailerUrlRequest, }) async {
-    final response = await updateWorldExperienceGalleryTrailerUrlWithHttpInfo(experienceId,  updateWorldExperienceGalleryTrailerUrlRequest: updateWorldExperienceGalleryTrailerUrlRequest, );
+  Future<WorldExperienceGalleryResponse?> updateWorldExperienceGalleryTrailerUrl(String experienceId, { UpdateWorldExperienceGalleryTrailerUrlRequest? updateWorldExperienceGalleryTrailerUrlRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateWorldExperienceGalleryTrailerUrlWithHttpInfo(experienceId, updateWorldExperienceGalleryTrailerUrlRequest: updateWorldExperienceGalleryTrailerUrlRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'WorldExperienceGalleryResponse',) as WorldExperienceGalleryResponse;
     
     }
-    return Future<WorldExperienceGalleryResponse>.value();
+    return null;
   }
 }

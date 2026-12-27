@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -18,38 +18,44 @@ class IntegrationNotionResponseDataCounts {
     this.inventory,
   });
 
-  num sales;
+  num? sales;
 
-  num listings;
+  num? listings;
 
-  num inventory;
+  num? inventory;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is IntegrationNotionResponseDataCounts &&
-     other.sales == sales &&
-     other.listings == listings &&
-     other.inventory == inventory;
+    other.sales == sales &&
+    other.listings == listings &&
+    other.inventory == inventory;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (sales == null ? 0 : sales.hashCode) +
-    (listings == null ? 0 : listings.hashCode) +
-    (inventory == null ? 0 : inventory.hashCode);
+    // ignore: unnecessary_parenthesis
+    (sales == null ? 0 : sales!.hashCode) +
+    (listings == null ? 0 : listings!.hashCode) +
+    (inventory == null ? 0 : inventory!.hashCode);
 
   @override
   String toString() => 'IntegrationNotionResponseDataCounts[sales=$sales, listings=$listings, inventory=$inventory]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (sales != null) {
-      json[r'sales'] = sales;
+    if (this.sales != null) {
+      json[r'sales'] = this.sales;
+    } else {
+      json[r'sales'] = null;
     }
-    if (listings != null) {
-      json[r'listings'] = listings;
+    if (this.listings != null) {
+      json[r'listings'] = this.listings;
+    } else {
+      json[r'listings'] = null;
     }
-    if (inventory != null) {
-      json[r'inventory'] = inventory;
+    if (this.inventory != null) {
+      json[r'inventory'] = this.inventory;
+    } else {
+      json[r'inventory'] = null;
     }
     return json;
   }
@@ -57,54 +63,74 @@ class IntegrationNotionResponseDataCounts {
   /// Returns a new [IntegrationNotionResponseDataCounts] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static IntegrationNotionResponseDataCounts fromJson(dynamic value) {
+  static IntegrationNotionResponseDataCounts? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return IntegrationNotionResponseDataCounts(
         sales: json[r'sales'] == null
-          ? null
-          : num.parse(json[r'sales'].toString()),
+            ? null
+            : num.parse('${json[r'sales']}'),
         listings: json[r'listings'] == null
-          ? null
-          : num.parse(json[r'listings'].toString()),
+            ? null
+            : num.parse('${json[r'listings']}'),
         inventory: json[r'inventory'] == null
-          ? null
-          : num.parse(json[r'inventory'].toString()),
+            ? null
+            : num.parse('${json[r'inventory']}'),
       );
     }
     return null;
   }
 
-  static List<IntegrationNotionResponseDataCounts> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(IntegrationNotionResponseDataCounts.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <IntegrationNotionResponseDataCounts>[];
+  static List<IntegrationNotionResponseDataCounts> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <IntegrationNotionResponseDataCounts>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = IntegrationNotionResponseDataCounts.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, IntegrationNotionResponseDataCounts> mapFromJson(dynamic json) {
     final map = <String, IntegrationNotionResponseDataCounts>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = IntegrationNotionResponseDataCounts.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = IntegrationNotionResponseDataCounts.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of IntegrationNotionResponseDataCounts-objects as value to a dart map
-  static Map<String, List<IntegrationNotionResponseDataCounts>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<IntegrationNotionResponseDataCounts>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<IntegrationNotionResponseDataCounts>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = IntegrationNotionResponseDataCounts.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = IntegrationNotionResponseDataCounts.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

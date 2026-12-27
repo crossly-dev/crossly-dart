@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class ListProfileStatsItemCompare {
   /// Returns a new [ListProfileStatsItemCompare] instance.
   ListProfileStatsItemCompare({
-    @required this.range,
-    @required this.text,
+    required this.range,
+    required this.text,
     this.value,
     this.deltaBps,
   });
@@ -23,37 +23,41 @@ class ListProfileStatsItemCompare {
 
   String text;
 
-  num value;
+  num? value;
 
-  num deltaBps;
+  num? deltaBps;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListProfileStatsItemCompare &&
-     other.range == range &&
-     other.text == text &&
-     other.value == value &&
-     other.deltaBps == deltaBps;
+    other.range == range &&
+    other.text == text &&
+    other.value == value &&
+    other.deltaBps == deltaBps;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (range == null ? 0 : range.hashCode) +
-    (text == null ? 0 : text.hashCode) +
-    (value == null ? 0 : value.hashCode) +
-    (deltaBps == null ? 0 : deltaBps.hashCode);
+    // ignore: unnecessary_parenthesis
+    (range.hashCode) +
+    (text.hashCode) +
+    (value == null ? 0 : value!.hashCode) +
+    (deltaBps == null ? 0 : deltaBps!.hashCode);
 
   @override
   String toString() => 'ListProfileStatsItemCompare[range=$range, text=$text, value=$value, deltaBps=$deltaBps]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'range'] = range;
-      json[r'text'] = text;
-    if (value != null) {
-      json[r'value'] = value;
+      json[r'range'] = this.range;
+      json[r'text'] = this.text;
+    if (this.value != null) {
+      json[r'value'] = this.value;
+    } else {
+      json[r'value'] = null;
     }
-    if (deltaBps != null) {
-      json[r'deltaBps'] = deltaBps;
+    if (this.deltaBps != null) {
+      json[r'deltaBps'] = this.deltaBps;
+    } else {
+      json[r'deltaBps'] = null;
     }
     return json;
   }
@@ -61,53 +65,79 @@ class ListProfileStatsItemCompare {
   /// Returns a new [ListProfileStatsItemCompare] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListProfileStatsItemCompare fromJson(dynamic value) {
+  static ListProfileStatsItemCompare? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'range'), 'Required key "ListProfileStatsItemCompare[range]" is missing from JSON.');
+        assert(json[r'range'] != null, 'Required key "ListProfileStatsItemCompare[range]" has a null value in JSON.');
+        assert(json.containsKey(r'text'), 'Required key "ListProfileStatsItemCompare[text]" is missing from JSON.');
+        assert(json[r'text'] != null, 'Required key "ListProfileStatsItemCompare[text]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListProfileStatsItemCompare(
-        range: CreateListingTagRenameRequest.fromJson(json[r'range']),
-        text: mapValueOfType<String>(json, r'text'),
+        range: CreateListingTagRenameRequest.fromJson(json[r'range'])!,
+        text: mapValueOfType<String>(json, r'text')!,
         value: json[r'value'] == null
-          ? null
-          : num.parse(json[r'value'].toString()),
+            ? null
+            : num.parse('${json[r'value']}'),
         deltaBps: json[r'deltaBps'] == null
-          ? null
-          : num.parse(json[r'deltaBps'].toString()),
+            ? null
+            : num.parse('${json[r'deltaBps']}'),
       );
     }
     return null;
   }
 
-  static List<ListProfileStatsItemCompare> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListProfileStatsItemCompare.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListProfileStatsItemCompare>[];
+  static List<ListProfileStatsItemCompare> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListProfileStatsItemCompare>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListProfileStatsItemCompare.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListProfileStatsItemCompare> mapFromJson(dynamic json) {
     final map = <String, ListProfileStatsItemCompare>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListProfileStatsItemCompare.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListProfileStatsItemCompare.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListProfileStatsItemCompare-objects as value to a dart map
-  static Map<String, List<ListProfileStatsItemCompare>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListProfileStatsItemCompare>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListProfileStatsItemCompare>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListProfileStatsItemCompare.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListProfileStatsItemCompare.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'range',
+    'text',
+  };
 }
 

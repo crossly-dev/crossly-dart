@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class UpdateChannelAccountHistoryImportResponseBackfill {
   /// Returns a new [UpdateChannelAccountHistoryImportResponseBackfill] instance.
   UpdateChannelAccountHistoryImportResponseBackfill({
-    @required this.pendingAccounts,
-    @required this.ledgerFired,
-    @required this.listingsFired,
+    required this.pendingAccounts,
+    required this.ledgerFired,
+    required this.listingsFired,
     this.messagesFired,
   });
 
@@ -25,33 +25,35 @@ class UpdateChannelAccountHistoryImportResponseBackfill {
 
   bool listingsFired;
 
-  bool messagesFired;
+  bool? messagesFired;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateChannelAccountHistoryImportResponseBackfill &&
-     other.pendingAccounts == pendingAccounts &&
-     other.ledgerFired == ledgerFired &&
-     other.listingsFired == listingsFired &&
-     other.messagesFired == messagesFired;
+    other.pendingAccounts == pendingAccounts &&
+    other.ledgerFired == ledgerFired &&
+    other.listingsFired == listingsFired &&
+    other.messagesFired == messagesFired;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (pendingAccounts == null ? 0 : pendingAccounts.hashCode) +
-    (ledgerFired == null ? 0 : ledgerFired.hashCode) +
-    (listingsFired == null ? 0 : listingsFired.hashCode) +
-    (messagesFired == null ? 0 : messagesFired.hashCode);
+    // ignore: unnecessary_parenthesis
+    (pendingAccounts.hashCode) +
+    (ledgerFired.hashCode) +
+    (listingsFired.hashCode) +
+    (messagesFired == null ? 0 : messagesFired!.hashCode);
 
   @override
   String toString() => 'UpdateChannelAccountHistoryImportResponseBackfill[pendingAccounts=$pendingAccounts, ledgerFired=$ledgerFired, listingsFired=$listingsFired, messagesFired=$messagesFired]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'pendingAccounts'] = pendingAccounts;
-      json[r'ledgerFired'] = ledgerFired;
-      json[r'listingsFired'] = listingsFired;
-    if (messagesFired != null) {
-      json[r'messagesFired'] = messagesFired;
+      json[r'pendingAccounts'] = this.pendingAccounts;
+      json[r'ledgerFired'] = this.ledgerFired;
+      json[r'listingsFired'] = this.listingsFired;
+    if (this.messagesFired != null) {
+      json[r'messagesFired'] = this.messagesFired;
+    } else {
+      json[r'messagesFired'] = null;
     }
     return json;
   }
@@ -59,51 +61,78 @@ class UpdateChannelAccountHistoryImportResponseBackfill {
   /// Returns a new [UpdateChannelAccountHistoryImportResponseBackfill] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateChannelAccountHistoryImportResponseBackfill fromJson(dynamic value) {
+  static UpdateChannelAccountHistoryImportResponseBackfill? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'pendingAccounts'), 'Required key "UpdateChannelAccountHistoryImportResponseBackfill[pendingAccounts]" is missing from JSON.');
+        assert(json[r'pendingAccounts'] != null, 'Required key "UpdateChannelAccountHistoryImportResponseBackfill[pendingAccounts]" has a null value in JSON.');
+        assert(json.containsKey(r'ledgerFired'), 'Required key "UpdateChannelAccountHistoryImportResponseBackfill[ledgerFired]" is missing from JSON.');
+        assert(json[r'ledgerFired'] != null, 'Required key "UpdateChannelAccountHistoryImportResponseBackfill[ledgerFired]" has a null value in JSON.');
+        assert(json.containsKey(r'listingsFired'), 'Required key "UpdateChannelAccountHistoryImportResponseBackfill[listingsFired]" is missing from JSON.');
+        assert(json[r'listingsFired'] != null, 'Required key "UpdateChannelAccountHistoryImportResponseBackfill[listingsFired]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateChannelAccountHistoryImportResponseBackfill(
-        pendingAccounts: json[r'pendingAccounts'] == null
-          ? null
-          : num.parse(json[r'pendingAccounts'].toString()),
-        ledgerFired: mapValueOfType<bool>(json, r'ledgerFired'),
-        listingsFired: mapValueOfType<bool>(json, r'listingsFired'),
+        pendingAccounts: num.parse('${json[r'pendingAccounts']}'),
+        ledgerFired: mapValueOfType<bool>(json, r'ledgerFired')!,
+        listingsFired: mapValueOfType<bool>(json, r'listingsFired')!,
         messagesFired: mapValueOfType<bool>(json, r'messagesFired'),
       );
     }
     return null;
   }
 
-  static List<UpdateChannelAccountHistoryImportResponseBackfill> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateChannelAccountHistoryImportResponseBackfill.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateChannelAccountHistoryImportResponseBackfill>[];
+  static List<UpdateChannelAccountHistoryImportResponseBackfill> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateChannelAccountHistoryImportResponseBackfill>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateChannelAccountHistoryImportResponseBackfill.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateChannelAccountHistoryImportResponseBackfill> mapFromJson(dynamic json) {
     final map = <String, UpdateChannelAccountHistoryImportResponseBackfill>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateChannelAccountHistoryImportResponseBackfill.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateChannelAccountHistoryImportResponseBackfill.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateChannelAccountHistoryImportResponseBackfill-objects as value to a dart map
-  static Map<String, List<UpdateChannelAccountHistoryImportResponseBackfill>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateChannelAccountHistoryImportResponseBackfill>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateChannelAccountHistoryImportResponseBackfill>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateChannelAccountHistoryImportResponseBackfill.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateChannelAccountHistoryImportResponseBackfill.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'pendingAccounts',
+    'ledgerFired',
+    'listingsFired',
+  };
 }
 

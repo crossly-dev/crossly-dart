@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class GetBook1099kResponseData {
   /// Returns a new [GetBook1099kResponseData] instance.
   GetBook1099kResponseData({
-    @required this.year,
+    required this.year,
     this.state,
-    @required this.federal,
+    required this.federal,
     this.rows = const [],
   });
 
   num year;
 
-  String state;
+  String? state;
 
   GetBook1099kResponseDataFederal federal;
 
@@ -29,81 +29,110 @@ class GetBook1099kResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBook1099kResponseData &&
-     other.year == year &&
-     other.state == state &&
-     other.federal == federal &&
-     other.rows == rows;
+    other.year == year &&
+    other.state == state &&
+    other.federal == federal &&
+    _deepEquality.equals(other.rows, rows);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (year == null ? 0 : year.hashCode) +
-    (state == null ? 0 : state.hashCode) +
-    (federal == null ? 0 : federal.hashCode) +
-    (rows == null ? 0 : rows.hashCode);
+    // ignore: unnecessary_parenthesis
+    (year.hashCode) +
+    (state == null ? 0 : state!.hashCode) +
+    (federal.hashCode) +
+    (rows.hashCode);
 
   @override
   String toString() => 'GetBook1099kResponseData[year=$year, state=$state, federal=$federal, rows=$rows]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'year'] = year;
-    if (state != null) {
-      json[r'state'] = state;
+      json[r'year'] = this.year;
+    if (this.state != null) {
+      json[r'state'] = this.state;
+    } else {
+      json[r'state'] = null;
     }
-      json[r'federal'] = federal;
-      json[r'rows'] = rows;
+      json[r'federal'] = this.federal;
+      json[r'rows'] = this.rows;
     return json;
   }
 
   /// Returns a new [GetBook1099kResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBook1099kResponseData fromJson(dynamic value) {
+  static GetBook1099kResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'year'), 'Required key "GetBook1099kResponseData[year]" is missing from JSON.');
+        assert(json[r'year'] != null, 'Required key "GetBook1099kResponseData[year]" has a null value in JSON.');
+        assert(json.containsKey(r'federal'), 'Required key "GetBook1099kResponseData[federal]" is missing from JSON.');
+        assert(json[r'federal'] != null, 'Required key "GetBook1099kResponseData[federal]" has a null value in JSON.');
+        assert(json.containsKey(r'rows'), 'Required key "GetBook1099kResponseData[rows]" is missing from JSON.');
+        assert(json[r'rows'] != null, 'Required key "GetBook1099kResponseData[rows]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBook1099kResponseData(
-        year: json[r'year'] == null
-          ? null
-          : num.parse(json[r'year'].toString()),
+        year: num.parse('${json[r'year']}'),
         state: mapValueOfType<String>(json, r'state'),
-        federal: GetBook1099kResponseDataFederal.fromJson(json[r'federal']),
+        federal: GetBook1099kResponseDataFederal.fromJson(json[r'federal'])!,
         rows: GetBook1099kResponseDataRows.listFromJson(json[r'rows']),
       );
     }
     return null;
   }
 
-  static List<GetBook1099kResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBook1099kResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBook1099kResponseData>[];
+  static List<GetBook1099kResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBook1099kResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBook1099kResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBook1099kResponseData> mapFromJson(dynamic json) {
     final map = <String, GetBook1099kResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBook1099kResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBook1099kResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBook1099kResponseData-objects as value to a dart map
-  static Map<String, List<GetBook1099kResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBook1099kResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBook1099kResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBook1099kResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBook1099kResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'year',
+    'federal',
+    'rows',
+  };
 }
 

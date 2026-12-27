@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class LowCentsHighCents {
   /// Returns a new [LowCentsHighCents] instance.
   LowCentsHighCents({
-    @required this.lowCents,
-    @required this.highCents,
+    required this.lowCents,
+    required this.highCents,
   });
 
   num lowCents;
@@ -23,73 +23,95 @@ class LowCentsHighCents {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is LowCentsHighCents &&
-     other.lowCents == lowCents &&
-     other.highCents == highCents;
+    other.lowCents == lowCents &&
+    other.highCents == highCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (lowCents == null ? 0 : lowCents.hashCode) +
-    (highCents == null ? 0 : highCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (lowCents.hashCode) +
+    (highCents.hashCode);
 
   @override
   String toString() => 'LowCentsHighCents[lowCents=$lowCents, highCents=$highCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'lowCents'] = lowCents;
-      json[r'highCents'] = highCents;
+      json[r'lowCents'] = this.lowCents;
+      json[r'highCents'] = this.highCents;
     return json;
   }
 
   /// Returns a new [LowCentsHighCents] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static LowCentsHighCents fromJson(dynamic value) {
+  static LowCentsHighCents? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'lowCents'), 'Required key "LowCentsHighCents[lowCents]" is missing from JSON.');
+        assert(json[r'lowCents'] != null, 'Required key "LowCentsHighCents[lowCents]" has a null value in JSON.');
+        assert(json.containsKey(r'highCents'), 'Required key "LowCentsHighCents[highCents]" is missing from JSON.');
+        assert(json[r'highCents'] != null, 'Required key "LowCentsHighCents[highCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return LowCentsHighCents(
-        lowCents: json[r'lowCents'] == null
-          ? null
-          : num.parse(json[r'lowCents'].toString()),
-        highCents: json[r'highCents'] == null
-          ? null
-          : num.parse(json[r'highCents'].toString()),
+        lowCents: num.parse('${json[r'lowCents']}'),
+        highCents: num.parse('${json[r'highCents']}'),
       );
     }
     return null;
   }
 
-  static List<LowCentsHighCents> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(LowCentsHighCents.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <LowCentsHighCents>[];
+  static List<LowCentsHighCents> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <LowCentsHighCents>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = LowCentsHighCents.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, LowCentsHighCents> mapFromJson(dynamic json) {
     final map = <String, LowCentsHighCents>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = LowCentsHighCents.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = LowCentsHighCents.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of LowCentsHighCents-objects as value to a dart map
-  static Map<String, List<LowCentsHighCents>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<LowCentsHighCents>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<LowCentsHighCents>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = LowCentsHighCents.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = LowCentsHighCents.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'lowCents',
+    'highCents',
+  };
 }
 

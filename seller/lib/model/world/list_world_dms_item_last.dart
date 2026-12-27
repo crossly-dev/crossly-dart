@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class ListWorldDmsItemLast {
   /// Returns a new [ListWorldDmsItemLast] instance.
   ListWorldDmsItemLast({
-    @required this.text,
-    @required this.at,
-    @required this.mine,
+    required this.text,
+    required this.at,
+    required this.mine,
   });
 
   String text;
@@ -26,73 +26,102 @@ class ListWorldDmsItemLast {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldDmsItemLast &&
-     other.text == text &&
-     other.at == at &&
-     other.mine == mine;
+    other.text == text &&
+    other.at == at &&
+    other.mine == mine;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (text == null ? 0 : text.hashCode) +
-    (at == null ? 0 : at.hashCode) +
-    (mine == null ? 0 : mine.hashCode);
+    // ignore: unnecessary_parenthesis
+    (text.hashCode) +
+    (at.hashCode) +
+    (mine.hashCode);
 
   @override
   String toString() => 'ListWorldDmsItemLast[text=$text, at=$at, mine=$mine]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'text'] = text;
-      json[r'at'] = at;
-      json[r'mine'] = mine;
+      json[r'text'] = this.text;
+      json[r'at'] = this.at;
+      json[r'mine'] = this.mine;
     return json;
   }
 
   /// Returns a new [ListWorldDmsItemLast] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldDmsItemLast fromJson(dynamic value) {
+  static ListWorldDmsItemLast? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'text'), 'Required key "ListWorldDmsItemLast[text]" is missing from JSON.');
+        assert(json[r'text'] != null, 'Required key "ListWorldDmsItemLast[text]" has a null value in JSON.');
+        assert(json.containsKey(r'at'), 'Required key "ListWorldDmsItemLast[at]" is missing from JSON.');
+        assert(json[r'at'] != null, 'Required key "ListWorldDmsItemLast[at]" has a null value in JSON.');
+        assert(json.containsKey(r'mine'), 'Required key "ListWorldDmsItemLast[mine]" is missing from JSON.');
+        assert(json[r'mine'] != null, 'Required key "ListWorldDmsItemLast[mine]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorldDmsItemLast(
-        text: mapValueOfType<String>(json, r'text'),
-        at: mapValueOfType<String>(json, r'at'),
-        mine: mapValueOfType<bool>(json, r'mine'),
+        text: mapValueOfType<String>(json, r'text')!,
+        at: mapValueOfType<String>(json, r'at')!,
+        mine: mapValueOfType<bool>(json, r'mine')!,
       );
     }
     return null;
   }
 
-  static List<ListWorldDmsItemLast> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldDmsItemLast.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldDmsItemLast>[];
+  static List<ListWorldDmsItemLast> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldDmsItemLast>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldDmsItemLast.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldDmsItemLast> mapFromJson(dynamic json) {
     final map = <String, ListWorldDmsItemLast>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldDmsItemLast.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldDmsItemLast.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldDmsItemLast-objects as value to a dart map
-  static Map<String, List<ListWorldDmsItemLast>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldDmsItemLast>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldDmsItemLast>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldDmsItemLast.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldDmsItemLast.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'text',
+    'at',
+    'mine',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreatePromoRuleRequest {
   /// Returns a new [CreatePromoRuleRequest] instance.
   CreatePromoRuleRequest({
-    @required this.name,
-    @required this.kind,
-    @required this.reward,
+    required this.name,
+    required this.kind,
+    required this.reward,
     this.conditions,
     this.startsAt,
     this.endsAt,
@@ -30,70 +30,100 @@ class CreatePromoRuleRequest {
 
   CreatePromoRuleRequestReward reward;
 
-  CreatePromoRuleRequestConditions conditions;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreatePromoRuleRequestConditions? conditions;
 
-  String startsAt;
+  String? startsAt;
 
-  String endsAt;
+  String? endsAt;
 
   /// Combines with the store's other stackable rules and with discount codes.
-  bool stackable;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? stackable;
 
   /// Lower runs first among stackable rules, and wins a tie between non-stackable ones (0..100).
-  num priority;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? priority;
 
-  CreatePromoRuleRequestStatusEnum status;
+  CreatePromoRuleRequestStatusEnum? status;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreatePromoRuleRequest &&
-     other.name == name &&
-     other.kind == kind &&
-     other.reward == reward &&
-     other.conditions == conditions &&
-     other.startsAt == startsAt &&
-     other.endsAt == endsAt &&
-     other.stackable == stackable &&
-     other.priority == priority &&
-     other.status == status;
+    other.name == name &&
+    other.kind == kind &&
+    other.reward == reward &&
+    other.conditions == conditions &&
+    other.startsAt == startsAt &&
+    other.endsAt == endsAt &&
+    other.stackable == stackable &&
+    other.priority == priority &&
+    other.status == status;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (reward == null ? 0 : reward.hashCode) +
-    (conditions == null ? 0 : conditions.hashCode) +
-    (startsAt == null ? 0 : startsAt.hashCode) +
-    (endsAt == null ? 0 : endsAt.hashCode) +
-    (stackable == null ? 0 : stackable.hashCode) +
-    (priority == null ? 0 : priority.hashCode) +
-    (status == null ? 0 : status.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name.hashCode) +
+    (kind.hashCode) +
+    (reward.hashCode) +
+    (conditions == null ? 0 : conditions!.hashCode) +
+    (startsAt == null ? 0 : startsAt!.hashCode) +
+    (endsAt == null ? 0 : endsAt!.hashCode) +
+    (stackable == null ? 0 : stackable!.hashCode) +
+    (priority == null ? 0 : priority!.hashCode) +
+    (status == null ? 0 : status!.hashCode);
 
   @override
   String toString() => 'CreatePromoRuleRequest[name=$name, kind=$kind, reward=$reward, conditions=$conditions, startsAt=$startsAt, endsAt=$endsAt, stackable=$stackable, priority=$priority, status=$status]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'name'] = name;
-      json[r'kind'] = kind;
-      json[r'reward'] = reward;
-    if (conditions != null) {
-      json[r'conditions'] = conditions;
+      json[r'name'] = this.name;
+      json[r'kind'] = this.kind;
+      json[r'reward'] = this.reward;
+    if (this.conditions != null) {
+      json[r'conditions'] = this.conditions;
+    } else {
+      json[r'conditions'] = null;
     }
-    if (startsAt != null) {
-      json[r'startsAt'] = startsAt;
+    if (this.startsAt != null) {
+      json[r'startsAt'] = this.startsAt;
+    } else {
+      json[r'startsAt'] = null;
     }
-    if (endsAt != null) {
-      json[r'endsAt'] = endsAt;
+    if (this.endsAt != null) {
+      json[r'endsAt'] = this.endsAt;
+    } else {
+      json[r'endsAt'] = null;
     }
-    if (stackable != null) {
-      json[r'stackable'] = stackable;
+    if (this.stackable != null) {
+      json[r'stackable'] = this.stackable;
+    } else {
+      json[r'stackable'] = null;
     }
-    if (priority != null) {
-      json[r'priority'] = priority;
+    if (this.priority != null) {
+      json[r'priority'] = this.priority;
+    } else {
+      json[r'priority'] = null;
     }
-    if (status != null) {
-      json[r'status'] = status;
+    if (this.status != null) {
+      json[r'status'] = this.status;
+    } else {
+      json[r'status'] = null;
     }
     return json;
   }
@@ -101,94 +131,127 @@ class CreatePromoRuleRequest {
   /// Returns a new [CreatePromoRuleRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreatePromoRuleRequest fromJson(dynamic value) {
+  static CreatePromoRuleRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'name'), 'Required key "CreatePromoRuleRequest[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreatePromoRuleRequest[name]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "CreatePromoRuleRequest[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreatePromoRuleRequest[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'reward'), 'Required key "CreatePromoRuleRequest[reward]" is missing from JSON.');
+        assert(json[r'reward'] != null, 'Required key "CreatePromoRuleRequest[reward]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreatePromoRuleRequest(
-        name: mapValueOfType<String>(json, r'name'),
-        kind: CreatePromoRuleRequestKindEnum.fromJson(json[r'kind']),
-        reward: CreatePromoRuleRequestReward.fromJson(json[r'reward']),
+        name: mapValueOfType<String>(json, r'name')!,
+        kind: CreatePromoRuleRequestKindEnum.fromJson(json[r'kind'])!,
+        reward: CreatePromoRuleRequestReward.fromJson(json[r'reward'])!,
         conditions: CreatePromoRuleRequestConditions.fromJson(json[r'conditions']),
         startsAt: mapValueOfType<String>(json, r'startsAt'),
         endsAt: mapValueOfType<String>(json, r'endsAt'),
         stackable: mapValueOfType<bool>(json, r'stackable'),
         priority: json[r'priority'] == null
-          ? null
-          : num.parse(json[r'priority'].toString()),
+            ? null
+            : num.parse('${json[r'priority']}'),
         status: CreatePromoRuleRequestStatusEnum.fromJson(json[r'status']),
       );
     }
     return null;
   }
 
-  static List<CreatePromoRuleRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePromoRuleRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePromoRuleRequest>[];
+  static List<CreatePromoRuleRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePromoRuleRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePromoRuleRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreatePromoRuleRequest> mapFromJson(dynamic json) {
     final map = <String, CreatePromoRuleRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreatePromoRuleRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreatePromoRuleRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreatePromoRuleRequest-objects as value to a dart map
-  static Map<String, List<CreatePromoRuleRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreatePromoRuleRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreatePromoRuleRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreatePromoRuleRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreatePromoRuleRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'name',
+    'kind',
+    'reward',
+  };
 }
 
 
-class CreatePromoRuleRequestKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreatePromoRuleRequestKindEnum._(this.value);
+enum CreatePromoRuleRequestKindEnum {
+  tieredBundle._(r'tiered_bundle'),
+  bogo._(r'bogo'),
+  freeGift._(r'free_gift'),
+  spendThreshold._(r'spend_threshold'),
+  freeShippingThreshold._(r'free_shipping_threshold'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreatePromoRuleRequestKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const tieredBundle = CreatePromoRuleRequestKindEnum._(r'tiered_bundle');
-  static const bogo = CreatePromoRuleRequestKindEnum._(r'bogo');
-  static const freeGift = CreatePromoRuleRequestKindEnum._(r'free_gift');
-  static const spendThreshold = CreatePromoRuleRequestKindEnum._(r'spend_threshold');
-  static const freeShippingThreshold = CreatePromoRuleRequestKindEnum._(r'free_shipping_threshold');
+  /// Returns the instance of [CreatePromoRuleRequestKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreatePromoRuleRequestKindEnum? fromJson(dynamic value) => CreatePromoRuleRequestKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreatePromoRuleRequestKindEnum].
-  static const values = <CreatePromoRuleRequestKindEnum>[
-    tieredBundle,
-    bogo,
-    freeGift,
-    spendThreshold,
-    freeShippingThreshold,
-  ];
-
-  static CreatePromoRuleRequestKindEnum fromJson(dynamic value) =>
-    CreatePromoRuleRequestKindEnumTypeTransformer().decode(value);
-
-  static List<CreatePromoRuleRequestKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePromoRuleRequestKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePromoRuleRequestKindEnum>[];
+  /// Returns a [List] containing instances of [CreatePromoRuleRequestKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreatePromoRuleRequestKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePromoRuleRequestKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePromoRuleRequestKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreatePromoRuleRequestKindEnum] to String,
@@ -198,9 +261,10 @@ class CreatePromoRuleRequestKindEnumTypeTransformer {
 
   const CreatePromoRuleRequestKindEnumTypeTransformer._();
 
-  String encode(CreatePromoRuleRequestKindEnum data) => data.value;
+  String encode(CreatePromoRuleRequestKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreatePromoRuleRequestKindEnum.
+  /// Returns the instance of [CreatePromoRuleRequestKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -208,16 +272,19 @@ class CreatePromoRuleRequestKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreatePromoRuleRequestKindEnum decode(dynamic data, {bool allowNull}) {
+  CreatePromoRuleRequestKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreatePromoRuleRequestKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'tiered_bundle': return CreatePromoRuleRequestKindEnum.tieredBundle;
         case r'bogo': return CreatePromoRuleRequestKindEnum.bogo;
         case r'free_gift': return CreatePromoRuleRequestKindEnum.freeGift;
         case r'spend_threshold': return CreatePromoRuleRequestKindEnum.spendThreshold;
         case r'free_shipping_threshold': return CreatePromoRuleRequestKindEnum.freeShippingThreshold;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -225,42 +292,48 @@ class CreatePromoRuleRequestKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreatePromoRuleRequestKindEnumTypeTransformer] instance.
-  static CreatePromoRuleRequestKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreatePromoRuleRequestKindEnumTypeTransformer? _instance;
 }
 
 
 
-class CreatePromoRuleRequestStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreatePromoRuleRequestStatusEnum._(this.value);
+enum CreatePromoRuleRequestStatusEnum {
+  active._(r'active'),
+  paused._(r'paused'),
+  archived._(r'archived'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreatePromoRuleRequestStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = CreatePromoRuleRequestStatusEnum._(r'active');
-  static const paused = CreatePromoRuleRequestStatusEnum._(r'paused');
-  static const archived = CreatePromoRuleRequestStatusEnum._(r'archived');
+  /// Returns the instance of [CreatePromoRuleRequestStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreatePromoRuleRequestStatusEnum? fromJson(dynamic value) => CreatePromoRuleRequestStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreatePromoRuleRequestStatusEnum].
-  static const values = <CreatePromoRuleRequestStatusEnum>[
-    active,
-    paused,
-    archived,
-  ];
-
-  static CreatePromoRuleRequestStatusEnum fromJson(dynamic value) =>
-    CreatePromoRuleRequestStatusEnumTypeTransformer().decode(value);
-
-  static List<CreatePromoRuleRequestStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePromoRuleRequestStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePromoRuleRequestStatusEnum>[];
+  /// Returns a [List] containing instances of [CreatePromoRuleRequestStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreatePromoRuleRequestStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePromoRuleRequestStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePromoRuleRequestStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreatePromoRuleRequestStatusEnum] to String,
@@ -270,9 +343,10 @@ class CreatePromoRuleRequestStatusEnumTypeTransformer {
 
   const CreatePromoRuleRequestStatusEnumTypeTransformer._();
 
-  String encode(CreatePromoRuleRequestStatusEnum data) => data.value;
+  String encode(CreatePromoRuleRequestStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreatePromoRuleRequestStatusEnum.
+  /// Returns the instance of [CreatePromoRuleRequestStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -280,14 +354,17 @@ class CreatePromoRuleRequestStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreatePromoRuleRequestStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreatePromoRuleRequestStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreatePromoRuleRequestStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return CreatePromoRuleRequestStatusEnum.active;
         case r'paused': return CreatePromoRuleRequestStatusEnum.paused;
         case r'archived': return CreatePromoRuleRequestStatusEnum.archived;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -295,8 +372,8 @@ class CreatePromoRuleRequestStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreatePromoRuleRequestStatusEnumTypeTransformer] instance.
-  static CreatePromoRuleRequestStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreatePromoRuleRequestStatusEnumTypeTransformer? _instance;
 }
 
 

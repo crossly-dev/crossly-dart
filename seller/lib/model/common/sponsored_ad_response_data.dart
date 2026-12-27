@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,19 +13,19 @@ part of openapi.api;
 class SponsoredAdResponseData {
   /// Returns a new [SponsoredAdResponseData] instance.
   SponsoredAdResponseData({
-    @required this.adsPaused,
+    required this.adsPaused,
     this.accountDailyCapCents,
-    @required this.spentTodayCents,
-    @required this.defaultBidStrategy,
-    @required this.autoTopup,
-    @required this.cashRail,
-    @required this.railPreference,
-    @required this.canChooseRailOrder,
+    required this.spentTodayCents,
+    required this.defaultBidStrategy,
+    required this.autoTopup,
+    required this.cashRail,
+    required this.railPreference,
+    required this.canChooseRailOrder,
   });
 
   bool adsPaused;
 
-  num accountDailyCapCents;
+  num? accountDailyCapCents;
 
   num spentTodayCents;
 
@@ -42,131 +42,179 @@ class SponsoredAdResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is SponsoredAdResponseData &&
-     other.adsPaused == adsPaused &&
-     other.accountDailyCapCents == accountDailyCapCents &&
-     other.spentTodayCents == spentTodayCents &&
-     other.defaultBidStrategy == defaultBidStrategy &&
-     other.autoTopup == autoTopup &&
-     other.cashRail == cashRail &&
-     other.railPreference == railPreference &&
-     other.canChooseRailOrder == canChooseRailOrder;
+    other.adsPaused == adsPaused &&
+    other.accountDailyCapCents == accountDailyCapCents &&
+    other.spentTodayCents == spentTodayCents &&
+    other.defaultBidStrategy == defaultBidStrategy &&
+    other.autoTopup == autoTopup &&
+    other.cashRail == cashRail &&
+    other.railPreference == railPreference &&
+    other.canChooseRailOrder == canChooseRailOrder;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (adsPaused == null ? 0 : adsPaused.hashCode) +
-    (accountDailyCapCents == null ? 0 : accountDailyCapCents.hashCode) +
-    (spentTodayCents == null ? 0 : spentTodayCents.hashCode) +
-    (defaultBidStrategy == null ? 0 : defaultBidStrategy.hashCode) +
-    (autoTopup == null ? 0 : autoTopup.hashCode) +
-    (cashRail == null ? 0 : cashRail.hashCode) +
-    (railPreference == null ? 0 : railPreference.hashCode) +
-    (canChooseRailOrder == null ? 0 : canChooseRailOrder.hashCode);
+    // ignore: unnecessary_parenthesis
+    (adsPaused.hashCode) +
+    (accountDailyCapCents == null ? 0 : accountDailyCapCents!.hashCode) +
+    (spentTodayCents.hashCode) +
+    (defaultBidStrategy.hashCode) +
+    (autoTopup.hashCode) +
+    (cashRail.hashCode) +
+    (railPreference.hashCode) +
+    (canChooseRailOrder.hashCode);
 
   @override
   String toString() => 'SponsoredAdResponseData[adsPaused=$adsPaused, accountDailyCapCents=$accountDailyCapCents, spentTodayCents=$spentTodayCents, defaultBidStrategy=$defaultBidStrategy, autoTopup=$autoTopup, cashRail=$cashRail, railPreference=$railPreference, canChooseRailOrder=$canChooseRailOrder]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'adsPaused'] = adsPaused;
-    if (accountDailyCapCents != null) {
-      json[r'accountDailyCapCents'] = accountDailyCapCents;
+      json[r'adsPaused'] = this.adsPaused;
+    if (this.accountDailyCapCents != null) {
+      json[r'accountDailyCapCents'] = this.accountDailyCapCents;
+    } else {
+      json[r'accountDailyCapCents'] = null;
     }
-      json[r'spentTodayCents'] = spentTodayCents;
-      json[r'defaultBidStrategy'] = defaultBidStrategy;
-      json[r'autoTopup'] = autoTopup;
-      json[r'cashRail'] = cashRail;
-      json[r'railPreference'] = railPreference;
-      json[r'canChooseRailOrder'] = canChooseRailOrder;
+      json[r'spentTodayCents'] = this.spentTodayCents;
+      json[r'defaultBidStrategy'] = this.defaultBidStrategy;
+      json[r'autoTopup'] = this.autoTopup;
+      json[r'cashRail'] = this.cashRail;
+      json[r'railPreference'] = this.railPreference;
+      json[r'canChooseRailOrder'] = this.canChooseRailOrder;
     return json;
   }
 
   /// Returns a new [SponsoredAdResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static SponsoredAdResponseData fromJson(dynamic value) {
+  static SponsoredAdResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'adsPaused'), 'Required key "SponsoredAdResponseData[adsPaused]" is missing from JSON.');
+        assert(json[r'adsPaused'] != null, 'Required key "SponsoredAdResponseData[adsPaused]" has a null value in JSON.');
+        assert(json.containsKey(r'spentTodayCents'), 'Required key "SponsoredAdResponseData[spentTodayCents]" is missing from JSON.');
+        assert(json[r'spentTodayCents'] != null, 'Required key "SponsoredAdResponseData[spentTodayCents]" has a null value in JSON.');
+        assert(json.containsKey(r'defaultBidStrategy'), 'Required key "SponsoredAdResponseData[defaultBidStrategy]" is missing from JSON.');
+        assert(json[r'defaultBidStrategy'] != null, 'Required key "SponsoredAdResponseData[defaultBidStrategy]" has a null value in JSON.');
+        assert(json.containsKey(r'autoTopup'), 'Required key "SponsoredAdResponseData[autoTopup]" is missing from JSON.');
+        assert(json[r'autoTopup'] != null, 'Required key "SponsoredAdResponseData[autoTopup]" has a null value in JSON.');
+        assert(json.containsKey(r'cashRail'), 'Required key "SponsoredAdResponseData[cashRail]" is missing from JSON.');
+        assert(json[r'cashRail'] != null, 'Required key "SponsoredAdResponseData[cashRail]" has a null value in JSON.');
+        assert(json.containsKey(r'railPreference'), 'Required key "SponsoredAdResponseData[railPreference]" is missing from JSON.');
+        assert(json[r'railPreference'] != null, 'Required key "SponsoredAdResponseData[railPreference]" has a null value in JSON.');
+        assert(json.containsKey(r'canChooseRailOrder'), 'Required key "SponsoredAdResponseData[canChooseRailOrder]" is missing from JSON.');
+        assert(json[r'canChooseRailOrder'] != null, 'Required key "SponsoredAdResponseData[canChooseRailOrder]" has a null value in JSON.');
+        return true;
+      }());
+
       return SponsoredAdResponseData(
-        adsPaused: mapValueOfType<bool>(json, r'adsPaused'),
+        adsPaused: mapValueOfType<bool>(json, r'adsPaused')!,
         accountDailyCapCents: json[r'accountDailyCapCents'] == null
-          ? null
-          : num.parse(json[r'accountDailyCapCents'].toString()),
-        spentTodayCents: json[r'spentTodayCents'] == null
-          ? null
-          : num.parse(json[r'spentTodayCents'].toString()),
-        defaultBidStrategy: SponsoredAdResponseDataDefaultBidStrategyEnum.fromJson(json[r'defaultBidStrategy']),
-        autoTopup: SponsoredAdResponseDataAutoTopup.fromJson(json[r'autoTopup']),
-        cashRail: mapValueOfType<bool>(json, r'cashRail'),
-        railPreference: SponsoredAdResponseDataRailPreferenceEnum.fromJson(json[r'railPreference']),
-        canChooseRailOrder: mapValueOfType<bool>(json, r'canChooseRailOrder'),
+            ? null
+            : num.parse('${json[r'accountDailyCapCents']}'),
+        spentTodayCents: num.parse('${json[r'spentTodayCents']}'),
+        defaultBidStrategy: SponsoredAdResponseDataDefaultBidStrategyEnum.fromJson(json[r'defaultBidStrategy'])!,
+        autoTopup: SponsoredAdResponseDataAutoTopup.fromJson(json[r'autoTopup'])!,
+        cashRail: mapValueOfType<bool>(json, r'cashRail')!,
+        railPreference: SponsoredAdResponseDataRailPreferenceEnum.fromJson(json[r'railPreference'])!,
+        canChooseRailOrder: mapValueOfType<bool>(json, r'canChooseRailOrder')!,
       );
     }
     return null;
   }
 
-  static List<SponsoredAdResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(SponsoredAdResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <SponsoredAdResponseData>[];
+  static List<SponsoredAdResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <SponsoredAdResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = SponsoredAdResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, SponsoredAdResponseData> mapFromJson(dynamic json) {
     final map = <String, SponsoredAdResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = SponsoredAdResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = SponsoredAdResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of SponsoredAdResponseData-objects as value to a dart map
-  static Map<String, List<SponsoredAdResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<SponsoredAdResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<SponsoredAdResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = SponsoredAdResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = SponsoredAdResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'adsPaused',
+    'spentTodayCents',
+    'defaultBidStrategy',
+    'autoTopup',
+    'cashRail',
+    'railPreference',
+    'canChooseRailOrder',
+  };
 }
 
 
-class SponsoredAdResponseDataDefaultBidStrategyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const SponsoredAdResponseDataDefaultBidStrategyEnum._(this.value);
+enum SponsoredAdResponseDataDefaultBidStrategyEnum {
+  manual._(r'manual'),
+  auto._(r'auto'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const SponsoredAdResponseDataDefaultBidStrategyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const manual = SponsoredAdResponseDataDefaultBidStrategyEnum._(r'manual');
-  static const auto = SponsoredAdResponseDataDefaultBidStrategyEnum._(r'auto');
+  /// Returns the instance of [SponsoredAdResponseDataDefaultBidStrategyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static SponsoredAdResponseDataDefaultBidStrategyEnum? fromJson(dynamic value) => SponsoredAdResponseDataDefaultBidStrategyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][SponsoredAdResponseDataDefaultBidStrategyEnum].
-  static const values = <SponsoredAdResponseDataDefaultBidStrategyEnum>[
-    manual,
-    auto,
-  ];
-
-  static SponsoredAdResponseDataDefaultBidStrategyEnum fromJson(dynamic value) =>
-    SponsoredAdResponseDataDefaultBidStrategyEnumTypeTransformer().decode(value);
-
-  static List<SponsoredAdResponseDataDefaultBidStrategyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(SponsoredAdResponseDataDefaultBidStrategyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <SponsoredAdResponseDataDefaultBidStrategyEnum>[];
+  /// Returns a [List] containing instances of [SponsoredAdResponseDataDefaultBidStrategyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<SponsoredAdResponseDataDefaultBidStrategyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <SponsoredAdResponseDataDefaultBidStrategyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = SponsoredAdResponseDataDefaultBidStrategyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [SponsoredAdResponseDataDefaultBidStrategyEnum] to String,
@@ -176,9 +224,10 @@ class SponsoredAdResponseDataDefaultBidStrategyEnumTypeTransformer {
 
   const SponsoredAdResponseDataDefaultBidStrategyEnumTypeTransformer._();
 
-  String encode(SponsoredAdResponseDataDefaultBidStrategyEnum data) => data.value;
+  String encode(SponsoredAdResponseDataDefaultBidStrategyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a SponsoredAdResponseDataDefaultBidStrategyEnum.
+  /// Returns the instance of [SponsoredAdResponseDataDefaultBidStrategyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -186,13 +235,16 @@ class SponsoredAdResponseDataDefaultBidStrategyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  SponsoredAdResponseDataDefaultBidStrategyEnum decode(dynamic data, {bool allowNull}) {
+  SponsoredAdResponseDataDefaultBidStrategyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is SponsoredAdResponseDataDefaultBidStrategyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'manual': return SponsoredAdResponseDataDefaultBidStrategyEnum.manual;
         case r'auto': return SponsoredAdResponseDataDefaultBidStrategyEnum.auto;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -200,40 +252,47 @@ class SponsoredAdResponseDataDefaultBidStrategyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [SponsoredAdResponseDataDefaultBidStrategyEnumTypeTransformer] instance.
-  static SponsoredAdResponseDataDefaultBidStrategyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static SponsoredAdResponseDataDefaultBidStrategyEnumTypeTransformer? _instance;
 }
 
 
 
-class SponsoredAdResponseDataRailPreferenceEnum {
-  /// Instantiate a new enum with the provided [value].
-  const SponsoredAdResponseDataRailPreferenceEnum._(this.value);
+enum SponsoredAdResponseDataRailPreferenceEnum {
+  cashFirst._(r'cash_first'),
+  cbxFirst._(r'cbx_first'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const SponsoredAdResponseDataRailPreferenceEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cashFirst = SponsoredAdResponseDataRailPreferenceEnum._(r'cash_first');
-  static const cbxFirst = SponsoredAdResponseDataRailPreferenceEnum._(r'cbx_first');
+  /// Returns the instance of [SponsoredAdResponseDataRailPreferenceEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static SponsoredAdResponseDataRailPreferenceEnum? fromJson(dynamic value) => SponsoredAdResponseDataRailPreferenceEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][SponsoredAdResponseDataRailPreferenceEnum].
-  static const values = <SponsoredAdResponseDataRailPreferenceEnum>[
-    cashFirst,
-    cbxFirst,
-  ];
-
-  static SponsoredAdResponseDataRailPreferenceEnum fromJson(dynamic value) =>
-    SponsoredAdResponseDataRailPreferenceEnumTypeTransformer().decode(value);
-
-  static List<SponsoredAdResponseDataRailPreferenceEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(SponsoredAdResponseDataRailPreferenceEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <SponsoredAdResponseDataRailPreferenceEnum>[];
+  /// Returns a [List] containing instances of [SponsoredAdResponseDataRailPreferenceEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<SponsoredAdResponseDataRailPreferenceEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <SponsoredAdResponseDataRailPreferenceEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = SponsoredAdResponseDataRailPreferenceEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [SponsoredAdResponseDataRailPreferenceEnum] to String,
@@ -243,9 +302,10 @@ class SponsoredAdResponseDataRailPreferenceEnumTypeTransformer {
 
   const SponsoredAdResponseDataRailPreferenceEnumTypeTransformer._();
 
-  String encode(SponsoredAdResponseDataRailPreferenceEnum data) => data.value;
+  String encode(SponsoredAdResponseDataRailPreferenceEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a SponsoredAdResponseDataRailPreferenceEnum.
+  /// Returns the instance of [SponsoredAdResponseDataRailPreferenceEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -253,13 +313,16 @@ class SponsoredAdResponseDataRailPreferenceEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  SponsoredAdResponseDataRailPreferenceEnum decode(dynamic data, {bool allowNull}) {
+  SponsoredAdResponseDataRailPreferenceEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is SponsoredAdResponseDataRailPreferenceEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cash_first': return SponsoredAdResponseDataRailPreferenceEnum.cashFirst;
         case r'cbx_first': return SponsoredAdResponseDataRailPreferenceEnum.cbxFirst;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -267,8 +330,8 @@ class SponsoredAdResponseDataRailPreferenceEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [SponsoredAdResponseDataRailPreferenceEnumTypeTransformer] instance.
-  static SponsoredAdResponseDataRailPreferenceEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static SponsoredAdResponseDataRailPreferenceEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetWorldGameByGameResponseDataGallery {
   /// Returns a new [GetWorldGameByGameResponseDataGallery] instance.
   GetWorldGameByGameResponseDataGallery({
-    @required this.id,
-    @required this.kind,
-    @required this.url,
+    required this.id,
+    required this.kind,
+    required this.url,
     this.posterUrl,
-    @required this.caption,
+    required this.caption,
     this.role,
     this.external_,
   });
@@ -30,53 +30,59 @@ class GetWorldGameByGameResponseDataGallery {
   String url;
 
   /// A video's still (null: none; show the game's art).
-  String posterUrl;
+  String? posterUrl;
 
   String caption;
 
   /// Where it shows (1176): the gallery, or the game's icon / thumbnail / trailer (@crosslister/shared/carnival media.ts).
-  GetWorldGameByGameResponseDataGalleryRoleEnum role;
+  GetWorldGameByGameResponseDataGalleryRoleEnum? role;
 
-  UpdateWorldExperienceGalleryRoleItemExternal external_;
+  UpdateWorldExperienceGalleryRoleItemExternal? external_;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldGameByGameResponseDataGallery &&
-     other.id == id &&
-     other.kind == kind &&
-     other.url == url &&
-     other.posterUrl == posterUrl &&
-     other.caption == caption &&
-     other.role == role &&
-     other.external_ == external_;
+    other.id == id &&
+    other.kind == kind &&
+    other.url == url &&
+    other.posterUrl == posterUrl &&
+    other.caption == caption &&
+    other.role == role &&
+    other.external_ == external_;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (url == null ? 0 : url.hashCode) +
-    (posterUrl == null ? 0 : posterUrl.hashCode) +
-    (caption == null ? 0 : caption.hashCode) +
-    (role == null ? 0 : role.hashCode) +
-    (external_ == null ? 0 : external_.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (kind.hashCode) +
+    (url.hashCode) +
+    (posterUrl == null ? 0 : posterUrl!.hashCode) +
+    (caption.hashCode) +
+    (role == null ? 0 : role!.hashCode) +
+    (external_ == null ? 0 : external_!.hashCode);
 
   @override
   String toString() => 'GetWorldGameByGameResponseDataGallery[id=$id, kind=$kind, url=$url, posterUrl=$posterUrl, caption=$caption, role=$role, external_=$external_]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'kind'] = kind;
-      json[r'url'] = url;
-    if (posterUrl != null) {
-      json[r'posterUrl'] = posterUrl;
+      json[r'id'] = this.id;
+      json[r'kind'] = this.kind;
+      json[r'url'] = this.url;
+    if (this.posterUrl != null) {
+      json[r'posterUrl'] = this.posterUrl;
+    } else {
+      json[r'posterUrl'] = null;
     }
-      json[r'caption'] = caption;
-    if (role != null) {
-      json[r'role'] = role;
+      json[r'caption'] = this.caption;
+    if (this.role != null) {
+      json[r'role'] = this.role;
+    } else {
+      json[r'role'] = null;
     }
-    if (external_ != null) {
-      json[r'external'] = external_;
+    if (this.external_ != null) {
+      json[r'external'] = this.external_;
+    } else {
+      json[r'external'] = null;
     }
     return json;
   }
@@ -84,15 +90,31 @@ class GetWorldGameByGameResponseDataGallery {
   /// Returns a new [GetWorldGameByGameResponseDataGallery] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldGameByGameResponseDataGallery fromJson(dynamic value) {
+  static GetWorldGameByGameResponseDataGallery? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetWorldGameByGameResponseDataGallery[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetWorldGameByGameResponseDataGallery[id]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "GetWorldGameByGameResponseDataGallery[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetWorldGameByGameResponseDataGallery[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'url'), 'Required key "GetWorldGameByGameResponseDataGallery[url]" is missing from JSON.');
+        assert(json[r'url'] != null, 'Required key "GetWorldGameByGameResponseDataGallery[url]" has a null value in JSON.');
+        assert(json.containsKey(r'caption'), 'Required key "GetWorldGameByGameResponseDataGallery[caption]" is missing from JSON.');
+        assert(json[r'caption'] != null, 'Required key "GetWorldGameByGameResponseDataGallery[caption]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldGameByGameResponseDataGallery(
-        id: mapValueOfType<String>(json, r'id'),
-        kind: GetWorldGameByGameResponseDataGalleryKindEnum.fromJson(json[r'kind']),
-        url: mapValueOfType<String>(json, r'url'),
+        id: mapValueOfType<String>(json, r'id')!,
+        kind: GetWorldGameByGameResponseDataGalleryKindEnum.fromJson(json[r'kind'])!,
+        url: mapValueOfType<String>(json, r'url')!,
         posterUrl: mapValueOfType<String>(json, r'posterUrl'),
-        caption: mapValueOfType<String>(json, r'caption'),
+        caption: mapValueOfType<String>(json, r'caption')!,
         role: GetWorldGameByGameResponseDataGalleryRoleEnum.fromJson(json[r'role']),
         external_: UpdateWorldExperienceGalleryRoleItemExternal.fromJson(json[r'external']),
       );
@@ -100,68 +122,91 @@ class GetWorldGameByGameResponseDataGallery {
     return null;
   }
 
-  static List<GetWorldGameByGameResponseDataGallery> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameByGameResponseDataGallery.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameByGameResponseDataGallery>[];
+  static List<GetWorldGameByGameResponseDataGallery> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameByGameResponseDataGallery>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameByGameResponseDataGallery.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldGameByGameResponseDataGallery> mapFromJson(dynamic json) {
     final map = <String, GetWorldGameByGameResponseDataGallery>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldGameByGameResponseDataGallery.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldGameByGameResponseDataGallery.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldGameByGameResponseDataGallery-objects as value to a dart map
-  static Map<String, List<GetWorldGameByGameResponseDataGallery>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldGameByGameResponseDataGallery>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldGameByGameResponseDataGallery>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldGameByGameResponseDataGallery.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldGameByGameResponseDataGallery.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'kind',
+    'url',
+    'caption',
+  };
 }
 
 
-class GetWorldGameByGameResponseDataGalleryKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldGameByGameResponseDataGalleryKindEnum._(this.value);
+enum GetWorldGameByGameResponseDataGalleryKindEnum {
+  image._(r'image'),
+  video._(r'video'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldGameByGameResponseDataGalleryKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const image = GetWorldGameByGameResponseDataGalleryKindEnum._(r'image');
-  static const video = GetWorldGameByGameResponseDataGalleryKindEnum._(r'video');
+  /// Returns the instance of [GetWorldGameByGameResponseDataGalleryKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldGameByGameResponseDataGalleryKindEnum? fromJson(dynamic value) => GetWorldGameByGameResponseDataGalleryKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldGameByGameResponseDataGalleryKindEnum].
-  static const values = <GetWorldGameByGameResponseDataGalleryKindEnum>[
-    image,
-    video,
-  ];
-
-  static GetWorldGameByGameResponseDataGalleryKindEnum fromJson(dynamic value) =>
-    GetWorldGameByGameResponseDataGalleryKindEnumTypeTransformer().decode(value);
-
-  static List<GetWorldGameByGameResponseDataGalleryKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameByGameResponseDataGalleryKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameByGameResponseDataGalleryKindEnum>[];
+  /// Returns a [List] containing instances of [GetWorldGameByGameResponseDataGalleryKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldGameByGameResponseDataGalleryKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameByGameResponseDataGalleryKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameByGameResponseDataGalleryKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldGameByGameResponseDataGalleryKindEnum] to String,
@@ -171,9 +216,10 @@ class GetWorldGameByGameResponseDataGalleryKindEnumTypeTransformer {
 
   const GetWorldGameByGameResponseDataGalleryKindEnumTypeTransformer._();
 
-  String encode(GetWorldGameByGameResponseDataGalleryKindEnum data) => data.value;
+  String encode(GetWorldGameByGameResponseDataGalleryKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldGameByGameResponseDataGalleryKindEnum.
+  /// Returns the instance of [GetWorldGameByGameResponseDataGalleryKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -181,13 +227,16 @@ class GetWorldGameByGameResponseDataGalleryKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldGameByGameResponseDataGalleryKindEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldGameByGameResponseDataGalleryKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldGameByGameResponseDataGalleryKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'image': return GetWorldGameByGameResponseDataGalleryKindEnum.image;
         case r'video': return GetWorldGameByGameResponseDataGalleryKindEnum.video;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -195,44 +244,49 @@ class GetWorldGameByGameResponseDataGalleryKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldGameByGameResponseDataGalleryKindEnumTypeTransformer] instance.
-  static GetWorldGameByGameResponseDataGalleryKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldGameByGameResponseDataGalleryKindEnumTypeTransformer? _instance;
 }
 
 
 /// Where it shows (1176): the gallery, or the game's icon / thumbnail / trailer (@crosslister/shared/carnival media.ts).
-class GetWorldGameByGameResponseDataGalleryRoleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldGameByGameResponseDataGalleryRoleEnum._(this.value);
+enum GetWorldGameByGameResponseDataGalleryRoleEnum {
+  trailer._(r'trailer'),
+  thumbnail._(r'thumbnail'),
+  icon._(r'icon'),
+  gallery._(r'gallery'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldGameByGameResponseDataGalleryRoleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const trailer = GetWorldGameByGameResponseDataGalleryRoleEnum._(r'trailer');
-  static const thumbnail = GetWorldGameByGameResponseDataGalleryRoleEnum._(r'thumbnail');
-  static const icon = GetWorldGameByGameResponseDataGalleryRoleEnum._(r'icon');
-  static const gallery = GetWorldGameByGameResponseDataGalleryRoleEnum._(r'gallery');
+  /// Returns the instance of [GetWorldGameByGameResponseDataGalleryRoleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldGameByGameResponseDataGalleryRoleEnum? fromJson(dynamic value) => GetWorldGameByGameResponseDataGalleryRoleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldGameByGameResponseDataGalleryRoleEnum].
-  static const values = <GetWorldGameByGameResponseDataGalleryRoleEnum>[
-    trailer,
-    thumbnail,
-    icon,
-    gallery,
-  ];
-
-  static GetWorldGameByGameResponseDataGalleryRoleEnum fromJson(dynamic value) =>
-    GetWorldGameByGameResponseDataGalleryRoleEnumTypeTransformer().decode(value);
-
-  static List<GetWorldGameByGameResponseDataGalleryRoleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameByGameResponseDataGalleryRoleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameByGameResponseDataGalleryRoleEnum>[];
+  /// Returns a [List] containing instances of [GetWorldGameByGameResponseDataGalleryRoleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldGameByGameResponseDataGalleryRoleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameByGameResponseDataGalleryRoleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameByGameResponseDataGalleryRoleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldGameByGameResponseDataGalleryRoleEnum] to String,
@@ -242,9 +296,10 @@ class GetWorldGameByGameResponseDataGalleryRoleEnumTypeTransformer {
 
   const GetWorldGameByGameResponseDataGalleryRoleEnumTypeTransformer._();
 
-  String encode(GetWorldGameByGameResponseDataGalleryRoleEnum data) => data.value;
+  String encode(GetWorldGameByGameResponseDataGalleryRoleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldGameByGameResponseDataGalleryRoleEnum.
+  /// Returns the instance of [GetWorldGameByGameResponseDataGalleryRoleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -252,15 +307,18 @@ class GetWorldGameByGameResponseDataGalleryRoleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldGameByGameResponseDataGalleryRoleEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldGameByGameResponseDataGalleryRoleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldGameByGameResponseDataGalleryRoleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'trailer': return GetWorldGameByGameResponseDataGalleryRoleEnum.trailer;
         case r'thumbnail': return GetWorldGameByGameResponseDataGalleryRoleEnum.thumbnail;
         case r'icon': return GetWorldGameByGameResponseDataGalleryRoleEnum.icon;
         case r'gallery': return GetWorldGameByGameResponseDataGalleryRoleEnum.gallery;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -268,8 +326,8 @@ class GetWorldGameByGameResponseDataGalleryRoleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldGameByGameResponseDataGalleryRoleEnumTypeTransformer] instance.
-  static GetWorldGameByGameResponseDataGalleryRoleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldGameByGameResponseDataGalleryRoleEnumTypeTransformer? _instance;
 }
 
 

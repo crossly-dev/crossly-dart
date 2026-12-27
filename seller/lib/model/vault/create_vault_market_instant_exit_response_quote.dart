@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,29 +13,29 @@ part of openapi.api;
 class CreateVaultMarketInstantExitResponseQuote {
   /// Returns a new [CreateVaultMarketInstantExitResponseQuote] instance.
   CreateVaultMarketInstantExitResponseQuote({
-    @required this.bookKey,
+    required this.bookKey,
     this.markCents,
     this.bestBidCents,
-    @required this.unitsAtBest,
+    required this.unitsAtBest,
     this.shareOfMarkBps,
-    @required this.dealerBid,
-    @required this.committedDealers,
+    required this.dealerBid,
+    required this.committedDealers,
     this.levels = const [],
-    @required this.floorBps,
-    @required this.available,
+    required this.floorBps,
+    required this.available,
     this.reason,
   });
 
   String bookKey;
 
-  num markCents;
+  num? markCents;
 
-  num bestBidCents;
+  num? bestBidCents;
 
   /// Units bid at the best price (how many can go at once).
   num unitsAtBest;
 
-  num shareOfMarkBps;
+  num? shareOfMarkBps;
 
   /// A verified dealer's standing bid is at the best price.
   bool dealerBid;
@@ -50,60 +50,68 @@ class CreateVaultMarketInstantExitResponseQuote {
 
   bool available;
 
-  String reason;
+  String? reason;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketInstantExitResponseQuote &&
-     other.bookKey == bookKey &&
-     other.markCents == markCents &&
-     other.bestBidCents == bestBidCents &&
-     other.unitsAtBest == unitsAtBest &&
-     other.shareOfMarkBps == shareOfMarkBps &&
-     other.dealerBid == dealerBid &&
-     other.committedDealers == committedDealers &&
-     other.levels == levels &&
-     other.floorBps == floorBps &&
-     other.available == available &&
-     other.reason == reason;
+    other.bookKey == bookKey &&
+    other.markCents == markCents &&
+    other.bestBidCents == bestBidCents &&
+    other.unitsAtBest == unitsAtBest &&
+    other.shareOfMarkBps == shareOfMarkBps &&
+    other.dealerBid == dealerBid &&
+    other.committedDealers == committedDealers &&
+    _deepEquality.equals(other.levels, levels) &&
+    other.floorBps == floorBps &&
+    other.available == available &&
+    other.reason == reason;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (markCents == null ? 0 : markCents.hashCode) +
-    (bestBidCents == null ? 0 : bestBidCents.hashCode) +
-    (unitsAtBest == null ? 0 : unitsAtBest.hashCode) +
-    (shareOfMarkBps == null ? 0 : shareOfMarkBps.hashCode) +
-    (dealerBid == null ? 0 : dealerBid.hashCode) +
-    (committedDealers == null ? 0 : committedDealers.hashCode) +
-    (levels == null ? 0 : levels.hashCode) +
-    (floorBps == null ? 0 : floorBps.hashCode) +
-    (available == null ? 0 : available.hashCode) +
-    (reason == null ? 0 : reason.hashCode);
+    // ignore: unnecessary_parenthesis
+    (bookKey.hashCode) +
+    (markCents == null ? 0 : markCents!.hashCode) +
+    (bestBidCents == null ? 0 : bestBidCents!.hashCode) +
+    (unitsAtBest.hashCode) +
+    (shareOfMarkBps == null ? 0 : shareOfMarkBps!.hashCode) +
+    (dealerBid.hashCode) +
+    (committedDealers.hashCode) +
+    (levels.hashCode) +
+    (floorBps.hashCode) +
+    (available.hashCode) +
+    (reason == null ? 0 : reason!.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketInstantExitResponseQuote[bookKey=$bookKey, markCents=$markCents, bestBidCents=$bestBidCents, unitsAtBest=$unitsAtBest, shareOfMarkBps=$shareOfMarkBps, dealerBid=$dealerBid, committedDealers=$committedDealers, levels=$levels, floorBps=$floorBps, available=$available, reason=$reason]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'bookKey'] = bookKey;
-    if (markCents != null) {
-      json[r'markCents'] = markCents;
+      json[r'bookKey'] = this.bookKey;
+    if (this.markCents != null) {
+      json[r'markCents'] = this.markCents;
+    } else {
+      json[r'markCents'] = null;
     }
-    if (bestBidCents != null) {
-      json[r'bestBidCents'] = bestBidCents;
+    if (this.bestBidCents != null) {
+      json[r'bestBidCents'] = this.bestBidCents;
+    } else {
+      json[r'bestBidCents'] = null;
     }
-      json[r'unitsAtBest'] = unitsAtBest;
-    if (shareOfMarkBps != null) {
-      json[r'shareOfMarkBps'] = shareOfMarkBps;
+      json[r'unitsAtBest'] = this.unitsAtBest;
+    if (this.shareOfMarkBps != null) {
+      json[r'shareOfMarkBps'] = this.shareOfMarkBps;
+    } else {
+      json[r'shareOfMarkBps'] = null;
     }
-      json[r'dealerBid'] = dealerBid;
-      json[r'committedDealers'] = committedDealers;
-      json[r'levels'] = levels;
-      json[r'floorBps'] = floorBps;
-      json[r'available'] = available;
-    if (reason != null) {
-      json[r'reason'] = reason;
+      json[r'dealerBid'] = this.dealerBid;
+      json[r'committedDealers'] = this.committedDealers;
+      json[r'levels'] = this.levels;
+      json[r'floorBps'] = this.floorBps;
+      json[r'available'] = this.available;
+    if (this.reason != null) {
+      json[r'reason'] = this.reason;
+    } else {
+      json[r'reason'] = null;
     }
     return json;
   }
@@ -111,68 +119,103 @@ class CreateVaultMarketInstantExitResponseQuote {
   /// Returns a new [CreateVaultMarketInstantExitResponseQuote] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketInstantExitResponseQuote fromJson(dynamic value) {
+  static CreateVaultMarketInstantExitResponseQuote? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'bookKey'), 'Required key "CreateVaultMarketInstantExitResponseQuote[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "CreateVaultMarketInstantExitResponseQuote[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'unitsAtBest'), 'Required key "CreateVaultMarketInstantExitResponseQuote[unitsAtBest]" is missing from JSON.');
+        assert(json[r'unitsAtBest'] != null, 'Required key "CreateVaultMarketInstantExitResponseQuote[unitsAtBest]" has a null value in JSON.');
+        assert(json.containsKey(r'dealerBid'), 'Required key "CreateVaultMarketInstantExitResponseQuote[dealerBid]" is missing from JSON.');
+        assert(json[r'dealerBid'] != null, 'Required key "CreateVaultMarketInstantExitResponseQuote[dealerBid]" has a null value in JSON.');
+        assert(json.containsKey(r'committedDealers'), 'Required key "CreateVaultMarketInstantExitResponseQuote[committedDealers]" is missing from JSON.');
+        assert(json[r'committedDealers'] != null, 'Required key "CreateVaultMarketInstantExitResponseQuote[committedDealers]" has a null value in JSON.');
+        assert(json.containsKey(r'levels'), 'Required key "CreateVaultMarketInstantExitResponseQuote[levels]" is missing from JSON.');
+        assert(json[r'levels'] != null, 'Required key "CreateVaultMarketInstantExitResponseQuote[levels]" has a null value in JSON.');
+        assert(json.containsKey(r'floorBps'), 'Required key "CreateVaultMarketInstantExitResponseQuote[floorBps]" is missing from JSON.');
+        assert(json[r'floorBps'] != null, 'Required key "CreateVaultMarketInstantExitResponseQuote[floorBps]" has a null value in JSON.');
+        assert(json.containsKey(r'available'), 'Required key "CreateVaultMarketInstantExitResponseQuote[available]" is missing from JSON.');
+        assert(json[r'available'] != null, 'Required key "CreateVaultMarketInstantExitResponseQuote[available]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketInstantExitResponseQuote(
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
         markCents: json[r'markCents'] == null
-          ? null
-          : num.parse(json[r'markCents'].toString()),
+            ? null
+            : num.parse('${json[r'markCents']}'),
         bestBidCents: json[r'bestBidCents'] == null
-          ? null
-          : num.parse(json[r'bestBidCents'].toString()),
-        unitsAtBest: json[r'unitsAtBest'] == null
-          ? null
-          : num.parse(json[r'unitsAtBest'].toString()),
+            ? null
+            : num.parse('${json[r'bestBidCents']}'),
+        unitsAtBest: num.parse('${json[r'unitsAtBest']}'),
         shareOfMarkBps: json[r'shareOfMarkBps'] == null
-          ? null
-          : num.parse(json[r'shareOfMarkBps'].toString()),
-        dealerBid: mapValueOfType<bool>(json, r'dealerBid'),
-        committedDealers: json[r'committedDealers'] == null
-          ? null
-          : num.parse(json[r'committedDealers'].toString()),
+            ? null
+            : num.parse('${json[r'shareOfMarkBps']}'),
+        dealerBid: mapValueOfType<bool>(json, r'dealerBid')!,
+        committedDealers: num.parse('${json[r'committedDealers']}'),
         levels: CreateVaultMarketInstantExitResponseQuoteLevels.listFromJson(json[r'levels']),
-        floorBps: json[r'floorBps'] == null
-          ? null
-          : num.parse(json[r'floorBps'].toString()),
-        available: mapValueOfType<bool>(json, r'available'),
+        floorBps: num.parse('${json[r'floorBps']}'),
+        available: mapValueOfType<bool>(json, r'available')!,
         reason: mapValueOfType<String>(json, r'reason'),
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketInstantExitResponseQuote> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketInstantExitResponseQuote.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketInstantExitResponseQuote>[];
+  static List<CreateVaultMarketInstantExitResponseQuote> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketInstantExitResponseQuote>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketInstantExitResponseQuote.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketInstantExitResponseQuote> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketInstantExitResponseQuote>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketInstantExitResponseQuote.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketInstantExitResponseQuote.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketInstantExitResponseQuote-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketInstantExitResponseQuote>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketInstantExitResponseQuote>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketInstantExitResponseQuote>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketInstantExitResponseQuote.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketInstantExitResponseQuote.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'bookKey',
+    'unitsAtBest',
+    'dealerBid',
+    'committedDealers',
+    'levels',
+    'floorBps',
+    'available',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class ListStorefrontReviewsItemReply {
   /// Returns a new [ListStorefrontReviewsItemReply] instance.
   ListStorefrontReviewsItemReply({
-    @required this.body,
-    @required this.at,
+    required this.body,
+    required this.at,
     this.editedAt,
   });
 
@@ -22,30 +22,32 @@ class ListStorefrontReviewsItemReply {
 
   String at;
 
-  String editedAt;
+  String? editedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListStorefrontReviewsItemReply &&
-     other.body == body &&
-     other.at == at &&
-     other.editedAt == editedAt;
+    other.body == body &&
+    other.at == at &&
+    other.editedAt == editedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (body == null ? 0 : body.hashCode) +
-    (at == null ? 0 : at.hashCode) +
-    (editedAt == null ? 0 : editedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (body.hashCode) +
+    (at.hashCode) +
+    (editedAt == null ? 0 : editedAt!.hashCode);
 
   @override
   String toString() => 'ListStorefrontReviewsItemReply[body=$body, at=$at, editedAt=$editedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'body'] = body;
-      json[r'at'] = at;
-    if (editedAt != null) {
-      json[r'editedAt'] = editedAt;
+      json[r'body'] = this.body;
+      json[r'at'] = this.at;
+    if (this.editedAt != null) {
+      json[r'editedAt'] = this.editedAt;
+    } else {
+      json[r'editedAt'] = null;
     }
     return json;
   }
@@ -53,48 +55,74 @@ class ListStorefrontReviewsItemReply {
   /// Returns a new [ListStorefrontReviewsItemReply] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListStorefrontReviewsItemReply fromJson(dynamic value) {
+  static ListStorefrontReviewsItemReply? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'body'), 'Required key "ListStorefrontReviewsItemReply[body]" is missing from JSON.');
+        assert(json[r'body'] != null, 'Required key "ListStorefrontReviewsItemReply[body]" has a null value in JSON.');
+        assert(json.containsKey(r'at'), 'Required key "ListStorefrontReviewsItemReply[at]" is missing from JSON.');
+        assert(json[r'at'] != null, 'Required key "ListStorefrontReviewsItemReply[at]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListStorefrontReviewsItemReply(
-        body: mapValueOfType<String>(json, r'body'),
-        at: mapValueOfType<String>(json, r'at'),
+        body: mapValueOfType<String>(json, r'body')!,
+        at: mapValueOfType<String>(json, r'at')!,
         editedAt: mapValueOfType<String>(json, r'editedAt'),
       );
     }
     return null;
   }
 
-  static List<ListStorefrontReviewsItemReply> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStorefrontReviewsItemReply.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStorefrontReviewsItemReply>[];
+  static List<ListStorefrontReviewsItemReply> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStorefrontReviewsItemReply>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStorefrontReviewsItemReply.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListStorefrontReviewsItemReply> mapFromJson(dynamic json) {
     final map = <String, ListStorefrontReviewsItemReply>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListStorefrontReviewsItemReply.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListStorefrontReviewsItemReply.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListStorefrontReviewsItemReply-objects as value to a dart map
-  static Map<String, List<ListStorefrontReviewsItemReply>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListStorefrontReviewsItemReply>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListStorefrontReviewsItemReply>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListStorefrontReviewsItemReply.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListStorefrontReviewsItemReply.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'body',
+    'at',
+  };
 }
 

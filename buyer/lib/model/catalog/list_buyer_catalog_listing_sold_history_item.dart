@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class ListBuyerCatalogListingSoldHistoryItem {
   /// Returns a new [ListBuyerCatalogListingSoldHistoryItem] instance.
   ListBuyerCatalogListingSoldHistoryItem({
-    @required this.priceCents,
-    @required this.quantity,
-    @required this.soldAt,
+    required this.priceCents,
+    required this.quantity,
+    required this.soldAt,
   });
 
   /// Per-unit item price the buyer paid, in cents — excludes shipping and tax.
@@ -27,77 +27,102 @@ class ListBuyerCatalogListingSoldHistoryItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListBuyerCatalogListingSoldHistoryItem &&
-     other.priceCents == priceCents &&
-     other.quantity == quantity &&
-     other.soldAt == soldAt;
+    other.priceCents == priceCents &&
+    other.quantity == quantity &&
+    other.soldAt == soldAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (soldAt == null ? 0 : soldAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (priceCents.hashCode) +
+    (quantity.hashCode) +
+    (soldAt.hashCode);
 
   @override
   String toString() => 'ListBuyerCatalogListingSoldHistoryItem[priceCents=$priceCents, quantity=$quantity, soldAt=$soldAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'priceCents'] = priceCents;
-      json[r'quantity'] = quantity;
-      json[r'soldAt'] = soldAt;
+      json[r'priceCents'] = this.priceCents;
+      json[r'quantity'] = this.quantity;
+      json[r'soldAt'] = this.soldAt;
     return json;
   }
 
   /// Returns a new [ListBuyerCatalogListingSoldHistoryItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListBuyerCatalogListingSoldHistoryItem fromJson(dynamic value) {
+  static ListBuyerCatalogListingSoldHistoryItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'priceCents'), 'Required key "ListBuyerCatalogListingSoldHistoryItem[priceCents]" is missing from JSON.');
+        assert(json[r'priceCents'] != null, 'Required key "ListBuyerCatalogListingSoldHistoryItem[priceCents]" has a null value in JSON.');
+        assert(json.containsKey(r'quantity'), 'Required key "ListBuyerCatalogListingSoldHistoryItem[quantity]" is missing from JSON.');
+        assert(json[r'quantity'] != null, 'Required key "ListBuyerCatalogListingSoldHistoryItem[quantity]" has a null value in JSON.');
+        assert(json.containsKey(r'soldAt'), 'Required key "ListBuyerCatalogListingSoldHistoryItem[soldAt]" is missing from JSON.');
+        assert(json[r'soldAt'] != null, 'Required key "ListBuyerCatalogListingSoldHistoryItem[soldAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListBuyerCatalogListingSoldHistoryItem(
-        priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
-        quantity: json[r'quantity'] == null
-          ? null
-          : num.parse(json[r'quantity'].toString()),
-        soldAt: mapValueOfType<String>(json, r'soldAt'),
+        priceCents: num.parse('${json[r'priceCents']}'),
+        quantity: num.parse('${json[r'quantity']}'),
+        soldAt: mapValueOfType<String>(json, r'soldAt')!,
       );
     }
     return null;
   }
 
-  static List<ListBuyerCatalogListingSoldHistoryItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListBuyerCatalogListingSoldHistoryItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListBuyerCatalogListingSoldHistoryItem>[];
+  static List<ListBuyerCatalogListingSoldHistoryItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListBuyerCatalogListingSoldHistoryItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListBuyerCatalogListingSoldHistoryItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListBuyerCatalogListingSoldHistoryItem> mapFromJson(dynamic json) {
     final map = <String, ListBuyerCatalogListingSoldHistoryItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListBuyerCatalogListingSoldHistoryItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListBuyerCatalogListingSoldHistoryItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListBuyerCatalogListingSoldHistoryItem-objects as value to a dart map
-  static Map<String, List<ListBuyerCatalogListingSoldHistoryItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListBuyerCatalogListingSoldHistoryItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListBuyerCatalogListingSoldHistoryItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListBuyerCatalogListingSoldHistoryItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListBuyerCatalogListingSoldHistoryItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'priceCents',
+    'quantity',
+    'soldAt',
+  };
 }
 

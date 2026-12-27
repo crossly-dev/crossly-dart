@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,46 +11,47 @@
 part of openapi.api;
 
 
-class CreateSavedViewRequestLayoutMobileMetaItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateSavedViewRequestLayoutMobileMetaItem._(this.value);
+enum CreateSavedViewRequestLayoutMobileMetaItem {
+  tags._(r'tags'),
+  updatedAt._(r'updated_at'),
+  labels._(r'labels'),
+  sku._(r'sku'),
+  quantity._(r'quantity'),
+  daysListed._(r'days_listed'),
+  quality._(r'quality'),
+  engagement._(r'engagement'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateSavedViewRequestLayoutMobileMetaItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const updatedAt = CreateSavedViewRequestLayoutMobileMetaItem._(r'updated_at');
-  static const sku = CreateSavedViewRequestLayoutMobileMetaItem._(r'sku');
-  static const quantity = CreateSavedViewRequestLayoutMobileMetaItem._(r'quantity');
-  static const tags = CreateSavedViewRequestLayoutMobileMetaItem._(r'tags');
-  static const labels = CreateSavedViewRequestLayoutMobileMetaItem._(r'labels');
-  static const daysListed = CreateSavedViewRequestLayoutMobileMetaItem._(r'days_listed');
-  static const quality = CreateSavedViewRequestLayoutMobileMetaItem._(r'quality');
-  static const engagement = CreateSavedViewRequestLayoutMobileMetaItem._(r'engagement');
+  /// Returns the instance of [CreateSavedViewRequestLayoutMobileMetaItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateSavedViewRequestLayoutMobileMetaItem? fromJson(dynamic value) => CreateSavedViewRequestLayoutMobileMetaItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateSavedViewRequestLayoutMobileMetaItem].
-  static const values = <CreateSavedViewRequestLayoutMobileMetaItem>[
-    updatedAt,
-    sku,
-    quantity,
-    tags,
-    labels,
-    daysListed,
-    quality,
-    engagement,
-  ];
-
-  static CreateSavedViewRequestLayoutMobileMetaItem fromJson(dynamic value) =>
-    CreateSavedViewRequestLayoutMobileMetaItemTypeTransformer().decode(value);
-
-  static List<CreateSavedViewRequestLayoutMobileMetaItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSavedViewRequestLayoutMobileMetaItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSavedViewRequestLayoutMobileMetaItem>[];
+  /// Returns a [List] containing instances of [CreateSavedViewRequestLayoutMobileMetaItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateSavedViewRequestLayoutMobileMetaItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSavedViewRequestLayoutMobileMetaItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSavedViewRequestLayoutMobileMetaItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateSavedViewRequestLayoutMobileMetaItem] to String,
@@ -60,9 +61,11 @@ class CreateSavedViewRequestLayoutMobileMetaItemTypeTransformer {
 
   const CreateSavedViewRequestLayoutMobileMetaItemTypeTransformer._();
 
-  String encode(CreateSavedViewRequestLayoutMobileMetaItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateSavedViewRequestLayoutMobileMetaItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateSavedViewRequestLayoutMobileMetaItem.
+  /// Returns the instance of [CreateSavedViewRequestLayoutMobileMetaItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -70,19 +73,22 @@ class CreateSavedViewRequestLayoutMobileMetaItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateSavedViewRequestLayoutMobileMetaItem decode(dynamic data, {bool allowNull}) {
+  CreateSavedViewRequestLayoutMobileMetaItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateSavedViewRequestLayoutMobileMetaItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'tags': return CreateSavedViewRequestLayoutMobileMetaItem.tags;
         case r'updated_at': return CreateSavedViewRequestLayoutMobileMetaItem.updatedAt;
+        case r'labels': return CreateSavedViewRequestLayoutMobileMetaItem.labels;
         case r'sku': return CreateSavedViewRequestLayoutMobileMetaItem.sku;
         case r'quantity': return CreateSavedViewRequestLayoutMobileMetaItem.quantity;
-        case r'tags': return CreateSavedViewRequestLayoutMobileMetaItem.tags;
-        case r'labels': return CreateSavedViewRequestLayoutMobileMetaItem.labels;
         case r'days_listed': return CreateSavedViewRequestLayoutMobileMetaItem.daysListed;
         case r'quality': return CreateSavedViewRequestLayoutMobileMetaItem.quality;
         case r'engagement': return CreateSavedViewRequestLayoutMobileMetaItem.engagement;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -90,7 +96,7 @@ class CreateSavedViewRequestLayoutMobileMetaItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateSavedViewRequestLayoutMobileMetaItemTypeTransformer] instance.
-  static CreateSavedViewRequestLayoutMobileMetaItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateSavedViewRequestLayoutMobileMetaItemTypeTransformer? _instance;
 }
 

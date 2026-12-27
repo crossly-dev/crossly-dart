@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -18,38 +18,44 @@ class UpdateWorldParentalChildrenRequestSettings {
     this.monthlySpendLimitCents,
   });
 
-  UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum maxRating;
+  UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum? maxRating;
 
-  UpdateWorldParentalChildrenRequestSettingsChatEnum chat;
+  UpdateWorldParentalChildrenRequestSettingsChatEnum? chat;
 
-  num monthlySpendLimitCents;
+  num? monthlySpendLimitCents;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWorldParentalChildrenRequestSettings &&
-     other.maxRating == maxRating &&
-     other.chat == chat &&
-     other.monthlySpendLimitCents == monthlySpendLimitCents;
+    other.maxRating == maxRating &&
+    other.chat == chat &&
+    other.monthlySpendLimitCents == monthlySpendLimitCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (maxRating == null ? 0 : maxRating.hashCode) +
-    (chat == null ? 0 : chat.hashCode) +
-    (monthlySpendLimitCents == null ? 0 : monthlySpendLimitCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (maxRating == null ? 0 : maxRating!.hashCode) +
+    (chat == null ? 0 : chat!.hashCode) +
+    (monthlySpendLimitCents == null ? 0 : monthlySpendLimitCents!.hashCode);
 
   @override
   String toString() => 'UpdateWorldParentalChildrenRequestSettings[maxRating=$maxRating, chat=$chat, monthlySpendLimitCents=$monthlySpendLimitCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (maxRating != null) {
-      json[r'maxRating'] = maxRating;
+    if (this.maxRating != null) {
+      json[r'maxRating'] = this.maxRating;
+    } else {
+      json[r'maxRating'] = null;
     }
-    if (chat != null) {
-      json[r'chat'] = chat;
+    if (this.chat != null) {
+      json[r'chat'] = this.chat;
+    } else {
+      json[r'chat'] = null;
     }
-    if (monthlySpendLimitCents != null) {
-      json[r'monthlySpendLimitCents'] = monthlySpendLimitCents;
+    if (this.monthlySpendLimitCents != null) {
+      json[r'monthlySpendLimitCents'] = this.monthlySpendLimitCents;
+    } else {
+      json[r'monthlySpendLimitCents'] = null;
     }
     return json;
   }
@@ -57,82 +63,109 @@ class UpdateWorldParentalChildrenRequestSettings {
   /// Returns a new [UpdateWorldParentalChildrenRequestSettings] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateWorldParentalChildrenRequestSettings fromJson(dynamic value) {
+  static UpdateWorldParentalChildrenRequestSettings? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateWorldParentalChildrenRequestSettings(
         maxRating: UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum.fromJson(json[r'maxRating']),
         chat: UpdateWorldParentalChildrenRequestSettingsChatEnum.fromJson(json[r'chat']),
         monthlySpendLimitCents: json[r'monthlySpendLimitCents'] == null
-          ? null
-          : num.parse(json[r'monthlySpendLimitCents'].toString()),
+            ? null
+            : num.parse('${json[r'monthlySpendLimitCents']}'),
       );
     }
     return null;
   }
 
-  static List<UpdateWorldParentalChildrenRequestSettings> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldParentalChildrenRequestSettings.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldParentalChildrenRequestSettings>[];
+  static List<UpdateWorldParentalChildrenRequestSettings> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldParentalChildrenRequestSettings>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldParentalChildrenRequestSettings.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateWorldParentalChildrenRequestSettings> mapFromJson(dynamic json) {
     final map = <String, UpdateWorldParentalChildrenRequestSettings>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateWorldParentalChildrenRequestSettings.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateWorldParentalChildrenRequestSettings.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateWorldParentalChildrenRequestSettings-objects as value to a dart map
-  static Map<String, List<UpdateWorldParentalChildrenRequestSettings>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateWorldParentalChildrenRequestSettings>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateWorldParentalChildrenRequestSettings>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateWorldParentalChildrenRequestSettings.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateWorldParentalChildrenRequestSettings.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum._(this.value);
+enum UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum {
+  everyone._(r'everyone'),
+  teen._(r'teen'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const everyone = UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum._(r'everyone');
-  static const teen = UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum._(r'teen');
+  /// Returns the instance of [UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum? fromJson(dynamic value) => UpdateWorldParentalChildrenRequestSettingsMaxRatingEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum].
-  static const values = <UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum>[
-    everyone,
-    teen,
-  ];
-
-  static UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum fromJson(dynamic value) =>
-    UpdateWorldParentalChildrenRequestSettingsMaxRatingEnumTypeTransformer().decode(value);
-
-  static List<UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum>[];
+  /// Returns a [List] containing instances of [UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum] to String,
@@ -142,9 +175,10 @@ class UpdateWorldParentalChildrenRequestSettingsMaxRatingEnumTypeTransformer {
 
   const UpdateWorldParentalChildrenRequestSettingsMaxRatingEnumTypeTransformer._();
 
-  String encode(UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum data) => data.value;
+  String encode(UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum.
+  /// Returns the instance of [UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -152,13 +186,16 @@ class UpdateWorldParentalChildrenRequestSettingsMaxRatingEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum decode(dynamic data, {bool allowNull}) {
+  UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'everyone': return UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum.everyone;
         case r'teen': return UpdateWorldParentalChildrenRequestSettingsMaxRatingEnum.teen;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -166,42 +203,48 @@ class UpdateWorldParentalChildrenRequestSettingsMaxRatingEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateWorldParentalChildrenRequestSettingsMaxRatingEnumTypeTransformer] instance.
-  static UpdateWorldParentalChildrenRequestSettingsMaxRatingEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateWorldParentalChildrenRequestSettingsMaxRatingEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateWorldParentalChildrenRequestSettingsChatEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateWorldParentalChildrenRequestSettingsChatEnum._(this.value);
+enum UpdateWorldParentalChildrenRequestSettingsChatEnum {
+  off._(r'off'),
+  friends._(r'friends'),
+  on_._(r'on'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateWorldParentalChildrenRequestSettingsChatEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const off = UpdateWorldParentalChildrenRequestSettingsChatEnum._(r'off');
-  static const friends = UpdateWorldParentalChildrenRequestSettingsChatEnum._(r'friends');
-  static const on_ = UpdateWorldParentalChildrenRequestSettingsChatEnum._(r'on');
+  /// Returns the instance of [UpdateWorldParentalChildrenRequestSettingsChatEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateWorldParentalChildrenRequestSettingsChatEnum? fromJson(dynamic value) => UpdateWorldParentalChildrenRequestSettingsChatEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateWorldParentalChildrenRequestSettingsChatEnum].
-  static const values = <UpdateWorldParentalChildrenRequestSettingsChatEnum>[
-    off,
-    friends,
-    on_,
-  ];
-
-  static UpdateWorldParentalChildrenRequestSettingsChatEnum fromJson(dynamic value) =>
-    UpdateWorldParentalChildrenRequestSettingsChatEnumTypeTransformer().decode(value);
-
-  static List<UpdateWorldParentalChildrenRequestSettingsChatEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldParentalChildrenRequestSettingsChatEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldParentalChildrenRequestSettingsChatEnum>[];
+  /// Returns a [List] containing instances of [UpdateWorldParentalChildrenRequestSettingsChatEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateWorldParentalChildrenRequestSettingsChatEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldParentalChildrenRequestSettingsChatEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldParentalChildrenRequestSettingsChatEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateWorldParentalChildrenRequestSettingsChatEnum] to String,
@@ -211,9 +254,10 @@ class UpdateWorldParentalChildrenRequestSettingsChatEnumTypeTransformer {
 
   const UpdateWorldParentalChildrenRequestSettingsChatEnumTypeTransformer._();
 
-  String encode(UpdateWorldParentalChildrenRequestSettingsChatEnum data) => data.value;
+  String encode(UpdateWorldParentalChildrenRequestSettingsChatEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateWorldParentalChildrenRequestSettingsChatEnum.
+  /// Returns the instance of [UpdateWorldParentalChildrenRequestSettingsChatEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -221,14 +265,17 @@ class UpdateWorldParentalChildrenRequestSettingsChatEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateWorldParentalChildrenRequestSettingsChatEnum decode(dynamic data, {bool allowNull}) {
+  UpdateWorldParentalChildrenRequestSettingsChatEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateWorldParentalChildrenRequestSettingsChatEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'off': return UpdateWorldParentalChildrenRequestSettingsChatEnum.off;
         case r'friends': return UpdateWorldParentalChildrenRequestSettingsChatEnum.friends;
         case r'on': return UpdateWorldParentalChildrenRequestSettingsChatEnum.on_;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -236,8 +283,8 @@ class UpdateWorldParentalChildrenRequestSettingsChatEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateWorldParentalChildrenRequestSettingsChatEnumTypeTransformer] instance.
-  static UpdateWorldParentalChildrenRequestSettingsChatEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateWorldParentalChildrenRequestSettingsChatEnumTypeTransformer? _instance;
 }
 
 

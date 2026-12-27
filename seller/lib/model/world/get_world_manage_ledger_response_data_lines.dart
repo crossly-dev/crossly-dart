@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class GetWorldManageLedgerResponseDataLines {
   /// Returns a new [GetWorldManageLedgerResponseDataLines] instance.
   GetWorldManageLedgerResponseDataLines({
-    @required this.at,
-    @required this.kind,
-    @required this.direction,
-    @required this.cents,
-    @required this.rail,
-    @required this.ref,
+    required this.at,
+    required this.kind,
+    required this.direction,
+    required this.cents,
+    required this.rail,
+    required this.ref,
   });
 
   String at;
@@ -36,129 +36,167 @@ class GetWorldManageLedgerResponseDataLines {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldManageLedgerResponseDataLines &&
-     other.at == at &&
-     other.kind == kind &&
-     other.direction == direction &&
-     other.cents == cents &&
-     other.rail == rail &&
-     other.ref == ref;
+    other.at == at &&
+    other.kind == kind &&
+    other.direction == direction &&
+    other.cents == cents &&
+    other.rail == rail &&
+    other.ref == ref;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (at == null ? 0 : at.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (direction == null ? 0 : direction.hashCode) +
-    (cents == null ? 0 : cents.hashCode) +
-    (rail == null ? 0 : rail.hashCode) +
-    (ref == null ? 0 : ref.hashCode);
+    // ignore: unnecessary_parenthesis
+    (at.hashCode) +
+    (kind.hashCode) +
+    (direction.hashCode) +
+    (cents.hashCode) +
+    (rail.hashCode) +
+    (ref.hashCode);
 
   @override
   String toString() => 'GetWorldManageLedgerResponseDataLines[at=$at, kind=$kind, direction=$direction, cents=$cents, rail=$rail, ref=$ref]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'at'] = at;
-      json[r'kind'] = kind;
-      json[r'direction'] = direction;
-      json[r'cents'] = cents;
-      json[r'rail'] = rail;
-      json[r'ref'] = ref;
+      json[r'at'] = this.at;
+      json[r'kind'] = this.kind;
+      json[r'direction'] = this.direction;
+      json[r'cents'] = this.cents;
+      json[r'rail'] = this.rail;
+      json[r'ref'] = this.ref;
     return json;
   }
 
   /// Returns a new [GetWorldManageLedgerResponseDataLines] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldManageLedgerResponseDataLines fromJson(dynamic value) {
+  static GetWorldManageLedgerResponseDataLines? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'at'), 'Required key "GetWorldManageLedgerResponseDataLines[at]" is missing from JSON.');
+        assert(json[r'at'] != null, 'Required key "GetWorldManageLedgerResponseDataLines[at]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "GetWorldManageLedgerResponseDataLines[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetWorldManageLedgerResponseDataLines[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'direction'), 'Required key "GetWorldManageLedgerResponseDataLines[direction]" is missing from JSON.');
+        assert(json[r'direction'] != null, 'Required key "GetWorldManageLedgerResponseDataLines[direction]" has a null value in JSON.');
+        assert(json.containsKey(r'cents'), 'Required key "GetWorldManageLedgerResponseDataLines[cents]" is missing from JSON.');
+        assert(json[r'cents'] != null, 'Required key "GetWorldManageLedgerResponseDataLines[cents]" has a null value in JSON.');
+        assert(json.containsKey(r'rail'), 'Required key "GetWorldManageLedgerResponseDataLines[rail]" is missing from JSON.');
+        assert(json[r'rail'] != null, 'Required key "GetWorldManageLedgerResponseDataLines[rail]" has a null value in JSON.');
+        assert(json.containsKey(r'ref'), 'Required key "GetWorldManageLedgerResponseDataLines[ref]" is missing from JSON.');
+        assert(json[r'ref'] != null, 'Required key "GetWorldManageLedgerResponseDataLines[ref]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldManageLedgerResponseDataLines(
-        at: mapValueOfType<String>(json, r'at'),
-        kind: GetWorldManageLedgerResponseDataLinesKindEnum.fromJson(json[r'kind']),
-        direction: GetWorldManageLedgerResponseDataLinesDirectionEnum.fromJson(json[r'direction']),
-        cents: json[r'cents'] == null
-          ? null
-          : num.parse(json[r'cents'].toString()),
-        rail: GetWorldManageLedgerResponseDataLinesRailEnum.fromJson(json[r'rail']),
-        ref: mapValueOfType<String>(json, r'ref'),
+        at: mapValueOfType<String>(json, r'at')!,
+        kind: GetWorldManageLedgerResponseDataLinesKindEnum.fromJson(json[r'kind'])!,
+        direction: GetWorldManageLedgerResponseDataLinesDirectionEnum.fromJson(json[r'direction'])!,
+        cents: num.parse('${json[r'cents']}'),
+        rail: GetWorldManageLedgerResponseDataLinesRailEnum.fromJson(json[r'rail'])!,
+        ref: mapValueOfType<String>(json, r'ref')!,
       );
     }
     return null;
   }
 
-  static List<GetWorldManageLedgerResponseDataLines> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldManageLedgerResponseDataLines.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldManageLedgerResponseDataLines>[];
+  static List<GetWorldManageLedgerResponseDataLines> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldManageLedgerResponseDataLines>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldManageLedgerResponseDataLines.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldManageLedgerResponseDataLines> mapFromJson(dynamic json) {
     final map = <String, GetWorldManageLedgerResponseDataLines>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldManageLedgerResponseDataLines.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldManageLedgerResponseDataLines.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldManageLedgerResponseDataLines-objects as value to a dart map
-  static Map<String, List<GetWorldManageLedgerResponseDataLines>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldManageLedgerResponseDataLines>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldManageLedgerResponseDataLines>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldManageLedgerResponseDataLines.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldManageLedgerResponseDataLines.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'at',
+    'kind',
+    'direction',
+    'cents',
+    'rail',
+    'ref',
+  };
 }
 
 
-class GetWorldManageLedgerResponseDataLinesKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldManageLedgerResponseDataLinesKindEnum._(this.value);
+enum GetWorldManageLedgerResponseDataLinesKindEnum {
+  shift._(r'shift'),
+  rent._(r'rent'),
+  stall._(r'stall'),
+  plotPurchase._(r'plot_purchase'),
+  maintenance._(r'maintenance'),
+  deedSale._(r'deed_sale'),
+  staffWage._(r'staff_wage'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldManageLedgerResponseDataLinesKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const shift = GetWorldManageLedgerResponseDataLinesKindEnum._(r'shift');
-  static const rent = GetWorldManageLedgerResponseDataLinesKindEnum._(r'rent');
-  static const stall = GetWorldManageLedgerResponseDataLinesKindEnum._(r'stall');
-  static const plotPurchase = GetWorldManageLedgerResponseDataLinesKindEnum._(r'plot_purchase');
-  static const maintenance = GetWorldManageLedgerResponseDataLinesKindEnum._(r'maintenance');
-  static const deedSale = GetWorldManageLedgerResponseDataLinesKindEnum._(r'deed_sale');
-  static const staffWage = GetWorldManageLedgerResponseDataLinesKindEnum._(r'staff_wage');
+  /// Returns the instance of [GetWorldManageLedgerResponseDataLinesKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldManageLedgerResponseDataLinesKindEnum? fromJson(dynamic value) => GetWorldManageLedgerResponseDataLinesKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldManageLedgerResponseDataLinesKindEnum].
-  static const values = <GetWorldManageLedgerResponseDataLinesKindEnum>[
-    shift,
-    rent,
-    stall,
-    plotPurchase,
-    maintenance,
-    deedSale,
-    staffWage,
-  ];
-
-  static GetWorldManageLedgerResponseDataLinesKindEnum fromJson(dynamic value) =>
-    GetWorldManageLedgerResponseDataLinesKindEnumTypeTransformer().decode(value);
-
-  static List<GetWorldManageLedgerResponseDataLinesKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldManageLedgerResponseDataLinesKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldManageLedgerResponseDataLinesKindEnum>[];
+  /// Returns a [List] containing instances of [GetWorldManageLedgerResponseDataLinesKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldManageLedgerResponseDataLinesKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldManageLedgerResponseDataLinesKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldManageLedgerResponseDataLinesKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldManageLedgerResponseDataLinesKindEnum] to String,
@@ -168,9 +206,10 @@ class GetWorldManageLedgerResponseDataLinesKindEnumTypeTransformer {
 
   const GetWorldManageLedgerResponseDataLinesKindEnumTypeTransformer._();
 
-  String encode(GetWorldManageLedgerResponseDataLinesKindEnum data) => data.value;
+  String encode(GetWorldManageLedgerResponseDataLinesKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldManageLedgerResponseDataLinesKindEnum.
+  /// Returns the instance of [GetWorldManageLedgerResponseDataLinesKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -178,9 +217,12 @@ class GetWorldManageLedgerResponseDataLinesKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldManageLedgerResponseDataLinesKindEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldManageLedgerResponseDataLinesKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldManageLedgerResponseDataLinesKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'shift': return GetWorldManageLedgerResponseDataLinesKindEnum.shift;
         case r'rent': return GetWorldManageLedgerResponseDataLinesKindEnum.rent;
         case r'stall': return GetWorldManageLedgerResponseDataLinesKindEnum.stall;
@@ -189,7 +231,7 @@ class GetWorldManageLedgerResponseDataLinesKindEnumTypeTransformer {
         case r'deed_sale': return GetWorldManageLedgerResponseDataLinesKindEnum.deedSale;
         case r'staff_wage': return GetWorldManageLedgerResponseDataLinesKindEnum.staffWage;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -197,40 +239,47 @@ class GetWorldManageLedgerResponseDataLinesKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldManageLedgerResponseDataLinesKindEnumTypeTransformer] instance.
-  static GetWorldManageLedgerResponseDataLinesKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldManageLedgerResponseDataLinesKindEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldManageLedgerResponseDataLinesDirectionEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldManageLedgerResponseDataLinesDirectionEnum._(this.value);
+enum GetWorldManageLedgerResponseDataLinesDirectionEnum {
+  out_._(r'out'),
+  in_._(r'in'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldManageLedgerResponseDataLinesDirectionEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const out_ = GetWorldManageLedgerResponseDataLinesDirectionEnum._(r'out');
-  static const in_ = GetWorldManageLedgerResponseDataLinesDirectionEnum._(r'in');
+  /// Returns the instance of [GetWorldManageLedgerResponseDataLinesDirectionEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldManageLedgerResponseDataLinesDirectionEnum? fromJson(dynamic value) => GetWorldManageLedgerResponseDataLinesDirectionEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldManageLedgerResponseDataLinesDirectionEnum].
-  static const values = <GetWorldManageLedgerResponseDataLinesDirectionEnum>[
-    out_,
-    in_,
-  ];
-
-  static GetWorldManageLedgerResponseDataLinesDirectionEnum fromJson(dynamic value) =>
-    GetWorldManageLedgerResponseDataLinesDirectionEnumTypeTransformer().decode(value);
-
-  static List<GetWorldManageLedgerResponseDataLinesDirectionEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldManageLedgerResponseDataLinesDirectionEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldManageLedgerResponseDataLinesDirectionEnum>[];
+  /// Returns a [List] containing instances of [GetWorldManageLedgerResponseDataLinesDirectionEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldManageLedgerResponseDataLinesDirectionEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldManageLedgerResponseDataLinesDirectionEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldManageLedgerResponseDataLinesDirectionEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldManageLedgerResponseDataLinesDirectionEnum] to String,
@@ -240,9 +289,10 @@ class GetWorldManageLedgerResponseDataLinesDirectionEnumTypeTransformer {
 
   const GetWorldManageLedgerResponseDataLinesDirectionEnumTypeTransformer._();
 
-  String encode(GetWorldManageLedgerResponseDataLinesDirectionEnum data) => data.value;
+  String encode(GetWorldManageLedgerResponseDataLinesDirectionEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldManageLedgerResponseDataLinesDirectionEnum.
+  /// Returns the instance of [GetWorldManageLedgerResponseDataLinesDirectionEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -250,13 +300,16 @@ class GetWorldManageLedgerResponseDataLinesDirectionEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldManageLedgerResponseDataLinesDirectionEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldManageLedgerResponseDataLinesDirectionEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldManageLedgerResponseDataLinesDirectionEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'out': return GetWorldManageLedgerResponseDataLinesDirectionEnum.out_;
         case r'in': return GetWorldManageLedgerResponseDataLinesDirectionEnum.in_;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -264,42 +317,48 @@ class GetWorldManageLedgerResponseDataLinesDirectionEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldManageLedgerResponseDataLinesDirectionEnumTypeTransformer] instance.
-  static GetWorldManageLedgerResponseDataLinesDirectionEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldManageLedgerResponseDataLinesDirectionEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldManageLedgerResponseDataLinesRailEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldManageLedgerResponseDataLinesRailEnum._(this.value);
+enum GetWorldManageLedgerResponseDataLinesRailEnum {
+  card._(r'card'),
+  cbx._(r'cbx'),
+  bucks._(r'bucks'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldManageLedgerResponseDataLinesRailEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const card = GetWorldManageLedgerResponseDataLinesRailEnum._(r'card');
-  static const cbx = GetWorldManageLedgerResponseDataLinesRailEnum._(r'cbx');
-  static const bucks = GetWorldManageLedgerResponseDataLinesRailEnum._(r'bucks');
+  /// Returns the instance of [GetWorldManageLedgerResponseDataLinesRailEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldManageLedgerResponseDataLinesRailEnum? fromJson(dynamic value) => GetWorldManageLedgerResponseDataLinesRailEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldManageLedgerResponseDataLinesRailEnum].
-  static const values = <GetWorldManageLedgerResponseDataLinesRailEnum>[
-    card,
-    cbx,
-    bucks,
-  ];
-
-  static GetWorldManageLedgerResponseDataLinesRailEnum fromJson(dynamic value) =>
-    GetWorldManageLedgerResponseDataLinesRailEnumTypeTransformer().decode(value);
-
-  static List<GetWorldManageLedgerResponseDataLinesRailEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldManageLedgerResponseDataLinesRailEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldManageLedgerResponseDataLinesRailEnum>[];
+  /// Returns a [List] containing instances of [GetWorldManageLedgerResponseDataLinesRailEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldManageLedgerResponseDataLinesRailEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldManageLedgerResponseDataLinesRailEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldManageLedgerResponseDataLinesRailEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldManageLedgerResponseDataLinesRailEnum] to String,
@@ -309,9 +368,10 @@ class GetWorldManageLedgerResponseDataLinesRailEnumTypeTransformer {
 
   const GetWorldManageLedgerResponseDataLinesRailEnumTypeTransformer._();
 
-  String encode(GetWorldManageLedgerResponseDataLinesRailEnum data) => data.value;
+  String encode(GetWorldManageLedgerResponseDataLinesRailEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldManageLedgerResponseDataLinesRailEnum.
+  /// Returns the instance of [GetWorldManageLedgerResponseDataLinesRailEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -319,14 +379,17 @@ class GetWorldManageLedgerResponseDataLinesRailEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldManageLedgerResponseDataLinesRailEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldManageLedgerResponseDataLinesRailEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldManageLedgerResponseDataLinesRailEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'card': return GetWorldManageLedgerResponseDataLinesRailEnum.card;
         case r'cbx': return GetWorldManageLedgerResponseDataLinesRailEnum.cbx;
         case r'bucks': return GetWorldManageLedgerResponseDataLinesRailEnum.bucks;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -334,8 +397,8 @@ class GetWorldManageLedgerResponseDataLinesRailEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldManageLedgerResponseDataLinesRailEnumTypeTransformer] instance.
-  static GetWorldManageLedgerResponseDataLinesRailEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldManageLedgerResponseDataLinesRailEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class BrandDropsApi {
-  BrandDropsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  BrandDropsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class BrandDropsApi {
   /// Parameters:
   ///
   /// * [CreateBrandDropRequest] createBrandDropRequest (required):
-  Future<Response> createBrandDropWithHttpInfo(CreateBrandDropRequest createBrandDropRequest,) async {
-    // Verify required params are set.
-    if (createBrandDropRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBrandDropRequest');
-    }
-
+  Future<Response> createBrandDropWithHttpInfo(CreateBrandDropRequest createBrandDropRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/brand-drops';
 
     // ignore: prefer_final_locals
-    Object postBody = createBrandDropRequest;
+    Object? postBody = createBrandDropRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class BrandDropsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class BrandDropsApi {
   /// Parameters:
   ///
   /// * [CreateBrandDropRequest] createBrandDropRequest (required):
-  Future<BrandDropResponse> createBrandDrop(CreateBrandDropRequest createBrandDropRequest,) async {
-    final response = await createBrandDropWithHttpInfo(createBrandDropRequest,);
+  Future<BrandDropResponse?> createBrandDrop(CreateBrandDropRequest createBrandDropRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createBrandDropWithHttpInfo(createBrandDropRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'BrandDropResponse',) as BrandDropResponse;
     
     }
-    return Future<BrandDropResponse>.value();
+    return null;
   }
 
   /// One of your brand drops, with its status and any note from Crossly’s review.
@@ -82,24 +76,18 @@ class BrandDropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getBrandDropWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getBrandDropWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/brand-drops/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -110,8 +98,8 @@ class BrandDropsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -120,36 +108,35 @@ class BrandDropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<BrandDropResponse> getBrandDrop(String id,) async {
-    final response = await getBrandDropWithHttpInfo(id,);
+  Future<BrandDropResponse?> getBrandDrop(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getBrandDropWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'BrandDropResponse',) as BrandDropResponse;
     
     }
-    return Future<BrandDropResponse>.value();
+    return null;
   }
 
   /// Your drop-partner terms (fee, promotion tier, monthly allowance, whether you may schedule without review) and how many drops you have created this month. partner is null when you are not an approved partner — apply at crossly.net/drops/apply.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getBrandDropPartnerWithHttpInfo() async {
+  Future<Response> getBrandDropPartnerWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/brand-drops/partner';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -160,25 +147,25 @@ class BrandDropsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your drop-partner terms (fee, promotion tier, monthly allowance, whether you may schedule without review) and how many drops you have created this month. partner is null when you are not an approved partner — apply at crossly.net/drops/apply.
-  Future<GetBrandDropPartnerResponse> getBrandDropPartner() async {
-    final response = await getBrandDropPartnerWithHttpInfo();
+  Future<GetBrandDropPartnerResponse?> getBrandDropPartner({ Future<void>? abortTrigger, }) async {
+    final response = await getBrandDropPartnerWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBrandDropPartnerResponse',) as GetBrandDropPartnerResponse;
     
     }
-    return Future<GetBrandDropPartnerResponse>.value();
+    return null;
   }
 
   /// The listings a brand drop releases when it goes live.
@@ -188,24 +175,18 @@ class BrandDropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> listBrandDropListingsWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listBrandDropListingsWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/brand-drops/{id}/listings'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -216,8 +197,8 @@ class BrandDropsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -226,19 +207,19 @@ class BrandDropsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListBrandDropListingsResponse> listBrandDropListings(String id,) async {
-    final response = await listBrandDropListingsWithHttpInfo(id,);
+  Future<ListBrandDropListingsResponse?> listBrandDropListings(String id, { Future<void>? abortTrigger, }) async {
+    final response = await listBrandDropListingsWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBrandDropListingsResponse',) as ListBrandDropListingsResponse;
     
     }
-    return Future<ListBrandDropListingsResponse>.value();
+    return null;
   }
 
   /// Your brand drops, newest start time first. Filter with ?status=draft|pending_review|scheduled|live|sold_out|ended|cancelled. Empty when you are not a partner.
@@ -250,27 +231,24 @@ class BrandDropsApi {
   /// * [String] status:
   ///
   /// * [num] limit:
-  Future<Response> listBrandDropsWithHttpInfo({ String status, num limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listBrandDropsWithHttpInfo({ String? status, num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/brand-drops';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -281,8 +259,8 @@ class BrandDropsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -293,19 +271,19 @@ class BrandDropsApi {
   /// * [String] status:
   ///
   /// * [num] limit:
-  Future<ListBrandDropsResponse> listBrandDrops({ String status, num limit, }) async {
-    final response = await listBrandDropsWithHttpInfo( status: status, limit: limit, );
+  Future<ListBrandDropsResponse?> listBrandDrops({ String? status, num? limit, Future<void>? abortTrigger, }) async {
+    final response = await listBrandDropsWithHttpInfo(status: status, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBrandDropsResponse',) as ListBrandDropsResponse;
     
     }
-    return Future<ListBrandDropsResponse>.value();
+    return null;
   }
 
   /// Edit a brand drop and/or change its status: draft (withdraw / unschedule), pending_review (submit for review), scheduled (only with canSelfPublish — 403 drop_review_required otherwise), cancelled. Editing name, time or description of a reviewed drop sends it back to review. Live and finished drops cannot be changed.
@@ -317,24 +295,18 @@ class BrandDropsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateBrandDropRequest] updateBrandDropRequest:
-  Future<Response> updateBrandDropWithHttpInfo(String id, { UpdateBrandDropRequest updateBrandDropRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updateBrandDropWithHttpInfo(String id, { UpdateBrandDropRequest? updateBrandDropRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/brand-drops/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateBrandDropRequest;
+    Object? postBody = updateBrandDropRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -345,8 +317,8 @@ class BrandDropsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -357,19 +329,19 @@ class BrandDropsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateBrandDropRequest] updateBrandDropRequest:
-  Future<BrandDropResponse> updateBrandDrop(String id, { UpdateBrandDropRequest updateBrandDropRequest, }) async {
-    final response = await updateBrandDropWithHttpInfo(id,  updateBrandDropRequest: updateBrandDropRequest, );
+  Future<BrandDropResponse?> updateBrandDrop(String id, { UpdateBrandDropRequest? updateBrandDropRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateBrandDropWithHttpInfo(id, updateBrandDropRequest: updateBrandDropRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'BrandDropResponse',) as BrandDropResponse;
     
     }
-    return Future<BrandDropResponse>.value();
+    return null;
   }
 
   /// Replace the listings a brand drop releases, by master listing id (up to 100). Each must already be listed on Crossly — otherwise 400 listing_not_on_crossly naming them. Not allowed once the drop is live or finished.
@@ -381,27 +353,18 @@ class BrandDropsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateBrandDropListingRequest] updateBrandDropListingRequest (required):
-  Future<Response> updateBrandDropListingWithHttpInfo(String id, UpdateBrandDropListingRequest updateBrandDropListingRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateBrandDropListingRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBrandDropListingRequest');
-    }
-
+  Future<Response> updateBrandDropListingWithHttpInfo(String id, UpdateBrandDropListingRequest updateBrandDropListingRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/brand-drops/{id}/listings'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateBrandDropListingRequest;
+    Object? postBody = updateBrandDropListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -412,8 +375,8 @@ class BrandDropsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -424,18 +387,18 @@ class BrandDropsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateBrandDropListingRequest] updateBrandDropListingRequest (required):
-  Future<ListBrandDropListingsResponse> updateBrandDropListing(String id, UpdateBrandDropListingRequest updateBrandDropListingRequest,) async {
-    final response = await updateBrandDropListingWithHttpInfo(id, updateBrandDropListingRequest,);
+  Future<ListBrandDropListingsResponse?> updateBrandDropListing(String id, UpdateBrandDropListingRequest updateBrandDropListingRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateBrandDropListingWithHttpInfo(id, updateBrandDropListingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBrandDropListingsResponse',) as ListBrandDropListingsResponse;
     
     }
-    return Future<ListBrandDropListingsResponse>.value();
+    return null;
   }
 }

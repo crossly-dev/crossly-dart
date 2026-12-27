@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -28,110 +28,178 @@ class CreateOrderWhatnotLabelResponse {
     this.message,
   });
 
-  GetOrderWhatnotShipmentResponseShipment shipment;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  GetOrderWhatnotShipmentResponseShipment? shipment;
 
-  bool recorded;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? recorded;
 
-  bool ok;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? ok;
 
   /// Absent for an additional label, which Poshmark delivers only by email.
-  String downloadUrl;
+  String? downloadUrl;
 
   /// True when the label exists only in the seller's inbox.
-  bool emailOnly;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? emailOnly;
 
-  String labelUrl;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? labelUrl;
 
-  String trackingNumber;
+  String? trackingNumber;
 
-  String carrier;
+  String? carrier;
 
-  String service;
+  String? service;
 
-  String documentKind;
+  String? documentKind;
 
-  String webUrl;
+  String? webUrl;
 
-  bool pending;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? pending;
 
-  String message;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? message;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateOrderWhatnotLabelResponse &&
-     other.shipment == shipment &&
-     other.recorded == recorded &&
-     other.ok == ok &&
-     other.downloadUrl == downloadUrl &&
-     other.emailOnly == emailOnly &&
-     other.labelUrl == labelUrl &&
-     other.trackingNumber == trackingNumber &&
-     other.carrier == carrier &&
-     other.service == service &&
-     other.documentKind == documentKind &&
-     other.webUrl == webUrl &&
-     other.pending == pending &&
-     other.message == message;
+    other.shipment == shipment &&
+    other.recorded == recorded &&
+    other.ok == ok &&
+    other.downloadUrl == downloadUrl &&
+    other.emailOnly == emailOnly &&
+    other.labelUrl == labelUrl &&
+    other.trackingNumber == trackingNumber &&
+    other.carrier == carrier &&
+    other.service == service &&
+    other.documentKind == documentKind &&
+    other.webUrl == webUrl &&
+    other.pending == pending &&
+    other.message == message;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (shipment == null ? 0 : shipment.hashCode) +
-    (recorded == null ? 0 : recorded.hashCode) +
-    (ok == null ? 0 : ok.hashCode) +
-    (downloadUrl == null ? 0 : downloadUrl.hashCode) +
-    (emailOnly == null ? 0 : emailOnly.hashCode) +
-    (labelUrl == null ? 0 : labelUrl.hashCode) +
-    (trackingNumber == null ? 0 : trackingNumber.hashCode) +
-    (carrier == null ? 0 : carrier.hashCode) +
-    (service == null ? 0 : service.hashCode) +
-    (documentKind == null ? 0 : documentKind.hashCode) +
-    (webUrl == null ? 0 : webUrl.hashCode) +
-    (pending == null ? 0 : pending.hashCode) +
-    (message == null ? 0 : message.hashCode);
+    // ignore: unnecessary_parenthesis
+    (shipment == null ? 0 : shipment!.hashCode) +
+    (recorded == null ? 0 : recorded!.hashCode) +
+    (ok == null ? 0 : ok!.hashCode) +
+    (downloadUrl == null ? 0 : downloadUrl!.hashCode) +
+    (emailOnly == null ? 0 : emailOnly!.hashCode) +
+    (labelUrl == null ? 0 : labelUrl!.hashCode) +
+    (trackingNumber == null ? 0 : trackingNumber!.hashCode) +
+    (carrier == null ? 0 : carrier!.hashCode) +
+    (service == null ? 0 : service!.hashCode) +
+    (documentKind == null ? 0 : documentKind!.hashCode) +
+    (webUrl == null ? 0 : webUrl!.hashCode) +
+    (pending == null ? 0 : pending!.hashCode) +
+    (message == null ? 0 : message!.hashCode);
 
   @override
   String toString() => 'CreateOrderWhatnotLabelResponse[shipment=$shipment, recorded=$recorded, ok=$ok, downloadUrl=$downloadUrl, emailOnly=$emailOnly, labelUrl=$labelUrl, trackingNumber=$trackingNumber, carrier=$carrier, service=$service, documentKind=$documentKind, webUrl=$webUrl, pending=$pending, message=$message]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (shipment != null) {
-      json[r'shipment'] = shipment;
+    if (this.shipment != null) {
+      json[r'shipment'] = this.shipment;
+    } else {
+      json[r'shipment'] = null;
     }
-    if (recorded != null) {
-      json[r'recorded'] = recorded;
+    if (this.recorded != null) {
+      json[r'recorded'] = this.recorded;
+    } else {
+      json[r'recorded'] = null;
     }
-    if (ok != null) {
-      json[r'ok'] = ok;
+    if (this.ok != null) {
+      json[r'ok'] = this.ok;
+    } else {
+      json[r'ok'] = null;
     }
-    if (downloadUrl != null) {
-      json[r'downloadUrl'] = downloadUrl;
+    if (this.downloadUrl != null) {
+      json[r'downloadUrl'] = this.downloadUrl;
+    } else {
+      json[r'downloadUrl'] = null;
     }
-    if (emailOnly != null) {
-      json[r'emailOnly'] = emailOnly;
+    if (this.emailOnly != null) {
+      json[r'emailOnly'] = this.emailOnly;
+    } else {
+      json[r'emailOnly'] = null;
     }
-    if (labelUrl != null) {
-      json[r'labelUrl'] = labelUrl;
+    if (this.labelUrl != null) {
+      json[r'labelUrl'] = this.labelUrl;
+    } else {
+      json[r'labelUrl'] = null;
     }
-    if (trackingNumber != null) {
-      json[r'trackingNumber'] = trackingNumber;
+    if (this.trackingNumber != null) {
+      json[r'trackingNumber'] = this.trackingNumber;
+    } else {
+      json[r'trackingNumber'] = null;
     }
-    if (carrier != null) {
-      json[r'carrier'] = carrier;
+    if (this.carrier != null) {
+      json[r'carrier'] = this.carrier;
+    } else {
+      json[r'carrier'] = null;
     }
-    if (service != null) {
-      json[r'service'] = service;
+    if (this.service != null) {
+      json[r'service'] = this.service;
+    } else {
+      json[r'service'] = null;
     }
-    if (documentKind != null) {
-      json[r'documentKind'] = documentKind;
+    if (this.documentKind != null) {
+      json[r'documentKind'] = this.documentKind;
+    } else {
+      json[r'documentKind'] = null;
     }
-    if (webUrl != null) {
-      json[r'webUrl'] = webUrl;
+    if (this.webUrl != null) {
+      json[r'webUrl'] = this.webUrl;
+    } else {
+      json[r'webUrl'] = null;
     }
-    if (pending != null) {
-      json[r'pending'] = pending;
+    if (this.pending != null) {
+      json[r'pending'] = this.pending;
+    } else {
+      json[r'pending'] = null;
     }
-    if (message != null) {
-      json[r'message'] = message;
+    if (this.message != null) {
+      json[r'message'] = this.message;
+    } else {
+      json[r'message'] = null;
     }
     return json;
   }
@@ -139,9 +207,17 @@ class CreateOrderWhatnotLabelResponse {
   /// Returns a new [CreateOrderWhatnotLabelResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateOrderWhatnotLabelResponse fromJson(dynamic value) {
+  static CreateOrderWhatnotLabelResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateOrderWhatnotLabelResponse(
         shipment: GetOrderWhatnotShipmentResponseShipment.fromJson(json[r'shipment']),
         recorded: mapValueOfType<bool>(json, r'recorded'),
@@ -161,36 +237,48 @@ class CreateOrderWhatnotLabelResponse {
     return null;
   }
 
-  static List<CreateOrderWhatnotLabelResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateOrderWhatnotLabelResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateOrderWhatnotLabelResponse>[];
+  static List<CreateOrderWhatnotLabelResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateOrderWhatnotLabelResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateOrderWhatnotLabelResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateOrderWhatnotLabelResponse> mapFromJson(dynamic json) {
     final map = <String, CreateOrderWhatnotLabelResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateOrderWhatnotLabelResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateOrderWhatnotLabelResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateOrderWhatnotLabelResponse-objects as value to a dart map
-  static Map<String, List<CreateOrderWhatnotLabelResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateOrderWhatnotLabelResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateOrderWhatnotLabelResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateOrderWhatnotLabelResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateOrderWhatnotLabelResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

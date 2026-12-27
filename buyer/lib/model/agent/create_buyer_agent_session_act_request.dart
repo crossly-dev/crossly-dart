@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,41 +13,57 @@ part of openapi.api;
 class CreateBuyerAgentSessionActRequest {
   /// Returns a new [CreateBuyerAgentSessionActRequest] instance.
   CreateBuyerAgentSessionActRequest({
-    @required this.type,
+    required this.type,
     this.slug,
     this.amountCents,
   });
 
   CreateBuyerAgentSessionActRequestTypeEnum type;
 
-  String slug;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? slug;
 
-  num amountCents;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? amountCents;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerAgentSessionActRequest &&
-     other.type == type &&
-     other.slug == slug &&
-     other.amountCents == amountCents;
+    other.type == type &&
+    other.slug == slug &&
+    other.amountCents == amountCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (type == null ? 0 : type.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (amountCents == null ? 0 : amountCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (type.hashCode) +
+    (slug == null ? 0 : slug!.hashCode) +
+    (amountCents == null ? 0 : amountCents!.hashCode);
 
   @override
   String toString() => 'CreateBuyerAgentSessionActRequest[type=$type, slug=$slug, amountCents=$amountCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'type'] = type;
-    if (slug != null) {
-      json[r'slug'] = slug;
+      json[r'type'] = this.type;
+    if (this.slug != null) {
+      json[r'slug'] = this.slug;
+    } else {
+      json[r'slug'] = null;
     }
-    if (amountCents != null) {
-      json[r'amountCents'] = amountCents;
+    if (this.amountCents != null) {
+      json[r'amountCents'] = this.amountCents;
+    } else {
+      json[r'amountCents'] = null;
     }
     return json;
   }
@@ -55,94 +71,118 @@ class CreateBuyerAgentSessionActRequest {
   /// Returns a new [CreateBuyerAgentSessionActRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerAgentSessionActRequest fromJson(dynamic value) {
+  static CreateBuyerAgentSessionActRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'type'), 'Required key "CreateBuyerAgentSessionActRequest[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "CreateBuyerAgentSessionActRequest[type]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateBuyerAgentSessionActRequest(
-        type: CreateBuyerAgentSessionActRequestTypeEnum.fromJson(json[r'type']),
+        type: CreateBuyerAgentSessionActRequestTypeEnum.fromJson(json[r'type'])!,
         slug: mapValueOfType<String>(json, r'slug'),
         amountCents: json[r'amountCents'] == null
-          ? null
-          : num.parse(json[r'amountCents'].toString()),
+            ? null
+            : num.parse('${json[r'amountCents']}'),
       );
     }
     return null;
   }
 
-  static List<CreateBuyerAgentSessionActRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerAgentSessionActRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerAgentSessionActRequest>[];
+  static List<CreateBuyerAgentSessionActRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerAgentSessionActRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerAgentSessionActRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerAgentSessionActRequest> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerAgentSessionActRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerAgentSessionActRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerAgentSessionActRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerAgentSessionActRequest-objects as value to a dart map
-  static Map<String, List<CreateBuyerAgentSessionActRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerAgentSessionActRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerAgentSessionActRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerAgentSessionActRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerAgentSessionActRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'type',
+  };
 }
 
 
-class CreateBuyerAgentSessionActRequestTypeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateBuyerAgentSessionActRequestTypeEnum._(this.value);
+enum CreateBuyerAgentSessionActRequestTypeEnum {
+  price._(r'price'),
+  offer._(r'offer'),
+  cart._(r'cart'),
+  buy._(r'buy'),
+  save._(r'save'),
+  alert._(r'alert'),
+  registry._(r'registry'),
+  offerConfirm._(r'offer_confirm'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateBuyerAgentSessionActRequestTypeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const price = CreateBuyerAgentSessionActRequestTypeEnum._(r'price');
-  static const offer = CreateBuyerAgentSessionActRequestTypeEnum._(r'offer');
-  static const cart = CreateBuyerAgentSessionActRequestTypeEnum._(r'cart');
-  static const buy = CreateBuyerAgentSessionActRequestTypeEnum._(r'buy');
-  static const save = CreateBuyerAgentSessionActRequestTypeEnum._(r'save');
-  static const alert = CreateBuyerAgentSessionActRequestTypeEnum._(r'alert');
-  static const registry = CreateBuyerAgentSessionActRequestTypeEnum._(r'registry');
-  static const offerConfirm = CreateBuyerAgentSessionActRequestTypeEnum._(r'offer_confirm');
+  /// Returns the instance of [CreateBuyerAgentSessionActRequestTypeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateBuyerAgentSessionActRequestTypeEnum? fromJson(dynamic value) => CreateBuyerAgentSessionActRequestTypeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateBuyerAgentSessionActRequestTypeEnum].
-  static const values = <CreateBuyerAgentSessionActRequestTypeEnum>[
-    price,
-    offer,
-    cart,
-    buy,
-    save,
-    alert,
-    registry,
-    offerConfirm,
-  ];
-
-  static CreateBuyerAgentSessionActRequestTypeEnum fromJson(dynamic value) =>
-    CreateBuyerAgentSessionActRequestTypeEnumTypeTransformer().decode(value);
-
-  static List<CreateBuyerAgentSessionActRequestTypeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerAgentSessionActRequestTypeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerAgentSessionActRequestTypeEnum>[];
+  /// Returns a [List] containing instances of [CreateBuyerAgentSessionActRequestTypeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateBuyerAgentSessionActRequestTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerAgentSessionActRequestTypeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerAgentSessionActRequestTypeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateBuyerAgentSessionActRequestTypeEnum] to String,
@@ -152,9 +192,10 @@ class CreateBuyerAgentSessionActRequestTypeEnumTypeTransformer {
 
   const CreateBuyerAgentSessionActRequestTypeEnumTypeTransformer._();
 
-  String encode(CreateBuyerAgentSessionActRequestTypeEnum data) => data.value;
+  String encode(CreateBuyerAgentSessionActRequestTypeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateBuyerAgentSessionActRequestTypeEnum.
+  /// Returns the instance of [CreateBuyerAgentSessionActRequestTypeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -162,9 +203,12 @@ class CreateBuyerAgentSessionActRequestTypeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateBuyerAgentSessionActRequestTypeEnum decode(dynamic data, {bool allowNull}) {
+  CreateBuyerAgentSessionActRequestTypeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateBuyerAgentSessionActRequestTypeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'price': return CreateBuyerAgentSessionActRequestTypeEnum.price;
         case r'offer': return CreateBuyerAgentSessionActRequestTypeEnum.offer;
         case r'cart': return CreateBuyerAgentSessionActRequestTypeEnum.cart;
@@ -174,7 +218,7 @@ class CreateBuyerAgentSessionActRequestTypeEnumTypeTransformer {
         case r'registry': return CreateBuyerAgentSessionActRequestTypeEnum.registry;
         case r'offer_confirm': return CreateBuyerAgentSessionActRequestTypeEnum.offerConfirm;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -182,8 +226,8 @@ class CreateBuyerAgentSessionActRequestTypeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateBuyerAgentSessionActRequestTypeEnumTypeTransformer] instance.
-  static CreateBuyerAgentSessionActRequestTypeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateBuyerAgentSessionActRequestTypeEnumTypeTransformer? _instance;
 }
 
 

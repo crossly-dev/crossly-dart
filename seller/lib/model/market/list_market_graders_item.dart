@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class ListMarketGradersItem {
   /// Returns a new [ListMarketGradersItem] instance.
   ListMarketGradersItem({
-    @required this.slug,
-    @required this.name,
+    required this.slug,
+    required this.name,
     this.categorySlugs = const [],
-    @required this.scale,
+    required this.scale,
     this.grades = const [],
     this.qualifiers = const [],
     this.sealGrades = const [],
@@ -38,133 +38,179 @@ class ListMarketGradersItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListMarketGradersItem &&
-     other.slug == slug &&
-     other.name == name &&
-     other.categorySlugs == categorySlugs &&
-     other.scale == scale &&
-     other.grades == grades &&
-     other.qualifiers == qualifiers &&
-     other.sealGrades == sealGrades;
+    other.slug == slug &&
+    other.name == name &&
+    _deepEquality.equals(other.categorySlugs, categorySlugs) &&
+    other.scale == scale &&
+    _deepEquality.equals(other.grades, grades) &&
+    _deepEquality.equals(other.qualifiers, qualifiers) &&
+    _deepEquality.equals(other.sealGrades, sealGrades);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (slug == null ? 0 : slug.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (categorySlugs == null ? 0 : categorySlugs.hashCode) +
-    (scale == null ? 0 : scale.hashCode) +
-    (grades == null ? 0 : grades.hashCode) +
-    (qualifiers == null ? 0 : qualifiers.hashCode) +
-    (sealGrades == null ? 0 : sealGrades.hashCode);
+    // ignore: unnecessary_parenthesis
+    (slug.hashCode) +
+    (name.hashCode) +
+    (categorySlugs.hashCode) +
+    (scale.hashCode) +
+    (grades.hashCode) +
+    (qualifiers.hashCode) +
+    (sealGrades.hashCode);
 
   @override
   String toString() => 'ListMarketGradersItem[slug=$slug, name=$name, categorySlugs=$categorySlugs, scale=$scale, grades=$grades, qualifiers=$qualifiers, sealGrades=$sealGrades]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'slug'] = slug;
-      json[r'name'] = name;
-      json[r'categorySlugs'] = categorySlugs;
-      json[r'scale'] = scale;
-      json[r'grades'] = grades;
-      json[r'qualifiers'] = qualifiers;
-      json[r'sealGrades'] = sealGrades;
+      json[r'slug'] = this.slug;
+      json[r'name'] = this.name;
+      json[r'categorySlugs'] = this.categorySlugs;
+      json[r'scale'] = this.scale;
+      json[r'grades'] = this.grades;
+      json[r'qualifiers'] = this.qualifiers;
+      json[r'sealGrades'] = this.sealGrades;
     return json;
   }
 
   /// Returns a new [ListMarketGradersItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListMarketGradersItem fromJson(dynamic value) {
+  static ListMarketGradersItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'slug'), 'Required key "ListMarketGradersItem[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "ListMarketGradersItem[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListMarketGradersItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListMarketGradersItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'categorySlugs'), 'Required key "ListMarketGradersItem[categorySlugs]" is missing from JSON.');
+        assert(json[r'categorySlugs'] != null, 'Required key "ListMarketGradersItem[categorySlugs]" has a null value in JSON.');
+        assert(json.containsKey(r'scale'), 'Required key "ListMarketGradersItem[scale]" is missing from JSON.');
+        assert(json[r'scale'] != null, 'Required key "ListMarketGradersItem[scale]" has a null value in JSON.');
+        assert(json.containsKey(r'grades'), 'Required key "ListMarketGradersItem[grades]" is missing from JSON.');
+        assert(json[r'grades'] != null, 'Required key "ListMarketGradersItem[grades]" has a null value in JSON.');
+        assert(json.containsKey(r'qualifiers'), 'Required key "ListMarketGradersItem[qualifiers]" is missing from JSON.');
+        assert(json[r'qualifiers'] != null, 'Required key "ListMarketGradersItem[qualifiers]" has a null value in JSON.');
+        assert(json.containsKey(r'sealGrades'), 'Required key "ListMarketGradersItem[sealGrades]" is missing from JSON.');
+        assert(json[r'sealGrades'] != null, 'Required key "ListMarketGradersItem[sealGrades]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListMarketGradersItem(
-        slug: mapValueOfType<String>(json, r'slug'),
-        name: mapValueOfType<String>(json, r'name'),
-        categorySlugs: json[r'categorySlugs'] is List
-          ? (json[r'categorySlugs'] as List).cast<String>()
-          : null,
-        scale: ListMarketGradersItemScaleEnum.fromJson(json[r'scale']),
-        grades: json[r'grades'] is List
-          ? (json[r'grades'] as List).cast<String>()
-          : null,
-        qualifiers: json[r'qualifiers'] is List
-          ? (json[r'qualifiers'] as List).cast<String>()
-          : null,
-        sealGrades: json[r'sealGrades'] is List
-          ? (json[r'sealGrades'] as List).cast<String>()
-          : null,
+        slug: mapValueOfType<String>(json, r'slug')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        categorySlugs: json[r'categorySlugs'] is Iterable
+            ? (json[r'categorySlugs'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        scale: ListMarketGradersItemScaleEnum.fromJson(json[r'scale'])!,
+        grades: json[r'grades'] is Iterable
+            ? (json[r'grades'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        qualifiers: json[r'qualifiers'] is Iterable
+            ? (json[r'qualifiers'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        sealGrades: json[r'sealGrades'] is Iterable
+            ? (json[r'sealGrades'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<ListMarketGradersItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListMarketGradersItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListMarketGradersItem>[];
+  static List<ListMarketGradersItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListMarketGradersItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListMarketGradersItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListMarketGradersItem> mapFromJson(dynamic json) {
     final map = <String, ListMarketGradersItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListMarketGradersItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListMarketGradersItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListMarketGradersItem-objects as value to a dart map
-  static Map<String, List<ListMarketGradersItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListMarketGradersItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListMarketGradersItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListMarketGradersItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListMarketGradersItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'slug',
+    'name',
+    'categorySlugs',
+    'scale',
+    'grades',
+    'qualifiers',
+    'sealGrades',
+  };
 }
 
 
-class ListMarketGradersItemScaleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListMarketGradersItemScaleEnum._(this.value);
+enum ListMarketGradersItemScaleEnum {
+  numeric._(r'numeric'),
+  sheldon._(r'sheldon'),
+  dual._(r'dual'),
+  hundred._(r'hundred'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListMarketGradersItemScaleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const numeric = ListMarketGradersItemScaleEnum._(r'numeric');
-  static const sheldon = ListMarketGradersItemScaleEnum._(r'sheldon');
-  static const dual = ListMarketGradersItemScaleEnum._(r'dual');
-  static const hundred = ListMarketGradersItemScaleEnum._(r'hundred');
+  /// Returns the instance of [ListMarketGradersItemScaleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListMarketGradersItemScaleEnum? fromJson(dynamic value) => ListMarketGradersItemScaleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListMarketGradersItemScaleEnum].
-  static const values = <ListMarketGradersItemScaleEnum>[
-    numeric,
-    sheldon,
-    dual,
-    hundred,
-  ];
-
-  static ListMarketGradersItemScaleEnum fromJson(dynamic value) =>
-    ListMarketGradersItemScaleEnumTypeTransformer().decode(value);
-
-  static List<ListMarketGradersItemScaleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListMarketGradersItemScaleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListMarketGradersItemScaleEnum>[];
+  /// Returns a [List] containing instances of [ListMarketGradersItemScaleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListMarketGradersItemScaleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListMarketGradersItemScaleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListMarketGradersItemScaleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListMarketGradersItemScaleEnum] to String,
@@ -174,9 +220,10 @@ class ListMarketGradersItemScaleEnumTypeTransformer {
 
   const ListMarketGradersItemScaleEnumTypeTransformer._();
 
-  String encode(ListMarketGradersItemScaleEnum data) => data.value;
+  String encode(ListMarketGradersItemScaleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListMarketGradersItemScaleEnum.
+  /// Returns the instance of [ListMarketGradersItemScaleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -184,15 +231,18 @@ class ListMarketGradersItemScaleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListMarketGradersItemScaleEnum decode(dynamic data, {bool allowNull}) {
+  ListMarketGradersItemScaleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListMarketGradersItemScaleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'numeric': return ListMarketGradersItemScaleEnum.numeric;
         case r'sheldon': return ListMarketGradersItemScaleEnum.sheldon;
         case r'dual': return ListMarketGradersItemScaleEnum.dual;
         case r'hundred': return ListMarketGradersItemScaleEnum.hundred;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -200,8 +250,8 @@ class ListMarketGradersItemScaleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListMarketGradersItemScaleEnumTypeTransformer] instance.
-  static ListMarketGradersItemScaleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListMarketGradersItemScaleEnumTypeTransformer? _instance;
 }
 
 

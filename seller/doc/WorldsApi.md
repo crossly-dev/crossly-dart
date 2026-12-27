@@ -775,7 +775,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperienceExperimentStop**
-> WorldExperienceExperimentResponse createWorldExperienceExperimentStop(experienceId, experimentId, reasonRequest2)
+> WorldExperienceExperimentResponse createWorldExperienceExperimentStop(experienceId, experimentId, reasonRequest)
 
 Stop: every player sees the base config again.
 
@@ -792,10 +792,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final experimentId = experimentId_example; // String | 
-final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
+final reasonRequest = ReasonRequest(); // ReasonRequest | 
 
 try {
-    final result = api_instance.createWorldExperienceExperimentStop(experienceId, experimentId, reasonRequest2);
+    final result = api_instance.createWorldExperienceExperimentStop(experienceId, experimentId, reasonRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperienceExperimentStop: $e\n');
@@ -808,7 +808,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **experimentId** | **String**|  | 
- **reasonRequest2** | **ReasonRequest2**|  | [optional] 
+ **reasonRequest** | **ReasonRequest**|  | [optional] 
 
 ### Return type
 
@@ -1518,7 +1518,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWorldExperiencePublishHalt**
-> WorldExperienceResponse2 createWorldExperiencePublishHalt(experienceId, requestId, reasonRequest2)
+> WorldExperienceResponse2 createWorldExperiencePublishHalt(experienceId, requestId, reasonRequest)
 
 Stop a rollout: new joins go back to the current version.
 
@@ -1535,10 +1535,10 @@ import 'package:crossly/api.dart';
 final api_instance = WorldsApi();
 final experienceId = experienceId_example; // String | 
 final requestId = requestId_example; // String | 
-final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
+final reasonRequest = ReasonRequest(); // ReasonRequest | 
 
 try {
-    final result = api_instance.createWorldExperiencePublishHalt(experienceId, requestId, reasonRequest2);
+    final result = api_instance.createWorldExperiencePublishHalt(experienceId, requestId, reasonRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WorldsApi->createWorldExperiencePublishHalt: $e\n');
@@ -1551,7 +1551,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **experienceId** | **String**|  | 
  **requestId** | **String**|  | 
- **reasonRequest2** | **ReasonRequest2**|  | [optional] 
+ **reasonRequest** | **ReasonRequest**|  | [optional] 
 
 ### Return type
 

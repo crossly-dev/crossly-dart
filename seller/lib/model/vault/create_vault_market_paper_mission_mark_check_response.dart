@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class CreateVaultMarketPaperMissionMarkCheckResponse {
   /// Returns a new [CreateVaultMarketPaperMissionMarkCheckResponse] instance.
   CreateVaultMarketPaperMissionMarkCheckResponse({
-    @required this.bookKey,
-    @required this.answer,
-    @required this.correct,
-    @required this.quality,
-    @required this.mission,
+    required this.bookKey,
+    required this.answer,
+    required this.correct,
+    required this.quality,
+    required this.mission,
     this.next,
   });
 
@@ -31,39 +31,41 @@ class CreateVaultMarketPaperMissionMarkCheckResponse {
 
   CreateVaultMarketPaperMissionMarkCheckResponseMission mission;
 
-  CreateVaultMarketPaperMissionMarkCheckResponseNext next;
+  CreateVaultMarketPaperMissionMarkCheckResponseNext? next;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketPaperMissionMarkCheckResponse &&
-     other.bookKey == bookKey &&
-     other.answer == answer &&
-     other.correct == correct &&
-     other.quality == quality &&
-     other.mission == mission &&
-     other.next == next;
+    other.bookKey == bookKey &&
+    other.answer == answer &&
+    other.correct == correct &&
+    other.quality == quality &&
+    other.mission == mission &&
+    other.next == next;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (answer == null ? 0 : answer.hashCode) +
-    (correct == null ? 0 : correct.hashCode) +
-    (quality == null ? 0 : quality.hashCode) +
-    (mission == null ? 0 : mission.hashCode) +
-    (next == null ? 0 : next.hashCode);
+    // ignore: unnecessary_parenthesis
+    (bookKey.hashCode) +
+    (answer.hashCode) +
+    (correct.hashCode) +
+    (quality.hashCode) +
+    (mission.hashCode) +
+    (next == null ? 0 : next!.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketPaperMissionMarkCheckResponse[bookKey=$bookKey, answer=$answer, correct=$correct, quality=$quality, mission=$mission, next=$next]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'bookKey'] = bookKey;
-      json[r'answer'] = answer;
-      json[r'correct'] = correct;
-      json[r'quality'] = quality;
-      json[r'mission'] = mission;
-    if (next != null) {
-      json[r'next'] = next;
+      json[r'bookKey'] = this.bookKey;
+      json[r'answer'] = this.answer;
+      json[r'correct'] = this.correct;
+      json[r'quality'] = this.quality;
+      json[r'mission'] = this.mission;
+    if (this.next != null) {
+      json[r'next'] = this.next;
+    } else {
+      json[r'next'] = null;
     }
     return json;
   }
@@ -71,85 +73,126 @@ class CreateVaultMarketPaperMissionMarkCheckResponse {
   /// Returns a new [CreateVaultMarketPaperMissionMarkCheckResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketPaperMissionMarkCheckResponse fromJson(dynamic value) {
+  static CreateVaultMarketPaperMissionMarkCheckResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'bookKey'), 'Required key "CreateVaultMarketPaperMissionMarkCheckResponse[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "CreateVaultMarketPaperMissionMarkCheckResponse[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'answer'), 'Required key "CreateVaultMarketPaperMissionMarkCheckResponse[answer]" is missing from JSON.');
+        assert(json[r'answer'] != null, 'Required key "CreateVaultMarketPaperMissionMarkCheckResponse[answer]" has a null value in JSON.');
+        assert(json.containsKey(r'correct'), 'Required key "CreateVaultMarketPaperMissionMarkCheckResponse[correct]" is missing from JSON.');
+        assert(json[r'correct'] != null, 'Required key "CreateVaultMarketPaperMissionMarkCheckResponse[correct]" has a null value in JSON.');
+        assert(json.containsKey(r'quality'), 'Required key "CreateVaultMarketPaperMissionMarkCheckResponse[quality]" is missing from JSON.');
+        assert(json[r'quality'] != null, 'Required key "CreateVaultMarketPaperMissionMarkCheckResponse[quality]" has a null value in JSON.');
+        assert(json.containsKey(r'mission'), 'Required key "CreateVaultMarketPaperMissionMarkCheckResponse[mission]" is missing from JSON.');
+        assert(json[r'mission'] != null, 'Required key "CreateVaultMarketPaperMissionMarkCheckResponse[mission]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketPaperMissionMarkCheckResponse(
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
-        answer: CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum.fromJson(json[r'answer']),
-        correct: mapValueOfType<bool>(json, r'correct'),
-        quality: CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum.fromJson(json[r'quality']),
-        mission: CreateVaultMarketPaperMissionMarkCheckResponseMission.fromJson(json[r'mission']),
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
+        answer: CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum.fromJson(json[r'answer'])!,
+        correct: mapValueOfType<bool>(json, r'correct')!,
+        quality: CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum.fromJson(json[r'quality'])!,
+        mission: CreateVaultMarketPaperMissionMarkCheckResponseMission.fromJson(json[r'mission'])!,
         next: CreateVaultMarketPaperMissionMarkCheckResponseNext.fromJson(json[r'next']),
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketPaperMissionMarkCheckResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPaperMissionMarkCheckResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPaperMissionMarkCheckResponse>[];
+  static List<CreateVaultMarketPaperMissionMarkCheckResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPaperMissionMarkCheckResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPaperMissionMarkCheckResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketPaperMissionMarkCheckResponse> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketPaperMissionMarkCheckResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketPaperMissionMarkCheckResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketPaperMissionMarkCheckResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketPaperMissionMarkCheckResponse-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketPaperMissionMarkCheckResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketPaperMissionMarkCheckResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketPaperMissionMarkCheckResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketPaperMissionMarkCheckResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketPaperMissionMarkCheckResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'bookKey',
+    'answer',
+    'correct',
+    'quality',
+    'mission',
+  };
 }
 
 
-class CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum._(this.value);
+enum CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum {
+  C._(r'C'),
+  A._(r'A'),
+  B._(r'B'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const C = CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum._(r'C');
-  static const A = CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum._(r'A');
-  static const B = CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum._(r'B');
+  /// Returns the instance of [CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum? fromJson(dynamic value) => CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum].
-  static const values = <CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum>[
-    C,
-    A,
-    B,
-  ];
-
-  static CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum fromJson(dynamic value) =>
-    CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum] to String,
@@ -159,9 +202,10 @@ class CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnumTypeTransformer {
 
   const CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum data) => data.value;
+  String encode(CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum.
+  /// Returns the instance of [CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -169,14 +213,17 @@ class CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'C': return CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum.C;
         case r'A': return CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum.A;
         case r'B': return CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnum.B;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -184,42 +231,48 @@ class CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnumTypeTransformer] instance.
-  static CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketPaperMissionMarkCheckResponseAnswerEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum._(this.value);
+enum CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum {
+  C._(r'C'),
+  A._(r'A'),
+  B._(r'B'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const C = CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum._(r'C');
-  static const A = CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum._(r'A');
-  static const B = CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum._(r'B');
+  /// Returns the instance of [CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum? fromJson(dynamic value) => CreateVaultMarketPaperMissionMarkCheckResponseQualityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum].
-  static const values = <CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum>[
-    C,
-    A,
-    B,
-  ];
-
-  static CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum fromJson(dynamic value) =>
-    CreateVaultMarketPaperMissionMarkCheckResponseQualityEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum] to String,
@@ -229,9 +282,10 @@ class CreateVaultMarketPaperMissionMarkCheckResponseQualityEnumTypeTransformer {
 
   const CreateVaultMarketPaperMissionMarkCheckResponseQualityEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum data) => data.value;
+  String encode(CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum.
+  /// Returns the instance of [CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -239,14 +293,17 @@ class CreateVaultMarketPaperMissionMarkCheckResponseQualityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'C': return CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum.C;
         case r'A': return CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum.A;
         case r'B': return CreateVaultMarketPaperMissionMarkCheckResponseQualityEnum.B;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -254,8 +311,8 @@ class CreateVaultMarketPaperMissionMarkCheckResponseQualityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketPaperMissionMarkCheckResponseQualityEnumTypeTransformer] instance.
-  static CreateVaultMarketPaperMissionMarkCheckResponseQualityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketPaperMissionMarkCheckResponseQualityEnumTypeTransformer? _instance;
 }
 
 

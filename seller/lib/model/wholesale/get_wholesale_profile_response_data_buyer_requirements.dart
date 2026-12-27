@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class GetWholesaleProfileResponseDataBuyerRequirements {
   /// Returns a new [GetWholesaleProfileResponseDataBuyerRequirements] instance.
   GetWholesaleProfileResponseDataBuyerRequirements({
-    @required this.requireResaleCert,
-    this.certStates,
-    @required this.requireTaxId,
+    required this.requireResaleCert,
+    this.certStates = const [],
+    required this.requireTaxId,
     this.questions = const [],
   });
 
   bool requireResaleCert;
 
-  List<String> certStates;
+  List<String>? certStates;
 
   bool requireTaxId;
 
@@ -29,81 +29,112 @@ class GetWholesaleProfileResponseDataBuyerRequirements {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWholesaleProfileResponseDataBuyerRequirements &&
-     other.requireResaleCert == requireResaleCert &&
-     other.certStates == certStates &&
-     other.requireTaxId == requireTaxId &&
-     other.questions == questions;
+    other.requireResaleCert == requireResaleCert &&
+    _deepEquality.equals(other.certStates, certStates) &&
+    other.requireTaxId == requireTaxId &&
+    _deepEquality.equals(other.questions, questions);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (requireResaleCert == null ? 0 : requireResaleCert.hashCode) +
-    (certStates == null ? 0 : certStates.hashCode) +
-    (requireTaxId == null ? 0 : requireTaxId.hashCode) +
-    (questions == null ? 0 : questions.hashCode);
+    // ignore: unnecessary_parenthesis
+    (requireResaleCert.hashCode) +
+    (certStates == null ? 0 : certStates!.hashCode) +
+    (requireTaxId.hashCode) +
+    (questions.hashCode);
 
   @override
   String toString() => 'GetWholesaleProfileResponseDataBuyerRequirements[requireResaleCert=$requireResaleCert, certStates=$certStates, requireTaxId=$requireTaxId, questions=$questions]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'requireResaleCert'] = requireResaleCert;
-    if (certStates != null) {
-      json[r'certStates'] = certStates;
+      json[r'requireResaleCert'] = this.requireResaleCert;
+    if (this.certStates != null) {
+      json[r'certStates'] = this.certStates;
+    } else {
+      json[r'certStates'] = null;
     }
-      json[r'requireTaxId'] = requireTaxId;
-      json[r'questions'] = questions;
+      json[r'requireTaxId'] = this.requireTaxId;
+      json[r'questions'] = this.questions;
     return json;
   }
 
   /// Returns a new [GetWholesaleProfileResponseDataBuyerRequirements] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWholesaleProfileResponseDataBuyerRequirements fromJson(dynamic value) {
+  static GetWholesaleProfileResponseDataBuyerRequirements? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'requireResaleCert'), 'Required key "GetWholesaleProfileResponseDataBuyerRequirements[requireResaleCert]" is missing from JSON.');
+        assert(json[r'requireResaleCert'] != null, 'Required key "GetWholesaleProfileResponseDataBuyerRequirements[requireResaleCert]" has a null value in JSON.');
+        assert(json.containsKey(r'requireTaxId'), 'Required key "GetWholesaleProfileResponseDataBuyerRequirements[requireTaxId]" is missing from JSON.');
+        assert(json[r'requireTaxId'] != null, 'Required key "GetWholesaleProfileResponseDataBuyerRequirements[requireTaxId]" has a null value in JSON.');
+        assert(json.containsKey(r'questions'), 'Required key "GetWholesaleProfileResponseDataBuyerRequirements[questions]" is missing from JSON.');
+        assert(json[r'questions'] != null, 'Required key "GetWholesaleProfileResponseDataBuyerRequirements[questions]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWholesaleProfileResponseDataBuyerRequirements(
-        requireResaleCert: mapValueOfType<bool>(json, r'requireResaleCert'),
-        certStates: json[r'certStates'] is List
-          ? (json[r'certStates'] as List).cast<String>()
-          : null,
-        requireTaxId: mapValueOfType<bool>(json, r'requireTaxId'),
+        requireResaleCert: mapValueOfType<bool>(json, r'requireResaleCert')!,
+        certStates: json[r'certStates'] is Iterable
+            ? (json[r'certStates'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        requireTaxId: mapValueOfType<bool>(json, r'requireTaxId')!,
         questions: GetWholesaleProfileResponseDataBuyerRequirementsQuestions.listFromJson(json[r'questions']),
       );
     }
     return null;
   }
 
-  static List<GetWholesaleProfileResponseDataBuyerRequirements> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWholesaleProfileResponseDataBuyerRequirements.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWholesaleProfileResponseDataBuyerRequirements>[];
+  static List<GetWholesaleProfileResponseDataBuyerRequirements> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWholesaleProfileResponseDataBuyerRequirements>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWholesaleProfileResponseDataBuyerRequirements.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWholesaleProfileResponseDataBuyerRequirements> mapFromJson(dynamic json) {
     final map = <String, GetWholesaleProfileResponseDataBuyerRequirements>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWholesaleProfileResponseDataBuyerRequirements.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWholesaleProfileResponseDataBuyerRequirements.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWholesaleProfileResponseDataBuyerRequirements-objects as value to a dart map
-  static Map<String, List<GetWholesaleProfileResponseDataBuyerRequirements>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWholesaleProfileResponseDataBuyerRequirements>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWholesaleProfileResponseDataBuyerRequirements>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWholesaleProfileResponseDataBuyerRequirements.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWholesaleProfileResponseDataBuyerRequirements.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'requireResaleCert',
+    'requireTaxId',
+    'questions',
+  };
 }
 

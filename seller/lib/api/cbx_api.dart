@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class CBXApi {
-  CBXApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  CBXApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,23 +25,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxAccrualRequest] createCbxAccrualRequest (required):
-  Future<Response> createCbxAccrualWithHttpInfo(CreateCbxAccrualRequest createCbxAccrualRequest,) async {
-    // Verify required params are set.
-    if (createCbxAccrualRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxAccrualRequest');
-    }
-
+  Future<Response> createCbxAccrualWithHttpInfo(CreateCbxAccrualRequest createCbxAccrualRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/accruals';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxAccrualRequest;
+    Object? postBody = createCbxAccrualRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -52,8 +46,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -64,19 +58,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxAccrualRequest] createCbxAccrualRequest (required):
-  Future<CreateCbxAccrualResponse> createCbxAccrual(CreateCbxAccrualRequest createCbxAccrualRequest,) async {
-    final response = await createCbxAccrualWithHttpInfo(createCbxAccrualRequest,);
+  Future<CreateCbxAccrualResponse?> createCbxAccrual(CreateCbxAccrualRequest createCbxAccrualRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxAccrualWithHttpInfo(createCbxAccrualRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxAccrualResponse',) as CreateCbxAccrualResponse;
     
     }
-    return Future<CreateCbxAccrualResponse>.value();
+    return null;
   }
 
   /// Accrue cashback for an order at the resolved rate.
@@ -88,23 +82,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxAccrualPurchaseRequest] createCbxAccrualPurchaseRequest (required):
-  Future<Response> createCbxAccrualPurchaseWithHttpInfo(CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest,) async {
-    // Verify required params are set.
-    if (createCbxAccrualPurchaseRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxAccrualPurchaseRequest');
-    }
-
+  Future<Response> createCbxAccrualPurchaseWithHttpInfo(CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/accruals/purchase';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxAccrualPurchaseRequest;
+    Object? postBody = createCbxAccrualPurchaseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -115,8 +103,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -127,19 +115,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxAccrualPurchaseRequest] createCbxAccrualPurchaseRequest (required):
-  Future<CreateCbxAccrualPurchaseResponse> createCbxAccrualPurchase(CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest,) async {
-    final response = await createCbxAccrualPurchaseWithHttpInfo(createCbxAccrualPurchaseRequest,);
+  Future<CreateCbxAccrualPurchaseResponse?> createCbxAccrualPurchase(CreateCbxAccrualPurchaseRequest createCbxAccrualPurchaseRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxAccrualPurchaseWithHttpInfo(createCbxAccrualPurchaseRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxAccrualPurchaseResponse',) as CreateCbxAccrualPurchaseResponse;
     
     }
-    return Future<CreateCbxAccrualPurchaseResponse>.value();
+    return null;
   }
 
   /// Claw back a pending accrual — a refund, a cancellation, fraud.
@@ -152,28 +140,19 @@ class CBXApi {
   ///
   /// * [String] accrualId (required):
   ///
-  /// * [ReasonRequest] reasonRequest (required):
-  Future<Response> createCbxAccrualReverseWithHttpInfo(String accrualId, ReasonRequest reasonRequest,) async {
-    // Verify required params are set.
-    if (accrualId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: accrualId');
-    }
-    if (reasonRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: reasonRequest');
-    }
-
+  /// * [ReasonRequest2] reasonRequest2 (required):
+  Future<Response> createCbxAccrualReverseWithHttpInfo(String accrualId, ReasonRequest2 reasonRequest2, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/accruals/{accrualId}/reverse'
       .replaceAll('{accrualId}', accrualId);
 
     // ignore: prefer_final_locals
-    Object postBody = reasonRequest;
+    Object? postBody = reasonRequest2;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -184,8 +163,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -197,20 +176,20 @@ class CBXApi {
   ///
   /// * [String] accrualId (required):
   ///
-  /// * [ReasonRequest] reasonRequest (required):
-  Future<CreateCbxSpendReverseResponse> createCbxAccrualReverse(String accrualId, ReasonRequest reasonRequest,) async {
-    final response = await createCbxAccrualReverseWithHttpInfo(accrualId, reasonRequest,);
+  /// * [ReasonRequest2] reasonRequest2 (required):
+  Future<CreateCbxSpendReverseResponse?> createCbxAccrualReverse(String accrualId, ReasonRequest2 reasonRequest2, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxAccrualReverseWithHttpInfo(accrualId, reasonRequest2, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxSpendReverseResponse',) as CreateCbxSpendReverseResponse;
     
     }
-    return Future<CreateCbxSpendReverseResponse>.value();
+    return null;
   }
 
   /// Claim ad credit against a CBX transfer you sent.
@@ -222,23 +201,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxAdCreditPurchaseRequest] createCbxAdCreditPurchaseRequest (required):
-  Future<Response> createCbxAdCreditPurchaseWithHttpInfo(CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest,) async {
-    // Verify required params are set.
-    if (createCbxAdCreditPurchaseRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxAdCreditPurchaseRequest');
-    }
-
+  Future<Response> createCbxAdCreditPurchaseWithHttpInfo(CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/ad-credit/purchase';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxAdCreditPurchaseRequest;
+    Object? postBody = createCbxAdCreditPurchaseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -249,8 +222,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -261,19 +234,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxAdCreditPurchaseRequest] createCbxAdCreditPurchaseRequest (required):
-  Future<CreateCbxAdCreditPurchaseResponse> createCbxAdCreditPurchase(CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest,) async {
-    final response = await createCbxAdCreditPurchaseWithHttpInfo(createCbxAdCreditPurchaseRequest,);
+  Future<CreateCbxAdCreditPurchaseResponse?> createCbxAdCreditPurchase(CreateCbxAdCreditPurchaseRequest createCbxAdCreditPurchaseRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxAdCreditPurchaseWithHttpInfo(createCbxAdCreditPurchaseRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxAdCreditPurchaseResponse',) as CreateCbxAdCreditPurchaseResponse;
     
     }
-    return Future<CreateCbxAdCreditPurchaseResponse>.value();
+    return null;
   }
 
   /// What a given number of tokens buys in ad credit.
@@ -285,23 +258,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxSubjectStakeRequest] createCbxSubjectStakeRequest (required):
-  Future<Response> createCbxAdCreditQuoteWithHttpInfo(CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest,) async {
-    // Verify required params are set.
-    if (createCbxSubjectStakeRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxSubjectStakeRequest');
-    }
-
+  Future<Response> createCbxAdCreditQuoteWithHttpInfo(CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/ad-credit/quote';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxSubjectStakeRequest;
+    Object? postBody = createCbxSubjectStakeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -312,8 +279,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -324,19 +291,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxSubjectStakeRequest] createCbxSubjectStakeRequest (required):
-  Future<CreateCbxAdCreditQuoteResponse> createCbxAdCreditQuote(CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest,) async {
-    final response = await createCbxAdCreditQuoteWithHttpInfo(createCbxSubjectStakeRequest,);
+  Future<CreateCbxAdCreditQuoteResponse?> createCbxAdCreditQuote(CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxAdCreditQuoteWithHttpInfo(createCbxSubjectStakeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxAdCreditQuoteResponse',) as CreateCbxAdCreditQuoteResponse;
     
     }
-    return Future<CreateCbxAdCreditQuoteResponse>.value();
+    return null;
   }
 
   /// Consume credit for a billing period.
@@ -348,23 +315,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxAdCreditSpendRequest] createCbxAdCreditSpendRequest (required):
-  Future<Response> createCbxAdCreditSpendWithHttpInfo(CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest,) async {
-    // Verify required params are set.
-    if (createCbxAdCreditSpendRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxAdCreditSpendRequest');
-    }
-
+  Future<Response> createCbxAdCreditSpendWithHttpInfo(CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/ad-credit/spend';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxAdCreditSpendRequest;
+    Object? postBody = createCbxAdCreditSpendRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -375,8 +336,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -387,19 +348,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxAdCreditSpendRequest] createCbxAdCreditSpendRequest (required):
-  Future<CreateCbxAdCreditSpendResponse> createCbxAdCreditSpend(CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest,) async {
-    final response = await createCbxAdCreditSpendWithHttpInfo(createCbxAdCreditSpendRequest,);
+  Future<CreateCbxAdCreditSpendResponse?> createCbxAdCreditSpend(CreateCbxAdCreditSpendRequest createCbxAdCreditSpendRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxAdCreditSpendWithHttpInfo(createCbxAdCreditSpendRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxAdCreditSpendResponse',) as CreateCbxAdCreditSpendResponse;
     
     }
-    return Future<CreateCbxAdCreditSpendResponse>.value();
+    return null;
   }
 
   /// Fund elevated cashback on matching items.
@@ -411,23 +372,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxBoostRequest] createCbxBoostRequest (required):
-  Future<Response> createCbxBoostWithHttpInfo(CreateCbxBoostRequest createCbxBoostRequest,) async {
-    // Verify required params are set.
-    if (createCbxBoostRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxBoostRequest');
-    }
-
+  Future<Response> createCbxBoostWithHttpInfo(CreateCbxBoostRequest createCbxBoostRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/boosts';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxBoostRequest;
+    Object? postBody = createCbxBoostRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -438,8 +393,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -450,19 +405,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxBoostRequest] createCbxBoostRequest (required):
-  Future<CreateCbxBoostResponse> createCbxBoost(CreateCbxBoostRequest createCbxBoostRequest,) async {
-    final response = await createCbxBoostWithHttpInfo(createCbxBoostRequest,);
+  Future<CreateCbxBoostResponse?> createCbxBoost(CreateCbxBoostRequest createCbxBoostRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxBoostWithHttpInfo(createCbxBoostRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxBoostResponse',) as CreateCbxBoostResponse;
     
     }
-    return Future<CreateCbxBoostResponse>.value();
+    return null;
   }
 
   /// Stop a boost from matching further orders.
@@ -474,24 +429,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] boostId (required):
-  Future<Response> createCbxBoostPauseWithHttpInfo(String boostId,) async {
-    // Verify required params are set.
-    if (boostId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: boostId');
-    }
-
+  Future<Response> createCbxBoostPauseWithHttpInfo(String boostId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/boosts/{boostId}/pause'
       .replaceAll('{boostId}', boostId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -502,8 +451,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -514,19 +463,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] boostId (required):
-  Future<CreateCbxBoostPauseResponse> createCbxBoostPause(String boostId,) async {
-    final response = await createCbxBoostPauseWithHttpInfo(boostId,);
+  Future<CreateCbxBoostPauseResponse?> createCbxBoostPause(String boostId, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxBoostPauseWithHttpInfo(boostId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxBoostPauseResponse',) as CreateCbxBoostPauseResponse;
     
     }
-    return Future<CreateCbxBoostPauseResponse>.value();
+    return null;
   }
 
   /// Create a campaign in draft.
@@ -538,23 +487,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxCampaignRequest] createCbxCampaignRequest (required):
-  Future<Response> createCbxCampaignWithHttpInfo(CreateCbxCampaignRequest createCbxCampaignRequest,) async {
-    // Verify required params are set.
-    if (createCbxCampaignRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxCampaignRequest');
-    }
-
+  Future<Response> createCbxCampaignWithHttpInfo(CreateCbxCampaignRequest createCbxCampaignRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/campaigns';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxCampaignRequest;
+    Object? postBody = createCbxCampaignRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -565,8 +508,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -577,19 +520,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxCampaignRequest] createCbxCampaignRequest (required):
-  Future<CreateCbxCampaignResponse> createCbxCampaign(CreateCbxCampaignRequest createCbxCampaignRequest,) async {
-    final response = await createCbxCampaignWithHttpInfo(createCbxCampaignRequest,);
+  Future<CreateCbxCampaignResponse?> createCbxCampaign(CreateCbxCampaignRequest createCbxCampaignRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxCampaignWithHttpInfo(createCbxCampaignRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxCampaignResponse',) as CreateCbxCampaignResponse;
     
     }
-    return Future<CreateCbxCampaignResponse>.value();
+    return null;
   }
 
   /// Approve the previewed recipient list.
@@ -599,24 +542,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] campaignId (required):
-  Future<Response> createCbxCampaignApproveWithHttpInfo(String campaignId,) async {
-    // Verify required params are set.
-    if (campaignId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: campaignId');
-    }
-
+  Future<Response> createCbxCampaignApproveWithHttpInfo(String campaignId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/campaigns/{campaignId}/approve'
       .replaceAll('{campaignId}', campaignId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -627,8 +564,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -637,19 +574,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] campaignId (required):
-  Future<CreateWorldSpaceJoinResponse> createCbxCampaignApprove(String campaignId,) async {
-    final response = await createCbxCampaignApproveWithHttpInfo(campaignId,);
+  Future<CreateWorldSpaceJoinResponse?> createCbxCampaignApprove(String campaignId, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxCampaignApproveWithHttpInfo(campaignId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldSpaceJoinResponse',) as CreateWorldSpaceJoinResponse;
     
     }
-    return Future<CreateWorldSpaceJoinResponse>.value();
+    return null;
   }
 
   /// Pay an approved campaign.
@@ -663,27 +600,18 @@ class CBXApi {
   /// * [String] campaignId (required):
   ///
   /// * [CreateCbxCampaignExecuteByCampaignIdRequest] createCbxCampaignExecuteByCampaignIdRequest (required):
-  Future<Response> createCbxCampaignExecuteByCampaignIdWithHttpInfo(String campaignId, CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest,) async {
-    // Verify required params are set.
-    if (campaignId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: campaignId');
-    }
-    if (createCbxCampaignExecuteByCampaignIdRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxCampaignExecuteByCampaignIdRequest');
-    }
-
+  Future<Response> createCbxCampaignExecuteByCampaignIdWithHttpInfo(String campaignId, CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/campaigns/{campaignId}/execute'
       .replaceAll('{campaignId}', campaignId);
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxCampaignExecuteByCampaignIdRequest;
+    Object? postBody = createCbxCampaignExecuteByCampaignIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -694,8 +622,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -708,19 +636,19 @@ class CBXApi {
   /// * [String] campaignId (required):
   ///
   /// * [CreateCbxCampaignExecuteByCampaignIdRequest] createCbxCampaignExecuteByCampaignIdRequest (required):
-  Future<CreateCbxCampaignExecuteByCampaignIdResponse> createCbxCampaignExecuteByCampaignId(String campaignId, CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest,) async {
-    final response = await createCbxCampaignExecuteByCampaignIdWithHttpInfo(campaignId, createCbxCampaignExecuteByCampaignIdRequest,);
+  Future<CreateCbxCampaignExecuteByCampaignIdResponse?> createCbxCampaignExecuteByCampaignId(String campaignId, CreateCbxCampaignExecuteByCampaignIdRequest createCbxCampaignExecuteByCampaignIdRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxCampaignExecuteByCampaignIdWithHttpInfo(campaignId, createCbxCampaignExecuteByCampaignIdRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxCampaignExecuteByCampaignIdResponse',) as CreateCbxCampaignExecuteByCampaignIdResponse;
     
     }
-    return Future<CreateCbxCampaignExecuteByCampaignIdResponse>.value();
+    return null;
   }
 
   /// Compute the recipient list without paying it.
@@ -732,24 +660,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] campaignId (required):
-  Future<Response> createCbxCampaignPreviewWithHttpInfo(String campaignId,) async {
-    // Verify required params are set.
-    if (campaignId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: campaignId');
-    }
-
+  Future<Response> createCbxCampaignPreviewWithHttpInfo(String campaignId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/campaigns/{campaignId}/preview'
       .replaceAll('{campaignId}', campaignId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -760,8 +682,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -772,19 +694,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] campaignId (required):
-  Future<CreateCbxCampaignPreviewResponse> createCbxCampaignPreview(String campaignId,) async {
-    final response = await createCbxCampaignPreviewWithHttpInfo(campaignId,);
+  Future<CreateCbxCampaignPreviewResponse?> createCbxCampaignPreview(String campaignId, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxCampaignPreviewWithHttpInfo(campaignId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxCampaignPreviewResponse',) as CreateCbxCampaignPreviewResponse;
     
     }
-    return Future<CreateCbxCampaignPreviewResponse>.value();
+    return null;
   }
 
   /// Reserve a claim. Debits the balance and queues the transfer.
@@ -796,23 +718,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxClaimRequest] createCbxClaimRequest (required):
-  Future<Response> createCbxClaimWithHttpInfo(CreateCbxClaimRequest createCbxClaimRequest,) async {
-    // Verify required params are set.
-    if (createCbxClaimRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxClaimRequest');
-    }
-
+  Future<Response> createCbxClaimWithHttpInfo(CreateCbxClaimRequest createCbxClaimRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/claims';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxClaimRequest;
+    Object? postBody = createCbxClaimRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -823,8 +739,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -835,19 +751,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxClaimRequest] createCbxClaimRequest (required):
-  Future<CreateCbxClaimResponse> createCbxClaim(CreateCbxClaimRequest createCbxClaimRequest,) async {
-    final response = await createCbxClaimWithHttpInfo(createCbxClaimRequest,);
+  Future<CreateCbxClaimResponse?> createCbxClaim(CreateCbxClaimRequest createCbxClaimRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxClaimWithHttpInfo(createCbxClaimRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxClaimResponse',) as CreateCbxClaimResponse;
     
     }
-    return Future<CreateCbxClaimResponse>.value();
+    return null;
   }
 
   /// What a claim would cost, without committing to it.
@@ -859,23 +775,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxClaimQuoteRequest] createCbxClaimQuoteRequest (required):
-  Future<Response> createCbxClaimQuoteWithHttpInfo(CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest,) async {
-    // Verify required params are set.
-    if (createCbxClaimQuoteRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxClaimQuoteRequest');
-    }
-
+  Future<Response> createCbxClaimQuoteWithHttpInfo(CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/claims/quote';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxClaimQuoteRequest;
+    Object? postBody = createCbxClaimQuoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -886,8 +796,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -898,19 +808,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxClaimQuoteRequest] createCbxClaimQuoteRequest (required):
-  Future<CreateCbxClaimQuoteResponse> createCbxClaimQuote(CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest,) async {
-    final response = await createCbxClaimQuoteWithHttpInfo(createCbxClaimQuoteRequest,);
+  Future<CreateCbxClaimQuoteResponse?> createCbxClaimQuote(CreateCbxClaimQuoteRequest createCbxClaimQuoteRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxClaimQuoteWithHttpInfo(createCbxClaimQuoteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxClaimQuoteResponse',) as CreateCbxClaimQuoteResponse;
     
     }
-    return Future<CreateCbxClaimQuoteResponse>.value();
+    return null;
   }
 
   /// Send a reserved claim on chain.
@@ -922,24 +832,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] claimId (required):
-  Future<Response> createCbxClaimSendWithHttpInfo(String claimId,) async {
-    // Verify required params are set.
-    if (claimId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: claimId');
-    }
-
+  Future<Response> createCbxClaimSendWithHttpInfo(String claimId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/claims/{claimId}/send'
       .replaceAll('{claimId}', claimId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -950,8 +854,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -962,19 +866,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] claimId (required):
-  Future<CreateCbxClaimSendResponse> createCbxClaimSend(String claimId,) async {
-    final response = await createCbxClaimSendWithHttpInfo(claimId,);
+  Future<CreateCbxClaimSendResponse?> createCbxClaimSend(String claimId, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxClaimSendWithHttpInfo(claimId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxClaimSendResponse',) as CreateCbxClaimSendResponse;
     
     }
-    return Future<CreateCbxClaimSendResponse>.value();
+    return null;
   }
 
   /// Draw against a line, receiving grant credit.
@@ -986,23 +890,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxCreditDrawRequest] createCbxCreditDrawRequest (required):
-  Future<Response> createCbxCreditDrawWithHttpInfo(CreateCbxCreditDrawRequest createCbxCreditDrawRequest,) async {
-    // Verify required params are set.
-    if (createCbxCreditDrawRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxCreditDrawRequest');
-    }
-
+  Future<Response> createCbxCreditDrawWithHttpInfo(CreateCbxCreditDrawRequest createCbxCreditDrawRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/credit/draw';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxCreditDrawRequest;
+    Object? postBody = createCbxCreditDrawRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1013,8 +911,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1025,19 +923,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxCreditDrawRequest] createCbxCreditDrawRequest (required):
-  Future<CreateCbxCreditDrawResponse> createCbxCreditDraw(CreateCbxCreditDrawRequest createCbxCreditDrawRequest,) async {
-    final response = await createCbxCreditDrawWithHttpInfo(createCbxCreditDrawRequest,);
+  Future<CreateCbxCreditDrawResponse?> createCbxCreditDraw(CreateCbxCreditDrawRequest createCbxCreditDrawRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxCreditDrawWithHttpInfo(createCbxCreditDrawRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxCreditDrawResponse',) as CreateCbxCreditDrawResponse;
     
     }
-    return Future<CreateCbxCreditDrawResponse>.value();
+    return null;
   }
 
   /// Stop new draws. Leaves the drawn balance on its terms.
@@ -1049,23 +947,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxCreditFreezeRequest] createCbxCreditFreezeRequest (required):
-  Future<Response> createCbxCreditFreezeWithHttpInfo(CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest,) async {
-    // Verify required params are set.
-    if (createCbxCreditFreezeRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxCreditFreezeRequest');
-    }
-
+  Future<Response> createCbxCreditFreezeWithHttpInfo(CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/credit/freeze';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxCreditFreezeRequest;
+    Object? postBody = createCbxCreditFreezeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1076,8 +968,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1088,19 +980,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxCreditFreezeRequest] createCbxCreditFreezeRequest (required):
-  Future<CreateCbxCreditFreezeResponse> createCbxCreditFreeze(CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest,) async {
-    final response = await createCbxCreditFreezeWithHttpInfo(createCbxCreditFreezeRequest,);
+  Future<CreateCbxCreditFreezeResponse?> createCbxCreditFreeze(CreateCbxCreditFreezeRequest createCbxCreditFreezeRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxCreditFreezeWithHttpInfo(createCbxCreditFreezeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxCreditFreezeResponse',) as CreateCbxCreditFreezeResponse;
     
     }
-    return Future<CreateCbxCreditFreezeResponse>.value();
+    return null;
   }
 
   /// Recompute a limit from trading history and stake.
@@ -1108,18 +1000,17 @@ class CBXApi {
   /// The earned limit is a share of trailing SETTLED payout volume — money that actually reached the seller, not listed inventory or projected sales. The stake bonus is capped at a share of that, so a seller with no history gets nothing however much they stake. A frozen line stays frozen: freezing is a credit decision somebody made, and a recompute must not quietly undo it.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createCbxCreditRefreshWithHttpInfo() async {
+  Future<Response> createCbxCreditRefreshWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/credit/refresh';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1130,27 +1021,27 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Recompute a limit from trading history and stake.
   ///
   /// The earned limit is a share of trailing SETTLED payout volume — money that actually reached the seller, not listed inventory or projected sales. The stake bonus is capped at a share of that, so a seller with no history gets nothing however much they stake. A frozen line stays frozen: freezing is a credit decision somebody made, and a recompute must not quietly undo it.
-  Future<CreateCbxCreditRefreshResponse> createCbxCreditRefresh() async {
-    final response = await createCbxCreditRefreshWithHttpInfo();
+  Future<CreateCbxCreditRefreshResponse?> createCbxCreditRefresh({ Future<void>? abortTrigger, }) async {
+    final response = await createCbxCreditRefreshWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxCreditRefreshResponse',) as CreateCbxCreditRefreshResponse;
     
     }
-    return Future<CreateCbxCreditRefreshResponse>.value();
+    return null;
   }
 
   /// Apply a repayment to a line.
@@ -1162,23 +1053,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxCreditRepayRequest] createCbxCreditRepayRequest (required):
-  Future<Response> createCbxCreditRepayWithHttpInfo(CreateCbxCreditRepayRequest createCbxCreditRepayRequest,) async {
-    // Verify required params are set.
-    if (createCbxCreditRepayRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxCreditRepayRequest');
-    }
-
+  Future<Response> createCbxCreditRepayWithHttpInfo(CreateCbxCreditRepayRequest createCbxCreditRepayRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/credit/repay';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxCreditRepayRequest;
+    Object? postBody = createCbxCreditRepayRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1189,8 +1074,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1201,19 +1086,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxCreditRepayRequest] createCbxCreditRepayRequest (required):
-  Future<CreateCbxCreditRepayResponse> createCbxCreditRepay(CreateCbxCreditRepayRequest createCbxCreditRepayRequest,) async {
-    final response = await createCbxCreditRepayWithHttpInfo(createCbxCreditRepayRequest,);
+  Future<CreateCbxCreditRepayResponse?> createCbxCreditRepay(CreateCbxCreditRepayRequest createCbxCreditRepayRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxCreditRepayWithHttpInfo(createCbxCreditRepayRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxCreditRepayResponse',) as CreateCbxCreditRepayResponse;
     
     }
-    return Future<CreateCbxCreditRepayResponse>.value();
+    return null;
   }
 
   /// Fire a distribution when the events pool crosses a threshold.
@@ -1225,23 +1110,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxDisbursementRuleRequest] createCbxDisbursementRuleRequest (required):
-  Future<Response> createCbxDisbursementRuleWithHttpInfo(CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest,) async {
-    // Verify required params are set.
-    if (createCbxDisbursementRuleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxDisbursementRuleRequest');
-    }
-
+  Future<Response> createCbxDisbursementRuleWithHttpInfo(CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/disbursement-rules';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxDisbursementRuleRequest;
+    Object? postBody = createCbxDisbursementRuleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1252,8 +1131,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1264,19 +1143,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxDisbursementRuleRequest] createCbxDisbursementRuleRequest (required):
-  Future<CreateCbxDisbursementRuleResponse> createCbxDisbursementRule(CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest,) async {
-    final response = await createCbxDisbursementRuleWithHttpInfo(createCbxDisbursementRuleRequest,);
+  Future<CreateCbxDisbursementRuleResponse?> createCbxDisbursementRule(CreateCbxDisbursementRuleRequest createCbxDisbursementRuleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxDisbursementRuleWithHttpInfo(createCbxDisbursementRuleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxDisbursementRuleResponse',) as CreateCbxDisbursementRuleResponse;
     
     }
-    return Future<CreateCbxDisbursementRuleResponse>.value();
+    return null;
   }
 
   /// Enable or disable a rule.
@@ -1286,24 +1165,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] ruleId (required):
-  Future<Response> createCbxDisbursementRuleActiveWithHttpInfo(String ruleId,) async {
-    // Verify required params are set.
-    if (ruleId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: ruleId');
-    }
-
+  Future<Response> createCbxDisbursementRuleActiveWithHttpInfo(String ruleId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/disbursement-rules/{ruleId}/active'
       .replaceAll('{ruleId}', ruleId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1314,8 +1187,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1324,19 +1197,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] ruleId (required):
-  Future<CreateCbxDisbursementRuleResponse> createCbxDisbursementRuleActive(String ruleId,) async {
-    final response = await createCbxDisbursementRuleActiveWithHttpInfo(ruleId,);
+  Future<CreateCbxDisbursementRuleResponse?> createCbxDisbursementRuleActive(String ruleId, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxDisbursementRuleActiveWithHttpInfo(ruleId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxDisbursementRuleResponse',) as CreateCbxDisbursementRuleResponse;
     
     }
-    return Future<CreateCbxDisbursementRuleResponse>.value();
+    return null;
   }
 
   /// Evaluate a rule now. Fires it if every gate passes.
@@ -1348,24 +1221,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] ruleId (required):
-  Future<Response> createCbxDisbursementRuleCheckWithHttpInfo(String ruleId,) async {
-    // Verify required params are set.
-    if (ruleId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: ruleId');
-    }
-
+  Future<Response> createCbxDisbursementRuleCheckWithHttpInfo(String ruleId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/disbursement-rules/{ruleId}/check'
       .replaceAll('{ruleId}', ruleId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1376,8 +1243,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1388,19 +1255,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] ruleId (required):
-  Future<CreateCbxDisbursementRuleCheckResponse> createCbxDisbursementRuleCheck(String ruleId,) async {
-    final response = await createCbxDisbursementRuleCheckWithHttpInfo(ruleId,);
+  Future<CreateCbxDisbursementRuleCheckResponse?> createCbxDisbursementRuleCheck(String ruleId, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxDisbursementRuleCheckWithHttpInfo(ruleId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxDisbursementRuleCheckResponse',) as CreateCbxDisbursementRuleCheckResponse;
     
     }
-    return Future<CreateCbxDisbursementRuleCheckResponse>.value();
+    return null;
   }
 
   /// Define an earn term.
@@ -1412,23 +1279,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxEarnTierRequest] createCbxEarnTierRequest (required):
-  Future<Response> createCbxEarnTierWithHttpInfo(CreateCbxEarnTierRequest createCbxEarnTierRequest,) async {
-    // Verify required params are set.
-    if (createCbxEarnTierRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxEarnTierRequest');
-    }
-
+  Future<Response> createCbxEarnTierWithHttpInfo(CreateCbxEarnTierRequest createCbxEarnTierRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/earn-tiers';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxEarnTierRequest;
+    Object? postBody = createCbxEarnTierRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1439,8 +1300,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1451,19 +1312,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxEarnTierRequest] createCbxEarnTierRequest (required):
-  Future<CreateCbxEarnTierResponse> createCbxEarnTier(CreateCbxEarnTierRequest createCbxEarnTierRequest,) async {
-    final response = await createCbxEarnTierWithHttpInfo(createCbxEarnTierRequest,);
+  Future<CreateCbxEarnTierResponse?> createCbxEarnTier(CreateCbxEarnTierRequest createCbxEarnTierRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxEarnTierWithHttpInfo(createCbxEarnTierRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxEarnTierResponse',) as CreateCbxEarnTierResponse;
     
     }
-    return Future<CreateCbxEarnTierResponse>.value();
+    return null;
   }
 
   /// What would this order earn, and why.
@@ -1475,23 +1336,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxRateQuoteRequest] createCbxRateQuoteRequest (required):
-  Future<Response> createCbxRateQuoteWithHttpInfo(CreateCbxRateQuoteRequest createCbxRateQuoteRequest,) async {
-    // Verify required params are set.
-    if (createCbxRateQuoteRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxRateQuoteRequest');
-    }
-
+  Future<Response> createCbxRateQuoteWithHttpInfo(CreateCbxRateQuoteRequest createCbxRateQuoteRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/rates/quote';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxRateQuoteRequest;
+    Object? postBody = createCbxRateQuoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1502,8 +1357,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1514,19 +1369,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxRateQuoteRequest] createCbxRateQuoteRequest (required):
-  Future<CreateCbxRateQuoteResponse> createCbxRateQuote(CreateCbxRateQuoteRequest createCbxRateQuoteRequest,) async {
-    final response = await createCbxRateQuoteWithHttpInfo(createCbxRateQuoteRequest,);
+  Future<CreateCbxRateQuoteResponse?> createCbxRateQuote(CreateCbxRateQuoteRequest createCbxRateQuoteRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxRateQuoteWithHttpInfo(createCbxRateQuoteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxRateQuoteResponse',) as CreateCbxRateQuoteResponse;
     
     }
-    return Future<CreateCbxRateQuoteResponse>.value();
+    return null;
   }
 
   /// Pay for a service in CBX.
@@ -1538,23 +1393,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxRedemptionRequest] createCbxRedemptionRequest (required):
-  Future<Response> createCbxRedemptionWithHttpInfo(CreateCbxRedemptionRequest createCbxRedemptionRequest,) async {
-    // Verify required params are set.
-    if (createCbxRedemptionRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxRedemptionRequest');
-    }
-
+  Future<Response> createCbxRedemptionWithHttpInfo(CreateCbxRedemptionRequest createCbxRedemptionRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/redemptions';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxRedemptionRequest;
+    Object? postBody = createCbxRedemptionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1565,8 +1414,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1577,19 +1426,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxRedemptionRequest] createCbxRedemptionRequest (required):
-  Future<CreateCbxRedemptionResponse> createCbxRedemption(CreateCbxRedemptionRequest createCbxRedemptionRequest,) async {
-    final response = await createCbxRedemptionWithHttpInfo(createCbxRedemptionRequest,);
+  Future<CreateCbxRedemptionResponse?> createCbxRedemption(CreateCbxRedemptionRequest createCbxRedemptionRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxRedemptionWithHttpInfo(createCbxRedemptionRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxRedemptionResponse',) as CreateCbxRedemptionResponse;
     
     }
-    return Future<CreateCbxRedemptionResponse>.value();
+    return null;
   }
 
   /// What a service costs in tokens right now.
@@ -1601,23 +1450,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxRedemptionQuoteRequest] createCbxRedemptionQuoteRequest (required):
-  Future<Response> createCbxRedemptionQuoteWithHttpInfo(CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest,) async {
-    // Verify required params are set.
-    if (createCbxRedemptionQuoteRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxRedemptionQuoteRequest');
-    }
-
+  Future<Response> createCbxRedemptionQuoteWithHttpInfo(CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/redemptions/quote';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxRedemptionQuoteRequest;
+    Object? postBody = createCbxRedemptionQuoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1628,8 +1471,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1640,19 +1483,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxRedemptionQuoteRequest] createCbxRedemptionQuoteRequest (required):
-  Future<CreateCbxRedemptionQuoteResponse> createCbxRedemptionQuote(CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest,) async {
-    final response = await createCbxRedemptionQuoteWithHttpInfo(createCbxRedemptionQuoteRequest,);
+  Future<CreateCbxRedemptionQuoteResponse?> createCbxRedemptionQuote(CreateCbxRedemptionQuoteRequest createCbxRedemptionQuoteRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxRedemptionQuoteWithHttpInfo(createCbxRedemptionQuoteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxRedemptionQuoteResponse',) as CreateCbxRedemptionQuoteResponse;
     
     }
-    return Future<CreateCbxRedemptionQuoteResponse>.value();
+    return null;
   }
 
   /// Register your reserve after granting the payout allowance. Verified on chain: mint, delegate and allowance are read from the token account.
@@ -1662,23 +1505,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxReserveRequest] createCbxReserveRequest (required):
-  Future<Response> createCbxReserveWithHttpInfo(CreateCbxReserveRequest createCbxReserveRequest,) async {
-    // Verify required params are set.
-    if (createCbxReserveRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxReserveRequest');
-    }
-
+  Future<Response> createCbxReserveWithHttpInfo(CreateCbxReserveRequest createCbxReserveRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/reserve';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxReserveRequest;
+    Object? postBody = createCbxReserveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1689,8 +1526,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1699,19 +1536,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxReserveRequest] createCbxReserveRequest (required):
-  Future<CreateCbxReserveResponse> createCbxReserve(CreateCbxReserveRequest createCbxReserveRequest,) async {
-    final response = await createCbxReserveWithHttpInfo(createCbxReserveRequest,);
+  Future<CreateCbxReserveResponse?> createCbxReserve(CreateCbxReserveRequest createCbxReserveRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxReserveWithHttpInfo(createCbxReserveRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxReserveResponse',) as CreateCbxReserveResponse;
     
     }
-    return Future<CreateCbxReserveResponse>.value();
+    return null;
   }
 
   /// Move accrued revenue from the reserve to your revenue wallet.
@@ -1723,20 +1560,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxRevenueSweepRequest] createCbxRevenueSweepRequest:
-  Future<Response> createCbxRevenueSweepWithHttpInfo({ CreateCbxRevenueSweepRequest createCbxRevenueSweepRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createCbxRevenueSweepWithHttpInfo({ CreateCbxRevenueSweepRequest? createCbxRevenueSweepRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/revenue/sweep';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxRevenueSweepRequest;
+    Object? postBody = createCbxRevenueSweepRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1747,8 +1581,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1759,19 +1593,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxRevenueSweepRequest] createCbxRevenueSweepRequest:
-  Future<CreateCbxRevenueSweepResponse> createCbxRevenueSweep({ CreateCbxRevenueSweepRequest createCbxRevenueSweepRequest, }) async {
-    final response = await createCbxRevenueSweepWithHttpInfo( createCbxRevenueSweepRequest: createCbxRevenueSweepRequest, );
+  Future<CreateCbxRevenueSweepResponse?> createCbxRevenueSweep({ CreateCbxRevenueSweepRequest? createCbxRevenueSweepRequest, Future<void>? abortTrigger, }) async {
+    final response = await createCbxRevenueSweepWithHttpInfo(createCbxRevenueSweepRequest: createCbxRevenueSweepRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxRevenueSweepResponse',) as CreateCbxRevenueSweepResponse;
     
     }
-    return Future<CreateCbxRevenueSweepResponse>.value();
+    return null;
   }
 
   /// Redeem a user's CBX against an order.
@@ -1783,23 +1617,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxSpendRequest] createCbxSpendRequest (required):
-  Future<Response> createCbxSpendWithHttpInfo(CreateCbxSpendRequest createCbxSpendRequest,) async {
-    // Verify required params are set.
-    if (createCbxSpendRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxSpendRequest');
-    }
-
+  Future<Response> createCbxSpendWithHttpInfo(CreateCbxSpendRequest createCbxSpendRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/spends';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxSpendRequest;
+    Object? postBody = createCbxSpendRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1810,8 +1638,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1822,19 +1650,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxSpendRequest] createCbxSpendRequest (required):
-  Future<CreateCbxSpendResponse> createCbxSpend(CreateCbxSpendRequest createCbxSpendRequest,) async {
-    final response = await createCbxSpendWithHttpInfo(createCbxSpendRequest,);
+  Future<CreateCbxSpendResponse?> createCbxSpend(CreateCbxSpendRequest createCbxSpendRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxSpendWithHttpInfo(createCbxSpendRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxSpendResponse',) as CreateCbxSpendResponse;
     
     }
-    return Future<CreateCbxSpendResponse>.value();
+    return null;
   }
 
   /// Refund a spend — give the tokens back and claw the skim back.
@@ -1847,28 +1675,19 @@ class CBXApi {
   ///
   /// * [String] externalId (required):
   ///
-  /// * [ReasonRequest] reasonRequest (required):
-  Future<Response> createCbxSpendReverseWithHttpInfo(String externalId, ReasonRequest reasonRequest,) async {
-    // Verify required params are set.
-    if (externalId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: externalId');
-    }
-    if (reasonRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: reasonRequest');
-    }
-
+  /// * [ReasonRequest2] reasonRequest2 (required):
+  Future<Response> createCbxSpendReverseWithHttpInfo(String externalId, ReasonRequest2 reasonRequest2, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/spends/{externalId}/reverse'
       .replaceAll('{externalId}', externalId);
 
     // ignore: prefer_final_locals
-    Object postBody = reasonRequest;
+    Object? postBody = reasonRequest2;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1879,8 +1698,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1892,20 +1711,20 @@ class CBXApi {
   ///
   /// * [String] externalId (required):
   ///
-  /// * [ReasonRequest] reasonRequest (required):
-  Future<CreateCbxSpendReverseResponse> createCbxSpendReverse(String externalId, ReasonRequest reasonRequest,) async {
-    final response = await createCbxSpendReverseWithHttpInfo(externalId, reasonRequest,);
+  /// * [ReasonRequest2] reasonRequest2 (required):
+  Future<CreateCbxSpendReverseResponse?> createCbxSpendReverse(String externalId, ReasonRequest2 reasonRequest2, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxSpendReverseWithHttpInfo(externalId, reasonRequest2, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxSpendReverseResponse',) as CreateCbxSpendReverseResponse;
     
     }
-    return Future<CreateCbxSpendReverseResponse>.value();
+    return null;
   }
 
   /// Define a staking tier.
@@ -1917,23 +1736,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxStakeTierRequest] createCbxStakeTierRequest (required):
-  Future<Response> createCbxStakeTierWithHttpInfo(CreateCbxStakeTierRequest createCbxStakeTierRequest,) async {
-    // Verify required params are set.
-    if (createCbxStakeTierRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxStakeTierRequest');
-    }
-
+  Future<Response> createCbxStakeTierWithHttpInfo(CreateCbxStakeTierRequest createCbxStakeTierRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/stake-tiers';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxStakeTierRequest;
+    Object? postBody = createCbxStakeTierRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1944,8 +1757,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1956,19 +1769,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxStakeTierRequest] createCbxStakeTierRequest (required):
-  Future<CreateCbxStakeTierResponse> createCbxStakeTier(CreateCbxStakeTierRequest createCbxStakeTierRequest,) async {
-    final response = await createCbxStakeTierWithHttpInfo(createCbxStakeTierRequest,);
+  Future<CreateCbxStakeTierResponse?> createCbxStakeTier(CreateCbxStakeTierRequest createCbxStakeTierRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxStakeTierWithHttpInfo(createCbxStakeTierRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxStakeTierResponse',) as CreateCbxStakeTierResponse;
     
     }
-    return Future<CreateCbxStakeTierResponse>.value();
+    return null;
   }
 
   /// Map one of your user ids to a CBX subject.
@@ -1980,23 +1793,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxSubjectRequest] createCbxSubjectRequest (required):
-  Future<Response> createCbxSubjectWithHttpInfo(CreateCbxSubjectRequest createCbxSubjectRequest,) async {
-    // Verify required params are set.
-    if (createCbxSubjectRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxSubjectRequest');
-    }
-
+  Future<Response> createCbxSubjectWithHttpInfo(CreateCbxSubjectRequest createCbxSubjectRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/subjects';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxSubjectRequest;
+    Object? postBody = createCbxSubjectRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2007,8 +1814,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2019,19 +1826,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxSubjectRequest] createCbxSubjectRequest (required):
-  Future<CreateCbxSubjectResponse> createCbxSubject(CreateCbxSubjectRequest createCbxSubjectRequest,) async {
-    final response = await createCbxSubjectWithHttpInfo(createCbxSubjectRequest,);
+  Future<CreateCbxSubjectResponse?> createCbxSubject(CreateCbxSubjectRequest createCbxSubjectRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxSubjectWithHttpInfo(createCbxSubjectRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxSubjectResponse',) as CreateCbxSubjectResponse;
     
     }
-    return Future<CreateCbxSubjectResponse>.value();
+    return null;
   }
 
   /// Issue grant credit — in-platform, non-withdrawable.
@@ -2045,27 +1852,18 @@ class CBXApi {
   /// * [String] subjectId (required):
   ///
   /// * [CreateCbxSubjectGrantRequest] createCbxSubjectGrantRequest (required):
-  Future<Response> createCbxSubjectGrantWithHttpInfo(String subjectId, CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-    if (createCbxSubjectGrantRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxSubjectGrantRequest');
-    }
-
+  Future<Response> createCbxSubjectGrantWithHttpInfo(String subjectId, CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/subjects/{subjectId}/grants'
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxSubjectGrantRequest;
+    Object? postBody = createCbxSubjectGrantRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2076,8 +1874,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2090,19 +1888,19 @@ class CBXApi {
   /// * [String] subjectId (required):
   ///
   /// * [CreateCbxSubjectGrantRequest] createCbxSubjectGrantRequest (required):
-  Future<CreateCbxSubjectGrantResponse> createCbxSubjectGrant(String subjectId, CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest,) async {
-    final response = await createCbxSubjectGrantWithHttpInfo(subjectId, createCbxSubjectGrantRequest,);
+  Future<CreateCbxSubjectGrantResponse?> createCbxSubjectGrant(String subjectId, CreateCbxSubjectGrantRequest createCbxSubjectGrantRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxSubjectGrantWithHttpInfo(subjectId, createCbxSubjectGrantRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxSubjectGrantResponse',) as CreateCbxSubjectGrantResponse;
     
     }
-    return Future<CreateCbxSubjectGrantResponse>.value();
+    return null;
   }
 
   /// Which balances would pay for a spend, and in what order.
@@ -2116,27 +1914,18 @@ class CBXApi {
   /// * [String] subjectId (required):
   ///
   /// * [CreateCbxSubjectSpendPlanRequest] createCbxSubjectSpendPlanRequest (required):
-  Future<Response> createCbxSubjectSpendPlanWithHttpInfo(String subjectId, CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-    if (createCbxSubjectSpendPlanRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxSubjectSpendPlanRequest');
-    }
-
+  Future<Response> createCbxSubjectSpendPlanWithHttpInfo(String subjectId, CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/subjects/{subjectId}/spend-plan'
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxSubjectSpendPlanRequest;
+    Object? postBody = createCbxSubjectSpendPlanRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2147,8 +1936,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2161,19 +1950,19 @@ class CBXApi {
   /// * [String] subjectId (required):
   ///
   /// * [CreateCbxSubjectSpendPlanRequest] createCbxSubjectSpendPlanRequest (required):
-  Future<CreateCbxSubjectSpendPlanResponse> createCbxSubjectSpendPlan(String subjectId, CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest,) async {
-    final response = await createCbxSubjectSpendPlanWithHttpInfo(subjectId, createCbxSubjectSpendPlanRequest,);
+  Future<CreateCbxSubjectSpendPlanResponse?> createCbxSubjectSpendPlan(String subjectId, CreateCbxSubjectSpendPlanRequest createCbxSubjectSpendPlanRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxSubjectSpendPlanWithHttpInfo(subjectId, createCbxSubjectSpendPlanRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxSubjectSpendPlanResponse',) as CreateCbxSubjectSpendPlanResponse;
     
     }
-    return Future<CreateCbxSubjectSpendPlanResponse>.value();
+    return null;
   }
 
   /// Lock a subject's tokens for a tier.
@@ -2187,27 +1976,18 @@ class CBXApi {
   /// * [String] subjectId (required):
   ///
   /// * [CreateCbxSubjectStakeRequest] createCbxSubjectStakeRequest (required):
-  Future<Response> createCbxSubjectStakeWithHttpInfo(String subjectId, CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-    if (createCbxSubjectStakeRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxSubjectStakeRequest');
-    }
-
+  Future<Response> createCbxSubjectStakeWithHttpInfo(String subjectId, CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/subjects/{subjectId}/stake'
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxSubjectStakeRequest;
+    Object? postBody = createCbxSubjectStakeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2218,8 +1998,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2232,19 +2012,19 @@ class CBXApi {
   /// * [String] subjectId (required):
   ///
   /// * [CreateCbxSubjectStakeRequest] createCbxSubjectStakeRequest (required):
-  Future<CreateCbxSubjectStakeResponse> createCbxSubjectStake(String subjectId, CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest,) async {
-    final response = await createCbxSubjectStakeWithHttpInfo(subjectId, createCbxSubjectStakeRequest,);
+  Future<CreateCbxSubjectStakeResponse?> createCbxSubjectStake(String subjectId, CreateCbxSubjectStakeRequest createCbxSubjectStakeRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxSubjectStakeWithHttpInfo(subjectId, createCbxSubjectStakeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxSubjectStakeResponse',) as CreateCbxSubjectStakeResponse;
     
     }
-    return Future<CreateCbxSubjectStakeResponse>.value();
+    return null;
   }
 
   /// Start the cooldown. Tokens unlock when it elapses.
@@ -2256,24 +2036,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> createCbxSubjectStakeUnstakeWithHttpInfo(String subjectId,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> createCbxSubjectStakeUnstakeWithHttpInfo(String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/subjects/{subjectId}/stake/unstake'
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2284,8 +2058,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2296,19 +2070,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<CreateCbxSubjectStakeUnstakeResponse> createCbxSubjectStakeUnstake(String subjectId,) async {
-    final response = await createCbxSubjectStakeUnstakeWithHttpInfo(subjectId,);
+  Future<CreateCbxSubjectStakeUnstakeResponse?> createCbxSubjectStakeUnstake(String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxSubjectStakeUnstakeWithHttpInfo(subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxSubjectStakeUnstakeResponse',) as CreateCbxSubjectStakeUnstakeResponse;
     
     }
-    return Future<CreateCbxSubjectStakeUnstakeResponse>.value();
+    return null;
   }
 
   /// Start wallet verification. Returns a message for the user to sign.
@@ -2320,23 +2094,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxWalletChallengeRequest] createCbxWalletChallengeRequest (required):
-  Future<Response> createCbxWalletChallengeWithHttpInfo(CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest,) async {
-    // Verify required params are set.
-    if (createCbxWalletChallengeRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxWalletChallengeRequest');
-    }
-
+  Future<Response> createCbxWalletChallengeWithHttpInfo(CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/wallets/challenge';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxWalletChallengeRequest;
+    Object? postBody = createCbxWalletChallengeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2347,8 +2115,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2359,19 +2127,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxWalletChallengeRequest] createCbxWalletChallengeRequest (required):
-  Future<CreateCbxWalletChallengeResponse> createCbxWalletChallenge(CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest,) async {
-    final response = await createCbxWalletChallengeWithHttpInfo(createCbxWalletChallengeRequest,);
+  Future<CreateCbxWalletChallengeResponse?> createCbxWalletChallenge(CreateCbxWalletChallengeRequest createCbxWalletChallengeRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxWalletChallengeWithHttpInfo(createCbxWalletChallengeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxWalletChallengeResponse',) as CreateCbxWalletChallengeResponse;
     
     }
-    return Future<CreateCbxWalletChallengeResponse>.value();
+    return null;
   }
 
   /// Present the signature. Returns a ship / do-not-ship decision.
@@ -2383,23 +2151,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxWalletPaymentConfirmRequest] createCbxWalletPaymentConfirmRequest (required):
-  Future<Response> createCbxWalletPaymentConfirmWithHttpInfo(CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest,) async {
-    // Verify required params are set.
-    if (createCbxWalletPaymentConfirmRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxWalletPaymentConfirmRequest');
-    }
-
+  Future<Response> createCbxWalletPaymentConfirmWithHttpInfo(CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/wallet-payments/confirm';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxWalletPaymentConfirmRequest;
+    Object? postBody = createCbxWalletPaymentConfirmRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2410,8 +2172,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2422,19 +2184,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxWalletPaymentConfirmRequest] createCbxWalletPaymentConfirmRequest (required):
-  Future<CreateCbxWalletPaymentConfirmResponse> createCbxWalletPaymentConfirm(CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest,) async {
-    final response = await createCbxWalletPaymentConfirmWithHttpInfo(createCbxWalletPaymentConfirmRequest,);
+  Future<CreateCbxWalletPaymentConfirmResponse?> createCbxWalletPaymentConfirm(CreateCbxWalletPaymentConfirmRequest createCbxWalletPaymentConfirmRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxWalletPaymentConfirmWithHttpInfo(createCbxWalletPaymentConfirmRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxWalletPaymentConfirmResponse',) as CreateCbxWalletPaymentConfirmResponse;
     
     }
-    return Future<CreateCbxWalletPaymentConfirmResponse>.value();
+    return null;
   }
 
   /// Build a transfer for the buyer to sign themselves.
@@ -2446,23 +2208,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxWalletPaymentQuoteRequest] createCbxWalletPaymentQuoteRequest (required):
-  Future<Response> createCbxWalletPaymentQuoteWithHttpInfo(CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest,) async {
-    // Verify required params are set.
-    if (createCbxWalletPaymentQuoteRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxWalletPaymentQuoteRequest');
-    }
-
+  Future<Response> createCbxWalletPaymentQuoteWithHttpInfo(CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/wallet-payments/quote';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxWalletPaymentQuoteRequest;
+    Object? postBody = createCbxWalletPaymentQuoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2473,8 +2229,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2485,19 +2241,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxWalletPaymentQuoteRequest] createCbxWalletPaymentQuoteRequest (required):
-  Future<CreateCbxWalletPaymentQuoteResponse> createCbxWalletPaymentQuote(CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest,) async {
-    final response = await createCbxWalletPaymentQuoteWithHttpInfo(createCbxWalletPaymentQuoteRequest,);
+  Future<CreateCbxWalletPaymentQuoteResponse?> createCbxWalletPaymentQuote(CreateCbxWalletPaymentQuoteRequest createCbxWalletPaymentQuoteRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxWalletPaymentQuoteWithHttpInfo(createCbxWalletPaymentQuoteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxWalletPaymentQuoteResponse',) as CreateCbxWalletPaymentQuoteResponse;
     
     }
-    return Future<CreateCbxWalletPaymentQuoteResponse>.value();
+    return null;
   }
 
   /// A human decides on a held payment.
@@ -2511,27 +2267,18 @@ class CBXApi {
   /// * [String] paymentId (required):
   ///
   /// * [CreateCbxWalletPaymentResolveRequest] createCbxWalletPaymentResolveRequest (required):
-  Future<Response> createCbxWalletPaymentResolveWithHttpInfo(String paymentId, CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest,) async {
-    // Verify required params are set.
-    if (paymentId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: paymentId');
-    }
-    if (createCbxWalletPaymentResolveRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxWalletPaymentResolveRequest');
-    }
-
+  Future<Response> createCbxWalletPaymentResolveWithHttpInfo(String paymentId, CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/wallet-payments/{paymentId}/resolve'
       .replaceAll('{paymentId}', paymentId);
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxWalletPaymentResolveRequest;
+    Object? postBody = createCbxWalletPaymentResolveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2542,8 +2289,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2556,19 +2303,19 @@ class CBXApi {
   /// * [String] paymentId (required):
   ///
   /// * [CreateCbxWalletPaymentResolveRequest] createCbxWalletPaymentResolveRequest (required):
-  Future<CreateCbxWalletPaymentResolveResponse> createCbxWalletPaymentResolve(String paymentId, CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest,) async {
-    final response = await createCbxWalletPaymentResolveWithHttpInfo(paymentId, createCbxWalletPaymentResolveRequest,);
+  Future<CreateCbxWalletPaymentResolveResponse?> createCbxWalletPaymentResolve(String paymentId, CreateCbxWalletPaymentResolveRequest createCbxWalletPaymentResolveRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxWalletPaymentResolveWithHttpInfo(paymentId, createCbxWalletPaymentResolveRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxWalletPaymentResolveResponse',) as CreateCbxWalletPaymentResolveResponse;
     
     }
-    return Future<CreateCbxWalletPaymentResolveResponse>.value();
+    return null;
   }
 
   /// Complete wallet verification with the user's signature.
@@ -2580,23 +2327,17 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxWalletVerifyRequest] createCbxWalletVerifyRequest (required):
-  Future<Response> createCbxWalletVerifyWithHttpInfo(CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest,) async {
-    // Verify required params are set.
-    if (createCbxWalletVerifyRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCbxWalletVerifyRequest');
-    }
-
+  Future<Response> createCbxWalletVerifyWithHttpInfo(CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/wallets/verify';
 
     // ignore: prefer_final_locals
-    Object postBody = createCbxWalletVerifyRequest;
+    Object? postBody = createCbxWalletVerifyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2607,8 +2348,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2619,19 +2360,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [CreateCbxWalletVerifyRequest] createCbxWalletVerifyRequest (required):
-  Future<CreateCbxWalletVerifyResponse> createCbxWalletVerify(CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest,) async {
-    final response = await createCbxWalletVerifyWithHttpInfo(createCbxWalletVerifyRequest,);
+  Future<CreateCbxWalletVerifyResponse?> createCbxWalletVerify(CreateCbxWalletVerifyRequest createCbxWalletVerifyRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCbxWalletVerifyWithHttpInfo(createCbxWalletVerifyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCbxWalletVerifyResponse',) as CreateCbxWalletVerifyResponse;
     
     }
-    return Future<CreateCbxWalletVerifyResponse>.value();
+    return null;
   }
 
   /// Unspent advertising credit, in cents.
@@ -2639,18 +2380,17 @@ class CBXApi {
   /// Advertising is payable in CBX and nothing else. Your budget is denominated in dollars, priced at the spot when your payment finalized — deliberately NOT held as a token quantity, since a price move would otherwise silently change the budget you prepaid, making you a market participant because you bought ads. Credit is 1:1 with market value: with CBX the only way to pay there is nothing to discount against. Spendable on advertising only, and not refundable.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getCbxAdCreditWithHttpInfo() async {
+  Future<Response> getCbxAdCreditWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/ad-credit';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2661,27 +2401,27 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Unspent advertising credit, in cents.
   ///
   /// Advertising is payable in CBX and nothing else. Your budget is denominated in dollars, priced at the spot when your payment finalized — deliberately NOT held as a token quantity, since a price move would otherwise silently change the budget you prepaid, making you a market participant because you bought ads. Credit is 1:1 with market value: with CBX the only way to pay there is nothing to discount against. Spendable on advertising only, and not refundable.
-  Future<GetCbxAdCreditResponse> getCbxAdCredit() async {
-    final response = await getCbxAdCreditWithHttpInfo();
+  Future<GetCbxAdCreditResponse?> getCbxAdCredit({ Future<void>? abortTrigger, }) async {
+    final response = await getCbxAdCreditWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCbxAdCreditResponse',) as GetCbxAdCreditResponse;
     
     }
-    return Future<GetCbxAdCreditResponse>.value();
+    return null;
   }
 
   /// A claim's current state.
@@ -2691,24 +2431,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] claimId (required):
-  Future<Response> getCbxClaimWithHttpInfo(String claimId,) async {
-    // Verify required params are set.
-    if (claimId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: claimId');
-    }
-
+  Future<Response> getCbxClaimWithHttpInfo(String claimId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/claims/{claimId}'
       .replaceAll('{claimId}', claimId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2719,8 +2453,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2729,19 +2463,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] claimId (required):
-  Future<GetCbxClaimResponse> getCbxClaim(String claimId,) async {
-    final response = await getCbxClaimWithHttpInfo(claimId,);
+  Future<GetCbxClaimResponse?> getCbxClaim(String claimId, { Future<void>? abortTrigger, }) async {
+    final response = await getCbxClaimWithHttpInfo(claimId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCbxClaimResponse',) as GetCbxClaimResponse;
     
     }
-    return Future<GetCbxClaimResponse>.value();
+    return null;
   }
 
   /// A seller's wholesale credit line.
@@ -2749,18 +2483,17 @@ class CBXApi {
   /// Trade credit, not token-collateralized lending. The line is secured by receivables we already hold — the payout stream sits under a hold with an exposure ceiling — and secondarily by goods bought from our own wholesale channel. CBX is the alignment mechanism, not the collateral: a stake raises the limit and lowers the rate, bounded to a share of the earned limit so a price collapse can never remove the majority of a facility. The limit may FALL. A drawn balance is never accelerated or margin-called — there is no liquidation engine, no keeper and no oracle trigger anywhere in it.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getCbxCreditWithHttpInfo() async {
+  Future<Response> getCbxCreditWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/credit';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2771,27 +2504,27 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// A seller's wholesale credit line.
   ///
   /// Trade credit, not token-collateralized lending. The line is secured by receivables we already hold — the payout stream sits under a hold with an exposure ceiling — and secondarily by goods bought from our own wholesale channel. CBX is the alignment mechanism, not the collateral: a stake raises the limit and lowers the rate, bounded to a share of the earned limit so a price collapse can never remove the majority of a facility. The limit may FALL. A drawn balance is never accelerated or margin-called — there is no liquidation engine, no keeper and no oracle trigger anywhere in it.
-  Future<GetCbxCreditResponse> getCbxCredit() async {
-    final response = await getCbxCreditWithHttpInfo();
+  Future<GetCbxCreditResponse?> getCbxCredit({ Future<void>? abortTrigger, }) async {
+    final response = await getCbxCreditWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCbxCreditResponse',) as GetCbxCreditResponse;
     
     }
-    return Future<GetCbxCreditResponse>.value();
+    return null;
   }
 
   /// Identity check — which merchant this key belongs to, and its terms.
@@ -2799,18 +2532,17 @@ class CBXApi {
   /// Returns the economics your merchant is configured with, so an integration can display accurate terms rather than hard-coding ours. Note `claimsEnabled`: off means balances are store credit that cannot leave, which is the default and the smaller regulatory posture.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getCbxMeWithHttpInfo() async {
+  Future<Response> getCbxMeWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/me';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2821,27 +2553,27 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Identity check — which merchant this key belongs to, and its terms.
   ///
   /// Returns the economics your merchant is configured with, so an integration can display accurate terms rather than hard-coding ours. Note `claimsEnabled`: off means balances are store credit that cannot leave, which is the default and the smaller regulatory posture.
-  Future<GetCbxMeResponse> getCbxMe() async {
-    final response = await getCbxMeWithHttpInfo();
+  Future<GetCbxMeResponse?> getCbxMe({ Future<void>? abortTrigger, }) async {
+    final response = await getCbxMeWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCbxMeResponse',) as GetCbxMeResponse;
     
     }
-    return Future<GetCbxMeResponse>.value();
+    return null;
   }
 
   /// Your events-pool balance.
@@ -2849,18 +2581,17 @@ class CBXApi {
   /// Funded by the skim on in-marketplace CBX spending, the community share of withdrawal fees, and lapsed balances. Sponsor budgets are tracked separately and are not included here.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getCbxPoolWithHttpInfo() async {
+  Future<Response> getCbxPoolWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/pool';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2871,27 +2602,27 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your events-pool balance.
   ///
   /// Funded by the skim on in-marketplace CBX spending, the community share of withdrawal fees, and lapsed balances. Sponsor budgets are tracked separately and are not included here.
-  Future<GetCbxPoolResponse> getCbxPool() async {
-    final response = await getCbxPoolWithHttpInfo();
+  Future<GetCbxPoolResponse?> getCbxPool({ Future<void>? abortTrigger, }) async {
+    final response = await getCbxPoolWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCbxPoolResponse',) as GetCbxPoolResponse;
     
     }
-    return Future<GetCbxPoolResponse>.value();
+    return null;
   }
 
   /// Operator revenue accrued and not yet withdrawn.
@@ -2899,18 +2630,17 @@ class CBXApi {
   /// Your share of the spend skim plus your half of withdrawal fees, denominated in CBX. It sits inside the reserve until swept, which is why it is tracked here rather than inferred: without a number saying how much of the reserve is yours, there is no safe amount to take out.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getCbxRevenueWithHttpInfo() async {
+  Future<Response> getCbxRevenueWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/revenue';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2921,27 +2651,27 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Operator revenue accrued and not yet withdrawn.
   ///
   /// Your share of the spend skim plus your half of withdrawal fees, denominated in CBX. It sits inside the reserve until swept, which is why it is tracked here rather than inferred: without a number saying how much of the reserve is yours, there is no safe amount to take out.
-  Future<GetCbxRevenueResponse> getCbxRevenue() async {
-    final response = await getCbxRevenueWithHttpInfo();
+  Future<GetCbxRevenueResponse?> getCbxRevenue({ Future<void>? abortTrigger, }) async {
+    final response = await getCbxRevenueWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCbxRevenueResponse',) as GetCbxRevenueResponse;
     
     }
-    return Future<GetCbxRevenueResponse>.value();
+    return null;
   }
 
   /// What a subject holds: pending cents and available CBX.
@@ -2953,24 +2683,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> getCbxSubjectBalanceWithHttpInfo(String subjectId,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> getCbxSubjectBalanceWithHttpInfo(String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/subjects/{subjectId}/balance'
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2981,8 +2705,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2993,19 +2717,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<GetCbxSubjectBalanceResponse> getCbxSubjectBalance(String subjectId,) async {
-    final response = await getCbxSubjectBalanceWithHttpInfo(subjectId,);
+  Future<GetCbxSubjectBalanceResponse?> getCbxSubjectBalance(String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await getCbxSubjectBalanceWithHttpInfo(subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCbxSubjectBalanceResponse',) as GetCbxSubjectBalanceResponse;
     
     }
-    return Future<GetCbxSubjectBalanceResponse>.value();
+    return null;
   }
 
   /// All three balances a subject holds.
@@ -3017,24 +2741,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> getCbxSubjectBalanceBySubjectIdWithHttpInfo(String subjectId,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> getCbxSubjectBalanceBySubjectIdWithHttpInfo(String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/subjects/{subjectId}/balances'
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3045,8 +2763,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3057,19 +2775,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<GetCbxSubjectBalanceBySubjectIdResponse> getCbxSubjectBalanceBySubjectId(String subjectId,) async {
-    final response = await getCbxSubjectBalanceBySubjectIdWithHttpInfo(subjectId,);
+  Future<GetCbxSubjectBalanceBySubjectIdResponse?> getCbxSubjectBalanceBySubjectId(String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await getCbxSubjectBalanceBySubjectIdWithHttpInfo(subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCbxSubjectBalanceBySubjectIdResponse',) as GetCbxSubjectBalanceBySubjectIdResponse;
     
     }
-    return Future<GetCbxSubjectBalanceBySubjectIdResponse>.value();
+    return null;
   }
 
   /// Total CBX a subject has spent in your marketplace.
@@ -3079,24 +2797,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> getCbxSubjectSpentWithHttpInfo(String subjectId,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> getCbxSubjectSpentWithHttpInfo(String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/subjects/{subjectId}/spent'
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3107,8 +2819,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3117,19 +2829,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<GetCbxSubjectSpentResponse> getCbxSubjectSpent(String subjectId,) async {
-    final response = await getCbxSubjectSpentWithHttpInfo(subjectId,);
+  Future<GetCbxSubjectSpentResponse?> getCbxSubjectSpent(String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await getCbxSubjectSpentWithHttpInfo(subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCbxSubjectSpentResponse',) as GetCbxSubjectSpentResponse;
     
     }
-    return Future<GetCbxSubjectSpentResponse>.value();
+    return null;
   }
 
   /// A subject's staking state and spendable balance.
@@ -3141,24 +2853,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> getCbxSubjectStakeWithHttpInfo(String subjectId,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> getCbxSubjectStakeWithHttpInfo(String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/subjects/{subjectId}/stake'
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3169,8 +2875,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3181,19 +2887,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<GetCbxSubjectStakeResponse> getCbxSubjectStake(String subjectId,) async {
-    final response = await getCbxSubjectStakeWithHttpInfo(subjectId,);
+  Future<GetCbxSubjectStakeResponse?> getCbxSubjectStake(String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await getCbxSubjectStakeWithHttpInfo(subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCbxSubjectStakeResponse',) as GetCbxSubjectStakeResponse;
     
     }
-    return Future<GetCbxSubjectStakeResponse>.value();
+    return null;
   }
 
   /// The verified payout address for a subject, if any.
@@ -3203,24 +2909,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> getCbxSubjectWalletWithHttpInfo(String subjectId,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> getCbxSubjectWalletWithHttpInfo(String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/subjects/{subjectId}/wallet'
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3231,8 +2931,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3241,19 +2941,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<GetCbxSubjectWalletResponse> getCbxSubjectWallet(String subjectId,) async {
-    final response = await getCbxSubjectWalletWithHttpInfo(subjectId,);
+  Future<GetCbxSubjectWalletResponse?> getCbxSubjectWallet(String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await getCbxSubjectWalletWithHttpInfo(subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCbxSubjectWalletResponse',) as GetCbxSubjectWalletResponse;
     
     }
-    return Future<GetCbxSubjectWalletResponse>.value();
+    return null;
   }
 
   /// Your most recent reserve reconciliation.
@@ -3261,18 +2961,17 @@ class CBXApi {
   /// Coverage is your reserve measured against what you owe your users, including claims already in flight. Below 100% your conversions stop — we will not credit balances that nothing backs. Claims and spends keep working, because those move value out and improve coverage.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getCbxTreasuryWithHttpInfo() async {
+  Future<Response> getCbxTreasuryWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/treasury';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3283,27 +2982,27 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your most recent reserve reconciliation.
   ///
   /// Coverage is your reserve measured against what you owe your users, including claims already in flight. Below 100% your conversions stop — we will not credit balances that nothing backs. Claims and spends keep working, because those move value out and improve coverage.
-  Future<GetCbxTreasuryResponse> getCbxTreasury() async {
-    final response = await getCbxTreasuryWithHttpInfo();
+  Future<GetCbxTreasuryResponse?> getCbxTreasury({ Future<void>? abortTrigger, }) async {
+    final response = await getCbxTreasuryWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCbxTreasuryResponse',) as GetCbxTreasuryResponse;
     
     }
-    return Future<GetCbxTreasuryResponse>.value();
+    return null;
   }
 
   /// Ad-credit movements, newest first.
@@ -3311,18 +3010,17 @@ class CBXApi {
   /// Append-only. `purchase_cbx` and `grant` add; `ad_spend` and `expire` subtract. There is no refund kind and there will not be one: advertising credit exists to buy advertising, and any exit at face value turns it into a currency exchange.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCbxAdCreditLedgerWithHttpInfo() async {
+  Future<Response> listCbxAdCreditLedgerWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/ad-credit/ledger';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3333,27 +3031,27 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Ad-credit movements, newest first.
   ///
   /// Append-only. `purchase_cbx` and `grant` add; `ad_spend` and `expire` subtract. There is no refund kind and there will not be one: advertising credit exists to buy advertising, and any exit at face value turns it into a currency exchange.
-  Future<ListCbxAdCreditLedgerResponse> listCbxAdCreditLedger() async {
-    final response = await listCbxAdCreditLedgerWithHttpInfo();
+  Future<ListCbxAdCreditLedgerResponse?> listCbxAdCreditLedger({ Future<void>? abortTrigger, }) async {
+    final response = await listCbxAdCreditLedgerWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCbxAdCreditLedgerResponse',) as ListCbxAdCreditLedgerResponse;
     
     }
-    return Future<ListCbxAdCreditLedgerResponse>.value();
+    return null;
   }
 
   /// Your funded cashback boosts, newest first.
@@ -3361,18 +3059,17 @@ class CBXApi {
   /// `spentCents` against `budgetCents` is the live burn. The budget is a hard ceiling enforced inside the accrual transaction, so a boost cannot overspend — when it runs out, matching orders quietly fall back to your base rate rather than failing or accruing zero.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCbxBoostsWithHttpInfo() async {
+  Future<Response> listCbxBoostsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/boosts';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3383,27 +3080,27 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your funded cashback boosts, newest first.
   ///
   /// `spentCents` against `budgetCents` is the live burn. The budget is a hard ceiling enforced inside the accrual transaction, so a boost cannot overspend — when it runs out, matching orders quietly fall back to your base rate rather than failing or accruing zero.
-  Future<ListCbxBoostsResponse> listCbxBoosts() async {
-    final response = await listCbxBoostsWithHttpInfo();
+  Future<ListCbxBoostsResponse?> listCbxBoosts({ Future<void>? abortTrigger, }) async {
+    final response = await listCbxBoostsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCbxBoostsResponse',) as ListCbxBoostsResponse;
     
     }
-    return Future<ListCbxBoostsResponse>.value();
+    return null;
   }
 
   /// What a campaign actually paid, with the weight behind each amount.
@@ -3415,24 +3112,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] campaignId (required):
-  Future<Response> listCbxCampaignPayoutsWithHttpInfo(String campaignId,) async {
-    // Verify required params are set.
-    if (campaignId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: campaignId');
-    }
-
+  Future<Response> listCbxCampaignPayoutsWithHttpInfo(String campaignId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/campaigns/{campaignId}/payouts'
       .replaceAll('{campaignId}', campaignId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3443,8 +3134,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3455,36 +3146,35 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] campaignId (required):
-  Future<ListCbxCampaignPayoutsResponse> listCbxCampaignPayouts(String campaignId,) async {
-    final response = await listCbxCampaignPayoutsWithHttpInfo(campaignId,);
+  Future<ListCbxCampaignPayoutsResponse?> listCbxCampaignPayouts(String campaignId, { Future<void>? abortTrigger, }) async {
+    final response = await listCbxCampaignPayoutsWithHttpInfo(campaignId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCbxCampaignPayoutsResponse',) as ListCbxCampaignPayoutsResponse;
     
     }
-    return Future<ListCbxCampaignPayoutsResponse>.value();
+    return null;
   }
 
   /// Your campaigns, newest first.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCbxCampaignsWithHttpInfo() async {
+  Future<Response> listCbxCampaignsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/campaigns';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3495,25 +3185,25 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your campaigns, newest first.
-  Future<ListCbxCampaignsResponse> listCbxCampaigns() async {
-    final response = await listCbxCampaignsWithHttpInfo();
+  Future<ListCbxCampaignsResponse?> listCbxCampaigns({ Future<void>? abortTrigger, }) async {
+    final response = await listCbxCampaignsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCbxCampaignsResponse',) as ListCbxCampaignsResponse;
     
     }
-    return Future<ListCbxCampaignsResponse>.value();
+    return null;
   }
 
   /// How close each rule is to firing — the public counter.
@@ -3521,18 +3211,17 @@ class CBXApi {
   /// Safe to show users. A climbing counter toward a known number is the reason to prefer cadence-plus-threshold over a pure threshold: people can see the pool rising and know roughly when the next event is possible. A trigger nobody can anticipate generates suspicion rather than anticipation.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCbxDisbursementProgressWithHttpInfo() async {
+  Future<Response> listCbxDisbursementProgressWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/disbursement-progress';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3543,44 +3232,43 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// How close each rule is to firing — the public counter.
   ///
   /// Safe to show users. A climbing counter toward a known number is the reason to prefer cadence-plus-threshold over a pure threshold: people can see the pool rising and know roughly when the next event is possible. A trigger nobody can anticipate generates suspicion rather than anticipation.
-  Future<ListCbxDisbursementProgressResponse> listCbxDisbursementProgress() async {
-    final response = await listCbxDisbursementProgressWithHttpInfo();
+  Future<ListCbxDisbursementProgressResponse?> listCbxDisbursementProgress({ Future<void>? abortTrigger, }) async {
+    final response = await listCbxDisbursementProgressWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCbxDisbursementProgressResponse',) as ListCbxDisbursementProgressResponse;
     
     }
-    return Future<ListCbxDisbursementProgressResponse>.value();
+    return null;
   }
 
   /// Threshold rules that fire community distributions.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCbxDisbursementRulesWithHttpInfo() async {
+  Future<Response> listCbxDisbursementRulesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/disbursement-rules';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3591,25 +3279,25 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Threshold rules that fire community distributions.
-  Future<ListCbxDisbursementRulesResponse> listCbxDisbursementRules() async {
-    final response = await listCbxDisbursementRulesWithHttpInfo();
+  Future<ListCbxDisbursementRulesResponse?> listCbxDisbursementRules({ Future<void>? abortTrigger, }) async {
+    final response = await listCbxDisbursementRulesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCbxDisbursementRulesResponse',) as ListCbxDisbursementRulesResponse;
     
     }
-    return Future<ListCbxDisbursementRulesResponse>.value();
+    return null;
   }
 
   /// Earn terms on offer — longer maturation, higher rate.
@@ -3617,18 +3305,17 @@ class CBXApi {
   /// A term structure on a rebate, not a yield: the user chooses WHEN to be paid for a purchase they already made, and a longer wait earns more. Nothing accrues to a balance for being held. Show these at checkout so the choice is the user's — the rate is snapshot onto the accrual, so a tier edited later never reprices a promise already made.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCbxEarnTiersWithHttpInfo() async {
+  Future<Response> listCbxEarnTiersWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/earn-tiers';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3639,27 +3326,27 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Earn terms on offer — longer maturation, higher rate.
   ///
   /// A term structure on a rebate, not a yield: the user chooses WHEN to be paid for a purchase they already made, and a longer wait earns more. Nothing accrues to a balance for being held. Show these at checkout so the choice is the user's — the rate is snapshot onto the accrual, so a tier edited later never reprices a promise already made.
-  Future<ListCbxEarnTiersResponse> listCbxEarnTiers() async {
-    final response = await listCbxEarnTiersWithHttpInfo();
+  Future<ListCbxEarnTiersResponse?> listCbxEarnTiers({ Future<void>? abortTrigger, }) async {
+    final response = await listCbxEarnTiersWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCbxEarnTiersResponse',) as ListCbxEarnTiersResponse;
     
     }
-    return Future<ListCbxEarnTiersResponse>.value();
+    return null;
   }
 
   /// Services payable in CBX, and the discount each carries.
@@ -3667,18 +3354,17 @@ class CBXApi {
   /// Paying in CBX costs less than paying in dollars, which is what makes anybody choose it. These are real services with real cost behind them rather than a sink invented to soak up supply — and sinks matter: supply is fixed, so tokens that only ever accumulate starve the market the protocol has to buy from.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCbxRedemptionServicesWithHttpInfo() async {
+  Future<Response> listCbxRedemptionServicesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/redemptions/services';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3689,27 +3375,27 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Services payable in CBX, and the discount each carries.
   ///
   /// Paying in CBX costs less than paying in dollars, which is what makes anybody choose it. These are real services with real cost behind them rather than a sink invented to soak up supply — and sinks matter: supply is fixed, so tokens that only ever accumulate starve the market the protocol has to buy from.
-  Future<ListCbxRedemptionServicesResponse> listCbxRedemptionServices() async {
-    final response = await listCbxRedemptionServicesWithHttpInfo();
+  Future<ListCbxRedemptionServicesResponse?> listCbxRedemptionServices({ Future<void>? abortTrigger, }) async {
+    final response = await listCbxRedemptionServicesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCbxRedemptionServicesResponse',) as ListCbxRedemptionServicesResponse;
     
     }
-    return Future<ListCbxRedemptionServicesResponse>.value();
+    return null;
   }
 
   /// Staking tiers — what locking tokens buys.
@@ -3717,18 +3403,17 @@ class CBXApi {
   /// Staking pays NOTHING. It confers a lower withdrawal fee and a higher earn rate on future purchases: a discount for commitment, not a return on a holding. Staked tokens never leave the user — they stay in their balance and stay backed by the reserve — they simply become unspendable until unstaked.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCbxStakeTiersWithHttpInfo() async {
+  Future<Response> listCbxStakeTiersWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/stake-tiers';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3739,27 +3424,27 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Staking tiers — what locking tokens buys.
   ///
   /// Staking pays NOTHING. It confers a lower withdrawal fee and a higher earn rate on future purchases: a discount for commitment, not a return on a holding. Staked tokens never leave the user — they stay in their balance and stay backed by the reserve — they simply become unspendable until unstaked.
-  Future<ListCbxStakeTiersResponse> listCbxStakeTiers() async {
-    final response = await listCbxStakeTiersWithHttpInfo();
+  Future<ListCbxStakeTiersResponse?> listCbxStakeTiers({ Future<void>? abortTrigger, }) async {
+    final response = await listCbxStakeTiersWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCbxStakeTiersResponse',) as ListCbxStakeTiersResponse;
     
     }
-    return Future<ListCbxStakeTiersResponse>.value();
+    return null;
   }
 
   /// Live grants, soonest-expiring first.
@@ -3771,24 +3456,18 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> listCbxSubjectGrantsWithHttpInfo(String subjectId,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> listCbxSubjectGrantsWithHttpInfo(String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/subjects/{subjectId}/grants'
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3799,8 +3478,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3811,19 +3490,19 @@ class CBXApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<ListCbxSubjectGrantsResponse> listCbxSubjectGrants(String subjectId,) async {
-    final response = await listCbxSubjectGrantsWithHttpInfo(subjectId,);
+  Future<ListCbxSubjectGrantsResponse?> listCbxSubjectGrants(String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await listCbxSubjectGrantsWithHttpInfo(subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCbxSubjectGrantsResponse',) as ListCbxSubjectGrantsResponse;
     
     }
-    return Future<ListCbxSubjectGrantsResponse>.value();
+    return null;
   }
 
   /// A subject's CBX ledger, newest first.
@@ -3837,28 +3516,22 @@ class CBXApi {
   /// * [String] subjectId (required):
   ///
   /// * [int] limit:
-  Future<Response> listCbxSubjectLedgerWithHttpInfo(String subjectId, { int limit, }) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> listCbxSubjectLedgerWithHttpInfo(String subjectId, { int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/subjects/{subjectId}/ledger'
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3869,8 +3542,8 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3883,19 +3556,19 @@ class CBXApi {
   /// * [String] subjectId (required):
   ///
   /// * [int] limit:
-  Future<ListCbxSubjectLedgerResponse> listCbxSubjectLedger(String subjectId, { int limit, }) async {
-    final response = await listCbxSubjectLedgerWithHttpInfo(subjectId,  limit: limit, );
+  Future<ListCbxSubjectLedgerResponse?> listCbxSubjectLedger(String subjectId, { int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listCbxSubjectLedgerWithHttpInfo(subjectId, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCbxSubjectLedgerResponse',) as ListCbxSubjectLedgerResponse;
     
     }
-    return Future<ListCbxSubjectLedgerResponse>.value();
+    return null;
   }
 
   /// Payments held for a human — the ops queue.
@@ -3903,18 +3576,17 @@ class CBXApi {
   /// Every row here is money taken and goods not shipped, which is not a state to leave a buyer in without it appearing on a list. `riskLevel` and `riskExposures` are the verdict as recorded at the time, not re-derived — asking a provider again next month answers a different question than the one already decided.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCbxWalletPaymentReviewWithHttpInfo() async {
+  Future<Response> listCbxWalletPaymentReviewWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/cbx/wallet-payments/review';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3925,26 +3597,26 @@ class CBXApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Payments held for a human — the ops queue.
   ///
   /// Every row here is money taken and goods not shipped, which is not a state to leave a buyer in without it appearing on a list. `riskLevel` and `riskExposures` are the verdict as recorded at the time, not re-derived — asking a provider again next month answers a different question than the one already decided.
-  Future<ListCbxWalletPaymentReviewResponse> listCbxWalletPaymentReview() async {
-    final response = await listCbxWalletPaymentReviewWithHttpInfo();
+  Future<ListCbxWalletPaymentReviewResponse?> listCbxWalletPaymentReview({ Future<void>? abortTrigger, }) async {
+    final response = await listCbxWalletPaymentReviewWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCbxWalletPaymentReviewResponse',) as ListCbxWalletPaymentReviewResponse;
     
     }
-    return Future<ListCbxWalletPaymentReviewResponse>.value();
+    return null;
   }
 }

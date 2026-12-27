@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateListingCsvImportCommitResponseDataColumns {
   /// Returns a new [CreateListingCsvImportCommitResponseDataColumns] instance.
   CreateListingCsvImportCommitResponseDataColumns({
-    @required this.header,
+    required this.header,
     this.key,
     this.import_,
   });
@@ -21,34 +21,38 @@ class CreateListingCsvImportCommitResponseDataColumns {
   String header;
 
   /// The column it is read as (null = not read).
-  String key;
+  String? key;
 
-  CreateListingCsvImportCommitResponseDataColumnsImport_Enum import_;
+  CreateListingCsvImportCommitResponseDataColumnsImport_Enum? import_;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingCsvImportCommitResponseDataColumns &&
-     other.header == header &&
-     other.key == key &&
-     other.import_ == import_;
+    other.header == header &&
+    other.key == key &&
+    other.import_ == import_;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (header == null ? 0 : header.hashCode) +
-    (key == null ? 0 : key.hashCode) +
-    (import_ == null ? 0 : import_.hashCode);
+    // ignore: unnecessary_parenthesis
+    (header.hashCode) +
+    (key == null ? 0 : key!.hashCode) +
+    (import_ == null ? 0 : import_!.hashCode);
 
   @override
   String toString() => 'CreateListingCsvImportCommitResponseDataColumns[header=$header, key=$key, import_=$import_]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'header'] = header;
-    if (key != null) {
-      json[r'key'] = key;
+      json[r'header'] = this.header;
+    if (this.key != null) {
+      json[r'key'] = this.key;
+    } else {
+      json[r'key'] = null;
     }
-    if (import_ != null) {
-      json[r'import'] = import_;
+    if (this.import_ != null) {
+      json[r'import'] = this.import_;
+    } else {
+      json[r'import'] = null;
     }
     return json;
   }
@@ -56,11 +60,21 @@ class CreateListingCsvImportCommitResponseDataColumns {
   /// Returns a new [CreateListingCsvImportCommitResponseDataColumns] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingCsvImportCommitResponseDataColumns fromJson(dynamic value) {
+  static CreateListingCsvImportCommitResponseDataColumns? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'header'), 'Required key "CreateListingCsvImportCommitResponseDataColumns[header]" is missing from JSON.');
+        assert(json[r'header'] != null, 'Required key "CreateListingCsvImportCommitResponseDataColumns[header]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateListingCsvImportCommitResponseDataColumns(
-        header: mapValueOfType<String>(json, r'header'),
+        header: mapValueOfType<String>(json, r'header')!,
         key: mapValueOfType<String>(json, r'key'),
         import_: CreateListingCsvImportCommitResponseDataColumnsImport_Enum.fromJson(json[r'import']),
       );
@@ -68,72 +82,90 @@ class CreateListingCsvImportCommitResponseDataColumns {
     return null;
   }
 
-  static List<CreateListingCsvImportCommitResponseDataColumns> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingCsvImportCommitResponseDataColumns.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingCsvImportCommitResponseDataColumns>[];
+  static List<CreateListingCsvImportCommitResponseDataColumns> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingCsvImportCommitResponseDataColumns>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingCsvImportCommitResponseDataColumns.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingCsvImportCommitResponseDataColumns> mapFromJson(dynamic json) {
     final map = <String, CreateListingCsvImportCommitResponseDataColumns>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingCsvImportCommitResponseDataColumns.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingCsvImportCommitResponseDataColumns.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingCsvImportCommitResponseDataColumns-objects as value to a dart map
-  static Map<String, List<CreateListingCsvImportCommitResponseDataColumns>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingCsvImportCommitResponseDataColumns>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingCsvImportCommitResponseDataColumns>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingCsvImportCommitResponseDataColumns.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingCsvImportCommitResponseDataColumns.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'header',
+  };
 }
 
 
-class CreateListingCsvImportCommitResponseDataColumnsImport_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingCsvImportCommitResponseDataColumnsImport_Enum._(this.value);
+enum CreateListingCsvImportCommitResponseDataColumnsImport_Enum {
+  key._(r'key'),
+  readOnly._(r'read_only'),
+  write._(r'write'),
+  create._(r'create'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingCsvImportCommitResponseDataColumnsImport_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const key = CreateListingCsvImportCommitResponseDataColumnsImport_Enum._(r'key');
-  static const readOnly = CreateListingCsvImportCommitResponseDataColumnsImport_Enum._(r'read_only');
-  static const write = CreateListingCsvImportCommitResponseDataColumnsImport_Enum._(r'write');
-  static const create = CreateListingCsvImportCommitResponseDataColumnsImport_Enum._(r'create');
+  /// Returns the instance of [CreateListingCsvImportCommitResponseDataColumnsImport_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingCsvImportCommitResponseDataColumnsImport_Enum? fromJson(dynamic value) => CreateListingCsvImportCommitResponseDataColumnsImport_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingCsvImportCommitResponseDataColumnsImport_Enum].
-  static const values = <CreateListingCsvImportCommitResponseDataColumnsImport_Enum>[
-    key,
-    readOnly,
-    write,
-    create,
-  ];
-
-  static CreateListingCsvImportCommitResponseDataColumnsImport_Enum fromJson(dynamic value) =>
-    CreateListingCsvImportCommitResponseDataColumnsImport_EnumTypeTransformer().decode(value);
-
-  static List<CreateListingCsvImportCommitResponseDataColumnsImport_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingCsvImportCommitResponseDataColumnsImport_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingCsvImportCommitResponseDataColumnsImport_Enum>[];
+  /// Returns a [List] containing instances of [CreateListingCsvImportCommitResponseDataColumnsImport_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingCsvImportCommitResponseDataColumnsImport_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingCsvImportCommitResponseDataColumnsImport_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingCsvImportCommitResponseDataColumnsImport_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingCsvImportCommitResponseDataColumnsImport_Enum] to String,
@@ -143,9 +175,10 @@ class CreateListingCsvImportCommitResponseDataColumnsImport_EnumTypeTransformer 
 
   const CreateListingCsvImportCommitResponseDataColumnsImport_EnumTypeTransformer._();
 
-  String encode(CreateListingCsvImportCommitResponseDataColumnsImport_Enum data) => data.value;
+  String encode(CreateListingCsvImportCommitResponseDataColumnsImport_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingCsvImportCommitResponseDataColumnsImport_Enum.
+  /// Returns the instance of [CreateListingCsvImportCommitResponseDataColumnsImport_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -153,15 +186,18 @@ class CreateListingCsvImportCommitResponseDataColumnsImport_EnumTypeTransformer 
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingCsvImportCommitResponseDataColumnsImport_Enum decode(dynamic data, {bool allowNull}) {
+  CreateListingCsvImportCommitResponseDataColumnsImport_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingCsvImportCommitResponseDataColumnsImport_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'key': return CreateListingCsvImportCommitResponseDataColumnsImport_Enum.key;
         case r'read_only': return CreateListingCsvImportCommitResponseDataColumnsImport_Enum.readOnly;
         case r'write': return CreateListingCsvImportCommitResponseDataColumnsImport_Enum.write;
         case r'create': return CreateListingCsvImportCommitResponseDataColumnsImport_Enum.create;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -169,8 +205,8 @@ class CreateListingCsvImportCommitResponseDataColumnsImport_EnumTypeTransformer 
     return null;
   }
 
-  /// Singleton [CreateListingCsvImportCommitResponseDataColumnsImport_EnumTypeTransformer] instance.
-  static CreateListingCsvImportCommitResponseDataColumnsImport_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingCsvImportCommitResponseDataColumnsImport_EnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,64 +11,56 @@
 part of openapi.api;
 
 
-class UpdateShowroomRequestSettingsGroupByItem {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroomRequestSettingsGroupByItem._(this.value);
+enum UpdateShowroomRequestSettingsGroupByItem {
+  condition._(r'condition'),
+  age._(r'age'),
+  status._(r'status'),
+  valueOption._(r'value'),
+  brand._(r'brand'),
+  label._(r'label'),
+  title._(r'title'),
+  size._(r'size'),
+  set._(r'set'),
+  year._(r'year'),
+  grade._(r'grade'),
+  game._(r'game'),
+  team._(r'team'),
+  franchise._(r'franchise'),
+  era._(r'era'),
+  genre._(r'genre'),
+  colour._(r'colour'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroomRequestSettingsGroupByItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const brand = UpdateShowroomRequestSettingsGroupByItem._(r'brand');
-  static const label = UpdateShowroomRequestSettingsGroupByItem._(r'label');
-  static const status = UpdateShowroomRequestSettingsGroupByItem._(r'status');
-  static const age = UpdateShowroomRequestSettingsGroupByItem._(r'age');
-  static const condition = UpdateShowroomRequestSettingsGroupByItem._(r'condition');
-  static const size = UpdateShowroomRequestSettingsGroupByItem._(r'size');
-  static const title = UpdateShowroomRequestSettingsGroupByItem._(r'title');
-  static const valueOption = UpdateShowroomRequestSettingsGroupByItem._(r'value');
-  static const set = UpdateShowroomRequestSettingsGroupByItem._(r'set');
-  static const year = UpdateShowroomRequestSettingsGroupByItem._(r'year');
-  static const team = UpdateShowroomRequestSettingsGroupByItem._(r'team');
-  static const grade = UpdateShowroomRequestSettingsGroupByItem._(r'grade');
-  static const game = UpdateShowroomRequestSettingsGroupByItem._(r'game');
-  static const franchise = UpdateShowroomRequestSettingsGroupByItem._(r'franchise');
-  static const era = UpdateShowroomRequestSettingsGroupByItem._(r'era');
-  static const genre = UpdateShowroomRequestSettingsGroupByItem._(r'genre');
-  static const colour = UpdateShowroomRequestSettingsGroupByItem._(r'colour');
+  /// Returns the instance of [UpdateShowroomRequestSettingsGroupByItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroomRequestSettingsGroupByItem? fromJson(dynamic value) => UpdateShowroomRequestSettingsGroupByItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroomRequestSettingsGroupByItem].
-  static const values = <UpdateShowroomRequestSettingsGroupByItem>[
-    brand,
-    label,
-    status,
-    age,
-    condition,
-    size,
-    title,
-    valueOption,
-    set,
-    year,
-    team,
-    grade,
-    game,
-    franchise,
-    era,
-    genre,
-    colour,
-  ];
-
-  static UpdateShowroomRequestSettingsGroupByItem fromJson(dynamic value) =>
-    UpdateShowroomRequestSettingsGroupByItemTypeTransformer().decode(value);
-
-  static List<UpdateShowroomRequestSettingsGroupByItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroomRequestSettingsGroupByItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroomRequestSettingsGroupByItem>[];
+  /// Returns a [List] containing instances of [UpdateShowroomRequestSettingsGroupByItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroomRequestSettingsGroupByItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroomRequestSettingsGroupByItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroomRequestSettingsGroupByItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroomRequestSettingsGroupByItem] to String,
@@ -78,9 +70,11 @@ class UpdateShowroomRequestSettingsGroupByItemTypeTransformer {
 
   const UpdateShowroomRequestSettingsGroupByItemTypeTransformer._();
 
-  String encode(UpdateShowroomRequestSettingsGroupByItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(UpdateShowroomRequestSettingsGroupByItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroomRequestSettingsGroupByItem.
+  /// Returns the instance of [UpdateShowroomRequestSettingsGroupByItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -88,28 +82,31 @@ class UpdateShowroomRequestSettingsGroupByItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroomRequestSettingsGroupByItem decode(dynamic data, {bool allowNull}) {
+  UpdateShowroomRequestSettingsGroupByItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroomRequestSettingsGroupByItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'condition': return UpdateShowroomRequestSettingsGroupByItem.condition;
+        case r'age': return UpdateShowroomRequestSettingsGroupByItem.age;
+        case r'status': return UpdateShowroomRequestSettingsGroupByItem.status;
+        case r'value': return UpdateShowroomRequestSettingsGroupByItem.valueOption;
         case r'brand': return UpdateShowroomRequestSettingsGroupByItem.brand;
         case r'label': return UpdateShowroomRequestSettingsGroupByItem.label;
-        case r'status': return UpdateShowroomRequestSettingsGroupByItem.status;
-        case r'age': return UpdateShowroomRequestSettingsGroupByItem.age;
-        case r'condition': return UpdateShowroomRequestSettingsGroupByItem.condition;
-        case r'size': return UpdateShowroomRequestSettingsGroupByItem.size;
         case r'title': return UpdateShowroomRequestSettingsGroupByItem.title;
-        case r'value': return UpdateShowroomRequestSettingsGroupByItem.valueOption;
+        case r'size': return UpdateShowroomRequestSettingsGroupByItem.size;
         case r'set': return UpdateShowroomRequestSettingsGroupByItem.set;
         case r'year': return UpdateShowroomRequestSettingsGroupByItem.year;
-        case r'team': return UpdateShowroomRequestSettingsGroupByItem.team;
         case r'grade': return UpdateShowroomRequestSettingsGroupByItem.grade;
         case r'game': return UpdateShowroomRequestSettingsGroupByItem.game;
+        case r'team': return UpdateShowroomRequestSettingsGroupByItem.team;
         case r'franchise': return UpdateShowroomRequestSettingsGroupByItem.franchise;
         case r'era': return UpdateShowroomRequestSettingsGroupByItem.era;
         case r'genre': return UpdateShowroomRequestSettingsGroupByItem.genre;
         case r'colour': return UpdateShowroomRequestSettingsGroupByItem.colour;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -117,7 +114,7 @@ class UpdateShowroomRequestSettingsGroupByItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroomRequestSettingsGroupByItemTypeTransformer] instance.
-  static UpdateShowroomRequestSettingsGroupByItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroomRequestSettingsGroupByItemTypeTransformer? _instance;
 }
 

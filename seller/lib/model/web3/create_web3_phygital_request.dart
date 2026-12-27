@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class CreateWeb3PhygitalRequest {
   /// Returns a new [CreateWeb3PhygitalRequest] instance.
   CreateWeb3PhygitalRequest({
-    @required this.chain,
-    @required this.contract,
-    @required this.tokenId,
-    @required this.inventoryItemId,
-    @required this.title,
+    required this.chain,
+    required this.contract,
+    required this.tokenId,
+    required this.inventoryItemId,
+    required this.title,
     this.description,
   });
 
@@ -31,39 +31,41 @@ class CreateWeb3PhygitalRequest {
 
   String title;
 
-  String description;
+  String? description;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWeb3PhygitalRequest &&
-     other.chain == chain &&
-     other.contract == contract &&
-     other.tokenId == tokenId &&
-     other.inventoryItemId == inventoryItemId &&
-     other.title == title &&
-     other.description == description;
+    other.chain == chain &&
+    other.contract == contract &&
+    other.tokenId == tokenId &&
+    other.inventoryItemId == inventoryItemId &&
+    other.title == title &&
+    other.description == description;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (chain == null ? 0 : chain.hashCode) +
-    (contract == null ? 0 : contract.hashCode) +
-    (tokenId == null ? 0 : tokenId.hashCode) +
-    (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (description == null ? 0 : description.hashCode);
+    // ignore: unnecessary_parenthesis
+    (chain.hashCode) +
+    (contract.hashCode) +
+    (tokenId.hashCode) +
+    (inventoryItemId.hashCode) +
+    (title.hashCode) +
+    (description == null ? 0 : description!.hashCode);
 
   @override
   String toString() => 'CreateWeb3PhygitalRequest[chain=$chain, contract=$contract, tokenId=$tokenId, inventoryItemId=$inventoryItemId, title=$title, description=$description]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'chain'] = chain;
-      json[r'contract'] = contract;
-      json[r'tokenId'] = tokenId;
-      json[r'inventoryItemId'] = inventoryItemId;
-      json[r'title'] = title;
-    if (description != null) {
-      json[r'description'] = description;
+      json[r'chain'] = this.chain;
+      json[r'contract'] = this.contract;
+      json[r'tokenId'] = this.tokenId;
+      json[r'inventoryItemId'] = this.inventoryItemId;
+      json[r'title'] = this.title;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
     return json;
   }
@@ -71,91 +73,129 @@ class CreateWeb3PhygitalRequest {
   /// Returns a new [CreateWeb3PhygitalRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWeb3PhygitalRequest fromJson(dynamic value) {
+  static CreateWeb3PhygitalRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'chain'), 'Required key "CreateWeb3PhygitalRequest[chain]" is missing from JSON.');
+        assert(json[r'chain'] != null, 'Required key "CreateWeb3PhygitalRequest[chain]" has a null value in JSON.');
+        assert(json.containsKey(r'contract'), 'Required key "CreateWeb3PhygitalRequest[contract]" is missing from JSON.');
+        assert(json[r'contract'] != null, 'Required key "CreateWeb3PhygitalRequest[contract]" has a null value in JSON.');
+        assert(json.containsKey(r'tokenId'), 'Required key "CreateWeb3PhygitalRequest[tokenId]" is missing from JSON.');
+        assert(json[r'tokenId'] != null, 'Required key "CreateWeb3PhygitalRequest[tokenId]" has a null value in JSON.');
+        assert(json.containsKey(r'inventoryItemId'), 'Required key "CreateWeb3PhygitalRequest[inventoryItemId]" is missing from JSON.');
+        assert(json[r'inventoryItemId'] != null, 'Required key "CreateWeb3PhygitalRequest[inventoryItemId]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "CreateWeb3PhygitalRequest[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "CreateWeb3PhygitalRequest[title]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWeb3PhygitalRequest(
-        chain: CreateWeb3PhygitalRequestChainEnum.fromJson(json[r'chain']),
-        contract: mapValueOfType<String>(json, r'contract'),
-        tokenId: mapValueOfType<String>(json, r'tokenId'),
-        inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
-        title: mapValueOfType<String>(json, r'title'),
+        chain: CreateWeb3PhygitalRequestChainEnum.fromJson(json[r'chain'])!,
+        contract: mapValueOfType<String>(json, r'contract')!,
+        tokenId: mapValueOfType<String>(json, r'tokenId')!,
+        inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId')!,
+        title: mapValueOfType<String>(json, r'title')!,
         description: mapValueOfType<String>(json, r'description'),
       );
     }
     return null;
   }
 
-  static List<CreateWeb3PhygitalRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWeb3PhygitalRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWeb3PhygitalRequest>[];
+  static List<CreateWeb3PhygitalRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWeb3PhygitalRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWeb3PhygitalRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWeb3PhygitalRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWeb3PhygitalRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWeb3PhygitalRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWeb3PhygitalRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWeb3PhygitalRequest-objects as value to a dart map
-  static Map<String, List<CreateWeb3PhygitalRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWeb3PhygitalRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWeb3PhygitalRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWeb3PhygitalRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWeb3PhygitalRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'chain',
+    'contract',
+    'tokenId',
+    'inventoryItemId',
+    'title',
+  };
 }
 
 
-class CreateWeb3PhygitalRequestChainEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWeb3PhygitalRequestChainEnum._(this.value);
+enum CreateWeb3PhygitalRequestChainEnum {
+  ethereum._(r'ethereum'),
+  base_._(r'base'),
+  polygon._(r'polygon'),
+  arbitrum._(r'arbitrum'),
+  optimism._(r'optimism'),
+  solana._(r'solana'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWeb3PhygitalRequestChainEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ethereum = CreateWeb3PhygitalRequestChainEnum._(r'ethereum');
-  static const base = CreateWeb3PhygitalRequestChainEnum._(r'base');
-  static const polygon = CreateWeb3PhygitalRequestChainEnum._(r'polygon');
-  static const arbitrum = CreateWeb3PhygitalRequestChainEnum._(r'arbitrum');
-  static const optimism = CreateWeb3PhygitalRequestChainEnum._(r'optimism');
-  static const solana = CreateWeb3PhygitalRequestChainEnum._(r'solana');
+  /// Returns the instance of [CreateWeb3PhygitalRequestChainEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWeb3PhygitalRequestChainEnum? fromJson(dynamic value) => CreateWeb3PhygitalRequestChainEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWeb3PhygitalRequestChainEnum].
-  static const values = <CreateWeb3PhygitalRequestChainEnum>[
-    ethereum,
-    base,
-    polygon,
-    arbitrum,
-    optimism,
-    solana,
-  ];
-
-  static CreateWeb3PhygitalRequestChainEnum fromJson(dynamic value) =>
-    CreateWeb3PhygitalRequestChainEnumTypeTransformer().decode(value);
-
-  static List<CreateWeb3PhygitalRequestChainEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWeb3PhygitalRequestChainEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWeb3PhygitalRequestChainEnum>[];
+  /// Returns a [List] containing instances of [CreateWeb3PhygitalRequestChainEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWeb3PhygitalRequestChainEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWeb3PhygitalRequestChainEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWeb3PhygitalRequestChainEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWeb3PhygitalRequestChainEnum] to String,
@@ -165,9 +205,10 @@ class CreateWeb3PhygitalRequestChainEnumTypeTransformer {
 
   const CreateWeb3PhygitalRequestChainEnumTypeTransformer._();
 
-  String encode(CreateWeb3PhygitalRequestChainEnum data) => data.value;
+  String encode(CreateWeb3PhygitalRequestChainEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWeb3PhygitalRequestChainEnum.
+  /// Returns the instance of [CreateWeb3PhygitalRequestChainEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -175,17 +216,20 @@ class CreateWeb3PhygitalRequestChainEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWeb3PhygitalRequestChainEnum decode(dynamic data, {bool allowNull}) {
+  CreateWeb3PhygitalRequestChainEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWeb3PhygitalRequestChainEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ethereum': return CreateWeb3PhygitalRequestChainEnum.ethereum;
-        case r'base': return CreateWeb3PhygitalRequestChainEnum.base;
+        case r'base': return CreateWeb3PhygitalRequestChainEnum.base_;
         case r'polygon': return CreateWeb3PhygitalRequestChainEnum.polygon;
         case r'arbitrum': return CreateWeb3PhygitalRequestChainEnum.arbitrum;
         case r'optimism': return CreateWeb3PhygitalRequestChainEnum.optimism;
         case r'solana': return CreateWeb3PhygitalRequestChainEnum.solana;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -193,8 +237,8 @@ class CreateWeb3PhygitalRequestChainEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWeb3PhygitalRequestChainEnumTypeTransformer] instance.
-  static CreateWeb3PhygitalRequestChainEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWeb3PhygitalRequestChainEnumTypeTransformer? _instance;
 }
 
 

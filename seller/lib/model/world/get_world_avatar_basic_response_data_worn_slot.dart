@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetWorldAvatarBasicResponseDataWornSlot {
   /// Returns a new [GetWorldAvatarBasicResponseDataWornSlot] instance.
   GetWorldAvatarBasicResponseDataWornSlot({
-    @required this.top,
-    @required this.bottom,
-    @required this.shoes,
-    @required this.outer,
-    @required this.hat,
+    required this.top,
+    required this.bottom,
+    required this.shoes,
+    required this.outer,
+    required this.hat,
   });
 
   GetWorldAvatarBasicResponseDataWornSlotTopEnum top;
@@ -32,121 +32,159 @@ class GetWorldAvatarBasicResponseDataWornSlot {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldAvatarBasicResponseDataWornSlot &&
-     other.top == top &&
-     other.bottom == bottom &&
-     other.shoes == shoes &&
-     other.outer == outer &&
-     other.hat == hat;
+    other.top == top &&
+    other.bottom == bottom &&
+    other.shoes == shoes &&
+    other.outer == outer &&
+    other.hat == hat;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (top == null ? 0 : top.hashCode) +
-    (bottom == null ? 0 : bottom.hashCode) +
-    (shoes == null ? 0 : shoes.hashCode) +
-    (outer == null ? 0 : outer.hashCode) +
-    (hat == null ? 0 : hat.hashCode);
+    // ignore: unnecessary_parenthesis
+    (top.hashCode) +
+    (bottom.hashCode) +
+    (shoes.hashCode) +
+    (outer.hashCode) +
+    (hat.hashCode);
 
   @override
   String toString() => 'GetWorldAvatarBasicResponseDataWornSlot[top=$top, bottom=$bottom, shoes=$shoes, outer=$outer, hat=$hat]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'top'] = top;
-      json[r'bottom'] = bottom;
-      json[r'shoes'] = shoes;
-      json[r'outer'] = outer;
-      json[r'hat'] = hat;
+      json[r'top'] = this.top;
+      json[r'bottom'] = this.bottom;
+      json[r'shoes'] = this.shoes;
+      json[r'outer'] = this.outer;
+      json[r'hat'] = this.hat;
     return json;
   }
 
   /// Returns a new [GetWorldAvatarBasicResponseDataWornSlot] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldAvatarBasicResponseDataWornSlot fromJson(dynamic value) {
+  static GetWorldAvatarBasicResponseDataWornSlot? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'top'), 'Required key "GetWorldAvatarBasicResponseDataWornSlot[top]" is missing from JSON.');
+        assert(json[r'top'] != null, 'Required key "GetWorldAvatarBasicResponseDataWornSlot[top]" has a null value in JSON.');
+        assert(json.containsKey(r'bottom'), 'Required key "GetWorldAvatarBasicResponseDataWornSlot[bottom]" is missing from JSON.');
+        assert(json[r'bottom'] != null, 'Required key "GetWorldAvatarBasicResponseDataWornSlot[bottom]" has a null value in JSON.');
+        assert(json.containsKey(r'shoes'), 'Required key "GetWorldAvatarBasicResponseDataWornSlot[shoes]" is missing from JSON.');
+        assert(json[r'shoes'] != null, 'Required key "GetWorldAvatarBasicResponseDataWornSlot[shoes]" has a null value in JSON.');
+        assert(json.containsKey(r'outer'), 'Required key "GetWorldAvatarBasicResponseDataWornSlot[outer]" is missing from JSON.');
+        assert(json[r'outer'] != null, 'Required key "GetWorldAvatarBasicResponseDataWornSlot[outer]" has a null value in JSON.');
+        assert(json.containsKey(r'hat'), 'Required key "GetWorldAvatarBasicResponseDataWornSlot[hat]" is missing from JSON.');
+        assert(json[r'hat'] != null, 'Required key "GetWorldAvatarBasicResponseDataWornSlot[hat]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldAvatarBasicResponseDataWornSlot(
-        top: GetWorldAvatarBasicResponseDataWornSlotTopEnum.fromJson(json[r'top']),
-        bottom: GetWorldAvatarBasicResponseDataWornSlotBottomEnum.fromJson(json[r'bottom']),
-        shoes: GetWorldAvatarBasicResponseDataWornSlotShoesEnum.fromJson(json[r'shoes']),
-        outer: GetWorldAvatarBasicResponseDataWornSlotOuterEnum.fromJson(json[r'outer']),
-        hat: GetWorldAvatarBasicResponseDataWornSlotHatEnum.fromJson(json[r'hat']),
+        top: GetWorldAvatarBasicResponseDataWornSlotTopEnum.fromJson(json[r'top'])!,
+        bottom: GetWorldAvatarBasicResponseDataWornSlotBottomEnum.fromJson(json[r'bottom'])!,
+        shoes: GetWorldAvatarBasicResponseDataWornSlotShoesEnum.fromJson(json[r'shoes'])!,
+        outer: GetWorldAvatarBasicResponseDataWornSlotOuterEnum.fromJson(json[r'outer'])!,
+        hat: GetWorldAvatarBasicResponseDataWornSlotHatEnum.fromJson(json[r'hat'])!,
       );
     }
     return null;
   }
 
-  static List<GetWorldAvatarBasicResponseDataWornSlot> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAvatarBasicResponseDataWornSlot.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAvatarBasicResponseDataWornSlot>[];
+  static List<GetWorldAvatarBasicResponseDataWornSlot> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAvatarBasicResponseDataWornSlot>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAvatarBasicResponseDataWornSlot.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldAvatarBasicResponseDataWornSlot> mapFromJson(dynamic json) {
     final map = <String, GetWorldAvatarBasicResponseDataWornSlot>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldAvatarBasicResponseDataWornSlot.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldAvatarBasicResponseDataWornSlot.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldAvatarBasicResponseDataWornSlot-objects as value to a dart map
-  static Map<String, List<GetWorldAvatarBasicResponseDataWornSlot>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldAvatarBasicResponseDataWornSlot>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldAvatarBasicResponseDataWornSlot>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldAvatarBasicResponseDataWornSlot.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldAvatarBasicResponseDataWornSlot.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'top',
+    'bottom',
+    'shoes',
+    'outer',
+    'hat',
+  };
 }
 
 
-class GetWorldAvatarBasicResponseDataWornSlotTopEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldAvatarBasicResponseDataWornSlotTopEnum._(this.value);
+enum GetWorldAvatarBasicResponseDataWornSlotTopEnum {
+  avatarHead._(r'avatar_head'),
+  avatarBody._(r'avatar_body'),
+  avatarOuter._(r'avatar_outer'),
+  avatarLegs._(r'avatar_legs'),
+  avatarFeet._(r'avatar_feet'),
+  avatarBack._(r'avatar_back'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldAvatarBasicResponseDataWornSlotTopEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const head = GetWorldAvatarBasicResponseDataWornSlotTopEnum._(r'avatar_head');
-  static const body = GetWorldAvatarBasicResponseDataWornSlotTopEnum._(r'avatar_body');
-  static const outer = GetWorldAvatarBasicResponseDataWornSlotTopEnum._(r'avatar_outer');
-  static const legs = GetWorldAvatarBasicResponseDataWornSlotTopEnum._(r'avatar_legs');
-  static const feet = GetWorldAvatarBasicResponseDataWornSlotTopEnum._(r'avatar_feet');
-  static const back = GetWorldAvatarBasicResponseDataWornSlotTopEnum._(r'avatar_back');
+  /// Returns the instance of [GetWorldAvatarBasicResponseDataWornSlotTopEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldAvatarBasicResponseDataWornSlotTopEnum? fromJson(dynamic value) => GetWorldAvatarBasicResponseDataWornSlotTopEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldAvatarBasicResponseDataWornSlotTopEnum].
-  static const values = <GetWorldAvatarBasicResponseDataWornSlotTopEnum>[
-    head,
-    body,
-    outer,
-    legs,
-    feet,
-    back,
-  ];
-
-  static GetWorldAvatarBasicResponseDataWornSlotTopEnum fromJson(dynamic value) =>
-    GetWorldAvatarBasicResponseDataWornSlotTopEnumTypeTransformer().decode(value);
-
-  static List<GetWorldAvatarBasicResponseDataWornSlotTopEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAvatarBasicResponseDataWornSlotTopEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAvatarBasicResponseDataWornSlotTopEnum>[];
+  /// Returns a [List] containing instances of [GetWorldAvatarBasicResponseDataWornSlotTopEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldAvatarBasicResponseDataWornSlotTopEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAvatarBasicResponseDataWornSlotTopEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAvatarBasicResponseDataWornSlotTopEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldAvatarBasicResponseDataWornSlotTopEnum] to String,
@@ -156,9 +194,10 @@ class GetWorldAvatarBasicResponseDataWornSlotTopEnumTypeTransformer {
 
   const GetWorldAvatarBasicResponseDataWornSlotTopEnumTypeTransformer._();
 
-  String encode(GetWorldAvatarBasicResponseDataWornSlotTopEnum data) => data.value;
+  String encode(GetWorldAvatarBasicResponseDataWornSlotTopEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldAvatarBasicResponseDataWornSlotTopEnum.
+  /// Returns the instance of [GetWorldAvatarBasicResponseDataWornSlotTopEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -166,17 +205,20 @@ class GetWorldAvatarBasicResponseDataWornSlotTopEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldAvatarBasicResponseDataWornSlotTopEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldAvatarBasicResponseDataWornSlotTopEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldAvatarBasicResponseDataWornSlotTopEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'avatar_head': return GetWorldAvatarBasicResponseDataWornSlotTopEnum.head;
-        case r'avatar_body': return GetWorldAvatarBasicResponseDataWornSlotTopEnum.body;
-        case r'avatar_outer': return GetWorldAvatarBasicResponseDataWornSlotTopEnum.outer;
-        case r'avatar_legs': return GetWorldAvatarBasicResponseDataWornSlotTopEnum.legs;
-        case r'avatar_feet': return GetWorldAvatarBasicResponseDataWornSlotTopEnum.feet;
-        case r'avatar_back': return GetWorldAvatarBasicResponseDataWornSlotTopEnum.back;
+      switch (data) {
+        case r'avatar_head': return GetWorldAvatarBasicResponseDataWornSlotTopEnum.avatarHead;
+        case r'avatar_body': return GetWorldAvatarBasicResponseDataWornSlotTopEnum.avatarBody;
+        case r'avatar_outer': return GetWorldAvatarBasicResponseDataWornSlotTopEnum.avatarOuter;
+        case r'avatar_legs': return GetWorldAvatarBasicResponseDataWornSlotTopEnum.avatarLegs;
+        case r'avatar_feet': return GetWorldAvatarBasicResponseDataWornSlotTopEnum.avatarFeet;
+        case r'avatar_back': return GetWorldAvatarBasicResponseDataWornSlotTopEnum.avatarBack;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -184,48 +226,51 @@ class GetWorldAvatarBasicResponseDataWornSlotTopEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldAvatarBasicResponseDataWornSlotTopEnumTypeTransformer] instance.
-  static GetWorldAvatarBasicResponseDataWornSlotTopEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldAvatarBasicResponseDataWornSlotTopEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldAvatarBasicResponseDataWornSlotBottomEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldAvatarBasicResponseDataWornSlotBottomEnum._(this.value);
+enum GetWorldAvatarBasicResponseDataWornSlotBottomEnum {
+  avatarHead._(r'avatar_head'),
+  avatarBody._(r'avatar_body'),
+  avatarOuter._(r'avatar_outer'),
+  avatarLegs._(r'avatar_legs'),
+  avatarFeet._(r'avatar_feet'),
+  avatarBack._(r'avatar_back'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldAvatarBasicResponseDataWornSlotBottomEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const head = GetWorldAvatarBasicResponseDataWornSlotBottomEnum._(r'avatar_head');
-  static const body = GetWorldAvatarBasicResponseDataWornSlotBottomEnum._(r'avatar_body');
-  static const outer = GetWorldAvatarBasicResponseDataWornSlotBottomEnum._(r'avatar_outer');
-  static const legs = GetWorldAvatarBasicResponseDataWornSlotBottomEnum._(r'avatar_legs');
-  static const feet = GetWorldAvatarBasicResponseDataWornSlotBottomEnum._(r'avatar_feet');
-  static const back = GetWorldAvatarBasicResponseDataWornSlotBottomEnum._(r'avatar_back');
+  /// Returns the instance of [GetWorldAvatarBasicResponseDataWornSlotBottomEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldAvatarBasicResponseDataWornSlotBottomEnum? fromJson(dynamic value) => GetWorldAvatarBasicResponseDataWornSlotBottomEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldAvatarBasicResponseDataWornSlotBottomEnum].
-  static const values = <GetWorldAvatarBasicResponseDataWornSlotBottomEnum>[
-    head,
-    body,
-    outer,
-    legs,
-    feet,
-    back,
-  ];
-
-  static GetWorldAvatarBasicResponseDataWornSlotBottomEnum fromJson(dynamic value) =>
-    GetWorldAvatarBasicResponseDataWornSlotBottomEnumTypeTransformer().decode(value);
-
-  static List<GetWorldAvatarBasicResponseDataWornSlotBottomEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAvatarBasicResponseDataWornSlotBottomEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAvatarBasicResponseDataWornSlotBottomEnum>[];
+  /// Returns a [List] containing instances of [GetWorldAvatarBasicResponseDataWornSlotBottomEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldAvatarBasicResponseDataWornSlotBottomEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAvatarBasicResponseDataWornSlotBottomEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAvatarBasicResponseDataWornSlotBottomEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldAvatarBasicResponseDataWornSlotBottomEnum] to String,
@@ -235,9 +280,10 @@ class GetWorldAvatarBasicResponseDataWornSlotBottomEnumTypeTransformer {
 
   const GetWorldAvatarBasicResponseDataWornSlotBottomEnumTypeTransformer._();
 
-  String encode(GetWorldAvatarBasicResponseDataWornSlotBottomEnum data) => data.value;
+  String encode(GetWorldAvatarBasicResponseDataWornSlotBottomEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldAvatarBasicResponseDataWornSlotBottomEnum.
+  /// Returns the instance of [GetWorldAvatarBasicResponseDataWornSlotBottomEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -245,17 +291,20 @@ class GetWorldAvatarBasicResponseDataWornSlotBottomEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldAvatarBasicResponseDataWornSlotBottomEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldAvatarBasicResponseDataWornSlotBottomEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldAvatarBasicResponseDataWornSlotBottomEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'avatar_head': return GetWorldAvatarBasicResponseDataWornSlotBottomEnum.head;
-        case r'avatar_body': return GetWorldAvatarBasicResponseDataWornSlotBottomEnum.body;
-        case r'avatar_outer': return GetWorldAvatarBasicResponseDataWornSlotBottomEnum.outer;
-        case r'avatar_legs': return GetWorldAvatarBasicResponseDataWornSlotBottomEnum.legs;
-        case r'avatar_feet': return GetWorldAvatarBasicResponseDataWornSlotBottomEnum.feet;
-        case r'avatar_back': return GetWorldAvatarBasicResponseDataWornSlotBottomEnum.back;
+      switch (data) {
+        case r'avatar_head': return GetWorldAvatarBasicResponseDataWornSlotBottomEnum.avatarHead;
+        case r'avatar_body': return GetWorldAvatarBasicResponseDataWornSlotBottomEnum.avatarBody;
+        case r'avatar_outer': return GetWorldAvatarBasicResponseDataWornSlotBottomEnum.avatarOuter;
+        case r'avatar_legs': return GetWorldAvatarBasicResponseDataWornSlotBottomEnum.avatarLegs;
+        case r'avatar_feet': return GetWorldAvatarBasicResponseDataWornSlotBottomEnum.avatarFeet;
+        case r'avatar_back': return GetWorldAvatarBasicResponseDataWornSlotBottomEnum.avatarBack;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -263,48 +312,51 @@ class GetWorldAvatarBasicResponseDataWornSlotBottomEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldAvatarBasicResponseDataWornSlotBottomEnumTypeTransformer] instance.
-  static GetWorldAvatarBasicResponseDataWornSlotBottomEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldAvatarBasicResponseDataWornSlotBottomEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldAvatarBasicResponseDataWornSlotShoesEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldAvatarBasicResponseDataWornSlotShoesEnum._(this.value);
+enum GetWorldAvatarBasicResponseDataWornSlotShoesEnum {
+  avatarHead._(r'avatar_head'),
+  avatarBody._(r'avatar_body'),
+  avatarOuter._(r'avatar_outer'),
+  avatarLegs._(r'avatar_legs'),
+  avatarFeet._(r'avatar_feet'),
+  avatarBack._(r'avatar_back'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldAvatarBasicResponseDataWornSlotShoesEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const head = GetWorldAvatarBasicResponseDataWornSlotShoesEnum._(r'avatar_head');
-  static const body = GetWorldAvatarBasicResponseDataWornSlotShoesEnum._(r'avatar_body');
-  static const outer = GetWorldAvatarBasicResponseDataWornSlotShoesEnum._(r'avatar_outer');
-  static const legs = GetWorldAvatarBasicResponseDataWornSlotShoesEnum._(r'avatar_legs');
-  static const feet = GetWorldAvatarBasicResponseDataWornSlotShoesEnum._(r'avatar_feet');
-  static const back = GetWorldAvatarBasicResponseDataWornSlotShoesEnum._(r'avatar_back');
+  /// Returns the instance of [GetWorldAvatarBasicResponseDataWornSlotShoesEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldAvatarBasicResponseDataWornSlotShoesEnum? fromJson(dynamic value) => GetWorldAvatarBasicResponseDataWornSlotShoesEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldAvatarBasicResponseDataWornSlotShoesEnum].
-  static const values = <GetWorldAvatarBasicResponseDataWornSlotShoesEnum>[
-    head,
-    body,
-    outer,
-    legs,
-    feet,
-    back,
-  ];
-
-  static GetWorldAvatarBasicResponseDataWornSlotShoesEnum fromJson(dynamic value) =>
-    GetWorldAvatarBasicResponseDataWornSlotShoesEnumTypeTransformer().decode(value);
-
-  static List<GetWorldAvatarBasicResponseDataWornSlotShoesEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAvatarBasicResponseDataWornSlotShoesEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAvatarBasicResponseDataWornSlotShoesEnum>[];
+  /// Returns a [List] containing instances of [GetWorldAvatarBasicResponseDataWornSlotShoesEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldAvatarBasicResponseDataWornSlotShoesEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAvatarBasicResponseDataWornSlotShoesEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAvatarBasicResponseDataWornSlotShoesEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldAvatarBasicResponseDataWornSlotShoesEnum] to String,
@@ -314,9 +366,10 @@ class GetWorldAvatarBasicResponseDataWornSlotShoesEnumTypeTransformer {
 
   const GetWorldAvatarBasicResponseDataWornSlotShoesEnumTypeTransformer._();
 
-  String encode(GetWorldAvatarBasicResponseDataWornSlotShoesEnum data) => data.value;
+  String encode(GetWorldAvatarBasicResponseDataWornSlotShoesEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldAvatarBasicResponseDataWornSlotShoesEnum.
+  /// Returns the instance of [GetWorldAvatarBasicResponseDataWornSlotShoesEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -324,17 +377,20 @@ class GetWorldAvatarBasicResponseDataWornSlotShoesEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldAvatarBasicResponseDataWornSlotShoesEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldAvatarBasicResponseDataWornSlotShoesEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldAvatarBasicResponseDataWornSlotShoesEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'avatar_head': return GetWorldAvatarBasicResponseDataWornSlotShoesEnum.head;
-        case r'avatar_body': return GetWorldAvatarBasicResponseDataWornSlotShoesEnum.body;
-        case r'avatar_outer': return GetWorldAvatarBasicResponseDataWornSlotShoesEnum.outer;
-        case r'avatar_legs': return GetWorldAvatarBasicResponseDataWornSlotShoesEnum.legs;
-        case r'avatar_feet': return GetWorldAvatarBasicResponseDataWornSlotShoesEnum.feet;
-        case r'avatar_back': return GetWorldAvatarBasicResponseDataWornSlotShoesEnum.back;
+      switch (data) {
+        case r'avatar_head': return GetWorldAvatarBasicResponseDataWornSlotShoesEnum.avatarHead;
+        case r'avatar_body': return GetWorldAvatarBasicResponseDataWornSlotShoesEnum.avatarBody;
+        case r'avatar_outer': return GetWorldAvatarBasicResponseDataWornSlotShoesEnum.avatarOuter;
+        case r'avatar_legs': return GetWorldAvatarBasicResponseDataWornSlotShoesEnum.avatarLegs;
+        case r'avatar_feet': return GetWorldAvatarBasicResponseDataWornSlotShoesEnum.avatarFeet;
+        case r'avatar_back': return GetWorldAvatarBasicResponseDataWornSlotShoesEnum.avatarBack;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -342,48 +398,51 @@ class GetWorldAvatarBasicResponseDataWornSlotShoesEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldAvatarBasicResponseDataWornSlotShoesEnumTypeTransformer] instance.
-  static GetWorldAvatarBasicResponseDataWornSlotShoesEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldAvatarBasicResponseDataWornSlotShoesEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldAvatarBasicResponseDataWornSlotOuterEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldAvatarBasicResponseDataWornSlotOuterEnum._(this.value);
+enum GetWorldAvatarBasicResponseDataWornSlotOuterEnum {
+  avatarHead._(r'avatar_head'),
+  avatarBody._(r'avatar_body'),
+  avatarOuter._(r'avatar_outer'),
+  avatarLegs._(r'avatar_legs'),
+  avatarFeet._(r'avatar_feet'),
+  avatarBack._(r'avatar_back'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldAvatarBasicResponseDataWornSlotOuterEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const head = GetWorldAvatarBasicResponseDataWornSlotOuterEnum._(r'avatar_head');
-  static const body = GetWorldAvatarBasicResponseDataWornSlotOuterEnum._(r'avatar_body');
-  static const outer = GetWorldAvatarBasicResponseDataWornSlotOuterEnum._(r'avatar_outer');
-  static const legs = GetWorldAvatarBasicResponseDataWornSlotOuterEnum._(r'avatar_legs');
-  static const feet = GetWorldAvatarBasicResponseDataWornSlotOuterEnum._(r'avatar_feet');
-  static const back = GetWorldAvatarBasicResponseDataWornSlotOuterEnum._(r'avatar_back');
+  /// Returns the instance of [GetWorldAvatarBasicResponseDataWornSlotOuterEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldAvatarBasicResponseDataWornSlotOuterEnum? fromJson(dynamic value) => GetWorldAvatarBasicResponseDataWornSlotOuterEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldAvatarBasicResponseDataWornSlotOuterEnum].
-  static const values = <GetWorldAvatarBasicResponseDataWornSlotOuterEnum>[
-    head,
-    body,
-    outer,
-    legs,
-    feet,
-    back,
-  ];
-
-  static GetWorldAvatarBasicResponseDataWornSlotOuterEnum fromJson(dynamic value) =>
-    GetWorldAvatarBasicResponseDataWornSlotOuterEnumTypeTransformer().decode(value);
-
-  static List<GetWorldAvatarBasicResponseDataWornSlotOuterEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAvatarBasicResponseDataWornSlotOuterEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAvatarBasicResponseDataWornSlotOuterEnum>[];
+  /// Returns a [List] containing instances of [GetWorldAvatarBasicResponseDataWornSlotOuterEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldAvatarBasicResponseDataWornSlotOuterEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAvatarBasicResponseDataWornSlotOuterEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAvatarBasicResponseDataWornSlotOuterEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldAvatarBasicResponseDataWornSlotOuterEnum] to String,
@@ -393,9 +452,10 @@ class GetWorldAvatarBasicResponseDataWornSlotOuterEnumTypeTransformer {
 
   const GetWorldAvatarBasicResponseDataWornSlotOuterEnumTypeTransformer._();
 
-  String encode(GetWorldAvatarBasicResponseDataWornSlotOuterEnum data) => data.value;
+  String encode(GetWorldAvatarBasicResponseDataWornSlotOuterEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldAvatarBasicResponseDataWornSlotOuterEnum.
+  /// Returns the instance of [GetWorldAvatarBasicResponseDataWornSlotOuterEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -403,17 +463,20 @@ class GetWorldAvatarBasicResponseDataWornSlotOuterEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldAvatarBasicResponseDataWornSlotOuterEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldAvatarBasicResponseDataWornSlotOuterEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldAvatarBasicResponseDataWornSlotOuterEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'avatar_head': return GetWorldAvatarBasicResponseDataWornSlotOuterEnum.head;
-        case r'avatar_body': return GetWorldAvatarBasicResponseDataWornSlotOuterEnum.body;
-        case r'avatar_outer': return GetWorldAvatarBasicResponseDataWornSlotOuterEnum.outer;
-        case r'avatar_legs': return GetWorldAvatarBasicResponseDataWornSlotOuterEnum.legs;
-        case r'avatar_feet': return GetWorldAvatarBasicResponseDataWornSlotOuterEnum.feet;
-        case r'avatar_back': return GetWorldAvatarBasicResponseDataWornSlotOuterEnum.back;
+      switch (data) {
+        case r'avatar_head': return GetWorldAvatarBasicResponseDataWornSlotOuterEnum.avatarHead;
+        case r'avatar_body': return GetWorldAvatarBasicResponseDataWornSlotOuterEnum.avatarBody;
+        case r'avatar_outer': return GetWorldAvatarBasicResponseDataWornSlotOuterEnum.avatarOuter;
+        case r'avatar_legs': return GetWorldAvatarBasicResponseDataWornSlotOuterEnum.avatarLegs;
+        case r'avatar_feet': return GetWorldAvatarBasicResponseDataWornSlotOuterEnum.avatarFeet;
+        case r'avatar_back': return GetWorldAvatarBasicResponseDataWornSlotOuterEnum.avatarBack;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -421,48 +484,51 @@ class GetWorldAvatarBasicResponseDataWornSlotOuterEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldAvatarBasicResponseDataWornSlotOuterEnumTypeTransformer] instance.
-  static GetWorldAvatarBasicResponseDataWornSlotOuterEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldAvatarBasicResponseDataWornSlotOuterEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldAvatarBasicResponseDataWornSlotHatEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldAvatarBasicResponseDataWornSlotHatEnum._(this.value);
+enum GetWorldAvatarBasicResponseDataWornSlotHatEnum {
+  avatarHead._(r'avatar_head'),
+  avatarBody._(r'avatar_body'),
+  avatarOuter._(r'avatar_outer'),
+  avatarLegs._(r'avatar_legs'),
+  avatarFeet._(r'avatar_feet'),
+  avatarBack._(r'avatar_back'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldAvatarBasicResponseDataWornSlotHatEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const head = GetWorldAvatarBasicResponseDataWornSlotHatEnum._(r'avatar_head');
-  static const body = GetWorldAvatarBasicResponseDataWornSlotHatEnum._(r'avatar_body');
-  static const outer = GetWorldAvatarBasicResponseDataWornSlotHatEnum._(r'avatar_outer');
-  static const legs = GetWorldAvatarBasicResponseDataWornSlotHatEnum._(r'avatar_legs');
-  static const feet = GetWorldAvatarBasicResponseDataWornSlotHatEnum._(r'avatar_feet');
-  static const back = GetWorldAvatarBasicResponseDataWornSlotHatEnum._(r'avatar_back');
+  /// Returns the instance of [GetWorldAvatarBasicResponseDataWornSlotHatEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldAvatarBasicResponseDataWornSlotHatEnum? fromJson(dynamic value) => GetWorldAvatarBasicResponseDataWornSlotHatEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldAvatarBasicResponseDataWornSlotHatEnum].
-  static const values = <GetWorldAvatarBasicResponseDataWornSlotHatEnum>[
-    head,
-    body,
-    outer,
-    legs,
-    feet,
-    back,
-  ];
-
-  static GetWorldAvatarBasicResponseDataWornSlotHatEnum fromJson(dynamic value) =>
-    GetWorldAvatarBasicResponseDataWornSlotHatEnumTypeTransformer().decode(value);
-
-  static List<GetWorldAvatarBasicResponseDataWornSlotHatEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAvatarBasicResponseDataWornSlotHatEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAvatarBasicResponseDataWornSlotHatEnum>[];
+  /// Returns a [List] containing instances of [GetWorldAvatarBasicResponseDataWornSlotHatEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldAvatarBasicResponseDataWornSlotHatEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAvatarBasicResponseDataWornSlotHatEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAvatarBasicResponseDataWornSlotHatEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldAvatarBasicResponseDataWornSlotHatEnum] to String,
@@ -472,9 +538,10 @@ class GetWorldAvatarBasicResponseDataWornSlotHatEnumTypeTransformer {
 
   const GetWorldAvatarBasicResponseDataWornSlotHatEnumTypeTransformer._();
 
-  String encode(GetWorldAvatarBasicResponseDataWornSlotHatEnum data) => data.value;
+  String encode(GetWorldAvatarBasicResponseDataWornSlotHatEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldAvatarBasicResponseDataWornSlotHatEnum.
+  /// Returns the instance of [GetWorldAvatarBasicResponseDataWornSlotHatEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -482,17 +549,20 @@ class GetWorldAvatarBasicResponseDataWornSlotHatEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldAvatarBasicResponseDataWornSlotHatEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldAvatarBasicResponseDataWornSlotHatEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldAvatarBasicResponseDataWornSlotHatEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'avatar_head': return GetWorldAvatarBasicResponseDataWornSlotHatEnum.head;
-        case r'avatar_body': return GetWorldAvatarBasicResponseDataWornSlotHatEnum.body;
-        case r'avatar_outer': return GetWorldAvatarBasicResponseDataWornSlotHatEnum.outer;
-        case r'avatar_legs': return GetWorldAvatarBasicResponseDataWornSlotHatEnum.legs;
-        case r'avatar_feet': return GetWorldAvatarBasicResponseDataWornSlotHatEnum.feet;
-        case r'avatar_back': return GetWorldAvatarBasicResponseDataWornSlotHatEnum.back;
+      switch (data) {
+        case r'avatar_head': return GetWorldAvatarBasicResponseDataWornSlotHatEnum.avatarHead;
+        case r'avatar_body': return GetWorldAvatarBasicResponseDataWornSlotHatEnum.avatarBody;
+        case r'avatar_outer': return GetWorldAvatarBasicResponseDataWornSlotHatEnum.avatarOuter;
+        case r'avatar_legs': return GetWorldAvatarBasicResponseDataWornSlotHatEnum.avatarLegs;
+        case r'avatar_feet': return GetWorldAvatarBasicResponseDataWornSlotHatEnum.avatarFeet;
+        case r'avatar_back': return GetWorldAvatarBasicResponseDataWornSlotHatEnum.avatarBack;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -500,8 +570,8 @@ class GetWorldAvatarBasicResponseDataWornSlotHatEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldAvatarBasicResponseDataWornSlotHatEnumTypeTransformer] instance.
-  static GetWorldAvatarBasicResponseDataWornSlotHatEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldAvatarBasicResponseDataWornSlotHatEnumTypeTransformer? _instance;
 }
 
 

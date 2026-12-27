@@ -267,7 +267,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createToolboxPurchaseRefund**
-> CreateWorldMeReceiptRefundResponse createToolboxPurchaseRefund(purchaseId, reasonRequest2)
+> CreateWorldMeReceiptRefundResponse createToolboxPurchaseRefund(purchaseId, reasonRequest)
 
 Refund a licence within 14 days while no published version of yours uses the asset. Ends the licence; the author's share is reversed.
 
@@ -283,10 +283,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = ToolboxApi();
 final purchaseId = purchaseId_example; // String | 
-final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
+final reasonRequest = ReasonRequest(); // ReasonRequest | 
 
 try {
-    final result = api_instance.createToolboxPurchaseRefund(purchaseId, reasonRequest2);
+    final result = api_instance.createToolboxPurchaseRefund(purchaseId, reasonRequest);
     print(result);
 } catch (e) {
     print('Exception when calling ToolboxApi->createToolboxPurchaseRefund: $e\n');
@@ -298,7 +298,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **purchaseId** | **String**|  | 
- **reasonRequest2** | **ReasonRequest2**|  | [optional] 
+ **reasonRequest** | **ReasonRequest**|  | [optional] 
 
 ### Return type
 

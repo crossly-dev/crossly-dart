@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,24 +13,24 @@ part of openapi.api;
 class ListMarketBullionItem {
   /// Returns a new [ListMarketBullionItem] instance.
   ListMarketBullionItem({
-    @required this.id,
-    @required this.name,
-    @required this.path,
+    required this.id,
+    required this.name,
+    required this.path,
     this.imageUrl,
     this.thumbUrl,
     this.brand,
     this.model,
-    @required this.metal,
-    @required this.form,
-    @required this.size,
-    @required this.fineTroyOz,
+    required this.metal,
+    required this.form,
+    required this.size,
+    required this.fineTroyOz,
     this.lowestAskCents,
     this.lastSaleCents,
     this.meltCents,
     this.premiumCents,
     this.premiumPct,
     this.pricePerOzCents,
-    @required this.popularity,
+    required this.popularity,
   });
 
   String id;
@@ -39,13 +39,13 @@ class ListMarketBullionItem {
 
   String path;
 
-  String imageUrl;
+  String? imageUrl;
 
-  String thumbUrl;
+  String? thumbUrl;
 
-  String brand;
+  String? brand;
 
-  String model;
+  String? model;
 
   ListMarketBullionItemMetalEnum metal;
 
@@ -56,221 +56,286 @@ class ListMarketBullionItem {
   num fineTroyOz;
 
   /// Lowest open ask in any condition; null = nobody is selling it yet.
-  num lowestAskCents;
+  num? lowestAskCents;
 
-  num lastSaleCents;
+  num? lastSaleCents;
 
-  num meltCents;
+  num? meltCents;
 
-  num premiumCents;
+  num? premiumCents;
 
-  num premiumPct;
+  num? premiumPct;
 
-  num pricePerOzCents;
+  num? pricePerOzCents;
 
   num popularity;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListMarketBullionItem &&
-     other.id == id &&
-     other.name == name &&
-     other.path == path &&
-     other.imageUrl == imageUrl &&
-     other.thumbUrl == thumbUrl &&
-     other.brand == brand &&
-     other.model == model &&
-     other.metal == metal &&
-     other.form == form &&
-     other.size == size &&
-     other.fineTroyOz == fineTroyOz &&
-     other.lowestAskCents == lowestAskCents &&
-     other.lastSaleCents == lastSaleCents &&
-     other.meltCents == meltCents &&
-     other.premiumCents == premiumCents &&
-     other.premiumPct == premiumPct &&
-     other.pricePerOzCents == pricePerOzCents &&
-     other.popularity == popularity;
+    other.id == id &&
+    other.name == name &&
+    other.path == path &&
+    other.imageUrl == imageUrl &&
+    other.thumbUrl == thumbUrl &&
+    other.brand == brand &&
+    other.model == model &&
+    other.metal == metal &&
+    other.form == form &&
+    other.size == size &&
+    other.fineTroyOz == fineTroyOz &&
+    other.lowestAskCents == lowestAskCents &&
+    other.lastSaleCents == lastSaleCents &&
+    other.meltCents == meltCents &&
+    other.premiumCents == premiumCents &&
+    other.premiumPct == premiumPct &&
+    other.pricePerOzCents == pricePerOzCents &&
+    other.popularity == popularity;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (path == null ? 0 : path.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (thumbUrl == null ? 0 : thumbUrl.hashCode) +
-    (brand == null ? 0 : brand.hashCode) +
-    (model == null ? 0 : model.hashCode) +
-    (metal == null ? 0 : metal.hashCode) +
-    (form == null ? 0 : form.hashCode) +
-    (size == null ? 0 : size.hashCode) +
-    (fineTroyOz == null ? 0 : fineTroyOz.hashCode) +
-    (lowestAskCents == null ? 0 : lowestAskCents.hashCode) +
-    (lastSaleCents == null ? 0 : lastSaleCents.hashCode) +
-    (meltCents == null ? 0 : meltCents.hashCode) +
-    (premiumCents == null ? 0 : premiumCents.hashCode) +
-    (premiumPct == null ? 0 : premiumPct.hashCode) +
-    (pricePerOzCents == null ? 0 : pricePerOzCents.hashCode) +
-    (popularity == null ? 0 : popularity.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (name.hashCode) +
+    (path.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (thumbUrl == null ? 0 : thumbUrl!.hashCode) +
+    (brand == null ? 0 : brand!.hashCode) +
+    (model == null ? 0 : model!.hashCode) +
+    (metal.hashCode) +
+    (form.hashCode) +
+    (size.hashCode) +
+    (fineTroyOz.hashCode) +
+    (lowestAskCents == null ? 0 : lowestAskCents!.hashCode) +
+    (lastSaleCents == null ? 0 : lastSaleCents!.hashCode) +
+    (meltCents == null ? 0 : meltCents!.hashCode) +
+    (premiumCents == null ? 0 : premiumCents!.hashCode) +
+    (premiumPct == null ? 0 : premiumPct!.hashCode) +
+    (pricePerOzCents == null ? 0 : pricePerOzCents!.hashCode) +
+    (popularity.hashCode);
 
   @override
   String toString() => 'ListMarketBullionItem[id=$id, name=$name, path=$path, imageUrl=$imageUrl, thumbUrl=$thumbUrl, brand=$brand, model=$model, metal=$metal, form=$form, size=$size, fineTroyOz=$fineTroyOz, lowestAskCents=$lowestAskCents, lastSaleCents=$lastSaleCents, meltCents=$meltCents, premiumCents=$premiumCents, premiumPct=$premiumPct, pricePerOzCents=$pricePerOzCents, popularity=$popularity]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'name'] = name;
-      json[r'path'] = path;
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+      json[r'path'] = this.path;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-    if (thumbUrl != null) {
-      json[r'thumbUrl'] = thumbUrl;
+    if (this.thumbUrl != null) {
+      json[r'thumbUrl'] = this.thumbUrl;
+    } else {
+      json[r'thumbUrl'] = null;
     }
-    if (brand != null) {
-      json[r'brand'] = brand;
+    if (this.brand != null) {
+      json[r'brand'] = this.brand;
+    } else {
+      json[r'brand'] = null;
     }
-    if (model != null) {
-      json[r'model'] = model;
+    if (this.model != null) {
+      json[r'model'] = this.model;
+    } else {
+      json[r'model'] = null;
     }
-      json[r'metal'] = metal;
-      json[r'form'] = form;
-      json[r'size'] = size;
-      json[r'fineTroyOz'] = fineTroyOz;
-    if (lowestAskCents != null) {
-      json[r'lowestAskCents'] = lowestAskCents;
+      json[r'metal'] = this.metal;
+      json[r'form'] = this.form;
+      json[r'size'] = this.size;
+      json[r'fineTroyOz'] = this.fineTroyOz;
+    if (this.lowestAskCents != null) {
+      json[r'lowestAskCents'] = this.lowestAskCents;
+    } else {
+      json[r'lowestAskCents'] = null;
     }
-    if (lastSaleCents != null) {
-      json[r'lastSaleCents'] = lastSaleCents;
+    if (this.lastSaleCents != null) {
+      json[r'lastSaleCents'] = this.lastSaleCents;
+    } else {
+      json[r'lastSaleCents'] = null;
     }
-    if (meltCents != null) {
-      json[r'meltCents'] = meltCents;
+    if (this.meltCents != null) {
+      json[r'meltCents'] = this.meltCents;
+    } else {
+      json[r'meltCents'] = null;
     }
-    if (premiumCents != null) {
-      json[r'premiumCents'] = premiumCents;
+    if (this.premiumCents != null) {
+      json[r'premiumCents'] = this.premiumCents;
+    } else {
+      json[r'premiumCents'] = null;
     }
-    if (premiumPct != null) {
-      json[r'premiumPct'] = premiumPct;
+    if (this.premiumPct != null) {
+      json[r'premiumPct'] = this.premiumPct;
+    } else {
+      json[r'premiumPct'] = null;
     }
-    if (pricePerOzCents != null) {
-      json[r'pricePerOzCents'] = pricePerOzCents;
+    if (this.pricePerOzCents != null) {
+      json[r'pricePerOzCents'] = this.pricePerOzCents;
+    } else {
+      json[r'pricePerOzCents'] = null;
     }
-      json[r'popularity'] = popularity;
+      json[r'popularity'] = this.popularity;
     return json;
   }
 
   /// Returns a new [ListMarketBullionItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListMarketBullionItem fromJson(dynamic value) {
+  static ListMarketBullionItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListMarketBullionItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListMarketBullionItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListMarketBullionItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListMarketBullionItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'path'), 'Required key "ListMarketBullionItem[path]" is missing from JSON.');
+        assert(json[r'path'] != null, 'Required key "ListMarketBullionItem[path]" has a null value in JSON.');
+        assert(json.containsKey(r'metal'), 'Required key "ListMarketBullionItem[metal]" is missing from JSON.');
+        assert(json[r'metal'] != null, 'Required key "ListMarketBullionItem[metal]" has a null value in JSON.');
+        assert(json.containsKey(r'form'), 'Required key "ListMarketBullionItem[form]" is missing from JSON.');
+        assert(json[r'form'] != null, 'Required key "ListMarketBullionItem[form]" has a null value in JSON.');
+        assert(json.containsKey(r'size'), 'Required key "ListMarketBullionItem[size]" is missing from JSON.');
+        assert(json[r'size'] != null, 'Required key "ListMarketBullionItem[size]" has a null value in JSON.');
+        assert(json.containsKey(r'fineTroyOz'), 'Required key "ListMarketBullionItem[fineTroyOz]" is missing from JSON.');
+        assert(json[r'fineTroyOz'] != null, 'Required key "ListMarketBullionItem[fineTroyOz]" has a null value in JSON.');
+        assert(json.containsKey(r'popularity'), 'Required key "ListMarketBullionItem[popularity]" is missing from JSON.');
+        assert(json[r'popularity'] != null, 'Required key "ListMarketBullionItem[popularity]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListMarketBullionItem(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
-        path: mapValueOfType<String>(json, r'path'),
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        path: mapValueOfType<String>(json, r'path')!,
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
         thumbUrl: mapValueOfType<String>(json, r'thumbUrl'),
         brand: mapValueOfType<String>(json, r'brand'),
         model: mapValueOfType<String>(json, r'model'),
-        metal: ListMarketBullionItemMetalEnum.fromJson(json[r'metal']),
-        form: ListMarketBullionItemFormEnum.fromJson(json[r'form']),
-        size: ListMarketBullionItemSizeEnum.fromJson(json[r'size']),
-        fineTroyOz: json[r'fineTroyOz'] == null
-          ? null
-          : num.parse(json[r'fineTroyOz'].toString()),
+        metal: ListMarketBullionItemMetalEnum.fromJson(json[r'metal'])!,
+        form: ListMarketBullionItemFormEnum.fromJson(json[r'form'])!,
+        size: ListMarketBullionItemSizeEnum.fromJson(json[r'size'])!,
+        fineTroyOz: num.parse('${json[r'fineTroyOz']}'),
         lowestAskCents: json[r'lowestAskCents'] == null
-          ? null
-          : num.parse(json[r'lowestAskCents'].toString()),
+            ? null
+            : num.parse('${json[r'lowestAskCents']}'),
         lastSaleCents: json[r'lastSaleCents'] == null
-          ? null
-          : num.parse(json[r'lastSaleCents'].toString()),
+            ? null
+            : num.parse('${json[r'lastSaleCents']}'),
         meltCents: json[r'meltCents'] == null
-          ? null
-          : num.parse(json[r'meltCents'].toString()),
+            ? null
+            : num.parse('${json[r'meltCents']}'),
         premiumCents: json[r'premiumCents'] == null
-          ? null
-          : num.parse(json[r'premiumCents'].toString()),
+            ? null
+            : num.parse('${json[r'premiumCents']}'),
         premiumPct: json[r'premiumPct'] == null
-          ? null
-          : num.parse(json[r'premiumPct'].toString()),
+            ? null
+            : num.parse('${json[r'premiumPct']}'),
         pricePerOzCents: json[r'pricePerOzCents'] == null
-          ? null
-          : num.parse(json[r'pricePerOzCents'].toString()),
-        popularity: json[r'popularity'] == null
-          ? null
-          : num.parse(json[r'popularity'].toString()),
+            ? null
+            : num.parse('${json[r'pricePerOzCents']}'),
+        popularity: num.parse('${json[r'popularity']}'),
       );
     }
     return null;
   }
 
-  static List<ListMarketBullionItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListMarketBullionItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListMarketBullionItem>[];
+  static List<ListMarketBullionItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListMarketBullionItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListMarketBullionItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListMarketBullionItem> mapFromJson(dynamic json) {
     final map = <String, ListMarketBullionItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListMarketBullionItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListMarketBullionItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListMarketBullionItem-objects as value to a dart map
-  static Map<String, List<ListMarketBullionItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListMarketBullionItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListMarketBullionItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListMarketBullionItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListMarketBullionItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'name',
+    'path',
+    'metal',
+    'form',
+    'size',
+    'fineTroyOz',
+    'popularity',
+  };
 }
 
 
-class ListMarketBullionItemMetalEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListMarketBullionItemMetalEnum._(this.value);
+enum ListMarketBullionItemMetalEnum {
+  gold._(r'gold'),
+  silver._(r'silver'),
+  platinum._(r'platinum'),
+  palladium._(r'palladium'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListMarketBullionItemMetalEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const gold = ListMarketBullionItemMetalEnum._(r'gold');
-  static const silver = ListMarketBullionItemMetalEnum._(r'silver');
-  static const platinum = ListMarketBullionItemMetalEnum._(r'platinum');
-  static const palladium = ListMarketBullionItemMetalEnum._(r'palladium');
+  /// Returns the instance of [ListMarketBullionItemMetalEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListMarketBullionItemMetalEnum? fromJson(dynamic value) => ListMarketBullionItemMetalEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListMarketBullionItemMetalEnum].
-  static const values = <ListMarketBullionItemMetalEnum>[
-    gold,
-    silver,
-    platinum,
-    palladium,
-  ];
-
-  static ListMarketBullionItemMetalEnum fromJson(dynamic value) =>
-    ListMarketBullionItemMetalEnumTypeTransformer().decode(value);
-
-  static List<ListMarketBullionItemMetalEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListMarketBullionItemMetalEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListMarketBullionItemMetalEnum>[];
+  /// Returns a [List] containing instances of [ListMarketBullionItemMetalEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListMarketBullionItemMetalEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListMarketBullionItemMetalEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListMarketBullionItemMetalEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListMarketBullionItemMetalEnum] to String,
@@ -280,9 +345,10 @@ class ListMarketBullionItemMetalEnumTypeTransformer {
 
   const ListMarketBullionItemMetalEnumTypeTransformer._();
 
-  String encode(ListMarketBullionItemMetalEnum data) => data.value;
+  String encode(ListMarketBullionItemMetalEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListMarketBullionItemMetalEnum.
+  /// Returns the instance of [ListMarketBullionItemMetalEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -290,15 +356,18 @@ class ListMarketBullionItemMetalEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListMarketBullionItemMetalEnum decode(dynamic data, {bool allowNull}) {
+  ListMarketBullionItemMetalEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListMarketBullionItemMetalEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'gold': return ListMarketBullionItemMetalEnum.gold;
         case r'silver': return ListMarketBullionItemMetalEnum.silver;
         case r'platinum': return ListMarketBullionItemMetalEnum.platinum;
         case r'palladium': return ListMarketBullionItemMetalEnum.palladium;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -306,42 +375,48 @@ class ListMarketBullionItemMetalEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListMarketBullionItemMetalEnumTypeTransformer] instance.
-  static ListMarketBullionItemMetalEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListMarketBullionItemMetalEnumTypeTransformer? _instance;
 }
 
 
 
-class ListMarketBullionItemFormEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListMarketBullionItemFormEnum._(this.value);
+enum ListMarketBullionItemFormEnum {
+  bullionCoin._(r'bullion_coin'),
+  bar._(r'bar'),
+  round._(r'round'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListMarketBullionItemFormEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const bullionCoin = ListMarketBullionItemFormEnum._(r'bullion_coin');
-  static const bar = ListMarketBullionItemFormEnum._(r'bar');
-  static const round = ListMarketBullionItemFormEnum._(r'round');
+  /// Returns the instance of [ListMarketBullionItemFormEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListMarketBullionItemFormEnum? fromJson(dynamic value) => ListMarketBullionItemFormEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListMarketBullionItemFormEnum].
-  static const values = <ListMarketBullionItemFormEnum>[
-    bullionCoin,
-    bar,
-    round,
-  ];
-
-  static ListMarketBullionItemFormEnum fromJson(dynamic value) =>
-    ListMarketBullionItemFormEnumTypeTransformer().decode(value);
-
-  static List<ListMarketBullionItemFormEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListMarketBullionItemFormEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListMarketBullionItemFormEnum>[];
+  /// Returns a [List] containing instances of [ListMarketBullionItemFormEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListMarketBullionItemFormEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListMarketBullionItemFormEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListMarketBullionItemFormEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListMarketBullionItemFormEnum] to String,
@@ -351,9 +426,10 @@ class ListMarketBullionItemFormEnumTypeTransformer {
 
   const ListMarketBullionItemFormEnumTypeTransformer._();
 
-  String encode(ListMarketBullionItemFormEnum data) => data.value;
+  String encode(ListMarketBullionItemFormEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListMarketBullionItemFormEnum.
+  /// Returns the instance of [ListMarketBullionItemFormEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -361,14 +437,17 @@ class ListMarketBullionItemFormEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListMarketBullionItemFormEnum decode(dynamic data, {bool allowNull}) {
+  ListMarketBullionItemFormEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListMarketBullionItemFormEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'bullion_coin': return ListMarketBullionItemFormEnum.bullionCoin;
         case r'bar': return ListMarketBullionItemFormEnum.bar;
         case r'round': return ListMarketBullionItemFormEnum.round;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -376,52 +455,53 @@ class ListMarketBullionItemFormEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListMarketBullionItemFormEnumTypeTransformer] instance.
-  static ListMarketBullionItemFormEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListMarketBullionItemFormEnumTypeTransformer? _instance;
 }
 
 
 
-class ListMarketBullionItemSizeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListMarketBullionItemSizeEnum._(this.value);
+enum ListMarketBullionItemSizeEnum {
+  quarter._(r'quarter'),
+  fractional._(r'fractional'),
+  half._(r'half'),
+  one._(r'one'),
+  twoFive._(r'two-five'),
+  ten._(r'ten'),
+  kilo._(r'kilo'),
+  large._(r'large'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListMarketBullionItemSizeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const quarter = ListMarketBullionItemSizeEnum._(r'quarter');
-  static const fractional = ListMarketBullionItemSizeEnum._(r'fractional');
-  static const half = ListMarketBullionItemSizeEnum._(r'half');
-  static const one = ListMarketBullionItemSizeEnum._(r'one');
-  static const twoFive = ListMarketBullionItemSizeEnum._(r'two-five');
-  static const ten = ListMarketBullionItemSizeEnum._(r'ten');
-  static const kilo = ListMarketBullionItemSizeEnum._(r'kilo');
-  static const large = ListMarketBullionItemSizeEnum._(r'large');
+  /// Returns the instance of [ListMarketBullionItemSizeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListMarketBullionItemSizeEnum? fromJson(dynamic value) => ListMarketBullionItemSizeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListMarketBullionItemSizeEnum].
-  static const values = <ListMarketBullionItemSizeEnum>[
-    quarter,
-    fractional,
-    half,
-    one,
-    twoFive,
-    ten,
-    kilo,
-    large,
-  ];
-
-  static ListMarketBullionItemSizeEnum fromJson(dynamic value) =>
-    ListMarketBullionItemSizeEnumTypeTransformer().decode(value);
-
-  static List<ListMarketBullionItemSizeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListMarketBullionItemSizeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListMarketBullionItemSizeEnum>[];
+  /// Returns a [List] containing instances of [ListMarketBullionItemSizeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListMarketBullionItemSizeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListMarketBullionItemSizeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListMarketBullionItemSizeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListMarketBullionItemSizeEnum] to String,
@@ -431,9 +511,10 @@ class ListMarketBullionItemSizeEnumTypeTransformer {
 
   const ListMarketBullionItemSizeEnumTypeTransformer._();
 
-  String encode(ListMarketBullionItemSizeEnum data) => data.value;
+  String encode(ListMarketBullionItemSizeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListMarketBullionItemSizeEnum.
+  /// Returns the instance of [ListMarketBullionItemSizeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -441,9 +522,12 @@ class ListMarketBullionItemSizeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListMarketBullionItemSizeEnum decode(dynamic data, {bool allowNull}) {
+  ListMarketBullionItemSizeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListMarketBullionItemSizeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'quarter': return ListMarketBullionItemSizeEnum.quarter;
         case r'fractional': return ListMarketBullionItemSizeEnum.fractional;
         case r'half': return ListMarketBullionItemSizeEnum.half;
@@ -453,7 +537,7 @@ class ListMarketBullionItemSizeEnumTypeTransformer {
         case r'kilo': return ListMarketBullionItemSizeEnum.kilo;
         case r'large': return ListMarketBullionItemSizeEnum.large;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -461,8 +545,8 @@ class ListMarketBullionItemSizeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListMarketBullionItemSizeEnumTypeTransformer] instance.
-  static ListMarketBullionItemSizeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListMarketBullionItemSizeEnumTypeTransformer? _instance;
 }
 
 

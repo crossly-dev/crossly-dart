@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetDiscountHolderResponseDataUsage {
   /// Returns a new [GetDiscountHolderResponseDataUsage] instance.
   GetDiscountHolderResponseDataUsage({
-    @required this.uses,
-    @required this.givenCents,
+    required this.uses,
+    required this.givenCents,
   });
 
   num uses;
@@ -23,73 +23,95 @@ class GetDiscountHolderResponseDataUsage {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetDiscountHolderResponseDataUsage &&
-     other.uses == uses &&
-     other.givenCents == givenCents;
+    other.uses == uses &&
+    other.givenCents == givenCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (uses == null ? 0 : uses.hashCode) +
-    (givenCents == null ? 0 : givenCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (uses.hashCode) +
+    (givenCents.hashCode);
 
   @override
   String toString() => 'GetDiscountHolderResponseDataUsage[uses=$uses, givenCents=$givenCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'uses'] = uses;
-      json[r'givenCents'] = givenCents;
+      json[r'uses'] = this.uses;
+      json[r'givenCents'] = this.givenCents;
     return json;
   }
 
   /// Returns a new [GetDiscountHolderResponseDataUsage] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetDiscountHolderResponseDataUsage fromJson(dynamic value) {
+  static GetDiscountHolderResponseDataUsage? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'uses'), 'Required key "GetDiscountHolderResponseDataUsage[uses]" is missing from JSON.');
+        assert(json[r'uses'] != null, 'Required key "GetDiscountHolderResponseDataUsage[uses]" has a null value in JSON.');
+        assert(json.containsKey(r'givenCents'), 'Required key "GetDiscountHolderResponseDataUsage[givenCents]" is missing from JSON.');
+        assert(json[r'givenCents'] != null, 'Required key "GetDiscountHolderResponseDataUsage[givenCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetDiscountHolderResponseDataUsage(
-        uses: json[r'uses'] == null
-          ? null
-          : num.parse(json[r'uses'].toString()),
-        givenCents: json[r'givenCents'] == null
-          ? null
-          : num.parse(json[r'givenCents'].toString()),
+        uses: num.parse('${json[r'uses']}'),
+        givenCents: num.parse('${json[r'givenCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetDiscountHolderResponseDataUsage> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDiscountHolderResponseDataUsage.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDiscountHolderResponseDataUsage>[];
+  static List<GetDiscountHolderResponseDataUsage> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDiscountHolderResponseDataUsage>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDiscountHolderResponseDataUsage.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetDiscountHolderResponseDataUsage> mapFromJson(dynamic json) {
     final map = <String, GetDiscountHolderResponseDataUsage>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetDiscountHolderResponseDataUsage.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetDiscountHolderResponseDataUsage.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetDiscountHolderResponseDataUsage-objects as value to a dart map
-  static Map<String, List<GetDiscountHolderResponseDataUsage>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetDiscountHolderResponseDataUsage>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetDiscountHolderResponseDataUsage>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetDiscountHolderResponseDataUsage.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetDiscountHolderResponseDataUsage.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'uses',
+    'givenCents',
+  };
 }
 

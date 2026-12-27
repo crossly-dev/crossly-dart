@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,36 +11,42 @@
 part of openapi.api;
 
 
-class CreateProductFeedRequestFiltersConditionsItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateProductFeedRequestFiltersConditionsItem._(this.value);
+enum CreateProductFeedRequestFiltersConditionsItem {
+  new_._(r'new'),
+  used._(r'used'),
+  refurbished._(r'refurbished'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateProductFeedRequestFiltersConditionsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const new_ = CreateProductFeedRequestFiltersConditionsItem._(r'new');
-  static const refurbished = CreateProductFeedRequestFiltersConditionsItem._(r'refurbished');
-  static const used = CreateProductFeedRequestFiltersConditionsItem._(r'used');
+  /// Returns the instance of [CreateProductFeedRequestFiltersConditionsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateProductFeedRequestFiltersConditionsItem? fromJson(dynamic value) => CreateProductFeedRequestFiltersConditionsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateProductFeedRequestFiltersConditionsItem].
-  static const values = <CreateProductFeedRequestFiltersConditionsItem>[
-    new_,
-    refurbished,
-    used,
-  ];
-
-  static CreateProductFeedRequestFiltersConditionsItem fromJson(dynamic value) =>
-    CreateProductFeedRequestFiltersConditionsItemTypeTransformer().decode(value);
-
-  static List<CreateProductFeedRequestFiltersConditionsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductFeedRequestFiltersConditionsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductFeedRequestFiltersConditionsItem>[];
+  /// Returns a [List] containing instances of [CreateProductFeedRequestFiltersConditionsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateProductFeedRequestFiltersConditionsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductFeedRequestFiltersConditionsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductFeedRequestFiltersConditionsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateProductFeedRequestFiltersConditionsItem] to String,
@@ -50,9 +56,11 @@ class CreateProductFeedRequestFiltersConditionsItemTypeTransformer {
 
   const CreateProductFeedRequestFiltersConditionsItemTypeTransformer._();
 
-  String encode(CreateProductFeedRequestFiltersConditionsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateProductFeedRequestFiltersConditionsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateProductFeedRequestFiltersConditionsItem.
+  /// Returns the instance of [CreateProductFeedRequestFiltersConditionsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -60,14 +68,17 @@ class CreateProductFeedRequestFiltersConditionsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateProductFeedRequestFiltersConditionsItem decode(dynamic data, {bool allowNull}) {
+  CreateProductFeedRequestFiltersConditionsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateProductFeedRequestFiltersConditionsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'new': return CreateProductFeedRequestFiltersConditionsItem.new_;
-        case r'refurbished': return CreateProductFeedRequestFiltersConditionsItem.refurbished;
         case r'used': return CreateProductFeedRequestFiltersConditionsItem.used;
+        case r'refurbished': return CreateProductFeedRequestFiltersConditionsItem.refurbished;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -75,7 +86,7 @@ class CreateProductFeedRequestFiltersConditionsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateProductFeedRequestFiltersConditionsItemTypeTransformer] instance.
-  static CreateProductFeedRequestFiltersConditionsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateProductFeedRequestFiltersConditionsItemTypeTransformer? _instance;
 }
 

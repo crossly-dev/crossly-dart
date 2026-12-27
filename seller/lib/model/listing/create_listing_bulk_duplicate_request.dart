@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -23,51 +23,77 @@ class CreateListingBulkDuplicateRequest {
   List<String> ids;
 
   /// Copy the photos and video (default true).
-  bool keepPhotos;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? keepPhotos;
 
   /// Copy the per-marketplace overrides (default true).
-  bool keepPlatformOverrides;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? keepPlatformOverrides;
 
   /// Leave the copy's SKU empty (default true); false keeps the original's.
-  bool resetSku;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? resetSku;
 
   /// 'none' (default) no inventory item, 'same' share the original's stock, 'new' a new item per copy.
-  CreateListingBulkDuplicateRequestInventoryEnum inventory;
+  CreateListingBulkDuplicateRequestInventoryEnum? inventory;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingBulkDuplicateRequest &&
-     other.ids == ids &&
-     other.keepPhotos == keepPhotos &&
-     other.keepPlatformOverrides == keepPlatformOverrides &&
-     other.resetSku == resetSku &&
-     other.inventory == inventory;
+    _deepEquality.equals(other.ids, ids) &&
+    other.keepPhotos == keepPhotos &&
+    other.keepPlatformOverrides == keepPlatformOverrides &&
+    other.resetSku == resetSku &&
+    other.inventory == inventory;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (ids == null ? 0 : ids.hashCode) +
-    (keepPhotos == null ? 0 : keepPhotos.hashCode) +
-    (keepPlatformOverrides == null ? 0 : keepPlatformOverrides.hashCode) +
-    (resetSku == null ? 0 : resetSku.hashCode) +
-    (inventory == null ? 0 : inventory.hashCode);
+    // ignore: unnecessary_parenthesis
+    (ids.hashCode) +
+    (keepPhotos == null ? 0 : keepPhotos!.hashCode) +
+    (keepPlatformOverrides == null ? 0 : keepPlatformOverrides!.hashCode) +
+    (resetSku == null ? 0 : resetSku!.hashCode) +
+    (inventory == null ? 0 : inventory!.hashCode);
 
   @override
   String toString() => 'CreateListingBulkDuplicateRequest[ids=$ids, keepPhotos=$keepPhotos, keepPlatformOverrides=$keepPlatformOverrides, resetSku=$resetSku, inventory=$inventory]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'ids'] = ids;
-    if (keepPhotos != null) {
-      json[r'keepPhotos'] = keepPhotos;
+      json[r'ids'] = this.ids;
+    if (this.keepPhotos != null) {
+      json[r'keepPhotos'] = this.keepPhotos;
+    } else {
+      json[r'keepPhotos'] = null;
     }
-    if (keepPlatformOverrides != null) {
-      json[r'keepPlatformOverrides'] = keepPlatformOverrides;
+    if (this.keepPlatformOverrides != null) {
+      json[r'keepPlatformOverrides'] = this.keepPlatformOverrides;
+    } else {
+      json[r'keepPlatformOverrides'] = null;
     }
-    if (resetSku != null) {
-      json[r'resetSku'] = resetSku;
+    if (this.resetSku != null) {
+      json[r'resetSku'] = this.resetSku;
+    } else {
+      json[r'resetSku'] = null;
     }
-    if (inventory != null) {
-      json[r'inventory'] = inventory;
+    if (this.inventory != null) {
+      json[r'inventory'] = this.inventory;
+    } else {
+      json[r'inventory'] = null;
     }
     return json;
   }
@@ -75,13 +101,23 @@ class CreateListingBulkDuplicateRequest {
   /// Returns a new [CreateListingBulkDuplicateRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingBulkDuplicateRequest fromJson(dynamic value) {
+  static CreateListingBulkDuplicateRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'ids'), 'Required key "CreateListingBulkDuplicateRequest[ids]" is missing from JSON.');
+        assert(json[r'ids'] != null, 'Required key "CreateListingBulkDuplicateRequest[ids]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateListingBulkDuplicateRequest(
-        ids: json[r'ids'] is List
-          ? (json[r'ids'] as List).cast<String>()
-          : null,
+        ids: json[r'ids'] is Iterable
+            ? (json[r'ids'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         keepPhotos: mapValueOfType<bool>(json, r'keepPhotos'),
         keepPlatformOverrides: mapValueOfType<bool>(json, r'keepPlatformOverrides'),
         resetSku: mapValueOfType<bool>(json, r'resetSku'),
@@ -91,70 +127,89 @@ class CreateListingBulkDuplicateRequest {
     return null;
   }
 
-  static List<CreateListingBulkDuplicateRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkDuplicateRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkDuplicateRequest>[];
+  static List<CreateListingBulkDuplicateRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkDuplicateRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkDuplicateRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingBulkDuplicateRequest> mapFromJson(dynamic json) {
     final map = <String, CreateListingBulkDuplicateRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingBulkDuplicateRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingBulkDuplicateRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingBulkDuplicateRequest-objects as value to a dart map
-  static Map<String, List<CreateListingBulkDuplicateRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingBulkDuplicateRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingBulkDuplicateRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingBulkDuplicateRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingBulkDuplicateRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'ids',
+  };
 }
 
 /// 'none' (default) no inventory item, 'same' share the original's stock, 'new' a new item per copy.
-class CreateListingBulkDuplicateRequestInventoryEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingBulkDuplicateRequestInventoryEnum._(this.value);
+enum CreateListingBulkDuplicateRequestInventoryEnum {
+  same._(r'same'),
+  new_._(r'new'),
+  none._(r'none'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingBulkDuplicateRequestInventoryEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const same = CreateListingBulkDuplicateRequestInventoryEnum._(r'same');
-  static const new_ = CreateListingBulkDuplicateRequestInventoryEnum._(r'new');
-  static const none = CreateListingBulkDuplicateRequestInventoryEnum._(r'none');
+  /// Returns the instance of [CreateListingBulkDuplicateRequestInventoryEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingBulkDuplicateRequestInventoryEnum? fromJson(dynamic value) => CreateListingBulkDuplicateRequestInventoryEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingBulkDuplicateRequestInventoryEnum].
-  static const values = <CreateListingBulkDuplicateRequestInventoryEnum>[
-    same,
-    new_,
-    none,
-  ];
-
-  static CreateListingBulkDuplicateRequestInventoryEnum fromJson(dynamic value) =>
-    CreateListingBulkDuplicateRequestInventoryEnumTypeTransformer().decode(value);
-
-  static List<CreateListingBulkDuplicateRequestInventoryEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkDuplicateRequestInventoryEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkDuplicateRequestInventoryEnum>[];
+  /// Returns a [List] containing instances of [CreateListingBulkDuplicateRequestInventoryEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingBulkDuplicateRequestInventoryEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkDuplicateRequestInventoryEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkDuplicateRequestInventoryEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingBulkDuplicateRequestInventoryEnum] to String,
@@ -164,9 +219,10 @@ class CreateListingBulkDuplicateRequestInventoryEnumTypeTransformer {
 
   const CreateListingBulkDuplicateRequestInventoryEnumTypeTransformer._();
 
-  String encode(CreateListingBulkDuplicateRequestInventoryEnum data) => data.value;
+  String encode(CreateListingBulkDuplicateRequestInventoryEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingBulkDuplicateRequestInventoryEnum.
+  /// Returns the instance of [CreateListingBulkDuplicateRequestInventoryEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -174,14 +230,17 @@ class CreateListingBulkDuplicateRequestInventoryEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingBulkDuplicateRequestInventoryEnum decode(dynamic data, {bool allowNull}) {
+  CreateListingBulkDuplicateRequestInventoryEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingBulkDuplicateRequestInventoryEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'same': return CreateListingBulkDuplicateRequestInventoryEnum.same;
         case r'new': return CreateListingBulkDuplicateRequestInventoryEnum.new_;
         case r'none': return CreateListingBulkDuplicateRequestInventoryEnum.none;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -189,8 +248,8 @@ class CreateListingBulkDuplicateRequestInventoryEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateListingBulkDuplicateRequestInventoryEnumTypeTransformer] instance.
-  static CreateListingBulkDuplicateRequestInventoryEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingBulkDuplicateRequestInventoryEnumTypeTransformer? _instance;
 }
 
 

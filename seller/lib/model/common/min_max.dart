@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class MinMax {
   /// Returns a new [MinMax] instance.
   MinMax({
-    @required this.min,
-    @required this.max,
+    required this.min,
+    required this.max,
   });
 
   num min;
@@ -23,73 +23,95 @@ class MinMax {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is MinMax &&
-     other.min == min &&
-     other.max == max;
+    other.min == min &&
+    other.max == max;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (min == null ? 0 : min.hashCode) +
-    (max == null ? 0 : max.hashCode);
+    // ignore: unnecessary_parenthesis
+    (min.hashCode) +
+    (max.hashCode);
 
   @override
   String toString() => 'MinMax[min=$min, max=$max]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'min'] = min;
-      json[r'max'] = max;
+      json[r'min'] = this.min;
+      json[r'max'] = this.max;
     return json;
   }
 
   /// Returns a new [MinMax] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static MinMax fromJson(dynamic value) {
+  static MinMax? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'min'), 'Required key "MinMax[min]" is missing from JSON.');
+        assert(json[r'min'] != null, 'Required key "MinMax[min]" has a null value in JSON.');
+        assert(json.containsKey(r'max'), 'Required key "MinMax[max]" is missing from JSON.');
+        assert(json[r'max'] != null, 'Required key "MinMax[max]" has a null value in JSON.');
+        return true;
+      }());
+
       return MinMax(
-        min: json[r'min'] == null
-          ? null
-          : num.parse(json[r'min'].toString()),
-        max: json[r'max'] == null
-          ? null
-          : num.parse(json[r'max'].toString()),
+        min: num.parse('${json[r'min']}'),
+        max: num.parse('${json[r'max']}'),
       );
     }
     return null;
   }
 
-  static List<MinMax> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(MinMax.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <MinMax>[];
+  static List<MinMax> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <MinMax>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = MinMax.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, MinMax> mapFromJson(dynamic json) {
     final map = <String, MinMax>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = MinMax.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = MinMax.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of MinMax-objects as value to a dart map
-  static Map<String, List<MinMax>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<MinMax>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<MinMax>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = MinMax.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = MinMax.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'min',
+    'max',
+  };
 }
 

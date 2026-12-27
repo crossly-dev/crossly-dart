@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,34 +13,46 @@ part of openapi.api;
 class CreateSpatialAuctionRoomBidRequest {
   /// Returns a new [CreateSpatialAuctionRoomBidRequest] instance.
   CreateSpatialAuctionRoomBidRequest({
-    this.amountCents,
+    required this.amountCents,
     this.lotId,
   });
 
-  Object amountCents;
+  Object? amountCents;
 
   /// Which lot the bidder MEANT.  Optional, and when present it is checked against the session's `current_lot_id` rather than used in its place — a caller holding a lot id from a catalogue read taken thirty seconds ago would otherwise bid on an item the auctioneer has already left. Omitting it accepts the rostrum's answer, which is what a client that trusts its stream should do.
-  String lotId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? lotId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateSpatialAuctionRoomBidRequest &&
-     other.amountCents == amountCents &&
-     other.lotId == lotId;
+    other.amountCents == amountCents &&
+    other.lotId == lotId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (lotId == null ? 0 : lotId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (amountCents == null ? 0 : amountCents!.hashCode) +
+    (lotId == null ? 0 : lotId!.hashCode);
 
   @override
   String toString() => 'CreateSpatialAuctionRoomBidRequest[amountCents=$amountCents, lotId=$lotId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'amountCents'] = amountCents == null ? null : amountCents;
-    if (lotId != null) {
-      json[r'lotId'] = lotId;
+    if (this.amountCents != null) {
+      json[r'amountCents'] = this.amountCents;
+    } else {
+      json[r'amountCents'] = null;
+    }
+    if (this.lotId != null) {
+      json[r'lotId'] = this.lotId;
+    } else {
+      json[r'lotId'] = null;
     }
     return json;
   }
@@ -48,9 +60,18 @@ class CreateSpatialAuctionRoomBidRequest {
   /// Returns a new [CreateSpatialAuctionRoomBidRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateSpatialAuctionRoomBidRequest fromJson(dynamic value) {
+  static CreateSpatialAuctionRoomBidRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'amountCents'), 'Required key "CreateSpatialAuctionRoomBidRequest[amountCents]" is missing from JSON.');
+        return true;
+      }());
+
       return CreateSpatialAuctionRoomBidRequest(
         amountCents: mapValueOfType<Object>(json, r'amountCents'),
         lotId: mapValueOfType<String>(json, r'lotId'),
@@ -59,36 +80,49 @@ class CreateSpatialAuctionRoomBidRequest {
     return null;
   }
 
-  static List<CreateSpatialAuctionRoomBidRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSpatialAuctionRoomBidRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSpatialAuctionRoomBidRequest>[];
+  static List<CreateSpatialAuctionRoomBidRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSpatialAuctionRoomBidRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSpatialAuctionRoomBidRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateSpatialAuctionRoomBidRequest> mapFromJson(dynamic json) {
     final map = <String, CreateSpatialAuctionRoomBidRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateSpatialAuctionRoomBidRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateSpatialAuctionRoomBidRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateSpatialAuctionRoomBidRequest-objects as value to a dart map
-  static Map<String, List<CreateSpatialAuctionRoomBidRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateSpatialAuctionRoomBidRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateSpatialAuctionRoomBidRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateSpatialAuctionRoomBidRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateSpatialAuctionRoomBidRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'amountCents',
+  };
 }
 

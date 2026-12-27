@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,18 +13,18 @@ part of openapi.api;
 class ListOfferRulesItem {
   /// Returns a new [ListOfferRulesItem] instance.
   ListOfferRulesItem({
-    @required this.id,
-    @required this.platform,
-    @required this.mode,
-    @required this.name,
-    @required this.active,
-    @required this.config,
-    @required this.workflowId,
+    required this.id,
+    required this.platform,
+    required this.mode,
+    required this.name,
+    required this.active,
+    required this.config,
+    required this.workflowId,
     this.storefrontId,
     this.lastRunAt,
-    @required this.runCount,
-    @required this.createdAt,
-    @required this.updatedAt,
+    required this.runCount,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
   String id;
@@ -42,9 +42,9 @@ class ListOfferRulesItem {
 
   String workflowId;
 
-  String storefrontId;
+  String? storefrontId;
 
-  String lastRunAt;
+  String? lastRunAt;
 
   num runCount;
 
@@ -54,147 +54,206 @@ class ListOfferRulesItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListOfferRulesItem &&
-     other.id == id &&
-     other.platform == platform &&
-     other.mode == mode &&
-     other.name == name &&
-     other.active == active &&
-     other.config == config &&
-     other.workflowId == workflowId &&
-     other.storefrontId == storefrontId &&
-     other.lastRunAt == lastRunAt &&
-     other.runCount == runCount &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt;
+    other.id == id &&
+    other.platform == platform &&
+    other.mode == mode &&
+    other.name == name &&
+    other.active == active &&
+    other.config == config &&
+    other.workflowId == workflowId &&
+    other.storefrontId == storefrontId &&
+    other.lastRunAt == lastRunAt &&
+    other.runCount == runCount &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (mode == null ? 0 : mode.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (active == null ? 0 : active.hashCode) +
-    (config == null ? 0 : config.hashCode) +
-    (workflowId == null ? 0 : workflowId.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (lastRunAt == null ? 0 : lastRunAt.hashCode) +
-    (runCount == null ? 0 : runCount.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (platform.hashCode) +
+    (mode.hashCode) +
+    (name.hashCode) +
+    (active.hashCode) +
+    (config.hashCode) +
+    (workflowId.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (lastRunAt == null ? 0 : lastRunAt!.hashCode) +
+    (runCount.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode);
 
   @override
   String toString() => 'ListOfferRulesItem[id=$id, platform=$platform, mode=$mode, name=$name, active=$active, config=$config, workflowId=$workflowId, storefrontId=$storefrontId, lastRunAt=$lastRunAt, runCount=$runCount, createdAt=$createdAt, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'platform'] = platform;
-      json[r'mode'] = mode;
-      json[r'name'] = name;
-      json[r'active'] = active;
-      json[r'config'] = config;
-      json[r'workflowId'] = workflowId;
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+      json[r'id'] = this.id;
+      json[r'platform'] = this.platform;
+      json[r'mode'] = this.mode;
+      json[r'name'] = this.name;
+      json[r'active'] = this.active;
+      json[r'config'] = this.config;
+      json[r'workflowId'] = this.workflowId;
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-    if (lastRunAt != null) {
-      json[r'lastRunAt'] = lastRunAt;
+    if (this.lastRunAt != null) {
+      json[r'lastRunAt'] = this.lastRunAt;
+    } else {
+      json[r'lastRunAt'] = null;
     }
-      json[r'runCount'] = runCount;
-      json[r'createdAt'] = createdAt;
-      json[r'updatedAt'] = updatedAt;
+      json[r'runCount'] = this.runCount;
+      json[r'createdAt'] = this.createdAt;
+      json[r'updatedAt'] = this.updatedAt;
     return json;
   }
 
   /// Returns a new [ListOfferRulesItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListOfferRulesItem fromJson(dynamic value) {
+  static ListOfferRulesItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListOfferRulesItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListOfferRulesItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'platform'), 'Required key "ListOfferRulesItem[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "ListOfferRulesItem[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'mode'), 'Required key "ListOfferRulesItem[mode]" is missing from JSON.');
+        assert(json[r'mode'] != null, 'Required key "ListOfferRulesItem[mode]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListOfferRulesItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListOfferRulesItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'active'), 'Required key "ListOfferRulesItem[active]" is missing from JSON.');
+        assert(json[r'active'] != null, 'Required key "ListOfferRulesItem[active]" has a null value in JSON.');
+        assert(json.containsKey(r'config'), 'Required key "ListOfferRulesItem[config]" is missing from JSON.');
+        assert(json[r'config'] != null, 'Required key "ListOfferRulesItem[config]" has a null value in JSON.');
+        assert(json.containsKey(r'workflowId'), 'Required key "ListOfferRulesItem[workflowId]" is missing from JSON.');
+        assert(json[r'workflowId'] != null, 'Required key "ListOfferRulesItem[workflowId]" has a null value in JSON.');
+        assert(json.containsKey(r'runCount'), 'Required key "ListOfferRulesItem[runCount]" is missing from JSON.');
+        assert(json[r'runCount'] != null, 'Required key "ListOfferRulesItem[runCount]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListOfferRulesItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListOfferRulesItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "ListOfferRulesItem[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "ListOfferRulesItem[updatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListOfferRulesItem(
-        id: mapValueOfType<String>(json, r'id'),
-        platform: mapValueOfType<String>(json, r'platform'),
-        mode: ListOfferRulesItemModeEnum.fromJson(json[r'mode']),
-        name: mapValueOfType<String>(json, r'name'),
-        active: mapValueOfType<bool>(json, r'active'),
-        config: ListOfferRulesItemConfig.fromJson(json[r'config']),
-        workflowId: mapValueOfType<String>(json, r'workflowId'),
+        id: mapValueOfType<String>(json, r'id')!,
+        platform: mapValueOfType<String>(json, r'platform')!,
+        mode: ListOfferRulesItemModeEnum.fromJson(json[r'mode'])!,
+        name: mapValueOfType<String>(json, r'name')!,
+        active: mapValueOfType<bool>(json, r'active')!,
+        config: ListOfferRulesItemConfig.fromJson(json[r'config'])!,
+        workflowId: mapValueOfType<String>(json, r'workflowId')!,
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         lastRunAt: mapValueOfType<String>(json, r'lastRunAt'),
-        runCount: json[r'runCount'] == null
-          ? null
-          : num.parse(json[r'runCount'].toString()),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        runCount: num.parse('${json[r'runCount']}'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
       );
     }
     return null;
   }
 
-  static List<ListOfferRulesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListOfferRulesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListOfferRulesItem>[];
+  static List<ListOfferRulesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListOfferRulesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListOfferRulesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListOfferRulesItem> mapFromJson(dynamic json) {
     final map = <String, ListOfferRulesItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListOfferRulesItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListOfferRulesItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListOfferRulesItem-objects as value to a dart map
-  static Map<String, List<ListOfferRulesItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListOfferRulesItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListOfferRulesItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListOfferRulesItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListOfferRulesItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'platform',
+    'mode',
+    'name',
+    'active',
+    'config',
+    'workflowId',
+    'runCount',
+    'createdAt',
+    'updatedAt',
+  };
 }
 
 
-class ListOfferRulesItemModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListOfferRulesItemModeEnum._(this.value);
+enum ListOfferRulesItemModeEnum {
+  watchers._(r'watchers'),
+  likers._(r'likers'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListOfferRulesItemModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const watchers = ListOfferRulesItemModeEnum._(r'watchers');
-  static const likers = ListOfferRulesItemModeEnum._(r'likers');
+  /// Returns the instance of [ListOfferRulesItemModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListOfferRulesItemModeEnum? fromJson(dynamic value) => ListOfferRulesItemModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListOfferRulesItemModeEnum].
-  static const values = <ListOfferRulesItemModeEnum>[
-    watchers,
-    likers,
-  ];
-
-  static ListOfferRulesItemModeEnum fromJson(dynamic value) =>
-    ListOfferRulesItemModeEnumTypeTransformer().decode(value);
-
-  static List<ListOfferRulesItemModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListOfferRulesItemModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListOfferRulesItemModeEnum>[];
+  /// Returns a [List] containing instances of [ListOfferRulesItemModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListOfferRulesItemModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListOfferRulesItemModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListOfferRulesItemModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListOfferRulesItemModeEnum] to String,
@@ -204,9 +263,10 @@ class ListOfferRulesItemModeEnumTypeTransformer {
 
   const ListOfferRulesItemModeEnumTypeTransformer._();
 
-  String encode(ListOfferRulesItemModeEnum data) => data.value;
+  String encode(ListOfferRulesItemModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListOfferRulesItemModeEnum.
+  /// Returns the instance of [ListOfferRulesItemModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -214,13 +274,16 @@ class ListOfferRulesItemModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListOfferRulesItemModeEnum decode(dynamic data, {bool allowNull}) {
+  ListOfferRulesItemModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListOfferRulesItemModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'watchers': return ListOfferRulesItemModeEnum.watchers;
         case r'likers': return ListOfferRulesItemModeEnum.likers;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -228,8 +291,8 @@ class ListOfferRulesItemModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListOfferRulesItemModeEnumTypeTransformer] instance.
-  static ListOfferRulesItemModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListOfferRulesItemModeEnumTypeTransformer? _instance;
 }
 
 

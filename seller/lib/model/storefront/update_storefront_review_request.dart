@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,31 +17,47 @@ class UpdateStorefrontReviewRequest {
     this.featured,
   });
 
-  bool hidden;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? hidden;
 
-  bool featured;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? featured;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateStorefrontReviewRequest &&
-     other.hidden == hidden &&
-     other.featured == featured;
+    other.hidden == hidden &&
+    other.featured == featured;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (hidden == null ? 0 : hidden.hashCode) +
-    (featured == null ? 0 : featured.hashCode);
+    // ignore: unnecessary_parenthesis
+    (hidden == null ? 0 : hidden!.hashCode) +
+    (featured == null ? 0 : featured!.hashCode);
 
   @override
   String toString() => 'UpdateStorefrontReviewRequest[hidden=$hidden, featured=$featured]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (hidden != null) {
-      json[r'hidden'] = hidden;
+    if (this.hidden != null) {
+      json[r'hidden'] = this.hidden;
+    } else {
+      json[r'hidden'] = null;
     }
-    if (featured != null) {
-      json[r'featured'] = featured;
+    if (this.featured != null) {
+      json[r'featured'] = this.featured;
+    } else {
+      json[r'featured'] = null;
     }
     return json;
   }
@@ -49,9 +65,17 @@ class UpdateStorefrontReviewRequest {
   /// Returns a new [UpdateStorefrontReviewRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateStorefrontReviewRequest fromJson(dynamic value) {
+  static UpdateStorefrontReviewRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateStorefrontReviewRequest(
         hidden: mapValueOfType<bool>(json, r'hidden'),
         featured: mapValueOfType<bool>(json, r'featured'),
@@ -60,36 +84,48 @@ class UpdateStorefrontReviewRequest {
     return null;
   }
 
-  static List<UpdateStorefrontReviewRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateStorefrontReviewRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateStorefrontReviewRequest>[];
+  static List<UpdateStorefrontReviewRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateStorefrontReviewRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateStorefrontReviewRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateStorefrontReviewRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateStorefrontReviewRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateStorefrontReviewRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateStorefrontReviewRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateStorefrontReviewRequest-objects as value to a dart map
-  static Map<String, List<UpdateStorefrontReviewRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateStorefrontReviewRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateStorefrontReviewRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateStorefrontReviewRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateStorefrontReviewRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

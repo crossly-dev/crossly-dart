@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateWeb3TransactionRequest {
   /// Returns a new [CreateWeb3TransactionRequest] instance.
   CreateWeb3TransactionRequest({
-    @required this.chain,
-    @required this.txHash,
+    required this.chain,
+    required this.txHash,
   });
 
   CreateWeb3TransactionRequestChainEnum chain;
@@ -23,109 +23,138 @@ class CreateWeb3TransactionRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWeb3TransactionRequest &&
-     other.chain == chain &&
-     other.txHash == txHash;
+    other.chain == chain &&
+    other.txHash == txHash;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (chain == null ? 0 : chain.hashCode) +
-    (txHash == null ? 0 : txHash.hashCode);
+    // ignore: unnecessary_parenthesis
+    (chain.hashCode) +
+    (txHash.hashCode);
 
   @override
   String toString() => 'CreateWeb3TransactionRequest[chain=$chain, txHash=$txHash]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'chain'] = chain;
-      json[r'txHash'] = txHash;
+      json[r'chain'] = this.chain;
+      json[r'txHash'] = this.txHash;
     return json;
   }
 
   /// Returns a new [CreateWeb3TransactionRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWeb3TransactionRequest fromJson(dynamic value) {
+  static CreateWeb3TransactionRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'chain'), 'Required key "CreateWeb3TransactionRequest[chain]" is missing from JSON.');
+        assert(json[r'chain'] != null, 'Required key "CreateWeb3TransactionRequest[chain]" has a null value in JSON.');
+        assert(json.containsKey(r'txHash'), 'Required key "CreateWeb3TransactionRequest[txHash]" is missing from JSON.');
+        assert(json[r'txHash'] != null, 'Required key "CreateWeb3TransactionRequest[txHash]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWeb3TransactionRequest(
-        chain: CreateWeb3TransactionRequestChainEnum.fromJson(json[r'chain']),
-        txHash: mapValueOfType<String>(json, r'txHash'),
+        chain: CreateWeb3TransactionRequestChainEnum.fromJson(json[r'chain'])!,
+        txHash: mapValueOfType<String>(json, r'txHash')!,
       );
     }
     return null;
   }
 
-  static List<CreateWeb3TransactionRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWeb3TransactionRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWeb3TransactionRequest>[];
+  static List<CreateWeb3TransactionRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWeb3TransactionRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWeb3TransactionRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWeb3TransactionRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWeb3TransactionRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWeb3TransactionRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWeb3TransactionRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWeb3TransactionRequest-objects as value to a dart map
-  static Map<String, List<CreateWeb3TransactionRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWeb3TransactionRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWeb3TransactionRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWeb3TransactionRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWeb3TransactionRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'chain',
+    'txHash',
+  };
 }
 
 
-class CreateWeb3TransactionRequestChainEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWeb3TransactionRequestChainEnum._(this.value);
+enum CreateWeb3TransactionRequestChainEnum {
+  ethereum._(r'ethereum'),
+  base_._(r'base'),
+  polygon._(r'polygon'),
+  arbitrum._(r'arbitrum'),
+  optimism._(r'optimism'),
+  solana._(r'solana'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWeb3TransactionRequestChainEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ethereum = CreateWeb3TransactionRequestChainEnum._(r'ethereum');
-  static const base = CreateWeb3TransactionRequestChainEnum._(r'base');
-  static const polygon = CreateWeb3TransactionRequestChainEnum._(r'polygon');
-  static const arbitrum = CreateWeb3TransactionRequestChainEnum._(r'arbitrum');
-  static const optimism = CreateWeb3TransactionRequestChainEnum._(r'optimism');
-  static const solana = CreateWeb3TransactionRequestChainEnum._(r'solana');
+  /// Returns the instance of [CreateWeb3TransactionRequestChainEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWeb3TransactionRequestChainEnum? fromJson(dynamic value) => CreateWeb3TransactionRequestChainEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWeb3TransactionRequestChainEnum].
-  static const values = <CreateWeb3TransactionRequestChainEnum>[
-    ethereum,
-    base,
-    polygon,
-    arbitrum,
-    optimism,
-    solana,
-  ];
-
-  static CreateWeb3TransactionRequestChainEnum fromJson(dynamic value) =>
-    CreateWeb3TransactionRequestChainEnumTypeTransformer().decode(value);
-
-  static List<CreateWeb3TransactionRequestChainEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWeb3TransactionRequestChainEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWeb3TransactionRequestChainEnum>[];
+  /// Returns a [List] containing instances of [CreateWeb3TransactionRequestChainEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWeb3TransactionRequestChainEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWeb3TransactionRequestChainEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWeb3TransactionRequestChainEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWeb3TransactionRequestChainEnum] to String,
@@ -135,9 +164,10 @@ class CreateWeb3TransactionRequestChainEnumTypeTransformer {
 
   const CreateWeb3TransactionRequestChainEnumTypeTransformer._();
 
-  String encode(CreateWeb3TransactionRequestChainEnum data) => data.value;
+  String encode(CreateWeb3TransactionRequestChainEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWeb3TransactionRequestChainEnum.
+  /// Returns the instance of [CreateWeb3TransactionRequestChainEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -145,17 +175,20 @@ class CreateWeb3TransactionRequestChainEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWeb3TransactionRequestChainEnum decode(dynamic data, {bool allowNull}) {
+  CreateWeb3TransactionRequestChainEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWeb3TransactionRequestChainEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ethereum': return CreateWeb3TransactionRequestChainEnum.ethereum;
-        case r'base': return CreateWeb3TransactionRequestChainEnum.base;
+        case r'base': return CreateWeb3TransactionRequestChainEnum.base_;
         case r'polygon': return CreateWeb3TransactionRequestChainEnum.polygon;
         case r'arbitrum': return CreateWeb3TransactionRequestChainEnum.arbitrum;
         case r'optimism': return CreateWeb3TransactionRequestChainEnum.optimism;
         case r'solana': return CreateWeb3TransactionRequestChainEnum.solana;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -163,8 +196,8 @@ class CreateWeb3TransactionRequestChainEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWeb3TransactionRequestChainEnumTypeTransformer] instance.
-  static CreateWeb3TransactionRequestChainEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWeb3TransactionRequestChainEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,19 +13,19 @@ part of openapi.api;
 class GetWorkflowRunResponseDataRun {
   /// Returns a new [GetWorkflowRunResponseDataRun] instance.
   GetWorkflowRunResponseDataRun({
-    @required this.id,
-    @required this.workflowId,
-    @required this.status,
-    @required this.mode,
-    @required this.triggerNodeId,
-    @required this.triggerType,
-    @required this.startedAt,
+    required this.id,
+    required this.workflowId,
+    required this.status,
+    required this.mode,
+    required this.triggerNodeId,
+    required this.triggerType,
+    required this.startedAt,
     this.finishedAt,
     this.error,
     this.nodes = const {},
     this.workflowName,
-    @required this.workflowVersion,
-    @required this.queuedAt,
+    required this.workflowVersion,
+    required this.queuedAt,
     this.resumeAt,
     this.errorNodeId,
     this.stopAfterNodeId,
@@ -48,141 +48,185 @@ class GetWorkflowRunResponseDataRun {
 
   String startedAt;
 
-  String finishedAt;
+  String? finishedAt;
 
-  String error;
+  String? error;
 
   /// nodeId → status + item counts per output port, for the canvas overlay.
   Map<String, Object> nodes;
 
-  String workflowName;
+  String? workflowName;
 
   num workflowVersion;
 
   String queuedAt;
 
-  String resumeAt;
+  String? resumeAt;
 
-  String errorNodeId;
+  String? errorNodeId;
 
-  String stopAfterNodeId;
+  String? stopAfterNodeId;
 
-  String parentRunId;
+  String? parentRunId;
 
-  String retryOfRunId;
+  String? retryOfRunId;
 
   List<ListWorkflowApprovalsItemItems> triggerItems;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorkflowRunResponseDataRun &&
-     other.id == id &&
-     other.workflowId == workflowId &&
-     other.status == status &&
-     other.mode == mode &&
-     other.triggerNodeId == triggerNodeId &&
-     other.triggerType == triggerType &&
-     other.startedAt == startedAt &&
-     other.finishedAt == finishedAt &&
-     other.error == error &&
-     other.nodes == nodes &&
-     other.workflowName == workflowName &&
-     other.workflowVersion == workflowVersion &&
-     other.queuedAt == queuedAt &&
-     other.resumeAt == resumeAt &&
-     other.errorNodeId == errorNodeId &&
-     other.stopAfterNodeId == stopAfterNodeId &&
-     other.parentRunId == parentRunId &&
-     other.retryOfRunId == retryOfRunId &&
-     other.triggerItems == triggerItems;
+    other.id == id &&
+    other.workflowId == workflowId &&
+    other.status == status &&
+    other.mode == mode &&
+    other.triggerNodeId == triggerNodeId &&
+    other.triggerType == triggerType &&
+    other.startedAt == startedAt &&
+    other.finishedAt == finishedAt &&
+    other.error == error &&
+    _deepEquality.equals(other.nodes, nodes) &&
+    other.workflowName == workflowName &&
+    other.workflowVersion == workflowVersion &&
+    other.queuedAt == queuedAt &&
+    other.resumeAt == resumeAt &&
+    other.errorNodeId == errorNodeId &&
+    other.stopAfterNodeId == stopAfterNodeId &&
+    other.parentRunId == parentRunId &&
+    other.retryOfRunId == retryOfRunId &&
+    _deepEquality.equals(other.triggerItems, triggerItems);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (workflowId == null ? 0 : workflowId.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (mode == null ? 0 : mode.hashCode) +
-    (triggerNodeId == null ? 0 : triggerNodeId.hashCode) +
-    (triggerType == null ? 0 : triggerType.hashCode) +
-    (startedAt == null ? 0 : startedAt.hashCode) +
-    (finishedAt == null ? 0 : finishedAt.hashCode) +
-    (error == null ? 0 : error.hashCode) +
-    (nodes == null ? 0 : nodes.hashCode) +
-    (workflowName == null ? 0 : workflowName.hashCode) +
-    (workflowVersion == null ? 0 : workflowVersion.hashCode) +
-    (queuedAt == null ? 0 : queuedAt.hashCode) +
-    (resumeAt == null ? 0 : resumeAt.hashCode) +
-    (errorNodeId == null ? 0 : errorNodeId.hashCode) +
-    (stopAfterNodeId == null ? 0 : stopAfterNodeId.hashCode) +
-    (parentRunId == null ? 0 : parentRunId.hashCode) +
-    (retryOfRunId == null ? 0 : retryOfRunId.hashCode) +
-    (triggerItems == null ? 0 : triggerItems.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (workflowId.hashCode) +
+    (status.hashCode) +
+    (mode.hashCode) +
+    (triggerNodeId.hashCode) +
+    (triggerType.hashCode) +
+    (startedAt.hashCode) +
+    (finishedAt == null ? 0 : finishedAt!.hashCode) +
+    (error == null ? 0 : error!.hashCode) +
+    (nodes.hashCode) +
+    (workflowName == null ? 0 : workflowName!.hashCode) +
+    (workflowVersion.hashCode) +
+    (queuedAt.hashCode) +
+    (resumeAt == null ? 0 : resumeAt!.hashCode) +
+    (errorNodeId == null ? 0 : errorNodeId!.hashCode) +
+    (stopAfterNodeId == null ? 0 : stopAfterNodeId!.hashCode) +
+    (parentRunId == null ? 0 : parentRunId!.hashCode) +
+    (retryOfRunId == null ? 0 : retryOfRunId!.hashCode) +
+    (triggerItems.hashCode);
 
   @override
   String toString() => 'GetWorkflowRunResponseDataRun[id=$id, workflowId=$workflowId, status=$status, mode=$mode, triggerNodeId=$triggerNodeId, triggerType=$triggerType, startedAt=$startedAt, finishedAt=$finishedAt, error=$error, nodes=$nodes, workflowName=$workflowName, workflowVersion=$workflowVersion, queuedAt=$queuedAt, resumeAt=$resumeAt, errorNodeId=$errorNodeId, stopAfterNodeId=$stopAfterNodeId, parentRunId=$parentRunId, retryOfRunId=$retryOfRunId, triggerItems=$triggerItems]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'workflowId'] = workflowId;
-      json[r'status'] = status;
-      json[r'mode'] = mode;
-      json[r'triggerNodeId'] = triggerNodeId;
-      json[r'triggerType'] = triggerType;
-      json[r'startedAt'] = startedAt;
-    if (finishedAt != null) {
-      json[r'finishedAt'] = finishedAt;
+      json[r'id'] = this.id;
+      json[r'workflowId'] = this.workflowId;
+      json[r'status'] = this.status;
+      json[r'mode'] = this.mode;
+      json[r'triggerNodeId'] = this.triggerNodeId;
+      json[r'triggerType'] = this.triggerType;
+      json[r'startedAt'] = this.startedAt;
+    if (this.finishedAt != null) {
+      json[r'finishedAt'] = this.finishedAt;
+    } else {
+      json[r'finishedAt'] = null;
     }
-    if (error != null) {
-      json[r'error'] = error;
+    if (this.error != null) {
+      json[r'error'] = this.error;
+    } else {
+      json[r'error'] = null;
     }
-      json[r'nodes'] = nodes;
-    if (workflowName != null) {
-      json[r'workflowName'] = workflowName;
+      json[r'nodes'] = this.nodes;
+    if (this.workflowName != null) {
+      json[r'workflowName'] = this.workflowName;
+    } else {
+      json[r'workflowName'] = null;
     }
-      json[r'workflowVersion'] = workflowVersion;
-      json[r'queuedAt'] = queuedAt;
-    if (resumeAt != null) {
-      json[r'resumeAt'] = resumeAt;
+      json[r'workflowVersion'] = this.workflowVersion;
+      json[r'queuedAt'] = this.queuedAt;
+    if (this.resumeAt != null) {
+      json[r'resumeAt'] = this.resumeAt;
+    } else {
+      json[r'resumeAt'] = null;
     }
-    if (errorNodeId != null) {
-      json[r'errorNodeId'] = errorNodeId;
+    if (this.errorNodeId != null) {
+      json[r'errorNodeId'] = this.errorNodeId;
+    } else {
+      json[r'errorNodeId'] = null;
     }
-    if (stopAfterNodeId != null) {
-      json[r'stopAfterNodeId'] = stopAfterNodeId;
+    if (this.stopAfterNodeId != null) {
+      json[r'stopAfterNodeId'] = this.stopAfterNodeId;
+    } else {
+      json[r'stopAfterNodeId'] = null;
     }
-    if (parentRunId != null) {
-      json[r'parentRunId'] = parentRunId;
+    if (this.parentRunId != null) {
+      json[r'parentRunId'] = this.parentRunId;
+    } else {
+      json[r'parentRunId'] = null;
     }
-    if (retryOfRunId != null) {
-      json[r'retryOfRunId'] = retryOfRunId;
+    if (this.retryOfRunId != null) {
+      json[r'retryOfRunId'] = this.retryOfRunId;
+    } else {
+      json[r'retryOfRunId'] = null;
     }
-      json[r'triggerItems'] = triggerItems;
+      json[r'triggerItems'] = this.triggerItems;
     return json;
   }
 
   /// Returns a new [GetWorkflowRunResponseDataRun] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorkflowRunResponseDataRun fromJson(dynamic value) {
+  static GetWorkflowRunResponseDataRun? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetWorkflowRunResponseDataRun[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetWorkflowRunResponseDataRun[id]" has a null value in JSON.');
+        assert(json.containsKey(r'workflowId'), 'Required key "GetWorkflowRunResponseDataRun[workflowId]" is missing from JSON.');
+        assert(json[r'workflowId'] != null, 'Required key "GetWorkflowRunResponseDataRun[workflowId]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetWorkflowRunResponseDataRun[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetWorkflowRunResponseDataRun[status]" has a null value in JSON.');
+        assert(json.containsKey(r'mode'), 'Required key "GetWorkflowRunResponseDataRun[mode]" is missing from JSON.');
+        assert(json[r'mode'] != null, 'Required key "GetWorkflowRunResponseDataRun[mode]" has a null value in JSON.');
+        assert(json.containsKey(r'triggerNodeId'), 'Required key "GetWorkflowRunResponseDataRun[triggerNodeId]" is missing from JSON.');
+        assert(json[r'triggerNodeId'] != null, 'Required key "GetWorkflowRunResponseDataRun[triggerNodeId]" has a null value in JSON.');
+        assert(json.containsKey(r'triggerType'), 'Required key "GetWorkflowRunResponseDataRun[triggerType]" is missing from JSON.');
+        assert(json[r'triggerType'] != null, 'Required key "GetWorkflowRunResponseDataRun[triggerType]" has a null value in JSON.');
+        assert(json.containsKey(r'startedAt'), 'Required key "GetWorkflowRunResponseDataRun[startedAt]" is missing from JSON.');
+        assert(json[r'startedAt'] != null, 'Required key "GetWorkflowRunResponseDataRun[startedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'nodes'), 'Required key "GetWorkflowRunResponseDataRun[nodes]" is missing from JSON.');
+        assert(json[r'nodes'] != null, 'Required key "GetWorkflowRunResponseDataRun[nodes]" has a null value in JSON.');
+        assert(json.containsKey(r'workflowVersion'), 'Required key "GetWorkflowRunResponseDataRun[workflowVersion]" is missing from JSON.');
+        assert(json[r'workflowVersion'] != null, 'Required key "GetWorkflowRunResponseDataRun[workflowVersion]" has a null value in JSON.');
+        assert(json.containsKey(r'queuedAt'), 'Required key "GetWorkflowRunResponseDataRun[queuedAt]" is missing from JSON.');
+        assert(json[r'queuedAt'] != null, 'Required key "GetWorkflowRunResponseDataRun[queuedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'triggerItems'), 'Required key "GetWorkflowRunResponseDataRun[triggerItems]" is missing from JSON.');
+        assert(json[r'triggerItems'] != null, 'Required key "GetWorkflowRunResponseDataRun[triggerItems]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorkflowRunResponseDataRun(
-        id: mapValueOfType<String>(json, r'id'),
-        workflowId: mapValueOfType<String>(json, r'workflowId'),
-        status: GetWorkflowRunResponseDataRunStatusEnum.fromJson(json[r'status']),
-        mode: GetWorkflowRunResponseDataRunModeEnum.fromJson(json[r'mode']),
-        triggerNodeId: mapValueOfType<String>(json, r'triggerNodeId'),
-        triggerType: mapValueOfType<String>(json, r'triggerType'),
-        startedAt: mapValueOfType<String>(json, r'startedAt'),
+        id: mapValueOfType<String>(json, r'id')!,
+        workflowId: mapValueOfType<String>(json, r'workflowId')!,
+        status: GetWorkflowRunResponseDataRunStatusEnum.fromJson(json[r'status'])!,
+        mode: GetWorkflowRunResponseDataRunModeEnum.fromJson(json[r'mode'])!,
+        triggerNodeId: mapValueOfType<String>(json, r'triggerNodeId')!,
+        triggerType: mapValueOfType<String>(json, r'triggerType')!,
+        startedAt: mapValueOfType<String>(json, r'startedAt')!,
         finishedAt: mapValueOfType<String>(json, r'finishedAt'),
         error: mapValueOfType<String>(json, r'error'),
-        nodes: mapValueOfType<Map<String, Object>>(json, r'nodes'),
+        nodes: mapCastOfType<String, Object>(json, r'nodes')!,
         workflowName: mapValueOfType<String>(json, r'workflowName'),
-        workflowVersion: json[r'workflowVersion'] == null
-          ? null
-          : num.parse(json[r'workflowVersion'].toString()),
-        queuedAt: mapValueOfType<String>(json, r'queuedAt'),
+        workflowVersion: num.parse('${json[r'workflowVersion']}'),
+        queuedAt: mapValueOfType<String>(json, r'queuedAt')!,
         resumeAt: mapValueOfType<String>(json, r'resumeAt'),
         errorNodeId: mapValueOfType<String>(json, r'errorNodeId'),
         stopAfterNodeId: mapValueOfType<String>(json, r'stopAfterNodeId'),
@@ -194,76 +238,102 @@ class GetWorkflowRunResponseDataRun {
     return null;
   }
 
-  static List<GetWorkflowRunResponseDataRun> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorkflowRunResponseDataRun.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorkflowRunResponseDataRun>[];
+  static List<GetWorkflowRunResponseDataRun> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorkflowRunResponseDataRun>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorkflowRunResponseDataRun.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorkflowRunResponseDataRun> mapFromJson(dynamic json) {
     final map = <String, GetWorkflowRunResponseDataRun>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorkflowRunResponseDataRun.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorkflowRunResponseDataRun.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorkflowRunResponseDataRun-objects as value to a dart map
-  static Map<String, List<GetWorkflowRunResponseDataRun>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorkflowRunResponseDataRun>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorkflowRunResponseDataRun>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorkflowRunResponseDataRun.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorkflowRunResponseDataRun.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'workflowId',
+    'status',
+    'mode',
+    'triggerNodeId',
+    'triggerType',
+    'startedAt',
+    'nodes',
+    'workflowVersion',
+    'queuedAt',
+    'triggerItems',
+  };
 }
 
 
-class GetWorkflowRunResponseDataRunStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorkflowRunResponseDataRunStatusEnum._(this.value);
+enum GetWorkflowRunResponseDataRunStatusEnum {
+  running._(r'running'),
+  cancelled._(r'cancelled'),
+  failed._(r'failed'),
+  queued._(r'queued'),
+  waiting._(r'waiting'),
+  succeeded._(r'succeeded'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorkflowRunResponseDataRunStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cancelled = GetWorkflowRunResponseDataRunStatusEnum._(r'cancelled');
-  static const failed = GetWorkflowRunResponseDataRunStatusEnum._(r'failed');
-  static const queued = GetWorkflowRunResponseDataRunStatusEnum._(r'queued');
-  static const running = GetWorkflowRunResponseDataRunStatusEnum._(r'running');
-  static const waiting = GetWorkflowRunResponseDataRunStatusEnum._(r'waiting');
-  static const succeeded = GetWorkflowRunResponseDataRunStatusEnum._(r'succeeded');
+  /// Returns the instance of [GetWorkflowRunResponseDataRunStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorkflowRunResponseDataRunStatusEnum? fromJson(dynamic value) => GetWorkflowRunResponseDataRunStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorkflowRunResponseDataRunStatusEnum].
-  static const values = <GetWorkflowRunResponseDataRunStatusEnum>[
-    cancelled,
-    failed,
-    queued,
-    running,
-    waiting,
-    succeeded,
-  ];
-
-  static GetWorkflowRunResponseDataRunStatusEnum fromJson(dynamic value) =>
-    GetWorkflowRunResponseDataRunStatusEnumTypeTransformer().decode(value);
-
-  static List<GetWorkflowRunResponseDataRunStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorkflowRunResponseDataRunStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorkflowRunResponseDataRunStatusEnum>[];
+  /// Returns a [List] containing instances of [GetWorkflowRunResponseDataRunStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorkflowRunResponseDataRunStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorkflowRunResponseDataRunStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorkflowRunResponseDataRunStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorkflowRunResponseDataRunStatusEnum] to String,
@@ -273,9 +343,10 @@ class GetWorkflowRunResponseDataRunStatusEnumTypeTransformer {
 
   const GetWorkflowRunResponseDataRunStatusEnumTypeTransformer._();
 
-  String encode(GetWorkflowRunResponseDataRunStatusEnum data) => data.value;
+  String encode(GetWorkflowRunResponseDataRunStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorkflowRunResponseDataRunStatusEnum.
+  /// Returns the instance of [GetWorkflowRunResponseDataRunStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -283,17 +354,20 @@ class GetWorkflowRunResponseDataRunStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorkflowRunResponseDataRunStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetWorkflowRunResponseDataRunStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorkflowRunResponseDataRunStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'running': return GetWorkflowRunResponseDataRunStatusEnum.running;
         case r'cancelled': return GetWorkflowRunResponseDataRunStatusEnum.cancelled;
         case r'failed': return GetWorkflowRunResponseDataRunStatusEnum.failed;
         case r'queued': return GetWorkflowRunResponseDataRunStatusEnum.queued;
-        case r'running': return GetWorkflowRunResponseDataRunStatusEnum.running;
         case r'waiting': return GetWorkflowRunResponseDataRunStatusEnum.waiting;
         case r'succeeded': return GetWorkflowRunResponseDataRunStatusEnum.succeeded;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -301,42 +375,48 @@ class GetWorkflowRunResponseDataRunStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorkflowRunResponseDataRunStatusEnumTypeTransformer] instance.
-  static GetWorkflowRunResponseDataRunStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorkflowRunResponseDataRunStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorkflowRunResponseDataRunModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorkflowRunResponseDataRunModeEnum._(this.value);
+enum GetWorkflowRunResponseDataRunModeEnum {
+  live._(r'live'),
+  test._(r'test'),
+  dry._(r'dry'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorkflowRunResponseDataRunModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const live = GetWorkflowRunResponseDataRunModeEnum._(r'live');
-  static const test = GetWorkflowRunResponseDataRunModeEnum._(r'test');
-  static const dry = GetWorkflowRunResponseDataRunModeEnum._(r'dry');
+  /// Returns the instance of [GetWorkflowRunResponseDataRunModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorkflowRunResponseDataRunModeEnum? fromJson(dynamic value) => GetWorkflowRunResponseDataRunModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorkflowRunResponseDataRunModeEnum].
-  static const values = <GetWorkflowRunResponseDataRunModeEnum>[
-    live,
-    test,
-    dry,
-  ];
-
-  static GetWorkflowRunResponseDataRunModeEnum fromJson(dynamic value) =>
-    GetWorkflowRunResponseDataRunModeEnumTypeTransformer().decode(value);
-
-  static List<GetWorkflowRunResponseDataRunModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorkflowRunResponseDataRunModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorkflowRunResponseDataRunModeEnum>[];
+  /// Returns a [List] containing instances of [GetWorkflowRunResponseDataRunModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorkflowRunResponseDataRunModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorkflowRunResponseDataRunModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorkflowRunResponseDataRunModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorkflowRunResponseDataRunModeEnum] to String,
@@ -346,9 +426,10 @@ class GetWorkflowRunResponseDataRunModeEnumTypeTransformer {
 
   const GetWorkflowRunResponseDataRunModeEnumTypeTransformer._();
 
-  String encode(GetWorkflowRunResponseDataRunModeEnum data) => data.value;
+  String encode(GetWorkflowRunResponseDataRunModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorkflowRunResponseDataRunModeEnum.
+  /// Returns the instance of [GetWorkflowRunResponseDataRunModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -356,14 +437,17 @@ class GetWorkflowRunResponseDataRunModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorkflowRunResponseDataRunModeEnum decode(dynamic data, {bool allowNull}) {
+  GetWorkflowRunResponseDataRunModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorkflowRunResponseDataRunModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'live': return GetWorkflowRunResponseDataRunModeEnum.live;
         case r'test': return GetWorkflowRunResponseDataRunModeEnum.test;
         case r'dry': return GetWorkflowRunResponseDataRunModeEnum.dry;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -371,8 +455,8 @@ class GetWorkflowRunResponseDataRunModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorkflowRunResponseDataRunModeEnumTypeTransformer] instance.
-  static GetWorkflowRunResponseDataRunModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorkflowRunResponseDataRunModeEnumTypeTransformer? _instance;
 }
 
 

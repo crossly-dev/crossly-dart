@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,34 +11,41 @@
 part of openapi.api;
 
 
-class ListAutomationSharingScheduleOptionsItemActionsItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListAutomationSharingScheduleOptionsItemActionsItem._(this.value);
+enum ListAutomationSharingScheduleOptionsItemActionsItem {
+  share._(r'share'),
+  bump._(r'bump'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListAutomationSharingScheduleOptionsItemActionsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const share = ListAutomationSharingScheduleOptionsItemActionsItem._(r'share');
-  static const bump = ListAutomationSharingScheduleOptionsItemActionsItem._(r'bump');
+  /// Returns the instance of [ListAutomationSharingScheduleOptionsItemActionsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListAutomationSharingScheduleOptionsItemActionsItem? fromJson(dynamic value) => ListAutomationSharingScheduleOptionsItemActionsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListAutomationSharingScheduleOptionsItemActionsItem].
-  static const values = <ListAutomationSharingScheduleOptionsItemActionsItem>[
-    share,
-    bump,
-  ];
-
-  static ListAutomationSharingScheduleOptionsItemActionsItem fromJson(dynamic value) =>
-    ListAutomationSharingScheduleOptionsItemActionsItemTypeTransformer().decode(value);
-
-  static List<ListAutomationSharingScheduleOptionsItemActionsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListAutomationSharingScheduleOptionsItemActionsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListAutomationSharingScheduleOptionsItemActionsItem>[];
+  /// Returns a [List] containing instances of [ListAutomationSharingScheduleOptionsItemActionsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListAutomationSharingScheduleOptionsItemActionsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListAutomationSharingScheduleOptionsItemActionsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListAutomationSharingScheduleOptionsItemActionsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListAutomationSharingScheduleOptionsItemActionsItem] to String,
@@ -48,9 +55,11 @@ class ListAutomationSharingScheduleOptionsItemActionsItemTypeTransformer {
 
   const ListAutomationSharingScheduleOptionsItemActionsItemTypeTransformer._();
 
-  String encode(ListAutomationSharingScheduleOptionsItemActionsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListAutomationSharingScheduleOptionsItemActionsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListAutomationSharingScheduleOptionsItemActionsItem.
+  /// Returns the instance of [ListAutomationSharingScheduleOptionsItemActionsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -58,13 +67,16 @@ class ListAutomationSharingScheduleOptionsItemActionsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListAutomationSharingScheduleOptionsItemActionsItem decode(dynamic data, {bool allowNull}) {
+  ListAutomationSharingScheduleOptionsItemActionsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListAutomationSharingScheduleOptionsItemActionsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'share': return ListAutomationSharingScheduleOptionsItemActionsItem.share;
         case r'bump': return ListAutomationSharingScheduleOptionsItemActionsItem.bump;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -72,7 +84,7 @@ class ListAutomationSharingScheduleOptionsItemActionsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListAutomationSharingScheduleOptionsItemActionsItemTypeTransformer] instance.
-  static ListAutomationSharingScheduleOptionsItemActionsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListAutomationSharingScheduleOptionsItemActionsItemTypeTransformer? _instance;
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class UpdateProductionPoResponsePo {
   /// Returns a new [UpdateProductionPoResponsePo] instance.
   UpdateProductionPoResponsePo({
-    @required this.id,
-    @required this.createdAt,
-    @required this.updatedAt,
-    @required this.status,
+    required this.status,
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
     this.notes,
     this.supplierName,
-    @required this.merchantId,
     this.trackingCode,
-    @required this.candidateId,
+    required this.merchantId,
+    required this.candidateId,
     this.supplierContact,
     this.freightMode,
     this.estimateLandedCents,
@@ -33,10 +33,12 @@ class UpdateProductionPoResponsePo {
     this.actualQcCents,
     this.actualThreeplCents,
     this.actualLandedCents,
-    @required this.sampleRounds,
+    required this.sampleRounds,
     this.qcStatus,
     this.qcNotes,
   });
+
+  String status;
 
   String id;
 
@@ -44,158 +46,188 @@ class UpdateProductionPoResponsePo {
 
   DateTime updatedAt;
 
-  String status;
+  String? notes;
 
-  String notes;
+  String? supplierName;
 
-  String supplierName;
+  String? trackingCode;
 
   String merchantId;
 
-  String trackingCode;
-
   String candidateId;
 
-  String supplierContact;
+  String? supplierContact;
 
-  String freightMode;
+  String? freightMode;
 
-  num estimateLandedCents;
+  num? estimateLandedCents;
 
-  num actualUnitFobCents;
+  num? actualUnitFobCents;
 
-  num actualToolingCents;
+  num? actualToolingCents;
 
-  num actualSamplesCents;
+  num? actualSamplesCents;
 
-  num actualFreightCents;
+  num? actualFreightCents;
 
-  num actualDutyCents;
+  num? actualDutyCents;
 
-  num actualQcCents;
+  num? actualQcCents;
 
-  num actualThreeplCents;
+  num? actualThreeplCents;
 
-  num actualLandedCents;
+  num? actualLandedCents;
 
   num sampleRounds;
 
-  String qcStatus;
+  String? qcStatus;
 
-  String qcNotes;
+  String? qcNotes;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateProductionPoResponsePo &&
-     other.id == id &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt &&
-     other.status == status &&
-     other.notes == notes &&
-     other.supplierName == supplierName &&
-     other.merchantId == merchantId &&
-     other.trackingCode == trackingCode &&
-     other.candidateId == candidateId &&
-     other.supplierContact == supplierContact &&
-     other.freightMode == freightMode &&
-     other.estimateLandedCents == estimateLandedCents &&
-     other.actualUnitFobCents == actualUnitFobCents &&
-     other.actualToolingCents == actualToolingCents &&
-     other.actualSamplesCents == actualSamplesCents &&
-     other.actualFreightCents == actualFreightCents &&
-     other.actualDutyCents == actualDutyCents &&
-     other.actualQcCents == actualQcCents &&
-     other.actualThreeplCents == actualThreeplCents &&
-     other.actualLandedCents == actualLandedCents &&
-     other.sampleRounds == sampleRounds &&
-     other.qcStatus == qcStatus &&
-     other.qcNotes == qcNotes;
+    other.status == status &&
+    other.id == id &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt &&
+    other.notes == notes &&
+    other.supplierName == supplierName &&
+    other.trackingCode == trackingCode &&
+    other.merchantId == merchantId &&
+    other.candidateId == candidateId &&
+    other.supplierContact == supplierContact &&
+    other.freightMode == freightMode &&
+    other.estimateLandedCents == estimateLandedCents &&
+    other.actualUnitFobCents == actualUnitFobCents &&
+    other.actualToolingCents == actualToolingCents &&
+    other.actualSamplesCents == actualSamplesCents &&
+    other.actualFreightCents == actualFreightCents &&
+    other.actualDutyCents == actualDutyCents &&
+    other.actualQcCents == actualQcCents &&
+    other.actualThreeplCents == actualThreeplCents &&
+    other.actualLandedCents == actualLandedCents &&
+    other.sampleRounds == sampleRounds &&
+    other.qcStatus == qcStatus &&
+    other.qcNotes == qcNotes;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (notes == null ? 0 : notes.hashCode) +
-    (supplierName == null ? 0 : supplierName.hashCode) +
-    (merchantId == null ? 0 : merchantId.hashCode) +
-    (trackingCode == null ? 0 : trackingCode.hashCode) +
-    (candidateId == null ? 0 : candidateId.hashCode) +
-    (supplierContact == null ? 0 : supplierContact.hashCode) +
-    (freightMode == null ? 0 : freightMode.hashCode) +
-    (estimateLandedCents == null ? 0 : estimateLandedCents.hashCode) +
-    (actualUnitFobCents == null ? 0 : actualUnitFobCents.hashCode) +
-    (actualToolingCents == null ? 0 : actualToolingCents.hashCode) +
-    (actualSamplesCents == null ? 0 : actualSamplesCents.hashCode) +
-    (actualFreightCents == null ? 0 : actualFreightCents.hashCode) +
-    (actualDutyCents == null ? 0 : actualDutyCents.hashCode) +
-    (actualQcCents == null ? 0 : actualQcCents.hashCode) +
-    (actualThreeplCents == null ? 0 : actualThreeplCents.hashCode) +
-    (actualLandedCents == null ? 0 : actualLandedCents.hashCode) +
-    (sampleRounds == null ? 0 : sampleRounds.hashCode) +
-    (qcStatus == null ? 0 : qcStatus.hashCode) +
-    (qcNotes == null ? 0 : qcNotes.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status.hashCode) +
+    (id.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode) +
+    (notes == null ? 0 : notes!.hashCode) +
+    (supplierName == null ? 0 : supplierName!.hashCode) +
+    (trackingCode == null ? 0 : trackingCode!.hashCode) +
+    (merchantId.hashCode) +
+    (candidateId.hashCode) +
+    (supplierContact == null ? 0 : supplierContact!.hashCode) +
+    (freightMode == null ? 0 : freightMode!.hashCode) +
+    (estimateLandedCents == null ? 0 : estimateLandedCents!.hashCode) +
+    (actualUnitFobCents == null ? 0 : actualUnitFobCents!.hashCode) +
+    (actualToolingCents == null ? 0 : actualToolingCents!.hashCode) +
+    (actualSamplesCents == null ? 0 : actualSamplesCents!.hashCode) +
+    (actualFreightCents == null ? 0 : actualFreightCents!.hashCode) +
+    (actualDutyCents == null ? 0 : actualDutyCents!.hashCode) +
+    (actualQcCents == null ? 0 : actualQcCents!.hashCode) +
+    (actualThreeplCents == null ? 0 : actualThreeplCents!.hashCode) +
+    (actualLandedCents == null ? 0 : actualLandedCents!.hashCode) +
+    (sampleRounds.hashCode) +
+    (qcStatus == null ? 0 : qcStatus!.hashCode) +
+    (qcNotes == null ? 0 : qcNotes!.hashCode);
 
   @override
-  String toString() => 'UpdateProductionPoResponsePo[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, status=$status, notes=$notes, supplierName=$supplierName, merchantId=$merchantId, trackingCode=$trackingCode, candidateId=$candidateId, supplierContact=$supplierContact, freightMode=$freightMode, estimateLandedCents=$estimateLandedCents, actualUnitFobCents=$actualUnitFobCents, actualToolingCents=$actualToolingCents, actualSamplesCents=$actualSamplesCents, actualFreightCents=$actualFreightCents, actualDutyCents=$actualDutyCents, actualQcCents=$actualQcCents, actualThreeplCents=$actualThreeplCents, actualLandedCents=$actualLandedCents, sampleRounds=$sampleRounds, qcStatus=$qcStatus, qcNotes=$qcNotes]';
+  String toString() => 'UpdateProductionPoResponsePo[status=$status, id=$id, createdAt=$createdAt, updatedAt=$updatedAt, notes=$notes, supplierName=$supplierName, trackingCode=$trackingCode, merchantId=$merchantId, candidateId=$candidateId, supplierContact=$supplierContact, freightMode=$freightMode, estimateLandedCents=$estimateLandedCents, actualUnitFobCents=$actualUnitFobCents, actualToolingCents=$actualToolingCents, actualSamplesCents=$actualSamplesCents, actualFreightCents=$actualFreightCents, actualDutyCents=$actualDutyCents, actualQcCents=$actualQcCents, actualThreeplCents=$actualThreeplCents, actualLandedCents=$actualLandedCents, sampleRounds=$sampleRounds, qcStatus=$qcStatus, qcNotes=$qcNotes]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
-      json[r'status'] = status;
-    if (notes != null) {
-      json[r'notes'] = notes;
+      json[r'status'] = this.status;
+      json[r'id'] = this.id;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+      json[r'updatedAt'] = this.updatedAt.toUtc().toIso8601String();
+    if (this.notes != null) {
+      json[r'notes'] = this.notes;
+    } else {
+      json[r'notes'] = null;
     }
-    if (supplierName != null) {
-      json[r'supplierName'] = supplierName;
+    if (this.supplierName != null) {
+      json[r'supplierName'] = this.supplierName;
+    } else {
+      json[r'supplierName'] = null;
     }
-      json[r'merchantId'] = merchantId;
-    if (trackingCode != null) {
-      json[r'trackingCode'] = trackingCode;
+    if (this.trackingCode != null) {
+      json[r'trackingCode'] = this.trackingCode;
+    } else {
+      json[r'trackingCode'] = null;
     }
-      json[r'candidateId'] = candidateId;
-    if (supplierContact != null) {
-      json[r'supplierContact'] = supplierContact;
+      json[r'merchantId'] = this.merchantId;
+      json[r'candidateId'] = this.candidateId;
+    if (this.supplierContact != null) {
+      json[r'supplierContact'] = this.supplierContact;
+    } else {
+      json[r'supplierContact'] = null;
     }
-    if (freightMode != null) {
-      json[r'freightMode'] = freightMode;
+    if (this.freightMode != null) {
+      json[r'freightMode'] = this.freightMode;
+    } else {
+      json[r'freightMode'] = null;
     }
-    if (estimateLandedCents != null) {
-      json[r'estimateLandedCents'] = estimateLandedCents;
+    if (this.estimateLandedCents != null) {
+      json[r'estimateLandedCents'] = this.estimateLandedCents;
+    } else {
+      json[r'estimateLandedCents'] = null;
     }
-    if (actualUnitFobCents != null) {
-      json[r'actualUnitFobCents'] = actualUnitFobCents;
+    if (this.actualUnitFobCents != null) {
+      json[r'actualUnitFobCents'] = this.actualUnitFobCents;
+    } else {
+      json[r'actualUnitFobCents'] = null;
     }
-    if (actualToolingCents != null) {
-      json[r'actualToolingCents'] = actualToolingCents;
+    if (this.actualToolingCents != null) {
+      json[r'actualToolingCents'] = this.actualToolingCents;
+    } else {
+      json[r'actualToolingCents'] = null;
     }
-    if (actualSamplesCents != null) {
-      json[r'actualSamplesCents'] = actualSamplesCents;
+    if (this.actualSamplesCents != null) {
+      json[r'actualSamplesCents'] = this.actualSamplesCents;
+    } else {
+      json[r'actualSamplesCents'] = null;
     }
-    if (actualFreightCents != null) {
-      json[r'actualFreightCents'] = actualFreightCents;
+    if (this.actualFreightCents != null) {
+      json[r'actualFreightCents'] = this.actualFreightCents;
+    } else {
+      json[r'actualFreightCents'] = null;
     }
-    if (actualDutyCents != null) {
-      json[r'actualDutyCents'] = actualDutyCents;
+    if (this.actualDutyCents != null) {
+      json[r'actualDutyCents'] = this.actualDutyCents;
+    } else {
+      json[r'actualDutyCents'] = null;
     }
-    if (actualQcCents != null) {
-      json[r'actualQcCents'] = actualQcCents;
+    if (this.actualQcCents != null) {
+      json[r'actualQcCents'] = this.actualQcCents;
+    } else {
+      json[r'actualQcCents'] = null;
     }
-    if (actualThreeplCents != null) {
-      json[r'actualThreeplCents'] = actualThreeplCents;
+    if (this.actualThreeplCents != null) {
+      json[r'actualThreeplCents'] = this.actualThreeplCents;
+    } else {
+      json[r'actualThreeplCents'] = null;
     }
-    if (actualLandedCents != null) {
-      json[r'actualLandedCents'] = actualLandedCents;
+    if (this.actualLandedCents != null) {
+      json[r'actualLandedCents'] = this.actualLandedCents;
+    } else {
+      json[r'actualLandedCents'] = null;
     }
-      json[r'sampleRounds'] = sampleRounds;
-    if (qcStatus != null) {
-      json[r'qcStatus'] = qcStatus;
+      json[r'sampleRounds'] = this.sampleRounds;
+    if (this.qcStatus != null) {
+      json[r'qcStatus'] = this.qcStatus;
+    } else {
+      json[r'qcStatus'] = null;
     }
-    if (qcNotes != null) {
-      json[r'qcNotes'] = qcNotes;
+    if (this.qcNotes != null) {
+      json[r'qcNotes'] = this.qcNotes;
+    } else {
+      json[r'qcNotes'] = null;
     }
     return json;
   }
@@ -203,51 +235,71 @@ class UpdateProductionPoResponsePo {
   /// Returns a new [UpdateProductionPoResponsePo] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateProductionPoResponsePo fromJson(dynamic value) {
+  static UpdateProductionPoResponsePo? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "UpdateProductionPoResponsePo[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "UpdateProductionPoResponsePo[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "UpdateProductionPoResponsePo[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "UpdateProductionPoResponsePo[id]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "UpdateProductionPoResponsePo[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "UpdateProductionPoResponsePo[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "UpdateProductionPoResponsePo[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "UpdateProductionPoResponsePo[updatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'merchantId'), 'Required key "UpdateProductionPoResponsePo[merchantId]" is missing from JSON.');
+        assert(json[r'merchantId'] != null, 'Required key "UpdateProductionPoResponsePo[merchantId]" has a null value in JSON.');
+        assert(json.containsKey(r'candidateId'), 'Required key "UpdateProductionPoResponsePo[candidateId]" is missing from JSON.');
+        assert(json[r'candidateId'] != null, 'Required key "UpdateProductionPoResponsePo[candidateId]" has a null value in JSON.');
+        assert(json.containsKey(r'sampleRounds'), 'Required key "UpdateProductionPoResponsePo[sampleRounds]" is missing from JSON.');
+        assert(json[r'sampleRounds'] != null, 'Required key "UpdateProductionPoResponsePo[sampleRounds]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateProductionPoResponsePo(
-        id: mapValueOfType<String>(json, r'id'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        updatedAt: mapDateTime(json, r'updatedAt', ''),
-        status: mapValueOfType<String>(json, r'status'),
+        status: mapValueOfType<String>(json, r'status')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
+        updatedAt: mapDateTime(json, r'updatedAt', r'')!,
         notes: mapValueOfType<String>(json, r'notes'),
         supplierName: mapValueOfType<String>(json, r'supplierName'),
-        merchantId: mapValueOfType<String>(json, r'merchantId'),
         trackingCode: mapValueOfType<String>(json, r'trackingCode'),
-        candidateId: mapValueOfType<String>(json, r'candidateId'),
+        merchantId: mapValueOfType<String>(json, r'merchantId')!,
+        candidateId: mapValueOfType<String>(json, r'candidateId')!,
         supplierContact: mapValueOfType<String>(json, r'supplierContact'),
         freightMode: mapValueOfType<String>(json, r'freightMode'),
         estimateLandedCents: json[r'estimateLandedCents'] == null
-          ? null
-          : num.parse(json[r'estimateLandedCents'].toString()),
+            ? null
+            : num.parse('${json[r'estimateLandedCents']}'),
         actualUnitFobCents: json[r'actualUnitFobCents'] == null
-          ? null
-          : num.parse(json[r'actualUnitFobCents'].toString()),
+            ? null
+            : num.parse('${json[r'actualUnitFobCents']}'),
         actualToolingCents: json[r'actualToolingCents'] == null
-          ? null
-          : num.parse(json[r'actualToolingCents'].toString()),
+            ? null
+            : num.parse('${json[r'actualToolingCents']}'),
         actualSamplesCents: json[r'actualSamplesCents'] == null
-          ? null
-          : num.parse(json[r'actualSamplesCents'].toString()),
+            ? null
+            : num.parse('${json[r'actualSamplesCents']}'),
         actualFreightCents: json[r'actualFreightCents'] == null
-          ? null
-          : num.parse(json[r'actualFreightCents'].toString()),
+            ? null
+            : num.parse('${json[r'actualFreightCents']}'),
         actualDutyCents: json[r'actualDutyCents'] == null
-          ? null
-          : num.parse(json[r'actualDutyCents'].toString()),
+            ? null
+            : num.parse('${json[r'actualDutyCents']}'),
         actualQcCents: json[r'actualQcCents'] == null
-          ? null
-          : num.parse(json[r'actualQcCents'].toString()),
+            ? null
+            : num.parse('${json[r'actualQcCents']}'),
         actualThreeplCents: json[r'actualThreeplCents'] == null
-          ? null
-          : num.parse(json[r'actualThreeplCents'].toString()),
+            ? null
+            : num.parse('${json[r'actualThreeplCents']}'),
         actualLandedCents: json[r'actualLandedCents'] == null
-          ? null
-          : num.parse(json[r'actualLandedCents'].toString()),
-        sampleRounds: json[r'sampleRounds'] == null
-          ? null
-          : num.parse(json[r'sampleRounds'].toString()),
+            ? null
+            : num.parse('${json[r'actualLandedCents']}'),
+        sampleRounds: num.parse('${json[r'sampleRounds']}'),
         qcStatus: mapValueOfType<String>(json, r'qcStatus'),
         qcNotes: mapValueOfType<String>(json, r'qcNotes'),
       );
@@ -255,36 +307,55 @@ class UpdateProductionPoResponsePo {
     return null;
   }
 
-  static List<UpdateProductionPoResponsePo> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateProductionPoResponsePo.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateProductionPoResponsePo>[];
+  static List<UpdateProductionPoResponsePo> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateProductionPoResponsePo>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateProductionPoResponsePo.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateProductionPoResponsePo> mapFromJson(dynamic json) {
     final map = <String, UpdateProductionPoResponsePo>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateProductionPoResponsePo.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateProductionPoResponsePo.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateProductionPoResponsePo-objects as value to a dart map
-  static Map<String, List<UpdateProductionPoResponsePo>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateProductionPoResponsePo>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateProductionPoResponsePo>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateProductionPoResponsePo.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateProductionPoResponsePo.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'id',
+    'createdAt',
+    'updatedAt',
+    'merchantId',
+    'candidateId',
+    'sampleRounds',
+  };
 }
 

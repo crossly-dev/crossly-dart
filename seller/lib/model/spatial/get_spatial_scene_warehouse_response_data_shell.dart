@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetSpatialSceneWarehouseResponseDataShell {
   /// Returns a new [GetSpatialSceneWarehouseResponseDataShell] instance.
   GetSpatialSceneWarehouseResponseDataShell({
-    @required this.theme,
-    @required this.wall,
-    @required this.floor,
-    @required this.cove,
+    required this.theme,
+    required this.wall,
+    required this.floor,
+    required this.cove,
   });
 
   GetSpatialSceneWarehouseResponseDataShellThemeEnum theme;
@@ -29,117 +29,152 @@ class GetSpatialSceneWarehouseResponseDataShell {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetSpatialSceneWarehouseResponseDataShell &&
-     other.theme == theme &&
-     other.wall == wall &&
-     other.floor == floor &&
-     other.cove == cove;
+    other.theme == theme &&
+    other.wall == wall &&
+    other.floor == floor &&
+    other.cove == cove;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (theme == null ? 0 : theme.hashCode) +
-    (wall == null ? 0 : wall.hashCode) +
-    (floor == null ? 0 : floor.hashCode) +
-    (cove == null ? 0 : cove.hashCode);
+    // ignore: unnecessary_parenthesis
+    (theme.hashCode) +
+    (wall.hashCode) +
+    (floor.hashCode) +
+    (cove.hashCode);
 
   @override
   String toString() => 'GetSpatialSceneWarehouseResponseDataShell[theme=$theme, wall=$wall, floor=$floor, cove=$cove]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'theme'] = theme;
-      json[r'wall'] = wall;
-      json[r'floor'] = floor;
-      json[r'cove'] = cove;
+      json[r'theme'] = this.theme;
+      json[r'wall'] = this.wall;
+      json[r'floor'] = this.floor;
+      json[r'cove'] = this.cove;
     return json;
   }
 
   /// Returns a new [GetSpatialSceneWarehouseResponseDataShell] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetSpatialSceneWarehouseResponseDataShell fromJson(dynamic value) {
+  static GetSpatialSceneWarehouseResponseDataShell? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'theme'), 'Required key "GetSpatialSceneWarehouseResponseDataShell[theme]" is missing from JSON.');
+        assert(json[r'theme'] != null, 'Required key "GetSpatialSceneWarehouseResponseDataShell[theme]" has a null value in JSON.');
+        assert(json.containsKey(r'wall'), 'Required key "GetSpatialSceneWarehouseResponseDataShell[wall]" is missing from JSON.');
+        assert(json[r'wall'] != null, 'Required key "GetSpatialSceneWarehouseResponseDataShell[wall]" has a null value in JSON.');
+        assert(json.containsKey(r'floor'), 'Required key "GetSpatialSceneWarehouseResponseDataShell[floor]" is missing from JSON.');
+        assert(json[r'floor'] != null, 'Required key "GetSpatialSceneWarehouseResponseDataShell[floor]" has a null value in JSON.');
+        assert(json.containsKey(r'cove'), 'Required key "GetSpatialSceneWarehouseResponseDataShell[cove]" is missing from JSON.');
+        assert(json[r'cove'] != null, 'Required key "GetSpatialSceneWarehouseResponseDataShell[cove]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetSpatialSceneWarehouseResponseDataShell(
-        theme: GetSpatialSceneWarehouseResponseDataShellThemeEnum.fromJson(json[r'theme']),
-        wall: GetSpatialSceneWarehouseResponseDataShellWall.fromJson(json[r'wall']),
-        floor: GetSpatialSceneWarehouseResponseDataShellWall.fromJson(json[r'floor']),
-        cove: GetSpatialSceneWarehouseResponseDataShellCove.fromJson(json[r'cove']),
+        theme: GetSpatialSceneWarehouseResponseDataShellThemeEnum.fromJson(json[r'theme'])!,
+        wall: GetSpatialSceneWarehouseResponseDataShellWall.fromJson(json[r'wall'])!,
+        floor: GetSpatialSceneWarehouseResponseDataShellWall.fromJson(json[r'floor'])!,
+        cove: GetSpatialSceneWarehouseResponseDataShellCove.fromJson(json[r'cove'])!,
       );
     }
     return null;
   }
 
-  static List<GetSpatialSceneWarehouseResponseDataShell> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialSceneWarehouseResponseDataShell.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialSceneWarehouseResponseDataShell>[];
+  static List<GetSpatialSceneWarehouseResponseDataShell> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialSceneWarehouseResponseDataShell>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialSceneWarehouseResponseDataShell.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetSpatialSceneWarehouseResponseDataShell> mapFromJson(dynamic json) {
     final map = <String, GetSpatialSceneWarehouseResponseDataShell>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetSpatialSceneWarehouseResponseDataShell.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetSpatialSceneWarehouseResponseDataShell.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetSpatialSceneWarehouseResponseDataShell-objects as value to a dart map
-  static Map<String, List<GetSpatialSceneWarehouseResponseDataShell>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetSpatialSceneWarehouseResponseDataShell>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetSpatialSceneWarehouseResponseDataShell>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetSpatialSceneWarehouseResponseDataShell.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetSpatialSceneWarehouseResponseDataShell.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'theme',
+    'wall',
+    'floor',
+    'cove',
+  };
 }
 
 
-class GetSpatialSceneWarehouseResponseDataShellThemeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetSpatialSceneWarehouseResponseDataShellThemeEnum._(this.value);
+enum GetSpatialSceneWarehouseResponseDataShellThemeEnum {
+  studio._(r'studio'),
+  noir._(r'noir'),
+  daylight._(r'daylight'),
+  vitrine._(r'vitrine'),
+  street._(r'street'),
+  storybook._(r'storybook'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSpatialSceneWarehouseResponseDataShellThemeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const studio = GetSpatialSceneWarehouseResponseDataShellThemeEnum._(r'studio');
-  static const noir = GetSpatialSceneWarehouseResponseDataShellThemeEnum._(r'noir');
-  static const daylight = GetSpatialSceneWarehouseResponseDataShellThemeEnum._(r'daylight');
-  static const vitrine = GetSpatialSceneWarehouseResponseDataShellThemeEnum._(r'vitrine');
-  static const street = GetSpatialSceneWarehouseResponseDataShellThemeEnum._(r'street');
-  static const storybook = GetSpatialSceneWarehouseResponseDataShellThemeEnum._(r'storybook');
+  /// Returns the instance of [GetSpatialSceneWarehouseResponseDataShellThemeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSpatialSceneWarehouseResponseDataShellThemeEnum? fromJson(dynamic value) => GetSpatialSceneWarehouseResponseDataShellThemeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSpatialSceneWarehouseResponseDataShellThemeEnum].
-  static const values = <GetSpatialSceneWarehouseResponseDataShellThemeEnum>[
-    studio,
-    noir,
-    daylight,
-    vitrine,
-    street,
-    storybook,
-  ];
-
-  static GetSpatialSceneWarehouseResponseDataShellThemeEnum fromJson(dynamic value) =>
-    GetSpatialSceneWarehouseResponseDataShellThemeEnumTypeTransformer().decode(value);
-
-  static List<GetSpatialSceneWarehouseResponseDataShellThemeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialSceneWarehouseResponseDataShellThemeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialSceneWarehouseResponseDataShellThemeEnum>[];
+  /// Returns a [List] containing instances of [GetSpatialSceneWarehouseResponseDataShellThemeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSpatialSceneWarehouseResponseDataShellThemeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialSceneWarehouseResponseDataShellThemeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialSceneWarehouseResponseDataShellThemeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSpatialSceneWarehouseResponseDataShellThemeEnum] to String,
@@ -149,9 +184,10 @@ class GetSpatialSceneWarehouseResponseDataShellThemeEnumTypeTransformer {
 
   const GetSpatialSceneWarehouseResponseDataShellThemeEnumTypeTransformer._();
 
-  String encode(GetSpatialSceneWarehouseResponseDataShellThemeEnum data) => data.value;
+  String encode(GetSpatialSceneWarehouseResponseDataShellThemeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSpatialSceneWarehouseResponseDataShellThemeEnum.
+  /// Returns the instance of [GetSpatialSceneWarehouseResponseDataShellThemeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -159,9 +195,12 @@ class GetSpatialSceneWarehouseResponseDataShellThemeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSpatialSceneWarehouseResponseDataShellThemeEnum decode(dynamic data, {bool allowNull}) {
+  GetSpatialSceneWarehouseResponseDataShellThemeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSpatialSceneWarehouseResponseDataShellThemeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'studio': return GetSpatialSceneWarehouseResponseDataShellThemeEnum.studio;
         case r'noir': return GetSpatialSceneWarehouseResponseDataShellThemeEnum.noir;
         case r'daylight': return GetSpatialSceneWarehouseResponseDataShellThemeEnum.daylight;
@@ -169,7 +208,7 @@ class GetSpatialSceneWarehouseResponseDataShellThemeEnumTypeTransformer {
         case r'street': return GetSpatialSceneWarehouseResponseDataShellThemeEnum.street;
         case r'storybook': return GetSpatialSceneWarehouseResponseDataShellThemeEnum.storybook;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -177,8 +216,8 @@ class GetSpatialSceneWarehouseResponseDataShellThemeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSpatialSceneWarehouseResponseDataShellThemeEnumTypeTransformer] instance.
-  static GetSpatialSceneWarehouseResponseDataShellThemeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSpatialSceneWarehouseResponseDataShellThemeEnumTypeTransformer? _instance;
 }
 
 

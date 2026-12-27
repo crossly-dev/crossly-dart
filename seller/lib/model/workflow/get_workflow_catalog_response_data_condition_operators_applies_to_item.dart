@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,42 +11,45 @@
 part of openapi.api;
 
 
-class GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem._(this.value);
+enum GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem {
+  string._(r'string'),
+  number._(r'number'),
+  boolean._(r'boolean'),
+  array._(r'array'),
+  any._(r'any'),
+  datetime._(r'datetime'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const string = GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem._(r'string');
-  static const number = GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem._(r'number');
-  static const boolean = GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem._(r'boolean');
-  static const array = GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem._(r'array');
-  static const any = GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem._(r'any');
-  static const datetime = GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem._(r'datetime');
+  /// Returns the instance of [GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem? fromJson(dynamic value) => GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem].
-  static const values = <GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem>[
-    string,
-    number,
-    boolean,
-    array,
-    any,
-    datetime,
-  ];
-
-  static GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem fromJson(dynamic value) =>
-    GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItemTypeTransformer().decode(value);
-
-  static List<GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem>[];
+  /// Returns a [List] containing instances of [GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem] to String,
@@ -56,9 +59,11 @@ class GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItemTypeTransform
 
   const GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItemTypeTransformer._();
 
-  String encode(GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem.
+  /// Returns the instance of [GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -66,9 +71,12 @@ class GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItemTypeTransform
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem decode(dynamic data, {bool allowNull}) {
+  GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'string': return GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem.string;
         case r'number': return GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem.number;
         case r'boolean': return GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem.boolean;
@@ -76,7 +84,7 @@ class GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItemTypeTransform
         case r'any': return GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem.any;
         case r'datetime': return GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItem.datetime;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -84,7 +92,7 @@ class GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItemTypeTransform
     return null;
   }
 
-  /// Singleton [GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItemTypeTransformer] instance.
-  static GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorkflowCatalogResponseDataConditionOperatorsAppliesToItemTypeTransformer? _instance;
 }
 

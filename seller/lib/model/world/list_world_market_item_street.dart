@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class ListWorldMarketItemStreet {
   /// Returns a new [ListWorldMarketItemStreet] instance.
   ListWorldMarketItemStreet({
-    @required this.slug,
-    @required this.name,
+    required this.slug,
+    required this.name,
     this.theme,
   });
 
@@ -22,30 +22,32 @@ class ListWorldMarketItemStreet {
 
   String name;
 
-  String theme;
+  String? theme;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldMarketItemStreet &&
-     other.slug == slug &&
-     other.name == name &&
-     other.theme == theme;
+    other.slug == slug &&
+    other.name == name &&
+    other.theme == theme;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (slug == null ? 0 : slug.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (theme == null ? 0 : theme.hashCode);
+    // ignore: unnecessary_parenthesis
+    (slug.hashCode) +
+    (name.hashCode) +
+    (theme == null ? 0 : theme!.hashCode);
 
   @override
   String toString() => 'ListWorldMarketItemStreet[slug=$slug, name=$name, theme=$theme]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'slug'] = slug;
-      json[r'name'] = name;
-    if (theme != null) {
-      json[r'theme'] = theme;
+      json[r'slug'] = this.slug;
+      json[r'name'] = this.name;
+    if (this.theme != null) {
+      json[r'theme'] = this.theme;
+    } else {
+      json[r'theme'] = null;
     }
     return json;
   }
@@ -53,48 +55,74 @@ class ListWorldMarketItemStreet {
   /// Returns a new [ListWorldMarketItemStreet] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldMarketItemStreet fromJson(dynamic value) {
+  static ListWorldMarketItemStreet? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'slug'), 'Required key "ListWorldMarketItemStreet[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "ListWorldMarketItemStreet[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListWorldMarketItemStreet[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListWorldMarketItemStreet[name]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorldMarketItemStreet(
-        slug: mapValueOfType<String>(json, r'slug'),
-        name: mapValueOfType<String>(json, r'name'),
+        slug: mapValueOfType<String>(json, r'slug')!,
+        name: mapValueOfType<String>(json, r'name')!,
         theme: mapValueOfType<String>(json, r'theme'),
       );
     }
     return null;
   }
 
-  static List<ListWorldMarketItemStreet> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldMarketItemStreet.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldMarketItemStreet>[];
+  static List<ListWorldMarketItemStreet> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldMarketItemStreet>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldMarketItemStreet.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldMarketItemStreet> mapFromJson(dynamic json) {
     final map = <String, ListWorldMarketItemStreet>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldMarketItemStreet.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldMarketItemStreet.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldMarketItemStreet-objects as value to a dart map
-  static Map<String, List<ListWorldMarketItemStreet>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldMarketItemStreet>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldMarketItemStreet>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldMarketItemStreet.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldMarketItemStreet.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'slug',
+    'name',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,173 +13,211 @@ part of openapi.api;
 class ListWorkflowsItem {
   /// Returns a new [ListWorkflowsItem] instance.
   ListWorkflowsItem({
-    @required this.id,
-    @required this.name,
-    @required this.active,
-    @required this.createdAt,
-    @required this.updatedAt,
-    this.description,
     this.tags = const [],
+    required this.version,
+    this.description,
+    required this.id,
+    required this.active,
+    required this.name,
+    required this.createdAt,
+    required this.updatedAt,
     this.lastRunAt,
-    @required this.version,
     this.managedBy,
     this.templateId,
-    this.lastRunStatus,
     this.triggerTypes = const [],
     this.nodeTypes = const [],
-    @required this.runCount,
+    this.lastRunStatus,
+    required this.runCount,
     this.legacyRef,
     this.sparkline = const [],
   });
 
+  List<String> tags;
+
+  /// Bumps on every save; a save names the version it edited (optimistic concurrency).
+  num version;
+
+  String? description;
+
   String id;
 
-  String name;
-
   bool active;
+
+  String name;
 
   String createdAt;
 
   String updatedAt;
 
-  String description;
-
-  List<String> tags;
-
-  String lastRunAt;
-
-  /// Bumps on every save; a save names the version it edited (optimistic concurrency).
-  num version;
+  String? lastRunAt;
 
   /// The surface that owns the graph ('offer-rules': an Inbox › Offers › Rules rule set compiles it). The canvas shows a managed workflow read-only and the api refuses graph saves to it; absent or null = drawn by the seller.
-  String managedBy;
+  String? managedBy;
 
   /// Template the workflow was created from, for \"update available\" and analytics.
-  String templateId;
-
-  ListWorkflowsItemLastRunStatusEnum lastRunStatus;
+  String? templateId;
 
   /// Derived for list views: the trigger types and the node types in order.
   List<String> triggerTypes;
 
   List<String> nodeTypes;
 
+  ListWorkflowsItemLastRunStatusEnum? lastRunStatus;
+
   num runCount;
 
-  String legacyRef;
+  String? legacyRef;
 
   List<ListWorkflowsItemSparkline> sparkline;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorkflowsItem &&
-     other.id == id &&
-     other.name == name &&
-     other.active == active &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt &&
-     other.description == description &&
-     other.tags == tags &&
-     other.lastRunAt == lastRunAt &&
-     other.version == version &&
-     other.managedBy == managedBy &&
-     other.templateId == templateId &&
-     other.lastRunStatus == lastRunStatus &&
-     other.triggerTypes == triggerTypes &&
-     other.nodeTypes == nodeTypes &&
-     other.runCount == runCount &&
-     other.legacyRef == legacyRef &&
-     other.sparkline == sparkline;
+    _deepEquality.equals(other.tags, tags) &&
+    other.version == version &&
+    other.description == description &&
+    other.id == id &&
+    other.active == active &&
+    other.name == name &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt &&
+    other.lastRunAt == lastRunAt &&
+    other.managedBy == managedBy &&
+    other.templateId == templateId &&
+    _deepEquality.equals(other.triggerTypes, triggerTypes) &&
+    _deepEquality.equals(other.nodeTypes, nodeTypes) &&
+    other.lastRunStatus == lastRunStatus &&
+    other.runCount == runCount &&
+    other.legacyRef == legacyRef &&
+    _deepEquality.equals(other.sparkline, sparkline);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (active == null ? 0 : active.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (tags == null ? 0 : tags.hashCode) +
-    (lastRunAt == null ? 0 : lastRunAt.hashCode) +
-    (version == null ? 0 : version.hashCode) +
-    (managedBy == null ? 0 : managedBy.hashCode) +
-    (templateId == null ? 0 : templateId.hashCode) +
-    (lastRunStatus == null ? 0 : lastRunStatus.hashCode) +
-    (triggerTypes == null ? 0 : triggerTypes.hashCode) +
-    (nodeTypes == null ? 0 : nodeTypes.hashCode) +
-    (runCount == null ? 0 : runCount.hashCode) +
-    (legacyRef == null ? 0 : legacyRef.hashCode) +
-    (sparkline == null ? 0 : sparkline.hashCode);
+    // ignore: unnecessary_parenthesis
+    (tags.hashCode) +
+    (version.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (id.hashCode) +
+    (active.hashCode) +
+    (name.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode) +
+    (lastRunAt == null ? 0 : lastRunAt!.hashCode) +
+    (managedBy == null ? 0 : managedBy!.hashCode) +
+    (templateId == null ? 0 : templateId!.hashCode) +
+    (triggerTypes.hashCode) +
+    (nodeTypes.hashCode) +
+    (lastRunStatus == null ? 0 : lastRunStatus!.hashCode) +
+    (runCount.hashCode) +
+    (legacyRef == null ? 0 : legacyRef!.hashCode) +
+    (sparkline.hashCode);
 
   @override
-  String toString() => 'ListWorkflowsItem[id=$id, name=$name, active=$active, createdAt=$createdAt, updatedAt=$updatedAt, description=$description, tags=$tags, lastRunAt=$lastRunAt, version=$version, managedBy=$managedBy, templateId=$templateId, lastRunStatus=$lastRunStatus, triggerTypes=$triggerTypes, nodeTypes=$nodeTypes, runCount=$runCount, legacyRef=$legacyRef, sparkline=$sparkline]';
+  String toString() => 'ListWorkflowsItem[tags=$tags, version=$version, description=$description, id=$id, active=$active, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, lastRunAt=$lastRunAt, managedBy=$managedBy, templateId=$templateId, triggerTypes=$triggerTypes, nodeTypes=$nodeTypes, lastRunStatus=$lastRunStatus, runCount=$runCount, legacyRef=$legacyRef, sparkline=$sparkline]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'name'] = name;
-      json[r'active'] = active;
-      json[r'createdAt'] = createdAt;
-      json[r'updatedAt'] = updatedAt;
-    if (description != null) {
-      json[r'description'] = description;
+      json[r'tags'] = this.tags;
+      json[r'version'] = this.version;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-      json[r'tags'] = tags;
-    if (lastRunAt != null) {
-      json[r'lastRunAt'] = lastRunAt;
+      json[r'id'] = this.id;
+      json[r'active'] = this.active;
+      json[r'name'] = this.name;
+      json[r'createdAt'] = this.createdAt;
+      json[r'updatedAt'] = this.updatedAt;
+    if (this.lastRunAt != null) {
+      json[r'lastRunAt'] = this.lastRunAt;
+    } else {
+      json[r'lastRunAt'] = null;
     }
-      json[r'version'] = version;
-    if (managedBy != null) {
-      json[r'managedBy'] = managedBy;
+    if (this.managedBy != null) {
+      json[r'managedBy'] = this.managedBy;
+    } else {
+      json[r'managedBy'] = null;
     }
-    if (templateId != null) {
-      json[r'templateId'] = templateId;
+    if (this.templateId != null) {
+      json[r'templateId'] = this.templateId;
+    } else {
+      json[r'templateId'] = null;
     }
-    if (lastRunStatus != null) {
-      json[r'lastRunStatus'] = lastRunStatus;
+      json[r'triggerTypes'] = this.triggerTypes;
+      json[r'nodeTypes'] = this.nodeTypes;
+    if (this.lastRunStatus != null) {
+      json[r'lastRunStatus'] = this.lastRunStatus;
+    } else {
+      json[r'lastRunStatus'] = null;
     }
-      json[r'triggerTypes'] = triggerTypes;
-      json[r'nodeTypes'] = nodeTypes;
-      json[r'runCount'] = runCount;
-    if (legacyRef != null) {
-      json[r'legacyRef'] = legacyRef;
+      json[r'runCount'] = this.runCount;
+    if (this.legacyRef != null) {
+      json[r'legacyRef'] = this.legacyRef;
+    } else {
+      json[r'legacyRef'] = null;
     }
-      json[r'sparkline'] = sparkline;
+      json[r'sparkline'] = this.sparkline;
     return json;
   }
 
   /// Returns a new [ListWorkflowsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorkflowsItem fromJson(dynamic value) {
+  static ListWorkflowsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'tags'), 'Required key "ListWorkflowsItem[tags]" is missing from JSON.');
+        assert(json[r'tags'] != null, 'Required key "ListWorkflowsItem[tags]" has a null value in JSON.');
+        assert(json.containsKey(r'version'), 'Required key "ListWorkflowsItem[version]" is missing from JSON.');
+        assert(json[r'version'] != null, 'Required key "ListWorkflowsItem[version]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListWorkflowsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListWorkflowsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'active'), 'Required key "ListWorkflowsItem[active]" is missing from JSON.');
+        assert(json[r'active'] != null, 'Required key "ListWorkflowsItem[active]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListWorkflowsItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListWorkflowsItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListWorkflowsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListWorkflowsItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "ListWorkflowsItem[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "ListWorkflowsItem[updatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'triggerTypes'), 'Required key "ListWorkflowsItem[triggerTypes]" is missing from JSON.');
+        assert(json[r'triggerTypes'] != null, 'Required key "ListWorkflowsItem[triggerTypes]" has a null value in JSON.');
+        assert(json.containsKey(r'nodeTypes'), 'Required key "ListWorkflowsItem[nodeTypes]" is missing from JSON.');
+        assert(json[r'nodeTypes'] != null, 'Required key "ListWorkflowsItem[nodeTypes]" has a null value in JSON.');
+        assert(json.containsKey(r'runCount'), 'Required key "ListWorkflowsItem[runCount]" is missing from JSON.');
+        assert(json[r'runCount'] != null, 'Required key "ListWorkflowsItem[runCount]" has a null value in JSON.');
+        assert(json.containsKey(r'sparkline'), 'Required key "ListWorkflowsItem[sparkline]" is missing from JSON.');
+        assert(json[r'sparkline'] != null, 'Required key "ListWorkflowsItem[sparkline]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorkflowsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
-        active: mapValueOfType<bool>(json, r'active'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        tags: json[r'tags'] is Iterable
+            ? (json[r'tags'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        version: num.parse('${json[r'version']}'),
         description: mapValueOfType<String>(json, r'description'),
-        tags: json[r'tags'] is List
-          ? (json[r'tags'] as List).cast<String>()
-          : null,
+        id: mapValueOfType<String>(json, r'id')!,
+        active: mapValueOfType<bool>(json, r'active')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
         lastRunAt: mapValueOfType<String>(json, r'lastRunAt'),
-        version: json[r'version'] == null
-          ? null
-          : num.parse(json[r'version'].toString()),
         managedBy: mapValueOfType<String>(json, r'managedBy'),
         templateId: mapValueOfType<String>(json, r'templateId'),
+        triggerTypes: json[r'triggerTypes'] is Iterable
+            ? (json[r'triggerTypes'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        nodeTypes: json[r'nodeTypes'] is Iterable
+            ? (json[r'nodeTypes'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         lastRunStatus: ListWorkflowsItemLastRunStatusEnum.fromJson(json[r'lastRunStatus']),
-        triggerTypes: json[r'triggerTypes'] is List
-          ? (json[r'triggerTypes'] as List).cast<String>()
-          : null,
-        nodeTypes: json[r'nodeTypes'] is List
-          ? (json[r'nodeTypes'] as List).cast<String>()
-          : null,
-        runCount: json[r'runCount'] == null
-          ? null
-          : num.parse(json[r'runCount'].toString()),
+        runCount: num.parse('${json[r'runCount']}'),
         legacyRef: mapValueOfType<String>(json, r'legacyRef'),
         sparkline: ListWorkflowsItemSparkline.listFromJson(json[r'sparkline']),
       );
@@ -187,76 +225,102 @@ class ListWorkflowsItem {
     return null;
   }
 
-  static List<ListWorkflowsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorkflowsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorkflowsItem>[];
+  static List<ListWorkflowsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorkflowsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorkflowsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorkflowsItem> mapFromJson(dynamic json) {
     final map = <String, ListWorkflowsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorkflowsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorkflowsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorkflowsItem-objects as value to a dart map
-  static Map<String, List<ListWorkflowsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorkflowsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorkflowsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorkflowsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorkflowsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'tags',
+    'version',
+    'id',
+    'active',
+    'name',
+    'createdAt',
+    'updatedAt',
+    'triggerTypes',
+    'nodeTypes',
+    'runCount',
+    'sparkline',
+  };
 }
 
 
-class ListWorkflowsItemLastRunStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWorkflowsItemLastRunStatusEnum._(this.value);
+enum ListWorkflowsItemLastRunStatusEnum {
+  running._(r'running'),
+  cancelled._(r'cancelled'),
+  failed._(r'failed'),
+  queued._(r'queued'),
+  waiting._(r'waiting'),
+  succeeded._(r'succeeded'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWorkflowsItemLastRunStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cancelled = ListWorkflowsItemLastRunStatusEnum._(r'cancelled');
-  static const failed = ListWorkflowsItemLastRunStatusEnum._(r'failed');
-  static const queued = ListWorkflowsItemLastRunStatusEnum._(r'queued');
-  static const running = ListWorkflowsItemLastRunStatusEnum._(r'running');
-  static const waiting = ListWorkflowsItemLastRunStatusEnum._(r'waiting');
-  static const succeeded = ListWorkflowsItemLastRunStatusEnum._(r'succeeded');
+  /// Returns the instance of [ListWorkflowsItemLastRunStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWorkflowsItemLastRunStatusEnum? fromJson(dynamic value) => ListWorkflowsItemLastRunStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWorkflowsItemLastRunStatusEnum].
-  static const values = <ListWorkflowsItemLastRunStatusEnum>[
-    cancelled,
-    failed,
-    queued,
-    running,
-    waiting,
-    succeeded,
-  ];
-
-  static ListWorkflowsItemLastRunStatusEnum fromJson(dynamic value) =>
-    ListWorkflowsItemLastRunStatusEnumTypeTransformer().decode(value);
-
-  static List<ListWorkflowsItemLastRunStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorkflowsItemLastRunStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorkflowsItemLastRunStatusEnum>[];
+  /// Returns a [List] containing instances of [ListWorkflowsItemLastRunStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWorkflowsItemLastRunStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorkflowsItemLastRunStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorkflowsItemLastRunStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWorkflowsItemLastRunStatusEnum] to String,
@@ -266,9 +330,10 @@ class ListWorkflowsItemLastRunStatusEnumTypeTransformer {
 
   const ListWorkflowsItemLastRunStatusEnumTypeTransformer._();
 
-  String encode(ListWorkflowsItemLastRunStatusEnum data) => data.value;
+  String encode(ListWorkflowsItemLastRunStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWorkflowsItemLastRunStatusEnum.
+  /// Returns the instance of [ListWorkflowsItemLastRunStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -276,17 +341,20 @@ class ListWorkflowsItemLastRunStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWorkflowsItemLastRunStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListWorkflowsItemLastRunStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWorkflowsItemLastRunStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'running': return ListWorkflowsItemLastRunStatusEnum.running;
         case r'cancelled': return ListWorkflowsItemLastRunStatusEnum.cancelled;
         case r'failed': return ListWorkflowsItemLastRunStatusEnum.failed;
         case r'queued': return ListWorkflowsItemLastRunStatusEnum.queued;
-        case r'running': return ListWorkflowsItemLastRunStatusEnum.running;
         case r'waiting': return ListWorkflowsItemLastRunStatusEnum.waiting;
         case r'succeeded': return ListWorkflowsItemLastRunStatusEnum.succeeded;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -294,8 +362,8 @@ class ListWorkflowsItemLastRunStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWorkflowsItemLastRunStatusEnumTypeTransformer] instance.
-  static ListWorkflowsItemLastRunStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWorkflowsItemLastRunStatusEnumTypeTransformer? _instance;
 }
 
 

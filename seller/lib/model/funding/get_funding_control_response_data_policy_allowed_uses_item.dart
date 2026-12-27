@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,42 +11,45 @@
 part of openapi.api;
 
 
-class GetFundingControlResponseDataPolicyAllowedUsesItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetFundingControlResponseDataPolicyAllowedUsesItem._(this.value);
+enum GetFundingControlResponseDataPolicyAllowedUsesItem {
+  ads._(r'ads'),
+  wholesaleOnCrossly._(r'wholesale_on_crossly'),
+  verifiedWholesaler._(r'verified_wholesaler'),
+  shippingLabels._(r'shipping_labels'),
+  crosslyFees._(r'crossly_fees'),
+  vaultFees._(r'vault_fees'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetFundingControlResponseDataPolicyAllowedUsesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ads = GetFundingControlResponseDataPolicyAllowedUsesItem._(r'ads');
-  static const wholesaleOnCrossly = GetFundingControlResponseDataPolicyAllowedUsesItem._(r'wholesale_on_crossly');
-  static const verifiedWholesaler = GetFundingControlResponseDataPolicyAllowedUsesItem._(r'verified_wholesaler');
-  static const shippingLabels = GetFundingControlResponseDataPolicyAllowedUsesItem._(r'shipping_labels');
-  static const crosslyFees = GetFundingControlResponseDataPolicyAllowedUsesItem._(r'crossly_fees');
-  static const vaultFees = GetFundingControlResponseDataPolicyAllowedUsesItem._(r'vault_fees');
+  /// Returns the instance of [GetFundingControlResponseDataPolicyAllowedUsesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetFundingControlResponseDataPolicyAllowedUsesItem? fromJson(dynamic value) => GetFundingControlResponseDataPolicyAllowedUsesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetFundingControlResponseDataPolicyAllowedUsesItem].
-  static const values = <GetFundingControlResponseDataPolicyAllowedUsesItem>[
-    ads,
-    wholesaleOnCrossly,
-    verifiedWholesaler,
-    shippingLabels,
-    crosslyFees,
-    vaultFees,
-  ];
-
-  static GetFundingControlResponseDataPolicyAllowedUsesItem fromJson(dynamic value) =>
-    GetFundingControlResponseDataPolicyAllowedUsesItemTypeTransformer().decode(value);
-
-  static List<GetFundingControlResponseDataPolicyAllowedUsesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetFundingControlResponseDataPolicyAllowedUsesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetFundingControlResponseDataPolicyAllowedUsesItem>[];
+  /// Returns a [List] containing instances of [GetFundingControlResponseDataPolicyAllowedUsesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetFundingControlResponseDataPolicyAllowedUsesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetFundingControlResponseDataPolicyAllowedUsesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetFundingControlResponseDataPolicyAllowedUsesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetFundingControlResponseDataPolicyAllowedUsesItem] to String,
@@ -56,9 +59,11 @@ class GetFundingControlResponseDataPolicyAllowedUsesItemTypeTransformer {
 
   const GetFundingControlResponseDataPolicyAllowedUsesItemTypeTransformer._();
 
-  String encode(GetFundingControlResponseDataPolicyAllowedUsesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetFundingControlResponseDataPolicyAllowedUsesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetFundingControlResponseDataPolicyAllowedUsesItem.
+  /// Returns the instance of [GetFundingControlResponseDataPolicyAllowedUsesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -66,9 +71,12 @@ class GetFundingControlResponseDataPolicyAllowedUsesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetFundingControlResponseDataPolicyAllowedUsesItem decode(dynamic data, {bool allowNull}) {
+  GetFundingControlResponseDataPolicyAllowedUsesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetFundingControlResponseDataPolicyAllowedUsesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ads': return GetFundingControlResponseDataPolicyAllowedUsesItem.ads;
         case r'wholesale_on_crossly': return GetFundingControlResponseDataPolicyAllowedUsesItem.wholesaleOnCrossly;
         case r'verified_wholesaler': return GetFundingControlResponseDataPolicyAllowedUsesItem.verifiedWholesaler;
@@ -76,7 +84,7 @@ class GetFundingControlResponseDataPolicyAllowedUsesItemTypeTransformer {
         case r'crossly_fees': return GetFundingControlResponseDataPolicyAllowedUsesItem.crosslyFees;
         case r'vault_fees': return GetFundingControlResponseDataPolicyAllowedUsesItem.vaultFees;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -84,7 +92,7 @@ class GetFundingControlResponseDataPolicyAllowedUsesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetFundingControlResponseDataPolicyAllowedUsesItemTypeTransformer] instance.
-  static GetFundingControlResponseDataPolicyAllowedUsesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetFundingControlResponseDataPolicyAllowedUsesItemTypeTransformer? _instance;
 }
 

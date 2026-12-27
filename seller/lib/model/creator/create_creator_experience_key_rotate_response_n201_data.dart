@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -18,38 +18,62 @@ class CreateCreatorExperienceKeyRotateResponseN201Data {
     this.previous,
   });
 
-  CreateCreatorExperienceKeyResponseN201DataKey key;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateCreatorExperienceKeyResponseN201DataKey? key;
 
-  String token;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? token;
 
-  CreateCreatorExperienceKeyResponseN201DataKey previous;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateCreatorExperienceKeyResponseN201DataKey? previous;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCreatorExperienceKeyRotateResponseN201Data &&
-     other.key == key &&
-     other.token == token &&
-     other.previous == previous;
+    other.key == key &&
+    other.token == token &&
+    other.previous == previous;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (token == null ? 0 : token.hashCode) +
-    (previous == null ? 0 : previous.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key == null ? 0 : key!.hashCode) +
+    (token == null ? 0 : token!.hashCode) +
+    (previous == null ? 0 : previous!.hashCode);
 
   @override
   String toString() => 'CreateCreatorExperienceKeyRotateResponseN201Data[key=$key, token=$token, previous=$previous]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (key != null) {
-      json[r'key'] = key;
+    if (this.key != null) {
+      json[r'key'] = this.key;
+    } else {
+      json[r'key'] = null;
     }
-    if (token != null) {
-      json[r'token'] = token;
+    if (this.token != null) {
+      json[r'token'] = this.token;
+    } else {
+      json[r'token'] = null;
     }
-    if (previous != null) {
-      json[r'previous'] = previous;
+    if (this.previous != null) {
+      json[r'previous'] = this.previous;
+    } else {
+      json[r'previous'] = null;
     }
     return json;
   }
@@ -57,9 +81,17 @@ class CreateCreatorExperienceKeyRotateResponseN201Data {
   /// Returns a new [CreateCreatorExperienceKeyRotateResponseN201Data] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateCreatorExperienceKeyRotateResponseN201Data fromJson(dynamic value) {
+  static CreateCreatorExperienceKeyRotateResponseN201Data? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateCreatorExperienceKeyRotateResponseN201Data(
         key: CreateCreatorExperienceKeyResponseN201DataKey.fromJson(json[r'key']),
         token: mapValueOfType<String>(json, r'token'),
@@ -69,36 +101,48 @@ class CreateCreatorExperienceKeyRotateResponseN201Data {
     return null;
   }
 
-  static List<CreateCreatorExperienceKeyRotateResponseN201Data> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCreatorExperienceKeyRotateResponseN201Data.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCreatorExperienceKeyRotateResponseN201Data>[];
+  static List<CreateCreatorExperienceKeyRotateResponseN201Data> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCreatorExperienceKeyRotateResponseN201Data>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCreatorExperienceKeyRotateResponseN201Data.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateCreatorExperienceKeyRotateResponseN201Data> mapFromJson(dynamic json) {
     final map = <String, CreateCreatorExperienceKeyRotateResponseN201Data>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateCreatorExperienceKeyRotateResponseN201Data.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateCreatorExperienceKeyRotateResponseN201Data.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateCreatorExperienceKeyRotateResponseN201Data-objects as value to a dart map
-  static Map<String, List<CreateCreatorExperienceKeyRotateResponseN201Data>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateCreatorExperienceKeyRotateResponseN201Data>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateCreatorExperienceKeyRotateResponseN201Data>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateCreatorExperienceKeyRotateResponseN201Data.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateCreatorExperienceKeyRotateResponseN201Data.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

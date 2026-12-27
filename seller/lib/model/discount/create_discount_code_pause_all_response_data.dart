@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,74 +13,95 @@ part of openapi.api;
 class CreateDiscountCodePauseAllResponseData {
   /// Returns a new [CreateDiscountCodePauseAllResponseData] instance.
   CreateDiscountCodePauseAllResponseData({
-    @required this.changed,
+    required this.changed,
   });
 
   num changed;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateDiscountCodePauseAllResponseData &&
-     other.changed == changed;
+    other.changed == changed;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (changed == null ? 0 : changed.hashCode);
+    // ignore: unnecessary_parenthesis
+    (changed.hashCode);
 
   @override
   String toString() => 'CreateDiscountCodePauseAllResponseData[changed=$changed]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'changed'] = changed;
+      json[r'changed'] = this.changed;
     return json;
   }
 
   /// Returns a new [CreateDiscountCodePauseAllResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateDiscountCodePauseAllResponseData fromJson(dynamic value) {
+  static CreateDiscountCodePauseAllResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'changed'), 'Required key "CreateDiscountCodePauseAllResponseData[changed]" is missing from JSON.');
+        assert(json[r'changed'] != null, 'Required key "CreateDiscountCodePauseAllResponseData[changed]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateDiscountCodePauseAllResponseData(
-        changed: json[r'changed'] == null
-          ? null
-          : num.parse(json[r'changed'].toString()),
+        changed: num.parse('${json[r'changed']}'),
       );
     }
     return null;
   }
 
-  static List<CreateDiscountCodePauseAllResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDiscountCodePauseAllResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDiscountCodePauseAllResponseData>[];
+  static List<CreateDiscountCodePauseAllResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDiscountCodePauseAllResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDiscountCodePauseAllResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateDiscountCodePauseAllResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateDiscountCodePauseAllResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateDiscountCodePauseAllResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateDiscountCodePauseAllResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateDiscountCodePauseAllResponseData-objects as value to a dart map
-  static Map<String, List<CreateDiscountCodePauseAllResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateDiscountCodePauseAllResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateDiscountCodePauseAllResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateDiscountCodePauseAllResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateDiscountCodePauseAllResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'changed',
+  };
 }
 

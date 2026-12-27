@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetAnalyticInventoryResponseDataHealthStatsCoverage {
   /// Returns a new [GetAnalyticInventoryResponseDataHealthStatsCoverage] instance.
   GetAnalyticInventoryResponseDataHealthStatsCoverage({
-    @required this.platform,
-    @required this.semantics,
-    @required this.listings,
+    required this.platform,
+    required this.semantics,
+    required this.listings,
   });
 
   String platform;
@@ -26,113 +26,144 @@ class GetAnalyticInventoryResponseDataHealthStatsCoverage {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticInventoryResponseDataHealthStatsCoverage &&
-     other.platform == platform &&
-     other.semantics == semantics &&
-     other.listings == listings;
+    other.platform == platform &&
+    other.semantics == semantics &&
+    other.listings == listings;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platform == null ? 0 : platform.hashCode) +
-    (semantics == null ? 0 : semantics.hashCode) +
-    (listings == null ? 0 : listings.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platform.hashCode) +
+    (semantics.hashCode) +
+    (listings.hashCode);
 
   @override
   String toString() => 'GetAnalyticInventoryResponseDataHealthStatsCoverage[platform=$platform, semantics=$semantics, listings=$listings]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platform'] = platform;
-      json[r'semantics'] = semantics;
-      json[r'listings'] = listings;
+      json[r'platform'] = this.platform;
+      json[r'semantics'] = this.semantics;
+      json[r'listings'] = this.listings;
     return json;
   }
 
   /// Returns a new [GetAnalyticInventoryResponseDataHealthStatsCoverage] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticInventoryResponseDataHealthStatsCoverage fromJson(dynamic value) {
+  static GetAnalyticInventoryResponseDataHealthStatsCoverage? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platform'), 'Required key "GetAnalyticInventoryResponseDataHealthStatsCoverage[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "GetAnalyticInventoryResponseDataHealthStatsCoverage[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'semantics'), 'Required key "GetAnalyticInventoryResponseDataHealthStatsCoverage[semantics]" is missing from JSON.');
+        assert(json[r'semantics'] != null, 'Required key "GetAnalyticInventoryResponseDataHealthStatsCoverage[semantics]" has a null value in JSON.');
+        assert(json.containsKey(r'listings'), 'Required key "GetAnalyticInventoryResponseDataHealthStatsCoverage[listings]" is missing from JSON.');
+        assert(json[r'listings'] != null, 'Required key "GetAnalyticInventoryResponseDataHealthStatsCoverage[listings]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAnalyticInventoryResponseDataHealthStatsCoverage(
-        platform: mapValueOfType<String>(json, r'platform'),
-        semantics: GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum.fromJson(json[r'semantics']),
-        listings: json[r'listings'] == null
-          ? null
-          : num.parse(json[r'listings'].toString()),
+        platform: mapValueOfType<String>(json, r'platform')!,
+        semantics: GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum.fromJson(json[r'semantics'])!,
+        listings: num.parse('${json[r'listings']}'),
       );
     }
     return null;
   }
 
-  static List<GetAnalyticInventoryResponseDataHealthStatsCoverage> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticInventoryResponseDataHealthStatsCoverage.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticInventoryResponseDataHealthStatsCoverage>[];
+  static List<GetAnalyticInventoryResponseDataHealthStatsCoverage> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticInventoryResponseDataHealthStatsCoverage>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticInventoryResponseDataHealthStatsCoverage.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticInventoryResponseDataHealthStatsCoverage> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticInventoryResponseDataHealthStatsCoverage>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticInventoryResponseDataHealthStatsCoverage.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticInventoryResponseDataHealthStatsCoverage.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticInventoryResponseDataHealthStatsCoverage-objects as value to a dart map
-  static Map<String, List<GetAnalyticInventoryResponseDataHealthStatsCoverage>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticInventoryResponseDataHealthStatsCoverage>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticInventoryResponseDataHealthStatsCoverage>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticInventoryResponseDataHealthStatsCoverage.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticInventoryResponseDataHealthStatsCoverage.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platform',
+    'semantics',
+    'listings',
+  };
 }
 
 
-class GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum._(this.value);
+enum GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum {
+  none._(r'none'),
+  lifetime._(r'lifetime'),
+  rolling7d._(r'rolling7d'),
+  rolling30d._(r'rolling30d'),
+  clicks._(r'clicks'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum._(r'none');
-  static const lifetime = GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum._(r'lifetime');
-  static const rolling7d = GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum._(r'rolling7d');
-  static const rolling30d = GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum._(r'rolling30d');
-  static const clicks = GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum._(r'clicks');
+  /// Returns the instance of [GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum? fromJson(dynamic value) => GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum].
-  static const values = <GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum>[
-    none,
-    lifetime,
-    rolling7d,
-    rolling30d,
-    clicks,
-  ];
-
-  static GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum fromJson(dynamic value) =>
-    GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnumTypeTransformer().decode(value);
-
-  static List<GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum>[];
+  /// Returns a [List] containing instances of [GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum] to String,
@@ -142,9 +173,10 @@ class GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnumTypeTransf
 
   const GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnumTypeTransformer._();
 
-  String encode(GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum data) => data.value;
+  String encode(GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum.
+  /// Returns the instance of [GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -152,16 +184,19 @@ class GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnumTypeTransf
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum decode(dynamic data, {bool allowNull}) {
+  GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum.none;
         case r'lifetime': return GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum.lifetime;
         case r'rolling7d': return GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum.rolling7d;
         case r'rolling30d': return GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum.rolling30d;
         case r'clicks': return GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnum.clicks;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -169,8 +204,8 @@ class GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnumTypeTransf
     return null;
   }
 
-  /// Singleton [GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnumTypeTransformer] instance.
-  static GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetAnalyticInventoryResponseDataHealthStatsCoverageSemanticsEnumTypeTransformer? _instance;
 }
 
 

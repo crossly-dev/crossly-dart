@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -15,22 +15,22 @@ class TcgTournamentResponseDataStandings {
   TcgTournamentResponseDataStandings({
     this.name,
     this.finalRank,
-    @required this.you,
-    @required this.userId,
-    @required this.points,
-    @required this.wins,
-    @required this.losses,
-    @required this.draws,
-    @required this.byes,
-    @required this.omw,
-    @required this.gw,
-    @required this.dropped,
-    @required this.rank,
+    required this.you,
+    required this.userId,
+    required this.points,
+    required this.wins,
+    required this.losses,
+    required this.draws,
+    required this.byes,
+    required this.omw,
+    required this.gw,
+    required this.dropped,
+    required this.rank,
   });
 
-  String name;
+  String? name;
 
-  num finalRank;
+  num? finalRank;
 
   bool you;
 
@@ -58,135 +58,176 @@ class TcgTournamentResponseDataStandings {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is TcgTournamentResponseDataStandings &&
-     other.name == name &&
-     other.finalRank == finalRank &&
-     other.you == you &&
-     other.userId == userId &&
-     other.points == points &&
-     other.wins == wins &&
-     other.losses == losses &&
-     other.draws == draws &&
-     other.byes == byes &&
-     other.omw == omw &&
-     other.gw == gw &&
-     other.dropped == dropped &&
-     other.rank == rank;
+    other.name == name &&
+    other.finalRank == finalRank &&
+    other.you == you &&
+    other.userId == userId &&
+    other.points == points &&
+    other.wins == wins &&
+    other.losses == losses &&
+    other.draws == draws &&
+    other.byes == byes &&
+    other.omw == omw &&
+    other.gw == gw &&
+    other.dropped == dropped &&
+    other.rank == rank;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (finalRank == null ? 0 : finalRank.hashCode) +
-    (you == null ? 0 : you.hashCode) +
-    (userId == null ? 0 : userId.hashCode) +
-    (points == null ? 0 : points.hashCode) +
-    (wins == null ? 0 : wins.hashCode) +
-    (losses == null ? 0 : losses.hashCode) +
-    (draws == null ? 0 : draws.hashCode) +
-    (byes == null ? 0 : byes.hashCode) +
-    (omw == null ? 0 : omw.hashCode) +
-    (gw == null ? 0 : gw.hashCode) +
-    (dropped == null ? 0 : dropped.hashCode) +
-    (rank == null ? 0 : rank.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name == null ? 0 : name!.hashCode) +
+    (finalRank == null ? 0 : finalRank!.hashCode) +
+    (you.hashCode) +
+    (userId.hashCode) +
+    (points.hashCode) +
+    (wins.hashCode) +
+    (losses.hashCode) +
+    (draws.hashCode) +
+    (byes.hashCode) +
+    (omw.hashCode) +
+    (gw.hashCode) +
+    (dropped.hashCode) +
+    (rank.hashCode);
 
   @override
   String toString() => 'TcgTournamentResponseDataStandings[name=$name, finalRank=$finalRank, you=$you, userId=$userId, points=$points, wins=$wins, losses=$losses, draws=$draws, byes=$byes, omw=$omw, gw=$gw, dropped=$dropped, rank=$rank]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (name != null) {
-      json[r'name'] = name;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (finalRank != null) {
-      json[r'finalRank'] = finalRank;
+    if (this.finalRank != null) {
+      json[r'finalRank'] = this.finalRank;
+    } else {
+      json[r'finalRank'] = null;
     }
-      json[r'you'] = you;
-      json[r'userId'] = userId;
-      json[r'points'] = points;
-      json[r'wins'] = wins;
-      json[r'losses'] = losses;
-      json[r'draws'] = draws;
-      json[r'byes'] = byes;
-      json[r'omw'] = omw;
-      json[r'gw'] = gw;
-      json[r'dropped'] = dropped;
-      json[r'rank'] = rank;
+      json[r'you'] = this.you;
+      json[r'userId'] = this.userId;
+      json[r'points'] = this.points;
+      json[r'wins'] = this.wins;
+      json[r'losses'] = this.losses;
+      json[r'draws'] = this.draws;
+      json[r'byes'] = this.byes;
+      json[r'omw'] = this.omw;
+      json[r'gw'] = this.gw;
+      json[r'dropped'] = this.dropped;
+      json[r'rank'] = this.rank;
     return json;
   }
 
   /// Returns a new [TcgTournamentResponseDataStandings] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static TcgTournamentResponseDataStandings fromJson(dynamic value) {
+  static TcgTournamentResponseDataStandings? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'you'), 'Required key "TcgTournamentResponseDataStandings[you]" is missing from JSON.');
+        assert(json[r'you'] != null, 'Required key "TcgTournamentResponseDataStandings[you]" has a null value in JSON.');
+        assert(json.containsKey(r'userId'), 'Required key "TcgTournamentResponseDataStandings[userId]" is missing from JSON.');
+        assert(json[r'userId'] != null, 'Required key "TcgTournamentResponseDataStandings[userId]" has a null value in JSON.');
+        assert(json.containsKey(r'points'), 'Required key "TcgTournamentResponseDataStandings[points]" is missing from JSON.');
+        assert(json[r'points'] != null, 'Required key "TcgTournamentResponseDataStandings[points]" has a null value in JSON.');
+        assert(json.containsKey(r'wins'), 'Required key "TcgTournamentResponseDataStandings[wins]" is missing from JSON.');
+        assert(json[r'wins'] != null, 'Required key "TcgTournamentResponseDataStandings[wins]" has a null value in JSON.');
+        assert(json.containsKey(r'losses'), 'Required key "TcgTournamentResponseDataStandings[losses]" is missing from JSON.');
+        assert(json[r'losses'] != null, 'Required key "TcgTournamentResponseDataStandings[losses]" has a null value in JSON.');
+        assert(json.containsKey(r'draws'), 'Required key "TcgTournamentResponseDataStandings[draws]" is missing from JSON.');
+        assert(json[r'draws'] != null, 'Required key "TcgTournamentResponseDataStandings[draws]" has a null value in JSON.');
+        assert(json.containsKey(r'byes'), 'Required key "TcgTournamentResponseDataStandings[byes]" is missing from JSON.');
+        assert(json[r'byes'] != null, 'Required key "TcgTournamentResponseDataStandings[byes]" has a null value in JSON.');
+        assert(json.containsKey(r'omw'), 'Required key "TcgTournamentResponseDataStandings[omw]" is missing from JSON.');
+        assert(json[r'omw'] != null, 'Required key "TcgTournamentResponseDataStandings[omw]" has a null value in JSON.');
+        assert(json.containsKey(r'gw'), 'Required key "TcgTournamentResponseDataStandings[gw]" is missing from JSON.');
+        assert(json[r'gw'] != null, 'Required key "TcgTournamentResponseDataStandings[gw]" has a null value in JSON.');
+        assert(json.containsKey(r'dropped'), 'Required key "TcgTournamentResponseDataStandings[dropped]" is missing from JSON.');
+        assert(json[r'dropped'] != null, 'Required key "TcgTournamentResponseDataStandings[dropped]" has a null value in JSON.');
+        assert(json.containsKey(r'rank'), 'Required key "TcgTournamentResponseDataStandings[rank]" is missing from JSON.');
+        assert(json[r'rank'] != null, 'Required key "TcgTournamentResponseDataStandings[rank]" has a null value in JSON.');
+        return true;
+      }());
+
       return TcgTournamentResponseDataStandings(
         name: mapValueOfType<String>(json, r'name'),
         finalRank: json[r'finalRank'] == null
-          ? null
-          : num.parse(json[r'finalRank'].toString()),
-        you: mapValueOfType<bool>(json, r'you'),
-        userId: mapValueOfType<String>(json, r'userId'),
-        points: json[r'points'] == null
-          ? null
-          : num.parse(json[r'points'].toString()),
-        wins: json[r'wins'] == null
-          ? null
-          : num.parse(json[r'wins'].toString()),
-        losses: json[r'losses'] == null
-          ? null
-          : num.parse(json[r'losses'].toString()),
-        draws: json[r'draws'] == null
-          ? null
-          : num.parse(json[r'draws'].toString()),
-        byes: json[r'byes'] == null
-          ? null
-          : num.parse(json[r'byes'].toString()),
-        omw: json[r'omw'] == null
-          ? null
-          : num.parse(json[r'omw'].toString()),
-        gw: json[r'gw'] == null
-          ? null
-          : num.parse(json[r'gw'].toString()),
-        dropped: mapValueOfType<bool>(json, r'dropped'),
-        rank: json[r'rank'] == null
-          ? null
-          : num.parse(json[r'rank'].toString()),
+            ? null
+            : num.parse('${json[r'finalRank']}'),
+        you: mapValueOfType<bool>(json, r'you')!,
+        userId: mapValueOfType<String>(json, r'userId')!,
+        points: num.parse('${json[r'points']}'),
+        wins: num.parse('${json[r'wins']}'),
+        losses: num.parse('${json[r'losses']}'),
+        draws: num.parse('${json[r'draws']}'),
+        byes: num.parse('${json[r'byes']}'),
+        omw: num.parse('${json[r'omw']}'),
+        gw: num.parse('${json[r'gw']}'),
+        dropped: mapValueOfType<bool>(json, r'dropped')!,
+        rank: num.parse('${json[r'rank']}'),
       );
     }
     return null;
   }
 
-  static List<TcgTournamentResponseDataStandings> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(TcgTournamentResponseDataStandings.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <TcgTournamentResponseDataStandings>[];
+  static List<TcgTournamentResponseDataStandings> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <TcgTournamentResponseDataStandings>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = TcgTournamentResponseDataStandings.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, TcgTournamentResponseDataStandings> mapFromJson(dynamic json) {
     final map = <String, TcgTournamentResponseDataStandings>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = TcgTournamentResponseDataStandings.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = TcgTournamentResponseDataStandings.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of TcgTournamentResponseDataStandings-objects as value to a dart map
-  static Map<String, List<TcgTournamentResponseDataStandings>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<TcgTournamentResponseDataStandings>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<TcgTournamentResponseDataStandings>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = TcgTournamentResponseDataStandings.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = TcgTournamentResponseDataStandings.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'you',
+    'userId',
+    'points',
+    'wins',
+    'losses',
+    'draws',
+    'byes',
+    'omw',
+    'gw',
+    'dropped',
+    'rank',
+  };
 }
 

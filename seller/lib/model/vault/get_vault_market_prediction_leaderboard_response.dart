@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class GetVaultMarketPredictionLeaderboardResponse {
   /// Returns a new [GetVaultMarketPredictionLeaderboardResponse] instance.
   GetVaultMarketPredictionLeaderboardResponse({
-    @required this.period,
-    @required this.metric,
-    @required this.venue,
-    @required this.playMoney,
+    required this.period,
+    required this.metric,
+    required this.venue,
+    required this.playMoney,
     this.rows = const [],
-    @required this.note,
+    required this.note,
   });
 
   GetVaultMarketPredictionLeaderboardResponsePeriodEnum period;
@@ -35,119 +35,163 @@ class GetVaultMarketPredictionLeaderboardResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketPredictionLeaderboardResponse &&
-     other.period == period &&
-     other.metric == metric &&
-     other.venue == venue &&
-     other.playMoney == playMoney &&
-     other.rows == rows &&
-     other.note == note;
+    other.period == period &&
+    other.metric == metric &&
+    other.venue == venue &&
+    other.playMoney == playMoney &&
+    _deepEquality.equals(other.rows, rows) &&
+    other.note == note;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (period == null ? 0 : period.hashCode) +
-    (metric == null ? 0 : metric.hashCode) +
-    (venue == null ? 0 : venue.hashCode) +
-    (playMoney == null ? 0 : playMoney.hashCode) +
-    (rows == null ? 0 : rows.hashCode) +
-    (note == null ? 0 : note.hashCode);
+    // ignore: unnecessary_parenthesis
+    (period.hashCode) +
+    (metric.hashCode) +
+    (venue.hashCode) +
+    (playMoney.hashCode) +
+    (rows.hashCode) +
+    (note.hashCode);
 
   @override
   String toString() => 'GetVaultMarketPredictionLeaderboardResponse[period=$period, metric=$metric, venue=$venue, playMoney=$playMoney, rows=$rows, note=$note]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'period'] = period;
-      json[r'metric'] = metric;
-      json[r'venue'] = venue;
-      json[r'playMoney'] = playMoney;
-      json[r'rows'] = rows;
-      json[r'note'] = note;
+      json[r'period'] = this.period;
+      json[r'metric'] = this.metric;
+      json[r'venue'] = this.venue;
+      json[r'playMoney'] = this.playMoney;
+      json[r'rows'] = this.rows;
+      json[r'note'] = this.note;
     return json;
   }
 
   /// Returns a new [GetVaultMarketPredictionLeaderboardResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketPredictionLeaderboardResponse fromJson(dynamic value) {
+  static GetVaultMarketPredictionLeaderboardResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'period'), 'Required key "GetVaultMarketPredictionLeaderboardResponse[period]" is missing from JSON.');
+        assert(json[r'period'] != null, 'Required key "GetVaultMarketPredictionLeaderboardResponse[period]" has a null value in JSON.');
+        assert(json.containsKey(r'metric'), 'Required key "GetVaultMarketPredictionLeaderboardResponse[metric]" is missing from JSON.');
+        assert(json[r'metric'] != null, 'Required key "GetVaultMarketPredictionLeaderboardResponse[metric]" has a null value in JSON.');
+        assert(json.containsKey(r'venue'), 'Required key "GetVaultMarketPredictionLeaderboardResponse[venue]" is missing from JSON.');
+        assert(json[r'venue'] != null, 'Required key "GetVaultMarketPredictionLeaderboardResponse[venue]" has a null value in JSON.');
+        assert(json.containsKey(r'playMoney'), 'Required key "GetVaultMarketPredictionLeaderboardResponse[playMoney]" is missing from JSON.');
+        assert(json[r'playMoney'] != null, 'Required key "GetVaultMarketPredictionLeaderboardResponse[playMoney]" has a null value in JSON.');
+        assert(json.containsKey(r'rows'), 'Required key "GetVaultMarketPredictionLeaderboardResponse[rows]" is missing from JSON.');
+        assert(json[r'rows'] != null, 'Required key "GetVaultMarketPredictionLeaderboardResponse[rows]" has a null value in JSON.');
+        assert(json.containsKey(r'note'), 'Required key "GetVaultMarketPredictionLeaderboardResponse[note]" is missing from JSON.');
+        assert(json[r'note'] != null, 'Required key "GetVaultMarketPredictionLeaderboardResponse[note]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketPredictionLeaderboardResponse(
-        period: GetVaultMarketPredictionLeaderboardResponsePeriodEnum.fromJson(json[r'period']),
-        metric: GetVaultMarketPredictionLeaderboardResponseMetricEnum.fromJson(json[r'metric']),
-        venue: GetVaultMarketPredictionLeaderboardResponseVenueEnum.fromJson(json[r'venue']),
-        playMoney: mapValueOfType<bool>(json, r'playMoney'),
+        period: GetVaultMarketPredictionLeaderboardResponsePeriodEnum.fromJson(json[r'period'])!,
+        metric: GetVaultMarketPredictionLeaderboardResponseMetricEnum.fromJson(json[r'metric'])!,
+        venue: GetVaultMarketPredictionLeaderboardResponseVenueEnum.fromJson(json[r'venue'])!,
+        playMoney: mapValueOfType<bool>(json, r'playMoney')!,
         rows: GetVaultMarketPredictionLeaderboardResponseRows.listFromJson(json[r'rows']),
-        note: mapValueOfType<String>(json, r'note'),
+        note: mapValueOfType<String>(json, r'note')!,
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketPredictionLeaderboardResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPredictionLeaderboardResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPredictionLeaderboardResponse>[];
+  static List<GetVaultMarketPredictionLeaderboardResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPredictionLeaderboardResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPredictionLeaderboardResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketPredictionLeaderboardResponse> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketPredictionLeaderboardResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketPredictionLeaderboardResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketPredictionLeaderboardResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketPredictionLeaderboardResponse-objects as value to a dart map
-  static Map<String, List<GetVaultMarketPredictionLeaderboardResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketPredictionLeaderboardResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketPredictionLeaderboardResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketPredictionLeaderboardResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketPredictionLeaderboardResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'period',
+    'metric',
+    'venue',
+    'playMoney',
+    'rows',
+    'note',
+  };
 }
 
 
-class GetVaultMarketPredictionLeaderboardResponsePeriodEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketPredictionLeaderboardResponsePeriodEnum._(this.value);
+enum GetVaultMarketPredictionLeaderboardResponsePeriodEnum {
+  all._(r'all'),
+  week._(r'week'),
+  month._(r'month'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketPredictionLeaderboardResponsePeriodEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const all = GetVaultMarketPredictionLeaderboardResponsePeriodEnum._(r'all');
-  static const week = GetVaultMarketPredictionLeaderboardResponsePeriodEnum._(r'week');
-  static const month = GetVaultMarketPredictionLeaderboardResponsePeriodEnum._(r'month');
+  /// Returns the instance of [GetVaultMarketPredictionLeaderboardResponsePeriodEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketPredictionLeaderboardResponsePeriodEnum? fromJson(dynamic value) => GetVaultMarketPredictionLeaderboardResponsePeriodEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketPredictionLeaderboardResponsePeriodEnum].
-  static const values = <GetVaultMarketPredictionLeaderboardResponsePeriodEnum>[
-    all,
-    week,
-    month,
-  ];
-
-  static GetVaultMarketPredictionLeaderboardResponsePeriodEnum fromJson(dynamic value) =>
-    GetVaultMarketPredictionLeaderboardResponsePeriodEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketPredictionLeaderboardResponsePeriodEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPredictionLeaderboardResponsePeriodEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPredictionLeaderboardResponsePeriodEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketPredictionLeaderboardResponsePeriodEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketPredictionLeaderboardResponsePeriodEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPredictionLeaderboardResponsePeriodEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPredictionLeaderboardResponsePeriodEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketPredictionLeaderboardResponsePeriodEnum] to String,
@@ -157,9 +201,10 @@ class GetVaultMarketPredictionLeaderboardResponsePeriodEnumTypeTransformer {
 
   const GetVaultMarketPredictionLeaderboardResponsePeriodEnumTypeTransformer._();
 
-  String encode(GetVaultMarketPredictionLeaderboardResponsePeriodEnum data) => data.value;
+  String encode(GetVaultMarketPredictionLeaderboardResponsePeriodEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketPredictionLeaderboardResponsePeriodEnum.
+  /// Returns the instance of [GetVaultMarketPredictionLeaderboardResponsePeriodEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -167,14 +212,17 @@ class GetVaultMarketPredictionLeaderboardResponsePeriodEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketPredictionLeaderboardResponsePeriodEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketPredictionLeaderboardResponsePeriodEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketPredictionLeaderboardResponsePeriodEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'all': return GetVaultMarketPredictionLeaderboardResponsePeriodEnum.all;
         case r'week': return GetVaultMarketPredictionLeaderboardResponsePeriodEnum.week;
         case r'month': return GetVaultMarketPredictionLeaderboardResponsePeriodEnum.month;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -182,42 +230,48 @@ class GetVaultMarketPredictionLeaderboardResponsePeriodEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketPredictionLeaderboardResponsePeriodEnumTypeTransformer] instance.
-  static GetVaultMarketPredictionLeaderboardResponsePeriodEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketPredictionLeaderboardResponsePeriodEnumTypeTransformer? _instance;
 }
 
 
 
-class GetVaultMarketPredictionLeaderboardResponseMetricEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketPredictionLeaderboardResponseMetricEnum._(this.value);
+enum GetVaultMarketPredictionLeaderboardResponseMetricEnum {
+  pnl._(r'pnl'),
+  accuracy._(r'accuracy'),
+  brier._(r'brier'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketPredictionLeaderboardResponseMetricEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const pnl = GetVaultMarketPredictionLeaderboardResponseMetricEnum._(r'pnl');
-  static const accuracy = GetVaultMarketPredictionLeaderboardResponseMetricEnum._(r'accuracy');
-  static const brier = GetVaultMarketPredictionLeaderboardResponseMetricEnum._(r'brier');
+  /// Returns the instance of [GetVaultMarketPredictionLeaderboardResponseMetricEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketPredictionLeaderboardResponseMetricEnum? fromJson(dynamic value) => GetVaultMarketPredictionLeaderboardResponseMetricEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketPredictionLeaderboardResponseMetricEnum].
-  static const values = <GetVaultMarketPredictionLeaderboardResponseMetricEnum>[
-    pnl,
-    accuracy,
-    brier,
-  ];
-
-  static GetVaultMarketPredictionLeaderboardResponseMetricEnum fromJson(dynamic value) =>
-    GetVaultMarketPredictionLeaderboardResponseMetricEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketPredictionLeaderboardResponseMetricEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPredictionLeaderboardResponseMetricEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPredictionLeaderboardResponseMetricEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketPredictionLeaderboardResponseMetricEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketPredictionLeaderboardResponseMetricEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPredictionLeaderboardResponseMetricEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPredictionLeaderboardResponseMetricEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketPredictionLeaderboardResponseMetricEnum] to String,
@@ -227,9 +281,10 @@ class GetVaultMarketPredictionLeaderboardResponseMetricEnumTypeTransformer {
 
   const GetVaultMarketPredictionLeaderboardResponseMetricEnumTypeTransformer._();
 
-  String encode(GetVaultMarketPredictionLeaderboardResponseMetricEnum data) => data.value;
+  String encode(GetVaultMarketPredictionLeaderboardResponseMetricEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketPredictionLeaderboardResponseMetricEnum.
+  /// Returns the instance of [GetVaultMarketPredictionLeaderboardResponseMetricEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -237,14 +292,17 @@ class GetVaultMarketPredictionLeaderboardResponseMetricEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketPredictionLeaderboardResponseMetricEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketPredictionLeaderboardResponseMetricEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketPredictionLeaderboardResponseMetricEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'pnl': return GetVaultMarketPredictionLeaderboardResponseMetricEnum.pnl;
         case r'accuracy': return GetVaultMarketPredictionLeaderboardResponseMetricEnum.accuracy;
         case r'brier': return GetVaultMarketPredictionLeaderboardResponseMetricEnum.brier;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -252,40 +310,47 @@ class GetVaultMarketPredictionLeaderboardResponseMetricEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketPredictionLeaderboardResponseMetricEnumTypeTransformer] instance.
-  static GetVaultMarketPredictionLeaderboardResponseMetricEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketPredictionLeaderboardResponseMetricEnumTypeTransformer? _instance;
 }
 
 
 
-class GetVaultMarketPredictionLeaderboardResponseVenueEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketPredictionLeaderboardResponseVenueEnum._(this.value);
+enum GetVaultMarketPredictionLeaderboardResponseVenueEnum {
+  live._(r'live'),
+  paper._(r'paper'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketPredictionLeaderboardResponseVenueEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const live = GetVaultMarketPredictionLeaderboardResponseVenueEnum._(r'live');
-  static const paper = GetVaultMarketPredictionLeaderboardResponseVenueEnum._(r'paper');
+  /// Returns the instance of [GetVaultMarketPredictionLeaderboardResponseVenueEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketPredictionLeaderboardResponseVenueEnum? fromJson(dynamic value) => GetVaultMarketPredictionLeaderboardResponseVenueEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketPredictionLeaderboardResponseVenueEnum].
-  static const values = <GetVaultMarketPredictionLeaderboardResponseVenueEnum>[
-    live,
-    paper,
-  ];
-
-  static GetVaultMarketPredictionLeaderboardResponseVenueEnum fromJson(dynamic value) =>
-    GetVaultMarketPredictionLeaderboardResponseVenueEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketPredictionLeaderboardResponseVenueEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPredictionLeaderboardResponseVenueEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPredictionLeaderboardResponseVenueEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketPredictionLeaderboardResponseVenueEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketPredictionLeaderboardResponseVenueEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPredictionLeaderboardResponseVenueEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPredictionLeaderboardResponseVenueEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketPredictionLeaderboardResponseVenueEnum] to String,
@@ -295,9 +360,10 @@ class GetVaultMarketPredictionLeaderboardResponseVenueEnumTypeTransformer {
 
   const GetVaultMarketPredictionLeaderboardResponseVenueEnumTypeTransformer._();
 
-  String encode(GetVaultMarketPredictionLeaderboardResponseVenueEnum data) => data.value;
+  String encode(GetVaultMarketPredictionLeaderboardResponseVenueEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketPredictionLeaderboardResponseVenueEnum.
+  /// Returns the instance of [GetVaultMarketPredictionLeaderboardResponseVenueEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -305,13 +371,16 @@ class GetVaultMarketPredictionLeaderboardResponseVenueEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketPredictionLeaderboardResponseVenueEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketPredictionLeaderboardResponseVenueEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketPredictionLeaderboardResponseVenueEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'live': return GetVaultMarketPredictionLeaderboardResponseVenueEnum.live;
         case r'paper': return GetVaultMarketPredictionLeaderboardResponseVenueEnum.paper;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -319,8 +388,8 @@ class GetVaultMarketPredictionLeaderboardResponseVenueEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketPredictionLeaderboardResponseVenueEnumTypeTransformer] instance.
-  static GetVaultMarketPredictionLeaderboardResponseVenueEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketPredictionLeaderboardResponseVenueEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,32 +17,48 @@ class CreateOrderCancelRequest {
     this.recordOnly,
   });
 
-  String reason;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? reason;
 
   /// Already cancelled on the marketplace itself: record it in Crossly, send nothing.
-  bool recordOnly;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? recordOnly;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateOrderCancelRequest &&
-     other.reason == reason &&
-     other.recordOnly == recordOnly;
+    other.reason == reason &&
+    other.recordOnly == recordOnly;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (reason == null ? 0 : reason.hashCode) +
-    (recordOnly == null ? 0 : recordOnly.hashCode);
+    // ignore: unnecessary_parenthesis
+    (reason == null ? 0 : reason!.hashCode) +
+    (recordOnly == null ? 0 : recordOnly!.hashCode);
 
   @override
   String toString() => 'CreateOrderCancelRequest[reason=$reason, recordOnly=$recordOnly]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (reason != null) {
-      json[r'reason'] = reason;
+    if (this.reason != null) {
+      json[r'reason'] = this.reason;
+    } else {
+      json[r'reason'] = null;
     }
-    if (recordOnly != null) {
-      json[r'recordOnly'] = recordOnly;
+    if (this.recordOnly != null) {
+      json[r'recordOnly'] = this.recordOnly;
+    } else {
+      json[r'recordOnly'] = null;
     }
     return json;
   }
@@ -50,9 +66,17 @@ class CreateOrderCancelRequest {
   /// Returns a new [CreateOrderCancelRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateOrderCancelRequest fromJson(dynamic value) {
+  static CreateOrderCancelRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateOrderCancelRequest(
         reason: mapValueOfType<String>(json, r'reason'),
         recordOnly: mapValueOfType<bool>(json, r'recordOnly'),
@@ -61,36 +85,48 @@ class CreateOrderCancelRequest {
     return null;
   }
 
-  static List<CreateOrderCancelRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateOrderCancelRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateOrderCancelRequest>[];
+  static List<CreateOrderCancelRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateOrderCancelRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateOrderCancelRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateOrderCancelRequest> mapFromJson(dynamic json) {
     final map = <String, CreateOrderCancelRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateOrderCancelRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateOrderCancelRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateOrderCancelRequest-objects as value to a dart map
-  static Map<String, List<CreateOrderCancelRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateOrderCancelRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateOrderCancelRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateOrderCancelRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateOrderCancelRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

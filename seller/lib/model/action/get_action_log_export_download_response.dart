@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,14 +13,14 @@ part of openapi.api;
 class GetActionLogExportDownloadResponse {
   /// Returns a new [GetActionLogExportDownloadResponse] instance.
   GetActionLogExportDownloadResponse({
-    @required this.locked,
+    required this.locked,
     this.cancel = const {},
     this.getReader = const {},
     this.pipeThrough = const {},
     this.pipeTo = const {},
     this.tee = const {},
     this.values = const {},
-    this.atAsyncIteratorAt6143 = const {},
+    this.atAsyncIteratorAt1345 = const {},
   });
 
   /// The **`locked`** read-only property of the ReadableStream interface returns whether or not the readable stream is locked to a reader.  [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/locked)
@@ -43,97 +43,141 @@ class GetActionLogExportDownloadResponse {
 
   Map<String, Object> values;
 
-  Map<String, Object> atAsyncIteratorAt6143;
+  Map<String, Object> atAsyncIteratorAt1345;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetActionLogExportDownloadResponse &&
-     other.locked == locked &&
-     other.cancel == cancel &&
-     other.getReader == getReader &&
-     other.pipeThrough == pipeThrough &&
-     other.pipeTo == pipeTo &&
-     other.tee == tee &&
-     other.values == values &&
-     other.atAsyncIteratorAt6143 == atAsyncIteratorAt6143;
+    other.locked == locked &&
+    _deepEquality.equals(other.cancel, cancel) &&
+    _deepEquality.equals(other.getReader, getReader) &&
+    _deepEquality.equals(other.pipeThrough, pipeThrough) &&
+    _deepEquality.equals(other.pipeTo, pipeTo) &&
+    _deepEquality.equals(other.tee, tee) &&
+    _deepEquality.equals(other.values, values) &&
+    _deepEquality.equals(other.atAsyncIteratorAt1345, atAsyncIteratorAt1345);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (locked == null ? 0 : locked.hashCode) +
-    (cancel == null ? 0 : cancel.hashCode) +
-    (getReader == null ? 0 : getReader.hashCode) +
-    (pipeThrough == null ? 0 : pipeThrough.hashCode) +
-    (pipeTo == null ? 0 : pipeTo.hashCode) +
-    (tee == null ? 0 : tee.hashCode) +
-    (values == null ? 0 : values.hashCode) +
-    (atAsyncIteratorAt6143 == null ? 0 : atAsyncIteratorAt6143.hashCode);
+    // ignore: unnecessary_parenthesis
+    (locked.hashCode) +
+    (cancel.hashCode) +
+    (getReader.hashCode) +
+    (pipeThrough.hashCode) +
+    (pipeTo.hashCode) +
+    (tee.hashCode) +
+    (values.hashCode) +
+    (atAsyncIteratorAt1345.hashCode);
 
   @override
-  String toString() => 'GetActionLogExportDownloadResponse[locked=$locked, cancel=$cancel, getReader=$getReader, pipeThrough=$pipeThrough, pipeTo=$pipeTo, tee=$tee, values=$values, atAsyncIteratorAt6143=$atAsyncIteratorAt6143]';
+  String toString() => 'GetActionLogExportDownloadResponse[locked=$locked, cancel=$cancel, getReader=$getReader, pipeThrough=$pipeThrough, pipeTo=$pipeTo, tee=$tee, values=$values, atAsyncIteratorAt1345=$atAsyncIteratorAt1345]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'locked'] = locked;
-      json[r'cancel'] = cancel;
-      json[r'getReader'] = getReader;
-      json[r'pipeThrough'] = pipeThrough;
-      json[r'pipeTo'] = pipeTo;
-      json[r'tee'] = tee;
-      json[r'values'] = values;
-      json[r'__@asyncIterator@6143'] = atAsyncIteratorAt6143;
+      json[r'locked'] = this.locked;
+      json[r'cancel'] = this.cancel;
+      json[r'getReader'] = this.getReader;
+      json[r'pipeThrough'] = this.pipeThrough;
+      json[r'pipeTo'] = this.pipeTo;
+      json[r'tee'] = this.tee;
+      json[r'values'] = this.values;
+      json[r'__@asyncIterator@1345'] = this.atAsyncIteratorAt1345;
     return json;
   }
 
   /// Returns a new [GetActionLogExportDownloadResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetActionLogExportDownloadResponse fromJson(dynamic value) {
+  static GetActionLogExportDownloadResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'locked'), 'Required key "GetActionLogExportDownloadResponse[locked]" is missing from JSON.');
+        assert(json[r'locked'] != null, 'Required key "GetActionLogExportDownloadResponse[locked]" has a null value in JSON.');
+        assert(json.containsKey(r'cancel'), 'Required key "GetActionLogExportDownloadResponse[cancel]" is missing from JSON.');
+        assert(json[r'cancel'] != null, 'Required key "GetActionLogExportDownloadResponse[cancel]" has a null value in JSON.');
+        assert(json.containsKey(r'getReader'), 'Required key "GetActionLogExportDownloadResponse[getReader]" is missing from JSON.');
+        assert(json[r'getReader'] != null, 'Required key "GetActionLogExportDownloadResponse[getReader]" has a null value in JSON.');
+        assert(json.containsKey(r'pipeThrough'), 'Required key "GetActionLogExportDownloadResponse[pipeThrough]" is missing from JSON.');
+        assert(json[r'pipeThrough'] != null, 'Required key "GetActionLogExportDownloadResponse[pipeThrough]" has a null value in JSON.');
+        assert(json.containsKey(r'pipeTo'), 'Required key "GetActionLogExportDownloadResponse[pipeTo]" is missing from JSON.');
+        assert(json[r'pipeTo'] != null, 'Required key "GetActionLogExportDownloadResponse[pipeTo]" has a null value in JSON.');
+        assert(json.containsKey(r'tee'), 'Required key "GetActionLogExportDownloadResponse[tee]" is missing from JSON.');
+        assert(json[r'tee'] != null, 'Required key "GetActionLogExportDownloadResponse[tee]" has a null value in JSON.');
+        assert(json.containsKey(r'values'), 'Required key "GetActionLogExportDownloadResponse[values]" is missing from JSON.');
+        assert(json[r'values'] != null, 'Required key "GetActionLogExportDownloadResponse[values]" has a null value in JSON.');
+        assert(json.containsKey(r'__@asyncIterator@1345'), 'Required key "GetActionLogExportDownloadResponse[__@asyncIterator@1345]" is missing from JSON.');
+        assert(json[r'__@asyncIterator@1345'] != null, 'Required key "GetActionLogExportDownloadResponse[__@asyncIterator@1345]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetActionLogExportDownloadResponse(
-        locked: mapValueOfType<bool>(json, r'locked'),
-        cancel: mapValueOfType<Map<String, Object>>(json, r'cancel'),
-        getReader: mapValueOfType<Map<String, Object>>(json, r'getReader'),
-        pipeThrough: mapValueOfType<Map<String, Object>>(json, r'pipeThrough'),
-        pipeTo: mapValueOfType<Map<String, Object>>(json, r'pipeTo'),
-        tee: mapValueOfType<Map<String, Object>>(json, r'tee'),
-        values: mapValueOfType<Map<String, Object>>(json, r'values'),
-        atAsyncIteratorAt6143: mapValueOfType<Map<String, Object>>(json, r'__@asyncIterator@6143'),
+        locked: mapValueOfType<bool>(json, r'locked')!,
+        cancel: mapCastOfType<String, Object>(json, r'cancel')!,
+        getReader: mapCastOfType<String, Object>(json, r'getReader')!,
+        pipeThrough: mapCastOfType<String, Object>(json, r'pipeThrough')!,
+        pipeTo: mapCastOfType<String, Object>(json, r'pipeTo')!,
+        tee: mapCastOfType<String, Object>(json, r'tee')!,
+        values: mapCastOfType<String, Object>(json, r'values')!,
+        atAsyncIteratorAt1345: mapCastOfType<String, Object>(json, r'__@asyncIterator@1345')!,
       );
     }
     return null;
   }
 
-  static List<GetActionLogExportDownloadResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetActionLogExportDownloadResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetActionLogExportDownloadResponse>[];
+  static List<GetActionLogExportDownloadResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetActionLogExportDownloadResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetActionLogExportDownloadResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetActionLogExportDownloadResponse> mapFromJson(dynamic json) {
     final map = <String, GetActionLogExportDownloadResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetActionLogExportDownloadResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetActionLogExportDownloadResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetActionLogExportDownloadResponse-objects as value to a dart map
-  static Map<String, List<GetActionLogExportDownloadResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetActionLogExportDownloadResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetActionLogExportDownloadResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetActionLogExportDownloadResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetActionLogExportDownloadResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'locked',
+    'cancel',
+    'getReader',
+    'pipeThrough',
+    'pipeTo',
+    'tee',
+    'values',
+    '__@asyncIterator@1345',
+  };
 }
 

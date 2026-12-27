@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,67 +13,79 @@ part of openapi.api;
 class GetVaultMarketItemLocationResponseLocationsByStatus {
   /// Returns a new [GetVaultMarketItemLocationResponseLocationsByStatus] instance.
   GetVaultMarketItemLocationResponseLocationsByStatus({
+    this.graded,
     this.listed,
     this.received,
-    this.graded,
     this.authenticated,
     this.inTransit,
     this.shippingOut,
   });
 
-  num listed;
+  num? graded;
 
-  num received;
+  num? listed;
 
-  num graded;
+  num? received;
 
-  num authenticated;
+  num? authenticated;
 
-  num inTransit;
+  num? inTransit;
 
-  num shippingOut;
+  num? shippingOut;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketItemLocationResponseLocationsByStatus &&
-     other.listed == listed &&
-     other.received == received &&
-     other.graded == graded &&
-     other.authenticated == authenticated &&
-     other.inTransit == inTransit &&
-     other.shippingOut == shippingOut;
+    other.graded == graded &&
+    other.listed == listed &&
+    other.received == received &&
+    other.authenticated == authenticated &&
+    other.inTransit == inTransit &&
+    other.shippingOut == shippingOut;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (listed == null ? 0 : listed.hashCode) +
-    (received == null ? 0 : received.hashCode) +
-    (graded == null ? 0 : graded.hashCode) +
-    (authenticated == null ? 0 : authenticated.hashCode) +
-    (inTransit == null ? 0 : inTransit.hashCode) +
-    (shippingOut == null ? 0 : shippingOut.hashCode);
+    // ignore: unnecessary_parenthesis
+    (graded == null ? 0 : graded!.hashCode) +
+    (listed == null ? 0 : listed!.hashCode) +
+    (received == null ? 0 : received!.hashCode) +
+    (authenticated == null ? 0 : authenticated!.hashCode) +
+    (inTransit == null ? 0 : inTransit!.hashCode) +
+    (shippingOut == null ? 0 : shippingOut!.hashCode);
 
   @override
-  String toString() => 'GetVaultMarketItemLocationResponseLocationsByStatus[listed=$listed, received=$received, graded=$graded, authenticated=$authenticated, inTransit=$inTransit, shippingOut=$shippingOut]';
+  String toString() => 'GetVaultMarketItemLocationResponseLocationsByStatus[graded=$graded, listed=$listed, received=$received, authenticated=$authenticated, inTransit=$inTransit, shippingOut=$shippingOut]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (listed != null) {
-      json[r'listed'] = listed;
+    if (this.graded != null) {
+      json[r'graded'] = this.graded;
+    } else {
+      json[r'graded'] = null;
     }
-    if (received != null) {
-      json[r'received'] = received;
+    if (this.listed != null) {
+      json[r'listed'] = this.listed;
+    } else {
+      json[r'listed'] = null;
     }
-    if (graded != null) {
-      json[r'graded'] = graded;
+    if (this.received != null) {
+      json[r'received'] = this.received;
+    } else {
+      json[r'received'] = null;
     }
-    if (authenticated != null) {
-      json[r'authenticated'] = authenticated;
+    if (this.authenticated != null) {
+      json[r'authenticated'] = this.authenticated;
+    } else {
+      json[r'authenticated'] = null;
     }
-    if (inTransit != null) {
-      json[r'in_transit'] = inTransit;
+    if (this.inTransit != null) {
+      json[r'in_transit'] = this.inTransit;
+    } else {
+      json[r'in_transit'] = null;
     }
-    if (shippingOut != null) {
-      json[r'shipping_out'] = shippingOut;
+    if (this.shippingOut != null) {
+      json[r'shipping_out'] = this.shippingOut;
+    } else {
+      json[r'shipping_out'] = null;
     }
     return json;
   }
@@ -81,63 +93,83 @@ class GetVaultMarketItemLocationResponseLocationsByStatus {
   /// Returns a new [GetVaultMarketItemLocationResponseLocationsByStatus] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketItemLocationResponseLocationsByStatus fromJson(dynamic value) {
+  static GetVaultMarketItemLocationResponseLocationsByStatus? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetVaultMarketItemLocationResponseLocationsByStatus(
-        listed: json[r'listed'] == null
-          ? null
-          : num.parse(json[r'listed'].toString()),
-        received: json[r'received'] == null
-          ? null
-          : num.parse(json[r'received'].toString()),
         graded: json[r'graded'] == null
-          ? null
-          : num.parse(json[r'graded'].toString()),
+            ? null
+            : num.parse('${json[r'graded']}'),
+        listed: json[r'listed'] == null
+            ? null
+            : num.parse('${json[r'listed']}'),
+        received: json[r'received'] == null
+            ? null
+            : num.parse('${json[r'received']}'),
         authenticated: json[r'authenticated'] == null
-          ? null
-          : num.parse(json[r'authenticated'].toString()),
+            ? null
+            : num.parse('${json[r'authenticated']}'),
         inTransit: json[r'in_transit'] == null
-          ? null
-          : num.parse(json[r'in_transit'].toString()),
+            ? null
+            : num.parse('${json[r'in_transit']}'),
         shippingOut: json[r'shipping_out'] == null
-          ? null
-          : num.parse(json[r'shipping_out'].toString()),
+            ? null
+            : num.parse('${json[r'shipping_out']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketItemLocationResponseLocationsByStatus> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketItemLocationResponseLocationsByStatus.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketItemLocationResponseLocationsByStatus>[];
+  static List<GetVaultMarketItemLocationResponseLocationsByStatus> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketItemLocationResponseLocationsByStatus>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketItemLocationResponseLocationsByStatus.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketItemLocationResponseLocationsByStatus> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketItemLocationResponseLocationsByStatus>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketItemLocationResponseLocationsByStatus.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketItemLocationResponseLocationsByStatus.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketItemLocationResponseLocationsByStatus-objects as value to a dart map
-  static Map<String, List<GetVaultMarketItemLocationResponseLocationsByStatus>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketItemLocationResponseLocationsByStatus>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketItemLocationResponseLocationsByStatus>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketItemLocationResponseLocationsByStatus.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketItemLocationResponseLocationsByStatus.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

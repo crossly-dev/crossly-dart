@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class DeveloperAppsApi {
-  DeveloperAppsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  DeveloperAppsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [CreateDeveloperAppRequest] createDeveloperAppRequest (required):
-  Future<Response> createDeveloperAppWithHttpInfo(CreateDeveloperAppRequest createDeveloperAppRequest,) async {
-    // Verify required params are set.
-    if (createDeveloperAppRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDeveloperAppRequest');
-    }
-
+  Future<Response> createDeveloperAppWithHttpInfo(CreateDeveloperAppRequest createDeveloperAppRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps';
 
     // ignore: prefer_final_locals
-    Object postBody = createDeveloperAppRequest;
+    Object? postBody = createDeveloperAppRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [CreateDeveloperAppRequest] createDeveloperAppRequest (required):
-  Future<CreateDeveloperAppResponse> createDeveloperApp(CreateDeveloperAppRequest createDeveloperAppRequest,) async {
-    final response = await createDeveloperAppWithHttpInfo(createDeveloperAppRequest,);
+  Future<CreateDeveloperAppResponse?> createDeveloperApp(CreateDeveloperAppRequest createDeveloperAppRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createDeveloperAppWithHttpInfo(createDeveloperAppRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDeveloperAppResponse',) as CreateDeveloperAppResponse;
     
     }
-    return Future<CreateDeveloperAppResponse>.value();
+    return null;
   }
 
   /// Send the application to Crossly review. Needs a passing conformance run on this client version and report-menu evidence.
@@ -82,24 +76,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> createDeveloperAppCertificationSubmitWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> createDeveloperAppCertificationSubmitWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/certification/submit'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -110,8 +98,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -120,19 +108,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<DeveloperAppCertificationResponse> createDeveloperAppCertificationSubmit(String appId,) async {
-    final response = await createDeveloperAppCertificationSubmitWithHttpInfo(appId,);
+  Future<DeveloperAppCertificationResponse?> createDeveloperAppCertificationSubmit(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await createDeveloperAppCertificationSubmitWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeveloperAppCertificationResponse',) as DeveloperAppCertificationResponse;
     
     }
-    return Future<DeveloperAppCertificationResponse>.value();
+    return null;
   }
 
   /// Take the application out of review to edit it.
@@ -142,24 +130,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> createDeveloperAppCertificationWithdrawWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> createDeveloperAppCertificationWithdrawWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/certification/withdraw'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -170,8 +152,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -180,19 +162,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<DeveloperAppCertificationResponse> createDeveloperAppCertificationWithdraw(String appId,) async {
-    final response = await createDeveloperAppCertificationWithdrawWithHttpInfo(appId,);
+  Future<DeveloperAppCertificationResponse?> createDeveloperAppCertificationWithdraw(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await createDeveloperAppCertificationWithdrawWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeveloperAppCertificationResponse',) as DeveloperAppCertificationResponse;
     
     }
-    return Future<DeveloperAppCertificationResponse>.value();
+    return null;
   }
 
   /// Register a new release of your certified client and start its conformance run. A pass on the same major version carries the certification automatically; a new major version goes to Crossly review; a failure keeps your previous certified version.
@@ -202,24 +184,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> createDeveloperAppClientVersionWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> createDeveloperAppClientVersionWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/client-versions'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -230,8 +206,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -240,19 +216,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<CreateDeveloperAppClientVersionResponse> createDeveloperAppClientVersion(String appId,) async {
-    final response = await createDeveloperAppClientVersionWithHttpInfo(appId,);
+  Future<CreateDeveloperAppClientVersionResponse?> createDeveloperAppClientVersion(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await createDeveloperAppClientVersionWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDeveloperAppClientVersionResponse',) as CreateDeveloperAppClientVersionResponse;
     
     }
-    return Future<CreateDeveloperAppClientVersionResponse>.value();
+    return null;
   }
 
   /// Start a new conformance run for a release whose run failed, expired or was aborted.
@@ -264,28 +240,19 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [String] versionId (required):
-  Future<Response> createDeveloperAppClientVersionRunWithHttpInfo(String appId, String versionId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-    if (versionId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: versionId');
-    }
-
+  Future<Response> createDeveloperAppClientVersionRunWithHttpInfo(String appId, String versionId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/client-versions/{versionId}/run'
       .replaceAll('{appId}', appId)
       .replaceAll('{versionId}', versionId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -296,8 +263,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -308,19 +275,19 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [String] versionId (required):
-  Future<CreateDeveloperAppClientVersionResponse> createDeveloperAppClientVersionRun(String appId, String versionId,) async {
-    final response = await createDeveloperAppClientVersionRunWithHttpInfo(appId, versionId,);
+  Future<CreateDeveloperAppClientVersionResponse?> createDeveloperAppClientVersionRun(String appId, String versionId, { Future<void>? abortTrigger, }) async {
+    final response = await createDeveloperAppClientVersionRunWithHttpInfo(appId, versionId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDeveloperAppClientVersionResponse',) as CreateDeveloperAppClientVersionResponse;
     
     }
-    return Future<CreateDeveloperAppClientVersionResponse>.value();
+    return null;
   }
 
   /// Start a conformance run: a test experience only your app, signed in as you, can join. Join it with POST /v1/worlds/experiences/{experienceId}/join and follow the instruction.
@@ -330,24 +297,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> createDeveloperAppConformanceRunWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> createDeveloperAppConformanceRunWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/conformance-runs'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -358,8 +319,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -368,19 +329,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<GetDeveloperAppConformanceRunResponse> createDeveloperAppConformanceRun(String appId,) async {
-    final response = await createDeveloperAppConformanceRunWithHttpInfo(appId,);
+  Future<GetDeveloperAppConformanceRunResponse?> createDeveloperAppConformanceRun(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await createDeveloperAppConformanceRunWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDeveloperAppConformanceRunResponse',) as GetDeveloperAppConformanceRunResponse;
     
     }
-    return Future<GetDeveloperAppConformanceRunResponse>.value();
+    return null;
   }
 
   /// Abort an open run.
@@ -392,28 +353,19 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [String] runId (required):
-  Future<Response> createDeveloperAppConformanceRunAbortWithHttpInfo(String appId, String runId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-    if (runId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: runId');
-    }
-
+  Future<Response> createDeveloperAppConformanceRunAbortWithHttpInfo(String appId, String runId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/conformance-runs/{runId}/abort'
       .replaceAll('{appId}', appId)
       .replaceAll('{runId}', runId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -424,8 +376,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -436,19 +388,19 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [String] runId (required):
-  Future<CreateDeveloperAppConformanceRunAbortResponse> createDeveloperAppConformanceRunAbort(String appId, String runId,) async {
-    final response = await createDeveloperAppConformanceRunAbortWithHttpInfo(appId, runId,);
+  Future<CreateDeveloperAppConformanceRunAbortResponse?> createDeveloperAppConformanceRunAbort(String appId, String runId, { Future<void>? abortTrigger, }) async {
+    final response = await createDeveloperAppConformanceRunAbortWithHttpInfo(appId, runId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDeveloperAppConformanceRunAbortResponse',) as CreateDeveloperAppConformanceRunAbortResponse;
     
     }
-    return Future<CreateDeveloperAppConformanceRunAbortResponse>.value();
+    return null;
   }
 
   /// Look up the DNS TXT record crossly-app-verification=<token> on your domain (or _crossly.<domain>) now.
@@ -458,24 +410,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> createDeveloperAppVerificationCheckDomainWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> createDeveloperAppVerificationCheckDomainWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/verification/check-domain'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -486,8 +432,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -496,19 +442,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<DeveloperAppVerificationResponse> createDeveloperAppVerificationCheckDomain(String appId,) async {
-    final response = await createDeveloperAppVerificationCheckDomainWithHttpInfo(appId,);
+  Future<DeveloperAppVerificationResponse?> createDeveloperAppVerificationCheckDomain(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await createDeveloperAppVerificationCheckDomainWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeveloperAppVerificationResponse',) as DeveloperAppVerificationResponse;
     
     }
-    return Future<DeveloperAppVerificationResponse>.value();
+    return null;
   }
 
   /// Send the verification to Crossly review (each scope is decided separately).
@@ -518,24 +464,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> createDeveloperAppVerificationSubmitWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> createDeveloperAppVerificationSubmitWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/verification/submit'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -546,8 +486,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -556,19 +496,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<DeveloperAppVerificationResponse> createDeveloperAppVerificationSubmit(String appId,) async {
-    final response = await createDeveloperAppVerificationSubmitWithHttpInfo(appId,);
+  Future<DeveloperAppVerificationResponse?> createDeveloperAppVerificationSubmit(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await createDeveloperAppVerificationSubmitWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeveloperAppVerificationResponse',) as DeveloperAppVerificationResponse;
     
     }
-    return Future<DeveloperAppVerificationResponse>.value();
+    return null;
   }
 
   /// Take the verification out of review to edit it.
@@ -578,24 +518,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> createDeveloperAppVerificationWithdrawWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> createDeveloperAppVerificationWithdrawWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/verification/withdraw'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -606,8 +540,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -616,19 +550,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<DeveloperAppVerificationResponse> createDeveloperAppVerificationWithdraw(String appId,) async {
-    final response = await createDeveloperAppVerificationWithdrawWithHttpInfo(appId,);
+  Future<DeveloperAppVerificationResponse?> createDeveloperAppVerificationWithdraw(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await createDeveloperAppVerificationWithdrawWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeveloperAppVerificationResponse',) as DeveloperAppVerificationResponse;
     
     }
-    return Future<DeveloperAppVerificationResponse>.value();
+    return null;
   }
 
   /// One of your OAuth apps, with the store that owns it.
@@ -638,24 +572,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> getDeveloperAppWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> getDeveloperAppWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -666,8 +594,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -676,19 +604,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<GetDeveloperAppResponse> getDeveloperApp(String appId,) async {
-    final response = await getDeveloperAppWithHttpInfo(appId,);
+  Future<GetDeveloperAppResponse?> getDeveloperApp(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await getDeveloperAppWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDeveloperAppResponse',) as GetDeveloperAppResponse;
     
     }
-    return Future<GetDeveloperAppResponse>.value();
+    return null;
   }
 
   /// The Crossly Carnival client certification application (null until you create it): status, client, evidence, the passing run and what still blocks submission.
@@ -698,24 +626,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> getDeveloperAppCertificationWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> getDeveloperAppCertificationWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/certification'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -726,8 +648,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -736,19 +658,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<GetDeveloperAppCertificationResponse> getDeveloperAppCertification(String appId,) async {
-    final response = await getDeveloperAppCertificationWithHttpInfo(appId,);
+  Future<GetDeveloperAppCertificationResponse?> getDeveloperAppCertification(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await getDeveloperAppCertificationWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDeveloperAppCertificationResponse',) as GetDeveloperAppCertificationResponse;
     
     }
-    return Future<GetDeveloperAppCertificationResponse>.value();
+    return null;
   }
 
   /// One client release and its re-certification.
@@ -760,28 +682,19 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [String] versionId (required):
-  Future<Response> getDeveloperAppClientVersionWithHttpInfo(String appId, String versionId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-    if (versionId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: versionId');
-    }
-
+  Future<Response> getDeveloperAppClientVersionWithHttpInfo(String appId, String versionId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/client-versions/{versionId}'
       .replaceAll('{appId}', appId)
       .replaceAll('{versionId}', versionId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -792,8 +705,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -804,19 +717,19 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [String] versionId (required):
-  Future<GetDeveloperAppClientVersionResponse> getDeveloperAppClientVersion(String appId, String versionId,) async {
-    final response = await getDeveloperAppClientVersionWithHttpInfo(appId, versionId,);
+  Future<GetDeveloperAppClientVersionResponse?> getDeveloperAppClientVersion(String appId, String versionId, { Future<void>? abortTrigger, }) async {
+    final response = await getDeveloperAppClientVersionWithHttpInfo(appId, versionId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDeveloperAppClientVersionResponse',) as GetDeveloperAppClientVersionResponse;
     
     }
-    return Future<GetDeveloperAppClientVersionResponse>.value();
+    return null;
   }
 
   /// A run's step, instruction and every check with its verdict.
@@ -828,28 +741,19 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [String] runId (required):
-  Future<Response> getDeveloperAppConformanceRunWithHttpInfo(String appId, String runId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-    if (runId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: runId');
-    }
-
+  Future<Response> getDeveloperAppConformanceRunWithHttpInfo(String appId, String runId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/conformance-runs/{runId}'
       .replaceAll('{appId}', appId)
       .replaceAll('{runId}', runId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -860,8 +764,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -872,19 +776,19 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [String] runId (required):
-  Future<GetDeveloperAppConformanceRunResponse> getDeveloperAppConformanceRun(String appId, String runId,) async {
-    final response = await getDeveloperAppConformanceRunWithHttpInfo(appId, runId,);
+  Future<GetDeveloperAppConformanceRunResponse?> getDeveloperAppConformanceRun(String appId, String runId, { Future<void>? abortTrigger, }) async {
+    final response = await getDeveloperAppConformanceRunWithHttpInfo(appId, runId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDeveloperAppConformanceRunResponse',) as GetDeveloperAppConformanceRunResponse;
     
     }
-    return Future<GetDeveloperAppConformanceRunResponse>.value();
+    return null;
   }
 
   /// Your app's API health: write-request counts by status class (24 h, 7 d) across every seller using it, top error codes with advice, a retry-storm flag, the last 50 failed requests (message and correlation id only on requests made with your own account), and from Atlas: how many people authorized the app and with which scopes (counts, never who) and the token endpoint's OAuth errors by code (e.g. invalid_grant) with the latest one.
@@ -894,24 +798,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> getDeveloperAppHealthWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> getDeveloperAppHealthWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/health'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -922,8 +820,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -932,19 +830,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<GetDeveloperAppHealthResponse> getDeveloperAppHealth(String appId,) async {
-    final response = await getDeveloperAppHealthWithHttpInfo(appId,);
+  Future<GetDeveloperAppHealthResponse?> getDeveloperAppHealth(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await getDeveloperAppHealthWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDeveloperAppHealthResponse',) as GetDeveloperAppHealthResponse;
     
     }
-    return Future<GetDeveloperAppHealthResponse>.value();
+    return null;
   }
 
   /// Your app's public directory profile: every editable field, the listing status, what still needs review, and `preview` — the profile exactly as /seller-apps or /buyer-apps will show it.
@@ -954,24 +852,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> getDeveloperAppProfileWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> getDeveloperAppProfileWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/profile'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -982,8 +874,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -992,19 +884,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<GetDeveloperAppProfileResponse> getDeveloperAppProfile(String appId,) async {
-    final response = await getDeveloperAppProfileWithHttpInfo(appId,);
+  Future<GetDeveloperAppProfileResponse?> getDeveloperAppProfile(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await getDeveloperAppProfileWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDeveloperAppProfileResponse',) as GetDeveloperAppProfileResponse;
     
     }
-    return Future<GetDeveloperAppProfileResponse>.value();
+    return null;
   }
 
   /// Your app's Crossly Carnival client certification, verification and review history in one read.
@@ -1014,24 +906,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> getDeveloperAppReviewWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> getDeveloperAppReviewWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/review'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1042,8 +928,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1052,19 +938,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<GetDeveloperAppReviewResponse> getDeveloperAppReview(String appId,) async {
-    final response = await getDeveloperAppReviewWithHttpInfo(appId,);
+  Future<GetDeveloperAppReviewResponse?> getDeveloperAppReview(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await getDeveloperAppReviewWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDeveloperAppReviewResponse',) as GetDeveloperAppReviewResponse;
     
     }
-    return Future<GetDeveloperAppReviewResponse>.value();
+    return null;
   }
 
   /// The app verification for worlds:publish / worlds:monetize (null until created): domain proof, policies, justifications and per-scope decisions.
@@ -1074,24 +960,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> getDeveloperAppVerificationWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> getDeveloperAppVerificationWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/verification'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1102,8 +982,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1112,19 +992,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<GetDeveloperAppVerificationResponse> getDeveloperAppVerification(String appId,) async {
-    final response = await getDeveloperAppVerificationWithHttpInfo(appId,);
+  Future<GetDeveloperAppVerificationResponse?> getDeveloperAppVerification(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await getDeveloperAppVerificationWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDeveloperAppVerificationResponse',) as GetDeveloperAppVerificationResponse;
     
     }
-    return Future<GetDeveloperAppVerificationResponse>.value();
+    return null;
   }
 
   /// Releases of your certified client, newest first: the re-certification status (awaiting_run, running, carried, ops_review, approved, rejected, failed, superseded), the rule that decided it and its checks.
@@ -1134,24 +1014,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> listDeveloperAppClientVersionsWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> listDeveloperAppClientVersionsWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/client-versions'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1162,8 +1036,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1172,19 +1046,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<ListDeveloperAppClientVersionsResponse> listDeveloperAppClientVersions(String appId,) async {
-    final response = await listDeveloperAppClientVersionsWithHttpInfo(appId,);
+  Future<ListDeveloperAppClientVersionsResponse?> listDeveloperAppClientVersions(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await listDeveloperAppClientVersionsWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListDeveloperAppClientVersionsResponse',) as ListDeveloperAppClientVersionsResponse;
     
     }
-    return Future<ListDeveloperAppClientVersionsResponse>.value();
+    return null;
   }
 
   /// Your app's conformance runs, newest first.
@@ -1194,24 +1068,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> listDeveloperAppConformanceRunsWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> listDeveloperAppConformanceRunsWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/conformance-runs'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1222,8 +1090,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1232,19 +1100,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<ListDeveloperAppConformanceRunsResponse> listDeveloperAppConformanceRuns(String appId,) async {
-    final response = await listDeveloperAppConformanceRunsWithHttpInfo(appId,);
+  Future<ListDeveloperAppConformanceRunsResponse?> listDeveloperAppConformanceRuns(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await listDeveloperAppConformanceRunsWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListDeveloperAppConformanceRunsResponse',) as ListDeveloperAppConformanceRunsResponse;
     
     }
-    return Future<ListDeveloperAppConformanceRunsResponse>.value();
+    return null;
   }
 
   /// Your stores' OAuth apps (and any of yours still waiting for a store): filter by storefrontId, status or q; page with page + pageSize. meta.stores lists the stores you may register apps for.
@@ -1262,36 +1130,33 @@ class DeveloperAppsApi {
   /// * [int] page:
   ///
   /// * [int] pageSize:
-  Future<Response> listDeveloperAppsWithHttpInfo({ String storefrontId, String q, String status, int page, int pageSize, }) async {
-    // Verify required params are set.
-
+  Future<Response> listDeveloperAppsWithHttpInfo({ String? storefrontId, String? q, String? status, int? page, int? pageSize, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (storefrontId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'storefrontId', storefrontId));
+      queryParams.addAll(_queryParams('', 'storefrontId', storefrontId));
     }
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (pageSize != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+      queryParams.addAll(_queryParams('', 'pageSize', pageSize));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1302,8 +1167,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1320,19 +1185,19 @@ class DeveloperAppsApi {
   /// * [int] page:
   ///
   /// * [int] pageSize:
-  Future<ListDeveloperAppsResponse> listDeveloperApps({ String storefrontId, String q, String status, int page, int pageSize, }) async {
-    final response = await listDeveloperAppsWithHttpInfo( storefrontId: storefrontId, q: q, status: status, page: page, pageSize: pageSize, );
+  Future<ListDeveloperAppsResponse?> listDeveloperApps({ String? storefrontId, String? q, String? status, int? page, int? pageSize, Future<void>? abortTrigger, }) async {
+    final response = await listDeveloperAppsWithHttpInfo(storefrontId: storefrontId, q: q, status: status, page: page, pageSize: pageSize, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListDeveloperAppsResponse',) as ListDeveloperAppsResponse;
     
     }
-    return Future<ListDeveloperAppsResponse>.value();
+    return null;
   }
 
   /// Edit an app's name, redirect URIs, scopes and revenue share. Existing installs keep the terms they agreed to.
@@ -1344,27 +1209,18 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [UpdateDeveloperAppRequest] updateDeveloperAppRequest (required):
-  Future<Response> updateDeveloperAppWithHttpInfo(String appId, UpdateDeveloperAppRequest updateDeveloperAppRequest,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-    if (updateDeveloperAppRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateDeveloperAppRequest');
-    }
-
+  Future<Response> updateDeveloperAppWithHttpInfo(String appId, UpdateDeveloperAppRequest updateDeveloperAppRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateDeveloperAppRequest;
+    Object? postBody = updateDeveloperAppRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1375,8 +1231,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1387,19 +1243,19 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [UpdateDeveloperAppRequest] updateDeveloperAppRequest (required):
-  Future<UpdateDeveloperAppResponse> updateDeveloperApp(String appId, UpdateDeveloperAppRequest updateDeveloperAppRequest,) async {
-    final response = await updateDeveloperAppWithHttpInfo(appId, updateDeveloperAppRequest,);
+  Future<UpdateDeveloperAppResponse?> updateDeveloperApp(String appId, UpdateDeveloperAppRequest updateDeveloperAppRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateDeveloperAppWithHttpInfo(appId, updateDeveloperAppRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateDeveloperAppResponse',) as UpdateDeveloperAppResponse;
     
     }
-    return Future<UpdateDeveloperAppResponse>.value();
+    return null;
   }
 
   /// Create or edit the application: client name, platform, version, build and source URLs, description and evidence (report menu, chat, Policy UI). Changing the client clears the passing run.
@@ -1409,24 +1265,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> updateDeveloperAppCertificationWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> updateDeveloperAppCertificationWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/certification'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1437,8 +1287,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1447,19 +1297,19 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<DeveloperAppCertificationResponse> updateDeveloperAppCertification(String appId,) async {
-    final response = await updateDeveloperAppCertificationWithHttpInfo(appId,);
+  Future<DeveloperAppCertificationResponse?> updateDeveloperAppCertification(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await updateDeveloperAppCertificationWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeveloperAppCertificationResponse',) as DeveloperAppCertificationResponse;
     
     }
-    return Future<DeveloperAppCertificationResponse>.value();
+    return null;
   }
 
   /// Turn \"Listed publicly\" on or off. On: an app Crossly approved whose name, scopes and audience are unchanged is listed at once; anything else goes to review (pending_review). Off: unlisted immediately.
@@ -1471,24 +1321,18 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [UpdateDeveloperAppListingRequest] updateDeveloperAppListingRequest:
-  Future<Response> updateDeveloperAppListingWithHttpInfo(String appId, { UpdateDeveloperAppListingRequest updateDeveloperAppListingRequest, }) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> updateDeveloperAppListingWithHttpInfo(String appId, { UpdateDeveloperAppListingRequest? updateDeveloperAppListingRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/listing'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateDeveloperAppListingRequest;
+    Object? postBody = updateDeveloperAppListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1499,8 +1343,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1511,46 +1355,40 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [UpdateDeveloperAppListingRequest] updateDeveloperAppListingRequest:
-  Future<UpdateDeveloperAppListingResponse> updateDeveloperAppListing(String appId, { UpdateDeveloperAppListingRequest updateDeveloperAppListingRequest, }) async {
-    final response = await updateDeveloperAppListingWithHttpInfo(appId,  updateDeveloperAppListingRequest: updateDeveloperAppListingRequest, );
+  Future<UpdateDeveloperAppListingResponse?> updateDeveloperAppListing(String appId, { UpdateDeveloperAppListingRequest? updateDeveloperAppListingRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateDeveloperAppListingWithHttpInfo(appId, updateDeveloperAppListingRequest: updateDeveloperAppListingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateDeveloperAppListingResponse',) as UpdateDeveloperAppListingResponse;
     
     }
-    return Future<UpdateDeveloperAppListingResponse>.value();
+    return null;
   }
 
-  /// Edit your app's directory profile: name, slug, tagline, description, longDescription (markdown), category, audience (auto|seller|buyer|both), logoUrl, bannerUrl (4:1, 1600×400), screenshots (≤6), demoVideoUrl, homepageUrl, installUrl, support/privacy/terms links, docsLinks [{label,url}] and pricingNote. Absent keys are kept, null clears. Images not on Crossly's CDN are copied onto it. Renaming a listed app or changing its audience sends it back to review.
+  /// Edit your app's directory profile: name, developerName (\"Built by\" on the consent screen, 1–80 chars, null = your store name; a name passing as Crossly is refused), slug, tagline, description, longDescription (markdown), category, audience (auto|seller|buyer|both), logoUrl, bannerUrl (4:1, 1600×400), screenshots (≤6), demoVideoUrl, homepageUrl, installUrl, support/privacy/terms links, docsLinks [{label,url}] and pricingNote. Absent keys are kept, null clears. Images not on Crossly's CDN are copied onto it. Renaming a listed app, or changing its developerName or audience, sends it back to review.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> updateDeveloperAppProfileWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> updateDeveloperAppProfileWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/profile'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1561,29 +1399,29 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
-  /// Edit your app's directory profile: name, slug, tagline, description, longDescription (markdown), category, audience (auto|seller|buyer|both), logoUrl, bannerUrl (4:1, 1600×400), screenshots (≤6), demoVideoUrl, homepageUrl, installUrl, support/privacy/terms links, docsLinks [{label,url}] and pricingNote. Absent keys are kept, null clears. Images not on Crossly's CDN are copied onto it. Renaming a listed app or changing its audience sends it back to review.
+  /// Edit your app's directory profile: name, developerName (\"Built by\" on the consent screen, 1–80 chars, null = your store name; a name passing as Crossly is refused), slug, tagline, description, longDescription (markdown), category, audience (auto|seller|buyer|both), logoUrl, bannerUrl (4:1, 1600×400), screenshots (≤6), demoVideoUrl, homepageUrl, installUrl, support/privacy/terms links, docsLinks [{label,url}] and pricingNote. Absent keys are kept, null clears. Images not on Crossly's CDN are copied onto it. Renaming a listed app, or changing its developerName or audience, sends it back to review.
   ///
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<UpdateDeveloperAppProfileResponse> updateDeveloperAppProfile(String appId,) async {
-    final response = await updateDeveloperAppProfileWithHttpInfo(appId,);
+  Future<UpdateDeveloperAppProfileResponse?> updateDeveloperAppProfile(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await updateDeveloperAppProfileWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateDeveloperAppProfileResponse',) as UpdateDeveloperAppProfileResponse;
     
     }
-    return Future<UpdateDeveloperAppProfileResponse>.value();
+    return null;
   }
 
   /// Choose (or change) the store that owns an app: a store of the same business. Its unpaid earnings move with it; client id, secret, installs and webhooks don't change.
@@ -1595,27 +1433,18 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [UpdateDeveloperAppStoreRequest] updateDeveloperAppStoreRequest (required):
-  Future<Response> updateDeveloperAppStoreWithHttpInfo(String appId, UpdateDeveloperAppStoreRequest updateDeveloperAppStoreRequest,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-    if (updateDeveloperAppStoreRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateDeveloperAppStoreRequest');
-    }
-
+  Future<Response> updateDeveloperAppStoreWithHttpInfo(String appId, UpdateDeveloperAppStoreRequest updateDeveloperAppStoreRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/store'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateDeveloperAppStoreRequest;
+    Object? postBody = updateDeveloperAppStoreRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1626,8 +1455,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1638,19 +1467,19 @@ class DeveloperAppsApi {
   /// * [String] appId (required):
   ///
   /// * [UpdateDeveloperAppStoreRequest] updateDeveloperAppStoreRequest (required):
-  Future<UpdateDeveloperAppStoreResponse> updateDeveloperAppStore(String appId, UpdateDeveloperAppStoreRequest updateDeveloperAppStoreRequest,) async {
-    final response = await updateDeveloperAppStoreWithHttpInfo(appId, updateDeveloperAppStoreRequest,);
+  Future<UpdateDeveloperAppStoreResponse?> updateDeveloperAppStore(String appId, UpdateDeveloperAppStoreRequest updateDeveloperAppStoreRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateDeveloperAppStoreWithHttpInfo(appId, updateDeveloperAppStoreRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateDeveloperAppStoreResponse',) as UpdateDeveloperAppStoreResponse;
     
     }
-    return Future<UpdateDeveloperAppStoreResponse>.value();
+    return null;
   }
 
   /// Create or edit the verification: domain, requested scopes with a justification each, privacy policy, terms, support email, demo.
@@ -1660,24 +1489,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<Response> updateDeveloperAppVerificationWithHttpInfo(String appId,) async {
-    // Verify required params are set.
-    if (appId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: appId');
-    }
-
+  Future<Response> updateDeveloperAppVerificationWithHttpInfo(String appId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/developer/apps/{appId}/verification'
       .replaceAll('{appId}', appId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1688,8 +1511,8 @@ class DeveloperAppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1698,18 +1521,18 @@ class DeveloperAppsApi {
   /// Parameters:
   ///
   /// * [String] appId (required):
-  Future<DeveloperAppVerificationResponse> updateDeveloperAppVerification(String appId,) async {
-    final response = await updateDeveloperAppVerificationWithHttpInfo(appId,);
+  Future<DeveloperAppVerificationResponse?> updateDeveloperAppVerification(String appId, { Future<void>? abortTrigger, }) async {
+    final response = await updateDeveloperAppVerificationWithHttpInfo(appId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeveloperAppVerificationResponse',) as DeveloperAppVerificationResponse;
     
     }
-    return Future<DeveloperAppVerificationResponse>.value();
+    return null;
   }
 }

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateWorldExperienceAnalyticQueryRequest {
   /// Returns a new [CreateWorldExperienceAnalyticQueryRequest] instance.
   CreateWorldExperienceAnalyticQueryRequest({
-    @required this.name,
+    required this.name,
     this.from,
     this.to,
     this.agg,
@@ -23,55 +23,83 @@ class CreateWorldExperienceAnalyticQueryRequest {
 
   String name;
 
-  String from;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? from;
 
-  String to;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? to;
 
-  CreateWorldExperienceAnalyticQueryRequestAggEnum agg;
+  CreateWorldExperienceAnalyticQueryRequestAggEnum? agg;
 
-  String groupBy;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? groupBy;
 
-  CreateWorldExperienceAnalyticQueryRequestIntervalEnum interval;
+  CreateWorldExperienceAnalyticQueryRequestIntervalEnum? interval;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldExperienceAnalyticQueryRequest &&
-     other.name == name &&
-     other.from == from &&
-     other.to == to &&
-     other.agg == agg &&
-     other.groupBy == groupBy &&
-     other.interval == interval;
+    other.name == name &&
+    other.from == from &&
+    other.to == to &&
+    other.agg == agg &&
+    other.groupBy == groupBy &&
+    other.interval == interval;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (from == null ? 0 : from.hashCode) +
-    (to == null ? 0 : to.hashCode) +
-    (agg == null ? 0 : agg.hashCode) +
-    (groupBy == null ? 0 : groupBy.hashCode) +
-    (interval == null ? 0 : interval.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name.hashCode) +
+    (from == null ? 0 : from!.hashCode) +
+    (to == null ? 0 : to!.hashCode) +
+    (agg == null ? 0 : agg!.hashCode) +
+    (groupBy == null ? 0 : groupBy!.hashCode) +
+    (interval == null ? 0 : interval!.hashCode);
 
   @override
   String toString() => 'CreateWorldExperienceAnalyticQueryRequest[name=$name, from=$from, to=$to, agg=$agg, groupBy=$groupBy, interval=$interval]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'name'] = name;
-    if (from != null) {
-      json[r'from'] = from;
+      json[r'name'] = this.name;
+    if (this.from != null) {
+      json[r'from'] = this.from;
+    } else {
+      json[r'from'] = null;
     }
-    if (to != null) {
-      json[r'to'] = to;
+    if (this.to != null) {
+      json[r'to'] = this.to;
+    } else {
+      json[r'to'] = null;
     }
-    if (agg != null) {
-      json[r'agg'] = agg;
+    if (this.agg != null) {
+      json[r'agg'] = this.agg;
+    } else {
+      json[r'agg'] = null;
     }
-    if (groupBy != null) {
-      json[r'groupBy'] = groupBy;
+    if (this.groupBy != null) {
+      json[r'groupBy'] = this.groupBy;
+    } else {
+      json[r'groupBy'] = null;
     }
-    if (interval != null) {
-      json[r'interval'] = interval;
+    if (this.interval != null) {
+      json[r'interval'] = this.interval;
+    } else {
+      json[r'interval'] = null;
     }
     return json;
   }
@@ -79,11 +107,21 @@ class CreateWorldExperienceAnalyticQueryRequest {
   /// Returns a new [CreateWorldExperienceAnalyticQueryRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldExperienceAnalyticQueryRequest fromJson(dynamic value) {
+  static CreateWorldExperienceAnalyticQueryRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'name'), 'Required key "CreateWorldExperienceAnalyticQueryRequest[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreateWorldExperienceAnalyticQueryRequest[name]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldExperienceAnalyticQueryRequest(
-        name: mapValueOfType<String>(json, r'name'),
+        name: mapValueOfType<String>(json, r'name')!,
         from: mapValueOfType<String>(json, r'from'),
         to: mapValueOfType<String>(json, r'to'),
         agg: CreateWorldExperienceAnalyticQueryRequestAggEnum.fromJson(json[r'agg']),
@@ -94,72 +132,90 @@ class CreateWorldExperienceAnalyticQueryRequest {
     return null;
   }
 
-  static List<CreateWorldExperienceAnalyticQueryRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceAnalyticQueryRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceAnalyticQueryRequest>[];
+  static List<CreateWorldExperienceAnalyticQueryRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceAnalyticQueryRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceAnalyticQueryRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldExperienceAnalyticQueryRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWorldExperienceAnalyticQueryRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldExperienceAnalyticQueryRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldExperienceAnalyticQueryRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldExperienceAnalyticQueryRequest-objects as value to a dart map
-  static Map<String, List<CreateWorldExperienceAnalyticQueryRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldExperienceAnalyticQueryRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldExperienceAnalyticQueryRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldExperienceAnalyticQueryRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldExperienceAnalyticQueryRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'name',
+  };
 }
 
 
-class CreateWorldExperienceAnalyticQueryRequestAggEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldExperienceAnalyticQueryRequestAggEnum._(this.value);
+enum CreateWorldExperienceAnalyticQueryRequestAggEnum {
+  count._(r'count'),
+  players._(r'players'),
+  sum._(r'sum'),
+  avg._(r'avg'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldExperienceAnalyticQueryRequestAggEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const count = CreateWorldExperienceAnalyticQueryRequestAggEnum._(r'count');
-  static const players = CreateWorldExperienceAnalyticQueryRequestAggEnum._(r'players');
-  static const sum = CreateWorldExperienceAnalyticQueryRequestAggEnum._(r'sum');
-  static const avg = CreateWorldExperienceAnalyticQueryRequestAggEnum._(r'avg');
+  /// Returns the instance of [CreateWorldExperienceAnalyticQueryRequestAggEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldExperienceAnalyticQueryRequestAggEnum? fromJson(dynamic value) => CreateWorldExperienceAnalyticQueryRequestAggEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldExperienceAnalyticQueryRequestAggEnum].
-  static const values = <CreateWorldExperienceAnalyticQueryRequestAggEnum>[
-    count,
-    players,
-    sum,
-    avg,
-  ];
-
-  static CreateWorldExperienceAnalyticQueryRequestAggEnum fromJson(dynamic value) =>
-    CreateWorldExperienceAnalyticQueryRequestAggEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldExperienceAnalyticQueryRequestAggEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceAnalyticQueryRequestAggEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceAnalyticQueryRequestAggEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldExperienceAnalyticQueryRequestAggEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldExperienceAnalyticQueryRequestAggEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceAnalyticQueryRequestAggEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceAnalyticQueryRequestAggEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldExperienceAnalyticQueryRequestAggEnum] to String,
@@ -169,9 +225,10 @@ class CreateWorldExperienceAnalyticQueryRequestAggEnumTypeTransformer {
 
   const CreateWorldExperienceAnalyticQueryRequestAggEnumTypeTransformer._();
 
-  String encode(CreateWorldExperienceAnalyticQueryRequestAggEnum data) => data.value;
+  String encode(CreateWorldExperienceAnalyticQueryRequestAggEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldExperienceAnalyticQueryRequestAggEnum.
+  /// Returns the instance of [CreateWorldExperienceAnalyticQueryRequestAggEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -179,15 +236,18 @@ class CreateWorldExperienceAnalyticQueryRequestAggEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldExperienceAnalyticQueryRequestAggEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldExperienceAnalyticQueryRequestAggEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldExperienceAnalyticQueryRequestAggEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'count': return CreateWorldExperienceAnalyticQueryRequestAggEnum.count;
         case r'players': return CreateWorldExperienceAnalyticQueryRequestAggEnum.players;
         case r'sum': return CreateWorldExperienceAnalyticQueryRequestAggEnum.sum;
         case r'avg': return CreateWorldExperienceAnalyticQueryRequestAggEnum.avg;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -195,40 +255,47 @@ class CreateWorldExperienceAnalyticQueryRequestAggEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldExperienceAnalyticQueryRequestAggEnumTypeTransformer] instance.
-  static CreateWorldExperienceAnalyticQueryRequestAggEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldExperienceAnalyticQueryRequestAggEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateWorldExperienceAnalyticQueryRequestIntervalEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldExperienceAnalyticQueryRequestIntervalEnum._(this.value);
+enum CreateWorldExperienceAnalyticQueryRequestIntervalEnum {
+  day._(r'day'),
+  hour._(r'hour'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldExperienceAnalyticQueryRequestIntervalEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const day = CreateWorldExperienceAnalyticQueryRequestIntervalEnum._(r'day');
-  static const hour = CreateWorldExperienceAnalyticQueryRequestIntervalEnum._(r'hour');
+  /// Returns the instance of [CreateWorldExperienceAnalyticQueryRequestIntervalEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldExperienceAnalyticQueryRequestIntervalEnum? fromJson(dynamic value) => CreateWorldExperienceAnalyticQueryRequestIntervalEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldExperienceAnalyticQueryRequestIntervalEnum].
-  static const values = <CreateWorldExperienceAnalyticQueryRequestIntervalEnum>[
-    day,
-    hour,
-  ];
-
-  static CreateWorldExperienceAnalyticQueryRequestIntervalEnum fromJson(dynamic value) =>
-    CreateWorldExperienceAnalyticQueryRequestIntervalEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldExperienceAnalyticQueryRequestIntervalEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceAnalyticQueryRequestIntervalEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceAnalyticQueryRequestIntervalEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldExperienceAnalyticQueryRequestIntervalEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldExperienceAnalyticQueryRequestIntervalEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceAnalyticQueryRequestIntervalEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceAnalyticQueryRequestIntervalEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldExperienceAnalyticQueryRequestIntervalEnum] to String,
@@ -238,9 +305,10 @@ class CreateWorldExperienceAnalyticQueryRequestIntervalEnumTypeTransformer {
 
   const CreateWorldExperienceAnalyticQueryRequestIntervalEnumTypeTransformer._();
 
-  String encode(CreateWorldExperienceAnalyticQueryRequestIntervalEnum data) => data.value;
+  String encode(CreateWorldExperienceAnalyticQueryRequestIntervalEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldExperienceAnalyticQueryRequestIntervalEnum.
+  /// Returns the instance of [CreateWorldExperienceAnalyticQueryRequestIntervalEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -248,13 +316,16 @@ class CreateWorldExperienceAnalyticQueryRequestIntervalEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldExperienceAnalyticQueryRequestIntervalEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldExperienceAnalyticQueryRequestIntervalEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldExperienceAnalyticQueryRequestIntervalEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'day': return CreateWorldExperienceAnalyticQueryRequestIntervalEnum.day;
         case r'hour': return CreateWorldExperienceAnalyticQueryRequestIntervalEnum.hour;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -262,8 +333,8 @@ class CreateWorldExperienceAnalyticQueryRequestIntervalEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldExperienceAnalyticQueryRequestIntervalEnumTypeTransformer] instance.
-  static CreateWorldExperienceAnalyticQueryRequestIntervalEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldExperienceAnalyticQueryRequestIntervalEnumTypeTransformer? _instance;
 }
 
 

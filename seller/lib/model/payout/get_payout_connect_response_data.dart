@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetPayoutConnectResponseData {
   /// Returns a new [GetPayoutConnectResponseData] instance.
   GetPayoutConnectResponseData({
-    @required this.status,
+    required this.status,
     this.defaultCountry,
-    @required this.accountSource,
+    required this.accountSource,
     this.payoutsEnabled,
     this.chargesEnabled,
     this.transfersActive,
@@ -31,112 +31,184 @@ class GetPayoutConnectResponseData {
 
   String status;
 
-  String defaultCountry;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? defaultCountry;
 
   String accountSource;
 
-  bool payoutsEnabled;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? payoutsEnabled;
 
-  bool chargesEnabled;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? chargesEnabled;
 
   /// `capabilities.transfers === 'active'` — the capability every Crossly payout uses.
-  bool transfersActive;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? transfersActive;
 
-  bool detailsSubmitted;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? detailsSubmitted;
 
-  bool taxReporting1099kReady;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? taxReporting1099kReady;
 
   /// ISO 3166-1 alpha-2, upper case.
-  String country;
+  String? country;
 
-  GetPayoutConnectResponseDataAgreementEnum agreement;
+  GetPayoutConnectResponseDataAgreementEnum? agreement;
 
   /// Settlement currency, upper case (USD, GBP, EUR…).
-  String defaultCurrency;
+  String? defaultCurrency;
 
-  String accountId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? accountId;
 
-  bool payoutsSupported;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? payoutsSupported;
 
-  String message;
+  String? message;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetPayoutConnectResponseData &&
-     other.status == status &&
-     other.defaultCountry == defaultCountry &&
-     other.accountSource == accountSource &&
-     other.payoutsEnabled == payoutsEnabled &&
-     other.chargesEnabled == chargesEnabled &&
-     other.transfersActive == transfersActive &&
-     other.detailsSubmitted == detailsSubmitted &&
-     other.taxReporting1099kReady == taxReporting1099kReady &&
-     other.country == country &&
-     other.agreement == agreement &&
-     other.defaultCurrency == defaultCurrency &&
-     other.accountId == accountId &&
-     other.payoutsSupported == payoutsSupported &&
-     other.message == message;
+    other.status == status &&
+    other.defaultCountry == defaultCountry &&
+    other.accountSource == accountSource &&
+    other.payoutsEnabled == payoutsEnabled &&
+    other.chargesEnabled == chargesEnabled &&
+    other.transfersActive == transfersActive &&
+    other.detailsSubmitted == detailsSubmitted &&
+    other.taxReporting1099kReady == taxReporting1099kReady &&
+    other.country == country &&
+    other.agreement == agreement &&
+    other.defaultCurrency == defaultCurrency &&
+    other.accountId == accountId &&
+    other.payoutsSupported == payoutsSupported &&
+    other.message == message;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (status == null ? 0 : status.hashCode) +
-    (defaultCountry == null ? 0 : defaultCountry.hashCode) +
-    (accountSource == null ? 0 : accountSource.hashCode) +
-    (payoutsEnabled == null ? 0 : payoutsEnabled.hashCode) +
-    (chargesEnabled == null ? 0 : chargesEnabled.hashCode) +
-    (transfersActive == null ? 0 : transfersActive.hashCode) +
-    (detailsSubmitted == null ? 0 : detailsSubmitted.hashCode) +
-    (taxReporting1099kReady == null ? 0 : taxReporting1099kReady.hashCode) +
-    (country == null ? 0 : country.hashCode) +
-    (agreement == null ? 0 : agreement.hashCode) +
-    (defaultCurrency == null ? 0 : defaultCurrency.hashCode) +
-    (accountId == null ? 0 : accountId.hashCode) +
-    (payoutsSupported == null ? 0 : payoutsSupported.hashCode) +
-    (message == null ? 0 : message.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status.hashCode) +
+    (defaultCountry == null ? 0 : defaultCountry!.hashCode) +
+    (accountSource.hashCode) +
+    (payoutsEnabled == null ? 0 : payoutsEnabled!.hashCode) +
+    (chargesEnabled == null ? 0 : chargesEnabled!.hashCode) +
+    (transfersActive == null ? 0 : transfersActive!.hashCode) +
+    (detailsSubmitted == null ? 0 : detailsSubmitted!.hashCode) +
+    (taxReporting1099kReady == null ? 0 : taxReporting1099kReady!.hashCode) +
+    (country == null ? 0 : country!.hashCode) +
+    (agreement == null ? 0 : agreement!.hashCode) +
+    (defaultCurrency == null ? 0 : defaultCurrency!.hashCode) +
+    (accountId == null ? 0 : accountId!.hashCode) +
+    (payoutsSupported == null ? 0 : payoutsSupported!.hashCode) +
+    (message == null ? 0 : message!.hashCode);
 
   @override
   String toString() => 'GetPayoutConnectResponseData[status=$status, defaultCountry=$defaultCountry, accountSource=$accountSource, payoutsEnabled=$payoutsEnabled, chargesEnabled=$chargesEnabled, transfersActive=$transfersActive, detailsSubmitted=$detailsSubmitted, taxReporting1099kReady=$taxReporting1099kReady, country=$country, agreement=$agreement, defaultCurrency=$defaultCurrency, accountId=$accountId, payoutsSupported=$payoutsSupported, message=$message]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'status'] = status;
-    if (defaultCountry != null) {
-      json[r'defaultCountry'] = defaultCountry;
+      json[r'status'] = this.status;
+    if (this.defaultCountry != null) {
+      json[r'defaultCountry'] = this.defaultCountry;
+    } else {
+      json[r'defaultCountry'] = null;
     }
-      json[r'accountSource'] = accountSource;
-    if (payoutsEnabled != null) {
-      json[r'payoutsEnabled'] = payoutsEnabled;
+      json[r'accountSource'] = this.accountSource;
+    if (this.payoutsEnabled != null) {
+      json[r'payoutsEnabled'] = this.payoutsEnabled;
+    } else {
+      json[r'payoutsEnabled'] = null;
     }
-    if (chargesEnabled != null) {
-      json[r'chargesEnabled'] = chargesEnabled;
+    if (this.chargesEnabled != null) {
+      json[r'chargesEnabled'] = this.chargesEnabled;
+    } else {
+      json[r'chargesEnabled'] = null;
     }
-    if (transfersActive != null) {
-      json[r'transfersActive'] = transfersActive;
+    if (this.transfersActive != null) {
+      json[r'transfersActive'] = this.transfersActive;
+    } else {
+      json[r'transfersActive'] = null;
     }
-    if (detailsSubmitted != null) {
-      json[r'detailsSubmitted'] = detailsSubmitted;
+    if (this.detailsSubmitted != null) {
+      json[r'detailsSubmitted'] = this.detailsSubmitted;
+    } else {
+      json[r'detailsSubmitted'] = null;
     }
-    if (taxReporting1099kReady != null) {
-      json[r'taxReporting1099kReady'] = taxReporting1099kReady;
+    if (this.taxReporting1099kReady != null) {
+      json[r'taxReporting1099kReady'] = this.taxReporting1099kReady;
+    } else {
+      json[r'taxReporting1099kReady'] = null;
     }
-    if (country != null) {
-      json[r'country'] = country;
+    if (this.country != null) {
+      json[r'country'] = this.country;
+    } else {
+      json[r'country'] = null;
     }
-    if (agreement != null) {
-      json[r'agreement'] = agreement;
+    if (this.agreement != null) {
+      json[r'agreement'] = this.agreement;
+    } else {
+      json[r'agreement'] = null;
     }
-    if (defaultCurrency != null) {
-      json[r'defaultCurrency'] = defaultCurrency;
+    if (this.defaultCurrency != null) {
+      json[r'defaultCurrency'] = this.defaultCurrency;
+    } else {
+      json[r'defaultCurrency'] = null;
     }
-    if (accountId != null) {
-      json[r'accountId'] = accountId;
+    if (this.accountId != null) {
+      json[r'accountId'] = this.accountId;
+    } else {
+      json[r'accountId'] = null;
     }
-    if (payoutsSupported != null) {
-      json[r'payoutsSupported'] = payoutsSupported;
+    if (this.payoutsSupported != null) {
+      json[r'payoutsSupported'] = this.payoutsSupported;
+    } else {
+      json[r'payoutsSupported'] = null;
     }
-    if (message != null) {
-      json[r'message'] = message;
+    if (this.message != null) {
+      json[r'message'] = this.message;
+    } else {
+      json[r'message'] = null;
     }
     return json;
   }
@@ -144,13 +216,25 @@ class GetPayoutConnectResponseData {
   /// Returns a new [GetPayoutConnectResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetPayoutConnectResponseData fromJson(dynamic value) {
+  static GetPayoutConnectResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "GetPayoutConnectResponseData[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetPayoutConnectResponseData[status]" has a null value in JSON.');
+        assert(json.containsKey(r'accountSource'), 'Required key "GetPayoutConnectResponseData[accountSource]" is missing from JSON.');
+        assert(json[r'accountSource'] != null, 'Required key "GetPayoutConnectResponseData[accountSource]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetPayoutConnectResponseData(
-        status: mapValueOfType<String>(json, r'status'),
+        status: mapValueOfType<String>(json, r'status')!,
         defaultCountry: mapValueOfType<String>(json, r'defaultCountry'),
-        accountSource: mapValueOfType<String>(json, r'accountSource'),
+        accountSource: mapValueOfType<String>(json, r'accountSource')!,
         payoutsEnabled: mapValueOfType<bool>(json, r'payoutsEnabled'),
         chargesEnabled: mapValueOfType<bool>(json, r'chargesEnabled'),
         transfersActive: mapValueOfType<bool>(json, r'transfersActive'),
@@ -167,68 +251,89 @@ class GetPayoutConnectResponseData {
     return null;
   }
 
-  static List<GetPayoutConnectResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetPayoutConnectResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetPayoutConnectResponseData>[];
+  static List<GetPayoutConnectResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetPayoutConnectResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetPayoutConnectResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetPayoutConnectResponseData> mapFromJson(dynamic json) {
     final map = <String, GetPayoutConnectResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetPayoutConnectResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetPayoutConnectResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetPayoutConnectResponseData-objects as value to a dart map
-  static Map<String, List<GetPayoutConnectResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetPayoutConnectResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetPayoutConnectResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetPayoutConnectResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetPayoutConnectResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'accountSource',
+  };
 }
 
 
-class GetPayoutConnectResponseDataAgreementEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetPayoutConnectResponseDataAgreementEnum._(this.value);
+enum GetPayoutConnectResponseDataAgreementEnum {
+  full._(r'full'),
+  recipient._(r'recipient'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetPayoutConnectResponseDataAgreementEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const full = GetPayoutConnectResponseDataAgreementEnum._(r'full');
-  static const recipient = GetPayoutConnectResponseDataAgreementEnum._(r'recipient');
+  /// Returns the instance of [GetPayoutConnectResponseDataAgreementEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetPayoutConnectResponseDataAgreementEnum? fromJson(dynamic value) => GetPayoutConnectResponseDataAgreementEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetPayoutConnectResponseDataAgreementEnum].
-  static const values = <GetPayoutConnectResponseDataAgreementEnum>[
-    full,
-    recipient,
-  ];
-
-  static GetPayoutConnectResponseDataAgreementEnum fromJson(dynamic value) =>
-    GetPayoutConnectResponseDataAgreementEnumTypeTransformer().decode(value);
-
-  static List<GetPayoutConnectResponseDataAgreementEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetPayoutConnectResponseDataAgreementEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetPayoutConnectResponseDataAgreementEnum>[];
+  /// Returns a [List] containing instances of [GetPayoutConnectResponseDataAgreementEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetPayoutConnectResponseDataAgreementEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetPayoutConnectResponseDataAgreementEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetPayoutConnectResponseDataAgreementEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetPayoutConnectResponseDataAgreementEnum] to String,
@@ -238,9 +343,10 @@ class GetPayoutConnectResponseDataAgreementEnumTypeTransformer {
 
   const GetPayoutConnectResponseDataAgreementEnumTypeTransformer._();
 
-  String encode(GetPayoutConnectResponseDataAgreementEnum data) => data.value;
+  String encode(GetPayoutConnectResponseDataAgreementEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetPayoutConnectResponseDataAgreementEnum.
+  /// Returns the instance of [GetPayoutConnectResponseDataAgreementEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -248,13 +354,16 @@ class GetPayoutConnectResponseDataAgreementEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetPayoutConnectResponseDataAgreementEnum decode(dynamic data, {bool allowNull}) {
+  GetPayoutConnectResponseDataAgreementEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetPayoutConnectResponseDataAgreementEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'full': return GetPayoutConnectResponseDataAgreementEnum.full;
         case r'recipient': return GetPayoutConnectResponseDataAgreementEnum.recipient;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -262,8 +371,8 @@ class GetPayoutConnectResponseDataAgreementEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetPayoutConnectResponseDataAgreementEnumTypeTransformer] instance.
-  static GetPayoutConnectResponseDataAgreementEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetPayoutConnectResponseDataAgreementEnumTypeTransformer? _instance;
 }
 
 

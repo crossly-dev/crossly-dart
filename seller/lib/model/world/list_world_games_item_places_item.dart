@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,40 +11,44 @@
 part of openapi.api;
 
 
-class ListWorldGamesItemPlacesItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListWorldGamesItemPlacesItem._(this.value);
+enum ListWorldGamesItemPlacesItem {
+  home._(r'home'),
+  boutique._(r'boutique'),
+  space._(r'space'),
+  own._(r'own'),
+  commons._(r'commons'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWorldGamesItemPlacesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const home = ListWorldGamesItemPlacesItem._(r'home');
-  static const boutique = ListWorldGamesItemPlacesItem._(r'boutique');
-  static const space = ListWorldGamesItemPlacesItem._(r'space');
-  static const own = ListWorldGamesItemPlacesItem._(r'own');
-  static const commons = ListWorldGamesItemPlacesItem._(r'commons');
+  /// Returns the instance of [ListWorldGamesItemPlacesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWorldGamesItemPlacesItem? fromJson(dynamic value) => ListWorldGamesItemPlacesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWorldGamesItemPlacesItem].
-  static const values = <ListWorldGamesItemPlacesItem>[
-    home,
-    boutique,
-    space,
-    own,
-    commons,
-  ];
-
-  static ListWorldGamesItemPlacesItem fromJson(dynamic value) =>
-    ListWorldGamesItemPlacesItemTypeTransformer().decode(value);
-
-  static List<ListWorldGamesItemPlacesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldGamesItemPlacesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldGamesItemPlacesItem>[];
+  /// Returns a [List] containing instances of [ListWorldGamesItemPlacesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWorldGamesItemPlacesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldGamesItemPlacesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldGamesItemPlacesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWorldGamesItemPlacesItem] to String,
@@ -54,9 +58,11 @@ class ListWorldGamesItemPlacesItemTypeTransformer {
 
   const ListWorldGamesItemPlacesItemTypeTransformer._();
 
-  String encode(ListWorldGamesItemPlacesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListWorldGamesItemPlacesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWorldGamesItemPlacesItem.
+  /// Returns the instance of [ListWorldGamesItemPlacesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -64,16 +70,19 @@ class ListWorldGamesItemPlacesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWorldGamesItemPlacesItem decode(dynamic data, {bool allowNull}) {
+  ListWorldGamesItemPlacesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWorldGamesItemPlacesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'home': return ListWorldGamesItemPlacesItem.home;
         case r'boutique': return ListWorldGamesItemPlacesItem.boutique;
         case r'space': return ListWorldGamesItemPlacesItem.space;
         case r'own': return ListWorldGamesItemPlacesItem.own;
         case r'commons': return ListWorldGamesItemPlacesItem.commons;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -81,7 +90,7 @@ class ListWorldGamesItemPlacesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWorldGamesItemPlacesItemTypeTransformer] instance.
-  static ListWorldGamesItemPlacesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWorldGamesItemPlacesItemTypeTransformer? _instance;
 }
 

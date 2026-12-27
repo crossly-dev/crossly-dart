@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,39 +17,51 @@ class GetIntegrationResponse {
     this.groups = const [],
   });
 
-  String storefrontId;
+  String? storefrontId;
 
   List<GetIntegrationResponseGroups> groups;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetIntegrationResponse &&
-     other.storefrontId == storefrontId &&
-     other.groups == groups;
+    other.storefrontId == storefrontId &&
+    _deepEquality.equals(other.groups, groups);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (groups == null ? 0 : groups.hashCode);
+    // ignore: unnecessary_parenthesis
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (groups.hashCode);
 
   @override
   String toString() => 'GetIntegrationResponse[storefrontId=$storefrontId, groups=$groups]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-      json[r'groups'] = groups;
+      json[r'groups'] = this.groups;
     return json;
   }
 
   /// Returns a new [GetIntegrationResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetIntegrationResponse fromJson(dynamic value) {
+  static GetIntegrationResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'groups'), 'Required key "GetIntegrationResponse[groups]" is missing from JSON.');
+        assert(json[r'groups'] != null, 'Required key "GetIntegrationResponse[groups]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetIntegrationResponse(
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         groups: GetIntegrationResponseGroups.listFromJson(json[r'groups']),
@@ -58,36 +70,49 @@ class GetIntegrationResponse {
     return null;
   }
 
-  static List<GetIntegrationResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetIntegrationResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetIntegrationResponse>[];
+  static List<GetIntegrationResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetIntegrationResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetIntegrationResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetIntegrationResponse> mapFromJson(dynamic json) {
     final map = <String, GetIntegrationResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetIntegrationResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetIntegrationResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetIntegrationResponse-objects as value to a dart map
-  static Map<String, List<GetIntegrationResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetIntegrationResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetIntegrationResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetIntegrationResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetIntegrationResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'groups',
+  };
 }
 

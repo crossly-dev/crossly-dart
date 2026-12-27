@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetReputationMineResponseTop {
   /// Returns a new [GetReputationMineResponseTop] instance.
   GetReputationMineResponseTop({
-    @required this.track,
-    @required this.level,
+    required this.track,
+    required this.level,
   });
 
   GetReputationMineResponseTopTrackEnum track;
@@ -23,107 +23,136 @@ class GetReputationMineResponseTop {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetReputationMineResponseTop &&
-     other.track == track &&
-     other.level == level;
+    other.track == track &&
+    other.level == level;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (track == null ? 0 : track.hashCode) +
-    (level == null ? 0 : level.hashCode);
+    // ignore: unnecessary_parenthesis
+    (track.hashCode) +
+    (level.hashCode);
 
   @override
   String toString() => 'GetReputationMineResponseTop[track=$track, level=$level]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'track'] = track;
-      json[r'level'] = level;
+      json[r'track'] = this.track;
+      json[r'level'] = this.level;
     return json;
   }
 
   /// Returns a new [GetReputationMineResponseTop] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetReputationMineResponseTop fromJson(dynamic value) {
+  static GetReputationMineResponseTop? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'track'), 'Required key "GetReputationMineResponseTop[track]" is missing from JSON.');
+        assert(json[r'track'] != null, 'Required key "GetReputationMineResponseTop[track]" has a null value in JSON.');
+        assert(json.containsKey(r'level'), 'Required key "GetReputationMineResponseTop[level]" is missing from JSON.');
+        assert(json[r'level'] != null, 'Required key "GetReputationMineResponseTop[level]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetReputationMineResponseTop(
-        track: GetReputationMineResponseTopTrackEnum.fromJson(json[r'track']),
-        level: json[r'level'] == null
-          ? null
-          : num.parse(json[r'level'].toString()),
+        track: GetReputationMineResponseTopTrackEnum.fromJson(json[r'track'])!,
+        level: num.parse('${json[r'level']}'),
       );
     }
     return null;
   }
 
-  static List<GetReputationMineResponseTop> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetReputationMineResponseTop.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetReputationMineResponseTop>[];
+  static List<GetReputationMineResponseTop> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetReputationMineResponseTop>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetReputationMineResponseTop.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetReputationMineResponseTop> mapFromJson(dynamic json) {
     final map = <String, GetReputationMineResponseTop>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetReputationMineResponseTop.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetReputationMineResponseTop.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetReputationMineResponseTop-objects as value to a dart map
-  static Map<String, List<GetReputationMineResponseTop>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetReputationMineResponseTop>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetReputationMineResponseTop>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetReputationMineResponseTop.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetReputationMineResponseTop.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'track',
+    'level',
+  };
 }
 
 
-class GetReputationMineResponseTopTrackEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetReputationMineResponseTopTrackEnum._(this.value);
+enum GetReputationMineResponseTopTrackEnum {
+  host._(r'host'),
+  seller._(r'seller'),
+  trader._(r'trader'),
+  collector._(r'collector'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetReputationMineResponseTopTrackEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const host = GetReputationMineResponseTopTrackEnum._(r'host');
-  static const seller = GetReputationMineResponseTopTrackEnum._(r'seller');
-  static const trader = GetReputationMineResponseTopTrackEnum._(r'trader');
-  static const collector = GetReputationMineResponseTopTrackEnum._(r'collector');
+  /// Returns the instance of [GetReputationMineResponseTopTrackEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetReputationMineResponseTopTrackEnum? fromJson(dynamic value) => GetReputationMineResponseTopTrackEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetReputationMineResponseTopTrackEnum].
-  static const values = <GetReputationMineResponseTopTrackEnum>[
-    host,
-    seller,
-    trader,
-    collector,
-  ];
-
-  static GetReputationMineResponseTopTrackEnum fromJson(dynamic value) =>
-    GetReputationMineResponseTopTrackEnumTypeTransformer().decode(value);
-
-  static List<GetReputationMineResponseTopTrackEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetReputationMineResponseTopTrackEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetReputationMineResponseTopTrackEnum>[];
+  /// Returns a [List] containing instances of [GetReputationMineResponseTopTrackEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetReputationMineResponseTopTrackEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetReputationMineResponseTopTrackEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetReputationMineResponseTopTrackEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetReputationMineResponseTopTrackEnum] to String,
@@ -133,9 +162,10 @@ class GetReputationMineResponseTopTrackEnumTypeTransformer {
 
   const GetReputationMineResponseTopTrackEnumTypeTransformer._();
 
-  String encode(GetReputationMineResponseTopTrackEnum data) => data.value;
+  String encode(GetReputationMineResponseTopTrackEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetReputationMineResponseTopTrackEnum.
+  /// Returns the instance of [GetReputationMineResponseTopTrackEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -143,15 +173,18 @@ class GetReputationMineResponseTopTrackEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetReputationMineResponseTopTrackEnum decode(dynamic data, {bool allowNull}) {
+  GetReputationMineResponseTopTrackEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetReputationMineResponseTopTrackEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'host': return GetReputationMineResponseTopTrackEnum.host;
         case r'seller': return GetReputationMineResponseTopTrackEnum.seller;
         case r'trader': return GetReputationMineResponseTopTrackEnum.trader;
         case r'collector': return GetReputationMineResponseTopTrackEnum.collector;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -159,8 +192,8 @@ class GetReputationMineResponseTopTrackEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetReputationMineResponseTopTrackEnumTypeTransformer] instance.
-  static GetReputationMineResponseTopTrackEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetReputationMineResponseTopTrackEnumTypeTransformer? _instance;
 }
 
 

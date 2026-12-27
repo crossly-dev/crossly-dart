@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,18 +13,18 @@ part of openapi.api;
 class CreateInboxSendOfferResponseMessage {
   /// Returns a new [CreateInboxSendOfferResponseMessage] instance.
   CreateInboxSendOfferResponseMessage({
-    @required this.id,
+    this.body,
+    required this.id,
     this.videoUrl,
-    this.syncedAt,
     this.offerAmount,
     this.offerStatus,
-    @required this.conversationId,
+    required this.conversationId,
     this.platformMessageId,
-    @required this.sender,
-    this.body,
+    required this.sender,
     this.authorUserId,
-    this.attachments,
-    @required this.sentAt,
+    this.attachments = const [],
+    required this.sentAt,
+    this.syncedAt,
     this.aiIntent,
     this.aiUrgency,
     this.aiScamScore,
@@ -43,205 +43,253 @@ class CreateInboxSendOfferResponseMessage {
     this.automationRunId,
   });
 
+  String? body;
+
   String id;
 
-  String videoUrl;
+  String? videoUrl;
 
-  DateTime syncedAt;
+  String? offerAmount;
 
-  String offerAmount;
-
-  CreateInboxSendOfferResponseMessageOfferStatusEnum offerStatus;
+  CreateInboxSendOfferResponseMessageOfferStatusEnum? offerStatus;
 
   String conversationId;
 
-  String platformMessageId;
+  String? platformMessageId;
 
   String sender;
 
-  String body;
+  String? authorUserId;
 
-  String authorUserId;
-
-  List<String> attachments;
+  List<String>? attachments;
 
   DateTime sentAt;
 
-  String aiIntent;
+  DateTime? syncedAt;
 
-  String aiUrgency;
+  String? aiIntent;
 
-  num aiScamScore;
+  String? aiUrgency;
 
-  String aiSuggestedReply;
+  num? aiScamScore;
 
-  DateTime aiTriagedAt;
+  String? aiSuggestedReply;
 
-  String stickerId;
+  DateTime? aiTriagedAt;
 
-  String gifUrl;
+  String? stickerId;
 
-  String videoThumbUrl;
+  String? gifUrl;
 
-  String voiceUrl;
+  String? videoThumbUrl;
 
-  num voiceDurationSeconds;
+  String? voiceUrl;
 
-  DateTime readAt;
+  num? voiceDurationSeconds;
 
-  CreateInboxSendOfferResponseMessageDeliveryStatusEnum deliveryStatus;
+  DateTime? readAt;
 
-  String deliveryError;
+  CreateInboxSendOfferResponseMessageDeliveryStatusEnum? deliveryStatus;
 
-  CreateInboxSendOfferResponseMessageAutomationEnum automation;
+  String? deliveryError;
 
-  String automationWorkflowId;
+  CreateInboxSendOfferResponseMessageAutomationEnum? automation;
 
-  String automationRunId;
+  String? automationWorkflowId;
+
+  String? automationRunId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateInboxSendOfferResponseMessage &&
-     other.id == id &&
-     other.videoUrl == videoUrl &&
-     other.syncedAt == syncedAt &&
-     other.offerAmount == offerAmount &&
-     other.offerStatus == offerStatus &&
-     other.conversationId == conversationId &&
-     other.platformMessageId == platformMessageId &&
-     other.sender == sender &&
-     other.body == body &&
-     other.authorUserId == authorUserId &&
-     other.attachments == attachments &&
-     other.sentAt == sentAt &&
-     other.aiIntent == aiIntent &&
-     other.aiUrgency == aiUrgency &&
-     other.aiScamScore == aiScamScore &&
-     other.aiSuggestedReply == aiSuggestedReply &&
-     other.aiTriagedAt == aiTriagedAt &&
-     other.stickerId == stickerId &&
-     other.gifUrl == gifUrl &&
-     other.videoThumbUrl == videoThumbUrl &&
-     other.voiceUrl == voiceUrl &&
-     other.voiceDurationSeconds == voiceDurationSeconds &&
-     other.readAt == readAt &&
-     other.deliveryStatus == deliveryStatus &&
-     other.deliveryError == deliveryError &&
-     other.automation == automation &&
-     other.automationWorkflowId == automationWorkflowId &&
-     other.automationRunId == automationRunId;
+    other.body == body &&
+    other.id == id &&
+    other.videoUrl == videoUrl &&
+    other.offerAmount == offerAmount &&
+    other.offerStatus == offerStatus &&
+    other.conversationId == conversationId &&
+    other.platformMessageId == platformMessageId &&
+    other.sender == sender &&
+    other.authorUserId == authorUserId &&
+    _deepEquality.equals(other.attachments, attachments) &&
+    other.sentAt == sentAt &&
+    other.syncedAt == syncedAt &&
+    other.aiIntent == aiIntent &&
+    other.aiUrgency == aiUrgency &&
+    other.aiScamScore == aiScamScore &&
+    other.aiSuggestedReply == aiSuggestedReply &&
+    other.aiTriagedAt == aiTriagedAt &&
+    other.stickerId == stickerId &&
+    other.gifUrl == gifUrl &&
+    other.videoThumbUrl == videoThumbUrl &&
+    other.voiceUrl == voiceUrl &&
+    other.voiceDurationSeconds == voiceDurationSeconds &&
+    other.readAt == readAt &&
+    other.deliveryStatus == deliveryStatus &&
+    other.deliveryError == deliveryError &&
+    other.automation == automation &&
+    other.automationWorkflowId == automationWorkflowId &&
+    other.automationRunId == automationRunId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (videoUrl == null ? 0 : videoUrl.hashCode) +
-    (syncedAt == null ? 0 : syncedAt.hashCode) +
-    (offerAmount == null ? 0 : offerAmount.hashCode) +
-    (offerStatus == null ? 0 : offerStatus.hashCode) +
-    (conversationId == null ? 0 : conversationId.hashCode) +
-    (platformMessageId == null ? 0 : platformMessageId.hashCode) +
-    (sender == null ? 0 : sender.hashCode) +
-    (body == null ? 0 : body.hashCode) +
-    (authorUserId == null ? 0 : authorUserId.hashCode) +
-    (attachments == null ? 0 : attachments.hashCode) +
-    (sentAt == null ? 0 : sentAt.hashCode) +
-    (aiIntent == null ? 0 : aiIntent.hashCode) +
-    (aiUrgency == null ? 0 : aiUrgency.hashCode) +
-    (aiScamScore == null ? 0 : aiScamScore.hashCode) +
-    (aiSuggestedReply == null ? 0 : aiSuggestedReply.hashCode) +
-    (aiTriagedAt == null ? 0 : aiTriagedAt.hashCode) +
-    (stickerId == null ? 0 : stickerId.hashCode) +
-    (gifUrl == null ? 0 : gifUrl.hashCode) +
-    (videoThumbUrl == null ? 0 : videoThumbUrl.hashCode) +
-    (voiceUrl == null ? 0 : voiceUrl.hashCode) +
-    (voiceDurationSeconds == null ? 0 : voiceDurationSeconds.hashCode) +
-    (readAt == null ? 0 : readAt.hashCode) +
-    (deliveryStatus == null ? 0 : deliveryStatus.hashCode) +
-    (deliveryError == null ? 0 : deliveryError.hashCode) +
-    (automation == null ? 0 : automation.hashCode) +
-    (automationWorkflowId == null ? 0 : automationWorkflowId.hashCode) +
-    (automationRunId == null ? 0 : automationRunId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (body == null ? 0 : body!.hashCode) +
+    (id.hashCode) +
+    (videoUrl == null ? 0 : videoUrl!.hashCode) +
+    (offerAmount == null ? 0 : offerAmount!.hashCode) +
+    (offerStatus == null ? 0 : offerStatus!.hashCode) +
+    (conversationId.hashCode) +
+    (platformMessageId == null ? 0 : platformMessageId!.hashCode) +
+    (sender.hashCode) +
+    (authorUserId == null ? 0 : authorUserId!.hashCode) +
+    (attachments == null ? 0 : attachments!.hashCode) +
+    (sentAt.hashCode) +
+    (syncedAt == null ? 0 : syncedAt!.hashCode) +
+    (aiIntent == null ? 0 : aiIntent!.hashCode) +
+    (aiUrgency == null ? 0 : aiUrgency!.hashCode) +
+    (aiScamScore == null ? 0 : aiScamScore!.hashCode) +
+    (aiSuggestedReply == null ? 0 : aiSuggestedReply!.hashCode) +
+    (aiTriagedAt == null ? 0 : aiTriagedAt!.hashCode) +
+    (stickerId == null ? 0 : stickerId!.hashCode) +
+    (gifUrl == null ? 0 : gifUrl!.hashCode) +
+    (videoThumbUrl == null ? 0 : videoThumbUrl!.hashCode) +
+    (voiceUrl == null ? 0 : voiceUrl!.hashCode) +
+    (voiceDurationSeconds == null ? 0 : voiceDurationSeconds!.hashCode) +
+    (readAt == null ? 0 : readAt!.hashCode) +
+    (deliveryStatus == null ? 0 : deliveryStatus!.hashCode) +
+    (deliveryError == null ? 0 : deliveryError!.hashCode) +
+    (automation == null ? 0 : automation!.hashCode) +
+    (automationWorkflowId == null ? 0 : automationWorkflowId!.hashCode) +
+    (automationRunId == null ? 0 : automationRunId!.hashCode);
 
   @override
-  String toString() => 'CreateInboxSendOfferResponseMessage[id=$id, videoUrl=$videoUrl, syncedAt=$syncedAt, offerAmount=$offerAmount, offerStatus=$offerStatus, conversationId=$conversationId, platformMessageId=$platformMessageId, sender=$sender, body=$body, authorUserId=$authorUserId, attachments=$attachments, sentAt=$sentAt, aiIntent=$aiIntent, aiUrgency=$aiUrgency, aiScamScore=$aiScamScore, aiSuggestedReply=$aiSuggestedReply, aiTriagedAt=$aiTriagedAt, stickerId=$stickerId, gifUrl=$gifUrl, videoThumbUrl=$videoThumbUrl, voiceUrl=$voiceUrl, voiceDurationSeconds=$voiceDurationSeconds, readAt=$readAt, deliveryStatus=$deliveryStatus, deliveryError=$deliveryError, automation=$automation, automationWorkflowId=$automationWorkflowId, automationRunId=$automationRunId]';
+  String toString() => 'CreateInboxSendOfferResponseMessage[body=$body, id=$id, videoUrl=$videoUrl, offerAmount=$offerAmount, offerStatus=$offerStatus, conversationId=$conversationId, platformMessageId=$platformMessageId, sender=$sender, authorUserId=$authorUserId, attachments=$attachments, sentAt=$sentAt, syncedAt=$syncedAt, aiIntent=$aiIntent, aiUrgency=$aiUrgency, aiScamScore=$aiScamScore, aiSuggestedReply=$aiSuggestedReply, aiTriagedAt=$aiTriagedAt, stickerId=$stickerId, gifUrl=$gifUrl, videoThumbUrl=$videoThumbUrl, voiceUrl=$voiceUrl, voiceDurationSeconds=$voiceDurationSeconds, readAt=$readAt, deliveryStatus=$deliveryStatus, deliveryError=$deliveryError, automation=$automation, automationWorkflowId=$automationWorkflowId, automationRunId=$automationRunId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-    if (videoUrl != null) {
-      json[r'videoUrl'] = videoUrl;
+    if (this.body != null) {
+      json[r'body'] = this.body;
+    } else {
+      json[r'body'] = null;
     }
-    if (syncedAt != null) {
-      json[r'syncedAt'] = syncedAt.toUtc().toIso8601String();
+      json[r'id'] = this.id;
+    if (this.videoUrl != null) {
+      json[r'videoUrl'] = this.videoUrl;
+    } else {
+      json[r'videoUrl'] = null;
     }
-    if (offerAmount != null) {
-      json[r'offerAmount'] = offerAmount;
+    if (this.offerAmount != null) {
+      json[r'offerAmount'] = this.offerAmount;
+    } else {
+      json[r'offerAmount'] = null;
     }
-    if (offerStatus != null) {
-      json[r'offerStatus'] = offerStatus;
+    if (this.offerStatus != null) {
+      json[r'offerStatus'] = this.offerStatus;
+    } else {
+      json[r'offerStatus'] = null;
     }
-      json[r'conversationId'] = conversationId;
-    if (platformMessageId != null) {
-      json[r'platformMessageId'] = platformMessageId;
+      json[r'conversationId'] = this.conversationId;
+    if (this.platformMessageId != null) {
+      json[r'platformMessageId'] = this.platformMessageId;
+    } else {
+      json[r'platformMessageId'] = null;
     }
-      json[r'sender'] = sender;
-    if (body != null) {
-      json[r'body'] = body;
+      json[r'sender'] = this.sender;
+    if (this.authorUserId != null) {
+      json[r'authorUserId'] = this.authorUserId;
+    } else {
+      json[r'authorUserId'] = null;
     }
-    if (authorUserId != null) {
-      json[r'authorUserId'] = authorUserId;
+    if (this.attachments != null) {
+      json[r'attachments'] = this.attachments;
+    } else {
+      json[r'attachments'] = null;
     }
-    if (attachments != null) {
-      json[r'attachments'] = attachments;
+      json[r'sentAt'] = this.sentAt.toUtc().toIso8601String();
+    if (this.syncedAt != null) {
+      json[r'syncedAt'] = this.syncedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'syncedAt'] = null;
     }
-      json[r'sentAt'] = sentAt.toUtc().toIso8601String();
-    if (aiIntent != null) {
-      json[r'aiIntent'] = aiIntent;
+    if (this.aiIntent != null) {
+      json[r'aiIntent'] = this.aiIntent;
+    } else {
+      json[r'aiIntent'] = null;
     }
-    if (aiUrgency != null) {
-      json[r'aiUrgency'] = aiUrgency;
+    if (this.aiUrgency != null) {
+      json[r'aiUrgency'] = this.aiUrgency;
+    } else {
+      json[r'aiUrgency'] = null;
     }
-    if (aiScamScore != null) {
-      json[r'aiScamScore'] = aiScamScore;
+    if (this.aiScamScore != null) {
+      json[r'aiScamScore'] = this.aiScamScore;
+    } else {
+      json[r'aiScamScore'] = null;
     }
-    if (aiSuggestedReply != null) {
-      json[r'aiSuggestedReply'] = aiSuggestedReply;
+    if (this.aiSuggestedReply != null) {
+      json[r'aiSuggestedReply'] = this.aiSuggestedReply;
+    } else {
+      json[r'aiSuggestedReply'] = null;
     }
-    if (aiTriagedAt != null) {
-      json[r'aiTriagedAt'] = aiTriagedAt.toUtc().toIso8601String();
+    if (this.aiTriagedAt != null) {
+      json[r'aiTriagedAt'] = this.aiTriagedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'aiTriagedAt'] = null;
     }
-    if (stickerId != null) {
-      json[r'stickerId'] = stickerId;
+    if (this.stickerId != null) {
+      json[r'stickerId'] = this.stickerId;
+    } else {
+      json[r'stickerId'] = null;
     }
-    if (gifUrl != null) {
-      json[r'gifUrl'] = gifUrl;
+    if (this.gifUrl != null) {
+      json[r'gifUrl'] = this.gifUrl;
+    } else {
+      json[r'gifUrl'] = null;
     }
-    if (videoThumbUrl != null) {
-      json[r'videoThumbUrl'] = videoThumbUrl;
+    if (this.videoThumbUrl != null) {
+      json[r'videoThumbUrl'] = this.videoThumbUrl;
+    } else {
+      json[r'videoThumbUrl'] = null;
     }
-    if (voiceUrl != null) {
-      json[r'voiceUrl'] = voiceUrl;
+    if (this.voiceUrl != null) {
+      json[r'voiceUrl'] = this.voiceUrl;
+    } else {
+      json[r'voiceUrl'] = null;
     }
-    if (voiceDurationSeconds != null) {
-      json[r'voiceDurationSeconds'] = voiceDurationSeconds;
+    if (this.voiceDurationSeconds != null) {
+      json[r'voiceDurationSeconds'] = this.voiceDurationSeconds;
+    } else {
+      json[r'voiceDurationSeconds'] = null;
     }
-    if (readAt != null) {
-      json[r'readAt'] = readAt.toUtc().toIso8601String();
+    if (this.readAt != null) {
+      json[r'readAt'] = this.readAt!.toUtc().toIso8601String();
+    } else {
+      json[r'readAt'] = null;
     }
-    if (deliveryStatus != null) {
-      json[r'deliveryStatus'] = deliveryStatus;
+    if (this.deliveryStatus != null) {
+      json[r'deliveryStatus'] = this.deliveryStatus;
+    } else {
+      json[r'deliveryStatus'] = null;
     }
-    if (deliveryError != null) {
-      json[r'deliveryError'] = deliveryError;
+    if (this.deliveryError != null) {
+      json[r'deliveryError'] = this.deliveryError;
+    } else {
+      json[r'deliveryError'] = null;
     }
-    if (automation != null) {
-      json[r'automation'] = automation;
+    if (this.automation != null) {
+      json[r'automation'] = this.automation;
+    } else {
+      json[r'automation'] = null;
     }
-    if (automationWorkflowId != null) {
-      json[r'automationWorkflowId'] = automationWorkflowId;
+    if (this.automationWorkflowId != null) {
+      json[r'automationWorkflowId'] = this.automationWorkflowId;
+    } else {
+      json[r'automationWorkflowId'] = null;
     }
-    if (automationRunId != null) {
-      json[r'automationRunId'] = automationRunId;
+    if (this.automationRunId != null) {
+      json[r'automationRunId'] = this.automationRunId;
+    } else {
+      json[r'automationRunId'] = null;
     }
     return json;
   }
@@ -249,39 +297,55 @@ class CreateInboxSendOfferResponseMessage {
   /// Returns a new [CreateInboxSendOfferResponseMessage] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateInboxSendOfferResponseMessage fromJson(dynamic value) {
+  static CreateInboxSendOfferResponseMessage? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "CreateInboxSendOfferResponseMessage[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateInboxSendOfferResponseMessage[id]" has a null value in JSON.');
+        assert(json.containsKey(r'conversationId'), 'Required key "CreateInboxSendOfferResponseMessage[conversationId]" is missing from JSON.');
+        assert(json[r'conversationId'] != null, 'Required key "CreateInboxSendOfferResponseMessage[conversationId]" has a null value in JSON.');
+        assert(json.containsKey(r'sender'), 'Required key "CreateInboxSendOfferResponseMessage[sender]" is missing from JSON.');
+        assert(json[r'sender'] != null, 'Required key "CreateInboxSendOfferResponseMessage[sender]" has a null value in JSON.');
+        assert(json.containsKey(r'sentAt'), 'Required key "CreateInboxSendOfferResponseMessage[sentAt]" is missing from JSON.');
+        assert(json[r'sentAt'] != null, 'Required key "CreateInboxSendOfferResponseMessage[sentAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateInboxSendOfferResponseMessage(
-        id: mapValueOfType<String>(json, r'id'),
+        body: mapValueOfType<String>(json, r'body'),
+        id: mapValueOfType<String>(json, r'id')!,
         videoUrl: mapValueOfType<String>(json, r'videoUrl'),
-        syncedAt: mapDateTime(json, r'syncedAt', ''),
         offerAmount: mapValueOfType<String>(json, r'offerAmount'),
         offerStatus: CreateInboxSendOfferResponseMessageOfferStatusEnum.fromJson(json[r'offerStatus']),
-        conversationId: mapValueOfType<String>(json, r'conversationId'),
+        conversationId: mapValueOfType<String>(json, r'conversationId')!,
         platformMessageId: mapValueOfType<String>(json, r'platformMessageId'),
-        sender: mapValueOfType<String>(json, r'sender'),
-        body: mapValueOfType<String>(json, r'body'),
+        sender: mapValueOfType<String>(json, r'sender')!,
         authorUserId: mapValueOfType<String>(json, r'authorUserId'),
-        attachments: json[r'attachments'] is List
-          ? (json[r'attachments'] as List).cast<String>()
-          : null,
-        sentAt: mapDateTime(json, r'sentAt', ''),
+        attachments: json[r'attachments'] is Iterable
+            ? (json[r'attachments'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        sentAt: mapDateTime(json, r'sentAt', r'')!,
+        syncedAt: mapDateTime(json, r'syncedAt', r''),
         aiIntent: mapValueOfType<String>(json, r'aiIntent'),
         aiUrgency: mapValueOfType<String>(json, r'aiUrgency'),
         aiScamScore: json[r'aiScamScore'] == null
-          ? null
-          : num.parse(json[r'aiScamScore'].toString()),
+            ? null
+            : num.parse('${json[r'aiScamScore']}'),
         aiSuggestedReply: mapValueOfType<String>(json, r'aiSuggestedReply'),
-        aiTriagedAt: mapDateTime(json, r'aiTriagedAt', ''),
+        aiTriagedAt: mapDateTime(json, r'aiTriagedAt', r''),
         stickerId: mapValueOfType<String>(json, r'stickerId'),
         gifUrl: mapValueOfType<String>(json, r'gifUrl'),
         videoThumbUrl: mapValueOfType<String>(json, r'videoThumbUrl'),
         voiceUrl: mapValueOfType<String>(json, r'voiceUrl'),
         voiceDurationSeconds: json[r'voiceDurationSeconds'] == null
-          ? null
-          : num.parse(json[r'voiceDurationSeconds'].toString()),
-        readAt: mapDateTime(json, r'readAt', ''),
+            ? null
+            : num.parse('${json[r'voiceDurationSeconds']}'),
+        readAt: mapDateTime(json, r'readAt', r''),
         deliveryStatus: CreateInboxSendOfferResponseMessageDeliveryStatusEnum.fromJson(json[r'deliveryStatus']),
         deliveryError: mapValueOfType<String>(json, r'deliveryError'),
         automation: CreateInboxSendOfferResponseMessageAutomationEnum.fromJson(json[r'automation']),
@@ -292,74 +356,94 @@ class CreateInboxSendOfferResponseMessage {
     return null;
   }
 
-  static List<CreateInboxSendOfferResponseMessage> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateInboxSendOfferResponseMessage.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateInboxSendOfferResponseMessage>[];
+  static List<CreateInboxSendOfferResponseMessage> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateInboxSendOfferResponseMessage>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateInboxSendOfferResponseMessage.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateInboxSendOfferResponseMessage> mapFromJson(dynamic json) {
     final map = <String, CreateInboxSendOfferResponseMessage>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateInboxSendOfferResponseMessage.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateInboxSendOfferResponseMessage.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateInboxSendOfferResponseMessage-objects as value to a dart map
-  static Map<String, List<CreateInboxSendOfferResponseMessage>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateInboxSendOfferResponseMessage>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateInboxSendOfferResponseMessage>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateInboxSendOfferResponseMessage.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateInboxSendOfferResponseMessage.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'conversationId',
+    'sender',
+    'sentAt',
+  };
 }
 
 
-class CreateInboxSendOfferResponseMessageOfferStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateInboxSendOfferResponseMessageOfferStatusEnum._(this.value);
+enum CreateInboxSendOfferResponseMessageOfferStatusEnum {
+  expired._(r'expired'),
+  pending._(r'pending'),
+  accepted._(r'accepted'),
+  declined._(r'declined'),
+  voided._(r'voided'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateInboxSendOfferResponseMessageOfferStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const expired = CreateInboxSendOfferResponseMessageOfferStatusEnum._(r'expired');
-  static const pending = CreateInboxSendOfferResponseMessageOfferStatusEnum._(r'pending');
-  static const accepted = CreateInboxSendOfferResponseMessageOfferStatusEnum._(r'accepted');
-  static const declined = CreateInboxSendOfferResponseMessageOfferStatusEnum._(r'declined');
-  static const voided = CreateInboxSendOfferResponseMessageOfferStatusEnum._(r'voided');
+  /// Returns the instance of [CreateInboxSendOfferResponseMessageOfferStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateInboxSendOfferResponseMessageOfferStatusEnum? fromJson(dynamic value) => CreateInboxSendOfferResponseMessageOfferStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateInboxSendOfferResponseMessageOfferStatusEnum].
-  static const values = <CreateInboxSendOfferResponseMessageOfferStatusEnum>[
-    expired,
-    pending,
-    accepted,
-    declined,
-    voided,
-  ];
-
-  static CreateInboxSendOfferResponseMessageOfferStatusEnum fromJson(dynamic value) =>
-    CreateInboxSendOfferResponseMessageOfferStatusEnumTypeTransformer().decode(value);
-
-  static List<CreateInboxSendOfferResponseMessageOfferStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateInboxSendOfferResponseMessageOfferStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateInboxSendOfferResponseMessageOfferStatusEnum>[];
+  /// Returns a [List] containing instances of [CreateInboxSendOfferResponseMessageOfferStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateInboxSendOfferResponseMessageOfferStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateInboxSendOfferResponseMessageOfferStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateInboxSendOfferResponseMessageOfferStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateInboxSendOfferResponseMessageOfferStatusEnum] to String,
@@ -369,9 +453,10 @@ class CreateInboxSendOfferResponseMessageOfferStatusEnumTypeTransformer {
 
   const CreateInboxSendOfferResponseMessageOfferStatusEnumTypeTransformer._();
 
-  String encode(CreateInboxSendOfferResponseMessageOfferStatusEnum data) => data.value;
+  String encode(CreateInboxSendOfferResponseMessageOfferStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateInboxSendOfferResponseMessageOfferStatusEnum.
+  /// Returns the instance of [CreateInboxSendOfferResponseMessageOfferStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -379,16 +464,19 @@ class CreateInboxSendOfferResponseMessageOfferStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateInboxSendOfferResponseMessageOfferStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreateInboxSendOfferResponseMessageOfferStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateInboxSendOfferResponseMessageOfferStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'expired': return CreateInboxSendOfferResponseMessageOfferStatusEnum.expired;
         case r'pending': return CreateInboxSendOfferResponseMessageOfferStatusEnum.pending;
         case r'accepted': return CreateInboxSendOfferResponseMessageOfferStatusEnum.accepted;
         case r'declined': return CreateInboxSendOfferResponseMessageOfferStatusEnum.declined;
         case r'voided': return CreateInboxSendOfferResponseMessageOfferStatusEnum.voided;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -396,42 +484,48 @@ class CreateInboxSendOfferResponseMessageOfferStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateInboxSendOfferResponseMessageOfferStatusEnumTypeTransformer] instance.
-  static CreateInboxSendOfferResponseMessageOfferStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateInboxSendOfferResponseMessageOfferStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateInboxSendOfferResponseMessageDeliveryStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateInboxSendOfferResponseMessageDeliveryStatusEnum._(this.value);
+enum CreateInboxSendOfferResponseMessageDeliveryStatusEnum {
+  sending._(r'sending'),
+  sent._(r'sent'),
+  failed._(r'failed'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateInboxSendOfferResponseMessageDeliveryStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sending = CreateInboxSendOfferResponseMessageDeliveryStatusEnum._(r'sending');
-  static const sent = CreateInboxSendOfferResponseMessageDeliveryStatusEnum._(r'sent');
-  static const failed = CreateInboxSendOfferResponseMessageDeliveryStatusEnum._(r'failed');
+  /// Returns the instance of [CreateInboxSendOfferResponseMessageDeliveryStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateInboxSendOfferResponseMessageDeliveryStatusEnum? fromJson(dynamic value) => CreateInboxSendOfferResponseMessageDeliveryStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateInboxSendOfferResponseMessageDeliveryStatusEnum].
-  static const values = <CreateInboxSendOfferResponseMessageDeliveryStatusEnum>[
-    sending,
-    sent,
-    failed,
-  ];
-
-  static CreateInboxSendOfferResponseMessageDeliveryStatusEnum fromJson(dynamic value) =>
-    CreateInboxSendOfferResponseMessageDeliveryStatusEnumTypeTransformer().decode(value);
-
-  static List<CreateInboxSendOfferResponseMessageDeliveryStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateInboxSendOfferResponseMessageDeliveryStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateInboxSendOfferResponseMessageDeliveryStatusEnum>[];
+  /// Returns a [List] containing instances of [CreateInboxSendOfferResponseMessageDeliveryStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateInboxSendOfferResponseMessageDeliveryStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateInboxSendOfferResponseMessageDeliveryStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateInboxSendOfferResponseMessageDeliveryStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateInboxSendOfferResponseMessageDeliveryStatusEnum] to String,
@@ -441,9 +535,10 @@ class CreateInboxSendOfferResponseMessageDeliveryStatusEnumTypeTransformer {
 
   const CreateInboxSendOfferResponseMessageDeliveryStatusEnumTypeTransformer._();
 
-  String encode(CreateInboxSendOfferResponseMessageDeliveryStatusEnum data) => data.value;
+  String encode(CreateInboxSendOfferResponseMessageDeliveryStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateInboxSendOfferResponseMessageDeliveryStatusEnum.
+  /// Returns the instance of [CreateInboxSendOfferResponseMessageDeliveryStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -451,14 +546,17 @@ class CreateInboxSendOfferResponseMessageDeliveryStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateInboxSendOfferResponseMessageDeliveryStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreateInboxSendOfferResponseMessageDeliveryStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateInboxSendOfferResponseMessageDeliveryStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'sending': return CreateInboxSendOfferResponseMessageDeliveryStatusEnum.sending;
         case r'sent': return CreateInboxSendOfferResponseMessageDeliveryStatusEnum.sent;
         case r'failed': return CreateInboxSendOfferResponseMessageDeliveryStatusEnum.failed;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -466,38 +564,46 @@ class CreateInboxSendOfferResponseMessageDeliveryStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateInboxSendOfferResponseMessageDeliveryStatusEnumTypeTransformer] instance.
-  static CreateInboxSendOfferResponseMessageDeliveryStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateInboxSendOfferResponseMessageDeliveryStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateInboxSendOfferResponseMessageAutomationEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateInboxSendOfferResponseMessageAutomationEnum._(this.value);
+enum CreateInboxSendOfferResponseMessageAutomationEnum {
+  hashHarvest._(r'hash_harvest'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateInboxSendOfferResponseMessageAutomationEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const hashHarvest = CreateInboxSendOfferResponseMessageAutomationEnum._(r'hash_harvest');
+  /// Returns the instance of [CreateInboxSendOfferResponseMessageAutomationEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateInboxSendOfferResponseMessageAutomationEnum? fromJson(dynamic value) => CreateInboxSendOfferResponseMessageAutomationEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateInboxSendOfferResponseMessageAutomationEnum].
-  static const values = <CreateInboxSendOfferResponseMessageAutomationEnum>[
-    hashHarvest,
-  ];
-
-  static CreateInboxSendOfferResponseMessageAutomationEnum fromJson(dynamic value) =>
-    CreateInboxSendOfferResponseMessageAutomationEnumTypeTransformer().decode(value);
-
-  static List<CreateInboxSendOfferResponseMessageAutomationEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateInboxSendOfferResponseMessageAutomationEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateInboxSendOfferResponseMessageAutomationEnum>[];
+  /// Returns a [List] containing instances of [CreateInboxSendOfferResponseMessageAutomationEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateInboxSendOfferResponseMessageAutomationEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateInboxSendOfferResponseMessageAutomationEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateInboxSendOfferResponseMessageAutomationEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateInboxSendOfferResponseMessageAutomationEnum] to String,
@@ -507,9 +613,10 @@ class CreateInboxSendOfferResponseMessageAutomationEnumTypeTransformer {
 
   const CreateInboxSendOfferResponseMessageAutomationEnumTypeTransformer._();
 
-  String encode(CreateInboxSendOfferResponseMessageAutomationEnum data) => data.value;
+  String encode(CreateInboxSendOfferResponseMessageAutomationEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateInboxSendOfferResponseMessageAutomationEnum.
+  /// Returns the instance of [CreateInboxSendOfferResponseMessageAutomationEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -517,12 +624,15 @@ class CreateInboxSendOfferResponseMessageAutomationEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateInboxSendOfferResponseMessageAutomationEnum decode(dynamic data, {bool allowNull}) {
+  CreateInboxSendOfferResponseMessageAutomationEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateInboxSendOfferResponseMessageAutomationEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'hash_harvest': return CreateInboxSendOfferResponseMessageAutomationEnum.hashHarvest;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -530,8 +640,8 @@ class CreateInboxSendOfferResponseMessageAutomationEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateInboxSendOfferResponseMessageAutomationEnumTypeTransformer] instance.
-  static CreateInboxSendOfferResponseMessageAutomationEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateInboxSendOfferResponseMessageAutomationEnumTypeTransformer? _instance;
 }
 
 

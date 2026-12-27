@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetBuyerListingFitResponseDataComparisonsResult {
   /// Returns a new [GetBuyerListingFitResponseDataComparisonsResult] instance.
   GetBuyerListingFitResponseDataComparisonsResult({
-    @required this.verdict,
-    @required this.summary,
+    required this.verdict,
+    required this.summary,
   });
 
   String verdict;
@@ -23,69 +23,95 @@ class GetBuyerListingFitResponseDataComparisonsResult {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerListingFitResponseDataComparisonsResult &&
-     other.verdict == verdict &&
-     other.summary == summary;
+    other.verdict == verdict &&
+    other.summary == summary;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (verdict == null ? 0 : verdict.hashCode) +
-    (summary == null ? 0 : summary.hashCode);
+    // ignore: unnecessary_parenthesis
+    (verdict.hashCode) +
+    (summary.hashCode);
 
   @override
   String toString() => 'GetBuyerListingFitResponseDataComparisonsResult[verdict=$verdict, summary=$summary]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'verdict'] = verdict;
-      json[r'summary'] = summary;
+      json[r'verdict'] = this.verdict;
+      json[r'summary'] = this.summary;
     return json;
   }
 
   /// Returns a new [GetBuyerListingFitResponseDataComparisonsResult] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerListingFitResponseDataComparisonsResult fromJson(dynamic value) {
+  static GetBuyerListingFitResponseDataComparisonsResult? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'verdict'), 'Required key "GetBuyerListingFitResponseDataComparisonsResult[verdict]" is missing from JSON.');
+        assert(json[r'verdict'] != null, 'Required key "GetBuyerListingFitResponseDataComparisonsResult[verdict]" has a null value in JSON.');
+        assert(json.containsKey(r'summary'), 'Required key "GetBuyerListingFitResponseDataComparisonsResult[summary]" is missing from JSON.');
+        assert(json[r'summary'] != null, 'Required key "GetBuyerListingFitResponseDataComparisonsResult[summary]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerListingFitResponseDataComparisonsResult(
-        verdict: mapValueOfType<String>(json, r'verdict'),
-        summary: mapValueOfType<String>(json, r'summary'),
+        verdict: mapValueOfType<String>(json, r'verdict')!,
+        summary: mapValueOfType<String>(json, r'summary')!,
       );
     }
     return null;
   }
 
-  static List<GetBuyerListingFitResponseDataComparisonsResult> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerListingFitResponseDataComparisonsResult.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerListingFitResponseDataComparisonsResult>[];
+  static List<GetBuyerListingFitResponseDataComparisonsResult> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerListingFitResponseDataComparisonsResult>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerListingFitResponseDataComparisonsResult.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerListingFitResponseDataComparisonsResult> mapFromJson(dynamic json) {
     final map = <String, GetBuyerListingFitResponseDataComparisonsResult>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerListingFitResponseDataComparisonsResult.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerListingFitResponseDataComparisonsResult.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerListingFitResponseDataComparisonsResult-objects as value to a dart map
-  static Map<String, List<GetBuyerListingFitResponseDataComparisonsResult>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerListingFitResponseDataComparisonsResult>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerListingFitResponseDataComparisonsResult>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerListingFitResponseDataComparisonsResult.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerListingFitResponseDataComparisonsResult.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'verdict',
+    'summary',
+  };
 }
 

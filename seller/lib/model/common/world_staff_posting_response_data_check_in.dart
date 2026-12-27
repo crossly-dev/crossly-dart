@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class WorldStaffPostingResponseDataCheckIn {
   /// Returns a new [WorldStaffPostingResponseDataCheckIn] instance.
   WorldStaffPostingResponseDataCheckIn({
-    @required this.graceMinutes,
-    @required this.presenceRatio,
-    @required this.requireCheckIn,
+    required this.graceMinutes,
+    required this.presenceRatio,
+    required this.requireCheckIn,
   });
 
   num graceMinutes;
@@ -26,77 +26,102 @@ class WorldStaffPostingResponseDataCheckIn {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is WorldStaffPostingResponseDataCheckIn &&
-     other.graceMinutes == graceMinutes &&
-     other.presenceRatio == presenceRatio &&
-     other.requireCheckIn == requireCheckIn;
+    other.graceMinutes == graceMinutes &&
+    other.presenceRatio == presenceRatio &&
+    other.requireCheckIn == requireCheckIn;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (graceMinutes == null ? 0 : graceMinutes.hashCode) +
-    (presenceRatio == null ? 0 : presenceRatio.hashCode) +
-    (requireCheckIn == null ? 0 : requireCheckIn.hashCode);
+    // ignore: unnecessary_parenthesis
+    (graceMinutes.hashCode) +
+    (presenceRatio.hashCode) +
+    (requireCheckIn.hashCode);
 
   @override
   String toString() => 'WorldStaffPostingResponseDataCheckIn[graceMinutes=$graceMinutes, presenceRatio=$presenceRatio, requireCheckIn=$requireCheckIn]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'graceMinutes'] = graceMinutes;
-      json[r'presenceRatio'] = presenceRatio;
-      json[r'requireCheckIn'] = requireCheckIn;
+      json[r'graceMinutes'] = this.graceMinutes;
+      json[r'presenceRatio'] = this.presenceRatio;
+      json[r'requireCheckIn'] = this.requireCheckIn;
     return json;
   }
 
   /// Returns a new [WorldStaffPostingResponseDataCheckIn] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static WorldStaffPostingResponseDataCheckIn fromJson(dynamic value) {
+  static WorldStaffPostingResponseDataCheckIn? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'graceMinutes'), 'Required key "WorldStaffPostingResponseDataCheckIn[graceMinutes]" is missing from JSON.');
+        assert(json[r'graceMinutes'] != null, 'Required key "WorldStaffPostingResponseDataCheckIn[graceMinutes]" has a null value in JSON.');
+        assert(json.containsKey(r'presenceRatio'), 'Required key "WorldStaffPostingResponseDataCheckIn[presenceRatio]" is missing from JSON.');
+        assert(json[r'presenceRatio'] != null, 'Required key "WorldStaffPostingResponseDataCheckIn[presenceRatio]" has a null value in JSON.');
+        assert(json.containsKey(r'requireCheckIn'), 'Required key "WorldStaffPostingResponseDataCheckIn[requireCheckIn]" is missing from JSON.');
+        assert(json[r'requireCheckIn'] != null, 'Required key "WorldStaffPostingResponseDataCheckIn[requireCheckIn]" has a null value in JSON.');
+        return true;
+      }());
+
       return WorldStaffPostingResponseDataCheckIn(
-        graceMinutes: json[r'graceMinutes'] == null
-          ? null
-          : num.parse(json[r'graceMinutes'].toString()),
-        presenceRatio: json[r'presenceRatio'] == null
-          ? null
-          : num.parse(json[r'presenceRatio'].toString()),
-        requireCheckIn: mapValueOfType<bool>(json, r'requireCheckIn'),
+        graceMinutes: num.parse('${json[r'graceMinutes']}'),
+        presenceRatio: num.parse('${json[r'presenceRatio']}'),
+        requireCheckIn: mapValueOfType<bool>(json, r'requireCheckIn')!,
       );
     }
     return null;
   }
 
-  static List<WorldStaffPostingResponseDataCheckIn> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(WorldStaffPostingResponseDataCheckIn.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <WorldStaffPostingResponseDataCheckIn>[];
+  static List<WorldStaffPostingResponseDataCheckIn> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <WorldStaffPostingResponseDataCheckIn>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = WorldStaffPostingResponseDataCheckIn.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, WorldStaffPostingResponseDataCheckIn> mapFromJson(dynamic json) {
     final map = <String, WorldStaffPostingResponseDataCheckIn>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = WorldStaffPostingResponseDataCheckIn.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = WorldStaffPostingResponseDataCheckIn.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of WorldStaffPostingResponseDataCheckIn-objects as value to a dart map
-  static Map<String, List<WorldStaffPostingResponseDataCheckIn>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<WorldStaffPostingResponseDataCheckIn>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<WorldStaffPostingResponseDataCheckIn>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = WorldStaffPostingResponseDataCheckIn.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = WorldStaffPostingResponseDataCheckIn.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'graceMinutes',
+    'presenceRatio',
+    'requireCheckIn',
+  };
 }
 

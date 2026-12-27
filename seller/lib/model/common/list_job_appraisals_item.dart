@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,18 +13,18 @@ part of openapi.api;
 class ListJobAppraisalsItem {
   /// Returns a new [ListJobAppraisalsItem] instance.
   ListJobAppraisalsItem({
-    @required this.id,
-    @required this.category,
-    @required this.title,
+    required this.id,
+    required this.category,
+    required this.title,
     this.skuId,
     this.note,
-    @required this.bountyCents,
-    @required this.rail,
-    @required this.status,
-    @required this.closesAt,
-    @required this.createdAt,
-    @required this.answers,
-    @required this.mine,
+    required this.bountyCents,
+    required this.rail,
+    required this.status,
+    required this.closesAt,
+    required this.createdAt,
+    required this.answers,
+    required this.mine,
     this.answerList = const [],
   });
 
@@ -34,9 +34,9 @@ class ListJobAppraisalsItem {
 
   String title;
 
-  String skuId;
+  String? skuId;
 
-  String note;
+  String? note;
 
   num bountyCents;
 
@@ -57,153 +57,213 @@ class ListJobAppraisalsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListJobAppraisalsItem &&
-     other.id == id &&
-     other.category == category &&
-     other.title == title &&
-     other.skuId == skuId &&
-     other.note == note &&
-     other.bountyCents == bountyCents &&
-     other.rail == rail &&
-     other.status == status &&
-     other.closesAt == closesAt &&
-     other.createdAt == createdAt &&
-     other.answers == answers &&
-     other.mine == mine &&
-     other.answerList == answerList;
+    other.id == id &&
+    other.category == category &&
+    other.title == title &&
+    other.skuId == skuId &&
+    other.note == note &&
+    other.bountyCents == bountyCents &&
+    other.rail == rail &&
+    other.status == status &&
+    other.closesAt == closesAt &&
+    other.createdAt == createdAt &&
+    other.answers == answers &&
+    other.mine == mine &&
+    _deepEquality.equals(other.answerList, answerList);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (category == null ? 0 : category.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (skuId == null ? 0 : skuId.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (bountyCents == null ? 0 : bountyCents.hashCode) +
-    (rail == null ? 0 : rail.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (closesAt == null ? 0 : closesAt.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (answers == null ? 0 : answers.hashCode) +
-    (mine == null ? 0 : mine.hashCode) +
-    (answerList == null ? 0 : answerList.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (category.hashCode) +
+    (title.hashCode) +
+    (skuId == null ? 0 : skuId!.hashCode) +
+    (note == null ? 0 : note!.hashCode) +
+    (bountyCents.hashCode) +
+    (rail.hashCode) +
+    (status.hashCode) +
+    (closesAt.hashCode) +
+    (createdAt.hashCode) +
+    (answers.hashCode) +
+    (mine.hashCode) +
+    (answerList.hashCode);
 
   @override
   String toString() => 'ListJobAppraisalsItem[id=$id, category=$category, title=$title, skuId=$skuId, note=$note, bountyCents=$bountyCents, rail=$rail, status=$status, closesAt=$closesAt, createdAt=$createdAt, answers=$answers, mine=$mine, answerList=$answerList]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'category'] = category;
-      json[r'title'] = title;
-    if (skuId != null) {
-      json[r'skuId'] = skuId;
+      json[r'id'] = this.id;
+      json[r'category'] = this.category;
+      json[r'title'] = this.title;
+    if (this.skuId != null) {
+      json[r'skuId'] = this.skuId;
+    } else {
+      json[r'skuId'] = null;
     }
-    if (note != null) {
-      json[r'note'] = note;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
-      json[r'bountyCents'] = bountyCents;
-      json[r'rail'] = rail;
-      json[r'status'] = status;
-      json[r'closesAt'] = closesAt;
-      json[r'createdAt'] = createdAt;
-      json[r'answers'] = answers;
-      json[r'mine'] = mine;
-      json[r'answerList'] = answerList;
+      json[r'bountyCents'] = this.bountyCents;
+      json[r'rail'] = this.rail;
+      json[r'status'] = this.status;
+      json[r'closesAt'] = this.closesAt;
+      json[r'createdAt'] = this.createdAt;
+      json[r'answers'] = this.answers;
+      json[r'mine'] = this.mine;
+      json[r'answerList'] = this.answerList;
     return json;
   }
 
   /// Returns a new [ListJobAppraisalsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListJobAppraisalsItem fromJson(dynamic value) {
+  static ListJobAppraisalsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListJobAppraisalsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListJobAppraisalsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'category'), 'Required key "ListJobAppraisalsItem[category]" is missing from JSON.');
+        assert(json[r'category'] != null, 'Required key "ListJobAppraisalsItem[category]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "ListJobAppraisalsItem[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "ListJobAppraisalsItem[title]" has a null value in JSON.');
+        assert(json.containsKey(r'bountyCents'), 'Required key "ListJobAppraisalsItem[bountyCents]" is missing from JSON.');
+        assert(json[r'bountyCents'] != null, 'Required key "ListJobAppraisalsItem[bountyCents]" has a null value in JSON.');
+        assert(json.containsKey(r'rail'), 'Required key "ListJobAppraisalsItem[rail]" is missing from JSON.');
+        assert(json[r'rail'] != null, 'Required key "ListJobAppraisalsItem[rail]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListJobAppraisalsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListJobAppraisalsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'closesAt'), 'Required key "ListJobAppraisalsItem[closesAt]" is missing from JSON.');
+        assert(json[r'closesAt'] != null, 'Required key "ListJobAppraisalsItem[closesAt]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListJobAppraisalsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListJobAppraisalsItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'answers'), 'Required key "ListJobAppraisalsItem[answers]" is missing from JSON.');
+        assert(json[r'answers'] != null, 'Required key "ListJobAppraisalsItem[answers]" has a null value in JSON.');
+        assert(json.containsKey(r'mine'), 'Required key "ListJobAppraisalsItem[mine]" is missing from JSON.');
+        assert(json[r'mine'] != null, 'Required key "ListJobAppraisalsItem[mine]" has a null value in JSON.');
+        assert(json.containsKey(r'answerList'), 'Required key "ListJobAppraisalsItem[answerList]" is missing from JSON.');
+        assert(json[r'answerList'] != null, 'Required key "ListJobAppraisalsItem[answerList]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListJobAppraisalsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        category: mapValueOfType<String>(json, r'category'),
-        title: mapValueOfType<String>(json, r'title'),
+        id: mapValueOfType<String>(json, r'id')!,
+        category: mapValueOfType<String>(json, r'category')!,
+        title: mapValueOfType<String>(json, r'title')!,
         skuId: mapValueOfType<String>(json, r'skuId'),
         note: mapValueOfType<String>(json, r'note'),
-        bountyCents: json[r'bountyCents'] == null
-          ? null
-          : num.parse(json[r'bountyCents'].toString()),
-        rail: ListJobAppraisalsItemRailEnum.fromJson(json[r'rail']),
-        status: mapValueOfType<String>(json, r'status'),
-        closesAt: mapValueOfType<String>(json, r'closesAt'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        answers: json[r'answers'] == null
-          ? null
-          : num.parse(json[r'answers'].toString()),
-        mine: mapValueOfType<bool>(json, r'mine'),
+        bountyCents: num.parse('${json[r'bountyCents']}'),
+        rail: ListJobAppraisalsItemRailEnum.fromJson(json[r'rail'])!,
+        status: mapValueOfType<String>(json, r'status')!,
+        closesAt: mapValueOfType<String>(json, r'closesAt')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        answers: num.parse('${json[r'answers']}'),
+        mine: mapValueOfType<bool>(json, r'mine')!,
         answerList: ListJobAppraisalsItemAnswerList.listFromJson(json[r'answerList']),
       );
     }
     return null;
   }
 
-  static List<ListJobAppraisalsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListJobAppraisalsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListJobAppraisalsItem>[];
+  static List<ListJobAppraisalsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListJobAppraisalsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListJobAppraisalsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListJobAppraisalsItem> mapFromJson(dynamic json) {
     final map = <String, ListJobAppraisalsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListJobAppraisalsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListJobAppraisalsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListJobAppraisalsItem-objects as value to a dart map
-  static Map<String, List<ListJobAppraisalsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListJobAppraisalsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListJobAppraisalsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListJobAppraisalsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListJobAppraisalsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'category',
+    'title',
+    'bountyCents',
+    'rail',
+    'status',
+    'closesAt',
+    'createdAt',
+    'answers',
+    'mine',
+    'answerList',
+  };
 }
 
 
-class ListJobAppraisalsItemRailEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListJobAppraisalsItemRailEnum._(this.value);
+enum ListJobAppraisalsItemRailEnum {
+  cbx._(r'cbx'),
+  bucks._(r'bucks'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListJobAppraisalsItemRailEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cbx = ListJobAppraisalsItemRailEnum._(r'cbx');
-  static const bucks = ListJobAppraisalsItemRailEnum._(r'bucks');
+  /// Returns the instance of [ListJobAppraisalsItemRailEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListJobAppraisalsItemRailEnum? fromJson(dynamic value) => ListJobAppraisalsItemRailEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListJobAppraisalsItemRailEnum].
-  static const values = <ListJobAppraisalsItemRailEnum>[
-    cbx,
-    bucks,
-  ];
-
-  static ListJobAppraisalsItemRailEnum fromJson(dynamic value) =>
-    ListJobAppraisalsItemRailEnumTypeTransformer().decode(value);
-
-  static List<ListJobAppraisalsItemRailEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListJobAppraisalsItemRailEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListJobAppraisalsItemRailEnum>[];
+  /// Returns a [List] containing instances of [ListJobAppraisalsItemRailEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListJobAppraisalsItemRailEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListJobAppraisalsItemRailEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListJobAppraisalsItemRailEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListJobAppraisalsItemRailEnum] to String,
@@ -213,9 +273,10 @@ class ListJobAppraisalsItemRailEnumTypeTransformer {
 
   const ListJobAppraisalsItemRailEnumTypeTransformer._();
 
-  String encode(ListJobAppraisalsItemRailEnum data) => data.value;
+  String encode(ListJobAppraisalsItemRailEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListJobAppraisalsItemRailEnum.
+  /// Returns the instance of [ListJobAppraisalsItemRailEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -223,13 +284,16 @@ class ListJobAppraisalsItemRailEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListJobAppraisalsItemRailEnum decode(dynamic data, {bool allowNull}) {
+  ListJobAppraisalsItemRailEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListJobAppraisalsItemRailEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cbx': return ListJobAppraisalsItemRailEnum.cbx;
         case r'bucks': return ListJobAppraisalsItemRailEnum.bucks;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -237,8 +301,8 @@ class ListJobAppraisalsItemRailEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListJobAppraisalsItemRailEnumTypeTransformer] instance.
-  static ListJobAppraisalsItemRailEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListJobAppraisalsItemRailEnumTypeTransformer? _instance;
 }
 
 

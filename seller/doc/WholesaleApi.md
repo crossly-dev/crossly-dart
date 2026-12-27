@@ -932,7 +932,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createWholesaleQuoteDecline**
-> WholesaleQuoteResponse createWholesaleQuoteDecline(id, reasonRequest2)
+> WholesaleQuoteResponse createWholesaleQuoteDecline(id, reasonRequest)
 
 Decline a quote request, with an optional reason the buyer sees.
 
@@ -948,10 +948,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = WholesaleApi();
 final id = id_example; // String | 
-final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
+final reasonRequest = ReasonRequest(); // ReasonRequest | 
 
 try {
-    final result = api_instance.createWholesaleQuoteDecline(id, reasonRequest2);
+    final result = api_instance.createWholesaleQuoteDecline(id, reasonRequest);
     print(result);
 } catch (e) {
     print('Exception when calling WholesaleApi->createWholesaleQuoteDecline: $e\n');
@@ -963,7 +963,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
- **reasonRequest2** | **ReasonRequest2**|  | [optional] 
+ **reasonRequest** | **ReasonRequest**|  | [optional] 
 
 ### Return type
 

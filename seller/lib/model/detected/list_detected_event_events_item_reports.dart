@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class ListDetectedEventEventsItemReports {
   /// Returns a new [ListDetectedEventEventsItemReports] instance.
   ListDetectedEventEventsItemReports({
-    @required this.id,
-    @required this.channel,
-    @required this.receivedAt,
-    @required this.correlation,
+    required this.id,
+    required this.channel,
+    required this.receivedAt,
+    required this.correlation,
     this.score,
-    this.enriched,
-    @required this.contradicts,
+    this.enriched = const [],
+    required this.contradicts,
   });
 
   String id;
@@ -30,151 +30,190 @@ class ListDetectedEventEventsItemReports {
 
   ListDetectedEventEventsItemReportsCorrelationEnum correlation;
 
-  num score;
+  num? score;
 
-  List<String> enriched;
+  List<String>? enriched;
 
   bool contradicts;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListDetectedEventEventsItemReports &&
-     other.id == id &&
-     other.channel == channel &&
-     other.receivedAt == receivedAt &&
-     other.correlation == correlation &&
-     other.score == score &&
-     other.enriched == enriched &&
-     other.contradicts == contradicts;
+    other.id == id &&
+    other.channel == channel &&
+    other.receivedAt == receivedAt &&
+    other.correlation == correlation &&
+    other.score == score &&
+    _deepEquality.equals(other.enriched, enriched) &&
+    other.contradicts == contradicts;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (channel == null ? 0 : channel.hashCode) +
-    (receivedAt == null ? 0 : receivedAt.hashCode) +
-    (correlation == null ? 0 : correlation.hashCode) +
-    (score == null ? 0 : score.hashCode) +
-    (enriched == null ? 0 : enriched.hashCode) +
-    (contradicts == null ? 0 : contradicts.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (channel.hashCode) +
+    (receivedAt.hashCode) +
+    (correlation.hashCode) +
+    (score == null ? 0 : score!.hashCode) +
+    (enriched == null ? 0 : enriched!.hashCode) +
+    (contradicts.hashCode);
 
   @override
   String toString() => 'ListDetectedEventEventsItemReports[id=$id, channel=$channel, receivedAt=$receivedAt, correlation=$correlation, score=$score, enriched=$enriched, contradicts=$contradicts]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'channel'] = channel;
-      json[r'receivedAt'] = receivedAt;
-      json[r'correlation'] = correlation;
-    if (score != null) {
-      json[r'score'] = score;
+      json[r'id'] = this.id;
+      json[r'channel'] = this.channel;
+      json[r'receivedAt'] = this.receivedAt;
+      json[r'correlation'] = this.correlation;
+    if (this.score != null) {
+      json[r'score'] = this.score;
+    } else {
+      json[r'score'] = null;
     }
-    if (enriched != null) {
-      json[r'enriched'] = enriched;
+    if (this.enriched != null) {
+      json[r'enriched'] = this.enriched;
+    } else {
+      json[r'enriched'] = null;
     }
-      json[r'contradicts'] = contradicts;
+      json[r'contradicts'] = this.contradicts;
     return json;
   }
 
   /// Returns a new [ListDetectedEventEventsItemReports] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListDetectedEventEventsItemReports fromJson(dynamic value) {
+  static ListDetectedEventEventsItemReports? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListDetectedEventEventsItemReports[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListDetectedEventEventsItemReports[id]" has a null value in JSON.');
+        assert(json.containsKey(r'channel'), 'Required key "ListDetectedEventEventsItemReports[channel]" is missing from JSON.');
+        assert(json[r'channel'] != null, 'Required key "ListDetectedEventEventsItemReports[channel]" has a null value in JSON.');
+        assert(json.containsKey(r'receivedAt'), 'Required key "ListDetectedEventEventsItemReports[receivedAt]" is missing from JSON.');
+        assert(json[r'receivedAt'] != null, 'Required key "ListDetectedEventEventsItemReports[receivedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'correlation'), 'Required key "ListDetectedEventEventsItemReports[correlation]" is missing from JSON.');
+        assert(json[r'correlation'] != null, 'Required key "ListDetectedEventEventsItemReports[correlation]" has a null value in JSON.');
+        assert(json.containsKey(r'contradicts'), 'Required key "ListDetectedEventEventsItemReports[contradicts]" is missing from JSON.');
+        assert(json[r'contradicts'] != null, 'Required key "ListDetectedEventEventsItemReports[contradicts]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListDetectedEventEventsItemReports(
-        id: mapValueOfType<String>(json, r'id'),
-        channel: ListDetectedEventEventsItemReportsChannelEnum.fromJson(json[r'channel']),
-        receivedAt: mapValueOfType<String>(json, r'receivedAt'),
-        correlation: ListDetectedEventEventsItemReportsCorrelationEnum.fromJson(json[r'correlation']),
+        id: mapValueOfType<String>(json, r'id')!,
+        channel: ListDetectedEventEventsItemReportsChannelEnum.fromJson(json[r'channel'])!,
+        receivedAt: mapValueOfType<String>(json, r'receivedAt')!,
+        correlation: ListDetectedEventEventsItemReportsCorrelationEnum.fromJson(json[r'correlation'])!,
         score: json[r'score'] == null
-          ? null
-          : num.parse(json[r'score'].toString()),
-        enriched: json[r'enriched'] is List
-          ? (json[r'enriched'] as List).cast<String>()
-          : null,
-        contradicts: mapValueOfType<bool>(json, r'contradicts'),
+            ? null
+            : num.parse('${json[r'score']}'),
+        enriched: json[r'enriched'] is Iterable
+            ? (json[r'enriched'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        contradicts: mapValueOfType<bool>(json, r'contradicts')!,
       );
     }
     return null;
   }
 
-  static List<ListDetectedEventEventsItemReports> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDetectedEventEventsItemReports.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDetectedEventEventsItemReports>[];
+  static List<ListDetectedEventEventsItemReports> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDetectedEventEventsItemReports>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDetectedEventEventsItemReports.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListDetectedEventEventsItemReports> mapFromJson(dynamic json) {
     final map = <String, ListDetectedEventEventsItemReports>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListDetectedEventEventsItemReports.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListDetectedEventEventsItemReports.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListDetectedEventEventsItemReports-objects as value to a dart map
-  static Map<String, List<ListDetectedEventEventsItemReports>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListDetectedEventEventsItemReports>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListDetectedEventEventsItemReports>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListDetectedEventEventsItemReports.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListDetectedEventEventsItemReports.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'channel',
+    'receivedAt',
+    'correlation',
+    'contradicts',
+  };
 }
 
 
-class ListDetectedEventEventsItemReportsChannelEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListDetectedEventEventsItemReportsChannelEnum._(this.value);
+enum ListDetectedEventEventsItemReportsChannelEnum {
+  email._(r'email'),
+  manual._(r'manual'),
+  extension_._(r'extension'),
+  platformWebhook._(r'platform_webhook'),
+  platformPoll._(r'platform_poll'),
+  cookiePoll._(r'cookie_poll'),
+  healthProbe._(r'health_probe'),
+  listingDiscovery._(r'listing_discovery'),
+  appPush._(r'app_push'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListDetectedEventEventsItemReportsChannelEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const email = ListDetectedEventEventsItemReportsChannelEnum._(r'email');
-  static const manual = ListDetectedEventEventsItemReportsChannelEnum._(r'manual');
-  static const extension_ = ListDetectedEventEventsItemReportsChannelEnum._(r'extension');
-  static const platformWebhook = ListDetectedEventEventsItemReportsChannelEnum._(r'platform_webhook');
-  static const platformPoll = ListDetectedEventEventsItemReportsChannelEnum._(r'platform_poll');
-  static const cookiePoll = ListDetectedEventEventsItemReportsChannelEnum._(r'cookie_poll');
-  static const healthProbe = ListDetectedEventEventsItemReportsChannelEnum._(r'health_probe');
-  static const listingDiscovery = ListDetectedEventEventsItemReportsChannelEnum._(r'listing_discovery');
-  static const appPush = ListDetectedEventEventsItemReportsChannelEnum._(r'app_push');
+  /// Returns the instance of [ListDetectedEventEventsItemReportsChannelEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListDetectedEventEventsItemReportsChannelEnum? fromJson(dynamic value) => ListDetectedEventEventsItemReportsChannelEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListDetectedEventEventsItemReportsChannelEnum].
-  static const values = <ListDetectedEventEventsItemReportsChannelEnum>[
-    email,
-    manual,
-    extension_,
-    platformWebhook,
-    platformPoll,
-    cookiePoll,
-    healthProbe,
-    listingDiscovery,
-    appPush,
-  ];
-
-  static ListDetectedEventEventsItemReportsChannelEnum fromJson(dynamic value) =>
-    ListDetectedEventEventsItemReportsChannelEnumTypeTransformer().decode(value);
-
-  static List<ListDetectedEventEventsItemReportsChannelEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDetectedEventEventsItemReportsChannelEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDetectedEventEventsItemReportsChannelEnum>[];
+  /// Returns a [List] containing instances of [ListDetectedEventEventsItemReportsChannelEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListDetectedEventEventsItemReportsChannelEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDetectedEventEventsItemReportsChannelEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDetectedEventEventsItemReportsChannelEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListDetectedEventEventsItemReportsChannelEnum] to String,
@@ -184,9 +223,10 @@ class ListDetectedEventEventsItemReportsChannelEnumTypeTransformer {
 
   const ListDetectedEventEventsItemReportsChannelEnumTypeTransformer._();
 
-  String encode(ListDetectedEventEventsItemReportsChannelEnum data) => data.value;
+  String encode(ListDetectedEventEventsItemReportsChannelEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListDetectedEventEventsItemReportsChannelEnum.
+  /// Returns the instance of [ListDetectedEventEventsItemReportsChannelEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -194,9 +234,12 @@ class ListDetectedEventEventsItemReportsChannelEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListDetectedEventEventsItemReportsChannelEnum decode(dynamic data, {bool allowNull}) {
+  ListDetectedEventEventsItemReportsChannelEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListDetectedEventEventsItemReportsChannelEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'email': return ListDetectedEventEventsItemReportsChannelEnum.email;
         case r'manual': return ListDetectedEventEventsItemReportsChannelEnum.manual;
         case r'extension': return ListDetectedEventEventsItemReportsChannelEnum.extension_;
@@ -207,7 +250,7 @@ class ListDetectedEventEventsItemReportsChannelEnumTypeTransformer {
         case r'listing_discovery': return ListDetectedEventEventsItemReportsChannelEnum.listingDiscovery;
         case r'app_push': return ListDetectedEventEventsItemReportsChannelEnum.appPush;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -215,42 +258,48 @@ class ListDetectedEventEventsItemReportsChannelEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListDetectedEventEventsItemReportsChannelEnumTypeTransformer] instance.
-  static ListDetectedEventEventsItemReportsChannelEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListDetectedEventEventsItemReportsChannelEnumTypeTransformer? _instance;
 }
 
 
 
-class ListDetectedEventEventsItemReportsCorrelationEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListDetectedEventEventsItemReportsCorrelationEnum._(this.value);
+enum ListDetectedEventEventsItemReportsCorrelationEnum {
+  exact._(r'exact'),
+  fuzzy._(r'fuzzy'),
+  first._(r'first'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListDetectedEventEventsItemReportsCorrelationEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const exact = ListDetectedEventEventsItemReportsCorrelationEnum._(r'exact');
-  static const fuzzy = ListDetectedEventEventsItemReportsCorrelationEnum._(r'fuzzy');
-  static const first = ListDetectedEventEventsItemReportsCorrelationEnum._(r'first');
+  /// Returns the instance of [ListDetectedEventEventsItemReportsCorrelationEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListDetectedEventEventsItemReportsCorrelationEnum? fromJson(dynamic value) => ListDetectedEventEventsItemReportsCorrelationEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListDetectedEventEventsItemReportsCorrelationEnum].
-  static const values = <ListDetectedEventEventsItemReportsCorrelationEnum>[
-    exact,
-    fuzzy,
-    first,
-  ];
-
-  static ListDetectedEventEventsItemReportsCorrelationEnum fromJson(dynamic value) =>
-    ListDetectedEventEventsItemReportsCorrelationEnumTypeTransformer().decode(value);
-
-  static List<ListDetectedEventEventsItemReportsCorrelationEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDetectedEventEventsItemReportsCorrelationEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDetectedEventEventsItemReportsCorrelationEnum>[];
+  /// Returns a [List] containing instances of [ListDetectedEventEventsItemReportsCorrelationEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListDetectedEventEventsItemReportsCorrelationEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDetectedEventEventsItemReportsCorrelationEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDetectedEventEventsItemReportsCorrelationEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListDetectedEventEventsItemReportsCorrelationEnum] to String,
@@ -260,9 +309,10 @@ class ListDetectedEventEventsItemReportsCorrelationEnumTypeTransformer {
 
   const ListDetectedEventEventsItemReportsCorrelationEnumTypeTransformer._();
 
-  String encode(ListDetectedEventEventsItemReportsCorrelationEnum data) => data.value;
+  String encode(ListDetectedEventEventsItemReportsCorrelationEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListDetectedEventEventsItemReportsCorrelationEnum.
+  /// Returns the instance of [ListDetectedEventEventsItemReportsCorrelationEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -270,14 +320,17 @@ class ListDetectedEventEventsItemReportsCorrelationEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListDetectedEventEventsItemReportsCorrelationEnum decode(dynamic data, {bool allowNull}) {
+  ListDetectedEventEventsItemReportsCorrelationEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListDetectedEventEventsItemReportsCorrelationEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'exact': return ListDetectedEventEventsItemReportsCorrelationEnum.exact;
         case r'fuzzy': return ListDetectedEventEventsItemReportsCorrelationEnum.fuzzy;
         case r'first': return ListDetectedEventEventsItemReportsCorrelationEnum.first;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -285,8 +338,8 @@ class ListDetectedEventEventsItemReportsCorrelationEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListDetectedEventEventsItemReportsCorrelationEnumTypeTransformer] instance.
-  static ListDetectedEventEventsItemReportsCorrelationEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListDetectedEventEventsItemReportsCorrelationEnumTypeTransformer? _instance;
 }
 
 

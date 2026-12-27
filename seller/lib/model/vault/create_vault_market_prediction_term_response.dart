@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateVaultMarketPredictionTermResponse {
   /// Returns a new [CreateVaultMarketPredictionTermResponse] instance.
   CreateVaultMarketPredictionTermResponse({
-    @required this.termsVersion,
-    @required this.venue,
+    required this.termsVersion,
+    required this.venue,
   });
 
   String termsVersion;
@@ -23,101 +23,134 @@ class CreateVaultMarketPredictionTermResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketPredictionTermResponse &&
-     other.termsVersion == termsVersion &&
-     other.venue == venue;
+    other.termsVersion == termsVersion &&
+    other.venue == venue;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (termsVersion == null ? 0 : termsVersion.hashCode) +
-    (venue == null ? 0 : venue.hashCode);
+    // ignore: unnecessary_parenthesis
+    (termsVersion.hashCode) +
+    (venue.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketPredictionTermResponse[termsVersion=$termsVersion, venue=$venue]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'termsVersion'] = termsVersion;
-      json[r'venue'] = venue;
+      json[r'termsVersion'] = this.termsVersion;
+      json[r'venue'] = this.venue;
     return json;
   }
 
   /// Returns a new [CreateVaultMarketPredictionTermResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketPredictionTermResponse fromJson(dynamic value) {
+  static CreateVaultMarketPredictionTermResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'termsVersion'), 'Required key "CreateVaultMarketPredictionTermResponse[termsVersion]" is missing from JSON.');
+        assert(json[r'termsVersion'] != null, 'Required key "CreateVaultMarketPredictionTermResponse[termsVersion]" has a null value in JSON.');
+        assert(json.containsKey(r'venue'), 'Required key "CreateVaultMarketPredictionTermResponse[venue]" is missing from JSON.');
+        assert(json[r'venue'] != null, 'Required key "CreateVaultMarketPredictionTermResponse[venue]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketPredictionTermResponse(
-        termsVersion: mapValueOfType<String>(json, r'termsVersion'),
-        venue: CreateVaultMarketPredictionTermResponseVenueEnum.fromJson(json[r'venue']),
+        termsVersion: mapValueOfType<String>(json, r'termsVersion')!,
+        venue: CreateVaultMarketPredictionTermResponseVenueEnum.fromJson(json[r'venue'])!,
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketPredictionTermResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPredictionTermResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPredictionTermResponse>[];
+  static List<CreateVaultMarketPredictionTermResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPredictionTermResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPredictionTermResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketPredictionTermResponse> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketPredictionTermResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketPredictionTermResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketPredictionTermResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketPredictionTermResponse-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketPredictionTermResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketPredictionTermResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketPredictionTermResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketPredictionTermResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketPredictionTermResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'termsVersion',
+    'venue',
+  };
 }
 
 
-class CreateVaultMarketPredictionTermResponseVenueEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketPredictionTermResponseVenueEnum._(this.value);
+enum CreateVaultMarketPredictionTermResponseVenueEnum {
+  self._(r'self'),
+  partner._(r'partner'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketPredictionTermResponseVenueEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const self = CreateVaultMarketPredictionTermResponseVenueEnum._(r'self');
-  static const partner = CreateVaultMarketPredictionTermResponseVenueEnum._(r'partner');
+  /// Returns the instance of [CreateVaultMarketPredictionTermResponseVenueEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketPredictionTermResponseVenueEnum? fromJson(dynamic value) => CreateVaultMarketPredictionTermResponseVenueEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketPredictionTermResponseVenueEnum].
-  static const values = <CreateVaultMarketPredictionTermResponseVenueEnum>[
-    self,
-    partner,
-  ];
-
-  static CreateVaultMarketPredictionTermResponseVenueEnum fromJson(dynamic value) =>
-    CreateVaultMarketPredictionTermResponseVenueEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketPredictionTermResponseVenueEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPredictionTermResponseVenueEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPredictionTermResponseVenueEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketPredictionTermResponseVenueEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketPredictionTermResponseVenueEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPredictionTermResponseVenueEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPredictionTermResponseVenueEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketPredictionTermResponseVenueEnum] to String,
@@ -127,9 +160,10 @@ class CreateVaultMarketPredictionTermResponseVenueEnumTypeTransformer {
 
   const CreateVaultMarketPredictionTermResponseVenueEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketPredictionTermResponseVenueEnum data) => data.value;
+  String encode(CreateVaultMarketPredictionTermResponseVenueEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketPredictionTermResponseVenueEnum.
+  /// Returns the instance of [CreateVaultMarketPredictionTermResponseVenueEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -137,13 +171,16 @@ class CreateVaultMarketPredictionTermResponseVenueEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketPredictionTermResponseVenueEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketPredictionTermResponseVenueEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketPredictionTermResponseVenueEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'self': return CreateVaultMarketPredictionTermResponseVenueEnum.self;
         case r'partner': return CreateVaultMarketPredictionTermResponseVenueEnum.partner;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -151,8 +188,8 @@ class CreateVaultMarketPredictionTermResponseVenueEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketPredictionTermResponseVenueEnumTypeTransformer] instance.
-  static CreateVaultMarketPredictionTermResponseVenueEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketPredictionTermResponseVenueEnumTypeTransformer? _instance;
 }
 
 

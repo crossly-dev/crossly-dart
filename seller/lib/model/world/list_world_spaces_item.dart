@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class ListWorldSpacesItem {
   /// Returns a new [ListWorldSpacesItem] instance.
   ListWorldSpacesItem({
-    @required this.slug,
-    @required this.name,
-    @required this.venue,
+    required this.slug,
+    required this.name,
+    required this.venue,
     this.about,
-    @required this.members,
-    @required this.here,
+    required this.members,
+    required this.here,
     this.next,
   });
 
@@ -28,50 +28,54 @@ class ListWorldSpacesItem {
 
   ListWorldSpacesItemVenueEnum venue;
 
-  String about;
+  String? about;
 
   num members;
 
   num here;
 
-  ListWorldSpacesItemNext next;
+  ListWorldSpacesItemNext? next;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldSpacesItem &&
-     other.slug == slug &&
-     other.name == name &&
-     other.venue == venue &&
-     other.about == about &&
-     other.members == members &&
-     other.here == here &&
-     other.next == next;
+    other.slug == slug &&
+    other.name == name &&
+    other.venue == venue &&
+    other.about == about &&
+    other.members == members &&
+    other.here == here &&
+    other.next == next;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (slug == null ? 0 : slug.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (venue == null ? 0 : venue.hashCode) +
-    (about == null ? 0 : about.hashCode) +
-    (members == null ? 0 : members.hashCode) +
-    (here == null ? 0 : here.hashCode) +
-    (next == null ? 0 : next.hashCode);
+    // ignore: unnecessary_parenthesis
+    (slug.hashCode) +
+    (name.hashCode) +
+    (venue.hashCode) +
+    (about == null ? 0 : about!.hashCode) +
+    (members.hashCode) +
+    (here.hashCode) +
+    (next == null ? 0 : next!.hashCode);
 
   @override
   String toString() => 'ListWorldSpacesItem[slug=$slug, name=$name, venue=$venue, about=$about, members=$members, here=$here, next=$next]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'slug'] = slug;
-      json[r'name'] = name;
-      json[r'venue'] = venue;
-    if (about != null) {
-      json[r'about'] = about;
+      json[r'slug'] = this.slug;
+      json[r'name'] = this.name;
+      json[r'venue'] = this.venue;
+    if (this.about != null) {
+      json[r'about'] = this.about;
+    } else {
+      json[r'about'] = null;
     }
-      json[r'members'] = members;
-      json[r'here'] = here;
-    if (next != null) {
-      json[r'next'] = next;
+      json[r'members'] = this.members;
+      json[r'here'] = this.here;
+    if (this.next != null) {
+      json[r'next'] = this.next;
+    } else {
+      json[r'next'] = null;
     }
     return json;
   }
@@ -79,96 +83,130 @@ class ListWorldSpacesItem {
   /// Returns a new [ListWorldSpacesItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldSpacesItem fromJson(dynamic value) {
+  static ListWorldSpacesItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'slug'), 'Required key "ListWorldSpacesItem[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "ListWorldSpacesItem[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListWorldSpacesItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListWorldSpacesItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'venue'), 'Required key "ListWorldSpacesItem[venue]" is missing from JSON.');
+        assert(json[r'venue'] != null, 'Required key "ListWorldSpacesItem[venue]" has a null value in JSON.');
+        assert(json.containsKey(r'members'), 'Required key "ListWorldSpacesItem[members]" is missing from JSON.');
+        assert(json[r'members'] != null, 'Required key "ListWorldSpacesItem[members]" has a null value in JSON.');
+        assert(json.containsKey(r'here'), 'Required key "ListWorldSpacesItem[here]" is missing from JSON.');
+        assert(json[r'here'] != null, 'Required key "ListWorldSpacesItem[here]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorldSpacesItem(
-        slug: mapValueOfType<String>(json, r'slug'),
-        name: mapValueOfType<String>(json, r'name'),
-        venue: ListWorldSpacesItemVenueEnum.fromJson(json[r'venue']),
+        slug: mapValueOfType<String>(json, r'slug')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        venue: ListWorldSpacesItemVenueEnum.fromJson(json[r'venue'])!,
         about: mapValueOfType<String>(json, r'about'),
-        members: json[r'members'] == null
-          ? null
-          : num.parse(json[r'members'].toString()),
-        here: json[r'here'] == null
-          ? null
-          : num.parse(json[r'here'].toString()),
+        members: num.parse('${json[r'members']}'),
+        here: num.parse('${json[r'here']}'),
         next: ListWorldSpacesItemNext.fromJson(json[r'next']),
       );
     }
     return null;
   }
 
-  static List<ListWorldSpacesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldSpacesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldSpacesItem>[];
+  static List<ListWorldSpacesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldSpacesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldSpacesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldSpacesItem> mapFromJson(dynamic json) {
     final map = <String, ListWorldSpacesItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldSpacesItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldSpacesItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldSpacesItem-objects as value to a dart map
-  static Map<String, List<ListWorldSpacesItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldSpacesItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldSpacesItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldSpacesItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldSpacesItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'slug',
+    'name',
+    'venue',
+    'members',
+    'here',
+  };
 }
 
 
-class ListWorldSpacesItemVenueEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWorldSpacesItemVenueEnum._(this.value);
+enum ListWorldSpacesItemVenueEnum {
+  stage._(r'stage'),
+  gallery._(r'gallery'),
+  cardClub._(r'card_club'),
+  sneakerMeet._(r'sneaker_meet'),
+  vintageMarket._(r'vintage_market'),
+  clubhouse._(r'clubhouse'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWorldSpacesItemVenueEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const stage = ListWorldSpacesItemVenueEnum._(r'stage');
-  static const gallery = ListWorldSpacesItemVenueEnum._(r'gallery');
-  static const cardClub = ListWorldSpacesItemVenueEnum._(r'card_club');
-  static const sneakerMeet = ListWorldSpacesItemVenueEnum._(r'sneaker_meet');
-  static const vintageMarket = ListWorldSpacesItemVenueEnum._(r'vintage_market');
-  static const clubhouse = ListWorldSpacesItemVenueEnum._(r'clubhouse');
+  /// Returns the instance of [ListWorldSpacesItemVenueEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWorldSpacesItemVenueEnum? fromJson(dynamic value) => ListWorldSpacesItemVenueEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWorldSpacesItemVenueEnum].
-  static const values = <ListWorldSpacesItemVenueEnum>[
-    stage,
-    gallery,
-    cardClub,
-    sneakerMeet,
-    vintageMarket,
-    clubhouse,
-  ];
-
-  static ListWorldSpacesItemVenueEnum fromJson(dynamic value) =>
-    ListWorldSpacesItemVenueEnumTypeTransformer().decode(value);
-
-  static List<ListWorldSpacesItemVenueEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldSpacesItemVenueEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldSpacesItemVenueEnum>[];
+  /// Returns a [List] containing instances of [ListWorldSpacesItemVenueEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWorldSpacesItemVenueEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldSpacesItemVenueEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldSpacesItemVenueEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWorldSpacesItemVenueEnum] to String,
@@ -178,9 +216,10 @@ class ListWorldSpacesItemVenueEnumTypeTransformer {
 
   const ListWorldSpacesItemVenueEnumTypeTransformer._();
 
-  String encode(ListWorldSpacesItemVenueEnum data) => data.value;
+  String encode(ListWorldSpacesItemVenueEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWorldSpacesItemVenueEnum.
+  /// Returns the instance of [ListWorldSpacesItemVenueEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -188,9 +227,12 @@ class ListWorldSpacesItemVenueEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWorldSpacesItemVenueEnum decode(dynamic data, {bool allowNull}) {
+  ListWorldSpacesItemVenueEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWorldSpacesItemVenueEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'stage': return ListWorldSpacesItemVenueEnum.stage;
         case r'gallery': return ListWorldSpacesItemVenueEnum.gallery;
         case r'card_club': return ListWorldSpacesItemVenueEnum.cardClub;
@@ -198,7 +240,7 @@ class ListWorldSpacesItemVenueEnumTypeTransformer {
         case r'vintage_market': return ListWorldSpacesItemVenueEnum.vintageMarket;
         case r'clubhouse': return ListWorldSpacesItemVenueEnum.clubhouse;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -206,8 +248,8 @@ class ListWorldSpacesItemVenueEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWorldSpacesItemVenueEnumTypeTransformer] instance.
-  static ListWorldSpacesItemVenueEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWorldSpacesItemVenueEnumTypeTransformer? _instance;
 }
 
 

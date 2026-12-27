@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class SellerProfilesApi {
-  SellerProfilesApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  SellerProfilesApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,24 +25,18 @@ class SellerProfilesApi {
   /// Parameters:
   ///
   /// * [String] timeframe (required):
-  Future<Response> getProfileInsightWithHttpInfo(String timeframe,) async {
-    // Verify required params are set.
-    if (timeframe == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: timeframe');
-    }
-
+  Future<Response> getProfileInsightWithHttpInfo(String timeframe, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/profile/insights/{timeframe}'
       .replaceAll('{timeframe}', timeframe);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -53,8 +47,8 @@ class SellerProfilesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -65,19 +59,19 @@ class SellerProfilesApi {
   /// Parameters:
   ///
   /// * [String] timeframe (required):
-  Future<GetProfileInsightResponse> getProfileInsight(String timeframe,) async {
-    final response = await getProfileInsightWithHttpInfo(timeframe,);
+  Future<GetProfileInsightResponse?> getProfileInsight(String timeframe, { Future<void>? abortTrigger, }) async {
+    final response = await getProfileInsightWithHttpInfo(timeframe, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProfileInsightResponse',) as GetProfileInsightResponse;
     
     }
-    return Future<GetProfileInsightResponse>.value();
+    return null;
   }
 
   /// What a public seller profile can be shared as: its shown stats and earned milestones, each with its share page and card image.
@@ -89,24 +83,18 @@ class SellerProfilesApi {
   /// Parameters:
   ///
   /// * [String] handle (required):
-  Future<Response> getSellerShareTargetWithHttpInfo(String handle,) async {
-    // Verify required params are set.
-    if (handle == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: handle');
-    }
-
+  Future<Response> getSellerShareTargetWithHttpInfo(String handle, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sellers/{handle}/share-targets'
       .replaceAll('{handle}', handle);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -117,8 +105,8 @@ class SellerProfilesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -129,18 +117,18 @@ class SellerProfilesApi {
   /// Parameters:
   ///
   /// * [String] handle (required):
-  Future<GetSellerShareTargetResponse> getSellerShareTarget(String handle,) async {
-    final response = await getSellerShareTargetWithHttpInfo(handle,);
+  Future<GetSellerShareTargetResponse?> getSellerShareTarget(String handle, { Future<void>? abortTrigger, }) async {
+    final response = await getSellerShareTargetWithHttpInfo(handle, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSellerShareTargetResponse',) as GetSellerShareTargetResponse;
     
     }
-    return Future<GetSellerShareTargetResponse>.value();
+    return null;
   }
 }

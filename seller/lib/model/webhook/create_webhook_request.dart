@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -25,89 +25,143 @@ class CreateWebhookRequest {
     this.eventDelivery,
   });
 
-  CreateWebhookRequestKindEnum kind;
+  CreateWebhookRequestKindEnum? kind;
 
-  String url;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? url;
 
-  String botToken;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? botToken;
 
-  String chatId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? chatId;
 
-  String channel;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? channel;
 
   /// json only: extra request headers (e.g. Authorization) sent with notify.* calls and http.request credentials.
   Map<String, Object> headers;
 
   List<String> events;
 
-  String description;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? description;
 
-  String name;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? name;
 
   /// false = automation only (selectable by notify.* steps, hears no events).
-  bool eventDelivery;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? eventDelivery;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWebhookRequest &&
-     other.kind == kind &&
-     other.url == url &&
-     other.botToken == botToken &&
-     other.chatId == chatId &&
-     other.channel == channel &&
-     other.headers == headers &&
-     other.events == events &&
-     other.description == description &&
-     other.name == name &&
-     other.eventDelivery == eventDelivery;
+    other.kind == kind &&
+    other.url == url &&
+    other.botToken == botToken &&
+    other.chatId == chatId &&
+    other.channel == channel &&
+    _deepEquality.equals(other.headers, headers) &&
+    _deepEquality.equals(other.events, events) &&
+    other.description == description &&
+    other.name == name &&
+    other.eventDelivery == eventDelivery;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (url == null ? 0 : url.hashCode) +
-    (botToken == null ? 0 : botToken.hashCode) +
-    (chatId == null ? 0 : chatId.hashCode) +
-    (channel == null ? 0 : channel.hashCode) +
-    (headers == null ? 0 : headers.hashCode) +
-    (events == null ? 0 : events.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (eventDelivery == null ? 0 : eventDelivery.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind == null ? 0 : kind!.hashCode) +
+    (url == null ? 0 : url!.hashCode) +
+    (botToken == null ? 0 : botToken!.hashCode) +
+    (chatId == null ? 0 : chatId!.hashCode) +
+    (channel == null ? 0 : channel!.hashCode) +
+    (headers.hashCode) +
+    (events.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (eventDelivery == null ? 0 : eventDelivery!.hashCode);
 
   @override
   String toString() => 'CreateWebhookRequest[kind=$kind, url=$url, botToken=$botToken, chatId=$chatId, channel=$channel, headers=$headers, events=$events, description=$description, name=$name, eventDelivery=$eventDelivery]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (kind != null) {
-      json[r'kind'] = kind;
+    if (this.kind != null) {
+      json[r'kind'] = this.kind;
+    } else {
+      json[r'kind'] = null;
     }
-    if (url != null) {
-      json[r'url'] = url;
+    if (this.url != null) {
+      json[r'url'] = this.url;
+    } else {
+      json[r'url'] = null;
     }
-    if (botToken != null) {
-      json[r'botToken'] = botToken;
+    if (this.botToken != null) {
+      json[r'botToken'] = this.botToken;
+    } else {
+      json[r'botToken'] = null;
     }
-    if (chatId != null) {
-      json[r'chatId'] = chatId;
+    if (this.chatId != null) {
+      json[r'chatId'] = this.chatId;
+    } else {
+      json[r'chatId'] = null;
     }
-    if (channel != null) {
-      json[r'channel'] = channel;
+    if (this.channel != null) {
+      json[r'channel'] = this.channel;
+    } else {
+      json[r'channel'] = null;
     }
-    if (headers != null) {
-      json[r'headers'] = headers;
+      json[r'headers'] = this.headers;
+      json[r'events'] = this.events;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (events != null) {
-      json[r'events'] = events;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (description != null) {
-      json[r'description'] = description;
-    }
-    if (name != null) {
-      json[r'name'] = name;
-    }
-    if (eventDelivery != null) {
-      json[r'eventDelivery'] = eventDelivery;
+    if (this.eventDelivery != null) {
+      json[r'eventDelivery'] = this.eventDelivery;
+    } else {
+      json[r'eventDelivery'] = null;
     }
     return json;
   }
@@ -115,19 +169,27 @@ class CreateWebhookRequest {
   /// Returns a new [CreateWebhookRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWebhookRequest fromJson(dynamic value) {
+  static CreateWebhookRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateWebhookRequest(
         kind: CreateWebhookRequestKindEnum.fromJson(json[r'kind']),
         url: mapValueOfType<String>(json, r'url'),
         botToken: mapValueOfType<String>(json, r'botToken'),
         chatId: mapValueOfType<String>(json, r'chatId'),
         channel: mapValueOfType<String>(json, r'channel'),
-        headers: mapValueOfType<Map<String, Object>>(json, r'headers'),
-        events: json[r'events'] is List
-          ? (json[r'events'] as List).cast<String>()
-          : null,
+        headers: mapCastOfType<String, Object>(json, r'headers') ?? const {},
+        events: json[r'events'] is Iterable
+            ? (json[r'events'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         description: mapValueOfType<String>(json, r'description'),
         name: mapValueOfType<String>(json, r'name'),
         eventDelivery: mapValueOfType<bool>(json, r'eventDelivery'),
@@ -136,82 +198,94 @@ class CreateWebhookRequest {
     return null;
   }
 
-  static List<CreateWebhookRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWebhookRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWebhookRequest>[];
+  static List<CreateWebhookRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWebhookRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWebhookRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWebhookRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWebhookRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWebhookRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWebhookRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWebhookRequest-objects as value to a dart map
-  static Map<String, List<CreateWebhookRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWebhookRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWebhookRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWebhookRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWebhookRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class CreateWebhookRequestKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWebhookRequestKindEnum._(this.value);
+enum CreateWebhookRequestKindEnum {
+  json._(r'json'),
+  teams._(r'teams'),
+  telegram._(r'telegram'),
+  discord._(r'discord'),
+  slack._(r'slack'),
+  googleChat._(r'google_chat'),
+  mattermost._(r'mattermost'),
+  basecamp._(r'basecamp'),
+  zapier._(r'zapier'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWebhookRequestKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const json = CreateWebhookRequestKindEnum._(r'json');
-  static const teams = CreateWebhookRequestKindEnum._(r'teams');
-  static const discord = CreateWebhookRequestKindEnum._(r'discord');
-  static const slack = CreateWebhookRequestKindEnum._(r'slack');
-  static const telegram = CreateWebhookRequestKindEnum._(r'telegram');
-  static const googleChat = CreateWebhookRequestKindEnum._(r'google_chat');
-  static const mattermost = CreateWebhookRequestKindEnum._(r'mattermost');
-  static const basecamp = CreateWebhookRequestKindEnum._(r'basecamp');
-  static const zapier = CreateWebhookRequestKindEnum._(r'zapier');
+  /// Returns the instance of [CreateWebhookRequestKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWebhookRequestKindEnum? fromJson(dynamic value) => CreateWebhookRequestKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWebhookRequestKindEnum].
-  static const values = <CreateWebhookRequestKindEnum>[
-    json,
-    teams,
-    discord,
-    slack,
-    telegram,
-    googleChat,
-    mattermost,
-    basecamp,
-    zapier,
-  ];
-
-  static CreateWebhookRequestKindEnum fromJson(dynamic value) =>
-    CreateWebhookRequestKindEnumTypeTransformer().decode(value);
-
-  static List<CreateWebhookRequestKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWebhookRequestKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWebhookRequestKindEnum>[];
+  /// Returns a [List] containing instances of [CreateWebhookRequestKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWebhookRequestKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWebhookRequestKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWebhookRequestKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWebhookRequestKindEnum] to String,
@@ -221,9 +295,10 @@ class CreateWebhookRequestKindEnumTypeTransformer {
 
   const CreateWebhookRequestKindEnumTypeTransformer._();
 
-  String encode(CreateWebhookRequestKindEnum data) => data.value;
+  String encode(CreateWebhookRequestKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWebhookRequestKindEnum.
+  /// Returns the instance of [CreateWebhookRequestKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -231,20 +306,23 @@ class CreateWebhookRequestKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWebhookRequestKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateWebhookRequestKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWebhookRequestKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'json': return CreateWebhookRequestKindEnum.json;
         case r'teams': return CreateWebhookRequestKindEnum.teams;
+        case r'telegram': return CreateWebhookRequestKindEnum.telegram;
         case r'discord': return CreateWebhookRequestKindEnum.discord;
         case r'slack': return CreateWebhookRequestKindEnum.slack;
-        case r'telegram': return CreateWebhookRequestKindEnum.telegram;
         case r'google_chat': return CreateWebhookRequestKindEnum.googleChat;
         case r'mattermost': return CreateWebhookRequestKindEnum.mattermost;
         case r'basecamp': return CreateWebhookRequestKindEnum.basecamp;
         case r'zapier': return CreateWebhookRequestKindEnum.zapier;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -252,8 +330,8 @@ class CreateWebhookRequestKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWebhookRequestKindEnumTypeTransformer] instance.
-  static CreateWebhookRequestKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWebhookRequestKindEnumTypeTransformer? _instance;
 }
 
 

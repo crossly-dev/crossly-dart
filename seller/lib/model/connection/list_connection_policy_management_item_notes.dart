@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class ListConnectionPolicyManagementItemNotes {
   /// Returns a new [ListConnectionPolicyManagementItemNotes] instance.
   ListConnectionPolicyManagementItemNotes({
-    @required this.message,
+    required this.message,
     this.presetId,
     this.state,
     this.platformPolicyId,
@@ -22,50 +22,58 @@ class ListConnectionPolicyManagementItemNotes {
 
   String message;
 
-  String presetId;
+  String? presetId;
 
   /// e.g. 'adopted' | 'diverged' | 'synced' | 'error'.
-  String state;
+  String? state;
 
   /// The marketplace's id of the policy/profile the note is about.
-  String platformPolicyId;
+  String? platformPolicyId;
 
-  String at;
+  String? at;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListConnectionPolicyManagementItemNotes &&
-     other.message == message &&
-     other.presetId == presetId &&
-     other.state == state &&
-     other.platformPolicyId == platformPolicyId &&
-     other.at == at;
+    other.message == message &&
+    other.presetId == presetId &&
+    other.state == state &&
+    other.platformPolicyId == platformPolicyId &&
+    other.at == at;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (message == null ? 0 : message.hashCode) +
-    (presetId == null ? 0 : presetId.hashCode) +
-    (state == null ? 0 : state.hashCode) +
-    (platformPolicyId == null ? 0 : platformPolicyId.hashCode) +
-    (at == null ? 0 : at.hashCode);
+    // ignore: unnecessary_parenthesis
+    (message.hashCode) +
+    (presetId == null ? 0 : presetId!.hashCode) +
+    (state == null ? 0 : state!.hashCode) +
+    (platformPolicyId == null ? 0 : platformPolicyId!.hashCode) +
+    (at == null ? 0 : at!.hashCode);
 
   @override
   String toString() => 'ListConnectionPolicyManagementItemNotes[message=$message, presetId=$presetId, state=$state, platformPolicyId=$platformPolicyId, at=$at]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'message'] = message;
-    if (presetId != null) {
-      json[r'presetId'] = presetId;
+      json[r'message'] = this.message;
+    if (this.presetId != null) {
+      json[r'presetId'] = this.presetId;
+    } else {
+      json[r'presetId'] = null;
     }
-    if (state != null) {
-      json[r'state'] = state;
+    if (this.state != null) {
+      json[r'state'] = this.state;
+    } else {
+      json[r'state'] = null;
     }
-    if (platformPolicyId != null) {
-      json[r'platformPolicyId'] = platformPolicyId;
+    if (this.platformPolicyId != null) {
+      json[r'platformPolicyId'] = this.platformPolicyId;
+    } else {
+      json[r'platformPolicyId'] = null;
     }
-    if (at != null) {
-      json[r'at'] = at;
+    if (this.at != null) {
+      json[r'at'] = this.at;
+    } else {
+      json[r'at'] = null;
     }
     return json;
   }
@@ -73,11 +81,21 @@ class ListConnectionPolicyManagementItemNotes {
   /// Returns a new [ListConnectionPolicyManagementItemNotes] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListConnectionPolicyManagementItemNotes fromJson(dynamic value) {
+  static ListConnectionPolicyManagementItemNotes? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'message'), 'Required key "ListConnectionPolicyManagementItemNotes[message]" is missing from JSON.');
+        assert(json[r'message'] != null, 'Required key "ListConnectionPolicyManagementItemNotes[message]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListConnectionPolicyManagementItemNotes(
-        message: mapValueOfType<String>(json, r'message'),
+        message: mapValueOfType<String>(json, r'message')!,
         presetId: mapValueOfType<String>(json, r'presetId'),
         state: mapValueOfType<String>(json, r'state'),
         platformPolicyId: mapValueOfType<String>(json, r'platformPolicyId'),
@@ -87,36 +105,49 @@ class ListConnectionPolicyManagementItemNotes {
     return null;
   }
 
-  static List<ListConnectionPolicyManagementItemNotes> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListConnectionPolicyManagementItemNotes.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListConnectionPolicyManagementItemNotes>[];
+  static List<ListConnectionPolicyManagementItemNotes> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListConnectionPolicyManagementItemNotes>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListConnectionPolicyManagementItemNotes.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListConnectionPolicyManagementItemNotes> mapFromJson(dynamic json) {
     final map = <String, ListConnectionPolicyManagementItemNotes>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListConnectionPolicyManagementItemNotes.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListConnectionPolicyManagementItemNotes.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListConnectionPolicyManagementItemNotes-objects as value to a dart map
-  static Map<String, List<ListConnectionPolicyManagementItemNotes>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListConnectionPolicyManagementItemNotes>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListConnectionPolicyManagementItemNotes>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListConnectionPolicyManagementItemNotes.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListConnectionPolicyManagementItemNotes.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'message',
+  };
 }
 

@@ -175,7 +175,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxAccrualReverse**
-> CreateCbxSpendReverseResponse createCbxAccrualReverse(accrualId, reasonRequest)
+> CreateCbxSpendReverseResponse createCbxAccrualReverse(accrualId, reasonRequest2)
 
 Claw back a pending accrual — a refund, a cancellation, fraud.
 
@@ -193,10 +193,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CBXApi();
 final accrualId = accrualId_example; // String | 
-final reasonRequest = ReasonRequest(); // ReasonRequest | 
+final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
 
 try {
-    final result = api_instance.createCbxAccrualReverse(accrualId, reasonRequest);
+    final result = api_instance.createCbxAccrualReverse(accrualId, reasonRequest2);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxAccrualReverse: $e\n');
@@ -208,7 +208,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **accrualId** | **String**|  | 
- **reasonRequest** | **ReasonRequest**|  | 
+ **reasonRequest2** | **ReasonRequest2**|  | 
 
 ### Return type
 
@@ -1492,7 +1492,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCbxSpendReverse**
-> CreateCbxSpendReverseResponse createCbxSpendReverse(externalId, reasonRequest)
+> CreateCbxSpendReverseResponse createCbxSpendReverse(externalId, reasonRequest2)
 
 Refund a spend — give the tokens back and claw the skim back.
 
@@ -1510,10 +1510,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CBXApi();
 final externalId = externalId_example; // String | 
-final reasonRequest = ReasonRequest(); // ReasonRequest | 
+final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
 
 try {
-    final result = api_instance.createCbxSpendReverse(externalId, reasonRequest);
+    final result = api_instance.createCbxSpendReverse(externalId, reasonRequest2);
     print(result);
 } catch (e) {
     print('Exception when calling CBXApi->createCbxSpendReverse: $e\n');
@@ -1525,7 +1525,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **externalId** | **String**|  | 
- **reasonRequest** | **ReasonRequest**|  | 
+ **reasonRequest2** | **ReasonRequest2**|  | 
 
 ### Return type
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class CreateWorldExperienceAssetMeshCheckResponseData {
   /// Returns a new [CreateWorldExperienceAssetMeshCheckResponseData] instance.
   CreateWorldExperienceAssetMeshCheckResponseData({
-    @required this.report,
-    @required this.ok,
+    required this.report,
+    required this.ok,
     this.errors = const [],
     this.fixes = const [],
-    @required this.makesLod,
-    this.meshSize,
-    @required this.hullPoints,
+    required this.makesLod,
+    this.meshSize = const [],
+    required this.hullPoints,
   });
 
   ListCreatorItemModelsItemReport report;
@@ -32,105 +32,143 @@ class CreateWorldExperienceAssetMeshCheckResponseData {
 
   bool makesLod;
 
-  List<num> meshSize;
+  List<num>? meshSize;
 
   num hullPoints;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldExperienceAssetMeshCheckResponseData &&
-     other.report == report &&
-     other.ok == ok &&
-     other.errors == errors &&
-     other.fixes == fixes &&
-     other.makesLod == makesLod &&
-     other.meshSize == meshSize &&
-     other.hullPoints == hullPoints;
+    other.report == report &&
+    other.ok == ok &&
+    _deepEquality.equals(other.errors, errors) &&
+    _deepEquality.equals(other.fixes, fixes) &&
+    other.makesLod == makesLod &&
+    _deepEquality.equals(other.meshSize, meshSize) &&
+    other.hullPoints == hullPoints;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (report == null ? 0 : report.hashCode) +
-    (ok == null ? 0 : ok.hashCode) +
-    (errors == null ? 0 : errors.hashCode) +
-    (fixes == null ? 0 : fixes.hashCode) +
-    (makesLod == null ? 0 : makesLod.hashCode) +
-    (meshSize == null ? 0 : meshSize.hashCode) +
-    (hullPoints == null ? 0 : hullPoints.hashCode);
+    // ignore: unnecessary_parenthesis
+    (report.hashCode) +
+    (ok.hashCode) +
+    (errors.hashCode) +
+    (fixes.hashCode) +
+    (makesLod.hashCode) +
+    (meshSize == null ? 0 : meshSize!.hashCode) +
+    (hullPoints.hashCode);
 
   @override
   String toString() => 'CreateWorldExperienceAssetMeshCheckResponseData[report=$report, ok=$ok, errors=$errors, fixes=$fixes, makesLod=$makesLod, meshSize=$meshSize, hullPoints=$hullPoints]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'report'] = report;
-      json[r'ok'] = ok;
-      json[r'errors'] = errors;
-      json[r'fixes'] = fixes;
-      json[r'makesLod'] = makesLod;
-    if (meshSize != null) {
-      json[r'meshSize'] = meshSize;
+      json[r'report'] = this.report;
+      json[r'ok'] = this.ok;
+      json[r'errors'] = this.errors;
+      json[r'fixes'] = this.fixes;
+      json[r'makesLod'] = this.makesLod;
+    if (this.meshSize != null) {
+      json[r'meshSize'] = this.meshSize;
+    } else {
+      json[r'meshSize'] = null;
     }
-      json[r'hullPoints'] = hullPoints;
+      json[r'hullPoints'] = this.hullPoints;
     return json;
   }
 
   /// Returns a new [CreateWorldExperienceAssetMeshCheckResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldExperienceAssetMeshCheckResponseData fromJson(dynamic value) {
+  static CreateWorldExperienceAssetMeshCheckResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'report'), 'Required key "CreateWorldExperienceAssetMeshCheckResponseData[report]" is missing from JSON.');
+        assert(json[r'report'] != null, 'Required key "CreateWorldExperienceAssetMeshCheckResponseData[report]" has a null value in JSON.');
+        assert(json.containsKey(r'ok'), 'Required key "CreateWorldExperienceAssetMeshCheckResponseData[ok]" is missing from JSON.');
+        assert(json[r'ok'] != null, 'Required key "CreateWorldExperienceAssetMeshCheckResponseData[ok]" has a null value in JSON.');
+        assert(json.containsKey(r'errors'), 'Required key "CreateWorldExperienceAssetMeshCheckResponseData[errors]" is missing from JSON.');
+        assert(json[r'errors'] != null, 'Required key "CreateWorldExperienceAssetMeshCheckResponseData[errors]" has a null value in JSON.');
+        assert(json.containsKey(r'fixes'), 'Required key "CreateWorldExperienceAssetMeshCheckResponseData[fixes]" is missing from JSON.');
+        assert(json[r'fixes'] != null, 'Required key "CreateWorldExperienceAssetMeshCheckResponseData[fixes]" has a null value in JSON.');
+        assert(json.containsKey(r'makesLod'), 'Required key "CreateWorldExperienceAssetMeshCheckResponseData[makesLod]" is missing from JSON.');
+        assert(json[r'makesLod'] != null, 'Required key "CreateWorldExperienceAssetMeshCheckResponseData[makesLod]" has a null value in JSON.');
+        assert(json.containsKey(r'hullPoints'), 'Required key "CreateWorldExperienceAssetMeshCheckResponseData[hullPoints]" is missing from JSON.');
+        assert(json[r'hullPoints'] != null, 'Required key "CreateWorldExperienceAssetMeshCheckResponseData[hullPoints]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldExperienceAssetMeshCheckResponseData(
-        report: ListCreatorItemModelsItemReport.fromJson(json[r'report']),
-        ok: mapValueOfType<bool>(json, r'ok'),
-        errors: json[r'errors'] is List
-          ? (json[r'errors'] as List).cast<String>()
-          : null,
-        fixes: json[r'fixes'] is List
-          ? (json[r'fixes'] as List).cast<String>()
-          : null,
-        makesLod: mapValueOfType<bool>(json, r'makesLod'),
-        meshSize: json[r'meshSize'] is List
-          ? (json[r'meshSize'] as List).cast<num>()
-          : null,
-        hullPoints: json[r'hullPoints'] == null
-          ? null
-          : num.parse(json[r'hullPoints'].toString()),
+        report: ListCreatorItemModelsItemReport.fromJson(json[r'report'])!,
+        ok: mapValueOfType<bool>(json, r'ok')!,
+        errors: json[r'errors'] is Iterable
+            ? (json[r'errors'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        fixes: json[r'fixes'] is Iterable
+            ? (json[r'fixes'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        makesLod: mapValueOfType<bool>(json, r'makesLod')!,
+        meshSize: json[r'meshSize'] is Iterable
+            ? (json[r'meshSize'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
+        hullPoints: num.parse('${json[r'hullPoints']}'),
       );
     }
     return null;
   }
 
-  static List<CreateWorldExperienceAssetMeshCheckResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperienceAssetMeshCheckResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperienceAssetMeshCheckResponseData>[];
+  static List<CreateWorldExperienceAssetMeshCheckResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperienceAssetMeshCheckResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperienceAssetMeshCheckResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldExperienceAssetMeshCheckResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateWorldExperienceAssetMeshCheckResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldExperienceAssetMeshCheckResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldExperienceAssetMeshCheckResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldExperienceAssetMeshCheckResponseData-objects as value to a dart map
-  static Map<String, List<CreateWorldExperienceAssetMeshCheckResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldExperienceAssetMeshCheckResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldExperienceAssetMeshCheckResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldExperienceAssetMeshCheckResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldExperienceAssetMeshCheckResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'report',
+    'ok',
+    'errors',
+    'fixes',
+    'makesLod',
+    'hullPoints',
+  };
 }
 

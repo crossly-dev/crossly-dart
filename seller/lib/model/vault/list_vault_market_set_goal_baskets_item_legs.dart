@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,14 +13,14 @@ part of openapi.api;
 class ListVaultMarketSetGoalBasketsItemLegs {
   /// Returns a new [ListVaultMarketSetGoalBasketsItemLegs] instance.
   ListVaultMarketSetGoalBasketsItemLegs({
-    @required this.id,
-    @required this.skuId,
-    @required this.title,
-    @required this.bookKey,
+    required this.id,
+    required this.skuId,
+    required this.title,
+    required this.bookKey,
     this.markCents,
-    @required this.limitCents,
+    required this.limitCents,
     this.orderId,
-    @required this.status,
+    required this.status,
     this.error,
     this.filledCents,
   });
@@ -33,67 +33,75 @@ class ListVaultMarketSetGoalBasketsItemLegs {
 
   String bookKey;
 
-  num markCents;
+  num? markCents;
 
   num limitCents;
 
-  String orderId;
+  String? orderId;
 
   ListVaultMarketSetGoalBasketsItemLegsStatusEnum status;
 
-  String error;
+  String? error;
 
-  num filledCents;
+  num? filledCents;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketSetGoalBasketsItemLegs &&
-     other.id == id &&
-     other.skuId == skuId &&
-     other.title == title &&
-     other.bookKey == bookKey &&
-     other.markCents == markCents &&
-     other.limitCents == limitCents &&
-     other.orderId == orderId &&
-     other.status == status &&
-     other.error == error &&
-     other.filledCents == filledCents;
+    other.id == id &&
+    other.skuId == skuId &&
+    other.title == title &&
+    other.bookKey == bookKey &&
+    other.markCents == markCents &&
+    other.limitCents == limitCents &&
+    other.orderId == orderId &&
+    other.status == status &&
+    other.error == error &&
+    other.filledCents == filledCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (skuId == null ? 0 : skuId.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (markCents == null ? 0 : markCents.hashCode) +
-    (limitCents == null ? 0 : limitCents.hashCode) +
-    (orderId == null ? 0 : orderId.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (error == null ? 0 : error.hashCode) +
-    (filledCents == null ? 0 : filledCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (skuId.hashCode) +
+    (title.hashCode) +
+    (bookKey.hashCode) +
+    (markCents == null ? 0 : markCents!.hashCode) +
+    (limitCents.hashCode) +
+    (orderId == null ? 0 : orderId!.hashCode) +
+    (status.hashCode) +
+    (error == null ? 0 : error!.hashCode) +
+    (filledCents == null ? 0 : filledCents!.hashCode);
 
   @override
   String toString() => 'ListVaultMarketSetGoalBasketsItemLegs[id=$id, skuId=$skuId, title=$title, bookKey=$bookKey, markCents=$markCents, limitCents=$limitCents, orderId=$orderId, status=$status, error=$error, filledCents=$filledCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'skuId'] = skuId;
-      json[r'title'] = title;
-      json[r'bookKey'] = bookKey;
-    if (markCents != null) {
-      json[r'markCents'] = markCents;
+      json[r'id'] = this.id;
+      json[r'skuId'] = this.skuId;
+      json[r'title'] = this.title;
+      json[r'bookKey'] = this.bookKey;
+    if (this.markCents != null) {
+      json[r'markCents'] = this.markCents;
+    } else {
+      json[r'markCents'] = null;
     }
-      json[r'limitCents'] = limitCents;
-    if (orderId != null) {
-      json[r'orderId'] = orderId;
+      json[r'limitCents'] = this.limitCents;
+    if (this.orderId != null) {
+      json[r'orderId'] = this.orderId;
+    } else {
+      json[r'orderId'] = null;
     }
-      json[r'status'] = status;
-    if (error != null) {
-      json[r'error'] = error;
+      json[r'status'] = this.status;
+    if (this.error != null) {
+      json[r'error'] = this.error;
+    } else {
+      json[r'error'] = null;
     }
-    if (filledCents != null) {
-      json[r'filledCents'] = filledCents;
+    if (this.filledCents != null) {
+      json[r'filledCents'] = this.filledCents;
+    } else {
+      json[r'filledCents'] = null;
     }
     return json;
   }
@@ -101,99 +109,139 @@ class ListVaultMarketSetGoalBasketsItemLegs {
   /// Returns a new [ListVaultMarketSetGoalBasketsItemLegs] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketSetGoalBasketsItemLegs fromJson(dynamic value) {
+  static ListVaultMarketSetGoalBasketsItemLegs? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListVaultMarketSetGoalBasketsItemLegs[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListVaultMarketSetGoalBasketsItemLegs[id]" has a null value in JSON.');
+        assert(json.containsKey(r'skuId'), 'Required key "ListVaultMarketSetGoalBasketsItemLegs[skuId]" is missing from JSON.');
+        assert(json[r'skuId'] != null, 'Required key "ListVaultMarketSetGoalBasketsItemLegs[skuId]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "ListVaultMarketSetGoalBasketsItemLegs[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "ListVaultMarketSetGoalBasketsItemLegs[title]" has a null value in JSON.');
+        assert(json.containsKey(r'bookKey'), 'Required key "ListVaultMarketSetGoalBasketsItemLegs[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "ListVaultMarketSetGoalBasketsItemLegs[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'limitCents'), 'Required key "ListVaultMarketSetGoalBasketsItemLegs[limitCents]" is missing from JSON.');
+        assert(json[r'limitCents'] != null, 'Required key "ListVaultMarketSetGoalBasketsItemLegs[limitCents]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListVaultMarketSetGoalBasketsItemLegs[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListVaultMarketSetGoalBasketsItemLegs[status]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketSetGoalBasketsItemLegs(
-        id: mapValueOfType<String>(json, r'id'),
-        skuId: mapValueOfType<String>(json, r'skuId'),
-        title: mapValueOfType<String>(json, r'title'),
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
+        id: mapValueOfType<String>(json, r'id')!,
+        skuId: mapValueOfType<String>(json, r'skuId')!,
+        title: mapValueOfType<String>(json, r'title')!,
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
         markCents: json[r'markCents'] == null
-          ? null
-          : num.parse(json[r'markCents'].toString()),
-        limitCents: json[r'limitCents'] == null
-          ? null
-          : num.parse(json[r'limitCents'].toString()),
+            ? null
+            : num.parse('${json[r'markCents']}'),
+        limitCents: num.parse('${json[r'limitCents']}'),
         orderId: mapValueOfType<String>(json, r'orderId'),
-        status: ListVaultMarketSetGoalBasketsItemLegsStatusEnum.fromJson(json[r'status']),
+        status: ListVaultMarketSetGoalBasketsItemLegsStatusEnum.fromJson(json[r'status'])!,
         error: mapValueOfType<String>(json, r'error'),
         filledCents: json[r'filledCents'] == null
-          ? null
-          : num.parse(json[r'filledCents'].toString()),
+            ? null
+            : num.parse('${json[r'filledCents']}'),
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketSetGoalBasketsItemLegs> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketSetGoalBasketsItemLegs.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketSetGoalBasketsItemLegs>[];
+  static List<ListVaultMarketSetGoalBasketsItemLegs> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketSetGoalBasketsItemLegs>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketSetGoalBasketsItemLegs.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketSetGoalBasketsItemLegs> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketSetGoalBasketsItemLegs>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketSetGoalBasketsItemLegs.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketSetGoalBasketsItemLegs.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketSetGoalBasketsItemLegs-objects as value to a dart map
-  static Map<String, List<ListVaultMarketSetGoalBasketsItemLegs>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketSetGoalBasketsItemLegs>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketSetGoalBasketsItemLegs>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketSetGoalBasketsItemLegs.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketSetGoalBasketsItemLegs.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'skuId',
+    'title',
+    'bookKey',
+    'limitCents',
+    'status',
+  };
 }
 
 
-class ListVaultMarketSetGoalBasketsItemLegsStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketSetGoalBasketsItemLegsStatusEnum._(this.value);
+enum ListVaultMarketSetGoalBasketsItemLegsStatusEnum {
+  pending._(r'pending'),
+  cancelled._(r'cancelled'),
+  rejected._(r'rejected'),
+  filled._(r'filled'),
+  working._(r'working'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketSetGoalBasketsItemLegsStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const pending = ListVaultMarketSetGoalBasketsItemLegsStatusEnum._(r'pending');
-  static const cancelled = ListVaultMarketSetGoalBasketsItemLegsStatusEnum._(r'cancelled');
-  static const rejected = ListVaultMarketSetGoalBasketsItemLegsStatusEnum._(r'rejected');
-  static const filled = ListVaultMarketSetGoalBasketsItemLegsStatusEnum._(r'filled');
-  static const working = ListVaultMarketSetGoalBasketsItemLegsStatusEnum._(r'working');
+  /// Returns the instance of [ListVaultMarketSetGoalBasketsItemLegsStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketSetGoalBasketsItemLegsStatusEnum? fromJson(dynamic value) => ListVaultMarketSetGoalBasketsItemLegsStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketSetGoalBasketsItemLegsStatusEnum].
-  static const values = <ListVaultMarketSetGoalBasketsItemLegsStatusEnum>[
-    pending,
-    cancelled,
-    rejected,
-    filled,
-    working,
-  ];
-
-  static ListVaultMarketSetGoalBasketsItemLegsStatusEnum fromJson(dynamic value) =>
-    ListVaultMarketSetGoalBasketsItemLegsStatusEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketSetGoalBasketsItemLegsStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketSetGoalBasketsItemLegsStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketSetGoalBasketsItemLegsStatusEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketSetGoalBasketsItemLegsStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketSetGoalBasketsItemLegsStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketSetGoalBasketsItemLegsStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketSetGoalBasketsItemLegsStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketSetGoalBasketsItemLegsStatusEnum] to String,
@@ -203,9 +251,10 @@ class ListVaultMarketSetGoalBasketsItemLegsStatusEnumTypeTransformer {
 
   const ListVaultMarketSetGoalBasketsItemLegsStatusEnumTypeTransformer._();
 
-  String encode(ListVaultMarketSetGoalBasketsItemLegsStatusEnum data) => data.value;
+  String encode(ListVaultMarketSetGoalBasketsItemLegsStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketSetGoalBasketsItemLegsStatusEnum.
+  /// Returns the instance of [ListVaultMarketSetGoalBasketsItemLegsStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -213,16 +262,19 @@ class ListVaultMarketSetGoalBasketsItemLegsStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketSetGoalBasketsItemLegsStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketSetGoalBasketsItemLegsStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketSetGoalBasketsItemLegsStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'pending': return ListVaultMarketSetGoalBasketsItemLegsStatusEnum.pending;
         case r'cancelled': return ListVaultMarketSetGoalBasketsItemLegsStatusEnum.cancelled;
         case r'rejected': return ListVaultMarketSetGoalBasketsItemLegsStatusEnum.rejected;
         case r'filled': return ListVaultMarketSetGoalBasketsItemLegsStatusEnum.filled;
         case r'working': return ListVaultMarketSetGoalBasketsItemLegsStatusEnum.working;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -230,8 +282,8 @@ class ListVaultMarketSetGoalBasketsItemLegsStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketSetGoalBasketsItemLegsStatusEnumTypeTransformer] instance.
-  static ListVaultMarketSetGoalBasketsItemLegsStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketSetGoalBasketsItemLegsStatusEnumTypeTransformer? _instance;
 }
 
 

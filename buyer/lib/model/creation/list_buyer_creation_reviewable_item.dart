@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class ListBuyerCreationReviewableItem {
   /// Returns a new [ListBuyerCreationReviewableItem] instance.
   ListBuyerCreationReviewableItem({
-    @required this.ref,
-    @required this.format,
-    @required this.id,
-    @required this.name,
+    required this.ref,
+    required this.format,
+    required this.id,
+    required this.name,
     this.previewImageUrl,
-    @required this.purchaseRef,
-    @required this.acquiredAt,
+    required this.purchaseRef,
+    required this.acquiredAt,
     this.review,
   });
 
@@ -31,53 +31,57 @@ class ListBuyerCreationReviewableItem {
 
   String name;
 
-  String previewImageUrl;
+  String? previewImageUrl;
 
   String purchaseRef;
 
   String acquiredAt;
 
-  ListBuyerCreationReviewableItemReview review;
+  ListBuyerCreationReviewableItemReview? review;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListBuyerCreationReviewableItem &&
-     other.ref == ref &&
-     other.format == format &&
-     other.id == id &&
-     other.name == name &&
-     other.previewImageUrl == previewImageUrl &&
-     other.purchaseRef == purchaseRef &&
-     other.acquiredAt == acquiredAt &&
-     other.review == review;
+    other.ref == ref &&
+    other.format == format &&
+    other.id == id &&
+    other.name == name &&
+    other.previewImageUrl == previewImageUrl &&
+    other.purchaseRef == purchaseRef &&
+    other.acquiredAt == acquiredAt &&
+    other.review == review;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (ref == null ? 0 : ref.hashCode) +
-    (format == null ? 0 : format.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (previewImageUrl == null ? 0 : previewImageUrl.hashCode) +
-    (purchaseRef == null ? 0 : purchaseRef.hashCode) +
-    (acquiredAt == null ? 0 : acquiredAt.hashCode) +
-    (review == null ? 0 : review.hashCode);
+    // ignore: unnecessary_parenthesis
+    (ref.hashCode) +
+    (format.hashCode) +
+    (id.hashCode) +
+    (name.hashCode) +
+    (previewImageUrl == null ? 0 : previewImageUrl!.hashCode) +
+    (purchaseRef.hashCode) +
+    (acquiredAt.hashCode) +
+    (review == null ? 0 : review!.hashCode);
 
   @override
   String toString() => 'ListBuyerCreationReviewableItem[ref=$ref, format=$format, id=$id, name=$name, previewImageUrl=$previewImageUrl, purchaseRef=$purchaseRef, acquiredAt=$acquiredAt, review=$review]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'ref'] = ref;
-      json[r'format'] = format;
-      json[r'id'] = id;
-      json[r'name'] = name;
-    if (previewImageUrl != null) {
-      json[r'previewImageUrl'] = previewImageUrl;
+      json[r'ref'] = this.ref;
+      json[r'format'] = this.format;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+    if (this.previewImageUrl != null) {
+      json[r'previewImageUrl'] = this.previewImageUrl;
+    } else {
+      json[r'previewImageUrl'] = null;
     }
-      json[r'purchaseRef'] = purchaseRef;
-      json[r'acquiredAt'] = acquiredAt;
-    if (review != null) {
-      json[r'review'] = review;
+      json[r'purchaseRef'] = this.purchaseRef;
+      json[r'acquiredAt'] = this.acquiredAt;
+    if (this.review != null) {
+      json[r'review'] = this.review;
+    } else {
+      json[r'review'] = null;
     }
     return json;
   }
@@ -85,53 +89,91 @@ class ListBuyerCreationReviewableItem {
   /// Returns a new [ListBuyerCreationReviewableItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListBuyerCreationReviewableItem fromJson(dynamic value) {
+  static ListBuyerCreationReviewableItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'ref'), 'Required key "ListBuyerCreationReviewableItem[ref]" is missing from JSON.');
+        assert(json[r'ref'] != null, 'Required key "ListBuyerCreationReviewableItem[ref]" has a null value in JSON.');
+        assert(json.containsKey(r'format'), 'Required key "ListBuyerCreationReviewableItem[format]" is missing from JSON.');
+        assert(json[r'format'] != null, 'Required key "ListBuyerCreationReviewableItem[format]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListBuyerCreationReviewableItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListBuyerCreationReviewableItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListBuyerCreationReviewableItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListBuyerCreationReviewableItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'purchaseRef'), 'Required key "ListBuyerCreationReviewableItem[purchaseRef]" is missing from JSON.');
+        assert(json[r'purchaseRef'] != null, 'Required key "ListBuyerCreationReviewableItem[purchaseRef]" has a null value in JSON.');
+        assert(json.containsKey(r'acquiredAt'), 'Required key "ListBuyerCreationReviewableItem[acquiredAt]" is missing from JSON.');
+        assert(json[r'acquiredAt'] != null, 'Required key "ListBuyerCreationReviewableItem[acquiredAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListBuyerCreationReviewableItem(
-        ref: mapValueOfType<String>(json, r'ref'),
-        format: mapValueOfType<String>(json, r'format'),
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
+        ref: mapValueOfType<String>(json, r'ref')!,
+        format: mapValueOfType<String>(json, r'format')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
         previewImageUrl: mapValueOfType<String>(json, r'previewImageUrl'),
-        purchaseRef: mapValueOfType<String>(json, r'purchaseRef'),
-        acquiredAt: mapValueOfType<String>(json, r'acquiredAt'),
+        purchaseRef: mapValueOfType<String>(json, r'purchaseRef')!,
+        acquiredAt: mapValueOfType<String>(json, r'acquiredAt')!,
         review: ListBuyerCreationReviewableItemReview.fromJson(json[r'review']),
       );
     }
     return null;
   }
 
-  static List<ListBuyerCreationReviewableItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListBuyerCreationReviewableItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListBuyerCreationReviewableItem>[];
+  static List<ListBuyerCreationReviewableItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListBuyerCreationReviewableItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListBuyerCreationReviewableItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListBuyerCreationReviewableItem> mapFromJson(dynamic json) {
     final map = <String, ListBuyerCreationReviewableItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListBuyerCreationReviewableItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListBuyerCreationReviewableItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListBuyerCreationReviewableItem-objects as value to a dart map
-  static Map<String, List<ListBuyerCreationReviewableItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListBuyerCreationReviewableItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListBuyerCreationReviewableItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListBuyerCreationReviewableItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListBuyerCreationReviewableItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'ref',
+    'format',
+    'id',
+    'name',
+    'purchaseRef',
+    'acquiredAt',
+  };
 }
 

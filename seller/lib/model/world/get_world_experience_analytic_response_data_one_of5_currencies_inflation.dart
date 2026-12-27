@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation {
   /// Returns a new [GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation] instance.
   GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation({
-    @required this.kind,
-    @required this.severity,
-    @required this.message,
+    required this.kind,
+    required this.severity,
+    required this.message,
     this.data = const {},
   });
 
@@ -29,119 +29,153 @@ class GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation &&
-     other.kind == kind &&
-     other.severity == severity &&
-     other.message == message &&
-     other.data == data;
+    other.kind == kind &&
+    other.severity == severity &&
+    other.message == message &&
+    _deepEquality.equals(other.data, data);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (severity == null ? 0 : severity.hashCode) +
-    (message == null ? 0 : message.hashCode) +
-    (data == null ? 0 : data.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (severity.hashCode) +
+    (message.hashCode) +
+    (data.hashCode);
 
   @override
   String toString() => 'GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation[kind=$kind, severity=$severity, message=$message, data=$data]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'severity'] = severity;
-      json[r'message'] = message;
-      json[r'data'] = data;
+      json[r'kind'] = this.kind;
+      json[r'severity'] = this.severity;
+      json[r'message'] = this.message;
+      json[r'data'] = this.data;
     return json;
   }
 
   /// Returns a new [GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation fromJson(dynamic value) {
+  static GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'severity'), 'Required key "GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation[severity]" is missing from JSON.');
+        assert(json[r'severity'] != null, 'Required key "GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation[severity]" has a null value in JSON.');
+        assert(json.containsKey(r'message'), 'Required key "GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation[message]" is missing from JSON.');
+        assert(json[r'message'] != null, 'Required key "GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation[message]" has a null value in JSON.');
+        assert(json.containsKey(r'data'), 'Required key "GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation[data]" is missing from JSON.');
+        assert(json[r'data'] != null, 'Required key "GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation[data]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation(
-        kind: GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum.fromJson(json[r'kind']),
-        severity: GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum.fromJson(json[r'severity']),
-        message: mapValueOfType<String>(json, r'message'),
-        data: mapValueOfType<Map<String, Object>>(json, r'data'),
+        kind: GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum.fromJson(json[r'kind'])!,
+        severity: GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum.fromJson(json[r'severity'])!,
+        message: mapValueOfType<String>(json, r'message')!,
+        data: mapCastOfType<String, Object>(json, r'data')!,
       );
     }
     return null;
   }
 
-  static List<GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation>[];
+  static List<GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation> mapFromJson(dynamic json) {
     final map = <String, GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation-objects as value to a dart map
-  static Map<String, List<GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflation.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'severity',
+    'message',
+    'data',
+  };
 }
 
 
-class GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum._(this.value);
+enum GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum {
+  crashSpike._(r'crash_spike'),
+  scriptErrorSpike._(r'script_error_spike'),
+  retentionDrop._(r'retention_drop'),
+  revenueDrop._(r'revenue_drop'),
+  revenueSpike._(r'revenue_spike'),
+  economyInflation._(r'economy_inflation'),
+  experimentGuardrail._(r'experiment_guardrail'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const crashSpike = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum._(r'crash_spike');
-  static const scriptErrorSpike = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum._(r'script_error_spike');
-  static const retentionDrop = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum._(r'retention_drop');
-  static const revenueDrop = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum._(r'revenue_drop');
-  static const revenueSpike = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum._(r'revenue_spike');
-  static const economyInflation = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum._(r'economy_inflation');
-  static const experimentGuardrail = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum._(r'experiment_guardrail');
+  /// Returns the instance of [GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum? fromJson(dynamic value) => GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum].
-  static const values = <GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum>[
-    crashSpike,
-    scriptErrorSpike,
-    retentionDrop,
-    revenueDrop,
-    revenueSpike,
-    economyInflation,
-    experimentGuardrail,
-  ];
-
-  static GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum fromJson(dynamic value) =>
-    GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnumTypeTransformer().decode(value);
-
-  static List<GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum>[];
+  /// Returns a [List] containing instances of [GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum] to String,
@@ -151,9 +185,10 @@ class GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnumTyp
 
   const GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnumTypeTransformer._();
 
-  String encode(GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum data) => data.value;
+  String encode(GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum.
+  /// Returns the instance of [GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -161,9 +196,12 @@ class GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnumTyp
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'crash_spike': return GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum.crashSpike;
         case r'script_error_spike': return GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum.scriptErrorSpike;
         case r'retention_drop': return GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum.retentionDrop;
@@ -172,7 +210,7 @@ class GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnumTyp
         case r'economy_inflation': return GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum.economyInflation;
         case r'experiment_guardrail': return GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnum.experimentGuardrail;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -180,40 +218,47 @@ class GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnumTyp
     return null;
   }
 
-  /// Singleton [GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnumTypeTransformer] instance.
-  static GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationKindEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum._(this.value);
+enum GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum {
+  warning._(r'warning'),
+  critical._(r'critical'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const warning = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum._(r'warning');
-  static const critical = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum._(r'critical');
+  /// Returns the instance of [GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum? fromJson(dynamic value) => GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum].
-  static const values = <GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum>[
-    warning,
-    critical,
-  ];
-
-  static GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum fromJson(dynamic value) =>
-    GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnumTypeTransformer().decode(value);
-
-  static List<GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum>[];
+  /// Returns a [List] containing instances of [GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum] to String,
@@ -223,9 +268,10 @@ class GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnu
 
   const GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnumTypeTransformer._();
 
-  String encode(GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum data) => data.value;
+  String encode(GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum.
+  /// Returns the instance of [GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -233,13 +279,16 @@ class GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnu
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'warning': return GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum.warning;
         case r'critical': return GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnum.critical;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -247,8 +296,8 @@ class GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnu
     return null;
   }
 
-  /// Singleton [GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnumTypeTransformer] instance.
-  static GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldExperienceAnalyticResponseDataOneOf5CurrenciesInflationSeverityEnumTypeTransformer? _instance;
 }
 
 

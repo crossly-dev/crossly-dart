@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class WorldsBadgesApi {
-  WorldsBadgesApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  WorldsBadgesApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,24 +25,18 @@ class WorldsBadgesApi {
   /// * [String] experienceId (required):
   ///
   /// * [CreateWorldExperienceBadgeRequest] createWorldExperienceBadgeRequest:
-  Future<Response> createWorldExperienceBadgeWithHttpInfo(String experienceId, { CreateWorldExperienceBadgeRequest createWorldExperienceBadgeRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-
+  Future<Response> createWorldExperienceBadgeWithHttpInfo(String experienceId, { CreateWorldExperienceBadgeRequest? createWorldExperienceBadgeRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/badges'
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorldExperienceBadgeRequest;
+    Object? postBody = createWorldExperienceBadgeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -53,8 +47,8 @@ class WorldsBadgesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -65,36 +59,35 @@ class WorldsBadgesApi {
   /// * [String] experienceId (required):
   ///
   /// * [CreateWorldExperienceBadgeRequest] createWorldExperienceBadgeRequest:
-  Future<CreateWorldExperienceBadgeResponse> createWorldExperienceBadge(String experienceId, { CreateWorldExperienceBadgeRequest createWorldExperienceBadgeRequest, }) async {
-    final response = await createWorldExperienceBadgeWithHttpInfo(experienceId,  createWorldExperienceBadgeRequest: createWorldExperienceBadgeRequest, );
+  Future<CreateWorldExperienceBadgeResponse?> createWorldExperienceBadge(String experienceId, { CreateWorldExperienceBadgeRequest? createWorldExperienceBadgeRequest, Future<void>? abortTrigger, }) async {
+    final response = await createWorldExperienceBadgeWithHttpInfo(experienceId, createWorldExperienceBadgeRequest: createWorldExperienceBadgeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldExperienceBadgeResponse',) as CreateWorldExperienceBadgeResponse;
     
     }
-    return Future<CreateWorldExperienceBadgeResponse>.value();
+    return null;
   }
 
   /// Every game badge you hold, newest first, and whether your person page shows them.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getWorldBadgeMineWithHttpInfo() async {
+  Future<Response> getWorldBadgeMineWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/badges/mine';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -105,25 +98,25 @@ class WorldsBadgesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Every game badge you hold, newest first, and whether your person page shows them.
-  Future<GetWorldBadgeMineResponse> getWorldBadgeMine() async {
-    final response = await getWorldBadgeMineWithHttpInfo();
+  Future<GetWorldBadgeMineResponse?> getWorldBadgeMine({ Future<void>? abortTrigger, }) async {
+    final response = await getWorldBadgeMineWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldBadgeMineResponse',) as GetWorldBadgeMineResponse;
     
     }
-    return Future<GetWorldBadgeMineResponse>.value();
+    return null;
   }
 
   /// A game's badges, oldest first: name, description, icon and its review state, on/off, how many players hold each; plus the player count (the rarity denominator) and the limits. Scripts award them with BadgeService.AwardBadge(player, badgeId).
@@ -133,24 +126,18 @@ class WorldsBadgesApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<Response> getWorldExperienceBadgeWithHttpInfo(String experienceId,) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-
+  Future<Response> getWorldExperienceBadgeWithHttpInfo(String experienceId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/badges'
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -161,8 +148,8 @@ class WorldsBadgesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -171,19 +158,19 @@ class WorldsBadgesApi {
   /// Parameters:
   ///
   /// * [String] experienceId (required):
-  Future<GetWorldExperienceBadgeResponse> getWorldExperienceBadge(String experienceId,) async {
-    final response = await getWorldExperienceBadgeWithHttpInfo(experienceId,);
+  Future<GetWorldExperienceBadgeResponse?> getWorldExperienceBadge(String experienceId, { Future<void>? abortTrigger, }) async {
+    final response = await getWorldExperienceBadgeWithHttpInfo(experienceId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldExperienceBadgeResponse',) as GetWorldExperienceBadgeResponse;
     
     }
-    return Future<GetWorldExperienceBadgeResponse>.value();
+    return null;
   }
 
   /// A Crossly Carnival game's badges as players see them: name, description, approved icon, how many hold it, rarity (% of the game's players) and, for you, when you earned it. :game is a Worlds experience id or key.
@@ -193,24 +180,18 @@ class WorldsBadgesApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> getWorldGameBadgeWithHttpInfo(String game,) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> getWorldGameBadgeWithHttpInfo(String game, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/games/{game}/badges'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -221,8 +202,8 @@ class WorldsBadgesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -231,19 +212,19 @@ class WorldsBadgesApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<GetWorldGameBadgeResponse> getWorldGameBadge(String game,) async {
-    final response = await getWorldGameBadgeWithHttpInfo(game,);
+  Future<GetWorldGameBadgeResponse?> getWorldGameBadge(String game, { Future<void>? abortTrigger, }) async {
+    final response = await getWorldGameBadgeWithHttpInfo(game, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldGameBadgeResponse',) as GetWorldGameBadgeResponse;
     
     }
-    return Future<GetWorldGameBadgeResponse>.value();
+    return null;
   }
 
   /// The game badges a person shows on their person page (only when they switched it on; Mature and non-public games never appear).
@@ -253,24 +234,18 @@ class WorldsBadgesApi {
   /// Parameters:
   ///
   /// * [String] username (required):
-  Future<Response> getWorldPlayerBadgeWithHttpInfo(String username,) async {
-    // Verify required params are set.
-    if (username == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: username');
-    }
-
+  Future<Response> getWorldPlayerBadgeWithHttpInfo(String username, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/players/{username}/badges'
       .replaceAll('{username}', username);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -281,8 +256,8 @@ class WorldsBadgesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -291,19 +266,19 @@ class WorldsBadgesApi {
   /// Parameters:
   ///
   /// * [String] username (required):
-  Future<GetWorldPlayerBadgeResponse> getWorldPlayerBadge(String username,) async {
-    final response = await getWorldPlayerBadgeWithHttpInfo(username,);
+  Future<GetWorldPlayerBadgeResponse?> getWorldPlayerBadge(String username, { Future<void>? abortTrigger, }) async {
+    final response = await getWorldPlayerBadgeWithHttpInfo(username, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldPlayerBadgeResponse',) as GetWorldPlayerBadgeResponse;
     
     }
-    return Future<GetWorldPlayerBadgeResponse>.value();
+    return null;
   }
 
   /// Show (or hide) the game badges you hold on your person page. Off by default.
@@ -313,20 +288,17 @@ class WorldsBadgesApi {
   /// Parameters:
   ///
   /// * [UpdateWorldBadgeProfileRequest] updateWorldBadgeProfileRequest:
-  Future<Response> updateWorldBadgeProfileWithHttpInfo({ UpdateWorldBadgeProfileRequest updateWorldBadgeProfileRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> updateWorldBadgeProfileWithHttpInfo({ UpdateWorldBadgeProfileRequest? updateWorldBadgeProfileRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/badges/profile';
 
     // ignore: prefer_final_locals
-    Object postBody = updateWorldBadgeProfileRequest;
+    Object? postBody = updateWorldBadgeProfileRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -337,8 +309,8 @@ class WorldsBadgesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -347,19 +319,19 @@ class WorldsBadgesApi {
   /// Parameters:
   ///
   /// * [UpdateWorldBadgeProfileRequest] updateWorldBadgeProfileRequest:
-  Future<UpdateWorldBadgeProfileResponse> updateWorldBadgeProfile({ UpdateWorldBadgeProfileRequest updateWorldBadgeProfileRequest, }) async {
-    final response = await updateWorldBadgeProfileWithHttpInfo( updateWorldBadgeProfileRequest: updateWorldBadgeProfileRequest, );
+  Future<UpdateWorldBadgeProfileResponse?> updateWorldBadgeProfile({ UpdateWorldBadgeProfileRequest? updateWorldBadgeProfileRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateWorldBadgeProfileWithHttpInfo(updateWorldBadgeProfileRequest: updateWorldBadgeProfileRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateWorldBadgeProfileResponse',) as UpdateWorldBadgeProfileResponse;
     
     }
-    return Future<UpdateWorldBadgeProfileResponse>.value();
+    return null;
   }
 
   /// Edit a badge: name, description, icon (null removes it), enabled. Badges are never deleted (players keep what they earned); turn one off to hide it and stop AwardBadge.
@@ -373,28 +345,19 @@ class WorldsBadgesApi {
   /// * [String] badgeId (required):
   ///
   /// * [UpdateWorldExperienceBadgeRequest] updateWorldExperienceBadgeRequest:
-  Future<Response> updateWorldExperienceBadgeWithHttpInfo(String experienceId, String badgeId, { UpdateWorldExperienceBadgeRequest updateWorldExperienceBadgeRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (badgeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: badgeId');
-    }
-
+  Future<Response> updateWorldExperienceBadgeWithHttpInfo(String experienceId, String badgeId, { UpdateWorldExperienceBadgeRequest? updateWorldExperienceBadgeRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/badges/{badgeId}'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{badgeId}', badgeId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateWorldExperienceBadgeRequest;
+    Object? postBody = updateWorldExperienceBadgeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -405,8 +368,8 @@ class WorldsBadgesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -419,18 +382,18 @@ class WorldsBadgesApi {
   /// * [String] badgeId (required):
   ///
   /// * [UpdateWorldExperienceBadgeRequest] updateWorldExperienceBadgeRequest:
-  Future<CreateWorldExperienceBadgeResponse> updateWorldExperienceBadge(String experienceId, String badgeId, { UpdateWorldExperienceBadgeRequest updateWorldExperienceBadgeRequest, }) async {
-    final response = await updateWorldExperienceBadgeWithHttpInfo(experienceId, badgeId,  updateWorldExperienceBadgeRequest: updateWorldExperienceBadgeRequest, );
+  Future<CreateWorldExperienceBadgeResponse?> updateWorldExperienceBadge(String experienceId, String badgeId, { UpdateWorldExperienceBadgeRequest? updateWorldExperienceBadgeRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateWorldExperienceBadgeWithHttpInfo(experienceId, badgeId, updateWorldExperienceBadgeRequest: updateWorldExperienceBadgeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldExperienceBadgeResponse',) as CreateWorldExperienceBadgeResponse;
     
     }
-    return Future<CreateWorldExperienceBadgeResponse>.value();
+    return null;
   }
 }

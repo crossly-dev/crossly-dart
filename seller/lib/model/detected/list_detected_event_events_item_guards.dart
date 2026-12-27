@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class ListDetectedEventEventsItemGuards {
   /// Returns a new [ListDetectedEventEventsItemGuards] instance.
   ListDetectedEventEventsItemGuards({
-    @required this.guard,
-    @required this.message,
+    required this.guard,
+    required this.message,
     this.held = const [],
     this.loosen,
   });
@@ -27,33 +27,35 @@ class ListDetectedEventEventsItemGuards {
   List<ListDetectedEventEventsItemGuardsHeldItem> held;
 
   /// The rule field that loosens it; null when it never loosens.
-  ListDetectedEventEventsItemGuardsLoosenEnum loosen;
+  ListDetectedEventEventsItemGuardsLoosenEnum? loosen;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListDetectedEventEventsItemGuards &&
-     other.guard == guard &&
-     other.message == message &&
-     other.held == held &&
-     other.loosen == loosen;
+    other.guard == guard &&
+    other.message == message &&
+    _deepEquality.equals(other.held, held) &&
+    other.loosen == loosen;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (guard == null ? 0 : guard.hashCode) +
-    (message == null ? 0 : message.hashCode) +
-    (held == null ? 0 : held.hashCode) +
-    (loosen == null ? 0 : loosen.hashCode);
+    // ignore: unnecessary_parenthesis
+    (guard.hashCode) +
+    (message.hashCode) +
+    (held.hashCode) +
+    (loosen == null ? 0 : loosen!.hashCode);
 
   @override
   String toString() => 'ListDetectedEventEventsItemGuards[guard=$guard, message=$message, held=$held, loosen=$loosen]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'guard'] = guard;
-      json[r'message'] = message;
-      json[r'held'] = held;
-    if (loosen != null) {
-      json[r'loosen'] = loosen;
+      json[r'guard'] = this.guard;
+      json[r'message'] = this.message;
+      json[r'held'] = this.held;
+    if (this.loosen != null) {
+      json[r'loosen'] = this.loosen;
+    } else {
+      json[r'loosen'] = null;
     }
     return json;
   }
@@ -61,12 +63,26 @@ class ListDetectedEventEventsItemGuards {
   /// Returns a new [ListDetectedEventEventsItemGuards] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListDetectedEventEventsItemGuards fromJson(dynamic value) {
+  static ListDetectedEventEventsItemGuards? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'guard'), 'Required key "ListDetectedEventEventsItemGuards[guard]" is missing from JSON.');
+        assert(json[r'guard'] != null, 'Required key "ListDetectedEventEventsItemGuards[guard]" has a null value in JSON.');
+        assert(json.containsKey(r'message'), 'Required key "ListDetectedEventEventsItemGuards[message]" is missing from JSON.');
+        assert(json[r'message'] != null, 'Required key "ListDetectedEventEventsItemGuards[message]" has a null value in JSON.');
+        assert(json.containsKey(r'held'), 'Required key "ListDetectedEventEventsItemGuards[held]" is missing from JSON.');
+        assert(json[r'held'] != null, 'Required key "ListDetectedEventEventsItemGuards[held]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListDetectedEventEventsItemGuards(
-        guard: ListDetectedEventEventsItemGuardsGuardEnum.fromJson(json[r'guard']),
-        message: mapValueOfType<String>(json, r'message'),
+        guard: ListDetectedEventEventsItemGuardsGuardEnum.fromJson(json[r'guard'])!,
+        message: mapValueOfType<String>(json, r'message')!,
         held: ListDetectedEventEventsItemGuardsHeldItem.listFromJson(json[r'held']),
         loosen: ListDetectedEventEventsItemGuardsLoosenEnum.fromJson(json[r'loosen']),
       );
@@ -74,76 +90,94 @@ class ListDetectedEventEventsItemGuards {
     return null;
   }
 
-  static List<ListDetectedEventEventsItemGuards> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDetectedEventEventsItemGuards.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDetectedEventEventsItemGuards>[];
+  static List<ListDetectedEventEventsItemGuards> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDetectedEventEventsItemGuards>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDetectedEventEventsItemGuards.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListDetectedEventEventsItemGuards> mapFromJson(dynamic json) {
     final map = <String, ListDetectedEventEventsItemGuards>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListDetectedEventEventsItemGuards.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListDetectedEventEventsItemGuards.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListDetectedEventEventsItemGuards-objects as value to a dart map
-  static Map<String, List<ListDetectedEventEventsItemGuards>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListDetectedEventEventsItemGuards>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListDetectedEventEventsItemGuards>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListDetectedEventEventsItemGuards.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListDetectedEventEventsItemGuards.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'guard',
+    'message',
+    'held',
+  };
 }
 
 
-class ListDetectedEventEventsItemGuardsGuardEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListDetectedEventEventsItemGuardsGuardEnum._(this.value);
+enum ListDetectedEventEventsItemGuardsGuardEnum {
+  backfill._(r'backfill'),
+  selfEcho._(r'self_echo'),
+  staleCatchUp._(r'stale_catch_up'),
+  weakEvidence._(r'weak_evidence'),
+  paidOrder._(r'paid_order'),
+  conflict._(r'conflict'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListDetectedEventEventsItemGuardsGuardEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const backfill = ListDetectedEventEventsItemGuardsGuardEnum._(r'backfill');
-  static const selfEcho = ListDetectedEventEventsItemGuardsGuardEnum._(r'self_echo');
-  static const staleCatchUp = ListDetectedEventEventsItemGuardsGuardEnum._(r'stale_catch_up');
-  static const weakEvidence = ListDetectedEventEventsItemGuardsGuardEnum._(r'weak_evidence');
-  static const paidOrder = ListDetectedEventEventsItemGuardsGuardEnum._(r'paid_order');
-  static const conflict = ListDetectedEventEventsItemGuardsGuardEnum._(r'conflict');
+  /// Returns the instance of [ListDetectedEventEventsItemGuardsGuardEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListDetectedEventEventsItemGuardsGuardEnum? fromJson(dynamic value) => ListDetectedEventEventsItemGuardsGuardEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListDetectedEventEventsItemGuardsGuardEnum].
-  static const values = <ListDetectedEventEventsItemGuardsGuardEnum>[
-    backfill,
-    selfEcho,
-    staleCatchUp,
-    weakEvidence,
-    paidOrder,
-    conflict,
-  ];
-
-  static ListDetectedEventEventsItemGuardsGuardEnum fromJson(dynamic value) =>
-    ListDetectedEventEventsItemGuardsGuardEnumTypeTransformer().decode(value);
-
-  static List<ListDetectedEventEventsItemGuardsGuardEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDetectedEventEventsItemGuardsGuardEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDetectedEventEventsItemGuardsGuardEnum>[];
+  /// Returns a [List] containing instances of [ListDetectedEventEventsItemGuardsGuardEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListDetectedEventEventsItemGuardsGuardEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDetectedEventEventsItemGuardsGuardEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDetectedEventEventsItemGuardsGuardEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListDetectedEventEventsItemGuardsGuardEnum] to String,
@@ -153,9 +187,10 @@ class ListDetectedEventEventsItemGuardsGuardEnumTypeTransformer {
 
   const ListDetectedEventEventsItemGuardsGuardEnumTypeTransformer._();
 
-  String encode(ListDetectedEventEventsItemGuardsGuardEnum data) => data.value;
+  String encode(ListDetectedEventEventsItemGuardsGuardEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListDetectedEventEventsItemGuardsGuardEnum.
+  /// Returns the instance of [ListDetectedEventEventsItemGuardsGuardEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -163,9 +198,12 @@ class ListDetectedEventEventsItemGuardsGuardEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListDetectedEventEventsItemGuardsGuardEnum decode(dynamic data, {bool allowNull}) {
+  ListDetectedEventEventsItemGuardsGuardEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListDetectedEventEventsItemGuardsGuardEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'backfill': return ListDetectedEventEventsItemGuardsGuardEnum.backfill;
         case r'self_echo': return ListDetectedEventEventsItemGuardsGuardEnum.selfEcho;
         case r'stale_catch_up': return ListDetectedEventEventsItemGuardsGuardEnum.staleCatchUp;
@@ -173,7 +211,7 @@ class ListDetectedEventEventsItemGuardsGuardEnumTypeTransformer {
         case r'paid_order': return ListDetectedEventEventsItemGuardsGuardEnum.paidOrder;
         case r'conflict': return ListDetectedEventEventsItemGuardsGuardEnum.conflict;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -181,42 +219,48 @@ class ListDetectedEventEventsItemGuardsGuardEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListDetectedEventEventsItemGuardsGuardEnumTypeTransformer] instance.
-  static ListDetectedEventEventsItemGuardsGuardEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListDetectedEventEventsItemGuardsGuardEnumTypeTransformer? _instance;
 }
 
 
 /// The rule field that loosens it; null when it never loosens.
-class ListDetectedEventEventsItemGuardsLoosenEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListDetectedEventEventsItemGuardsLoosenEnum._(this.value);
+enum ListDetectedEventEventsItemGuardsLoosenEnum {
+  allowWeakEvidence._(r'allowWeakEvidence'),
+  loosenPeriodBackfill._(r'loosen.backfill'),
+  loosenPeriodStaleCatchUp._(r'loosen.staleCatchUp'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListDetectedEventEventsItemGuardsLoosenEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const allowWeakEvidence = ListDetectedEventEventsItemGuardsLoosenEnum._(r'allowWeakEvidence');
-  static const loosenPeriodBackfill = ListDetectedEventEventsItemGuardsLoosenEnum._(r'loosen.backfill');
-  static const loosenPeriodStaleCatchUp = ListDetectedEventEventsItemGuardsLoosenEnum._(r'loosen.staleCatchUp');
+  /// Returns the instance of [ListDetectedEventEventsItemGuardsLoosenEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListDetectedEventEventsItemGuardsLoosenEnum? fromJson(dynamic value) => ListDetectedEventEventsItemGuardsLoosenEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListDetectedEventEventsItemGuardsLoosenEnum].
-  static const values = <ListDetectedEventEventsItemGuardsLoosenEnum>[
-    allowWeakEvidence,
-    loosenPeriodBackfill,
-    loosenPeriodStaleCatchUp,
-  ];
-
-  static ListDetectedEventEventsItemGuardsLoosenEnum fromJson(dynamic value) =>
-    ListDetectedEventEventsItemGuardsLoosenEnumTypeTransformer().decode(value);
-
-  static List<ListDetectedEventEventsItemGuardsLoosenEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDetectedEventEventsItemGuardsLoosenEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDetectedEventEventsItemGuardsLoosenEnum>[];
+  /// Returns a [List] containing instances of [ListDetectedEventEventsItemGuardsLoosenEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListDetectedEventEventsItemGuardsLoosenEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDetectedEventEventsItemGuardsLoosenEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDetectedEventEventsItemGuardsLoosenEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListDetectedEventEventsItemGuardsLoosenEnum] to String,
@@ -226,9 +270,10 @@ class ListDetectedEventEventsItemGuardsLoosenEnumTypeTransformer {
 
   const ListDetectedEventEventsItemGuardsLoosenEnumTypeTransformer._();
 
-  String encode(ListDetectedEventEventsItemGuardsLoosenEnum data) => data.value;
+  String encode(ListDetectedEventEventsItemGuardsLoosenEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListDetectedEventEventsItemGuardsLoosenEnum.
+  /// Returns the instance of [ListDetectedEventEventsItemGuardsLoosenEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -236,14 +281,17 @@ class ListDetectedEventEventsItemGuardsLoosenEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListDetectedEventEventsItemGuardsLoosenEnum decode(dynamic data, {bool allowNull}) {
+  ListDetectedEventEventsItemGuardsLoosenEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListDetectedEventEventsItemGuardsLoosenEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'allowWeakEvidence': return ListDetectedEventEventsItemGuardsLoosenEnum.allowWeakEvidence;
         case r'loosen.backfill': return ListDetectedEventEventsItemGuardsLoosenEnum.loosenPeriodBackfill;
         case r'loosen.staleCatchUp': return ListDetectedEventEventsItemGuardsLoosenEnum.loosenPeriodStaleCatchUp;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -251,8 +299,8 @@ class ListDetectedEventEventsItemGuardsLoosenEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListDetectedEventEventsItemGuardsLoosenEnumTypeTransformer] instance.
-  static ListDetectedEventEventsItemGuardsLoosenEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListDetectedEventEventsItemGuardsLoosenEnumTypeTransformer? _instance;
 }
 
 

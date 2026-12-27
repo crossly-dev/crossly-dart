@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class BuyerCatalogApi {
-  BuyerCatalogApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  BuyerCatalogApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,23 +25,17 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [CreateBuyerIdentifyRequest] createBuyerIdentifyRequest (required):
-  Future<Response> createBuyerIdentifyWithHttpInfo(CreateBuyerIdentifyRequest createBuyerIdentifyRequest,) async {
-    // Verify required params are set.
-    if (createBuyerIdentifyRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerIdentifyRequest');
-    }
-
+  Future<Response> createBuyerIdentifyWithHttpInfo(CreateBuyerIdentifyRequest createBuyerIdentifyRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/identify';
 
     // ignore: prefer_final_locals
-    Object postBody = createBuyerIdentifyRequest;
+    Object? postBody = createBuyerIdentifyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>['application/json'];
 
 
@@ -52,8 +46,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -64,19 +58,19 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [CreateBuyerIdentifyRequest] createBuyerIdentifyRequest (required):
-  Future<CreateBuyerIdentifyResponse> createBuyerIdentify(CreateBuyerIdentifyRequest createBuyerIdentifyRequest,) async {
-    final response = await createBuyerIdentifyWithHttpInfo(createBuyerIdentifyRequest,);
+  Future<CreateBuyerIdentifyResponse?> createBuyerIdentify(CreateBuyerIdentifyRequest createBuyerIdentifyRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createBuyerIdentifyWithHttpInfo(createBuyerIdentifyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBuyerIdentifyResponse',) as CreateBuyerIdentifyResponse;
     
     }
-    return Future<CreateBuyerIdentifyResponse>.value();
+    return null;
   }
 
   /// Lock on to an object the buyer is holding.
@@ -88,23 +82,17 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [CreateBuyerLockonRequest] createBuyerLockonRequest (required):
-  Future<Response> createBuyerLockonWithHttpInfo(CreateBuyerLockonRequest createBuyerLockonRequest,) async {
-    // Verify required params are set.
-    if (createBuyerLockonRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerLockonRequest');
-    }
-
+  Future<Response> createBuyerLockonWithHttpInfo(CreateBuyerLockonRequest createBuyerLockonRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/lockons';
 
     // ignore: prefer_final_locals
-    Object postBody = createBuyerLockonRequest;
+    Object? postBody = createBuyerLockonRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>['application/json'];
 
 
@@ -115,8 +103,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -127,19 +115,19 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [CreateBuyerLockonRequest] createBuyerLockonRequest (required):
-  Future<CreateBuyerLockonResponse> createBuyerLockon(CreateBuyerLockonRequest createBuyerLockonRequest,) async {
-    final response = await createBuyerLockonWithHttpInfo(createBuyerLockonRequest,);
+  Future<CreateBuyerLockonResponse?> createBuyerLockon(CreateBuyerLockonRequest createBuyerLockonRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createBuyerLockonWithHttpInfo(createBuyerLockonRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBuyerLockonResponse',) as CreateBuyerLockonResponse;
     
     }
-    return Future<CreateBuyerLockonResponse>.value();
+    return null;
   }
 
   /// The buyer picked one of the candidates.
@@ -153,27 +141,18 @@ class BuyerCatalogApi {
   /// * [String] id (required):
   ///
   /// * [CreateBuyerLockonConfirmRequest] createBuyerLockonConfirmRequest (required):
-  Future<Response> createBuyerLockonConfirmWithHttpInfo(String id, CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createBuyerLockonConfirmRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerLockonConfirmRequest');
-    }
-
+  Future<Response> createBuyerLockonConfirmWithHttpInfo(String id, CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/lockons/{id}/confirm'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createBuyerLockonConfirmRequest;
+    Object? postBody = createBuyerLockonConfirmRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>['application/json'];
 
 
@@ -184,8 +163,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -198,19 +177,19 @@ class BuyerCatalogApi {
   /// * [String] id (required):
   ///
   /// * [CreateBuyerLockonConfirmRequest] createBuyerLockonConfirmRequest (required):
-  Future<CreateBuyerLockonConfirmResponse> createBuyerLockonConfirm(String id, CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest,) async {
-    final response = await createBuyerLockonConfirmWithHttpInfo(id, createBuyerLockonConfirmRequest,);
+  Future<CreateBuyerLockonConfirmResponse?> createBuyerLockonConfirm(String id, CreateBuyerLockonConfirmRequest createBuyerLockonConfirmRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createBuyerLockonConfirmWithHttpInfo(id, createBuyerLockonConfirmRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBuyerLockonConfirmResponse',) as CreateBuyerLockonConfirmResponse;
     
     }
-    return Future<CreateBuyerLockonConfirmResponse>.value();
+    return null;
   }
 
   /// Add what this frame revealed, and get the current best answer.
@@ -224,24 +203,18 @@ class BuyerCatalogApi {
   /// * [String] id (required):
   ///
   /// * [CreateBuyerLockonObserveRequest] createBuyerLockonObserveRequest:
-  Future<Response> createBuyerLockonObserveWithHttpInfo(String id, { CreateBuyerLockonObserveRequest createBuyerLockonObserveRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createBuyerLockonObserveWithHttpInfo(String id, { CreateBuyerLockonObserveRequest? createBuyerLockonObserveRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/lockons/{id}/observe'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createBuyerLockonObserveRequest;
+    Object? postBody = createBuyerLockonObserveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>['application/json'];
 
 
@@ -252,8 +225,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -266,19 +239,19 @@ class BuyerCatalogApi {
   /// * [String] id (required):
   ///
   /// * [CreateBuyerLockonObserveRequest] createBuyerLockonObserveRequest:
-  Future<CreateBuyerLockonConfirmResponse> createBuyerLockonObserve(String id, { CreateBuyerLockonObserveRequest createBuyerLockonObserveRequest, }) async {
-    final response = await createBuyerLockonObserveWithHttpInfo(id,  createBuyerLockonObserveRequest: createBuyerLockonObserveRequest, );
+  Future<CreateBuyerLockonConfirmResponse?> createBuyerLockonObserve(String id, { CreateBuyerLockonObserveRequest? createBuyerLockonObserveRequest, Future<void>? abortTrigger, }) async {
+    final response = await createBuyerLockonObserveWithHttpInfo(id, createBuyerLockonObserveRequest: createBuyerLockonObserveRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBuyerLockonConfirmResponse',) as CreateBuyerLockonConfirmResponse;
     
     }
-    return Future<CreateBuyerLockonConfirmResponse>.value();
+    return null;
   }
 
   /// Identify a physical item and find the cheapest place to buy it.
@@ -290,23 +263,17 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [CreateBuyerScanRequest] createBuyerScanRequest (required):
-  Future<Response> createBuyerScanWithHttpInfo(CreateBuyerScanRequest createBuyerScanRequest,) async {
-    // Verify required params are set.
-    if (createBuyerScanRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerScanRequest');
-    }
-
+  Future<Response> createBuyerScanWithHttpInfo(CreateBuyerScanRequest createBuyerScanRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/scan';
 
     // ignore: prefer_final_locals
-    Object postBody = createBuyerScanRequest;
+    Object? postBody = createBuyerScanRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>['application/json'];
 
 
@@ -317,8 +284,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -329,19 +296,19 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [CreateBuyerScanRequest] createBuyerScanRequest (required):
-  Future<CreateBuyerScanResponse> createBuyerScan(CreateBuyerScanRequest createBuyerScanRequest,) async {
-    final response = await createBuyerScanWithHttpInfo(createBuyerScanRequest,);
+  Future<CreateBuyerScanResponse?> createBuyerScan(CreateBuyerScanRequest createBuyerScanRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createBuyerScanWithHttpInfo(createBuyerScanRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBuyerScanResponse',) as CreateBuyerScanResponse;
     
     }
-    return Future<CreateBuyerScanResponse>.value();
+    return null;
   }
 
   /// Open a Live Shop session.
@@ -353,20 +320,17 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [CreateBuyerScanSessionRequest] createBuyerScanSessionRequest:
-  Future<Response> createBuyerScanSessionWithHttpInfo({ CreateBuyerScanSessionRequest createBuyerScanSessionRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createBuyerScanSessionWithHttpInfo({ CreateBuyerScanSessionRequest? createBuyerScanSessionRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/scan/sessions';
 
     // ignore: prefer_final_locals
-    Object postBody = createBuyerScanSessionRequest;
+    Object? postBody = createBuyerScanSessionRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>['application/json'];
 
 
@@ -377,8 +341,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -389,19 +353,19 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [CreateBuyerScanSessionRequest] createBuyerScanSessionRequest:
-  Future<CreateBuyerScanSessionResponse> createBuyerScanSession({ CreateBuyerScanSessionRequest createBuyerScanSessionRequest, }) async {
-    final response = await createBuyerScanSessionWithHttpInfo( createBuyerScanSessionRequest: createBuyerScanSessionRequest, );
+  Future<CreateBuyerScanSessionResponse?> createBuyerScanSession({ CreateBuyerScanSessionRequest? createBuyerScanSessionRequest, Future<void>? abortTrigger, }) async {
+    final response = await createBuyerScanSessionWithHttpInfo(createBuyerScanSessionRequest: createBuyerScanSessionRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBuyerScanSessionResponse',) as CreateBuyerScanSessionResponse;
     
     }
-    return Future<CreateBuyerScanSessionResponse>.value();
+    return null;
   }
 
   /// Close a Live Shop session.
@@ -411,24 +375,18 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createBuyerScanSessionEndWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createBuyerScanSessionEndWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/scan/sessions/{id}/end'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -439,8 +397,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -449,19 +407,19 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateBuyerScanSessionEndResponse> createBuyerScanSessionEnd(String id,) async {
-    final response = await createBuyerScanSessionEndWithHttpInfo(id,);
+  Future<CreateBuyerScanSessionEndResponse?> createBuyerScanSessionEnd(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createBuyerScanSessionEndWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBuyerScanSessionEndResponse',) as CreateBuyerScanSessionEndResponse;
     
     }
-    return Future<CreateBuyerScanSessionEndResponse>.value();
+    return null;
   }
 
   /// Cheapest source for an item — Crossly first, then other retailers.
@@ -481,35 +439,26 @@ class BuyerCatalogApi {
   ///   What the buyer is looking at, so \"cheaper\" means cheaper than THAT.
   ///
   /// * [String] currency:
-  Future<Response> getBuyerAnywhereWithHttpInfo(String ns, String value, { num pagePriceCents, String currency, }) async {
-    // Verify required params are set.
-    if (ns == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: ns');
-    }
-    if (value == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: value');
-    }
-
+  Future<Response> getBuyerAnywhereWithHttpInfo(String ns, String value, { num? pagePriceCents, String? currency, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/anywhere';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'ns', ns));
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'value', value));
+      queryParams.addAll(_queryParams('', 'ns', ns));
+      queryParams.addAll(_queryParams('', 'value', value));
     if (pagePriceCents != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pagePriceCents', pagePriceCents));
+      queryParams.addAll(_queryParams('', 'pagePriceCents', pagePriceCents));
     }
     if (currency != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'currency', currency));
+      queryParams.addAll(_queryParams('', 'currency', currency));
     }
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -520,8 +469,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -540,19 +489,19 @@ class BuyerCatalogApi {
   ///   What the buyer is looking at, so \"cheaper\" means cheaper than THAT.
   ///
   /// * [String] currency:
-  Future<GetBuyerAnywhereResponse> getBuyerAnywhere(String ns, String value, { num pagePriceCents, String currency, }) async {
-    final response = await getBuyerAnywhereWithHttpInfo(ns, value,  pagePriceCents: pagePriceCents, currency: currency, );
+  Future<GetBuyerAnywhereResponse?> getBuyerAnywhere(String ns, String value, { num? pagePriceCents, String? currency, Future<void>? abortTrigger, }) async {
+    final response = await getBuyerAnywhereWithHttpInfo(ns, value, pagePriceCents: pagePriceCents, currency: currency, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerAnywhereResponse',) as GetBuyerAnywhereResponse;
     
     }
-    return Future<GetBuyerAnywhereResponse>.value();
+    return null;
   }
 
   /// Brands, categories and conditions that currently have stock.
@@ -560,18 +509,17 @@ class BuyerCatalogApi {
   /// The vocabulary the search filters accept. Counts are live, so a filter built from this will never return an empty page for a value that has since sold out.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getBuyerCatalogFacetWithHttpInfo() async {
+  Future<Response> getBuyerCatalogFacetWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/catalog/facets';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -582,27 +530,27 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Brands, categories and conditions that currently have stock.
   ///
   /// The vocabulary the search filters accept. Counts are live, so a filter built from this will never return an empty page for a value that has since sold out.
-  Future<GetBuyerCatalogFacetResponse> getBuyerCatalogFacet() async {
-    final response = await getBuyerCatalogFacetWithHttpInfo();
+  Future<GetBuyerCatalogFacetResponse?> getBuyerCatalogFacet({ Future<void>? abortTrigger, }) async {
+    final response = await getBuyerCatalogFacetWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerCatalogFacetResponse',) as GetBuyerCatalogFacetResponse;
     
     }
-    return Future<GetBuyerCatalogFacetResponse>.value();
+    return null;
   }
 
   /// Display-only exchange rates (units per 1 USD).
@@ -610,18 +558,17 @@ class BuyerCatalogApi {
   /// ECB daily reference rates rebased to US dollars: `rates.EUR = 0.92` means $1 ≈ €0.92. `asOf` is the ECB publication date (null until the first refresh). For showing an approximate price only — every Crossly price and charge is in USD, and the card issuer sets the final exchange rate.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getBuyerCatalogFxWithHttpInfo() async {
+  Future<Response> getBuyerCatalogFxWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/catalog/fx';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -632,27 +579,27 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Display-only exchange rates (units per 1 USD).
   ///
   /// ECB daily reference rates rebased to US dollars: `rates.EUR = 0.92` means $1 ≈ €0.92. `asOf` is the ECB publication date (null until the first refresh). For showing an approximate price only — every Crossly price and charge is in USD, and the card issuer sets the final exchange rate.
-  Future<GetBuyerCatalogFxResponse> getBuyerCatalogFx() async {
-    final response = await getBuyerCatalogFxWithHttpInfo();
+  Future<GetBuyerCatalogFxResponse?> getBuyerCatalogFx({ Future<void>? abortTrigger, }) async {
+    final response = await getBuyerCatalogFxWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerCatalogFxResponse',) as GetBuyerCatalogFxResponse;
     
     }
-    return Future<GetBuyerCatalogFxResponse>.value();
+    return null;
   }
 
   /// One listing, in full.
@@ -662,24 +609,18 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> getBuyerCatalogListingWithHttpInfo(String slug,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> getBuyerCatalogListingWithHttpInfo(String slug, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/catalog/listings/{slug}'
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -690,8 +631,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -700,19 +641,19 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<GetBuyerCatalogListingResponse> getBuyerCatalogListing(String slug,) async {
-    final response = await getBuyerCatalogListingWithHttpInfo(slug,);
+  Future<GetBuyerCatalogListingResponse?> getBuyerCatalogListing(String slug, { Future<void>? abortTrigger, }) async {
+    final response = await getBuyerCatalogListingWithHttpInfo(slug, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerCatalogListingResponse',) as GetBuyerCatalogListingResponse;
     
     }
-    return Future<GetBuyerCatalogListingResponse>.value();
+    return null;
   }
 
   /// Is it still buyable, and at what price.
@@ -724,24 +665,18 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> getBuyerCatalogListingAvailabilityWithHttpInfo(String slug,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> getBuyerCatalogListingAvailabilityWithHttpInfo(String slug, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/catalog/listings/{slug}/availability'
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -752,8 +687,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -764,19 +699,19 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<GetBuyerCatalogListingAvailabilityResponse> getBuyerCatalogListingAvailability(String slug,) async {
-    final response = await getBuyerCatalogListingAvailabilityWithHttpInfo(slug,);
+  Future<GetBuyerCatalogListingAvailabilityResponse?> getBuyerCatalogListingAvailability(String slug, { Future<void>? abortTrigger, }) async {
+    final response = await getBuyerCatalogListingAvailabilityWithHttpInfo(slug, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerCatalogListingAvailabilityResponse',) as GetBuyerCatalogListingAvailabilityResponse;
     
     }
-    return Future<GetBuyerCatalogListingAvailabilityResponse>.value();
+    return null;
   }
 
   /// Shipping services and prices to a destination.
@@ -796,37 +731,31 @@ class BuyerCatalogApi {
   /// * [String] country:
   ///
   /// * [int] quantity:
-  Future<Response> getBuyerCatalogListingShippingWithHttpInfo(String slug, { String zip, String state, String country, int quantity, }) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> getBuyerCatalogListingShippingWithHttpInfo(String slug, { String? zip, String? state, String? country, int? quantity, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/catalog/listings/{slug}/shipping'
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (zip != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'zip', zip));
+      queryParams.addAll(_queryParams('', 'zip', zip));
     }
     if (state != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'state', state));
+      queryParams.addAll(_queryParams('', 'state', state));
     }
     if (country != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'country', country));
+      queryParams.addAll(_queryParams('', 'country', country));
     }
     if (quantity != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'quantity', quantity));
+      queryParams.addAll(_queryParams('', 'quantity', quantity));
     }
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -837,8 +766,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -857,19 +786,19 @@ class BuyerCatalogApi {
   /// * [String] country:
   ///
   /// * [int] quantity:
-  Future<GetBuyerCatalogListingShippingResponse> getBuyerCatalogListingShipping(String slug, { String zip, String state, String country, int quantity, }) async {
-    final response = await getBuyerCatalogListingShippingWithHttpInfo(slug,  zip: zip, state: state, country: country, quantity: quantity, );
+  Future<GetBuyerCatalogListingShippingResponse?> getBuyerCatalogListingShipping(String slug, { String? zip, String? state, String? country, int? quantity, Future<void>? abortTrigger, }) async {
+    final response = await getBuyerCatalogListingShippingWithHttpInfo(slug, zip: zip, state: state, country: country, quantity: quantity, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerCatalogListingShippingResponse',) as GetBuyerCatalogListingShippingResponse;
     
     }
-    return Future<GetBuyerCatalogListingShippingResponse>.value();
+    return null;
   }
 
   /// Import duties, taxes and fees to a country (landed cost).
@@ -887,35 +816,26 @@ class BuyerCatalogApi {
   /// * [String] postalCode:
   ///
   /// * [int] quantity:
-  Future<Response> getBuyerListingLandedCostWithHttpInfo(String country, String slug, { String postalCode, int quantity, }) async {
-    // Verify required params are set.
-    if (country == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: country');
-    }
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> getBuyerListingLandedCostWithHttpInfo(String country, String slug, { String? postalCode, int? quantity, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/listings/{slug}/landed-cost'
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'country', country));
+      queryParams.addAll(_queryParams('', 'country', country));
     if (postalCode != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'postalCode', postalCode));
+      queryParams.addAll(_queryParams('', 'postalCode', postalCode));
     }
     if (quantity != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'quantity', quantity));
+      queryParams.addAll(_queryParams('', 'quantity', quantity));
     }
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -926,8 +846,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -944,19 +864,19 @@ class BuyerCatalogApi {
   /// * [String] postalCode:
   ///
   /// * [int] quantity:
-  Future<GetBuyerListingLandedCostResponse> getBuyerListingLandedCost(String country, String slug, { String postalCode, int quantity, }) async {
-    final response = await getBuyerListingLandedCostWithHttpInfo(country, slug,  postalCode: postalCode, quantity: quantity, );
+  Future<GetBuyerListingLandedCostResponse?> getBuyerListingLandedCost(String country, String slug, { String? postalCode, int? quantity, Future<void>? abortTrigger, }) async {
+    final response = await getBuyerListingLandedCostWithHttpInfo(country, slug, postalCode: postalCode, quantity: quantity, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerListingLandedCostResponse',) as GetBuyerListingLandedCostResponse;
     
     }
-    return Future<GetBuyerListingLandedCostResponse>.value();
+    return null;
   }
 
   /// One trip and everything it found.
@@ -968,24 +888,18 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getBuyerScanSessionWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getBuyerScanSessionWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/scan/sessions/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -996,8 +910,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1008,19 +922,19 @@ class BuyerCatalogApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetBuyerScanSessionResponse> getBuyerScanSession(String id,) async {
-    final response = await getBuyerScanSessionWithHttpInfo(id,);
+  Future<GetBuyerScanSessionResponse?> getBuyerScanSession(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getBuyerScanSessionWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerScanSessionResponse',) as GetBuyerScanSessionResponse;
     
     }
-    return Future<GetBuyerScanSessionResponse>.value();
+    return null;
   }
 
   /// Browse the way the shop does — buying format, returns, size, color, sold items, Best Match.
@@ -1084,84 +998,81 @@ class BuyerCatalogApi {
   /// * [String] state:
   ///
   /// * [String] zip:
-  Future<Response> listBuyerCatalogBrowseWithHttpInfo({ String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, int minPriceCents, int maxPriceCents, int page, int limit, String brand, String condition, String category, String subcategory, String freeShipping, String localPickup, String deals, String state, String zip, }) async {
-    // Verify required params are set.
-
+  Future<Response> listBuyerCatalogBrowseWithHttpInfo({ String? q, String? format, String? returns, String? sold, String? size, String? color, String? shipsTo, String? sort, int? minPriceCents, int? maxPriceCents, int? page, int? limit, String? brand, String? condition, String? category, String? subcategory, String? freeShipping, String? localPickup, String? deals, String? state, String? zip, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/catalog/browse';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (format != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'format', format));
+      queryParams.addAll(_queryParams('', 'format', format));
     }
     if (returns != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'returns', returns));
+      queryParams.addAll(_queryParams('', 'returns', returns));
     }
     if (sold != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sold', sold));
+      queryParams.addAll(_queryParams('', 'sold', sold));
     }
     if (size != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'size', size));
+      queryParams.addAll(_queryParams('', 'size', size));
     }
     if (color != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'color', color));
+      queryParams.addAll(_queryParams('', 'color', color));
     }
     if (shipsTo != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'shipsTo', shipsTo));
+      queryParams.addAll(_queryParams('', 'shipsTo', shipsTo));
     }
     if (sort != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+      queryParams.addAll(_queryParams('', 'sort', sort));
     }
     if (minPriceCents != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'minPriceCents', minPriceCents));
+      queryParams.addAll(_queryParams('', 'minPriceCents', minPriceCents));
     }
     if (maxPriceCents != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'maxPriceCents', maxPriceCents));
+      queryParams.addAll(_queryParams('', 'maxPriceCents', maxPriceCents));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (brand != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+      queryParams.addAll(_queryParams('', 'brand', brand));
     }
     if (condition != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'condition', condition));
+      queryParams.addAll(_queryParams('', 'condition', condition));
     }
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (subcategory != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'subcategory', subcategory));
+      queryParams.addAll(_queryParams('', 'subcategory', subcategory));
     }
     if (freeShipping != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'freeShipping', freeShipping));
+      queryParams.addAll(_queryParams('', 'freeShipping', freeShipping));
     }
     if (localPickup != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'localPickup', localPickup));
+      queryParams.addAll(_queryParams('', 'localPickup', localPickup));
     }
     if (deals != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'deals', deals));
+      queryParams.addAll(_queryParams('', 'deals', deals));
     }
     if (state != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'state', state));
+      queryParams.addAll(_queryParams('', 'state', state));
     }
     if (zip != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'zip', zip));
+      queryParams.addAll(_queryParams('', 'zip', zip));
     }
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -1172,8 +1083,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1236,19 +1147,19 @@ class BuyerCatalogApi {
   /// * [String] state:
   ///
   /// * [String] zip:
-  Future<ListBuyerCatalogBrowseResponse> listBuyerCatalogBrowse({ String q, String format, String returns, String sold, String size, String color, String shipsTo, String sort, int minPriceCents, int maxPriceCents, int page, int limit, String brand, String condition, String category, String subcategory, String freeShipping, String localPickup, String deals, String state, String zip, }) async {
-    final response = await listBuyerCatalogBrowseWithHttpInfo( q: q, format: format, returns: returns, sold: sold, size: size, color: color, shipsTo: shipsTo, sort: sort, minPriceCents: minPriceCents, maxPriceCents: maxPriceCents, page: page, limit: limit, brand: brand, condition: condition, category: category, subcategory: subcategory, freeShipping: freeShipping, localPickup: localPickup, deals: deals, state: state, zip: zip, );
+  Future<ListBuyerCatalogBrowseResponse?> listBuyerCatalogBrowse({ String? q, String? format, String? returns, String? sold, String? size, String? color, String? shipsTo, String? sort, int? minPriceCents, int? maxPriceCents, int? page, int? limit, String? brand, String? condition, String? category, String? subcategory, String? freeShipping, String? localPickup, String? deals, String? state, String? zip, Future<void>? abortTrigger, }) async {
+    final response = await listBuyerCatalogBrowseWithHttpInfo(q: q, format: format, returns: returns, sold: sold, size: size, color: color, shipsTo: shipsTo, sort: sort, minPriceCents: minPriceCents, maxPriceCents: maxPriceCents, page: page, limit: limit, brand: brand, condition: condition, category: category, subcategory: subcategory, freeShipping: freeShipping, localPickup: localPickup, deals: deals, state: state, zip: zip, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBuyerCatalogBrowseResponse',) as ListBuyerCatalogBrowseResponse;
     
     }
-    return Future<ListBuyerCatalogBrowseResponse>.value();
+    return null;
   }
 
   /// What THIS listing has sold for, newest first (last 50), with the median.
@@ -1261,24 +1172,18 @@ class BuyerCatalogApi {
   ///
   /// * [String] slug (required):
   ///   The listing slug.
-  Future<Response> listBuyerCatalogListingSoldHistoryWithHttpInfo(String slug,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> listBuyerCatalogListingSoldHistoryWithHttpInfo(String slug, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/catalog/listings/{slug}/sold-history'
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -1289,8 +1194,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1302,19 +1207,19 @@ class BuyerCatalogApi {
   ///
   /// * [String] slug (required):
   ///   The listing slug.
-  Future<ListBuyerCatalogListingSoldHistoryResponse> listBuyerCatalogListingSoldHistory(String slug,) async {
-    final response = await listBuyerCatalogListingSoldHistoryWithHttpInfo(slug,);
+  Future<ListBuyerCatalogListingSoldHistoryResponse?> listBuyerCatalogListingSoldHistory(String slug, { Future<void>? abortTrigger, }) async {
+    final response = await listBuyerCatalogListingSoldHistoryWithHttpInfo(slug, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBuyerCatalogListingSoldHistoryResponse',) as ListBuyerCatalogListingSoldHistoryResponse;
     
     }
-    return Future<ListBuyerCatalogListingSoldHistoryResponse>.value();
+    return null;
   }
 
   /// Search the Crossly catalogue.
@@ -1348,57 +1253,54 @@ class BuyerCatalogApi {
   /// * [num] limit:
   ///
   /// * [String] cursor:
-  Future<Response> listBuyerCatalogSearchWithHttpInfo({ String q, String brand, String category, String condition, String seller, num minPriceCents, num maxPriceCents, String listedAfter, String inStockOnly, String sort, num limit, String cursor, }) async {
-    // Verify required params are set.
-
+  Future<Response> listBuyerCatalogSearchWithHttpInfo({ String? q, String? brand, String? category, String? condition, String? seller, num? minPriceCents, num? maxPriceCents, String? listedAfter, String? inStockOnly, String? sort, num? limit, String? cursor, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/catalog/search';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (brand != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'brand', brand));
+      queryParams.addAll(_queryParams('', 'brand', brand));
     }
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (condition != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'condition', condition));
+      queryParams.addAll(_queryParams('', 'condition', condition));
     }
     if (seller != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'seller', seller));
+      queryParams.addAll(_queryParams('', 'seller', seller));
     }
     if (minPriceCents != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'minPriceCents', minPriceCents));
+      queryParams.addAll(_queryParams('', 'minPriceCents', minPriceCents));
     }
     if (maxPriceCents != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'maxPriceCents', maxPriceCents));
+      queryParams.addAll(_queryParams('', 'maxPriceCents', maxPriceCents));
     }
     if (listedAfter != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'listedAfter', listedAfter));
+      queryParams.addAll(_queryParams('', 'listedAfter', listedAfter));
     }
     if (inStockOnly != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'inStockOnly', inStockOnly));
+      queryParams.addAll(_queryParams('', 'inStockOnly', inStockOnly));
     }
     if (sort != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+      queryParams.addAll(_queryParams('', 'sort', sort));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (cursor != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cursor', cursor));
+      queryParams.addAll(_queryParams('', 'cursor', cursor));
     }
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -1409,8 +1311,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1443,19 +1345,19 @@ class BuyerCatalogApi {
   /// * [num] limit:
   ///
   /// * [String] cursor:
-  Future<ListBuyerCatalogSearchResponse> listBuyerCatalogSearch({ String q, String brand, String category, String condition, String seller, num minPriceCents, num maxPriceCents, String listedAfter, String inStockOnly, String sort, num limit, String cursor, }) async {
-    final response = await listBuyerCatalogSearchWithHttpInfo( q: q, brand: brand, category: category, condition: condition, seller: seller, minPriceCents: minPriceCents, maxPriceCents: maxPriceCents, listedAfter: listedAfter, inStockOnly: inStockOnly, sort: sort, limit: limit, cursor: cursor, );
+  Future<ListBuyerCatalogSearchResponse?> listBuyerCatalogSearch({ String? q, String? brand, String? category, String? condition, String? seller, num? minPriceCents, num? maxPriceCents, String? listedAfter, String? inStockOnly, String? sort, num? limit, String? cursor, Future<void>? abortTrigger, }) async {
+    final response = await listBuyerCatalogSearchWithHttpInfo(q: q, brand: brand, category: category, condition: condition, seller: seller, minPriceCents: minPriceCents, maxPriceCents: maxPriceCents, listedAfter: listedAfter, inStockOnly: inStockOnly, sort: sort, limit: limit, cursor: cursor, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBuyerCatalogSearchResponse',) as ListBuyerCatalogSearchResponse;
     
     }
-    return Future<ListBuyerCatalogSearchResponse>.value();
+    return null;
   }
 
   /// Find a seller by shop handle or shop name.
@@ -1471,28 +1373,22 @@ class BuyerCatalogApi {
   ///
   /// * [int] limit:
   ///   How many shops to return.
-  Future<Response> listBuyerCatalogSellersWithHttpInfo(String q, { int limit, }) async {
-    // Verify required params are set.
-    if (q == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: q');
-    }
-
+  Future<Response> listBuyerCatalogSellersWithHttpInfo(String q, { int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/catalog/sellers';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -1503,8 +1399,8 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1519,36 +1415,35 @@ class BuyerCatalogApi {
   ///
   /// * [int] limit:
   ///   How many shops to return.
-  Future<ListBuyerCatalogSellersResponse> listBuyerCatalogSellers(String q, { int limit, }) async {
-    final response = await listBuyerCatalogSellersWithHttpInfo(q,  limit: limit, );
+  Future<ListBuyerCatalogSellersResponse?> listBuyerCatalogSellers(String q, { int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listBuyerCatalogSellersWithHttpInfo(q, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBuyerCatalogSellersResponse',) as ListBuyerCatalogSellersResponse;
     
     }
-    return Future<ListBuyerCatalogSellersResponse>.value();
+    return null;
   }
 
   /// Your scanning trips, newest first.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listBuyerScanSessionsWithHttpInfo() async {
+  Future<Response> listBuyerScanSessionsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/scan/sessions';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -1559,24 +1454,24 @@ class BuyerCatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your scanning trips, newest first.
-  Future<ListBuyerScanSessionsResponse> listBuyerScanSessions() async {
-    final response = await listBuyerScanSessionsWithHttpInfo();
+  Future<ListBuyerScanSessionsResponse?> listBuyerScanSessions({ Future<void>? abortTrigger, }) async {
+    final response = await listBuyerScanSessionsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListBuyerScanSessionsResponse',) as ListBuyerScanSessionsResponse;
     
     }
-    return Future<ListBuyerScanSessionsResponse>.value();
+    return null;
   }
 }

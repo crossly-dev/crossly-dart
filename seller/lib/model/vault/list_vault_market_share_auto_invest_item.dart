@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,22 +13,22 @@ part of openapi.api;
 class ListVaultMarketShareAutoInvestItem {
   /// Returns a new [ListVaultMarketShareAutoInvestItem] instance.
   ListVaultMarketShareAutoInvestItem({
-    @required this.id,
-    @required this.venue,
-    @required this.practice,
-    @required this.targetKind,
+    required this.id,
+    required this.venue,
+    required this.practice,
+    required this.targetKind,
     this.basketId,
     this.targets = const [],
-    @required this.amountCents,
-    @required this.every,
-    @required this.carryCents,
-    @required this.maxPremiumBps,
-    @required this.rebalance,
-    @required this.status,
+    required this.amountCents,
+    required this.every,
+    required this.carryCents,
+    required this.maxPremiumBps,
+    required this.rebalance,
+    required this.status,
     this.nextRunAt,
     this.lastRunAt,
-    @required this.createdAt,
-    @required this.note,
+    required this.createdAt,
+    required this.note,
   });
 
   String id;
@@ -39,7 +39,7 @@ class ListVaultMarketShareAutoInvestItem {
 
   ListVaultMarketShareAutoInvestItemTargetKindEnum targetKind;
 
-  String basketId;
+  String? basketId;
 
   List<SeriesIdWeightBps> targets;
 
@@ -55,9 +55,9 @@ class ListVaultMarketShareAutoInvestItem {
 
   ListVaultMarketShareAutoInvestItemStatusEnum status;
 
-  String nextRunAt;
+  String? nextRunAt;
 
-  String lastRunAt;
+  String? lastRunAt;
 
   String createdAt;
 
@@ -65,169 +65,235 @@ class ListVaultMarketShareAutoInvestItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketShareAutoInvestItem &&
-     other.id == id &&
-     other.venue == venue &&
-     other.practice == practice &&
-     other.targetKind == targetKind &&
-     other.basketId == basketId &&
-     other.targets == targets &&
-     other.amountCents == amountCents &&
-     other.every == every &&
-     other.carryCents == carryCents &&
-     other.maxPremiumBps == maxPremiumBps &&
-     other.rebalance == rebalance &&
-     other.status == status &&
-     other.nextRunAt == nextRunAt &&
-     other.lastRunAt == lastRunAt &&
-     other.createdAt == createdAt &&
-     other.note == note;
+    other.id == id &&
+    other.venue == venue &&
+    other.practice == practice &&
+    other.targetKind == targetKind &&
+    other.basketId == basketId &&
+    _deepEquality.equals(other.targets, targets) &&
+    other.amountCents == amountCents &&
+    other.every == every &&
+    other.carryCents == carryCents &&
+    other.maxPremiumBps == maxPremiumBps &&
+    other.rebalance == rebalance &&
+    other.status == status &&
+    other.nextRunAt == nextRunAt &&
+    other.lastRunAt == lastRunAt &&
+    other.createdAt == createdAt &&
+    other.note == note;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (venue == null ? 0 : venue.hashCode) +
-    (practice == null ? 0 : practice.hashCode) +
-    (targetKind == null ? 0 : targetKind.hashCode) +
-    (basketId == null ? 0 : basketId.hashCode) +
-    (targets == null ? 0 : targets.hashCode) +
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (every == null ? 0 : every.hashCode) +
-    (carryCents == null ? 0 : carryCents.hashCode) +
-    (maxPremiumBps == null ? 0 : maxPremiumBps.hashCode) +
-    (rebalance == null ? 0 : rebalance.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (nextRunAt == null ? 0 : nextRunAt.hashCode) +
-    (lastRunAt == null ? 0 : lastRunAt.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (note == null ? 0 : note.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (venue.hashCode) +
+    (practice.hashCode) +
+    (targetKind.hashCode) +
+    (basketId == null ? 0 : basketId!.hashCode) +
+    (targets.hashCode) +
+    (amountCents.hashCode) +
+    (every.hashCode) +
+    (carryCents.hashCode) +
+    (maxPremiumBps.hashCode) +
+    (rebalance.hashCode) +
+    (status.hashCode) +
+    (nextRunAt == null ? 0 : nextRunAt!.hashCode) +
+    (lastRunAt == null ? 0 : lastRunAt!.hashCode) +
+    (createdAt.hashCode) +
+    (note.hashCode);
 
   @override
   String toString() => 'ListVaultMarketShareAutoInvestItem[id=$id, venue=$venue, practice=$practice, targetKind=$targetKind, basketId=$basketId, targets=$targets, amountCents=$amountCents, every=$every, carryCents=$carryCents, maxPremiumBps=$maxPremiumBps, rebalance=$rebalance, status=$status, nextRunAt=$nextRunAt, lastRunAt=$lastRunAt, createdAt=$createdAt, note=$note]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'venue'] = venue;
-      json[r'practice'] = practice;
-      json[r'targetKind'] = targetKind;
-    if (basketId != null) {
-      json[r'basketId'] = basketId;
+      json[r'id'] = this.id;
+      json[r'venue'] = this.venue;
+      json[r'practice'] = this.practice;
+      json[r'targetKind'] = this.targetKind;
+    if (this.basketId != null) {
+      json[r'basketId'] = this.basketId;
+    } else {
+      json[r'basketId'] = null;
     }
-      json[r'targets'] = targets;
-      json[r'amountCents'] = amountCents;
-      json[r'every'] = every;
-      json[r'carryCents'] = carryCents;
-      json[r'maxPremiumBps'] = maxPremiumBps;
-      json[r'rebalance'] = rebalance;
-      json[r'status'] = status;
-    if (nextRunAt != null) {
-      json[r'nextRunAt'] = nextRunAt;
+      json[r'targets'] = this.targets;
+      json[r'amountCents'] = this.amountCents;
+      json[r'every'] = this.every;
+      json[r'carryCents'] = this.carryCents;
+      json[r'maxPremiumBps'] = this.maxPremiumBps;
+      json[r'rebalance'] = this.rebalance;
+      json[r'status'] = this.status;
+    if (this.nextRunAt != null) {
+      json[r'nextRunAt'] = this.nextRunAt;
+    } else {
+      json[r'nextRunAt'] = null;
     }
-    if (lastRunAt != null) {
-      json[r'lastRunAt'] = lastRunAt;
+    if (this.lastRunAt != null) {
+      json[r'lastRunAt'] = this.lastRunAt;
+    } else {
+      json[r'lastRunAt'] = null;
     }
-      json[r'createdAt'] = createdAt;
-      json[r'note'] = note;
+      json[r'createdAt'] = this.createdAt;
+      json[r'note'] = this.note;
     return json;
   }
 
   /// Returns a new [ListVaultMarketShareAutoInvestItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketShareAutoInvestItem fromJson(dynamic value) {
+  static ListVaultMarketShareAutoInvestItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListVaultMarketShareAutoInvestItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListVaultMarketShareAutoInvestItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'venue'), 'Required key "ListVaultMarketShareAutoInvestItem[venue]" is missing from JSON.');
+        assert(json[r'venue'] != null, 'Required key "ListVaultMarketShareAutoInvestItem[venue]" has a null value in JSON.');
+        assert(json.containsKey(r'practice'), 'Required key "ListVaultMarketShareAutoInvestItem[practice]" is missing from JSON.');
+        assert(json[r'practice'] != null, 'Required key "ListVaultMarketShareAutoInvestItem[practice]" has a null value in JSON.');
+        assert(json.containsKey(r'targetKind'), 'Required key "ListVaultMarketShareAutoInvestItem[targetKind]" is missing from JSON.');
+        assert(json[r'targetKind'] != null, 'Required key "ListVaultMarketShareAutoInvestItem[targetKind]" has a null value in JSON.');
+        assert(json.containsKey(r'targets'), 'Required key "ListVaultMarketShareAutoInvestItem[targets]" is missing from JSON.');
+        assert(json[r'targets'] != null, 'Required key "ListVaultMarketShareAutoInvestItem[targets]" has a null value in JSON.');
+        assert(json.containsKey(r'amountCents'), 'Required key "ListVaultMarketShareAutoInvestItem[amountCents]" is missing from JSON.');
+        assert(json[r'amountCents'] != null, 'Required key "ListVaultMarketShareAutoInvestItem[amountCents]" has a null value in JSON.');
+        assert(json.containsKey(r'every'), 'Required key "ListVaultMarketShareAutoInvestItem[every]" is missing from JSON.');
+        assert(json[r'every'] != null, 'Required key "ListVaultMarketShareAutoInvestItem[every]" has a null value in JSON.');
+        assert(json.containsKey(r'carryCents'), 'Required key "ListVaultMarketShareAutoInvestItem[carryCents]" is missing from JSON.');
+        assert(json[r'carryCents'] != null, 'Required key "ListVaultMarketShareAutoInvestItem[carryCents]" has a null value in JSON.');
+        assert(json.containsKey(r'maxPremiumBps'), 'Required key "ListVaultMarketShareAutoInvestItem[maxPremiumBps]" is missing from JSON.');
+        assert(json[r'maxPremiumBps'] != null, 'Required key "ListVaultMarketShareAutoInvestItem[maxPremiumBps]" has a null value in JSON.');
+        assert(json.containsKey(r'rebalance'), 'Required key "ListVaultMarketShareAutoInvestItem[rebalance]" is missing from JSON.');
+        assert(json[r'rebalance'] != null, 'Required key "ListVaultMarketShareAutoInvestItem[rebalance]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListVaultMarketShareAutoInvestItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListVaultMarketShareAutoInvestItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListVaultMarketShareAutoInvestItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListVaultMarketShareAutoInvestItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'note'), 'Required key "ListVaultMarketShareAutoInvestItem[note]" is missing from JSON.');
+        assert(json[r'note'] != null, 'Required key "ListVaultMarketShareAutoInvestItem[note]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketShareAutoInvestItem(
-        id: mapValueOfType<String>(json, r'id'),
-        venue: mapValueOfType<String>(json, r'venue'),
-        practice: mapValueOfType<bool>(json, r'practice'),
-        targetKind: ListVaultMarketShareAutoInvestItemTargetKindEnum.fromJson(json[r'targetKind']),
+        id: mapValueOfType<String>(json, r'id')!,
+        venue: mapValueOfType<String>(json, r'venue')!,
+        practice: mapValueOfType<bool>(json, r'practice')!,
+        targetKind: ListVaultMarketShareAutoInvestItemTargetKindEnum.fromJson(json[r'targetKind'])!,
         basketId: mapValueOfType<String>(json, r'basketId'),
         targets: SeriesIdWeightBps.listFromJson(json[r'targets']),
-        amountCents: json[r'amountCents'] == null
-          ? null
-          : num.parse(json[r'amountCents'].toString()),
-        every: ListVaultMarketShareAutoInvestItemEveryEnum.fromJson(json[r'every']),
-        carryCents: json[r'carryCents'] == null
-          ? null
-          : num.parse(json[r'carryCents'].toString()),
-        maxPremiumBps: json[r'maxPremiumBps'] == null
-          ? null
-          : num.parse(json[r'maxPremiumBps'].toString()),
-        rebalance: mapValueOfType<bool>(json, r'rebalance'),
-        status: ListVaultMarketShareAutoInvestItemStatusEnum.fromJson(json[r'status']),
+        amountCents: num.parse('${json[r'amountCents']}'),
+        every: ListVaultMarketShareAutoInvestItemEveryEnum.fromJson(json[r'every'])!,
+        carryCents: num.parse('${json[r'carryCents']}'),
+        maxPremiumBps: num.parse('${json[r'maxPremiumBps']}'),
+        rebalance: mapValueOfType<bool>(json, r'rebalance')!,
+        status: ListVaultMarketShareAutoInvestItemStatusEnum.fromJson(json[r'status'])!,
         nextRunAt: mapValueOfType<String>(json, r'nextRunAt'),
         lastRunAt: mapValueOfType<String>(json, r'lastRunAt'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        note: mapValueOfType<String>(json, r'note'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        note: mapValueOfType<String>(json, r'note')!,
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketShareAutoInvestItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketShareAutoInvestItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketShareAutoInvestItem>[];
+  static List<ListVaultMarketShareAutoInvestItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketShareAutoInvestItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketShareAutoInvestItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketShareAutoInvestItem> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketShareAutoInvestItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketShareAutoInvestItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketShareAutoInvestItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketShareAutoInvestItem-objects as value to a dart map
-  static Map<String, List<ListVaultMarketShareAutoInvestItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketShareAutoInvestItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketShareAutoInvestItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketShareAutoInvestItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketShareAutoInvestItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'venue',
+    'practice',
+    'targetKind',
+    'targets',
+    'amountCents',
+    'every',
+    'carryCents',
+    'maxPremiumBps',
+    'rebalance',
+    'status',
+    'createdAt',
+    'note',
+  };
 }
 
 
-class ListVaultMarketShareAutoInvestItemTargetKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketShareAutoInvestItemTargetKindEnum._(this.value);
+enum ListVaultMarketShareAutoInvestItemTargetKindEnum {
+  series._(r'series'),
+  basket._(r'basket'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketShareAutoInvestItemTargetKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const series = ListVaultMarketShareAutoInvestItemTargetKindEnum._(r'series');
-  static const basket = ListVaultMarketShareAutoInvestItemTargetKindEnum._(r'basket');
+  /// Returns the instance of [ListVaultMarketShareAutoInvestItemTargetKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketShareAutoInvestItemTargetKindEnum? fromJson(dynamic value) => ListVaultMarketShareAutoInvestItemTargetKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketShareAutoInvestItemTargetKindEnum].
-  static const values = <ListVaultMarketShareAutoInvestItemTargetKindEnum>[
-    series,
-    basket,
-  ];
-
-  static ListVaultMarketShareAutoInvestItemTargetKindEnum fromJson(dynamic value) =>
-    ListVaultMarketShareAutoInvestItemTargetKindEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketShareAutoInvestItemTargetKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketShareAutoInvestItemTargetKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketShareAutoInvestItemTargetKindEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketShareAutoInvestItemTargetKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketShareAutoInvestItemTargetKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketShareAutoInvestItemTargetKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketShareAutoInvestItemTargetKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketShareAutoInvestItemTargetKindEnum] to String,
@@ -237,9 +303,10 @@ class ListVaultMarketShareAutoInvestItemTargetKindEnumTypeTransformer {
 
   const ListVaultMarketShareAutoInvestItemTargetKindEnumTypeTransformer._();
 
-  String encode(ListVaultMarketShareAutoInvestItemTargetKindEnum data) => data.value;
+  String encode(ListVaultMarketShareAutoInvestItemTargetKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketShareAutoInvestItemTargetKindEnum.
+  /// Returns the instance of [ListVaultMarketShareAutoInvestItemTargetKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -247,13 +314,16 @@ class ListVaultMarketShareAutoInvestItemTargetKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketShareAutoInvestItemTargetKindEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketShareAutoInvestItemTargetKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketShareAutoInvestItemTargetKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'series': return ListVaultMarketShareAutoInvestItemTargetKindEnum.series;
         case r'basket': return ListVaultMarketShareAutoInvestItemTargetKindEnum.basket;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -261,40 +331,47 @@ class ListVaultMarketShareAutoInvestItemTargetKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketShareAutoInvestItemTargetKindEnumTypeTransformer] instance.
-  static ListVaultMarketShareAutoInvestItemTargetKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketShareAutoInvestItemTargetKindEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketShareAutoInvestItemEveryEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketShareAutoInvestItemEveryEnum._(this.value);
+enum ListVaultMarketShareAutoInvestItemEveryEnum {
+  weekly._(r'weekly'),
+  monthly._(r'monthly'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketShareAutoInvestItemEveryEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const weekly = ListVaultMarketShareAutoInvestItemEveryEnum._(r'weekly');
-  static const monthly = ListVaultMarketShareAutoInvestItemEveryEnum._(r'monthly');
+  /// Returns the instance of [ListVaultMarketShareAutoInvestItemEveryEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketShareAutoInvestItemEveryEnum? fromJson(dynamic value) => ListVaultMarketShareAutoInvestItemEveryEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketShareAutoInvestItemEveryEnum].
-  static const values = <ListVaultMarketShareAutoInvestItemEveryEnum>[
-    weekly,
-    monthly,
-  ];
-
-  static ListVaultMarketShareAutoInvestItemEveryEnum fromJson(dynamic value) =>
-    ListVaultMarketShareAutoInvestItemEveryEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketShareAutoInvestItemEveryEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketShareAutoInvestItemEveryEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketShareAutoInvestItemEveryEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketShareAutoInvestItemEveryEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketShareAutoInvestItemEveryEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketShareAutoInvestItemEveryEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketShareAutoInvestItemEveryEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketShareAutoInvestItemEveryEnum] to String,
@@ -304,9 +381,10 @@ class ListVaultMarketShareAutoInvestItemEveryEnumTypeTransformer {
 
   const ListVaultMarketShareAutoInvestItemEveryEnumTypeTransformer._();
 
-  String encode(ListVaultMarketShareAutoInvestItemEveryEnum data) => data.value;
+  String encode(ListVaultMarketShareAutoInvestItemEveryEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketShareAutoInvestItemEveryEnum.
+  /// Returns the instance of [ListVaultMarketShareAutoInvestItemEveryEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -314,13 +392,16 @@ class ListVaultMarketShareAutoInvestItemEveryEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketShareAutoInvestItemEveryEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketShareAutoInvestItemEveryEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketShareAutoInvestItemEveryEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'weekly': return ListVaultMarketShareAutoInvestItemEveryEnum.weekly;
         case r'monthly': return ListVaultMarketShareAutoInvestItemEveryEnum.monthly;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -328,42 +409,48 @@ class ListVaultMarketShareAutoInvestItemEveryEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketShareAutoInvestItemEveryEnumTypeTransformer] instance.
-  static ListVaultMarketShareAutoInvestItemEveryEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketShareAutoInvestItemEveryEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketShareAutoInvestItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketShareAutoInvestItemStatusEnum._(this.value);
+enum ListVaultMarketShareAutoInvestItemStatusEnum {
+  active._(r'active'),
+  paused._(r'paused'),
+  cancelled._(r'cancelled'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketShareAutoInvestItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = ListVaultMarketShareAutoInvestItemStatusEnum._(r'active');
-  static const paused = ListVaultMarketShareAutoInvestItemStatusEnum._(r'paused');
-  static const cancelled = ListVaultMarketShareAutoInvestItemStatusEnum._(r'cancelled');
+  /// Returns the instance of [ListVaultMarketShareAutoInvestItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketShareAutoInvestItemStatusEnum? fromJson(dynamic value) => ListVaultMarketShareAutoInvestItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketShareAutoInvestItemStatusEnum].
-  static const values = <ListVaultMarketShareAutoInvestItemStatusEnum>[
-    active,
-    paused,
-    cancelled,
-  ];
-
-  static ListVaultMarketShareAutoInvestItemStatusEnum fromJson(dynamic value) =>
-    ListVaultMarketShareAutoInvestItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketShareAutoInvestItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketShareAutoInvestItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketShareAutoInvestItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketShareAutoInvestItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketShareAutoInvestItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketShareAutoInvestItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketShareAutoInvestItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketShareAutoInvestItemStatusEnum] to String,
@@ -373,9 +460,10 @@ class ListVaultMarketShareAutoInvestItemStatusEnumTypeTransformer {
 
   const ListVaultMarketShareAutoInvestItemStatusEnumTypeTransformer._();
 
-  String encode(ListVaultMarketShareAutoInvestItemStatusEnum data) => data.value;
+  String encode(ListVaultMarketShareAutoInvestItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketShareAutoInvestItemStatusEnum.
+  /// Returns the instance of [ListVaultMarketShareAutoInvestItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -383,14 +471,17 @@ class ListVaultMarketShareAutoInvestItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketShareAutoInvestItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketShareAutoInvestItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketShareAutoInvestItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return ListVaultMarketShareAutoInvestItemStatusEnum.active;
         case r'paused': return ListVaultMarketShareAutoInvestItemStatusEnum.paused;
         case r'cancelled': return ListVaultMarketShareAutoInvestItemStatusEnum.cancelled;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -398,8 +489,8 @@ class ListVaultMarketShareAutoInvestItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketShareAutoInvestItemStatusEnumTypeTransformer] instance.
-  static ListVaultMarketShareAutoInvestItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketShareAutoInvestItemStatusEnumTypeTransformer? _instance;
 }
 
 

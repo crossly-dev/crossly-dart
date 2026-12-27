@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,23 +13,23 @@ part of openapi.api;
 class GetWorldGameMineResponseData {
   /// Returns a new [GetWorldGameMineResponseData] instance.
   GetWorldGameMineResponseData({
-    @required this.id,
-    @required this.engine,
-    @required this.name,
-    @required this.status,
-    @required this.role,
+    required this.id,
+    required this.engine,
+    required this.name,
+    required this.status,
+    required this.role,
     this.permissions = const [],
     this.tabs = const [],
     this.timeline = const [],
     this.thumbnailUrl,
     this.playersNow,
-    @required this.liveServers,
-    @required this.openReports,
-    @required this.moderation,
+    required this.liveServers,
+    required this.openReports,
+    required this.moderation,
     this.latestPublish,
     this.startPlaceId,
     this.experience,
-    this.classic,
+    this.classic = const {},
     this.nextSteps = const [],
     this.deletedAt,
     this.restorableUntil,
@@ -51,9 +51,9 @@ class GetWorldGameMineResponseData {
 
   List<GetWorldGameMineResponseDataTimeline> timeline;
 
-  String thumbnailUrl;
+  String? thumbnailUrl;
 
-  num playersNow;
+  num? playersNow;
 
   num liveServers;
 
@@ -61,108 +61,124 @@ class GetWorldGameMineResponseData {
 
   GetWorldGameMineResponseDataModeration moderation;
 
-  GetWorldGameMineResponseDataLatestPublish latestPublish;
+  GetWorldGameMineResponseDataLatestPublish? latestPublish;
 
-  String startPlaceId;
+  String? startPlaceId;
 
-  GetWorldGameMineResponseDataExperience experience;
+  GetWorldGameMineResponseDataExperience? experience;
 
   /// Classic: the package with its versions and 30-day stats; 3D: null.
-  Map<String, Object> classic;
+  Map<String, Object>? classic;
 
   List<GetWorldGameMineResponseDataNextSteps> nextSteps;
 
-  String deletedAt;
+  String? deletedAt;
 
-  String restorableUntil;
+  String? restorableUntil;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldGameMineResponseData &&
-     other.id == id &&
-     other.engine == engine &&
-     other.name == name &&
-     other.status == status &&
-     other.role == role &&
-     other.permissions == permissions &&
-     other.tabs == tabs &&
-     other.timeline == timeline &&
-     other.thumbnailUrl == thumbnailUrl &&
-     other.playersNow == playersNow &&
-     other.liveServers == liveServers &&
-     other.openReports == openReports &&
-     other.moderation == moderation &&
-     other.latestPublish == latestPublish &&
-     other.startPlaceId == startPlaceId &&
-     other.experience == experience &&
-     other.classic == classic &&
-     other.nextSteps == nextSteps &&
-     other.deletedAt == deletedAt &&
-     other.restorableUntil == restorableUntil;
+    other.id == id &&
+    other.engine == engine &&
+    other.name == name &&
+    other.status == status &&
+    other.role == role &&
+    _deepEquality.equals(other.permissions, permissions) &&
+    _deepEquality.equals(other.tabs, tabs) &&
+    _deepEquality.equals(other.timeline, timeline) &&
+    other.thumbnailUrl == thumbnailUrl &&
+    other.playersNow == playersNow &&
+    other.liveServers == liveServers &&
+    other.openReports == openReports &&
+    other.moderation == moderation &&
+    other.latestPublish == latestPublish &&
+    other.startPlaceId == startPlaceId &&
+    other.experience == experience &&
+    _deepEquality.equals(other.classic, classic) &&
+    _deepEquality.equals(other.nextSteps, nextSteps) &&
+    other.deletedAt == deletedAt &&
+    other.restorableUntil == restorableUntil;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (engine == null ? 0 : engine.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (role == null ? 0 : role.hashCode) +
-    (permissions == null ? 0 : permissions.hashCode) +
-    (tabs == null ? 0 : tabs.hashCode) +
-    (timeline == null ? 0 : timeline.hashCode) +
-    (thumbnailUrl == null ? 0 : thumbnailUrl.hashCode) +
-    (playersNow == null ? 0 : playersNow.hashCode) +
-    (liveServers == null ? 0 : liveServers.hashCode) +
-    (openReports == null ? 0 : openReports.hashCode) +
-    (moderation == null ? 0 : moderation.hashCode) +
-    (latestPublish == null ? 0 : latestPublish.hashCode) +
-    (startPlaceId == null ? 0 : startPlaceId.hashCode) +
-    (experience == null ? 0 : experience.hashCode) +
-    (classic == null ? 0 : classic.hashCode) +
-    (nextSteps == null ? 0 : nextSteps.hashCode) +
-    (deletedAt == null ? 0 : deletedAt.hashCode) +
-    (restorableUntil == null ? 0 : restorableUntil.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (engine.hashCode) +
+    (name.hashCode) +
+    (status.hashCode) +
+    (role.hashCode) +
+    (permissions.hashCode) +
+    (tabs.hashCode) +
+    (timeline.hashCode) +
+    (thumbnailUrl == null ? 0 : thumbnailUrl!.hashCode) +
+    (playersNow == null ? 0 : playersNow!.hashCode) +
+    (liveServers.hashCode) +
+    (openReports.hashCode) +
+    (moderation.hashCode) +
+    (latestPublish == null ? 0 : latestPublish!.hashCode) +
+    (startPlaceId == null ? 0 : startPlaceId!.hashCode) +
+    (experience == null ? 0 : experience!.hashCode) +
+    (classic == null ? 0 : classic!.hashCode) +
+    (nextSteps.hashCode) +
+    (deletedAt == null ? 0 : deletedAt!.hashCode) +
+    (restorableUntil == null ? 0 : restorableUntil!.hashCode);
 
   @override
   String toString() => 'GetWorldGameMineResponseData[id=$id, engine=$engine, name=$name, status=$status, role=$role, permissions=$permissions, tabs=$tabs, timeline=$timeline, thumbnailUrl=$thumbnailUrl, playersNow=$playersNow, liveServers=$liveServers, openReports=$openReports, moderation=$moderation, latestPublish=$latestPublish, startPlaceId=$startPlaceId, experience=$experience, classic=$classic, nextSteps=$nextSteps, deletedAt=$deletedAt, restorableUntil=$restorableUntil]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'engine'] = engine;
-      json[r'name'] = name;
-      json[r'status'] = status;
-      json[r'role'] = role;
-      json[r'permissions'] = permissions;
-      json[r'tabs'] = tabs;
-      json[r'timeline'] = timeline;
-    if (thumbnailUrl != null) {
-      json[r'thumbnailUrl'] = thumbnailUrl;
+      json[r'id'] = this.id;
+      json[r'engine'] = this.engine;
+      json[r'name'] = this.name;
+      json[r'status'] = this.status;
+      json[r'role'] = this.role;
+      json[r'permissions'] = this.permissions;
+      json[r'tabs'] = this.tabs;
+      json[r'timeline'] = this.timeline;
+    if (this.thumbnailUrl != null) {
+      json[r'thumbnailUrl'] = this.thumbnailUrl;
+    } else {
+      json[r'thumbnailUrl'] = null;
     }
-    if (playersNow != null) {
-      json[r'playersNow'] = playersNow;
+    if (this.playersNow != null) {
+      json[r'playersNow'] = this.playersNow;
+    } else {
+      json[r'playersNow'] = null;
     }
-      json[r'liveServers'] = liveServers;
-      json[r'openReports'] = openReports;
-      json[r'moderation'] = moderation;
-    if (latestPublish != null) {
-      json[r'latestPublish'] = latestPublish;
+      json[r'liveServers'] = this.liveServers;
+      json[r'openReports'] = this.openReports;
+      json[r'moderation'] = this.moderation;
+    if (this.latestPublish != null) {
+      json[r'latestPublish'] = this.latestPublish;
+    } else {
+      json[r'latestPublish'] = null;
     }
-    if (startPlaceId != null) {
-      json[r'startPlaceId'] = startPlaceId;
+    if (this.startPlaceId != null) {
+      json[r'startPlaceId'] = this.startPlaceId;
+    } else {
+      json[r'startPlaceId'] = null;
     }
-    if (experience != null) {
-      json[r'experience'] = experience;
+    if (this.experience != null) {
+      json[r'experience'] = this.experience;
+    } else {
+      json[r'experience'] = null;
     }
-    if (classic != null) {
-      json[r'classic'] = classic;
+    if (this.classic != null) {
+      json[r'classic'] = this.classic;
+    } else {
+      json[r'classic'] = null;
     }
-      json[r'nextSteps'] = nextSteps;
-    if (deletedAt != null) {
-      json[r'deletedAt'] = deletedAt;
+      json[r'nextSteps'] = this.nextSteps;
+    if (this.deletedAt != null) {
+      json[r'deletedAt'] = this.deletedAt;
+    } else {
+      json[r'deletedAt'] = null;
     }
-    if (restorableUntil != null) {
-      json[r'restorableUntil'] = restorableUntil;
+    if (this.restorableUntil != null) {
+      json[r'restorableUntil'] = this.restorableUntil;
+    } else {
+      json[r'restorableUntil'] = null;
     }
     return json;
   }
@@ -170,35 +186,63 @@ class GetWorldGameMineResponseData {
   /// Returns a new [GetWorldGameMineResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldGameMineResponseData fromJson(dynamic value) {
+  static GetWorldGameMineResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetWorldGameMineResponseData[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetWorldGameMineResponseData[id]" has a null value in JSON.');
+        assert(json.containsKey(r'engine'), 'Required key "GetWorldGameMineResponseData[engine]" is missing from JSON.');
+        assert(json[r'engine'] != null, 'Required key "GetWorldGameMineResponseData[engine]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetWorldGameMineResponseData[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetWorldGameMineResponseData[name]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetWorldGameMineResponseData[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetWorldGameMineResponseData[status]" has a null value in JSON.');
+        assert(json.containsKey(r'role'), 'Required key "GetWorldGameMineResponseData[role]" is missing from JSON.');
+        assert(json[r'role'] != null, 'Required key "GetWorldGameMineResponseData[role]" has a null value in JSON.');
+        assert(json.containsKey(r'permissions'), 'Required key "GetWorldGameMineResponseData[permissions]" is missing from JSON.');
+        assert(json[r'permissions'] != null, 'Required key "GetWorldGameMineResponseData[permissions]" has a null value in JSON.');
+        assert(json.containsKey(r'tabs'), 'Required key "GetWorldGameMineResponseData[tabs]" is missing from JSON.');
+        assert(json[r'tabs'] != null, 'Required key "GetWorldGameMineResponseData[tabs]" has a null value in JSON.');
+        assert(json.containsKey(r'timeline'), 'Required key "GetWorldGameMineResponseData[timeline]" is missing from JSON.');
+        assert(json[r'timeline'] != null, 'Required key "GetWorldGameMineResponseData[timeline]" has a null value in JSON.');
+        assert(json.containsKey(r'liveServers'), 'Required key "GetWorldGameMineResponseData[liveServers]" is missing from JSON.');
+        assert(json[r'liveServers'] != null, 'Required key "GetWorldGameMineResponseData[liveServers]" has a null value in JSON.');
+        assert(json.containsKey(r'openReports'), 'Required key "GetWorldGameMineResponseData[openReports]" is missing from JSON.');
+        assert(json[r'openReports'] != null, 'Required key "GetWorldGameMineResponseData[openReports]" has a null value in JSON.');
+        assert(json.containsKey(r'moderation'), 'Required key "GetWorldGameMineResponseData[moderation]" is missing from JSON.');
+        assert(json[r'moderation'] != null, 'Required key "GetWorldGameMineResponseData[moderation]" has a null value in JSON.');
+        assert(json.containsKey(r'nextSteps'), 'Required key "GetWorldGameMineResponseData[nextSteps]" is missing from JSON.');
+        assert(json[r'nextSteps'] != null, 'Required key "GetWorldGameMineResponseData[nextSteps]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldGameMineResponseData(
-        id: mapValueOfType<String>(json, r'id'),
-        engine: GetWorldGameMineResponseDataEngineEnum.fromJson(json[r'engine']),
-        name: mapValueOfType<String>(json, r'name'),
-        status: GetWorldGameMineResponseDataStatusEnum.fromJson(json[r'status']),
-        role: GetWorldGameMineResponseDataRoleEnum.fromJson(json[r'role']),
-        permissions: json[r'permissions'] is List
-          ? (json[r'permissions'] as List).cast<String>()
-          : null,
+        id: mapValueOfType<String>(json, r'id')!,
+        engine: GetWorldGameMineResponseDataEngineEnum.fromJson(json[r'engine'])!,
+        name: mapValueOfType<String>(json, r'name')!,
+        status: GetWorldGameMineResponseDataStatusEnum.fromJson(json[r'status'])!,
+        role: GetWorldGameMineResponseDataRoleEnum.fromJson(json[r'role'])!,
+        permissions: json[r'permissions'] is Iterable
+            ? (json[r'permissions'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         tabs: GetWorldGameMineResponseDataTabsItem.listFromJson(json[r'tabs']),
         timeline: GetWorldGameMineResponseDataTimeline.listFromJson(json[r'timeline']),
         thumbnailUrl: mapValueOfType<String>(json, r'thumbnailUrl'),
         playersNow: json[r'playersNow'] == null
-          ? null
-          : num.parse(json[r'playersNow'].toString()),
-        liveServers: json[r'liveServers'] == null
-          ? null
-          : num.parse(json[r'liveServers'].toString()),
-        openReports: json[r'openReports'] == null
-          ? null
-          : num.parse(json[r'openReports'].toString()),
-        moderation: GetWorldGameMineResponseDataModeration.fromJson(json[r'moderation']),
+            ? null
+            : num.parse('${json[r'playersNow']}'),
+        liveServers: num.parse('${json[r'liveServers']}'),
+        openReports: num.parse('${json[r'openReports']}'),
+        moderation: GetWorldGameMineResponseDataModeration.fromJson(json[r'moderation'])!,
         latestPublish: GetWorldGameMineResponseDataLatestPublish.fromJson(json[r'latestPublish']),
         startPlaceId: mapValueOfType<String>(json, r'startPlaceId'),
         experience: GetWorldGameMineResponseDataExperience.fromJson(json[r'experience']),
-        classic: mapValueOfType<Map<String, Object>>(json, r'classic'),
+        classic: mapCastOfType<String, Object>(json, r'classic') ?? const {},
         nextSteps: GetWorldGameMineResponseDataNextSteps.listFromJson(json[r'nextSteps']),
         deletedAt: mapValueOfType<String>(json, r'deletedAt'),
         restorableUntil: mapValueOfType<String>(json, r'restorableUntil'),
@@ -207,68 +251,99 @@ class GetWorldGameMineResponseData {
     return null;
   }
 
-  static List<GetWorldGameMineResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameMineResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameMineResponseData>[];
+  static List<GetWorldGameMineResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameMineResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameMineResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldGameMineResponseData> mapFromJson(dynamic json) {
     final map = <String, GetWorldGameMineResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldGameMineResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldGameMineResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldGameMineResponseData-objects as value to a dart map
-  static Map<String, List<GetWorldGameMineResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldGameMineResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldGameMineResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldGameMineResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldGameMineResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'engine',
+    'name',
+    'status',
+    'role',
+    'permissions',
+    'tabs',
+    'timeline',
+    'liveServers',
+    'openReports',
+    'moderation',
+    'nextSteps',
+  };
 }
 
 
-class GetWorldGameMineResponseDataEngineEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldGameMineResponseDataEngineEnum._(this.value);
+enum GetWorldGameMineResponseDataEngineEnum {
+  world._(r'world'),
+  classic._(r'classic'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldGameMineResponseDataEngineEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const world = GetWorldGameMineResponseDataEngineEnum._(r'world');
-  static const classic = GetWorldGameMineResponseDataEngineEnum._(r'classic');
+  /// Returns the instance of [GetWorldGameMineResponseDataEngineEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldGameMineResponseDataEngineEnum? fromJson(dynamic value) => GetWorldGameMineResponseDataEngineEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldGameMineResponseDataEngineEnum].
-  static const values = <GetWorldGameMineResponseDataEngineEnum>[
-    world,
-    classic,
-  ];
-
-  static GetWorldGameMineResponseDataEngineEnum fromJson(dynamic value) =>
-    GetWorldGameMineResponseDataEngineEnumTypeTransformer().decode(value);
-
-  static List<GetWorldGameMineResponseDataEngineEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameMineResponseDataEngineEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameMineResponseDataEngineEnum>[];
+  /// Returns a [List] containing instances of [GetWorldGameMineResponseDataEngineEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldGameMineResponseDataEngineEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameMineResponseDataEngineEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameMineResponseDataEngineEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldGameMineResponseDataEngineEnum] to String,
@@ -278,9 +353,10 @@ class GetWorldGameMineResponseDataEngineEnumTypeTransformer {
 
   const GetWorldGameMineResponseDataEngineEnumTypeTransformer._();
 
-  String encode(GetWorldGameMineResponseDataEngineEnum data) => data.value;
+  String encode(GetWorldGameMineResponseDataEngineEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldGameMineResponseDataEngineEnum.
+  /// Returns the instance of [GetWorldGameMineResponseDataEngineEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -288,13 +364,16 @@ class GetWorldGameMineResponseDataEngineEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldGameMineResponseDataEngineEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldGameMineResponseDataEngineEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldGameMineResponseDataEngineEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'world': return GetWorldGameMineResponseDataEngineEnum.world;
         case r'classic': return GetWorldGameMineResponseDataEngineEnum.classic;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -302,54 +381,54 @@ class GetWorldGameMineResponseDataEngineEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldGameMineResponseDataEngineEnumTypeTransformer] instance.
-  static GetWorldGameMineResponseDataEngineEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldGameMineResponseDataEngineEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldGameMineResponseDataStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldGameMineResponseDataStatusEnum._(this.value);
+enum GetWorldGameMineResponseDataStatusEnum {
+  draft._(r'draft'),
+  archived._(r'archived'),
+  unlisted._(r'unlisted'),
+  private._(r'private'),
+  public._(r'public'),
+  inReview._(r'in_review'),
+  changesRequested._(r'changes_requested'),
+  friends._(r'friends'),
+  deleted._(r'deleted'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldGameMineResponseDataStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const draft = GetWorldGameMineResponseDataStatusEnum._(r'draft');
-  static const archived = GetWorldGameMineResponseDataStatusEnum._(r'archived');
-  static const private = GetWorldGameMineResponseDataStatusEnum._(r'private');
-  static const unlisted = GetWorldGameMineResponseDataStatusEnum._(r'unlisted');
-  static const public = GetWorldGameMineResponseDataStatusEnum._(r'public');
-  static const inReview = GetWorldGameMineResponseDataStatusEnum._(r'in_review');
-  static const changesRequested = GetWorldGameMineResponseDataStatusEnum._(r'changes_requested');
-  static const friends = GetWorldGameMineResponseDataStatusEnum._(r'friends');
-  static const deleted = GetWorldGameMineResponseDataStatusEnum._(r'deleted');
+  /// Returns the instance of [GetWorldGameMineResponseDataStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldGameMineResponseDataStatusEnum? fromJson(dynamic value) => GetWorldGameMineResponseDataStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldGameMineResponseDataStatusEnum].
-  static const values = <GetWorldGameMineResponseDataStatusEnum>[
-    draft,
-    archived,
-    private,
-    unlisted,
-    public,
-    inReview,
-    changesRequested,
-    friends,
-    deleted,
-  ];
-
-  static GetWorldGameMineResponseDataStatusEnum fromJson(dynamic value) =>
-    GetWorldGameMineResponseDataStatusEnumTypeTransformer().decode(value);
-
-  static List<GetWorldGameMineResponseDataStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameMineResponseDataStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameMineResponseDataStatusEnum>[];
+  /// Returns a [List] containing instances of [GetWorldGameMineResponseDataStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldGameMineResponseDataStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameMineResponseDataStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameMineResponseDataStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldGameMineResponseDataStatusEnum] to String,
@@ -359,9 +438,10 @@ class GetWorldGameMineResponseDataStatusEnumTypeTransformer {
 
   const GetWorldGameMineResponseDataStatusEnumTypeTransformer._();
 
-  String encode(GetWorldGameMineResponseDataStatusEnum data) => data.value;
+  String encode(GetWorldGameMineResponseDataStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldGameMineResponseDataStatusEnum.
+  /// Returns the instance of [GetWorldGameMineResponseDataStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -369,20 +449,23 @@ class GetWorldGameMineResponseDataStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldGameMineResponseDataStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldGameMineResponseDataStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldGameMineResponseDataStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'draft': return GetWorldGameMineResponseDataStatusEnum.draft;
         case r'archived': return GetWorldGameMineResponseDataStatusEnum.archived;
-        case r'private': return GetWorldGameMineResponseDataStatusEnum.private;
         case r'unlisted': return GetWorldGameMineResponseDataStatusEnum.unlisted;
+        case r'private': return GetWorldGameMineResponseDataStatusEnum.private;
         case r'public': return GetWorldGameMineResponseDataStatusEnum.public;
         case r'in_review': return GetWorldGameMineResponseDataStatusEnum.inReview;
         case r'changes_requested': return GetWorldGameMineResponseDataStatusEnum.changesRequested;
         case r'friends': return GetWorldGameMineResponseDataStatusEnum.friends;
         case r'deleted': return GetWorldGameMineResponseDataStatusEnum.deleted;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -390,50 +473,52 @@ class GetWorldGameMineResponseDataStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldGameMineResponseDataStatusEnumTypeTransformer] instance.
-  static GetWorldGameMineResponseDataStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldGameMineResponseDataStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldGameMineResponseDataRoleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldGameMineResponseDataRoleEnum._(this.value);
+enum GetWorldGameMineResponseDataRoleEnum {
+  editor._(r'editor'),
+  owner._(r'owner'),
+  admin._(r'admin'),
+  scripter._(r'scripter'),
+  builder._(r'builder'),
+  tester._(r'tester'),
+  analyst._(r'analyst'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldGameMineResponseDataRoleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const owner = GetWorldGameMineResponseDataRoleEnum._(r'owner');
-  static const editor = GetWorldGameMineResponseDataRoleEnum._(r'editor');
-  static const admin = GetWorldGameMineResponseDataRoleEnum._(r'admin');
-  static const scripter = GetWorldGameMineResponseDataRoleEnum._(r'scripter');
-  static const builder = GetWorldGameMineResponseDataRoleEnum._(r'builder');
-  static const tester = GetWorldGameMineResponseDataRoleEnum._(r'tester');
-  static const analyst = GetWorldGameMineResponseDataRoleEnum._(r'analyst');
+  /// Returns the instance of [GetWorldGameMineResponseDataRoleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldGameMineResponseDataRoleEnum? fromJson(dynamic value) => GetWorldGameMineResponseDataRoleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldGameMineResponseDataRoleEnum].
-  static const values = <GetWorldGameMineResponseDataRoleEnum>[
-    owner,
-    editor,
-    admin,
-    scripter,
-    builder,
-    tester,
-    analyst,
-  ];
-
-  static GetWorldGameMineResponseDataRoleEnum fromJson(dynamic value) =>
-    GetWorldGameMineResponseDataRoleEnumTypeTransformer().decode(value);
-
-  static List<GetWorldGameMineResponseDataRoleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameMineResponseDataRoleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameMineResponseDataRoleEnum>[];
+  /// Returns a [List] containing instances of [GetWorldGameMineResponseDataRoleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldGameMineResponseDataRoleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameMineResponseDataRoleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameMineResponseDataRoleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldGameMineResponseDataRoleEnum] to String,
@@ -443,9 +528,10 @@ class GetWorldGameMineResponseDataRoleEnumTypeTransformer {
 
   const GetWorldGameMineResponseDataRoleEnumTypeTransformer._();
 
-  String encode(GetWorldGameMineResponseDataRoleEnum data) => data.value;
+  String encode(GetWorldGameMineResponseDataRoleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldGameMineResponseDataRoleEnum.
+  /// Returns the instance of [GetWorldGameMineResponseDataRoleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -453,18 +539,21 @@ class GetWorldGameMineResponseDataRoleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldGameMineResponseDataRoleEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldGameMineResponseDataRoleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldGameMineResponseDataRoleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'owner': return GetWorldGameMineResponseDataRoleEnum.owner;
+      switch (data) {
         case r'editor': return GetWorldGameMineResponseDataRoleEnum.editor;
+        case r'owner': return GetWorldGameMineResponseDataRoleEnum.owner;
         case r'admin': return GetWorldGameMineResponseDataRoleEnum.admin;
         case r'scripter': return GetWorldGameMineResponseDataRoleEnum.scripter;
         case r'builder': return GetWorldGameMineResponseDataRoleEnum.builder;
         case r'tester': return GetWorldGameMineResponseDataRoleEnum.tester;
         case r'analyst': return GetWorldGameMineResponseDataRoleEnum.analyst;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -472,8 +561,8 @@ class GetWorldGameMineResponseDataRoleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldGameMineResponseDataRoleEnumTypeTransformer] instance.
-  static GetWorldGameMineResponseDataRoleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldGameMineResponseDataRoleEnumTypeTransformer? _instance;
 }
 
 

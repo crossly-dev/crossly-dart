@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,37 +13,37 @@ part of openapi.api;
 class GetWorkflowRunNodeItem {
   /// Returns a new [GetWorkflowRunNodeItem] instance.
   GetWorkflowRunNodeItem({
-    @required this.status,
     this.error,
-    @required this.startedAt,
+    required this.status,
+    required this.startedAt,
     this.finishedAt,
-    @required this.nodeId,
-    @required this.attempt,
+    required this.nodeId,
+    required this.attempt,
     this.truncated,
-    @required this.id,
-    @required this.seq,
-    @required this.nodeType,
-    @required this.inputCount,
+    required this.id,
+    required this.seq,
+    required this.nodeType,
+    required this.inputCount,
     this.outputCounts = const {},
     this.durationMs,
-    this.input,
-    this.output,
-    @required this.pruned,
+    this.input = const [],
+    this.output = const {},
+    required this.pruned,
   });
+
+  GetWorkflowRunNodeItemError? error;
 
   GetWorkflowRunNodeItemStatusEnum status;
 
-  GetWorkflowRunNodeItemError error;
-
   String startedAt;
 
-  String finishedAt;
+  String? finishedAt;
 
   String nodeId;
 
   num attempt;
 
-  bool truncated;
+  bool? truncated;
 
   String id;
 
@@ -55,197 +55,255 @@ class GetWorkflowRunNodeItem {
 
   Map<String, Object> outputCounts;
 
-  num durationMs;
+  num? durationMs;
 
-  List<ListWorkflowApprovalsItemItems> input;
+  List<ListWorkflowApprovalsItemItems>? input;
 
-  Map<String, Object> output;
+  Map<String, Object>? output;
 
   bool pruned;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorkflowRunNodeItem &&
-     other.status == status &&
-     other.error == error &&
-     other.startedAt == startedAt &&
-     other.finishedAt == finishedAt &&
-     other.nodeId == nodeId &&
-     other.attempt == attempt &&
-     other.truncated == truncated &&
-     other.id == id &&
-     other.seq == seq &&
-     other.nodeType == nodeType &&
-     other.inputCount == inputCount &&
-     other.outputCounts == outputCounts &&
-     other.durationMs == durationMs &&
-     other.input == input &&
-     other.output == output &&
-     other.pruned == pruned;
+    other.error == error &&
+    other.status == status &&
+    other.startedAt == startedAt &&
+    other.finishedAt == finishedAt &&
+    other.nodeId == nodeId &&
+    other.attempt == attempt &&
+    other.truncated == truncated &&
+    other.id == id &&
+    other.seq == seq &&
+    other.nodeType == nodeType &&
+    other.inputCount == inputCount &&
+    _deepEquality.equals(other.outputCounts, outputCounts) &&
+    other.durationMs == durationMs &&
+    _deepEquality.equals(other.input, input) &&
+    _deepEquality.equals(other.output, output) &&
+    other.pruned == pruned;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (status == null ? 0 : status.hashCode) +
-    (error == null ? 0 : error.hashCode) +
-    (startedAt == null ? 0 : startedAt.hashCode) +
-    (finishedAt == null ? 0 : finishedAt.hashCode) +
-    (nodeId == null ? 0 : nodeId.hashCode) +
-    (attempt == null ? 0 : attempt.hashCode) +
-    (truncated == null ? 0 : truncated.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (seq == null ? 0 : seq.hashCode) +
-    (nodeType == null ? 0 : nodeType.hashCode) +
-    (inputCount == null ? 0 : inputCount.hashCode) +
-    (outputCounts == null ? 0 : outputCounts.hashCode) +
-    (durationMs == null ? 0 : durationMs.hashCode) +
-    (input == null ? 0 : input.hashCode) +
-    (output == null ? 0 : output.hashCode) +
-    (pruned == null ? 0 : pruned.hashCode);
+    // ignore: unnecessary_parenthesis
+    (error == null ? 0 : error!.hashCode) +
+    (status.hashCode) +
+    (startedAt.hashCode) +
+    (finishedAt == null ? 0 : finishedAt!.hashCode) +
+    (nodeId.hashCode) +
+    (attempt.hashCode) +
+    (truncated == null ? 0 : truncated!.hashCode) +
+    (id.hashCode) +
+    (seq.hashCode) +
+    (nodeType.hashCode) +
+    (inputCount.hashCode) +
+    (outputCounts.hashCode) +
+    (durationMs == null ? 0 : durationMs!.hashCode) +
+    (input == null ? 0 : input!.hashCode) +
+    (output == null ? 0 : output!.hashCode) +
+    (pruned.hashCode);
 
   @override
-  String toString() => 'GetWorkflowRunNodeItem[status=$status, error=$error, startedAt=$startedAt, finishedAt=$finishedAt, nodeId=$nodeId, attempt=$attempt, truncated=$truncated, id=$id, seq=$seq, nodeType=$nodeType, inputCount=$inputCount, outputCounts=$outputCounts, durationMs=$durationMs, input=$input, output=$output, pruned=$pruned]';
+  String toString() => 'GetWorkflowRunNodeItem[error=$error, status=$status, startedAt=$startedAt, finishedAt=$finishedAt, nodeId=$nodeId, attempt=$attempt, truncated=$truncated, id=$id, seq=$seq, nodeType=$nodeType, inputCount=$inputCount, outputCounts=$outputCounts, durationMs=$durationMs, input=$input, output=$output, pruned=$pruned]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'status'] = status;
-    if (error != null) {
-      json[r'error'] = error;
+    if (this.error != null) {
+      json[r'error'] = this.error;
+    } else {
+      json[r'error'] = null;
     }
-      json[r'startedAt'] = startedAt;
-    if (finishedAt != null) {
-      json[r'finishedAt'] = finishedAt;
+      json[r'status'] = this.status;
+      json[r'startedAt'] = this.startedAt;
+    if (this.finishedAt != null) {
+      json[r'finishedAt'] = this.finishedAt;
+    } else {
+      json[r'finishedAt'] = null;
     }
-      json[r'nodeId'] = nodeId;
-      json[r'attempt'] = attempt;
-    if (truncated != null) {
-      json[r'truncated'] = truncated;
+      json[r'nodeId'] = this.nodeId;
+      json[r'attempt'] = this.attempt;
+    if (this.truncated != null) {
+      json[r'truncated'] = this.truncated;
+    } else {
+      json[r'truncated'] = null;
     }
-      json[r'id'] = id;
-      json[r'seq'] = seq;
-      json[r'nodeType'] = nodeType;
-      json[r'inputCount'] = inputCount;
-      json[r'outputCounts'] = outputCounts;
-    if (durationMs != null) {
-      json[r'durationMs'] = durationMs;
+      json[r'id'] = this.id;
+      json[r'seq'] = this.seq;
+      json[r'nodeType'] = this.nodeType;
+      json[r'inputCount'] = this.inputCount;
+      json[r'outputCounts'] = this.outputCounts;
+    if (this.durationMs != null) {
+      json[r'durationMs'] = this.durationMs;
+    } else {
+      json[r'durationMs'] = null;
     }
-    if (input != null) {
-      json[r'input'] = input;
+    if (this.input != null) {
+      json[r'input'] = this.input;
+    } else {
+      json[r'input'] = null;
     }
-    if (output != null) {
-      json[r'output'] = output;
+    if (this.output != null) {
+      json[r'output'] = this.output;
+    } else {
+      json[r'output'] = null;
     }
-      json[r'pruned'] = pruned;
+      json[r'pruned'] = this.pruned;
     return json;
   }
 
   /// Returns a new [GetWorkflowRunNodeItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorkflowRunNodeItem fromJson(dynamic value) {
+  static GetWorkflowRunNodeItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "GetWorkflowRunNodeItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetWorkflowRunNodeItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'startedAt'), 'Required key "GetWorkflowRunNodeItem[startedAt]" is missing from JSON.');
+        assert(json[r'startedAt'] != null, 'Required key "GetWorkflowRunNodeItem[startedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'nodeId'), 'Required key "GetWorkflowRunNodeItem[nodeId]" is missing from JSON.');
+        assert(json[r'nodeId'] != null, 'Required key "GetWorkflowRunNodeItem[nodeId]" has a null value in JSON.');
+        assert(json.containsKey(r'attempt'), 'Required key "GetWorkflowRunNodeItem[attempt]" is missing from JSON.');
+        assert(json[r'attempt'] != null, 'Required key "GetWorkflowRunNodeItem[attempt]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "GetWorkflowRunNodeItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetWorkflowRunNodeItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'seq'), 'Required key "GetWorkflowRunNodeItem[seq]" is missing from JSON.');
+        assert(json[r'seq'] != null, 'Required key "GetWorkflowRunNodeItem[seq]" has a null value in JSON.');
+        assert(json.containsKey(r'nodeType'), 'Required key "GetWorkflowRunNodeItem[nodeType]" is missing from JSON.');
+        assert(json[r'nodeType'] != null, 'Required key "GetWorkflowRunNodeItem[nodeType]" has a null value in JSON.');
+        assert(json.containsKey(r'inputCount'), 'Required key "GetWorkflowRunNodeItem[inputCount]" is missing from JSON.');
+        assert(json[r'inputCount'] != null, 'Required key "GetWorkflowRunNodeItem[inputCount]" has a null value in JSON.');
+        assert(json.containsKey(r'outputCounts'), 'Required key "GetWorkflowRunNodeItem[outputCounts]" is missing from JSON.');
+        assert(json[r'outputCounts'] != null, 'Required key "GetWorkflowRunNodeItem[outputCounts]" has a null value in JSON.');
+        assert(json.containsKey(r'pruned'), 'Required key "GetWorkflowRunNodeItem[pruned]" is missing from JSON.');
+        assert(json[r'pruned'] != null, 'Required key "GetWorkflowRunNodeItem[pruned]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorkflowRunNodeItem(
-        status: GetWorkflowRunNodeItemStatusEnum.fromJson(json[r'status']),
         error: GetWorkflowRunNodeItemError.fromJson(json[r'error']),
-        startedAt: mapValueOfType<String>(json, r'startedAt'),
+        status: GetWorkflowRunNodeItemStatusEnum.fromJson(json[r'status'])!,
+        startedAt: mapValueOfType<String>(json, r'startedAt')!,
         finishedAt: mapValueOfType<String>(json, r'finishedAt'),
-        nodeId: mapValueOfType<String>(json, r'nodeId'),
-        attempt: json[r'attempt'] == null
-          ? null
-          : num.parse(json[r'attempt'].toString()),
+        nodeId: mapValueOfType<String>(json, r'nodeId')!,
+        attempt: num.parse('${json[r'attempt']}'),
         truncated: mapValueOfType<bool>(json, r'truncated'),
-        id: mapValueOfType<String>(json, r'id'),
-        seq: json[r'seq'] == null
-          ? null
-          : num.parse(json[r'seq'].toString()),
-        nodeType: mapValueOfType<String>(json, r'nodeType'),
-        inputCount: json[r'inputCount'] == null
-          ? null
-          : num.parse(json[r'inputCount'].toString()),
-        outputCounts: mapValueOfType<Map<String, Object>>(json, r'outputCounts'),
+        id: mapValueOfType<String>(json, r'id')!,
+        seq: num.parse('${json[r'seq']}'),
+        nodeType: mapValueOfType<String>(json, r'nodeType')!,
+        inputCount: num.parse('${json[r'inputCount']}'),
+        outputCounts: mapCastOfType<String, Object>(json, r'outputCounts')!,
         durationMs: json[r'durationMs'] == null
-          ? null
-          : num.parse(json[r'durationMs'].toString()),
+            ? null
+            : num.parse('${json[r'durationMs']}'),
         input: ListWorkflowApprovalsItemItems.listFromJson(json[r'input']),
-        output: mapValueOfType<Map<String, Object>>(json, r'output'),
-        pruned: mapValueOfType<bool>(json, r'pruned'),
+        output: mapCastOfType<String, Object>(json, r'output') ?? const {},
+        pruned: mapValueOfType<bool>(json, r'pruned')!,
       );
     }
     return null;
   }
 
-  static List<GetWorkflowRunNodeItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorkflowRunNodeItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorkflowRunNodeItem>[];
+  static List<GetWorkflowRunNodeItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorkflowRunNodeItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorkflowRunNodeItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorkflowRunNodeItem> mapFromJson(dynamic json) {
     final map = <String, GetWorkflowRunNodeItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorkflowRunNodeItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorkflowRunNodeItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorkflowRunNodeItem-objects as value to a dart map
-  static Map<String, List<GetWorkflowRunNodeItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorkflowRunNodeItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorkflowRunNodeItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorkflowRunNodeItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorkflowRunNodeItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'startedAt',
+    'nodeId',
+    'attempt',
+    'id',
+    'seq',
+    'nodeType',
+    'inputCount',
+    'outputCounts',
+    'pruned',
+  };
 }
 
 
-class GetWorkflowRunNodeItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorkflowRunNodeItemStatusEnum._(this.value);
+enum GetWorkflowRunNodeItemStatusEnum {
+  skipped._(r'skipped'),
+  running._(r'running'),
+  failed._(r'failed'),
+  pinned._(r'pinned'),
+  waiting._(r'waiting'),
+  succeeded._(r'succeeded'),
+  dry._(r'dry'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorkflowRunNodeItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const skipped = GetWorkflowRunNodeItemStatusEnum._(r'skipped');
-  static const failed = GetWorkflowRunNodeItemStatusEnum._(r'failed');
-  static const pinned = GetWorkflowRunNodeItemStatusEnum._(r'pinned');
-  static const running = GetWorkflowRunNodeItemStatusEnum._(r'running');
-  static const waiting = GetWorkflowRunNodeItemStatusEnum._(r'waiting');
-  static const succeeded = GetWorkflowRunNodeItemStatusEnum._(r'succeeded');
-  static const dry = GetWorkflowRunNodeItemStatusEnum._(r'dry');
+  /// Returns the instance of [GetWorkflowRunNodeItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorkflowRunNodeItemStatusEnum? fromJson(dynamic value) => GetWorkflowRunNodeItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorkflowRunNodeItemStatusEnum].
-  static const values = <GetWorkflowRunNodeItemStatusEnum>[
-    skipped,
-    failed,
-    pinned,
-    running,
-    waiting,
-    succeeded,
-    dry,
-  ];
-
-  static GetWorkflowRunNodeItemStatusEnum fromJson(dynamic value) =>
-    GetWorkflowRunNodeItemStatusEnumTypeTransformer().decode(value);
-
-  static List<GetWorkflowRunNodeItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorkflowRunNodeItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorkflowRunNodeItemStatusEnum>[];
+  /// Returns a [List] containing instances of [GetWorkflowRunNodeItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorkflowRunNodeItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorkflowRunNodeItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorkflowRunNodeItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorkflowRunNodeItemStatusEnum] to String,
@@ -255,9 +313,10 @@ class GetWorkflowRunNodeItemStatusEnumTypeTransformer {
 
   const GetWorkflowRunNodeItemStatusEnumTypeTransformer._();
 
-  String encode(GetWorkflowRunNodeItemStatusEnum data) => data.value;
+  String encode(GetWorkflowRunNodeItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorkflowRunNodeItemStatusEnum.
+  /// Returns the instance of [GetWorkflowRunNodeItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -265,18 +324,21 @@ class GetWorkflowRunNodeItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorkflowRunNodeItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetWorkflowRunNodeItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorkflowRunNodeItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'skipped': return GetWorkflowRunNodeItemStatusEnum.skipped;
+        case r'running': return GetWorkflowRunNodeItemStatusEnum.running;
         case r'failed': return GetWorkflowRunNodeItemStatusEnum.failed;
         case r'pinned': return GetWorkflowRunNodeItemStatusEnum.pinned;
-        case r'running': return GetWorkflowRunNodeItemStatusEnum.running;
         case r'waiting': return GetWorkflowRunNodeItemStatusEnum.waiting;
         case r'succeeded': return GetWorkflowRunNodeItemStatusEnum.succeeded;
         case r'dry': return GetWorkflowRunNodeItemStatusEnum.dry;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -284,8 +346,8 @@ class GetWorkflowRunNodeItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorkflowRunNodeItemStatusEnumTypeTransformer] instance.
-  static GetWorkflowRunNodeItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorkflowRunNodeItemStatusEnumTypeTransformer? _instance;
 }
 
 

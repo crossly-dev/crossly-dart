@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class SalesCentsTransactions {
   /// Returns a new [SalesCentsTransactions] instance.
   SalesCentsTransactions({
-    @required this.salesCents,
-    @required this.transactions,
+    required this.salesCents,
+    required this.transactions,
   });
 
   num salesCents;
@@ -23,73 +23,95 @@ class SalesCentsTransactions {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is SalesCentsTransactions &&
-     other.salesCents == salesCents &&
-     other.transactions == transactions;
+    other.salesCents == salesCents &&
+    other.transactions == transactions;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (salesCents == null ? 0 : salesCents.hashCode) +
-    (transactions == null ? 0 : transactions.hashCode);
+    // ignore: unnecessary_parenthesis
+    (salesCents.hashCode) +
+    (transactions.hashCode);
 
   @override
   String toString() => 'SalesCentsTransactions[salesCents=$salesCents, transactions=$transactions]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'salesCents'] = salesCents;
-      json[r'transactions'] = transactions;
+      json[r'salesCents'] = this.salesCents;
+      json[r'transactions'] = this.transactions;
     return json;
   }
 
   /// Returns a new [SalesCentsTransactions] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static SalesCentsTransactions fromJson(dynamic value) {
+  static SalesCentsTransactions? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'salesCents'), 'Required key "SalesCentsTransactions[salesCents]" is missing from JSON.');
+        assert(json[r'salesCents'] != null, 'Required key "SalesCentsTransactions[salesCents]" has a null value in JSON.');
+        assert(json.containsKey(r'transactions'), 'Required key "SalesCentsTransactions[transactions]" is missing from JSON.');
+        assert(json[r'transactions'] != null, 'Required key "SalesCentsTransactions[transactions]" has a null value in JSON.');
+        return true;
+      }());
+
       return SalesCentsTransactions(
-        salesCents: json[r'salesCents'] == null
-          ? null
-          : num.parse(json[r'salesCents'].toString()),
-        transactions: json[r'transactions'] == null
-          ? null
-          : num.parse(json[r'transactions'].toString()),
+        salesCents: num.parse('${json[r'salesCents']}'),
+        transactions: num.parse('${json[r'transactions']}'),
       );
     }
     return null;
   }
 
-  static List<SalesCentsTransactions> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(SalesCentsTransactions.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <SalesCentsTransactions>[];
+  static List<SalesCentsTransactions> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <SalesCentsTransactions>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = SalesCentsTransactions.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, SalesCentsTransactions> mapFromJson(dynamic json) {
     final map = <String, SalesCentsTransactions>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = SalesCentsTransactions.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = SalesCentsTransactions.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of SalesCentsTransactions-objects as value to a dart map
-  static Map<String, List<SalesCentsTransactions>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<SalesCentsTransactions>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<SalesCentsTransactions>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = SalesCentsTransactions.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = SalesCentsTransactions.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'salesCents',
+    'transactions',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,36 +11,42 @@
 part of openapi.api;
 
 
-class ListProductFeedsItemFiltersConditionsItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListProductFeedsItemFiltersConditionsItem._(this.value);
+enum ListProductFeedsItemFiltersConditionsItem {
+  new_._(r'new'),
+  used._(r'used'),
+  refurbished._(r'refurbished'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListProductFeedsItemFiltersConditionsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const new_ = ListProductFeedsItemFiltersConditionsItem._(r'new');
-  static const refurbished = ListProductFeedsItemFiltersConditionsItem._(r'refurbished');
-  static const used = ListProductFeedsItemFiltersConditionsItem._(r'used');
+  /// Returns the instance of [ListProductFeedsItemFiltersConditionsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListProductFeedsItemFiltersConditionsItem? fromJson(dynamic value) => ListProductFeedsItemFiltersConditionsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListProductFeedsItemFiltersConditionsItem].
-  static const values = <ListProductFeedsItemFiltersConditionsItem>[
-    new_,
-    refurbished,
-    used,
-  ];
-
-  static ListProductFeedsItemFiltersConditionsItem fromJson(dynamic value) =>
-    ListProductFeedsItemFiltersConditionsItemTypeTransformer().decode(value);
-
-  static List<ListProductFeedsItemFiltersConditionsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListProductFeedsItemFiltersConditionsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListProductFeedsItemFiltersConditionsItem>[];
+  /// Returns a [List] containing instances of [ListProductFeedsItemFiltersConditionsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListProductFeedsItemFiltersConditionsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListProductFeedsItemFiltersConditionsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListProductFeedsItemFiltersConditionsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListProductFeedsItemFiltersConditionsItem] to String,
@@ -50,9 +56,11 @@ class ListProductFeedsItemFiltersConditionsItemTypeTransformer {
 
   const ListProductFeedsItemFiltersConditionsItemTypeTransformer._();
 
-  String encode(ListProductFeedsItemFiltersConditionsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListProductFeedsItemFiltersConditionsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListProductFeedsItemFiltersConditionsItem.
+  /// Returns the instance of [ListProductFeedsItemFiltersConditionsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -60,14 +68,17 @@ class ListProductFeedsItemFiltersConditionsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListProductFeedsItemFiltersConditionsItem decode(dynamic data, {bool allowNull}) {
+  ListProductFeedsItemFiltersConditionsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListProductFeedsItemFiltersConditionsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'new': return ListProductFeedsItemFiltersConditionsItem.new_;
-        case r'refurbished': return ListProductFeedsItemFiltersConditionsItem.refurbished;
         case r'used': return ListProductFeedsItemFiltersConditionsItem.used;
+        case r'refurbished': return ListProductFeedsItemFiltersConditionsItem.refurbished;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -75,7 +86,7 @@ class ListProductFeedsItemFiltersConditionsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListProductFeedsItemFiltersConditionsItemTypeTransformer] instance.
-  static ListProductFeedsItemFiltersConditionsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListProductFeedsItemFiltersConditionsItemTypeTransformer? _instance;
 }
 

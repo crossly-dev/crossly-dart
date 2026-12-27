@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetGameEventSummaryResponseDataOneOfRewards {
   /// Returns a new [GetGameEventSummaryResponseDataOneOfRewards] instance.
   GetGameEventSummaryResponseDataOneOfRewards({
-    @required this.kind,
-    @required this.paid,
-    @required this.failed,
+    required this.kind,
+    required this.paid,
+    required this.failed,
   });
 
   GetGameEventSummaryResponseDataOneOfRewardsKindEnum kind;
@@ -26,113 +26,143 @@ class GetGameEventSummaryResponseDataOneOfRewards {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetGameEventSummaryResponseDataOneOfRewards &&
-     other.kind == kind &&
-     other.paid == paid &&
-     other.failed == failed;
+    other.kind == kind &&
+    other.paid == paid &&
+    other.failed == failed;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (paid == null ? 0 : paid.hashCode) +
-    (failed == null ? 0 : failed.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (paid.hashCode) +
+    (failed.hashCode);
 
   @override
   String toString() => 'GetGameEventSummaryResponseDataOneOfRewards[kind=$kind, paid=$paid, failed=$failed]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'paid'] = paid;
-      json[r'failed'] = failed;
+      json[r'kind'] = this.kind;
+      json[r'paid'] = this.paid;
+      json[r'failed'] = this.failed;
     return json;
   }
 
   /// Returns a new [GetGameEventSummaryResponseDataOneOfRewards] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetGameEventSummaryResponseDataOneOfRewards fromJson(dynamic value) {
+  static GetGameEventSummaryResponseDataOneOfRewards? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "GetGameEventSummaryResponseDataOneOfRewards[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetGameEventSummaryResponseDataOneOfRewards[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'paid'), 'Required key "GetGameEventSummaryResponseDataOneOfRewards[paid]" is missing from JSON.');
+        assert(json[r'paid'] != null, 'Required key "GetGameEventSummaryResponseDataOneOfRewards[paid]" has a null value in JSON.');
+        assert(json.containsKey(r'failed'), 'Required key "GetGameEventSummaryResponseDataOneOfRewards[failed]" is missing from JSON.');
+        assert(json[r'failed'] != null, 'Required key "GetGameEventSummaryResponseDataOneOfRewards[failed]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetGameEventSummaryResponseDataOneOfRewards(
-        kind: GetGameEventSummaryResponseDataOneOfRewardsKindEnum.fromJson(json[r'kind']),
-        paid: json[r'paid'] == null
-          ? null
-          : num.parse(json[r'paid'].toString()),
-        failed: json[r'failed'] == null
-          ? null
-          : num.parse(json[r'failed'].toString()),
+        kind: GetGameEventSummaryResponseDataOneOfRewardsKindEnum.fromJson(json[r'kind'])!,
+        paid: num.parse('${json[r'paid']}'),
+        failed: num.parse('${json[r'failed']}'),
       );
     }
     return null;
   }
 
-  static List<GetGameEventSummaryResponseDataOneOfRewards> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetGameEventSummaryResponseDataOneOfRewards.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetGameEventSummaryResponseDataOneOfRewards>[];
+  static List<GetGameEventSummaryResponseDataOneOfRewards> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetGameEventSummaryResponseDataOneOfRewards>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetGameEventSummaryResponseDataOneOfRewards.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetGameEventSummaryResponseDataOneOfRewards> mapFromJson(dynamic json) {
     final map = <String, GetGameEventSummaryResponseDataOneOfRewards>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetGameEventSummaryResponseDataOneOfRewards.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetGameEventSummaryResponseDataOneOfRewards.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetGameEventSummaryResponseDataOneOfRewards-objects as value to a dart map
-  static Map<String, List<GetGameEventSummaryResponseDataOneOfRewards>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetGameEventSummaryResponseDataOneOfRewards>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetGameEventSummaryResponseDataOneOfRewards>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetGameEventSummaryResponseDataOneOfRewards.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetGameEventSummaryResponseDataOneOfRewards.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'paid',
+    'failed',
+  };
 }
 
 
-class GetGameEventSummaryResponseDataOneOfRewardsKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetGameEventSummaryResponseDataOneOfRewardsKindEnum._(this.value);
+enum GetGameEventSummaryResponseDataOneOfRewardsKindEnum {
+  worldItem._(r'world_item'),
+  discountCode._(r'discount_code'),
+  bucks._(r'bucks'),
+  loyaltyPoints._(r'loyalty_points'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetGameEventSummaryResponseDataOneOfRewardsKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const worldItem = GetGameEventSummaryResponseDataOneOfRewardsKindEnum._(r'world_item');
-  static const discountCode = GetGameEventSummaryResponseDataOneOfRewardsKindEnum._(r'discount_code');
-  static const bucks = GetGameEventSummaryResponseDataOneOfRewardsKindEnum._(r'bucks');
-  static const loyaltyPoints = GetGameEventSummaryResponseDataOneOfRewardsKindEnum._(r'loyalty_points');
+  /// Returns the instance of [GetGameEventSummaryResponseDataOneOfRewardsKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetGameEventSummaryResponseDataOneOfRewardsKindEnum? fromJson(dynamic value) => GetGameEventSummaryResponseDataOneOfRewardsKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetGameEventSummaryResponseDataOneOfRewardsKindEnum].
-  static const values = <GetGameEventSummaryResponseDataOneOfRewardsKindEnum>[
-    worldItem,
-    discountCode,
-    bucks,
-    loyaltyPoints,
-  ];
-
-  static GetGameEventSummaryResponseDataOneOfRewardsKindEnum fromJson(dynamic value) =>
-    GetGameEventSummaryResponseDataOneOfRewardsKindEnumTypeTransformer().decode(value);
-
-  static List<GetGameEventSummaryResponseDataOneOfRewardsKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetGameEventSummaryResponseDataOneOfRewardsKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetGameEventSummaryResponseDataOneOfRewardsKindEnum>[];
+  /// Returns a [List] containing instances of [GetGameEventSummaryResponseDataOneOfRewardsKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetGameEventSummaryResponseDataOneOfRewardsKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetGameEventSummaryResponseDataOneOfRewardsKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetGameEventSummaryResponseDataOneOfRewardsKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetGameEventSummaryResponseDataOneOfRewardsKindEnum] to String,
@@ -142,9 +172,10 @@ class GetGameEventSummaryResponseDataOneOfRewardsKindEnumTypeTransformer {
 
   const GetGameEventSummaryResponseDataOneOfRewardsKindEnumTypeTransformer._();
 
-  String encode(GetGameEventSummaryResponseDataOneOfRewardsKindEnum data) => data.value;
+  String encode(GetGameEventSummaryResponseDataOneOfRewardsKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetGameEventSummaryResponseDataOneOfRewardsKindEnum.
+  /// Returns the instance of [GetGameEventSummaryResponseDataOneOfRewardsKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -152,15 +183,18 @@ class GetGameEventSummaryResponseDataOneOfRewardsKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetGameEventSummaryResponseDataOneOfRewardsKindEnum decode(dynamic data, {bool allowNull}) {
+  GetGameEventSummaryResponseDataOneOfRewardsKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetGameEventSummaryResponseDataOneOfRewardsKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'world_item': return GetGameEventSummaryResponseDataOneOfRewardsKindEnum.worldItem;
         case r'discount_code': return GetGameEventSummaryResponseDataOneOfRewardsKindEnum.discountCode;
         case r'bucks': return GetGameEventSummaryResponseDataOneOfRewardsKindEnum.bucks;
         case r'loyalty_points': return GetGameEventSummaryResponseDataOneOfRewardsKindEnum.loyaltyPoints;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -168,8 +202,8 @@ class GetGameEventSummaryResponseDataOneOfRewardsKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetGameEventSummaryResponseDataOneOfRewardsKindEnumTypeTransformer] instance.
-  static GetGameEventSummaryResponseDataOneOfRewardsKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetGameEventSummaryResponseDataOneOfRewardsKindEnumTypeTransformer? _instance;
 }
 
 

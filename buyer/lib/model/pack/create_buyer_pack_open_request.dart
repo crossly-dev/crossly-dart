@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,33 +13,41 @@ part of openapi.api;
 class CreateBuyerPackOpenRequest {
   /// Returns a new [CreateBuyerPackOpenRequest] instance.
   CreateBuyerPackOpenRequest({
-    @required this.confirmAdult,
+    required this.confirmAdult,
     this.paymentMethodId,
   });
 
   bool confirmAdult;
 
-  String paymentMethodId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? paymentMethodId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerPackOpenRequest &&
-     other.confirmAdult == confirmAdult &&
-     other.paymentMethodId == paymentMethodId;
+    other.confirmAdult == confirmAdult &&
+    other.paymentMethodId == paymentMethodId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (confirmAdult == null ? 0 : confirmAdult.hashCode) +
-    (paymentMethodId == null ? 0 : paymentMethodId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (confirmAdult.hashCode) +
+    (paymentMethodId == null ? 0 : paymentMethodId!.hashCode);
 
   @override
   String toString() => 'CreateBuyerPackOpenRequest[confirmAdult=$confirmAdult, paymentMethodId=$paymentMethodId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'confirmAdult'] = confirmAdult;
-    if (paymentMethodId != null) {
-      json[r'paymentMethodId'] = paymentMethodId;
+      json[r'confirmAdult'] = this.confirmAdult;
+    if (this.paymentMethodId != null) {
+      json[r'paymentMethodId'] = this.paymentMethodId;
+    } else {
+      json[r'paymentMethodId'] = null;
     }
     return json;
   }
@@ -47,47 +55,70 @@ class CreateBuyerPackOpenRequest {
   /// Returns a new [CreateBuyerPackOpenRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerPackOpenRequest fromJson(dynamic value) {
+  static CreateBuyerPackOpenRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'confirmAdult'), 'Required key "CreateBuyerPackOpenRequest[confirmAdult]" is missing from JSON.');
+        assert(json[r'confirmAdult'] != null, 'Required key "CreateBuyerPackOpenRequest[confirmAdult]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateBuyerPackOpenRequest(
-        confirmAdult: mapValueOfType<bool>(json, r'confirmAdult'),
+        confirmAdult: mapValueOfType<bool>(json, r'confirmAdult')!,
         paymentMethodId: mapValueOfType<String>(json, r'paymentMethodId'),
       );
     }
     return null;
   }
 
-  static List<CreateBuyerPackOpenRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerPackOpenRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerPackOpenRequest>[];
+  static List<CreateBuyerPackOpenRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerPackOpenRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerPackOpenRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerPackOpenRequest> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerPackOpenRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerPackOpenRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerPackOpenRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerPackOpenRequest-objects as value to a dart map
-  static Map<String, List<CreateBuyerPackOpenRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerPackOpenRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerPackOpenRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerPackOpenRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerPackOpenRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'confirmAdult',
+  };
 }
 

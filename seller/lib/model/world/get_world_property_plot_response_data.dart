@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,18 +13,18 @@ part of openapi.api;
 class GetWorldPropertyPlotResponseData {
   /// Returns a new [GetWorldPropertyPlotResponseData] instance.
   GetWorldPropertyPlotResponseData({
-    @required this.traffic,
+    required this.traffic,
     this.neighbours = const [],
-    @required this.render,
+    required this.render,
     this.history = const [],
-    @required this.value,
+    required this.value,
     this.showrooms = const [],
-    @required this.plotId,
-    @required this.label,
-    @required this.street,
-    @required this.number,
-    @required this.tenure,
-    @required this.standing,
+    required this.plotId,
+    required this.label,
+    required this.street,
+    required this.number,
+    required this.tenure,
+    required this.standing,
     this.paidThrough,
     this.maintenanceWeeklyCents,
     this.rentWeeklyCents,
@@ -33,8 +33,8 @@ class GetWorldPropertyPlotResponseData {
     this.listing,
     this.deedId,
     this.leaseId,
-    @required this.visitPath,
-    @required this.photo,
+    required this.visitPath,
+    required this.photo,
   });
 
   GetWorldMarketResponseDataTraffic traffic;
@@ -63,21 +63,21 @@ class GetWorldPropertyPlotResponseData {
   /// owned: the deed's standing; rented: 'active'.
   GetWorldPropertyPlotResponseDataStandingEnum standing;
 
-  String paidThrough;
+  String? paidThrough;
 
-  num maintenanceWeeklyCents;
+  num? maintenanceWeeklyCents;
 
-  num rentWeeklyCents;
+  num? rentWeeklyCents;
 
-  GetWorldPropertyPlotResponseDataShowroom showroom;
+  GetWorldPropertyPlotResponseDataShowroom? showroom;
 
-  GetWorldPropertyPlotResponseDataLetting letting;
+  GetWorldPropertyPlotResponseDataLetting? letting;
 
-  ListingIdPriceCents listing;
+  ListingIdPriceCents? listing;
 
-  String deedId;
+  String? deedId;
 
-  String leaseId;
+  String? leaseId;
 
   String visitPath;
 
@@ -85,203 +85,286 @@ class GetWorldPropertyPlotResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldPropertyPlotResponseData &&
-     other.traffic == traffic &&
-     other.neighbours == neighbours &&
-     other.render == render &&
-     other.history == history &&
-     other.value == value &&
-     other.showrooms == showrooms &&
-     other.plotId == plotId &&
-     other.label == label &&
-     other.street == street &&
-     other.number == number &&
-     other.tenure == tenure &&
-     other.standing == standing &&
-     other.paidThrough == paidThrough &&
-     other.maintenanceWeeklyCents == maintenanceWeeklyCents &&
-     other.rentWeeklyCents == rentWeeklyCents &&
-     other.showroom == showroom &&
-     other.letting == letting &&
-     other.listing == listing &&
-     other.deedId == deedId &&
-     other.leaseId == leaseId &&
-     other.visitPath == visitPath &&
-     other.photo == photo;
+    other.traffic == traffic &&
+    _deepEquality.equals(other.neighbours, neighbours) &&
+    other.render == render &&
+    _deepEquality.equals(other.history, history) &&
+    other.value == value &&
+    _deepEquality.equals(other.showrooms, showrooms) &&
+    other.plotId == plotId &&
+    other.label == label &&
+    other.street == street &&
+    other.number == number &&
+    other.tenure == tenure &&
+    other.standing == standing &&
+    other.paidThrough == paidThrough &&
+    other.maintenanceWeeklyCents == maintenanceWeeklyCents &&
+    other.rentWeeklyCents == rentWeeklyCents &&
+    other.showroom == showroom &&
+    other.letting == letting &&
+    other.listing == listing &&
+    other.deedId == deedId &&
+    other.leaseId == leaseId &&
+    other.visitPath == visitPath &&
+    other.photo == photo;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (traffic == null ? 0 : traffic.hashCode) +
-    (neighbours == null ? 0 : neighbours.hashCode) +
-    (render == null ? 0 : render.hashCode) +
-    (history == null ? 0 : history.hashCode) +
-    (value == null ? 0 : value.hashCode) +
-    (showrooms == null ? 0 : showrooms.hashCode) +
-    (plotId == null ? 0 : plotId.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (street == null ? 0 : street.hashCode) +
-    (number == null ? 0 : number.hashCode) +
-    (tenure == null ? 0 : tenure.hashCode) +
-    (standing == null ? 0 : standing.hashCode) +
-    (paidThrough == null ? 0 : paidThrough.hashCode) +
-    (maintenanceWeeklyCents == null ? 0 : maintenanceWeeklyCents.hashCode) +
-    (rentWeeklyCents == null ? 0 : rentWeeklyCents.hashCode) +
-    (showroom == null ? 0 : showroom.hashCode) +
-    (letting == null ? 0 : letting.hashCode) +
-    (listing == null ? 0 : listing.hashCode) +
-    (deedId == null ? 0 : deedId.hashCode) +
-    (leaseId == null ? 0 : leaseId.hashCode) +
-    (visitPath == null ? 0 : visitPath.hashCode) +
-    (photo == null ? 0 : photo.hashCode);
+    // ignore: unnecessary_parenthesis
+    (traffic.hashCode) +
+    (neighbours.hashCode) +
+    (render.hashCode) +
+    (history.hashCode) +
+    (value.hashCode) +
+    (showrooms.hashCode) +
+    (plotId.hashCode) +
+    (label.hashCode) +
+    (street.hashCode) +
+    (number.hashCode) +
+    (tenure.hashCode) +
+    (standing.hashCode) +
+    (paidThrough == null ? 0 : paidThrough!.hashCode) +
+    (maintenanceWeeklyCents == null ? 0 : maintenanceWeeklyCents!.hashCode) +
+    (rentWeeklyCents == null ? 0 : rentWeeklyCents!.hashCode) +
+    (showroom == null ? 0 : showroom!.hashCode) +
+    (letting == null ? 0 : letting!.hashCode) +
+    (listing == null ? 0 : listing!.hashCode) +
+    (deedId == null ? 0 : deedId!.hashCode) +
+    (leaseId == null ? 0 : leaseId!.hashCode) +
+    (visitPath.hashCode) +
+    (photo.hashCode);
 
   @override
   String toString() => 'GetWorldPropertyPlotResponseData[traffic=$traffic, neighbours=$neighbours, render=$render, history=$history, value=$value, showrooms=$showrooms, plotId=$plotId, label=$label, street=$street, number=$number, tenure=$tenure, standing=$standing, paidThrough=$paidThrough, maintenanceWeeklyCents=$maintenanceWeeklyCents, rentWeeklyCents=$rentWeeklyCents, showroom=$showroom, letting=$letting, listing=$listing, deedId=$deedId, leaseId=$leaseId, visitPath=$visitPath, photo=$photo]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'traffic'] = traffic;
-      json[r'neighbours'] = neighbours;
-      json[r'render'] = render;
-      json[r'history'] = history;
-      json[r'value'] = value;
-      json[r'showrooms'] = showrooms;
-      json[r'plotId'] = plotId;
-      json[r'label'] = label;
-      json[r'street'] = street;
-      json[r'number'] = number;
-      json[r'tenure'] = tenure;
-      json[r'standing'] = standing;
-    if (paidThrough != null) {
-      json[r'paidThrough'] = paidThrough;
+      json[r'traffic'] = this.traffic;
+      json[r'neighbours'] = this.neighbours;
+      json[r'render'] = this.render;
+      json[r'history'] = this.history;
+      json[r'value'] = this.value;
+      json[r'showrooms'] = this.showrooms;
+      json[r'plotId'] = this.plotId;
+      json[r'label'] = this.label;
+      json[r'street'] = this.street;
+      json[r'number'] = this.number;
+      json[r'tenure'] = this.tenure;
+      json[r'standing'] = this.standing;
+    if (this.paidThrough != null) {
+      json[r'paidThrough'] = this.paidThrough;
+    } else {
+      json[r'paidThrough'] = null;
     }
-    if (maintenanceWeeklyCents != null) {
-      json[r'maintenanceWeeklyCents'] = maintenanceWeeklyCents;
+    if (this.maintenanceWeeklyCents != null) {
+      json[r'maintenanceWeeklyCents'] = this.maintenanceWeeklyCents;
+    } else {
+      json[r'maintenanceWeeklyCents'] = null;
     }
-    if (rentWeeklyCents != null) {
-      json[r'rentWeeklyCents'] = rentWeeklyCents;
+    if (this.rentWeeklyCents != null) {
+      json[r'rentWeeklyCents'] = this.rentWeeklyCents;
+    } else {
+      json[r'rentWeeklyCents'] = null;
     }
-    if (showroom != null) {
-      json[r'showroom'] = showroom;
+    if (this.showroom != null) {
+      json[r'showroom'] = this.showroom;
+    } else {
+      json[r'showroom'] = null;
     }
-    if (letting != null) {
-      json[r'letting'] = letting;
+    if (this.letting != null) {
+      json[r'letting'] = this.letting;
+    } else {
+      json[r'letting'] = null;
     }
-    if (listing != null) {
-      json[r'listing'] = listing;
+    if (this.listing != null) {
+      json[r'listing'] = this.listing;
+    } else {
+      json[r'listing'] = null;
     }
-    if (deedId != null) {
-      json[r'deedId'] = deedId;
+    if (this.deedId != null) {
+      json[r'deedId'] = this.deedId;
+    } else {
+      json[r'deedId'] = null;
     }
-    if (leaseId != null) {
-      json[r'leaseId'] = leaseId;
+    if (this.leaseId != null) {
+      json[r'leaseId'] = this.leaseId;
+    } else {
+      json[r'leaseId'] = null;
     }
-      json[r'visitPath'] = visitPath;
-      json[r'photo'] = photo;
+      json[r'visitPath'] = this.visitPath;
+      json[r'photo'] = this.photo;
     return json;
   }
 
   /// Returns a new [GetWorldPropertyPlotResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldPropertyPlotResponseData fromJson(dynamic value) {
+  static GetWorldPropertyPlotResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'traffic'), 'Required key "GetWorldPropertyPlotResponseData[traffic]" is missing from JSON.');
+        assert(json[r'traffic'] != null, 'Required key "GetWorldPropertyPlotResponseData[traffic]" has a null value in JSON.');
+        assert(json.containsKey(r'neighbours'), 'Required key "GetWorldPropertyPlotResponseData[neighbours]" is missing from JSON.');
+        assert(json[r'neighbours'] != null, 'Required key "GetWorldPropertyPlotResponseData[neighbours]" has a null value in JSON.');
+        assert(json.containsKey(r'render'), 'Required key "GetWorldPropertyPlotResponseData[render]" is missing from JSON.');
+        assert(json[r'render'] != null, 'Required key "GetWorldPropertyPlotResponseData[render]" has a null value in JSON.');
+        assert(json.containsKey(r'history'), 'Required key "GetWorldPropertyPlotResponseData[history]" is missing from JSON.');
+        assert(json[r'history'] != null, 'Required key "GetWorldPropertyPlotResponseData[history]" has a null value in JSON.');
+        assert(json.containsKey(r'value'), 'Required key "GetWorldPropertyPlotResponseData[value]" is missing from JSON.');
+        assert(json[r'value'] != null, 'Required key "GetWorldPropertyPlotResponseData[value]" has a null value in JSON.');
+        assert(json.containsKey(r'showrooms'), 'Required key "GetWorldPropertyPlotResponseData[showrooms]" is missing from JSON.');
+        assert(json[r'showrooms'] != null, 'Required key "GetWorldPropertyPlotResponseData[showrooms]" has a null value in JSON.');
+        assert(json.containsKey(r'plotId'), 'Required key "GetWorldPropertyPlotResponseData[plotId]" is missing from JSON.');
+        assert(json[r'plotId'] != null, 'Required key "GetWorldPropertyPlotResponseData[plotId]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "GetWorldPropertyPlotResponseData[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "GetWorldPropertyPlotResponseData[label]" has a null value in JSON.');
+        assert(json.containsKey(r'street'), 'Required key "GetWorldPropertyPlotResponseData[street]" is missing from JSON.');
+        assert(json[r'street'] != null, 'Required key "GetWorldPropertyPlotResponseData[street]" has a null value in JSON.');
+        assert(json.containsKey(r'number'), 'Required key "GetWorldPropertyPlotResponseData[number]" is missing from JSON.');
+        assert(json[r'number'] != null, 'Required key "GetWorldPropertyPlotResponseData[number]" has a null value in JSON.');
+        assert(json.containsKey(r'tenure'), 'Required key "GetWorldPropertyPlotResponseData[tenure]" is missing from JSON.');
+        assert(json[r'tenure'] != null, 'Required key "GetWorldPropertyPlotResponseData[tenure]" has a null value in JSON.');
+        assert(json.containsKey(r'standing'), 'Required key "GetWorldPropertyPlotResponseData[standing]" is missing from JSON.');
+        assert(json[r'standing'] != null, 'Required key "GetWorldPropertyPlotResponseData[standing]" has a null value in JSON.');
+        assert(json.containsKey(r'visitPath'), 'Required key "GetWorldPropertyPlotResponseData[visitPath]" is missing from JSON.');
+        assert(json[r'visitPath'] != null, 'Required key "GetWorldPropertyPlotResponseData[visitPath]" has a null value in JSON.');
+        assert(json.containsKey(r'photo'), 'Required key "GetWorldPropertyPlotResponseData[photo]" is missing from JSON.');
+        assert(json[r'photo'] != null, 'Required key "GetWorldPropertyPlotResponseData[photo]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldPropertyPlotResponseData(
-        traffic: GetWorldMarketResponseDataTraffic.fromJson(json[r'traffic']),
+        traffic: GetWorldMarketResponseDataTraffic.fromJson(json[r'traffic'])!,
         neighbours: GetWorldMarketResponseDataNeighbours.listFromJson(json[r'neighbours']),
-        render: GetWorldPropertyRentalResponseDataRender.fromJson(json[r'render']),
+        render: GetWorldPropertyRentalResponseDataRender.fromJson(json[r'render'])!,
         history: GetWorldMarketResponseDataHistory.listFromJson(json[r'history']),
-        value: GetWorldPropertyPlotResponseDataValue.fromJson(json[r'value']),
+        value: GetWorldPropertyPlotResponseDataValue.fromJson(json[r'value'])!,
         showrooms: GetSpatialShopNeighbourhoodResponseDataOneOf1Shop.listFromJson(json[r'showrooms']),
-        plotId: mapValueOfType<String>(json, r'plotId'),
-        label: mapValueOfType<String>(json, r'label'),
-        street: NameSlug.fromJson(json[r'street']),
-        number: json[r'number'] == null
-          ? null
-          : num.parse(json[r'number'].toString()),
-        tenure: GetWorldPropertyPlotResponseDataTenureEnum.fromJson(json[r'tenure']),
-        standing: GetWorldPropertyPlotResponseDataStandingEnum.fromJson(json[r'standing']),
+        plotId: mapValueOfType<String>(json, r'plotId')!,
+        label: mapValueOfType<String>(json, r'label')!,
+        street: NameSlug.fromJson(json[r'street'])!,
+        number: num.parse('${json[r'number']}'),
+        tenure: GetWorldPropertyPlotResponseDataTenureEnum.fromJson(json[r'tenure'])!,
+        standing: GetWorldPropertyPlotResponseDataStandingEnum.fromJson(json[r'standing'])!,
         paidThrough: mapValueOfType<String>(json, r'paidThrough'),
         maintenanceWeeklyCents: json[r'maintenanceWeeklyCents'] == null
-          ? null
-          : num.parse(json[r'maintenanceWeeklyCents'].toString()),
+            ? null
+            : num.parse('${json[r'maintenanceWeeklyCents']}'),
         rentWeeklyCents: json[r'rentWeeklyCents'] == null
-          ? null
-          : num.parse(json[r'rentWeeklyCents'].toString()),
+            ? null
+            : num.parse('${json[r'rentWeeklyCents']}'),
         showroom: GetWorldPropertyPlotResponseDataShowroom.fromJson(json[r'showroom']),
         letting: GetWorldPropertyPlotResponseDataLetting.fromJson(json[r'letting']),
         listing: ListingIdPriceCents.fromJson(json[r'listing']),
         deedId: mapValueOfType<String>(json, r'deedId'),
         leaseId: mapValueOfType<String>(json, r'leaseId'),
-        visitPath: mapValueOfType<String>(json, r'visitPath'),
-        photo: GetWorldPropertyRentalResponseDataPhoto.fromJson(json[r'photo']),
+        visitPath: mapValueOfType<String>(json, r'visitPath')!,
+        photo: GetWorldPropertyRentalResponseDataPhoto.fromJson(json[r'photo'])!,
       );
     }
     return null;
   }
 
-  static List<GetWorldPropertyPlotResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPropertyPlotResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPropertyPlotResponseData>[];
+  static List<GetWorldPropertyPlotResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPropertyPlotResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPropertyPlotResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldPropertyPlotResponseData> mapFromJson(dynamic json) {
     final map = <String, GetWorldPropertyPlotResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldPropertyPlotResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldPropertyPlotResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldPropertyPlotResponseData-objects as value to a dart map
-  static Map<String, List<GetWorldPropertyPlotResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldPropertyPlotResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldPropertyPlotResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldPropertyPlotResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldPropertyPlotResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'traffic',
+    'neighbours',
+    'render',
+    'history',
+    'value',
+    'showrooms',
+    'plotId',
+    'label',
+    'street',
+    'number',
+    'tenure',
+    'standing',
+    'visitPath',
+    'photo',
+  };
 }
 
 
-class GetWorldPropertyPlotResponseDataTenureEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldPropertyPlotResponseDataTenureEnum._(this.value);
+enum GetWorldPropertyPlotResponseDataTenureEnum {
+  owned._(r'owned'),
+  rented._(r'rented'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldPropertyPlotResponseDataTenureEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const owned = GetWorldPropertyPlotResponseDataTenureEnum._(r'owned');
-  static const rented = GetWorldPropertyPlotResponseDataTenureEnum._(r'rented');
+  /// Returns the instance of [GetWorldPropertyPlotResponseDataTenureEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldPropertyPlotResponseDataTenureEnum? fromJson(dynamic value) => GetWorldPropertyPlotResponseDataTenureEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldPropertyPlotResponseDataTenureEnum].
-  static const values = <GetWorldPropertyPlotResponseDataTenureEnum>[
-    owned,
-    rented,
-  ];
-
-  static GetWorldPropertyPlotResponseDataTenureEnum fromJson(dynamic value) =>
-    GetWorldPropertyPlotResponseDataTenureEnumTypeTransformer().decode(value);
-
-  static List<GetWorldPropertyPlotResponseDataTenureEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPropertyPlotResponseDataTenureEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPropertyPlotResponseDataTenureEnum>[];
+  /// Returns a [List] containing instances of [GetWorldPropertyPlotResponseDataTenureEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldPropertyPlotResponseDataTenureEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPropertyPlotResponseDataTenureEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPropertyPlotResponseDataTenureEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldPropertyPlotResponseDataTenureEnum] to String,
@@ -291,9 +374,10 @@ class GetWorldPropertyPlotResponseDataTenureEnumTypeTransformer {
 
   const GetWorldPropertyPlotResponseDataTenureEnumTypeTransformer._();
 
-  String encode(GetWorldPropertyPlotResponseDataTenureEnum data) => data.value;
+  String encode(GetWorldPropertyPlotResponseDataTenureEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldPropertyPlotResponseDataTenureEnum.
+  /// Returns the instance of [GetWorldPropertyPlotResponseDataTenureEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -301,13 +385,16 @@ class GetWorldPropertyPlotResponseDataTenureEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldPropertyPlotResponseDataTenureEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldPropertyPlotResponseDataTenureEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldPropertyPlotResponseDataTenureEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'owned': return GetWorldPropertyPlotResponseDataTenureEnum.owned;
         case r'rented': return GetWorldPropertyPlotResponseDataTenureEnum.rented;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -315,46 +402,50 @@ class GetWorldPropertyPlotResponseDataTenureEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldPropertyPlotResponseDataTenureEnumTypeTransformer] instance.
-  static GetWorldPropertyPlotResponseDataTenureEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldPropertyPlotResponseDataTenureEnumTypeTransformer? _instance;
 }
 
 
 /// owned: the deed's standing; rented: 'active'.
-class GetWorldPropertyPlotResponseDataStandingEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldPropertyPlotResponseDataStandingEnum._(this.value);
+enum GetWorldPropertyPlotResponseDataStandingEnum {
+  active._(r'active'),
+  grace._(r'grace'),
+  rented._(r'rented'),
+  delinquent._(r'delinquent'),
+  foreclosed._(r'foreclosed'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldPropertyPlotResponseDataStandingEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = GetWorldPropertyPlotResponseDataStandingEnum._(r'active');
-  static const grace = GetWorldPropertyPlotResponseDataStandingEnum._(r'grace');
-  static const rented = GetWorldPropertyPlotResponseDataStandingEnum._(r'rented');
-  static const delinquent = GetWorldPropertyPlotResponseDataStandingEnum._(r'delinquent');
-  static const foreclosed = GetWorldPropertyPlotResponseDataStandingEnum._(r'foreclosed');
+  /// Returns the instance of [GetWorldPropertyPlotResponseDataStandingEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldPropertyPlotResponseDataStandingEnum? fromJson(dynamic value) => GetWorldPropertyPlotResponseDataStandingEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldPropertyPlotResponseDataStandingEnum].
-  static const values = <GetWorldPropertyPlotResponseDataStandingEnum>[
-    active,
-    grace,
-    rented,
-    delinquent,
-    foreclosed,
-  ];
-
-  static GetWorldPropertyPlotResponseDataStandingEnum fromJson(dynamic value) =>
-    GetWorldPropertyPlotResponseDataStandingEnumTypeTransformer().decode(value);
-
-  static List<GetWorldPropertyPlotResponseDataStandingEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPropertyPlotResponseDataStandingEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPropertyPlotResponseDataStandingEnum>[];
+  /// Returns a [List] containing instances of [GetWorldPropertyPlotResponseDataStandingEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldPropertyPlotResponseDataStandingEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPropertyPlotResponseDataStandingEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPropertyPlotResponseDataStandingEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldPropertyPlotResponseDataStandingEnum] to String,
@@ -364,9 +455,10 @@ class GetWorldPropertyPlotResponseDataStandingEnumTypeTransformer {
 
   const GetWorldPropertyPlotResponseDataStandingEnumTypeTransformer._();
 
-  String encode(GetWorldPropertyPlotResponseDataStandingEnum data) => data.value;
+  String encode(GetWorldPropertyPlotResponseDataStandingEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldPropertyPlotResponseDataStandingEnum.
+  /// Returns the instance of [GetWorldPropertyPlotResponseDataStandingEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -374,16 +466,19 @@ class GetWorldPropertyPlotResponseDataStandingEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldPropertyPlotResponseDataStandingEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldPropertyPlotResponseDataStandingEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldPropertyPlotResponseDataStandingEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return GetWorldPropertyPlotResponseDataStandingEnum.active;
         case r'grace': return GetWorldPropertyPlotResponseDataStandingEnum.grace;
         case r'rented': return GetWorldPropertyPlotResponseDataStandingEnum.rented;
         case r'delinquent': return GetWorldPropertyPlotResponseDataStandingEnum.delinquent;
         case r'foreclosed': return GetWorldPropertyPlotResponseDataStandingEnum.foreclosed;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -391,8 +486,8 @@ class GetWorldPropertyPlotResponseDataStandingEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldPropertyPlotResponseDataStandingEnumTypeTransformer] instance.
-  static GetWorldPropertyPlotResponseDataStandingEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldPropertyPlotResponseDataStandingEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class GetWholesaleOverviewResponseDataProfileInvoiceSettings {
   /// Returns a new [GetWholesaleOverviewResponseDataProfileInvoiceSettings] instance.
   GetWholesaleOverviewResponseDataProfileInvoiceSettings({
-    @required this.prefix,
-    @required this.nextNumber,
-    @required this.autoSend,
+    required this.prefix,
+    required this.nextNumber,
+    required this.autoSend,
     this.reminderDays = const [],
     this.lateFeeBps,
     this.statementDay,
-    @required this.defaultNetDays,
+    required this.defaultNetDays,
     this.ccEmails = const [],
     this.earlyPayDiscountBps,
     this.earlyPayDays,
@@ -33,69 +33,77 @@ class GetWholesaleOverviewResponseDataProfileInvoiceSettings {
 
   List<num> reminderDays;
 
-  num lateFeeBps;
+  num? lateFeeBps;
 
   /// Day of month statements go out (1–28); null = no statements.
-  num statementDay;
+  num? statementDay;
 
   num defaultNetDays;
 
   List<String> ccEmails;
 
   /// W5: off (bps) for paying the whole invoice within `earlyPayDays` of issue; null = none.
-  num earlyPayDiscountBps;
+  num? earlyPayDiscountBps;
 
-  num earlyPayDays;
+  num? earlyPayDays;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWholesaleOverviewResponseDataProfileInvoiceSettings &&
-     other.prefix == prefix &&
-     other.nextNumber == nextNumber &&
-     other.autoSend == autoSend &&
-     other.reminderDays == reminderDays &&
-     other.lateFeeBps == lateFeeBps &&
-     other.statementDay == statementDay &&
-     other.defaultNetDays == defaultNetDays &&
-     other.ccEmails == ccEmails &&
-     other.earlyPayDiscountBps == earlyPayDiscountBps &&
-     other.earlyPayDays == earlyPayDays;
+    other.prefix == prefix &&
+    other.nextNumber == nextNumber &&
+    other.autoSend == autoSend &&
+    _deepEquality.equals(other.reminderDays, reminderDays) &&
+    other.lateFeeBps == lateFeeBps &&
+    other.statementDay == statementDay &&
+    other.defaultNetDays == defaultNetDays &&
+    _deepEquality.equals(other.ccEmails, ccEmails) &&
+    other.earlyPayDiscountBps == earlyPayDiscountBps &&
+    other.earlyPayDays == earlyPayDays;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (prefix == null ? 0 : prefix.hashCode) +
-    (nextNumber == null ? 0 : nextNumber.hashCode) +
-    (autoSend == null ? 0 : autoSend.hashCode) +
-    (reminderDays == null ? 0 : reminderDays.hashCode) +
-    (lateFeeBps == null ? 0 : lateFeeBps.hashCode) +
-    (statementDay == null ? 0 : statementDay.hashCode) +
-    (defaultNetDays == null ? 0 : defaultNetDays.hashCode) +
-    (ccEmails == null ? 0 : ccEmails.hashCode) +
-    (earlyPayDiscountBps == null ? 0 : earlyPayDiscountBps.hashCode) +
-    (earlyPayDays == null ? 0 : earlyPayDays.hashCode);
+    // ignore: unnecessary_parenthesis
+    (prefix.hashCode) +
+    (nextNumber.hashCode) +
+    (autoSend.hashCode) +
+    (reminderDays.hashCode) +
+    (lateFeeBps == null ? 0 : lateFeeBps!.hashCode) +
+    (statementDay == null ? 0 : statementDay!.hashCode) +
+    (defaultNetDays.hashCode) +
+    (ccEmails.hashCode) +
+    (earlyPayDiscountBps == null ? 0 : earlyPayDiscountBps!.hashCode) +
+    (earlyPayDays == null ? 0 : earlyPayDays!.hashCode);
 
   @override
   String toString() => 'GetWholesaleOverviewResponseDataProfileInvoiceSettings[prefix=$prefix, nextNumber=$nextNumber, autoSend=$autoSend, reminderDays=$reminderDays, lateFeeBps=$lateFeeBps, statementDay=$statementDay, defaultNetDays=$defaultNetDays, ccEmails=$ccEmails, earlyPayDiscountBps=$earlyPayDiscountBps, earlyPayDays=$earlyPayDays]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'prefix'] = prefix;
-      json[r'nextNumber'] = nextNumber;
-      json[r'autoSend'] = autoSend;
-      json[r'reminderDays'] = reminderDays;
-    if (lateFeeBps != null) {
-      json[r'lateFeeBps'] = lateFeeBps;
+      json[r'prefix'] = this.prefix;
+      json[r'nextNumber'] = this.nextNumber;
+      json[r'autoSend'] = this.autoSend;
+      json[r'reminderDays'] = this.reminderDays;
+    if (this.lateFeeBps != null) {
+      json[r'lateFeeBps'] = this.lateFeeBps;
+    } else {
+      json[r'lateFeeBps'] = null;
     }
-    if (statementDay != null) {
-      json[r'statementDay'] = statementDay;
+    if (this.statementDay != null) {
+      json[r'statementDay'] = this.statementDay;
+    } else {
+      json[r'statementDay'] = null;
     }
-      json[r'defaultNetDays'] = defaultNetDays;
-      json[r'ccEmails'] = ccEmails;
-    if (earlyPayDiscountBps != null) {
-      json[r'earlyPayDiscountBps'] = earlyPayDiscountBps;
+      json[r'defaultNetDays'] = this.defaultNetDays;
+      json[r'ccEmails'] = this.ccEmails;
+    if (this.earlyPayDiscountBps != null) {
+      json[r'earlyPayDiscountBps'] = this.earlyPayDiscountBps;
+    } else {
+      json[r'earlyPayDiscountBps'] = null;
     }
-    if (earlyPayDays != null) {
-      json[r'earlyPayDays'] = earlyPayDays;
+    if (this.earlyPayDays != null) {
+      json[r'earlyPayDays'] = this.earlyPayDays;
+    } else {
+      json[r'earlyPayDays'] = null;
     }
     return json;
   }
@@ -103,71 +111,105 @@ class GetWholesaleOverviewResponseDataProfileInvoiceSettings {
   /// Returns a new [GetWholesaleOverviewResponseDataProfileInvoiceSettings] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWholesaleOverviewResponseDataProfileInvoiceSettings fromJson(dynamic value) {
+  static GetWholesaleOverviewResponseDataProfileInvoiceSettings? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'prefix'), 'Required key "GetWholesaleOverviewResponseDataProfileInvoiceSettings[prefix]" is missing from JSON.');
+        assert(json[r'prefix'] != null, 'Required key "GetWholesaleOverviewResponseDataProfileInvoiceSettings[prefix]" has a null value in JSON.');
+        assert(json.containsKey(r'nextNumber'), 'Required key "GetWholesaleOverviewResponseDataProfileInvoiceSettings[nextNumber]" is missing from JSON.');
+        assert(json[r'nextNumber'] != null, 'Required key "GetWholesaleOverviewResponseDataProfileInvoiceSettings[nextNumber]" has a null value in JSON.');
+        assert(json.containsKey(r'autoSend'), 'Required key "GetWholesaleOverviewResponseDataProfileInvoiceSettings[autoSend]" is missing from JSON.');
+        assert(json[r'autoSend'] != null, 'Required key "GetWholesaleOverviewResponseDataProfileInvoiceSettings[autoSend]" has a null value in JSON.');
+        assert(json.containsKey(r'reminderDays'), 'Required key "GetWholesaleOverviewResponseDataProfileInvoiceSettings[reminderDays]" is missing from JSON.');
+        assert(json[r'reminderDays'] != null, 'Required key "GetWholesaleOverviewResponseDataProfileInvoiceSettings[reminderDays]" has a null value in JSON.');
+        assert(json.containsKey(r'defaultNetDays'), 'Required key "GetWholesaleOverviewResponseDataProfileInvoiceSettings[defaultNetDays]" is missing from JSON.');
+        assert(json[r'defaultNetDays'] != null, 'Required key "GetWholesaleOverviewResponseDataProfileInvoiceSettings[defaultNetDays]" has a null value in JSON.');
+        assert(json.containsKey(r'ccEmails'), 'Required key "GetWholesaleOverviewResponseDataProfileInvoiceSettings[ccEmails]" is missing from JSON.');
+        assert(json[r'ccEmails'] != null, 'Required key "GetWholesaleOverviewResponseDataProfileInvoiceSettings[ccEmails]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWholesaleOverviewResponseDataProfileInvoiceSettings(
-        prefix: mapValueOfType<String>(json, r'prefix'),
-        nextNumber: json[r'nextNumber'] == null
-          ? null
-          : num.parse(json[r'nextNumber'].toString()),
-        autoSend: mapValueOfType<bool>(json, r'autoSend'),
-        reminderDays: json[r'reminderDays'] is List
-          ? (json[r'reminderDays'] as List).cast<num>()
-          : null,
+        prefix: mapValueOfType<String>(json, r'prefix')!,
+        nextNumber: num.parse('${json[r'nextNumber']}'),
+        autoSend: mapValueOfType<bool>(json, r'autoSend')!,
+        reminderDays: json[r'reminderDays'] is Iterable
+            ? (json[r'reminderDays'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
         lateFeeBps: json[r'lateFeeBps'] == null
-          ? null
-          : num.parse(json[r'lateFeeBps'].toString()),
+            ? null
+            : num.parse('${json[r'lateFeeBps']}'),
         statementDay: json[r'statementDay'] == null
-          ? null
-          : num.parse(json[r'statementDay'].toString()),
-        defaultNetDays: json[r'defaultNetDays'] == null
-          ? null
-          : num.parse(json[r'defaultNetDays'].toString()),
-        ccEmails: json[r'ccEmails'] is List
-          ? (json[r'ccEmails'] as List).cast<String>()
-          : null,
+            ? null
+            : num.parse('${json[r'statementDay']}'),
+        defaultNetDays: num.parse('${json[r'defaultNetDays']}'),
+        ccEmails: json[r'ccEmails'] is Iterable
+            ? (json[r'ccEmails'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         earlyPayDiscountBps: json[r'earlyPayDiscountBps'] == null
-          ? null
-          : num.parse(json[r'earlyPayDiscountBps'].toString()),
+            ? null
+            : num.parse('${json[r'earlyPayDiscountBps']}'),
         earlyPayDays: json[r'earlyPayDays'] == null
-          ? null
-          : num.parse(json[r'earlyPayDays'].toString()),
+            ? null
+            : num.parse('${json[r'earlyPayDays']}'),
       );
     }
     return null;
   }
 
-  static List<GetWholesaleOverviewResponseDataProfileInvoiceSettings> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWholesaleOverviewResponseDataProfileInvoiceSettings.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWholesaleOverviewResponseDataProfileInvoiceSettings>[];
+  static List<GetWholesaleOverviewResponseDataProfileInvoiceSettings> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWholesaleOverviewResponseDataProfileInvoiceSettings>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWholesaleOverviewResponseDataProfileInvoiceSettings.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWholesaleOverviewResponseDataProfileInvoiceSettings> mapFromJson(dynamic json) {
     final map = <String, GetWholesaleOverviewResponseDataProfileInvoiceSettings>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWholesaleOverviewResponseDataProfileInvoiceSettings.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWholesaleOverviewResponseDataProfileInvoiceSettings.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWholesaleOverviewResponseDataProfileInvoiceSettings-objects as value to a dart map
-  static Map<String, List<GetWholesaleOverviewResponseDataProfileInvoiceSettings>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWholesaleOverviewResponseDataProfileInvoiceSettings>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWholesaleOverviewResponseDataProfileInvoiceSettings>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWholesaleOverviewResponseDataProfileInvoiceSettings.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWholesaleOverviewResponseDataProfileInvoiceSettings.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'prefix',
+    'nextNumber',
+    'autoSend',
+    'reminderDays',
+    'defaultNetDays',
+    'ccEmails',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class CreateDetectedEventRuleRequest {
   /// Returns a new [CreateDetectedEventRuleRequest] instance.
   CreateDetectedEventRuleRequest({
-    @required this.name,
+    required this.name,
     this.enabled,
     this.order,
     this.filter = const {},
-    this.when = const {},
+    this.when_ = const {},
     this.then = const [],
     this.else_ = const [],
     this.continue_,
@@ -30,25 +30,49 @@ class CreateDetectedEventRuleRequest {
 
   String name;
 
-  bool enabled;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? enabled;
 
   /// Evaluation position, lowest first; omit on create to auto-place.
-  int order;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  int? order;
 
   /// { kinds: DetectedEventKind[], platforms?, accounts?, apps?, tags?, itemIds? }
   Map<String, Object> filter;
 
   /// Condition AST: { and } | { or } | { not } | { const } | { field, op, value? }
-  Map<String, Object> when;
+  Map<String, Object> when_;
 
   /// Actions: { type, params? }
   List<Map<String, Object>> then;
 
   List<Map<String, Object>> else_;
 
-  bool continue_;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? continue_;
 
-  bool allowWeakEvidence;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? allowWeakEvidence;
 
   Map<String, Object> loosen;
 
@@ -61,133 +85,158 @@ class CreateDetectedEventRuleRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateDetectedEventRuleRequest &&
-     other.name == name &&
-     other.enabled == enabled &&
-     other.order == order &&
-     other.filter == filter &&
-     other.when == when &&
-     other.then == then &&
-     other.else_ == else_ &&
-     other.continue_ == continue_ &&
-     other.allowWeakEvidence == allowWeakEvidence &&
-     other.loosen == loosen &&
-     other.target == target &&
-     other.candidatePool == candidatePool &&
-     other.meta == meta;
+    other.name == name &&
+    other.enabled == enabled &&
+    other.order == order &&
+    _deepEquality.equals(other.filter, filter) &&
+    _deepEquality.equals(other.when_, when_) &&
+    _deepEquality.equals(other.then, then) &&
+    _deepEquality.equals(other.else_, else_) &&
+    other.continue_ == continue_ &&
+    other.allowWeakEvidence == allowWeakEvidence &&
+    _deepEquality.equals(other.loosen, loosen) &&
+    _deepEquality.equals(other.target, target) &&
+    _deepEquality.equals(other.candidatePool, candidatePool) &&
+    _deepEquality.equals(other.meta, meta);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (enabled == null ? 0 : enabled.hashCode) +
-    (order == null ? 0 : order.hashCode) +
-    (filter == null ? 0 : filter.hashCode) +
-    (when == null ? 0 : when.hashCode) +
-    (then == null ? 0 : then.hashCode) +
-    (else_ == null ? 0 : else_.hashCode) +
-    (continue_ == null ? 0 : continue_.hashCode) +
-    (allowWeakEvidence == null ? 0 : allowWeakEvidence.hashCode) +
-    (loosen == null ? 0 : loosen.hashCode) +
-    (target == null ? 0 : target.hashCode) +
-    (candidatePool == null ? 0 : candidatePool.hashCode) +
-    (meta == null ? 0 : meta.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name.hashCode) +
+    (enabled == null ? 0 : enabled!.hashCode) +
+    (order == null ? 0 : order!.hashCode) +
+    (filter.hashCode) +
+    (when_.hashCode) +
+    (then.hashCode) +
+    (else_.hashCode) +
+    (continue_ == null ? 0 : continue_!.hashCode) +
+    (allowWeakEvidence == null ? 0 : allowWeakEvidence!.hashCode) +
+    (loosen.hashCode) +
+    (target.hashCode) +
+    (candidatePool.hashCode) +
+    (meta.hashCode);
 
   @override
-  String toString() => 'CreateDetectedEventRuleRequest[name=$name, enabled=$enabled, order=$order, filter=$filter, when=$when, then=$then, else_=$else_, continue_=$continue_, allowWeakEvidence=$allowWeakEvidence, loosen=$loosen, target=$target, candidatePool=$candidatePool, meta=$meta]';
+  String toString() => 'CreateDetectedEventRuleRequest[name=$name, enabled=$enabled, order=$order, filter=$filter, when_=$when_, then=$then, else_=$else_, continue_=$continue_, allowWeakEvidence=$allowWeakEvidence, loosen=$loosen, target=$target, candidatePool=$candidatePool, meta=$meta]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'name'] = name;
-    if (enabled != null) {
-      json[r'enabled'] = enabled;
+      json[r'name'] = this.name;
+    if (this.enabled != null) {
+      json[r'enabled'] = this.enabled;
+    } else {
+      json[r'enabled'] = null;
     }
-    if (order != null) {
-      json[r'order'] = order;
+    if (this.order != null) {
+      json[r'order'] = this.order;
+    } else {
+      json[r'order'] = null;
     }
-      json[r'filter'] = filter;
-    if (when != null) {
-      json[r'when'] = when;
+      json[r'filter'] = this.filter;
+      json[r'when'] = this.when_;
+      json[r'then'] = this.then;
+      json[r'else'] = this.else_;
+    if (this.continue_ != null) {
+      json[r'continue'] = this.continue_;
+    } else {
+      json[r'continue'] = null;
     }
-      json[r'then'] = then;
-    if (else_ != null) {
-      json[r'else'] = else_;
+    if (this.allowWeakEvidence != null) {
+      json[r'allowWeakEvidence'] = this.allowWeakEvidence;
+    } else {
+      json[r'allowWeakEvidence'] = null;
     }
-    if (continue_ != null) {
-      json[r'continue'] = continue_;
-    }
-    if (allowWeakEvidence != null) {
-      json[r'allowWeakEvidence'] = allowWeakEvidence;
-    }
-    if (loosen != null) {
-      json[r'loosen'] = loosen;
-    }
-    if (target != null) {
-      json[r'target'] = target;
-    }
-    if (candidatePool != null) {
-      json[r'candidatePool'] = candidatePool;
-    }
-    if (meta != null) {
-      json[r'meta'] = meta;
-    }
+      json[r'loosen'] = this.loosen;
+      json[r'target'] = this.target;
+      json[r'candidatePool'] = this.candidatePool;
+      json[r'meta'] = this.meta;
     return json;
   }
 
   /// Returns a new [CreateDetectedEventRuleRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateDetectedEventRuleRequest fromJson(dynamic value) {
+  static CreateDetectedEventRuleRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'name'), 'Required key "CreateDetectedEventRuleRequest[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreateDetectedEventRuleRequest[name]" has a null value in JSON.');
+        assert(json.containsKey(r'filter'), 'Required key "CreateDetectedEventRuleRequest[filter]" is missing from JSON.');
+        assert(json[r'filter'] != null, 'Required key "CreateDetectedEventRuleRequest[filter]" has a null value in JSON.');
+        assert(json.containsKey(r'then'), 'Required key "CreateDetectedEventRuleRequest[then]" is missing from JSON.');
+        assert(json[r'then'] != null, 'Required key "CreateDetectedEventRuleRequest[then]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateDetectedEventRuleRequest(
-        name: mapValueOfType<String>(json, r'name'),
+        name: mapValueOfType<String>(json, r'name')!,
         enabled: mapValueOfType<bool>(json, r'enabled'),
         order: mapValueOfType<int>(json, r'order'),
-        filter: mapValueOfType<Map<String, Object>>(json, r'filter'),
-        when: mapValueOfType<Map<String, Object>>(json, r'when'),
-        then: json[r'then'] is List ? (json[r'then'] as List).cast<Map<String, Object>>() : const [],
-        else_: json[r'else'] is List ? (json[r'else'] as List).cast<Map<String, Object>>() : const [],
+        filter: mapCastOfType<String, Object>(json, r'filter')!,
+        when_: mapCastOfType<String, Object>(json, r'when') ?? const {},
+        then: json[r'then'] is List ? (json[r'then'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
+        else_: json[r'else'] is List ? (json[r'else'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
         continue_: mapValueOfType<bool>(json, r'continue'),
         allowWeakEvidence: mapValueOfType<bool>(json, r'allowWeakEvidence'),
-        loosen: mapValueOfType<Map<String, Object>>(json, r'loosen'),
-        target: mapValueOfType<Map<String, Object>>(json, r'target'),
-        candidatePool: mapValueOfType<Map<String, Object>>(json, r'candidatePool'),
-        meta: mapValueOfType<Map<String, Object>>(json, r'meta'),
+        loosen: mapCastOfType<String, Object>(json, r'loosen') ?? const {},
+        target: mapCastOfType<String, Object>(json, r'target') ?? const {},
+        candidatePool: mapCastOfType<String, Object>(json, r'candidatePool') ?? const {},
+        meta: mapCastOfType<String, Object>(json, r'meta') ?? const {},
       );
     }
     return null;
   }
 
-  static List<CreateDetectedEventRuleRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDetectedEventRuleRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDetectedEventRuleRequest>[];
+  static List<CreateDetectedEventRuleRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDetectedEventRuleRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDetectedEventRuleRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateDetectedEventRuleRequest> mapFromJson(dynamic json) {
     final map = <String, CreateDetectedEventRuleRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateDetectedEventRuleRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateDetectedEventRuleRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateDetectedEventRuleRequest-objects as value to a dart map
-  static Map<String, List<CreateDetectedEventRuleRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateDetectedEventRuleRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateDetectedEventRuleRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateDetectedEventRuleRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateDetectedEventRuleRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'name',
+    'filter',
+    'then',
+  };
 }
 

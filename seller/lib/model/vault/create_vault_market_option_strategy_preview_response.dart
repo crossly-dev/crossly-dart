@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,24 +13,24 @@ part of openapi.api;
 class CreateVaultMarketOptionStrategyPreviewResponse {
   /// Returns a new [CreateVaultMarketOptionStrategyPreviewResponse] instance.
   CreateVaultMarketOptionStrategyPreviewResponse({
-    @required this.kind,
-    @required this.underlying,
-    @required this.quantity,
+    required this.kind,
+    required this.underlying,
+    required this.quantity,
     this.legs = const [],
-    @required this.marketNetCents,
-    @required this.netCents,
-    @required this.totalCents,
+    required this.marketNetCents,
+    required this.netCents,
+    required this.totalCents,
     this.maxProfitCents,
     this.maxLossCents,
     this.breakevens = const [],
-    @required this.payoff,
-    @required this.greeks,
-    @required this.margin,
-    @required this.comboKey,
-    @required this.canonicalSide,
-    @required this.comboBook,
-    @required this.venue,
-    @required this.ivLabel,
+    required this.payoff,
+    required this.greeks,
+    required this.margin,
+    required this.comboKey,
+    required this.canonicalSide,
+    required this.comboBook,
+    required this.venue,
+    required this.ivLabel,
   });
 
   CreateVaultMarketOptionStrategyPreviewResponseKindEnum kind;
@@ -48,9 +48,9 @@ class CreateVaultMarketOptionStrategyPreviewResponse {
 
   num totalCents;
 
-  num maxProfitCents;
+  num? maxProfitCents;
 
-  num maxLossCents;
+  num? maxLossCents;
 
   List<num> breakevens;
 
@@ -72,199 +72,262 @@ class CreateVaultMarketOptionStrategyPreviewResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketOptionStrategyPreviewResponse &&
-     other.kind == kind &&
-     other.underlying == underlying &&
-     other.quantity == quantity &&
-     other.legs == legs &&
-     other.marketNetCents == marketNetCents &&
-     other.netCents == netCents &&
-     other.totalCents == totalCents &&
-     other.maxProfitCents == maxProfitCents &&
-     other.maxLossCents == maxLossCents &&
-     other.breakevens == breakevens &&
-     other.payoff == payoff &&
-     other.greeks == greeks &&
-     other.margin == margin &&
-     other.comboKey == comboKey &&
-     other.canonicalSide == canonicalSide &&
-     other.comboBook == comboBook &&
-     other.venue == venue &&
-     other.ivLabel == ivLabel;
+    other.kind == kind &&
+    other.underlying == underlying &&
+    other.quantity == quantity &&
+    _deepEquality.equals(other.legs, legs) &&
+    other.marketNetCents == marketNetCents &&
+    other.netCents == netCents &&
+    other.totalCents == totalCents &&
+    other.maxProfitCents == maxProfitCents &&
+    other.maxLossCents == maxLossCents &&
+    _deepEquality.equals(other.breakevens, breakevens) &&
+    other.payoff == payoff &&
+    other.greeks == greeks &&
+    other.margin == margin &&
+    other.comboKey == comboKey &&
+    other.canonicalSide == canonicalSide &&
+    other.comboBook == comboBook &&
+    other.venue == venue &&
+    other.ivLabel == ivLabel;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (underlying == null ? 0 : underlying.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (legs == null ? 0 : legs.hashCode) +
-    (marketNetCents == null ? 0 : marketNetCents.hashCode) +
-    (netCents == null ? 0 : netCents.hashCode) +
-    (totalCents == null ? 0 : totalCents.hashCode) +
-    (maxProfitCents == null ? 0 : maxProfitCents.hashCode) +
-    (maxLossCents == null ? 0 : maxLossCents.hashCode) +
-    (breakevens == null ? 0 : breakevens.hashCode) +
-    (payoff == null ? 0 : payoff.hashCode) +
-    (greeks == null ? 0 : greeks.hashCode) +
-    (margin == null ? 0 : margin.hashCode) +
-    (comboKey == null ? 0 : comboKey.hashCode) +
-    (canonicalSide == null ? 0 : canonicalSide.hashCode) +
-    (comboBook == null ? 0 : comboBook.hashCode) +
-    (venue == null ? 0 : venue.hashCode) +
-    (ivLabel == null ? 0 : ivLabel.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (underlying.hashCode) +
+    (quantity.hashCode) +
+    (legs.hashCode) +
+    (marketNetCents.hashCode) +
+    (netCents.hashCode) +
+    (totalCents.hashCode) +
+    (maxProfitCents == null ? 0 : maxProfitCents!.hashCode) +
+    (maxLossCents == null ? 0 : maxLossCents!.hashCode) +
+    (breakevens.hashCode) +
+    (payoff.hashCode) +
+    (greeks.hashCode) +
+    (margin.hashCode) +
+    (comboKey.hashCode) +
+    (canonicalSide.hashCode) +
+    (comboBook.hashCode) +
+    (venue.hashCode) +
+    (ivLabel.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketOptionStrategyPreviewResponse[kind=$kind, underlying=$underlying, quantity=$quantity, legs=$legs, marketNetCents=$marketNetCents, netCents=$netCents, totalCents=$totalCents, maxProfitCents=$maxProfitCents, maxLossCents=$maxLossCents, breakevens=$breakevens, payoff=$payoff, greeks=$greeks, margin=$margin, comboKey=$comboKey, canonicalSide=$canonicalSide, comboBook=$comboBook, venue=$venue, ivLabel=$ivLabel]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'underlying'] = underlying;
-      json[r'quantity'] = quantity;
-      json[r'legs'] = legs;
-      json[r'marketNetCents'] = marketNetCents;
-      json[r'netCents'] = netCents;
-      json[r'totalCents'] = totalCents;
-    if (maxProfitCents != null) {
-      json[r'maxProfitCents'] = maxProfitCents;
+      json[r'kind'] = this.kind;
+      json[r'underlying'] = this.underlying;
+      json[r'quantity'] = this.quantity;
+      json[r'legs'] = this.legs;
+      json[r'marketNetCents'] = this.marketNetCents;
+      json[r'netCents'] = this.netCents;
+      json[r'totalCents'] = this.totalCents;
+    if (this.maxProfitCents != null) {
+      json[r'maxProfitCents'] = this.maxProfitCents;
+    } else {
+      json[r'maxProfitCents'] = null;
     }
-    if (maxLossCents != null) {
-      json[r'maxLossCents'] = maxLossCents;
+    if (this.maxLossCents != null) {
+      json[r'maxLossCents'] = this.maxLossCents;
+    } else {
+      json[r'maxLossCents'] = null;
     }
-      json[r'breakevens'] = breakevens;
-      json[r'payoff'] = payoff;
-      json[r'greeks'] = greeks;
-      json[r'margin'] = margin;
-      json[r'comboKey'] = comboKey;
-      json[r'canonicalSide'] = canonicalSide;
-      json[r'comboBook'] = comboBook;
-      json[r'venue'] = venue;
-      json[r'ivLabel'] = ivLabel;
+      json[r'breakevens'] = this.breakevens;
+      json[r'payoff'] = this.payoff;
+      json[r'greeks'] = this.greeks;
+      json[r'margin'] = this.margin;
+      json[r'comboKey'] = this.comboKey;
+      json[r'canonicalSide'] = this.canonicalSide;
+      json[r'comboBook'] = this.comboBook;
+      json[r'venue'] = this.venue;
+      json[r'ivLabel'] = this.ivLabel;
     return json;
   }
 
   /// Returns a new [CreateVaultMarketOptionStrategyPreviewResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketOptionStrategyPreviewResponse fromJson(dynamic value) {
+  static CreateVaultMarketOptionStrategyPreviewResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'underlying'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[underlying]" is missing from JSON.');
+        assert(json[r'underlying'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[underlying]" has a null value in JSON.');
+        assert(json.containsKey(r'quantity'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[quantity]" is missing from JSON.');
+        assert(json[r'quantity'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[quantity]" has a null value in JSON.');
+        assert(json.containsKey(r'legs'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[legs]" is missing from JSON.');
+        assert(json[r'legs'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[legs]" has a null value in JSON.');
+        assert(json.containsKey(r'marketNetCents'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[marketNetCents]" is missing from JSON.');
+        assert(json[r'marketNetCents'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[marketNetCents]" has a null value in JSON.');
+        assert(json.containsKey(r'netCents'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[netCents]" is missing from JSON.');
+        assert(json[r'netCents'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[netCents]" has a null value in JSON.');
+        assert(json.containsKey(r'totalCents'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[totalCents]" is missing from JSON.');
+        assert(json[r'totalCents'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[totalCents]" has a null value in JSON.');
+        assert(json.containsKey(r'breakevens'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[breakevens]" is missing from JSON.');
+        assert(json[r'breakevens'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[breakevens]" has a null value in JSON.');
+        assert(json.containsKey(r'payoff'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[payoff]" is missing from JSON.');
+        assert(json[r'payoff'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[payoff]" has a null value in JSON.');
+        assert(json.containsKey(r'greeks'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[greeks]" is missing from JSON.');
+        assert(json[r'greeks'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[greeks]" has a null value in JSON.');
+        assert(json.containsKey(r'margin'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[margin]" is missing from JSON.');
+        assert(json[r'margin'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[margin]" has a null value in JSON.');
+        assert(json.containsKey(r'comboKey'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[comboKey]" is missing from JSON.');
+        assert(json[r'comboKey'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[comboKey]" has a null value in JSON.');
+        assert(json.containsKey(r'canonicalSide'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[canonicalSide]" is missing from JSON.');
+        assert(json[r'canonicalSide'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[canonicalSide]" has a null value in JSON.');
+        assert(json.containsKey(r'comboBook'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[comboBook]" is missing from JSON.');
+        assert(json[r'comboBook'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[comboBook]" has a null value in JSON.');
+        assert(json.containsKey(r'venue'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[venue]" is missing from JSON.');
+        assert(json[r'venue'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[venue]" has a null value in JSON.');
+        assert(json.containsKey(r'ivLabel'), 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[ivLabel]" is missing from JSON.');
+        assert(json[r'ivLabel'] != null, 'Required key "CreateVaultMarketOptionStrategyPreviewResponse[ivLabel]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketOptionStrategyPreviewResponse(
-        kind: CreateVaultMarketOptionStrategyPreviewResponseKindEnum.fromJson(json[r'kind']),
-        underlying: CreateVaultMarketOptionStrategyPreviewResponseUnderlying.fromJson(json[r'underlying']),
-        quantity: json[r'quantity'] == null
-          ? null
-          : num.parse(json[r'quantity'].toString()),
+        kind: CreateVaultMarketOptionStrategyPreviewResponseKindEnum.fromJson(json[r'kind'])!,
+        underlying: CreateVaultMarketOptionStrategyPreviewResponseUnderlying.fromJson(json[r'underlying'])!,
+        quantity: num.parse('${json[r'quantity']}'),
         legs: CreateVaultMarketOptionStrategyPreviewResponseLegs.listFromJson(json[r'legs']),
-        marketNetCents: json[r'marketNetCents'] == null
-          ? null
-          : num.parse(json[r'marketNetCents'].toString()),
-        netCents: json[r'netCents'] == null
-          ? null
-          : num.parse(json[r'netCents'].toString()),
-        totalCents: json[r'totalCents'] == null
-          ? null
-          : num.parse(json[r'totalCents'].toString()),
+        marketNetCents: num.parse('${json[r'marketNetCents']}'),
+        netCents: num.parse('${json[r'netCents']}'),
+        totalCents: num.parse('${json[r'totalCents']}'),
         maxProfitCents: json[r'maxProfitCents'] == null
-          ? null
-          : num.parse(json[r'maxProfitCents'].toString()),
+            ? null
+            : num.parse('${json[r'maxProfitCents']}'),
         maxLossCents: json[r'maxLossCents'] == null
-          ? null
-          : num.parse(json[r'maxLossCents'].toString()),
-        breakevens: json[r'breakevens'] is List
-          ? (json[r'breakevens'] as List).cast<num>()
-          : null,
-        payoff: CreateVaultMarketOptionStrategyPreviewResponsePayoff.fromJson(json[r'payoff']),
-        greeks: CreateVaultMarketOptionStrategyPreviewResponseGreeks.fromJson(json[r'greeks']),
-        margin: CreateVaultMarketOptionStrategyPreviewResponseMargin.fromJson(json[r'margin']),
-        comboKey: mapValueOfType<String>(json, r'comboKey'),
-        canonicalSide: mapValueOfType<String>(json, r'canonicalSide'),
-        comboBook: CreateVaultMarketOptionStrategyPreviewResponseComboBook.fromJson(json[r'comboBook']),
-        venue: CreateVaultMarketOptionStrategyPreviewResponseVenueEnum.fromJson(json[r'venue']),
-        ivLabel: mapValueOfType<String>(json, r'ivLabel'),
+            ? null
+            : num.parse('${json[r'maxLossCents']}'),
+        breakevens: json[r'breakevens'] is Iterable
+            ? (json[r'breakevens'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
+        payoff: CreateVaultMarketOptionStrategyPreviewResponsePayoff.fromJson(json[r'payoff'])!,
+        greeks: CreateVaultMarketOptionStrategyPreviewResponseGreeks.fromJson(json[r'greeks'])!,
+        margin: CreateVaultMarketOptionStrategyPreviewResponseMargin.fromJson(json[r'margin'])!,
+        comboKey: mapValueOfType<String>(json, r'comboKey')!,
+        canonicalSide: mapValueOfType<String>(json, r'canonicalSide')!,
+        comboBook: CreateVaultMarketOptionStrategyPreviewResponseComboBook.fromJson(json[r'comboBook'])!,
+        venue: CreateVaultMarketOptionStrategyPreviewResponseVenueEnum.fromJson(json[r'venue'])!,
+        ivLabel: mapValueOfType<String>(json, r'ivLabel')!,
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketOptionStrategyPreviewResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketOptionStrategyPreviewResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketOptionStrategyPreviewResponse>[];
+  static List<CreateVaultMarketOptionStrategyPreviewResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketOptionStrategyPreviewResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketOptionStrategyPreviewResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketOptionStrategyPreviewResponse> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketOptionStrategyPreviewResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketOptionStrategyPreviewResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketOptionStrategyPreviewResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketOptionStrategyPreviewResponse-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketOptionStrategyPreviewResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketOptionStrategyPreviewResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketOptionStrategyPreviewResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketOptionStrategyPreviewResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketOptionStrategyPreviewResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'underlying',
+    'quantity',
+    'legs',
+    'marketNetCents',
+    'netCents',
+    'totalCents',
+    'breakevens',
+    'payoff',
+    'greeks',
+    'margin',
+    'comboKey',
+    'canonicalSide',
+    'comboBook',
+    'venue',
+    'ivLabel',
+  };
 }
 
 
-class CreateVaultMarketOptionStrategyPreviewResponseKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketOptionStrategyPreviewResponseKindEnum._(this.value);
+enum CreateVaultMarketOptionStrategyPreviewResponseKindEnum {
+  custom._(r'custom'),
+  vertical._(r'vertical'),
+  calendar._(r'calendar'),
+  diagonal._(r'diagonal'),
+  straddle._(r'straddle'),
+  strangle._(r'strangle'),
+  butterfly._(r'butterfly'),
+  ironCondor._(r'iron_condor'),
+  collar._(r'collar'),
+  roll._(r'roll'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketOptionStrategyPreviewResponseKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const custom = CreateVaultMarketOptionStrategyPreviewResponseKindEnum._(r'custom');
-  static const vertical = CreateVaultMarketOptionStrategyPreviewResponseKindEnum._(r'vertical');
-  static const calendar = CreateVaultMarketOptionStrategyPreviewResponseKindEnum._(r'calendar');
-  static const diagonal = CreateVaultMarketOptionStrategyPreviewResponseKindEnum._(r'diagonal');
-  static const straddle = CreateVaultMarketOptionStrategyPreviewResponseKindEnum._(r'straddle');
-  static const strangle = CreateVaultMarketOptionStrategyPreviewResponseKindEnum._(r'strangle');
-  static const butterfly = CreateVaultMarketOptionStrategyPreviewResponseKindEnum._(r'butterfly');
-  static const ironCondor = CreateVaultMarketOptionStrategyPreviewResponseKindEnum._(r'iron_condor');
-  static const collar = CreateVaultMarketOptionStrategyPreviewResponseKindEnum._(r'collar');
-  static const roll = CreateVaultMarketOptionStrategyPreviewResponseKindEnum._(r'roll');
+  /// Returns the instance of [CreateVaultMarketOptionStrategyPreviewResponseKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketOptionStrategyPreviewResponseKindEnum? fromJson(dynamic value) => CreateVaultMarketOptionStrategyPreviewResponseKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketOptionStrategyPreviewResponseKindEnum].
-  static const values = <CreateVaultMarketOptionStrategyPreviewResponseKindEnum>[
-    custom,
-    vertical,
-    calendar,
-    diagonal,
-    straddle,
-    strangle,
-    butterfly,
-    ironCondor,
-    collar,
-    roll,
-  ];
-
-  static CreateVaultMarketOptionStrategyPreviewResponseKindEnum fromJson(dynamic value) =>
-    CreateVaultMarketOptionStrategyPreviewResponseKindEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketOptionStrategyPreviewResponseKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketOptionStrategyPreviewResponseKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketOptionStrategyPreviewResponseKindEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketOptionStrategyPreviewResponseKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketOptionStrategyPreviewResponseKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketOptionStrategyPreviewResponseKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketOptionStrategyPreviewResponseKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketOptionStrategyPreviewResponseKindEnum] to String,
@@ -274,9 +337,10 @@ class CreateVaultMarketOptionStrategyPreviewResponseKindEnumTypeTransformer {
 
   const CreateVaultMarketOptionStrategyPreviewResponseKindEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketOptionStrategyPreviewResponseKindEnum data) => data.value;
+  String encode(CreateVaultMarketOptionStrategyPreviewResponseKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketOptionStrategyPreviewResponseKindEnum.
+  /// Returns the instance of [CreateVaultMarketOptionStrategyPreviewResponseKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -284,9 +348,12 @@ class CreateVaultMarketOptionStrategyPreviewResponseKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketOptionStrategyPreviewResponseKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketOptionStrategyPreviewResponseKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketOptionStrategyPreviewResponseKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'custom': return CreateVaultMarketOptionStrategyPreviewResponseKindEnum.custom;
         case r'vertical': return CreateVaultMarketOptionStrategyPreviewResponseKindEnum.vertical;
         case r'calendar': return CreateVaultMarketOptionStrategyPreviewResponseKindEnum.calendar;
@@ -298,7 +365,7 @@ class CreateVaultMarketOptionStrategyPreviewResponseKindEnumTypeTransformer {
         case r'collar': return CreateVaultMarketOptionStrategyPreviewResponseKindEnum.collar;
         case r'roll': return CreateVaultMarketOptionStrategyPreviewResponseKindEnum.roll;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -306,42 +373,48 @@ class CreateVaultMarketOptionStrategyPreviewResponseKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketOptionStrategyPreviewResponseKindEnumTypeTransformer] instance.
-  static CreateVaultMarketOptionStrategyPreviewResponseKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketOptionStrategyPreviewResponseKindEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketOptionStrategyPreviewResponseVenueEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketOptionStrategyPreviewResponseVenueEnum._(this.value);
+enum CreateVaultMarketOptionStrategyPreviewResponseVenueEnum {
+  self._(r'self'),
+  partner._(r'partner'),
+  paper._(r'paper'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketOptionStrategyPreviewResponseVenueEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const self = CreateVaultMarketOptionStrategyPreviewResponseVenueEnum._(r'self');
-  static const partner = CreateVaultMarketOptionStrategyPreviewResponseVenueEnum._(r'partner');
-  static const paper = CreateVaultMarketOptionStrategyPreviewResponseVenueEnum._(r'paper');
+  /// Returns the instance of [CreateVaultMarketOptionStrategyPreviewResponseVenueEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketOptionStrategyPreviewResponseVenueEnum? fromJson(dynamic value) => CreateVaultMarketOptionStrategyPreviewResponseVenueEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketOptionStrategyPreviewResponseVenueEnum].
-  static const values = <CreateVaultMarketOptionStrategyPreviewResponseVenueEnum>[
-    self,
-    partner,
-    paper,
-  ];
-
-  static CreateVaultMarketOptionStrategyPreviewResponseVenueEnum fromJson(dynamic value) =>
-    CreateVaultMarketOptionStrategyPreviewResponseVenueEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketOptionStrategyPreviewResponseVenueEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketOptionStrategyPreviewResponseVenueEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketOptionStrategyPreviewResponseVenueEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketOptionStrategyPreviewResponseVenueEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketOptionStrategyPreviewResponseVenueEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketOptionStrategyPreviewResponseVenueEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketOptionStrategyPreviewResponseVenueEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketOptionStrategyPreviewResponseVenueEnum] to String,
@@ -351,9 +424,10 @@ class CreateVaultMarketOptionStrategyPreviewResponseVenueEnumTypeTransformer {
 
   const CreateVaultMarketOptionStrategyPreviewResponseVenueEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketOptionStrategyPreviewResponseVenueEnum data) => data.value;
+  String encode(CreateVaultMarketOptionStrategyPreviewResponseVenueEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketOptionStrategyPreviewResponseVenueEnum.
+  /// Returns the instance of [CreateVaultMarketOptionStrategyPreviewResponseVenueEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -361,14 +435,17 @@ class CreateVaultMarketOptionStrategyPreviewResponseVenueEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketOptionStrategyPreviewResponseVenueEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketOptionStrategyPreviewResponseVenueEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketOptionStrategyPreviewResponseVenueEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'self': return CreateVaultMarketOptionStrategyPreviewResponseVenueEnum.self;
         case r'partner': return CreateVaultMarketOptionStrategyPreviewResponseVenueEnum.partner;
         case r'paper': return CreateVaultMarketOptionStrategyPreviewResponseVenueEnum.paper;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -376,8 +453,8 @@ class CreateVaultMarketOptionStrategyPreviewResponseVenueEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketOptionStrategyPreviewResponseVenueEnumTypeTransformer] instance.
-  static CreateVaultMarketOptionStrategyPreviewResponseVenueEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketOptionStrategyPreviewResponseVenueEnumTypeTransformer? _instance;
 }
 
 

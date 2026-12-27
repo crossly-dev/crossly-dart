@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,7 +17,7 @@ class GetWorldStudioClassResponseData {
     this.super_,
     this.abstract_,
     this.service,
-    this.insertable,
+    required this.insertable,
     this.ancestry = const [],
     this.props = const [],
     this.schemaHash,
@@ -26,92 +26,130 @@ class GetWorldStudioClassResponseData {
     this.encodings,
   });
 
-  String name;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? name;
 
-  String super_;
+  String? super_;
 
-  bool abstract_;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? abstract_;
 
-  bool service;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? service;
 
-  Object insertable;
+  Object? insertable;
 
   List<String> ancestry;
 
   List<GetWorldStudioClassResponseDataOneOfProps> props;
 
-  num schemaHash;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? schemaHash;
 
   List<String> services;
 
   List<GetWorldStudioClassResponseDataOneOf1Classes> classes;
 
-  GetWorldStudioClassResponseDataOneOf1Encodings encodings;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  GetWorldStudioClassResponseDataOneOf1Encodings? encodings;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldStudioClassResponseData &&
-     other.name == name &&
-     other.super_ == super_ &&
-     other.abstract_ == abstract_ &&
-     other.service == service &&
-     other.insertable == insertable &&
-     other.ancestry == ancestry &&
-     other.props == props &&
-     other.schemaHash == schemaHash &&
-     other.services == services &&
-     other.classes == classes &&
-     other.encodings == encodings;
+    other.name == name &&
+    other.super_ == super_ &&
+    other.abstract_ == abstract_ &&
+    other.service == service &&
+    other.insertable == insertable &&
+    _deepEquality.equals(other.ancestry, ancestry) &&
+    _deepEquality.equals(other.props, props) &&
+    other.schemaHash == schemaHash &&
+    _deepEquality.equals(other.services, services) &&
+    _deepEquality.equals(other.classes, classes) &&
+    other.encodings == encodings;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (super_ == null ? 0 : super_.hashCode) +
-    (abstract_ == null ? 0 : abstract_.hashCode) +
-    (service == null ? 0 : service.hashCode) +
-    (insertable == null ? 0 : insertable.hashCode) +
-    (ancestry == null ? 0 : ancestry.hashCode) +
-    (props == null ? 0 : props.hashCode) +
-    (schemaHash == null ? 0 : schemaHash.hashCode) +
-    (services == null ? 0 : services.hashCode) +
-    (classes == null ? 0 : classes.hashCode) +
-    (encodings == null ? 0 : encodings.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name == null ? 0 : name!.hashCode) +
+    (super_ == null ? 0 : super_!.hashCode) +
+    (abstract_ == null ? 0 : abstract_!.hashCode) +
+    (service == null ? 0 : service!.hashCode) +
+    (insertable == null ? 0 : insertable!.hashCode) +
+    (ancestry.hashCode) +
+    (props.hashCode) +
+    (schemaHash == null ? 0 : schemaHash!.hashCode) +
+    (services.hashCode) +
+    (classes.hashCode) +
+    (encodings == null ? 0 : encodings!.hashCode);
 
   @override
   String toString() => 'GetWorldStudioClassResponseData[name=$name, super_=$super_, abstract_=$abstract_, service=$service, insertable=$insertable, ancestry=$ancestry, props=$props, schemaHash=$schemaHash, services=$services, classes=$classes, encodings=$encodings]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (name != null) {
-      json[r'name'] = name;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (super_ != null) {
-      json[r'super'] = super_;
+    if (this.super_ != null) {
+      json[r'super'] = this.super_;
+    } else {
+      json[r'super'] = null;
     }
-    if (abstract_ != null) {
-      json[r'abstract'] = abstract_;
+    if (this.abstract_ != null) {
+      json[r'abstract'] = this.abstract_;
+    } else {
+      json[r'abstract'] = null;
     }
-    if (service != null) {
-      json[r'service'] = service;
+    if (this.service != null) {
+      json[r'service'] = this.service;
+    } else {
+      json[r'service'] = null;
     }
-      json[r'insertable'] = insertable == null ? null : insertable;
-    if (ancestry != null) {
-      json[r'ancestry'] = ancestry;
+    if (this.insertable != null) {
+      json[r'insertable'] = this.insertable;
+    } else {
+      json[r'insertable'] = null;
     }
-    if (props != null) {
-      json[r'props'] = props;
+      json[r'ancestry'] = this.ancestry;
+      json[r'props'] = this.props;
+    if (this.schemaHash != null) {
+      json[r'schemaHash'] = this.schemaHash;
+    } else {
+      json[r'schemaHash'] = null;
     }
-    if (schemaHash != null) {
-      json[r'schemaHash'] = schemaHash;
-    }
-    if (services != null) {
-      json[r'services'] = services;
-    }
-    if (classes != null) {
-      json[r'classes'] = classes;
-    }
-    if (encodings != null) {
-      json[r'encodings'] = encodings;
+      json[r'services'] = this.services;
+      json[r'classes'] = this.classes;
+    if (this.encodings != null) {
+      json[r'encodings'] = this.encodings;
+    } else {
+      json[r'encodings'] = null;
     }
     return json;
   }
@@ -119,25 +157,34 @@ class GetWorldStudioClassResponseData {
   /// Returns a new [GetWorldStudioClassResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldStudioClassResponseData fromJson(dynamic value) {
+  static GetWorldStudioClassResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'insertable'), 'Required key "GetWorldStudioClassResponseData[insertable]" is missing from JSON.');
+        return true;
+      }());
+
       return GetWorldStudioClassResponseData(
         name: mapValueOfType<String>(json, r'name'),
         super_: mapValueOfType<String>(json, r'super'),
         abstract_: mapValueOfType<bool>(json, r'abstract'),
         service: mapValueOfType<bool>(json, r'service'),
         insertable: mapValueOfType<Object>(json, r'insertable'),
-        ancestry: json[r'ancestry'] is List
-          ? (json[r'ancestry'] as List).cast<String>()
-          : null,
+        ancestry: json[r'ancestry'] is Iterable
+            ? (json[r'ancestry'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         props: GetWorldStudioClassResponseDataOneOfProps.listFromJson(json[r'props']),
         schemaHash: json[r'schemaHash'] == null
-          ? null
-          : num.parse(json[r'schemaHash'].toString()),
-        services: json[r'services'] is List
-          ? (json[r'services'] as List).cast<String>()
-          : null,
+            ? null
+            : num.parse('${json[r'schemaHash']}'),
+        services: json[r'services'] is Iterable
+            ? (json[r'services'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         classes: GetWorldStudioClassResponseDataOneOf1Classes.listFromJson(json[r'classes']),
         encodings: GetWorldStudioClassResponseDataOneOf1Encodings.fromJson(json[r'encodings']),
       );
@@ -145,36 +192,49 @@ class GetWorldStudioClassResponseData {
     return null;
   }
 
-  static List<GetWorldStudioClassResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldStudioClassResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldStudioClassResponseData>[];
+  static List<GetWorldStudioClassResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldStudioClassResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldStudioClassResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldStudioClassResponseData> mapFromJson(dynamic json) {
     final map = <String, GetWorldStudioClassResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldStudioClassResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldStudioClassResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldStudioClassResponseData-objects as value to a dart map
-  static Map<String, List<GetWorldStudioClassResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldStudioClassResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldStudioClassResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldStudioClassResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldStudioClassResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'insertable',
+  };
 }
 

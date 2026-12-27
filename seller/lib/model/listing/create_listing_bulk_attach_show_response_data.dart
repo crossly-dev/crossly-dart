@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,16 +13,16 @@ part of openapi.api;
 class CreateListingBulkAttachShowResponseData {
   /// Returns a new [CreateListingBulkAttachShowResponseData] instance.
   CreateListingBulkAttachShowResponseData({
-    @required this.source_,
+    required this.source_,
     this.showId,
-    @required this.mode,
-    @required this.attached,
+    required this.mode,
+    required this.attached,
     this.items = const [],
   });
 
   CreateListingBulkAttachShowResponseDataSource_Enum source_;
 
-  String showId;
+  String? showId;
 
   CreateListingBulkAttachShowResponseDataModeEnum mode;
 
@@ -32,117 +32,156 @@ class CreateListingBulkAttachShowResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingBulkAttachShowResponseData &&
-     other.source_ == source_ &&
-     other.showId == showId &&
-     other.mode == mode &&
-     other.attached == attached &&
-     other.items == items;
+    other.source_ == source_ &&
+    other.showId == showId &&
+    other.mode == mode &&
+    other.attached == attached &&
+    _deepEquality.equals(other.items, items);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (source_ == null ? 0 : source_.hashCode) +
-    (showId == null ? 0 : showId.hashCode) +
-    (mode == null ? 0 : mode.hashCode) +
-    (attached == null ? 0 : attached.hashCode) +
-    (items == null ? 0 : items.hashCode);
+    // ignore: unnecessary_parenthesis
+    (source_.hashCode) +
+    (showId == null ? 0 : showId!.hashCode) +
+    (mode.hashCode) +
+    (attached.hashCode) +
+    (items.hashCode);
 
   @override
   String toString() => 'CreateListingBulkAttachShowResponseData[source_=$source_, showId=$showId, mode=$mode, attached=$attached, items=$items]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'source'] = source_;
-    if (showId != null) {
-      json[r'showId'] = showId;
+      json[r'source'] = this.source_;
+    if (this.showId != null) {
+      json[r'showId'] = this.showId;
+    } else {
+      json[r'showId'] = null;
     }
-      json[r'mode'] = mode;
-      json[r'attached'] = attached;
-      json[r'items'] = items;
+      json[r'mode'] = this.mode;
+      json[r'attached'] = this.attached;
+      json[r'items'] = this.items;
     return json;
   }
 
   /// Returns a new [CreateListingBulkAttachShowResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingBulkAttachShowResponseData fromJson(dynamic value) {
+  static CreateListingBulkAttachShowResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'source'), 'Required key "CreateListingBulkAttachShowResponseData[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "CreateListingBulkAttachShowResponseData[source]" has a null value in JSON.');
+        assert(json.containsKey(r'mode'), 'Required key "CreateListingBulkAttachShowResponseData[mode]" is missing from JSON.');
+        assert(json[r'mode'] != null, 'Required key "CreateListingBulkAttachShowResponseData[mode]" has a null value in JSON.');
+        assert(json.containsKey(r'attached'), 'Required key "CreateListingBulkAttachShowResponseData[attached]" is missing from JSON.');
+        assert(json[r'attached'] != null, 'Required key "CreateListingBulkAttachShowResponseData[attached]" has a null value in JSON.');
+        assert(json.containsKey(r'items'), 'Required key "CreateListingBulkAttachShowResponseData[items]" is missing from JSON.');
+        assert(json[r'items'] != null, 'Required key "CreateListingBulkAttachShowResponseData[items]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateListingBulkAttachShowResponseData(
-        source_: CreateListingBulkAttachShowResponseDataSource_Enum.fromJson(json[r'source']),
+        source_: CreateListingBulkAttachShowResponseDataSource_Enum.fromJson(json[r'source'])!,
         showId: mapValueOfType<String>(json, r'showId'),
-        mode: CreateListingBulkAttachShowResponseDataModeEnum.fromJson(json[r'mode']),
-        attached: json[r'attached'] == null
-          ? null
-          : num.parse(json[r'attached'].toString()),
+        mode: CreateListingBulkAttachShowResponseDataModeEnum.fromJson(json[r'mode'])!,
+        attached: num.parse('${json[r'attached']}'),
         items: CreateListingBulkAttachShowResponseDataItems.listFromJson(json[r'items']),
       );
     }
     return null;
   }
 
-  static List<CreateListingBulkAttachShowResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkAttachShowResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkAttachShowResponseData>[];
+  static List<CreateListingBulkAttachShowResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkAttachShowResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkAttachShowResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingBulkAttachShowResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateListingBulkAttachShowResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingBulkAttachShowResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingBulkAttachShowResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingBulkAttachShowResponseData-objects as value to a dart map
-  static Map<String, List<CreateListingBulkAttachShowResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingBulkAttachShowResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingBulkAttachShowResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingBulkAttachShowResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingBulkAttachShowResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'source',
+    'mode',
+    'attached',
+    'items',
+  };
 }
 
 
-class CreateListingBulkAttachShowResponseDataSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingBulkAttachShowResponseDataSource_Enum._(this.value);
+enum CreateListingBulkAttachShowResponseDataSource_Enum {
+  crossly._(r'crossly'),
+  whatnot._(r'whatnot'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingBulkAttachShowResponseDataSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const whatnot = CreateListingBulkAttachShowResponseDataSource_Enum._(r'whatnot');
-  static const crossly = CreateListingBulkAttachShowResponseDataSource_Enum._(r'crossly');
+  /// Returns the instance of [CreateListingBulkAttachShowResponseDataSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingBulkAttachShowResponseDataSource_Enum? fromJson(dynamic value) => CreateListingBulkAttachShowResponseDataSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingBulkAttachShowResponseDataSource_Enum].
-  static const values = <CreateListingBulkAttachShowResponseDataSource_Enum>[
-    whatnot,
-    crossly,
-  ];
-
-  static CreateListingBulkAttachShowResponseDataSource_Enum fromJson(dynamic value) =>
-    CreateListingBulkAttachShowResponseDataSource_EnumTypeTransformer().decode(value);
-
-  static List<CreateListingBulkAttachShowResponseDataSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkAttachShowResponseDataSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkAttachShowResponseDataSource_Enum>[];
+  /// Returns a [List] containing instances of [CreateListingBulkAttachShowResponseDataSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingBulkAttachShowResponseDataSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkAttachShowResponseDataSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkAttachShowResponseDataSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingBulkAttachShowResponseDataSource_Enum] to String,
@@ -152,9 +191,10 @@ class CreateListingBulkAttachShowResponseDataSource_EnumTypeTransformer {
 
   const CreateListingBulkAttachShowResponseDataSource_EnumTypeTransformer._();
 
-  String encode(CreateListingBulkAttachShowResponseDataSource_Enum data) => data.value;
+  String encode(CreateListingBulkAttachShowResponseDataSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingBulkAttachShowResponseDataSource_Enum.
+  /// Returns the instance of [CreateListingBulkAttachShowResponseDataSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -162,13 +202,16 @@ class CreateListingBulkAttachShowResponseDataSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingBulkAttachShowResponseDataSource_Enum decode(dynamic data, {bool allowNull}) {
+  CreateListingBulkAttachShowResponseDataSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingBulkAttachShowResponseDataSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'whatnot': return CreateListingBulkAttachShowResponseDataSource_Enum.whatnot;
+      switch (data) {
         case r'crossly': return CreateListingBulkAttachShowResponseDataSource_Enum.crossly;
+        case r'whatnot': return CreateListingBulkAttachShowResponseDataSource_Enum.whatnot;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -176,42 +219,48 @@ class CreateListingBulkAttachShowResponseDataSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateListingBulkAttachShowResponseDataSource_EnumTypeTransformer] instance.
-  static CreateListingBulkAttachShowResponseDataSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingBulkAttachShowResponseDataSource_EnumTypeTransformer? _instance;
 }
 
 
 
-class CreateListingBulkAttachShowResponseDataModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingBulkAttachShowResponseDataModeEnum._(this.value);
+enum CreateListingBulkAttachShowResponseDataModeEnum {
+  lineup._(r'lineup'),
+  reservedForLive._(r'reserved_for_live'),
+  flashSale._(r'flash_sale'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingBulkAttachShowResponseDataModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const lineup = CreateListingBulkAttachShowResponseDataModeEnum._(r'lineup');
-  static const reservedForLive = CreateListingBulkAttachShowResponseDataModeEnum._(r'reserved_for_live');
-  static const flashSale = CreateListingBulkAttachShowResponseDataModeEnum._(r'flash_sale');
+  /// Returns the instance of [CreateListingBulkAttachShowResponseDataModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingBulkAttachShowResponseDataModeEnum? fromJson(dynamic value) => CreateListingBulkAttachShowResponseDataModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingBulkAttachShowResponseDataModeEnum].
-  static const values = <CreateListingBulkAttachShowResponseDataModeEnum>[
-    lineup,
-    reservedForLive,
-    flashSale,
-  ];
-
-  static CreateListingBulkAttachShowResponseDataModeEnum fromJson(dynamic value) =>
-    CreateListingBulkAttachShowResponseDataModeEnumTypeTransformer().decode(value);
-
-  static List<CreateListingBulkAttachShowResponseDataModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkAttachShowResponseDataModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkAttachShowResponseDataModeEnum>[];
+  /// Returns a [List] containing instances of [CreateListingBulkAttachShowResponseDataModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingBulkAttachShowResponseDataModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkAttachShowResponseDataModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkAttachShowResponseDataModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingBulkAttachShowResponseDataModeEnum] to String,
@@ -221,9 +270,10 @@ class CreateListingBulkAttachShowResponseDataModeEnumTypeTransformer {
 
   const CreateListingBulkAttachShowResponseDataModeEnumTypeTransformer._();
 
-  String encode(CreateListingBulkAttachShowResponseDataModeEnum data) => data.value;
+  String encode(CreateListingBulkAttachShowResponseDataModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingBulkAttachShowResponseDataModeEnum.
+  /// Returns the instance of [CreateListingBulkAttachShowResponseDataModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -231,14 +281,17 @@ class CreateListingBulkAttachShowResponseDataModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingBulkAttachShowResponseDataModeEnum decode(dynamic data, {bool allowNull}) {
+  CreateListingBulkAttachShowResponseDataModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingBulkAttachShowResponseDataModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'lineup': return CreateListingBulkAttachShowResponseDataModeEnum.lineup;
         case r'reserved_for_live': return CreateListingBulkAttachShowResponseDataModeEnum.reservedForLive;
         case r'flash_sale': return CreateListingBulkAttachShowResponseDataModeEnum.flashSale;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -246,8 +299,8 @@ class CreateListingBulkAttachShowResponseDataModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateListingBulkAttachShowResponseDataModeEnumTypeTransformer] instance.
-  static CreateListingBulkAttachShowResponseDataModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingBulkAttachShowResponseDataModeEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,33 +13,33 @@ part of openapi.api;
 class SponsoredAdCampaignResponseDataListings {
   /// Returns a new [SponsoredAdCampaignResponseDataListings] instance.
   SponsoredAdCampaignResponseDataListings({
-    @required this.platformListingId,
+    required this.platformListingId,
     this.slug,
-    @required this.title,
+    required this.title,
     this.thumbnail,
     this.priceCents,
-    @required this.live,
+    required this.live,
     this.bidCents,
     this.boostBps,
-    @required this.suggestedBidCents,
-    @required this.status,
+    required this.suggestedBidCents,
+    required this.status,
   });
 
   String platformListingId;
 
-  String slug;
+  String? slug;
 
   String title;
 
-  String thumbnail;
+  String? thumbnail;
 
-  num priceCents;
+  num? priceCents;
 
   bool live;
 
-  num bidCents;
+  num? bidCents;
 
-  num boostBps;
+  num? boostBps;
 
   num suggestedBidCents;
 
@@ -47,151 +47,201 @@ class SponsoredAdCampaignResponseDataListings {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is SponsoredAdCampaignResponseDataListings &&
-     other.platformListingId == platformListingId &&
-     other.slug == slug &&
-     other.title == title &&
-     other.thumbnail == thumbnail &&
-     other.priceCents == priceCents &&
-     other.live == live &&
-     other.bidCents == bidCents &&
-     other.boostBps == boostBps &&
-     other.suggestedBidCents == suggestedBidCents &&
-     other.status == status;
+    other.platformListingId == platformListingId &&
+    other.slug == slug &&
+    other.title == title &&
+    other.thumbnail == thumbnail &&
+    other.priceCents == priceCents &&
+    other.live == live &&
+    other.bidCents == bidCents &&
+    other.boostBps == boostBps &&
+    other.suggestedBidCents == suggestedBidCents &&
+    other.status == status;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (thumbnail == null ? 0 : thumbnail.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (live == null ? 0 : live.hashCode) +
-    (bidCents == null ? 0 : bidCents.hashCode) +
-    (boostBps == null ? 0 : boostBps.hashCode) +
-    (suggestedBidCents == null ? 0 : suggestedBidCents.hashCode) +
-    (status == null ? 0 : status.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platformListingId.hashCode) +
+    (slug == null ? 0 : slug!.hashCode) +
+    (title.hashCode) +
+    (thumbnail == null ? 0 : thumbnail!.hashCode) +
+    (priceCents == null ? 0 : priceCents!.hashCode) +
+    (live.hashCode) +
+    (bidCents == null ? 0 : bidCents!.hashCode) +
+    (boostBps == null ? 0 : boostBps!.hashCode) +
+    (suggestedBidCents.hashCode) +
+    (status.hashCode);
 
   @override
   String toString() => 'SponsoredAdCampaignResponseDataListings[platformListingId=$platformListingId, slug=$slug, title=$title, thumbnail=$thumbnail, priceCents=$priceCents, live=$live, bidCents=$bidCents, boostBps=$boostBps, suggestedBidCents=$suggestedBidCents, status=$status]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platformListingId'] = platformListingId;
-    if (slug != null) {
-      json[r'slug'] = slug;
+      json[r'platformListingId'] = this.platformListingId;
+    if (this.slug != null) {
+      json[r'slug'] = this.slug;
+    } else {
+      json[r'slug'] = null;
     }
-      json[r'title'] = title;
-    if (thumbnail != null) {
-      json[r'thumbnail'] = thumbnail;
+      json[r'title'] = this.title;
+    if (this.thumbnail != null) {
+      json[r'thumbnail'] = this.thumbnail;
+    } else {
+      json[r'thumbnail'] = null;
     }
-    if (priceCents != null) {
-      json[r'priceCents'] = priceCents;
+    if (this.priceCents != null) {
+      json[r'priceCents'] = this.priceCents;
+    } else {
+      json[r'priceCents'] = null;
     }
-      json[r'live'] = live;
-    if (bidCents != null) {
-      json[r'bidCents'] = bidCents;
+      json[r'live'] = this.live;
+    if (this.bidCents != null) {
+      json[r'bidCents'] = this.bidCents;
+    } else {
+      json[r'bidCents'] = null;
     }
-    if (boostBps != null) {
-      json[r'boostBps'] = boostBps;
+    if (this.boostBps != null) {
+      json[r'boostBps'] = this.boostBps;
+    } else {
+      json[r'boostBps'] = null;
     }
-      json[r'suggestedBidCents'] = suggestedBidCents;
-      json[r'status'] = status;
+      json[r'suggestedBidCents'] = this.suggestedBidCents;
+      json[r'status'] = this.status;
     return json;
   }
 
   /// Returns a new [SponsoredAdCampaignResponseDataListings] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static SponsoredAdCampaignResponseDataListings fromJson(dynamic value) {
+  static SponsoredAdCampaignResponseDataListings? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platformListingId'), 'Required key "SponsoredAdCampaignResponseDataListings[platformListingId]" is missing from JSON.');
+        assert(json[r'platformListingId'] != null, 'Required key "SponsoredAdCampaignResponseDataListings[platformListingId]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "SponsoredAdCampaignResponseDataListings[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "SponsoredAdCampaignResponseDataListings[title]" has a null value in JSON.');
+        assert(json.containsKey(r'live'), 'Required key "SponsoredAdCampaignResponseDataListings[live]" is missing from JSON.');
+        assert(json[r'live'] != null, 'Required key "SponsoredAdCampaignResponseDataListings[live]" has a null value in JSON.');
+        assert(json.containsKey(r'suggestedBidCents'), 'Required key "SponsoredAdCampaignResponseDataListings[suggestedBidCents]" is missing from JSON.');
+        assert(json[r'suggestedBidCents'] != null, 'Required key "SponsoredAdCampaignResponseDataListings[suggestedBidCents]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "SponsoredAdCampaignResponseDataListings[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "SponsoredAdCampaignResponseDataListings[status]" has a null value in JSON.');
+        return true;
+      }());
+
       return SponsoredAdCampaignResponseDataListings(
-        platformListingId: mapValueOfType<String>(json, r'platformListingId'),
+        platformListingId: mapValueOfType<String>(json, r'platformListingId')!,
         slug: mapValueOfType<String>(json, r'slug'),
-        title: mapValueOfType<String>(json, r'title'),
+        title: mapValueOfType<String>(json, r'title')!,
         thumbnail: mapValueOfType<String>(json, r'thumbnail'),
         priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
-        live: mapValueOfType<bool>(json, r'live'),
+            ? null
+            : num.parse('${json[r'priceCents']}'),
+        live: mapValueOfType<bool>(json, r'live')!,
         bidCents: json[r'bidCents'] == null
-          ? null
-          : num.parse(json[r'bidCents'].toString()),
+            ? null
+            : num.parse('${json[r'bidCents']}'),
         boostBps: json[r'boostBps'] == null
-          ? null
-          : num.parse(json[r'boostBps'].toString()),
-        suggestedBidCents: json[r'suggestedBidCents'] == null
-          ? null
-          : num.parse(json[r'suggestedBidCents'].toString()),
-        status: SponsoredAdCampaignResponseDataListingsStatusEnum.fromJson(json[r'status']),
+            ? null
+            : num.parse('${json[r'boostBps']}'),
+        suggestedBidCents: num.parse('${json[r'suggestedBidCents']}'),
+        status: SponsoredAdCampaignResponseDataListingsStatusEnum.fromJson(json[r'status'])!,
       );
     }
     return null;
   }
 
-  static List<SponsoredAdCampaignResponseDataListings> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(SponsoredAdCampaignResponseDataListings.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <SponsoredAdCampaignResponseDataListings>[];
+  static List<SponsoredAdCampaignResponseDataListings> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <SponsoredAdCampaignResponseDataListings>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = SponsoredAdCampaignResponseDataListings.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, SponsoredAdCampaignResponseDataListings> mapFromJson(dynamic json) {
     final map = <String, SponsoredAdCampaignResponseDataListings>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = SponsoredAdCampaignResponseDataListings.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = SponsoredAdCampaignResponseDataListings.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of SponsoredAdCampaignResponseDataListings-objects as value to a dart map
-  static Map<String, List<SponsoredAdCampaignResponseDataListings>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<SponsoredAdCampaignResponseDataListings>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<SponsoredAdCampaignResponseDataListings>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = SponsoredAdCampaignResponseDataListings.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = SponsoredAdCampaignResponseDataListings.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platformListingId',
+    'title',
+    'live',
+    'suggestedBidCents',
+    'status',
+  };
 }
 
 
-class SponsoredAdCampaignResponseDataListingsStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const SponsoredAdCampaignResponseDataListingsStatusEnum._(this.value);
+enum SponsoredAdCampaignResponseDataListingsStatusEnum {
+  active._(r'active'),
+  paused._(r'paused'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const SponsoredAdCampaignResponseDataListingsStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = SponsoredAdCampaignResponseDataListingsStatusEnum._(r'active');
-  static const paused = SponsoredAdCampaignResponseDataListingsStatusEnum._(r'paused');
+  /// Returns the instance of [SponsoredAdCampaignResponseDataListingsStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static SponsoredAdCampaignResponseDataListingsStatusEnum? fromJson(dynamic value) => SponsoredAdCampaignResponseDataListingsStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][SponsoredAdCampaignResponseDataListingsStatusEnum].
-  static const values = <SponsoredAdCampaignResponseDataListingsStatusEnum>[
-    active,
-    paused,
-  ];
-
-  static SponsoredAdCampaignResponseDataListingsStatusEnum fromJson(dynamic value) =>
-    SponsoredAdCampaignResponseDataListingsStatusEnumTypeTransformer().decode(value);
-
-  static List<SponsoredAdCampaignResponseDataListingsStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(SponsoredAdCampaignResponseDataListingsStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <SponsoredAdCampaignResponseDataListingsStatusEnum>[];
+  /// Returns a [List] containing instances of [SponsoredAdCampaignResponseDataListingsStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<SponsoredAdCampaignResponseDataListingsStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <SponsoredAdCampaignResponseDataListingsStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = SponsoredAdCampaignResponseDataListingsStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [SponsoredAdCampaignResponseDataListingsStatusEnum] to String,
@@ -201,9 +251,10 @@ class SponsoredAdCampaignResponseDataListingsStatusEnumTypeTransformer {
 
   const SponsoredAdCampaignResponseDataListingsStatusEnumTypeTransformer._();
 
-  String encode(SponsoredAdCampaignResponseDataListingsStatusEnum data) => data.value;
+  String encode(SponsoredAdCampaignResponseDataListingsStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a SponsoredAdCampaignResponseDataListingsStatusEnum.
+  /// Returns the instance of [SponsoredAdCampaignResponseDataListingsStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -211,13 +262,16 @@ class SponsoredAdCampaignResponseDataListingsStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  SponsoredAdCampaignResponseDataListingsStatusEnum decode(dynamic data, {bool allowNull}) {
+  SponsoredAdCampaignResponseDataListingsStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is SponsoredAdCampaignResponseDataListingsStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return SponsoredAdCampaignResponseDataListingsStatusEnum.active;
         case r'paused': return SponsoredAdCampaignResponseDataListingsStatusEnum.paused;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -225,8 +279,8 @@ class SponsoredAdCampaignResponseDataListingsStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [SponsoredAdCampaignResponseDataListingsStatusEnumTypeTransformer] instance.
-  static SponsoredAdCampaignResponseDataListingsStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static SponsoredAdCampaignResponseDataListingsStatusEnumTypeTransformer? _instance;
 }
 
 

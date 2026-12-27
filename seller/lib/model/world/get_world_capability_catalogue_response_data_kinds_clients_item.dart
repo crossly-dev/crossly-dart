@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,40 +11,44 @@
 part of openapi.api;
 
 
-class GetWorldCapabilityCatalogueResponseDataKindsClientsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldCapabilityCatalogueResponseDataKindsClientsItem._(this.value);
+enum GetWorldCapabilityCatalogueResponseDataKindsClientsItem {
+  app._(r'app'),
+  api._(r'api'),
+  web._(r'web'),
+  godot._(r'godot'),
+  runner._(r'runner'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldCapabilityCatalogueResponseDataKindsClientsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const app = GetWorldCapabilityCatalogueResponseDataKindsClientsItem._(r'app');
-  static const api = GetWorldCapabilityCatalogueResponseDataKindsClientsItem._(r'api');
-  static const web = GetWorldCapabilityCatalogueResponseDataKindsClientsItem._(r'web');
-  static const godot = GetWorldCapabilityCatalogueResponseDataKindsClientsItem._(r'godot');
-  static const runner = GetWorldCapabilityCatalogueResponseDataKindsClientsItem._(r'runner');
+  /// Returns the instance of [GetWorldCapabilityCatalogueResponseDataKindsClientsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldCapabilityCatalogueResponseDataKindsClientsItem? fromJson(dynamic value) => GetWorldCapabilityCatalogueResponseDataKindsClientsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldCapabilityCatalogueResponseDataKindsClientsItem].
-  static const values = <GetWorldCapabilityCatalogueResponseDataKindsClientsItem>[
-    app,
-    api,
-    web,
-    godot,
-    runner,
-  ];
-
-  static GetWorldCapabilityCatalogueResponseDataKindsClientsItem fromJson(dynamic value) =>
-    GetWorldCapabilityCatalogueResponseDataKindsClientsItemTypeTransformer().decode(value);
-
-  static List<GetWorldCapabilityCatalogueResponseDataKindsClientsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldCapabilityCatalogueResponseDataKindsClientsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldCapabilityCatalogueResponseDataKindsClientsItem>[];
+  /// Returns a [List] containing instances of [GetWorldCapabilityCatalogueResponseDataKindsClientsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldCapabilityCatalogueResponseDataKindsClientsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldCapabilityCatalogueResponseDataKindsClientsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldCapabilityCatalogueResponseDataKindsClientsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldCapabilityCatalogueResponseDataKindsClientsItem] to String,
@@ -54,9 +58,11 @@ class GetWorldCapabilityCatalogueResponseDataKindsClientsItemTypeTransformer {
 
   const GetWorldCapabilityCatalogueResponseDataKindsClientsItemTypeTransformer._();
 
-  String encode(GetWorldCapabilityCatalogueResponseDataKindsClientsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetWorldCapabilityCatalogueResponseDataKindsClientsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldCapabilityCatalogueResponseDataKindsClientsItem.
+  /// Returns the instance of [GetWorldCapabilityCatalogueResponseDataKindsClientsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -64,16 +70,19 @@ class GetWorldCapabilityCatalogueResponseDataKindsClientsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldCapabilityCatalogueResponseDataKindsClientsItem decode(dynamic data, {bool allowNull}) {
+  GetWorldCapabilityCatalogueResponseDataKindsClientsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldCapabilityCatalogueResponseDataKindsClientsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'app': return GetWorldCapabilityCatalogueResponseDataKindsClientsItem.app;
         case r'api': return GetWorldCapabilityCatalogueResponseDataKindsClientsItem.api;
         case r'web': return GetWorldCapabilityCatalogueResponseDataKindsClientsItem.web;
         case r'godot': return GetWorldCapabilityCatalogueResponseDataKindsClientsItem.godot;
         case r'runner': return GetWorldCapabilityCatalogueResponseDataKindsClientsItem.runner;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -81,7 +90,7 @@ class GetWorldCapabilityCatalogueResponseDataKindsClientsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldCapabilityCatalogueResponseDataKindsClientsItemTypeTransformer] instance.
-  static GetWorldCapabilityCatalogueResponseDataKindsClientsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldCapabilityCatalogueResponseDataKindsClientsItemTypeTransformer? _instance;
 }
 

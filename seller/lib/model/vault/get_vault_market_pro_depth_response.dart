@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -15,11 +15,11 @@ class GetVaultMarketProDepthResponse {
   GetVaultMarketProDepthResponse({
     this.bids = const [],
     this.asks = const [],
-    @required this.bestBidCents,
-    @required this.bestAskCents,
+    required this.bestBidCents,
+    required this.bestAskCents,
     this.spreadCents,
-    @required this.bidUnits,
-    @required this.askUnits,
+    required this.bidUnits,
+    required this.askUnits,
   });
 
   List<GetVaultMarketProDepthResponseBids> bids;
@@ -30,7 +30,7 @@ class GetVaultMarketProDepthResponse {
 
   num bestAskCents;
 
-  num spreadCents;
+  num? spreadCents;
 
   num bidUnits;
 
@@ -38,101 +38,133 @@ class GetVaultMarketProDepthResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketProDepthResponse &&
-     other.bids == bids &&
-     other.asks == asks &&
-     other.bestBidCents == bestBidCents &&
-     other.bestAskCents == bestAskCents &&
-     other.spreadCents == spreadCents &&
-     other.bidUnits == bidUnits &&
-     other.askUnits == askUnits;
+    _deepEquality.equals(other.bids, bids) &&
+    _deepEquality.equals(other.asks, asks) &&
+    other.bestBidCents == bestBidCents &&
+    other.bestAskCents == bestAskCents &&
+    other.spreadCents == spreadCents &&
+    other.bidUnits == bidUnits &&
+    other.askUnits == askUnits;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (bids == null ? 0 : bids.hashCode) +
-    (asks == null ? 0 : asks.hashCode) +
-    (bestBidCents == null ? 0 : bestBidCents.hashCode) +
-    (bestAskCents == null ? 0 : bestAskCents.hashCode) +
-    (spreadCents == null ? 0 : spreadCents.hashCode) +
-    (bidUnits == null ? 0 : bidUnits.hashCode) +
-    (askUnits == null ? 0 : askUnits.hashCode);
+    // ignore: unnecessary_parenthesis
+    (bids.hashCode) +
+    (asks.hashCode) +
+    (bestBidCents.hashCode) +
+    (bestAskCents.hashCode) +
+    (spreadCents == null ? 0 : spreadCents!.hashCode) +
+    (bidUnits.hashCode) +
+    (askUnits.hashCode);
 
   @override
   String toString() => 'GetVaultMarketProDepthResponse[bids=$bids, asks=$asks, bestBidCents=$bestBidCents, bestAskCents=$bestAskCents, spreadCents=$spreadCents, bidUnits=$bidUnits, askUnits=$askUnits]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'bids'] = bids;
-      json[r'asks'] = asks;
-      json[r'bestBidCents'] = bestBidCents;
-      json[r'bestAskCents'] = bestAskCents;
-    if (spreadCents != null) {
-      json[r'spreadCents'] = spreadCents;
+      json[r'bids'] = this.bids;
+      json[r'asks'] = this.asks;
+      json[r'bestBidCents'] = this.bestBidCents;
+      json[r'bestAskCents'] = this.bestAskCents;
+    if (this.spreadCents != null) {
+      json[r'spreadCents'] = this.spreadCents;
+    } else {
+      json[r'spreadCents'] = null;
     }
-      json[r'bidUnits'] = bidUnits;
-      json[r'askUnits'] = askUnits;
+      json[r'bidUnits'] = this.bidUnits;
+      json[r'askUnits'] = this.askUnits;
     return json;
   }
 
   /// Returns a new [GetVaultMarketProDepthResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketProDepthResponse fromJson(dynamic value) {
+  static GetVaultMarketProDepthResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'bids'), 'Required key "GetVaultMarketProDepthResponse[bids]" is missing from JSON.');
+        assert(json[r'bids'] != null, 'Required key "GetVaultMarketProDepthResponse[bids]" has a null value in JSON.');
+        assert(json.containsKey(r'asks'), 'Required key "GetVaultMarketProDepthResponse[asks]" is missing from JSON.');
+        assert(json[r'asks'] != null, 'Required key "GetVaultMarketProDepthResponse[asks]" has a null value in JSON.');
+        assert(json.containsKey(r'bestBidCents'), 'Required key "GetVaultMarketProDepthResponse[bestBidCents]" is missing from JSON.');
+        assert(json[r'bestBidCents'] != null, 'Required key "GetVaultMarketProDepthResponse[bestBidCents]" has a null value in JSON.');
+        assert(json.containsKey(r'bestAskCents'), 'Required key "GetVaultMarketProDepthResponse[bestAskCents]" is missing from JSON.');
+        assert(json[r'bestAskCents'] != null, 'Required key "GetVaultMarketProDepthResponse[bestAskCents]" has a null value in JSON.');
+        assert(json.containsKey(r'bidUnits'), 'Required key "GetVaultMarketProDepthResponse[bidUnits]" is missing from JSON.');
+        assert(json[r'bidUnits'] != null, 'Required key "GetVaultMarketProDepthResponse[bidUnits]" has a null value in JSON.');
+        assert(json.containsKey(r'askUnits'), 'Required key "GetVaultMarketProDepthResponse[askUnits]" is missing from JSON.');
+        assert(json[r'askUnits'] != null, 'Required key "GetVaultMarketProDepthResponse[askUnits]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketProDepthResponse(
         bids: GetVaultMarketProDepthResponseBids.listFromJson(json[r'bids']),
         asks: GetVaultMarketProDepthResponseAsks.listFromJson(json[r'asks']),
-        bestBidCents: json[r'bestBidCents'] == null
-          ? null
-          : num.parse(json[r'bestBidCents'].toString()),
-        bestAskCents: json[r'bestAskCents'] == null
-          ? null
-          : num.parse(json[r'bestAskCents'].toString()),
+        bestBidCents: num.parse('${json[r'bestBidCents']}'),
+        bestAskCents: num.parse('${json[r'bestAskCents']}'),
         spreadCents: json[r'spreadCents'] == null
-          ? null
-          : num.parse(json[r'spreadCents'].toString()),
-        bidUnits: json[r'bidUnits'] == null
-          ? null
-          : num.parse(json[r'bidUnits'].toString()),
-        askUnits: json[r'askUnits'] == null
-          ? null
-          : num.parse(json[r'askUnits'].toString()),
+            ? null
+            : num.parse('${json[r'spreadCents']}'),
+        bidUnits: num.parse('${json[r'bidUnits']}'),
+        askUnits: num.parse('${json[r'askUnits']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketProDepthResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketProDepthResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketProDepthResponse>[];
+  static List<GetVaultMarketProDepthResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketProDepthResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketProDepthResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketProDepthResponse> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketProDepthResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketProDepthResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketProDepthResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketProDepthResponse-objects as value to a dart map
-  static Map<String, List<GetVaultMarketProDepthResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketProDepthResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketProDepthResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketProDepthResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketProDepthResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'bids',
+    'asks',
+    'bestBidCents',
+    'bestAskCents',
+    'bidUnits',
+    'askUnits',
+  };
 }
 

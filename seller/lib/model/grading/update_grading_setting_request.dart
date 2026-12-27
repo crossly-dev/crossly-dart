@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -19,45 +19,59 @@ class UpdateGradingSettingRequest {
     this.defaultPrescreen,
   });
 
-  String defaultGrader;
+  String? defaultGrader;
 
-  UpdateGradingSettingRequestDefaultReturnModeEnum defaultReturnMode;
+  UpdateGradingSettingRequestDefaultReturnModeEnum? defaultReturnMode;
 
-  UpdateGradingSettingRequestDefaultMissModeEnum defaultMissMode;
+  UpdateGradingSettingRequestDefaultMissModeEnum? defaultMissMode;
 
-  bool defaultPrescreen;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? defaultPrescreen;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateGradingSettingRequest &&
-     other.defaultGrader == defaultGrader &&
-     other.defaultReturnMode == defaultReturnMode &&
-     other.defaultMissMode == defaultMissMode &&
-     other.defaultPrescreen == defaultPrescreen;
+    other.defaultGrader == defaultGrader &&
+    other.defaultReturnMode == defaultReturnMode &&
+    other.defaultMissMode == defaultMissMode &&
+    other.defaultPrescreen == defaultPrescreen;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (defaultGrader == null ? 0 : defaultGrader.hashCode) +
-    (defaultReturnMode == null ? 0 : defaultReturnMode.hashCode) +
-    (defaultMissMode == null ? 0 : defaultMissMode.hashCode) +
-    (defaultPrescreen == null ? 0 : defaultPrescreen.hashCode);
+    // ignore: unnecessary_parenthesis
+    (defaultGrader == null ? 0 : defaultGrader!.hashCode) +
+    (defaultReturnMode == null ? 0 : defaultReturnMode!.hashCode) +
+    (defaultMissMode == null ? 0 : defaultMissMode!.hashCode) +
+    (defaultPrescreen == null ? 0 : defaultPrescreen!.hashCode);
 
   @override
   String toString() => 'UpdateGradingSettingRequest[defaultGrader=$defaultGrader, defaultReturnMode=$defaultReturnMode, defaultMissMode=$defaultMissMode, defaultPrescreen=$defaultPrescreen]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (defaultGrader != null) {
-      json[r'defaultGrader'] = defaultGrader;
+    if (this.defaultGrader != null) {
+      json[r'defaultGrader'] = this.defaultGrader;
+    } else {
+      json[r'defaultGrader'] = null;
     }
-    if (defaultReturnMode != null) {
-      json[r'defaultReturnMode'] = defaultReturnMode;
+    if (this.defaultReturnMode != null) {
+      json[r'defaultReturnMode'] = this.defaultReturnMode;
+    } else {
+      json[r'defaultReturnMode'] = null;
     }
-    if (defaultMissMode != null) {
-      json[r'defaultMissMode'] = defaultMissMode;
+    if (this.defaultMissMode != null) {
+      json[r'defaultMissMode'] = this.defaultMissMode;
+    } else {
+      json[r'defaultMissMode'] = null;
     }
-    if (defaultPrescreen != null) {
-      json[r'defaultPrescreen'] = defaultPrescreen;
+    if (this.defaultPrescreen != null) {
+      json[r'defaultPrescreen'] = this.defaultPrescreen;
+    } else {
+      json[r'defaultPrescreen'] = null;
     }
     return json;
   }
@@ -65,9 +79,17 @@ class UpdateGradingSettingRequest {
   /// Returns a new [UpdateGradingSettingRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateGradingSettingRequest fromJson(dynamic value) {
+  static UpdateGradingSettingRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateGradingSettingRequest(
         defaultGrader: mapValueOfType<String>(json, r'defaultGrader'),
         defaultReturnMode: UpdateGradingSettingRequestDefaultReturnModeEnum.fromJson(json[r'defaultReturnMode']),
@@ -78,68 +100,87 @@ class UpdateGradingSettingRequest {
     return null;
   }
 
-  static List<UpdateGradingSettingRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateGradingSettingRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateGradingSettingRequest>[];
+  static List<UpdateGradingSettingRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateGradingSettingRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateGradingSettingRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateGradingSettingRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateGradingSettingRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateGradingSettingRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateGradingSettingRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateGradingSettingRequest-objects as value to a dart map
-  static Map<String, List<UpdateGradingSettingRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateGradingSettingRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateGradingSettingRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateGradingSettingRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateGradingSettingRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class UpdateGradingSettingRequestDefaultReturnModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateGradingSettingRequestDefaultReturnModeEnum._(this.value);
+enum UpdateGradingSettingRequestDefaultReturnModeEnum {
+  vault._(r'vault'),
+  return_._(r'return'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateGradingSettingRequestDefaultReturnModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const vault = UpdateGradingSettingRequestDefaultReturnModeEnum._(r'vault');
-  static const return_ = UpdateGradingSettingRequestDefaultReturnModeEnum._(r'return');
+  /// Returns the instance of [UpdateGradingSettingRequestDefaultReturnModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateGradingSettingRequestDefaultReturnModeEnum? fromJson(dynamic value) => UpdateGradingSettingRequestDefaultReturnModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateGradingSettingRequestDefaultReturnModeEnum].
-  static const values = <UpdateGradingSettingRequestDefaultReturnModeEnum>[
-    vault,
-    return_,
-  ];
-
-  static UpdateGradingSettingRequestDefaultReturnModeEnum fromJson(dynamic value) =>
-    UpdateGradingSettingRequestDefaultReturnModeEnumTypeTransformer().decode(value);
-
-  static List<UpdateGradingSettingRequestDefaultReturnModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateGradingSettingRequestDefaultReturnModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateGradingSettingRequestDefaultReturnModeEnum>[];
+  /// Returns a [List] containing instances of [UpdateGradingSettingRequestDefaultReturnModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateGradingSettingRequestDefaultReturnModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateGradingSettingRequestDefaultReturnModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateGradingSettingRequestDefaultReturnModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateGradingSettingRequestDefaultReturnModeEnum] to String,
@@ -149,9 +190,10 @@ class UpdateGradingSettingRequestDefaultReturnModeEnumTypeTransformer {
 
   const UpdateGradingSettingRequestDefaultReturnModeEnumTypeTransformer._();
 
-  String encode(UpdateGradingSettingRequestDefaultReturnModeEnum data) => data.value;
+  String encode(UpdateGradingSettingRequestDefaultReturnModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateGradingSettingRequestDefaultReturnModeEnum.
+  /// Returns the instance of [UpdateGradingSettingRequestDefaultReturnModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -159,13 +201,16 @@ class UpdateGradingSettingRequestDefaultReturnModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateGradingSettingRequestDefaultReturnModeEnum decode(dynamic data, {bool allowNull}) {
+  UpdateGradingSettingRequestDefaultReturnModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateGradingSettingRequestDefaultReturnModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'vault': return UpdateGradingSettingRequestDefaultReturnModeEnum.vault;
         case r'return': return UpdateGradingSettingRequestDefaultReturnModeEnum.return_;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -173,40 +218,47 @@ class UpdateGradingSettingRequestDefaultReturnModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateGradingSettingRequestDefaultReturnModeEnumTypeTransformer] instance.
-  static UpdateGradingSettingRequestDefaultReturnModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateGradingSettingRequestDefaultReturnModeEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateGradingSettingRequestDefaultMissModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateGradingSettingRequestDefaultMissModeEnum._(this.value);
+enum UpdateGradingSettingRequestDefaultMissModeEnum {
+  release._(r'release'),
+  rollOver._(r'roll_over'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateGradingSettingRequestDefaultMissModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const release = UpdateGradingSettingRequestDefaultMissModeEnum._(r'release');
-  static const rollOver = UpdateGradingSettingRequestDefaultMissModeEnum._(r'roll_over');
+  /// Returns the instance of [UpdateGradingSettingRequestDefaultMissModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateGradingSettingRequestDefaultMissModeEnum? fromJson(dynamic value) => UpdateGradingSettingRequestDefaultMissModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateGradingSettingRequestDefaultMissModeEnum].
-  static const values = <UpdateGradingSettingRequestDefaultMissModeEnum>[
-    release,
-    rollOver,
-  ];
-
-  static UpdateGradingSettingRequestDefaultMissModeEnum fromJson(dynamic value) =>
-    UpdateGradingSettingRequestDefaultMissModeEnumTypeTransformer().decode(value);
-
-  static List<UpdateGradingSettingRequestDefaultMissModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateGradingSettingRequestDefaultMissModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateGradingSettingRequestDefaultMissModeEnum>[];
+  /// Returns a [List] containing instances of [UpdateGradingSettingRequestDefaultMissModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateGradingSettingRequestDefaultMissModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateGradingSettingRequestDefaultMissModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateGradingSettingRequestDefaultMissModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateGradingSettingRequestDefaultMissModeEnum] to String,
@@ -216,9 +268,10 @@ class UpdateGradingSettingRequestDefaultMissModeEnumTypeTransformer {
 
   const UpdateGradingSettingRequestDefaultMissModeEnumTypeTransformer._();
 
-  String encode(UpdateGradingSettingRequestDefaultMissModeEnum data) => data.value;
+  String encode(UpdateGradingSettingRequestDefaultMissModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateGradingSettingRequestDefaultMissModeEnum.
+  /// Returns the instance of [UpdateGradingSettingRequestDefaultMissModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -226,13 +279,16 @@ class UpdateGradingSettingRequestDefaultMissModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateGradingSettingRequestDefaultMissModeEnum decode(dynamic data, {bool allowNull}) {
+  UpdateGradingSettingRequestDefaultMissModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateGradingSettingRequestDefaultMissModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'release': return UpdateGradingSettingRequestDefaultMissModeEnum.release;
         case r'roll_over': return UpdateGradingSettingRequestDefaultMissModeEnum.rollOver;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -240,8 +296,8 @@ class UpdateGradingSettingRequestDefaultMissModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateGradingSettingRequestDefaultMissModeEnumTypeTransformer] instance.
-  static UpdateGradingSettingRequestDefaultMissModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateGradingSettingRequestDefaultMissModeEnumTypeTransformer? _instance;
 }
 
 

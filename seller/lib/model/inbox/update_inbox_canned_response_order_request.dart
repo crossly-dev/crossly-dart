@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,67 +20,90 @@ class UpdateInboxCannedResponseOrderRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateInboxCannedResponseOrderRequest &&
-     other.ids == ids;
+    _deepEquality.equals(other.ids, ids);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (ids == null ? 0 : ids.hashCode);
+    // ignore: unnecessary_parenthesis
+    (ids.hashCode);
 
   @override
   String toString() => 'UpdateInboxCannedResponseOrderRequest[ids=$ids]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'ids'] = ids;
+      json[r'ids'] = this.ids;
     return json;
   }
 
   /// Returns a new [UpdateInboxCannedResponseOrderRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateInboxCannedResponseOrderRequest fromJson(dynamic value) {
+  static UpdateInboxCannedResponseOrderRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'ids'), 'Required key "UpdateInboxCannedResponseOrderRequest[ids]" is missing from JSON.');
+        assert(json[r'ids'] != null, 'Required key "UpdateInboxCannedResponseOrderRequest[ids]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateInboxCannedResponseOrderRequest(
-        ids: json[r'ids'] is List
-          ? (json[r'ids'] as List).cast<String>()
-          : null,
+        ids: json[r'ids'] is Iterable
+            ? (json[r'ids'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<UpdateInboxCannedResponseOrderRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateInboxCannedResponseOrderRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateInboxCannedResponseOrderRequest>[];
+  static List<UpdateInboxCannedResponseOrderRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateInboxCannedResponseOrderRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateInboxCannedResponseOrderRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateInboxCannedResponseOrderRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateInboxCannedResponseOrderRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateInboxCannedResponseOrderRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateInboxCannedResponseOrderRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateInboxCannedResponseOrderRequest-objects as value to a dart map
-  static Map<String, List<UpdateInboxCannedResponseOrderRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateInboxCannedResponseOrderRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateInboxCannedResponseOrderRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateInboxCannedResponseOrderRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateInboxCannedResponseOrderRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'ids',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -22,66 +22,80 @@ class GetStorefrontResponseDataTheme {
     this.buttonStyle,
   });
 
-  String primaryColor;
+  String? primaryColor;
 
-  String accentColor;
+  String? accentColor;
 
-  String backgroundColor;
+  String? backgroundColor;
 
-  String textColor;
+  String? textColor;
 
-  GetStorefrontResponseDataThemeFontEnum font;
+  GetStorefrontResponseDataThemeFontEnum? font;
 
-  GetStorefrontResponseDataThemeDensityEnum density;
+  GetStorefrontResponseDataThemeDensityEnum? density;
 
-  GetStorefrontResponseDataThemeButtonStyleEnum buttonStyle;
+  GetStorefrontResponseDataThemeButtonStyleEnum? buttonStyle;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetStorefrontResponseDataTheme &&
-     other.primaryColor == primaryColor &&
-     other.accentColor == accentColor &&
-     other.backgroundColor == backgroundColor &&
-     other.textColor == textColor &&
-     other.font == font &&
-     other.density == density &&
-     other.buttonStyle == buttonStyle;
+    other.primaryColor == primaryColor &&
+    other.accentColor == accentColor &&
+    other.backgroundColor == backgroundColor &&
+    other.textColor == textColor &&
+    other.font == font &&
+    other.density == density &&
+    other.buttonStyle == buttonStyle;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (primaryColor == null ? 0 : primaryColor.hashCode) +
-    (accentColor == null ? 0 : accentColor.hashCode) +
-    (backgroundColor == null ? 0 : backgroundColor.hashCode) +
-    (textColor == null ? 0 : textColor.hashCode) +
-    (font == null ? 0 : font.hashCode) +
-    (density == null ? 0 : density.hashCode) +
-    (buttonStyle == null ? 0 : buttonStyle.hashCode);
+    // ignore: unnecessary_parenthesis
+    (primaryColor == null ? 0 : primaryColor!.hashCode) +
+    (accentColor == null ? 0 : accentColor!.hashCode) +
+    (backgroundColor == null ? 0 : backgroundColor!.hashCode) +
+    (textColor == null ? 0 : textColor!.hashCode) +
+    (font == null ? 0 : font!.hashCode) +
+    (density == null ? 0 : density!.hashCode) +
+    (buttonStyle == null ? 0 : buttonStyle!.hashCode);
 
   @override
   String toString() => 'GetStorefrontResponseDataTheme[primaryColor=$primaryColor, accentColor=$accentColor, backgroundColor=$backgroundColor, textColor=$textColor, font=$font, density=$density, buttonStyle=$buttonStyle]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (primaryColor != null) {
-      json[r'primaryColor'] = primaryColor;
+    if (this.primaryColor != null) {
+      json[r'primaryColor'] = this.primaryColor;
+    } else {
+      json[r'primaryColor'] = null;
     }
-    if (accentColor != null) {
-      json[r'accentColor'] = accentColor;
+    if (this.accentColor != null) {
+      json[r'accentColor'] = this.accentColor;
+    } else {
+      json[r'accentColor'] = null;
     }
-    if (backgroundColor != null) {
-      json[r'backgroundColor'] = backgroundColor;
+    if (this.backgroundColor != null) {
+      json[r'backgroundColor'] = this.backgroundColor;
+    } else {
+      json[r'backgroundColor'] = null;
     }
-    if (textColor != null) {
-      json[r'textColor'] = textColor;
+    if (this.textColor != null) {
+      json[r'textColor'] = this.textColor;
+    } else {
+      json[r'textColor'] = null;
     }
-    if (font != null) {
-      json[r'font'] = font;
+    if (this.font != null) {
+      json[r'font'] = this.font;
+    } else {
+      json[r'font'] = null;
     }
-    if (density != null) {
-      json[r'density'] = density;
+    if (this.density != null) {
+      json[r'density'] = this.density;
+    } else {
+      json[r'density'] = null;
     }
-    if (buttonStyle != null) {
-      json[r'buttonStyle'] = buttonStyle;
+    if (this.buttonStyle != null) {
+      json[r'buttonStyle'] = this.buttonStyle;
+    } else {
+      json[r'buttonStyle'] = null;
     }
     return json;
   }
@@ -89,9 +103,17 @@ class GetStorefrontResponseDataTheme {
   /// Returns a new [GetStorefrontResponseDataTheme] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetStorefrontResponseDataTheme fromJson(dynamic value) {
+  static GetStorefrontResponseDataTheme? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetStorefrontResponseDataTheme(
         primaryColor: mapValueOfType<String>(json, r'primaryColor'),
         accentColor: mapValueOfType<String>(json, r'accentColor'),
@@ -105,74 +127,90 @@ class GetStorefrontResponseDataTheme {
     return null;
   }
 
-  static List<GetStorefrontResponseDataTheme> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetStorefrontResponseDataTheme.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetStorefrontResponseDataTheme>[];
+  static List<GetStorefrontResponseDataTheme> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetStorefrontResponseDataTheme>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetStorefrontResponseDataTheme.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetStorefrontResponseDataTheme> mapFromJson(dynamic json) {
     final map = <String, GetStorefrontResponseDataTheme>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetStorefrontResponseDataTheme.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetStorefrontResponseDataTheme.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetStorefrontResponseDataTheme-objects as value to a dart map
-  static Map<String, List<GetStorefrontResponseDataTheme>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetStorefrontResponseDataTheme>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetStorefrontResponseDataTheme>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetStorefrontResponseDataTheme.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetStorefrontResponseDataTheme.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class GetStorefrontResponseDataThemeFontEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetStorefrontResponseDataThemeFontEnum._(this.value);
+enum GetStorefrontResponseDataThemeFontEnum {
+  system._(r'system'),
+  display._(r'display'),
+  rounded._(r'rounded'),
+  mono._(r'mono'),
+  serif._(r'serif'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetStorefrontResponseDataThemeFontEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const system = GetStorefrontResponseDataThemeFontEnum._(r'system');
-  static const rounded = GetStorefrontResponseDataThemeFontEnum._(r'rounded');
-  static const display = GetStorefrontResponseDataThemeFontEnum._(r'display');
-  static const mono = GetStorefrontResponseDataThemeFontEnum._(r'mono');
-  static const serif = GetStorefrontResponseDataThemeFontEnum._(r'serif');
+  /// Returns the instance of [GetStorefrontResponseDataThemeFontEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetStorefrontResponseDataThemeFontEnum? fromJson(dynamic value) => GetStorefrontResponseDataThemeFontEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetStorefrontResponseDataThemeFontEnum].
-  static const values = <GetStorefrontResponseDataThemeFontEnum>[
-    system,
-    rounded,
-    display,
-    mono,
-    serif,
-  ];
-
-  static GetStorefrontResponseDataThemeFontEnum fromJson(dynamic value) =>
-    GetStorefrontResponseDataThemeFontEnumTypeTransformer().decode(value);
-
-  static List<GetStorefrontResponseDataThemeFontEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetStorefrontResponseDataThemeFontEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetStorefrontResponseDataThemeFontEnum>[];
+  /// Returns a [List] containing instances of [GetStorefrontResponseDataThemeFontEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetStorefrontResponseDataThemeFontEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetStorefrontResponseDataThemeFontEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetStorefrontResponseDataThemeFontEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetStorefrontResponseDataThemeFontEnum] to String,
@@ -182,9 +220,10 @@ class GetStorefrontResponseDataThemeFontEnumTypeTransformer {
 
   const GetStorefrontResponseDataThemeFontEnumTypeTransformer._();
 
-  String encode(GetStorefrontResponseDataThemeFontEnum data) => data.value;
+  String encode(GetStorefrontResponseDataThemeFontEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetStorefrontResponseDataThemeFontEnum.
+  /// Returns the instance of [GetStorefrontResponseDataThemeFontEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -192,16 +231,19 @@ class GetStorefrontResponseDataThemeFontEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetStorefrontResponseDataThemeFontEnum decode(dynamic data, {bool allowNull}) {
+  GetStorefrontResponseDataThemeFontEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetStorefrontResponseDataThemeFontEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'system': return GetStorefrontResponseDataThemeFontEnum.system;
-        case r'rounded': return GetStorefrontResponseDataThemeFontEnum.rounded;
         case r'display': return GetStorefrontResponseDataThemeFontEnum.display;
+        case r'rounded': return GetStorefrontResponseDataThemeFontEnum.rounded;
         case r'mono': return GetStorefrontResponseDataThemeFontEnum.mono;
         case r'serif': return GetStorefrontResponseDataThemeFontEnum.serif;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -209,42 +251,48 @@ class GetStorefrontResponseDataThemeFontEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetStorefrontResponseDataThemeFontEnumTypeTransformer] instance.
-  static GetStorefrontResponseDataThemeFontEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetStorefrontResponseDataThemeFontEnumTypeTransformer? _instance;
 }
 
 
 
-class GetStorefrontResponseDataThemeDensityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetStorefrontResponseDataThemeDensityEnum._(this.value);
+enum GetStorefrontResponseDataThemeDensityEnum {
+  compact._(r'compact'),
+  comfortable._(r'comfortable'),
+  spacious._(r'spacious'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetStorefrontResponseDataThemeDensityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const compact = GetStorefrontResponseDataThemeDensityEnum._(r'compact');
-  static const comfortable = GetStorefrontResponseDataThemeDensityEnum._(r'comfortable');
-  static const spacious = GetStorefrontResponseDataThemeDensityEnum._(r'spacious');
+  /// Returns the instance of [GetStorefrontResponseDataThemeDensityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetStorefrontResponseDataThemeDensityEnum? fromJson(dynamic value) => GetStorefrontResponseDataThemeDensityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetStorefrontResponseDataThemeDensityEnum].
-  static const values = <GetStorefrontResponseDataThemeDensityEnum>[
-    compact,
-    comfortable,
-    spacious,
-  ];
-
-  static GetStorefrontResponseDataThemeDensityEnum fromJson(dynamic value) =>
-    GetStorefrontResponseDataThemeDensityEnumTypeTransformer().decode(value);
-
-  static List<GetStorefrontResponseDataThemeDensityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetStorefrontResponseDataThemeDensityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetStorefrontResponseDataThemeDensityEnum>[];
+  /// Returns a [List] containing instances of [GetStorefrontResponseDataThemeDensityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetStorefrontResponseDataThemeDensityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetStorefrontResponseDataThemeDensityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetStorefrontResponseDataThemeDensityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetStorefrontResponseDataThemeDensityEnum] to String,
@@ -254,9 +302,10 @@ class GetStorefrontResponseDataThemeDensityEnumTypeTransformer {
 
   const GetStorefrontResponseDataThemeDensityEnumTypeTransformer._();
 
-  String encode(GetStorefrontResponseDataThemeDensityEnum data) => data.value;
+  String encode(GetStorefrontResponseDataThemeDensityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetStorefrontResponseDataThemeDensityEnum.
+  /// Returns the instance of [GetStorefrontResponseDataThemeDensityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -264,14 +313,17 @@ class GetStorefrontResponseDataThemeDensityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetStorefrontResponseDataThemeDensityEnum decode(dynamic data, {bool allowNull}) {
+  GetStorefrontResponseDataThemeDensityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetStorefrontResponseDataThemeDensityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'compact': return GetStorefrontResponseDataThemeDensityEnum.compact;
         case r'comfortable': return GetStorefrontResponseDataThemeDensityEnum.comfortable;
         case r'spacious': return GetStorefrontResponseDataThemeDensityEnum.spacious;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -279,42 +331,48 @@ class GetStorefrontResponseDataThemeDensityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetStorefrontResponseDataThemeDensityEnumTypeTransformer] instance.
-  static GetStorefrontResponseDataThemeDensityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetStorefrontResponseDataThemeDensityEnumTypeTransformer? _instance;
 }
 
 
 
-class GetStorefrontResponseDataThemeButtonStyleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetStorefrontResponseDataThemeButtonStyleEnum._(this.value);
+enum GetStorefrontResponseDataThemeButtonStyleEnum {
+  square._(r'square'),
+  pill._(r'pill'),
+  rounded._(r'rounded'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetStorefrontResponseDataThemeButtonStyleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const square = GetStorefrontResponseDataThemeButtonStyleEnum._(r'square');
-  static const pill = GetStorefrontResponseDataThemeButtonStyleEnum._(r'pill');
-  static const rounded = GetStorefrontResponseDataThemeButtonStyleEnum._(r'rounded');
+  /// Returns the instance of [GetStorefrontResponseDataThemeButtonStyleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetStorefrontResponseDataThemeButtonStyleEnum? fromJson(dynamic value) => GetStorefrontResponseDataThemeButtonStyleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetStorefrontResponseDataThemeButtonStyleEnum].
-  static const values = <GetStorefrontResponseDataThemeButtonStyleEnum>[
-    square,
-    pill,
-    rounded,
-  ];
-
-  static GetStorefrontResponseDataThemeButtonStyleEnum fromJson(dynamic value) =>
-    GetStorefrontResponseDataThemeButtonStyleEnumTypeTransformer().decode(value);
-
-  static List<GetStorefrontResponseDataThemeButtonStyleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetStorefrontResponseDataThemeButtonStyleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetStorefrontResponseDataThemeButtonStyleEnum>[];
+  /// Returns a [List] containing instances of [GetStorefrontResponseDataThemeButtonStyleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetStorefrontResponseDataThemeButtonStyleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetStorefrontResponseDataThemeButtonStyleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetStorefrontResponseDataThemeButtonStyleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetStorefrontResponseDataThemeButtonStyleEnum] to String,
@@ -324,9 +382,10 @@ class GetStorefrontResponseDataThemeButtonStyleEnumTypeTransformer {
 
   const GetStorefrontResponseDataThemeButtonStyleEnumTypeTransformer._();
 
-  String encode(GetStorefrontResponseDataThemeButtonStyleEnum data) => data.value;
+  String encode(GetStorefrontResponseDataThemeButtonStyleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetStorefrontResponseDataThemeButtonStyleEnum.
+  /// Returns the instance of [GetStorefrontResponseDataThemeButtonStyleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -334,14 +393,17 @@ class GetStorefrontResponseDataThemeButtonStyleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetStorefrontResponseDataThemeButtonStyleEnum decode(dynamic data, {bool allowNull}) {
+  GetStorefrontResponseDataThemeButtonStyleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetStorefrontResponseDataThemeButtonStyleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'square': return GetStorefrontResponseDataThemeButtonStyleEnum.square;
         case r'pill': return GetStorefrontResponseDataThemeButtonStyleEnum.pill;
         case r'rounded': return GetStorefrontResponseDataThemeButtonStyleEnum.rounded;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -349,8 +411,8 @@ class GetStorefrontResponseDataThemeButtonStyleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetStorefrontResponseDataThemeButtonStyleEnumTypeTransformer] instance.
-  static GetStorefrontResponseDataThemeButtonStyleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetStorefrontResponseDataThemeButtonStyleEnumTypeTransformer? _instance;
 }
 
 

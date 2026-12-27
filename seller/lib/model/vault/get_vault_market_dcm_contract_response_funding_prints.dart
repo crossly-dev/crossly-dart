@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetVaultMarketDcmContractResponseFundingPrints {
   /// Returns a new [GetVaultMarketDcmContractResponseFundingPrints] instance.
   GetVaultMarketDcmContractResponseFundingPrints({
-    @required this.periodStart,
-    @required this.rateBps,
+    required this.periodStart,
+    required this.rateBps,
     this.premiumBps,
     this.indexLevel,
     this.printedAt,
@@ -24,44 +24,50 @@ class GetVaultMarketDcmContractResponseFundingPrints {
 
   num rateBps;
 
-  num premiumBps;
+  num? premiumBps;
 
-  num indexLevel;
+  num? indexLevel;
 
-  String printedAt;
+  String? printedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketDcmContractResponseFundingPrints &&
-     other.periodStart == periodStart &&
-     other.rateBps == rateBps &&
-     other.premiumBps == premiumBps &&
-     other.indexLevel == indexLevel &&
-     other.printedAt == printedAt;
+    other.periodStart == periodStart &&
+    other.rateBps == rateBps &&
+    other.premiumBps == premiumBps &&
+    other.indexLevel == indexLevel &&
+    other.printedAt == printedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (periodStart == null ? 0 : periodStart.hashCode) +
-    (rateBps == null ? 0 : rateBps.hashCode) +
-    (premiumBps == null ? 0 : premiumBps.hashCode) +
-    (indexLevel == null ? 0 : indexLevel.hashCode) +
-    (printedAt == null ? 0 : printedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (periodStart.hashCode) +
+    (rateBps.hashCode) +
+    (premiumBps == null ? 0 : premiumBps!.hashCode) +
+    (indexLevel == null ? 0 : indexLevel!.hashCode) +
+    (printedAt == null ? 0 : printedAt!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketDcmContractResponseFundingPrints[periodStart=$periodStart, rateBps=$rateBps, premiumBps=$premiumBps, indexLevel=$indexLevel, printedAt=$printedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'periodStart'] = periodStart;
-      json[r'rateBps'] = rateBps;
-    if (premiumBps != null) {
-      json[r'premiumBps'] = premiumBps;
+      json[r'periodStart'] = this.periodStart;
+      json[r'rateBps'] = this.rateBps;
+    if (this.premiumBps != null) {
+      json[r'premiumBps'] = this.premiumBps;
+    } else {
+      json[r'premiumBps'] = null;
     }
-    if (indexLevel != null) {
-      json[r'indexLevel'] = indexLevel;
+    if (this.indexLevel != null) {
+      json[r'indexLevel'] = this.indexLevel;
+    } else {
+      json[r'indexLevel'] = null;
     }
-    if (printedAt != null) {
-      json[r'printedAt'] = printedAt;
+    if (this.printedAt != null) {
+      json[r'printedAt'] = this.printedAt;
+    } else {
+      json[r'printedAt'] = null;
     }
     return json;
   }
@@ -69,56 +75,80 @@ class GetVaultMarketDcmContractResponseFundingPrints {
   /// Returns a new [GetVaultMarketDcmContractResponseFundingPrints] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketDcmContractResponseFundingPrints fromJson(dynamic value) {
+  static GetVaultMarketDcmContractResponseFundingPrints? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'periodStart'), 'Required key "GetVaultMarketDcmContractResponseFundingPrints[periodStart]" is missing from JSON.');
+        assert(json[r'periodStart'] != null, 'Required key "GetVaultMarketDcmContractResponseFundingPrints[periodStart]" has a null value in JSON.');
+        assert(json.containsKey(r'rateBps'), 'Required key "GetVaultMarketDcmContractResponseFundingPrints[rateBps]" is missing from JSON.');
+        assert(json[r'rateBps'] != null, 'Required key "GetVaultMarketDcmContractResponseFundingPrints[rateBps]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketDcmContractResponseFundingPrints(
-        periodStart: mapValueOfType<String>(json, r'periodStart'),
-        rateBps: json[r'rateBps'] == null
-          ? null
-          : num.parse(json[r'rateBps'].toString()),
+        periodStart: mapValueOfType<String>(json, r'periodStart')!,
+        rateBps: num.parse('${json[r'rateBps']}'),
         premiumBps: json[r'premiumBps'] == null
-          ? null
-          : num.parse(json[r'premiumBps'].toString()),
+            ? null
+            : num.parse('${json[r'premiumBps']}'),
         indexLevel: json[r'indexLevel'] == null
-          ? null
-          : num.parse(json[r'indexLevel'].toString()),
+            ? null
+            : num.parse('${json[r'indexLevel']}'),
         printedAt: mapValueOfType<String>(json, r'printedAt'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketDcmContractResponseFundingPrints> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketDcmContractResponseFundingPrints.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketDcmContractResponseFundingPrints>[];
+  static List<GetVaultMarketDcmContractResponseFundingPrints> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketDcmContractResponseFundingPrints>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketDcmContractResponseFundingPrints.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketDcmContractResponseFundingPrints> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketDcmContractResponseFundingPrints>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketDcmContractResponseFundingPrints.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketDcmContractResponseFundingPrints.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketDcmContractResponseFundingPrints-objects as value to a dart map
-  static Map<String, List<GetVaultMarketDcmContractResponseFundingPrints>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketDcmContractResponseFundingPrints>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketDcmContractResponseFundingPrints>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketDcmContractResponseFundingPrints.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketDcmContractResponseFundingPrints.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'periodStart',
+    'rateBps',
+  };
 }
 

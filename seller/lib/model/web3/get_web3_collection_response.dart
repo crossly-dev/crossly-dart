@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,135 +13,169 @@ part of openapi.api;
 class GetWeb3CollectionResponse {
   /// Returns a new [GetWeb3CollectionResponse] instance.
   GetWeb3CollectionResponse({
-    @required this.chain,
-    @required this.contract,
+    required this.chain,
+    required this.contract,
     this.collection,
-    @required this.stats,
+    required this.stats,
   });
 
   GetWeb3CollectionResponseChainEnum chain;
 
   String contract;
 
-  GetWeb3CollectionResponseCollection collection;
+  GetWeb3CollectionResponseCollection? collection;
 
   GetWeb3CollectionResponseStats stats;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWeb3CollectionResponse &&
-     other.chain == chain &&
-     other.contract == contract &&
-     other.collection == collection &&
-     other.stats == stats;
+    other.chain == chain &&
+    other.contract == contract &&
+    other.collection == collection &&
+    other.stats == stats;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (chain == null ? 0 : chain.hashCode) +
-    (contract == null ? 0 : contract.hashCode) +
-    (collection == null ? 0 : collection.hashCode) +
-    (stats == null ? 0 : stats.hashCode);
+    // ignore: unnecessary_parenthesis
+    (chain.hashCode) +
+    (contract.hashCode) +
+    (collection == null ? 0 : collection!.hashCode) +
+    (stats.hashCode);
 
   @override
   String toString() => 'GetWeb3CollectionResponse[chain=$chain, contract=$contract, collection=$collection, stats=$stats]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'chain'] = chain;
-      json[r'contract'] = contract;
-    if (collection != null) {
-      json[r'collection'] = collection;
+      json[r'chain'] = this.chain;
+      json[r'contract'] = this.contract;
+    if (this.collection != null) {
+      json[r'collection'] = this.collection;
+    } else {
+      json[r'collection'] = null;
     }
-      json[r'stats'] = stats;
+      json[r'stats'] = this.stats;
     return json;
   }
 
   /// Returns a new [GetWeb3CollectionResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWeb3CollectionResponse fromJson(dynamic value) {
+  static GetWeb3CollectionResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'chain'), 'Required key "GetWeb3CollectionResponse[chain]" is missing from JSON.');
+        assert(json[r'chain'] != null, 'Required key "GetWeb3CollectionResponse[chain]" has a null value in JSON.');
+        assert(json.containsKey(r'contract'), 'Required key "GetWeb3CollectionResponse[contract]" is missing from JSON.');
+        assert(json[r'contract'] != null, 'Required key "GetWeb3CollectionResponse[contract]" has a null value in JSON.');
+        assert(json.containsKey(r'stats'), 'Required key "GetWeb3CollectionResponse[stats]" is missing from JSON.');
+        assert(json[r'stats'] != null, 'Required key "GetWeb3CollectionResponse[stats]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWeb3CollectionResponse(
-        chain: GetWeb3CollectionResponseChainEnum.fromJson(json[r'chain']),
-        contract: mapValueOfType<String>(json, r'contract'),
+        chain: GetWeb3CollectionResponseChainEnum.fromJson(json[r'chain'])!,
+        contract: mapValueOfType<String>(json, r'contract')!,
         collection: GetWeb3CollectionResponseCollection.fromJson(json[r'collection']),
-        stats: GetWeb3CollectionResponseStats.fromJson(json[r'stats']),
+        stats: GetWeb3CollectionResponseStats.fromJson(json[r'stats'])!,
       );
     }
     return null;
   }
 
-  static List<GetWeb3CollectionResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3CollectionResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3CollectionResponse>[];
+  static List<GetWeb3CollectionResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3CollectionResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3CollectionResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWeb3CollectionResponse> mapFromJson(dynamic json) {
     final map = <String, GetWeb3CollectionResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWeb3CollectionResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWeb3CollectionResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWeb3CollectionResponse-objects as value to a dart map
-  static Map<String, List<GetWeb3CollectionResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWeb3CollectionResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWeb3CollectionResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWeb3CollectionResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWeb3CollectionResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'chain',
+    'contract',
+    'stats',
+  };
 }
 
 
-class GetWeb3CollectionResponseChainEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWeb3CollectionResponseChainEnum._(this.value);
+enum GetWeb3CollectionResponseChainEnum {
+  ethereum._(r'ethereum'),
+  base_._(r'base'),
+  polygon._(r'polygon'),
+  arbitrum._(r'arbitrum'),
+  optimism._(r'optimism'),
+  solana._(r'solana'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWeb3CollectionResponseChainEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ethereum = GetWeb3CollectionResponseChainEnum._(r'ethereum');
-  static const base = GetWeb3CollectionResponseChainEnum._(r'base');
-  static const polygon = GetWeb3CollectionResponseChainEnum._(r'polygon');
-  static const arbitrum = GetWeb3CollectionResponseChainEnum._(r'arbitrum');
-  static const optimism = GetWeb3CollectionResponseChainEnum._(r'optimism');
-  static const solana = GetWeb3CollectionResponseChainEnum._(r'solana');
+  /// Returns the instance of [GetWeb3CollectionResponseChainEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWeb3CollectionResponseChainEnum? fromJson(dynamic value) => GetWeb3CollectionResponseChainEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWeb3CollectionResponseChainEnum].
-  static const values = <GetWeb3CollectionResponseChainEnum>[
-    ethereum,
-    base,
-    polygon,
-    arbitrum,
-    optimism,
-    solana,
-  ];
-
-  static GetWeb3CollectionResponseChainEnum fromJson(dynamic value) =>
-    GetWeb3CollectionResponseChainEnumTypeTransformer().decode(value);
-
-  static List<GetWeb3CollectionResponseChainEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3CollectionResponseChainEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3CollectionResponseChainEnum>[];
+  /// Returns a [List] containing instances of [GetWeb3CollectionResponseChainEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWeb3CollectionResponseChainEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3CollectionResponseChainEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3CollectionResponseChainEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWeb3CollectionResponseChainEnum] to String,
@@ -151,9 +185,10 @@ class GetWeb3CollectionResponseChainEnumTypeTransformer {
 
   const GetWeb3CollectionResponseChainEnumTypeTransformer._();
 
-  String encode(GetWeb3CollectionResponseChainEnum data) => data.value;
+  String encode(GetWeb3CollectionResponseChainEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWeb3CollectionResponseChainEnum.
+  /// Returns the instance of [GetWeb3CollectionResponseChainEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -161,17 +196,20 @@ class GetWeb3CollectionResponseChainEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWeb3CollectionResponseChainEnum decode(dynamic data, {bool allowNull}) {
+  GetWeb3CollectionResponseChainEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWeb3CollectionResponseChainEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ethereum': return GetWeb3CollectionResponseChainEnum.ethereum;
-        case r'base': return GetWeb3CollectionResponseChainEnum.base;
+        case r'base': return GetWeb3CollectionResponseChainEnum.base_;
         case r'polygon': return GetWeb3CollectionResponseChainEnum.polygon;
         case r'arbitrum': return GetWeb3CollectionResponseChainEnum.arbitrum;
         case r'optimism': return GetWeb3CollectionResponseChainEnum.optimism;
         case r'solana': return GetWeb3CollectionResponseChainEnum.solana;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -179,8 +217,8 @@ class GetWeb3CollectionResponseChainEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWeb3CollectionResponseChainEnumTypeTransformer] instance.
-  static GetWeb3CollectionResponseChainEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWeb3CollectionResponseChainEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class GetMarketplaceAdCampaignResponseDataVerbs {
   /// Returns a new [GetMarketplaceAdCampaignResponseDataVerbs] instance.
   GetMarketplaceAdCampaignResponseDataVerbs({
-    @required this.listAdCampaigns,
-    @required this.createAdCampaign,
-    @required this.addToCampaign,
-    @required this.removeFromCampaign,
-    @required this.setAdRate,
-    @required this.getAdStatus,
+    required this.listAdCampaigns,
+    required this.createAdCampaign,
+    required this.addToCampaign,
+    required this.removeFromCampaign,
+    required this.setAdRate,
+    required this.getAdStatus,
   });
 
   GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum listAdCampaigns;
@@ -35,119 +35,163 @@ class GetMarketplaceAdCampaignResponseDataVerbs {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetMarketplaceAdCampaignResponseDataVerbs &&
-     other.listAdCampaigns == listAdCampaigns &&
-     other.createAdCampaign == createAdCampaign &&
-     other.addToCampaign == addToCampaign &&
-     other.removeFromCampaign == removeFromCampaign &&
-     other.setAdRate == setAdRate &&
-     other.getAdStatus == getAdStatus;
+    other.listAdCampaigns == listAdCampaigns &&
+    other.createAdCampaign == createAdCampaign &&
+    other.addToCampaign == addToCampaign &&
+    other.removeFromCampaign == removeFromCampaign &&
+    other.setAdRate == setAdRate &&
+    other.getAdStatus == getAdStatus;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (listAdCampaigns == null ? 0 : listAdCampaigns.hashCode) +
-    (createAdCampaign == null ? 0 : createAdCampaign.hashCode) +
-    (addToCampaign == null ? 0 : addToCampaign.hashCode) +
-    (removeFromCampaign == null ? 0 : removeFromCampaign.hashCode) +
-    (setAdRate == null ? 0 : setAdRate.hashCode) +
-    (getAdStatus == null ? 0 : getAdStatus.hashCode);
+    // ignore: unnecessary_parenthesis
+    (listAdCampaigns.hashCode) +
+    (createAdCampaign.hashCode) +
+    (addToCampaign.hashCode) +
+    (removeFromCampaign.hashCode) +
+    (setAdRate.hashCode) +
+    (getAdStatus.hashCode);
 
   @override
   String toString() => 'GetMarketplaceAdCampaignResponseDataVerbs[listAdCampaigns=$listAdCampaigns, createAdCampaign=$createAdCampaign, addToCampaign=$addToCampaign, removeFromCampaign=$removeFromCampaign, setAdRate=$setAdRate, getAdStatus=$getAdStatus]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'listAdCampaigns'] = listAdCampaigns;
-      json[r'createAdCampaign'] = createAdCampaign;
-      json[r'addToCampaign'] = addToCampaign;
-      json[r'removeFromCampaign'] = removeFromCampaign;
-      json[r'setAdRate'] = setAdRate;
-      json[r'getAdStatus'] = getAdStatus;
+      json[r'listAdCampaigns'] = this.listAdCampaigns;
+      json[r'createAdCampaign'] = this.createAdCampaign;
+      json[r'addToCampaign'] = this.addToCampaign;
+      json[r'removeFromCampaign'] = this.removeFromCampaign;
+      json[r'setAdRate'] = this.setAdRate;
+      json[r'getAdStatus'] = this.getAdStatus;
     return json;
   }
 
   /// Returns a new [GetMarketplaceAdCampaignResponseDataVerbs] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetMarketplaceAdCampaignResponseDataVerbs fromJson(dynamic value) {
+  static GetMarketplaceAdCampaignResponseDataVerbs? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'listAdCampaigns'), 'Required key "GetMarketplaceAdCampaignResponseDataVerbs[listAdCampaigns]" is missing from JSON.');
+        assert(json[r'listAdCampaigns'] != null, 'Required key "GetMarketplaceAdCampaignResponseDataVerbs[listAdCampaigns]" has a null value in JSON.');
+        assert(json.containsKey(r'createAdCampaign'), 'Required key "GetMarketplaceAdCampaignResponseDataVerbs[createAdCampaign]" is missing from JSON.');
+        assert(json[r'createAdCampaign'] != null, 'Required key "GetMarketplaceAdCampaignResponseDataVerbs[createAdCampaign]" has a null value in JSON.');
+        assert(json.containsKey(r'addToCampaign'), 'Required key "GetMarketplaceAdCampaignResponseDataVerbs[addToCampaign]" is missing from JSON.');
+        assert(json[r'addToCampaign'] != null, 'Required key "GetMarketplaceAdCampaignResponseDataVerbs[addToCampaign]" has a null value in JSON.');
+        assert(json.containsKey(r'removeFromCampaign'), 'Required key "GetMarketplaceAdCampaignResponseDataVerbs[removeFromCampaign]" is missing from JSON.');
+        assert(json[r'removeFromCampaign'] != null, 'Required key "GetMarketplaceAdCampaignResponseDataVerbs[removeFromCampaign]" has a null value in JSON.');
+        assert(json.containsKey(r'setAdRate'), 'Required key "GetMarketplaceAdCampaignResponseDataVerbs[setAdRate]" is missing from JSON.');
+        assert(json[r'setAdRate'] != null, 'Required key "GetMarketplaceAdCampaignResponseDataVerbs[setAdRate]" has a null value in JSON.');
+        assert(json.containsKey(r'getAdStatus'), 'Required key "GetMarketplaceAdCampaignResponseDataVerbs[getAdStatus]" is missing from JSON.');
+        assert(json[r'getAdStatus'] != null, 'Required key "GetMarketplaceAdCampaignResponseDataVerbs[getAdStatus]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetMarketplaceAdCampaignResponseDataVerbs(
-        listAdCampaigns: GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum.fromJson(json[r'listAdCampaigns']),
-        createAdCampaign: GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum.fromJson(json[r'createAdCampaign']),
-        addToCampaign: GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum.fromJson(json[r'addToCampaign']),
-        removeFromCampaign: GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum.fromJson(json[r'removeFromCampaign']),
-        setAdRate: GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum.fromJson(json[r'setAdRate']),
-        getAdStatus: GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum.fromJson(json[r'getAdStatus']),
+        listAdCampaigns: GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum.fromJson(json[r'listAdCampaigns'])!,
+        createAdCampaign: GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum.fromJson(json[r'createAdCampaign'])!,
+        addToCampaign: GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum.fromJson(json[r'addToCampaign'])!,
+        removeFromCampaign: GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum.fromJson(json[r'removeFromCampaign'])!,
+        setAdRate: GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum.fromJson(json[r'setAdRate'])!,
+        getAdStatus: GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum.fromJson(json[r'getAdStatus'])!,
       );
     }
     return null;
   }
 
-  static List<GetMarketplaceAdCampaignResponseDataVerbs> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetMarketplaceAdCampaignResponseDataVerbs.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetMarketplaceAdCampaignResponseDataVerbs>[];
+  static List<GetMarketplaceAdCampaignResponseDataVerbs> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetMarketplaceAdCampaignResponseDataVerbs>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetMarketplaceAdCampaignResponseDataVerbs.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetMarketplaceAdCampaignResponseDataVerbs> mapFromJson(dynamic json) {
     final map = <String, GetMarketplaceAdCampaignResponseDataVerbs>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetMarketplaceAdCampaignResponseDataVerbs.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetMarketplaceAdCampaignResponseDataVerbs.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetMarketplaceAdCampaignResponseDataVerbs-objects as value to a dart map
-  static Map<String, List<GetMarketplaceAdCampaignResponseDataVerbs>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetMarketplaceAdCampaignResponseDataVerbs>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetMarketplaceAdCampaignResponseDataVerbs>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetMarketplaceAdCampaignResponseDataVerbs.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetMarketplaceAdCampaignResponseDataVerbs.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'listAdCampaigns',
+    'createAdCampaign',
+    'addToCampaign',
+    'removeFromCampaign',
+    'setAdRate',
+    'getAdStatus',
+  };
 }
 
 
-class GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum._(this.value);
+enum GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum {
+  unsupported._(r'unsupported'),
+  wired._(r'wired'),
+  needsHar._(r'needs_har'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const unsupported = GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum._(r'unsupported');
-  static const wired = GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum._(r'wired');
-  static const needsHar = GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum._(r'needs_har');
+  /// Returns the instance of [GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum? fromJson(dynamic value) => GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum].
-  static const values = <GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum>[
-    unsupported,
-    wired,
-    needsHar,
-  ];
-
-  static GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum fromJson(dynamic value) =>
-    GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnumTypeTransformer().decode(value);
-
-  static List<GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum>[];
+  /// Returns a [List] containing instances of [GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum] to String,
@@ -157,9 +201,10 @@ class GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnumTypeTransforme
 
   const GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnumTypeTransformer._();
 
-  String encode(GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum data) => data.value;
+  String encode(GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum.
+  /// Returns the instance of [GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -167,14 +212,17 @@ class GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnumTypeTransforme
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum decode(dynamic data, {bool allowNull}) {
+  GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'unsupported': return GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum.unsupported;
         case r'wired': return GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum.wired;
         case r'needs_har': return GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnum.needsHar;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -182,42 +230,48 @@ class GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnumTypeTransforme
     return null;
   }
 
-  /// Singleton [GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnumTypeTransformer] instance.
-  static GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetMarketplaceAdCampaignResponseDataVerbsListAdCampaignsEnumTypeTransformer? _instance;
 }
 
 
 
-class GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum._(this.value);
+enum GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum {
+  unsupported._(r'unsupported'),
+  wired._(r'wired'),
+  needsHar._(r'needs_har'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const unsupported = GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum._(r'unsupported');
-  static const wired = GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum._(r'wired');
-  static const needsHar = GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum._(r'needs_har');
+  /// Returns the instance of [GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum? fromJson(dynamic value) => GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum].
-  static const values = <GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum>[
-    unsupported,
-    wired,
-    needsHar,
-  ];
-
-  static GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum fromJson(dynamic value) =>
-    GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnumTypeTransformer().decode(value);
-
-  static List<GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum>[];
+  /// Returns a [List] containing instances of [GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum] to String,
@@ -227,9 +281,10 @@ class GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnumTypeTransform
 
   const GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnumTypeTransformer._();
 
-  String encode(GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum data) => data.value;
+  String encode(GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum.
+  /// Returns the instance of [GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -237,14 +292,17 @@ class GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnumTypeTransform
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum decode(dynamic data, {bool allowNull}) {
+  GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'unsupported': return GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum.unsupported;
         case r'wired': return GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum.wired;
         case r'needs_har': return GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnum.needsHar;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -252,42 +310,48 @@ class GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnumTypeTransform
     return null;
   }
 
-  /// Singleton [GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnumTypeTransformer] instance.
-  static GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetMarketplaceAdCampaignResponseDataVerbsCreateAdCampaignEnumTypeTransformer? _instance;
 }
 
 
 
-class GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum._(this.value);
+enum GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum {
+  unsupported._(r'unsupported'),
+  wired._(r'wired'),
+  needsHar._(r'needs_har'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const unsupported = GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum._(r'unsupported');
-  static const wired = GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum._(r'wired');
-  static const needsHar = GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum._(r'needs_har');
+  /// Returns the instance of [GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum? fromJson(dynamic value) => GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum].
-  static const values = <GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum>[
-    unsupported,
-    wired,
-    needsHar,
-  ];
-
-  static GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum fromJson(dynamic value) =>
-    GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnumTypeTransformer().decode(value);
-
-  static List<GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum>[];
+  /// Returns a [List] containing instances of [GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum] to String,
@@ -297,9 +361,10 @@ class GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnumTypeTransformer 
 
   const GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnumTypeTransformer._();
 
-  String encode(GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum data) => data.value;
+  String encode(GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum.
+  /// Returns the instance of [GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -307,14 +372,17 @@ class GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnumTypeTransformer 
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum decode(dynamic data, {bool allowNull}) {
+  GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'unsupported': return GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum.unsupported;
         case r'wired': return GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum.wired;
         case r'needs_har': return GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnum.needsHar;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -322,42 +390,48 @@ class GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnumTypeTransformer 
     return null;
   }
 
-  /// Singleton [GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnumTypeTransformer] instance.
-  static GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetMarketplaceAdCampaignResponseDataVerbsAddToCampaignEnumTypeTransformer? _instance;
 }
 
 
 
-class GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum._(this.value);
+enum GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum {
+  unsupported._(r'unsupported'),
+  wired._(r'wired'),
+  needsHar._(r'needs_har'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const unsupported = GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum._(r'unsupported');
-  static const wired = GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum._(r'wired');
-  static const needsHar = GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum._(r'needs_har');
+  /// Returns the instance of [GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum? fromJson(dynamic value) => GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum].
-  static const values = <GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum>[
-    unsupported,
-    wired,
-    needsHar,
-  ];
-
-  static GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum fromJson(dynamic value) =>
-    GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnumTypeTransformer().decode(value);
-
-  static List<GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum>[];
+  /// Returns a [List] containing instances of [GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum] to String,
@@ -367,9 +441,10 @@ class GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnumTypeTransfo
 
   const GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnumTypeTransformer._();
 
-  String encode(GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum data) => data.value;
+  String encode(GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum.
+  /// Returns the instance of [GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -377,14 +452,17 @@ class GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnumTypeTransfo
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum decode(dynamic data, {bool allowNull}) {
+  GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'unsupported': return GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum.unsupported;
         case r'wired': return GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum.wired;
         case r'needs_har': return GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnum.needsHar;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -392,42 +470,48 @@ class GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnumTypeTransfo
     return null;
   }
 
-  /// Singleton [GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnumTypeTransformer] instance.
-  static GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetMarketplaceAdCampaignResponseDataVerbsRemoveFromCampaignEnumTypeTransformer? _instance;
 }
 
 
 
-class GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum._(this.value);
+enum GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum {
+  unsupported._(r'unsupported'),
+  wired._(r'wired'),
+  needsHar._(r'needs_har'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const unsupported = GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum._(r'unsupported');
-  static const wired = GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum._(r'wired');
-  static const needsHar = GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum._(r'needs_har');
+  /// Returns the instance of [GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum? fromJson(dynamic value) => GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum].
-  static const values = <GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum>[
-    unsupported,
-    wired,
-    needsHar,
-  ];
-
-  static GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum fromJson(dynamic value) =>
-    GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnumTypeTransformer().decode(value);
-
-  static List<GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum>[];
+  /// Returns a [List] containing instances of [GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum] to String,
@@ -437,9 +521,10 @@ class GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnumTypeTransformer {
 
   const GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnumTypeTransformer._();
 
-  String encode(GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum data) => data.value;
+  String encode(GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum.
+  /// Returns the instance of [GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -447,14 +532,17 @@ class GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum decode(dynamic data, {bool allowNull}) {
+  GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'unsupported': return GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum.unsupported;
         case r'wired': return GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum.wired;
         case r'needs_har': return GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnum.needsHar;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -462,42 +550,48 @@ class GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnumTypeTransformer] instance.
-  static GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetMarketplaceAdCampaignResponseDataVerbsSetAdRateEnumTypeTransformer? _instance;
 }
 
 
 
-class GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum._(this.value);
+enum GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum {
+  unsupported._(r'unsupported'),
+  wired._(r'wired'),
+  needsHar._(r'needs_har'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const unsupported = GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum._(r'unsupported');
-  static const wired = GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum._(r'wired');
-  static const needsHar = GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum._(r'needs_har');
+  /// Returns the instance of [GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum? fromJson(dynamic value) => GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum].
-  static const values = <GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum>[
-    unsupported,
-    wired,
-    needsHar,
-  ];
-
-  static GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum fromJson(dynamic value) =>
-    GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnumTypeTransformer().decode(value);
-
-  static List<GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum>[];
+  /// Returns a [List] containing instances of [GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum] to String,
@@ -507,9 +601,10 @@ class GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnumTypeTransformer {
 
   const GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnumTypeTransformer._();
 
-  String encode(GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum data) => data.value;
+  String encode(GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum.
+  /// Returns the instance of [GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -517,14 +612,17 @@ class GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'unsupported': return GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum.unsupported;
         case r'wired': return GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum.wired;
         case r'needs_har': return GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnum.needsHar;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -532,8 +630,8 @@ class GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnumTypeTransformer] instance.
-  static GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetMarketplaceAdCampaignResponseDataVerbsGetAdStatusEnumTypeTransformer? _instance;
 }
 
 

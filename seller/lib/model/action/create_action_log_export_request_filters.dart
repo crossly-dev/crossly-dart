@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -28,108 +28,192 @@ class CreateActionLogExportRequestFilters {
   });
 
   /// A canonical action key (`listing.delist`, see the public action catalog) or a legacy action word.
-  String action;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? action;
 
   /// Only what one team member did.
-  String actorUserId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? actorUserId;
 
-  CreateActionLogExportRequestFiltersStatusEnum status;
+  CreateActionLogExportRequestFiltersStatusEnum? status;
 
   /// With targetId: events about that object (any of their targets).
-  String targetType;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? targetType;
 
-  String targetId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? targetId;
 
   /// A seller area: every action of that area (the grouped filter of the dashboard).
-  CreateActionLogExportRequestFiltersAreaEnum area;
+  CreateActionLogExportRequestFiltersAreaEnum? area;
 
   /// Platform id (`ebay`, `poshmark`, ...).
-  String platform;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? platform;
 
-  String category;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? category;
 
-  String source_;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? source_;
 
   /// A search in the activity query language (`action:listing.* -outcome:failure \"free text\"`), ANDed with the other filters. POST /api/v1/action-log/search/translate turns a question in words into one.
-  String q;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? q;
 
   /// Inclusive lower bound on when the action happened.
-  DateTime since;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  DateTime? since;
 
   /// Exclusive upper bound.
-  DateTime until;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  DateTime? until;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateActionLogExportRequestFilters &&
-     other.action == action &&
-     other.actorUserId == actorUserId &&
-     other.status == status &&
-     other.targetType == targetType &&
-     other.targetId == targetId &&
-     other.area == area &&
-     other.platform == platform &&
-     other.category == category &&
-     other.source_ == source_ &&
-     other.q == q &&
-     other.since == since &&
-     other.until == until;
+    other.action == action &&
+    other.actorUserId == actorUserId &&
+    other.status == status &&
+    other.targetType == targetType &&
+    other.targetId == targetId &&
+    other.area == area &&
+    other.platform == platform &&
+    other.category == category &&
+    other.source_ == source_ &&
+    other.q == q &&
+    other.since == since &&
+    other.until == until;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (action == null ? 0 : action.hashCode) +
-    (actorUserId == null ? 0 : actorUserId.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (targetType == null ? 0 : targetType.hashCode) +
-    (targetId == null ? 0 : targetId.hashCode) +
-    (area == null ? 0 : area.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (category == null ? 0 : category.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (q == null ? 0 : q.hashCode) +
-    (since == null ? 0 : since.hashCode) +
-    (until == null ? 0 : until.hashCode);
+    // ignore: unnecessary_parenthesis
+    (action == null ? 0 : action!.hashCode) +
+    (actorUserId == null ? 0 : actorUserId!.hashCode) +
+    (status == null ? 0 : status!.hashCode) +
+    (targetType == null ? 0 : targetType!.hashCode) +
+    (targetId == null ? 0 : targetId!.hashCode) +
+    (area == null ? 0 : area!.hashCode) +
+    (platform == null ? 0 : platform!.hashCode) +
+    (category == null ? 0 : category!.hashCode) +
+    (source_ == null ? 0 : source_!.hashCode) +
+    (q == null ? 0 : q!.hashCode) +
+    (since == null ? 0 : since!.hashCode) +
+    (until == null ? 0 : until!.hashCode);
 
   @override
   String toString() => 'CreateActionLogExportRequestFilters[action=$action, actorUserId=$actorUserId, status=$status, targetType=$targetType, targetId=$targetId, area=$area, platform=$platform, category=$category, source_=$source_, q=$q, since=$since, until=$until]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (action != null) {
-      json[r'action'] = action;
+    if (this.action != null) {
+      json[r'action'] = this.action;
+    } else {
+      json[r'action'] = null;
     }
-    if (actorUserId != null) {
-      json[r'actorUserId'] = actorUserId;
+    if (this.actorUserId != null) {
+      json[r'actorUserId'] = this.actorUserId;
+    } else {
+      json[r'actorUserId'] = null;
     }
-    if (status != null) {
-      json[r'status'] = status;
+    if (this.status != null) {
+      json[r'status'] = this.status;
+    } else {
+      json[r'status'] = null;
     }
-    if (targetType != null) {
-      json[r'targetType'] = targetType;
+    if (this.targetType != null) {
+      json[r'targetType'] = this.targetType;
+    } else {
+      json[r'targetType'] = null;
     }
-    if (targetId != null) {
-      json[r'targetId'] = targetId;
+    if (this.targetId != null) {
+      json[r'targetId'] = this.targetId;
+    } else {
+      json[r'targetId'] = null;
     }
-    if (area != null) {
-      json[r'area'] = area;
+    if (this.area != null) {
+      json[r'area'] = this.area;
+    } else {
+      json[r'area'] = null;
     }
-    if (platform != null) {
-      json[r'platform'] = platform;
+    if (this.platform != null) {
+      json[r'platform'] = this.platform;
+    } else {
+      json[r'platform'] = null;
     }
-    if (category != null) {
-      json[r'category'] = category;
+    if (this.category != null) {
+      json[r'category'] = this.category;
+    } else {
+      json[r'category'] = null;
     }
-    if (source_ != null) {
-      json[r'source'] = source_;
+    if (this.source_ != null) {
+      json[r'source'] = this.source_;
+    } else {
+      json[r'source'] = null;
     }
-    if (q != null) {
-      json[r'q'] = q;
+    if (this.q != null) {
+      json[r'q'] = this.q;
+    } else {
+      json[r'q'] = null;
     }
-    if (since != null) {
-      json[r'since'] = since.toUtc().toIso8601String();
+    if (this.since != null) {
+      json[r'since'] = this.since!.toUtc().toIso8601String();
+    } else {
+      json[r'since'] = null;
     }
-    if (until != null) {
-      json[r'until'] = until.toUtc().toIso8601String();
+    if (this.until != null) {
+      json[r'until'] = this.until!.toUtc().toIso8601String();
+    } else {
+      json[r'until'] = null;
     }
     return json;
   }
@@ -137,9 +221,17 @@ class CreateActionLogExportRequestFilters {
   /// Returns a new [CreateActionLogExportRequestFilters] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateActionLogExportRequestFilters fromJson(dynamic value) {
+  static CreateActionLogExportRequestFilters? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateActionLogExportRequestFilters(
         action: mapValueOfType<String>(json, r'action'),
         actorUserId: mapValueOfType<String>(json, r'actorUserId'),
@@ -151,75 +243,94 @@ class CreateActionLogExportRequestFilters {
         category: mapValueOfType<String>(json, r'category'),
         source_: mapValueOfType<String>(json, r'source'),
         q: mapValueOfType<String>(json, r'q'),
-        since: mapDateTime(json, r'since', ''),
-        until: mapDateTime(json, r'until', ''),
+        since: mapDateTime(json, r'since', r''),
+        until: mapDateTime(json, r'until', r''),
       );
     }
     return null;
   }
 
-  static List<CreateActionLogExportRequestFilters> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateActionLogExportRequestFilters.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateActionLogExportRequestFilters>[];
+  static List<CreateActionLogExportRequestFilters> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateActionLogExportRequestFilters>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateActionLogExportRequestFilters.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateActionLogExportRequestFilters> mapFromJson(dynamic json) {
     final map = <String, CreateActionLogExportRequestFilters>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateActionLogExportRequestFilters.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateActionLogExportRequestFilters.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateActionLogExportRequestFilters-objects as value to a dart map
-  static Map<String, List<CreateActionLogExportRequestFilters>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateActionLogExportRequestFilters>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateActionLogExportRequestFilters>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateActionLogExportRequestFilters.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateActionLogExportRequestFilters.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class CreateActionLogExportRequestFiltersStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateActionLogExportRequestFiltersStatusEnum._(this.value);
+enum CreateActionLogExportRequestFiltersStatusEnum {
+  success._(r'success'),
+  failure._(r'failure'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateActionLogExportRequestFiltersStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const success = CreateActionLogExportRequestFiltersStatusEnum._(r'success');
-  static const failure = CreateActionLogExportRequestFiltersStatusEnum._(r'failure');
+  /// Returns the instance of [CreateActionLogExportRequestFiltersStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateActionLogExportRequestFiltersStatusEnum? fromJson(dynamic value) => CreateActionLogExportRequestFiltersStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateActionLogExportRequestFiltersStatusEnum].
-  static const values = <CreateActionLogExportRequestFiltersStatusEnum>[
-    success,
-    failure,
-  ];
-
-  static CreateActionLogExportRequestFiltersStatusEnum fromJson(dynamic value) =>
-    CreateActionLogExportRequestFiltersStatusEnumTypeTransformer().decode(value);
-
-  static List<CreateActionLogExportRequestFiltersStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateActionLogExportRequestFiltersStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateActionLogExportRequestFiltersStatusEnum>[];
+  /// Returns a [List] containing instances of [CreateActionLogExportRequestFiltersStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateActionLogExportRequestFiltersStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateActionLogExportRequestFiltersStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateActionLogExportRequestFiltersStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateActionLogExportRequestFiltersStatusEnum] to String,
@@ -229,9 +340,10 @@ class CreateActionLogExportRequestFiltersStatusEnumTypeTransformer {
 
   const CreateActionLogExportRequestFiltersStatusEnumTypeTransformer._();
 
-  String encode(CreateActionLogExportRequestFiltersStatusEnum data) => data.value;
+  String encode(CreateActionLogExportRequestFiltersStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateActionLogExportRequestFiltersStatusEnum.
+  /// Returns the instance of [CreateActionLogExportRequestFiltersStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -239,13 +351,16 @@ class CreateActionLogExportRequestFiltersStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateActionLogExportRequestFiltersStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreateActionLogExportRequestFiltersStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateActionLogExportRequestFiltersStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'success': return CreateActionLogExportRequestFiltersStatusEnum.success;
         case r'failure': return CreateActionLogExportRequestFiltersStatusEnum.failure;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -253,58 +368,56 @@ class CreateActionLogExportRequestFiltersStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateActionLogExportRequestFiltersStatusEnumTypeTransformer] instance.
-  static CreateActionLogExportRequestFiltersStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateActionLogExportRequestFiltersStatusEnumTypeTransformer? _instance;
 }
 
 
 /// A seller area: every action of that area (the grouped filter of the dashboard).
-class CreateActionLogExportRequestFiltersAreaEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateActionLogExportRequestFiltersAreaEnum._(this.value);
+enum CreateActionLogExportRequestFiltersAreaEnum {
+  listings._(r'listings'),
+  inventory._(r'inventory'),
+  orders._(r'orders'),
+  shipping._(r'shipping'),
+  messages._(r'messages'),
+  automations._(r'automations'),
+  connections._(r'connections'),
+  settings._(r'settings'),
+  billing._(r'billing'),
+  account._(r'account'),
+  emails._(r'emails'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateActionLogExportRequestFiltersAreaEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const listings = CreateActionLogExportRequestFiltersAreaEnum._(r'listings');
-  static const inventory = CreateActionLogExportRequestFiltersAreaEnum._(r'inventory');
-  static const orders = CreateActionLogExportRequestFiltersAreaEnum._(r'orders');
-  static const shipping = CreateActionLogExportRequestFiltersAreaEnum._(r'shipping');
-  static const messages = CreateActionLogExportRequestFiltersAreaEnum._(r'messages');
-  static const automations = CreateActionLogExportRequestFiltersAreaEnum._(r'automations');
-  static const connections = CreateActionLogExportRequestFiltersAreaEnum._(r'connections');
-  static const settings = CreateActionLogExportRequestFiltersAreaEnum._(r'settings');
-  static const billing = CreateActionLogExportRequestFiltersAreaEnum._(r'billing');
-  static const account = CreateActionLogExportRequestFiltersAreaEnum._(r'account');
-  static const emails = CreateActionLogExportRequestFiltersAreaEnum._(r'emails');
+  /// Returns the instance of [CreateActionLogExportRequestFiltersAreaEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateActionLogExportRequestFiltersAreaEnum? fromJson(dynamic value) => CreateActionLogExportRequestFiltersAreaEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateActionLogExportRequestFiltersAreaEnum].
-  static const values = <CreateActionLogExportRequestFiltersAreaEnum>[
-    listings,
-    inventory,
-    orders,
-    shipping,
-    messages,
-    automations,
-    connections,
-    settings,
-    billing,
-    account,
-    emails,
-  ];
-
-  static CreateActionLogExportRequestFiltersAreaEnum fromJson(dynamic value) =>
-    CreateActionLogExportRequestFiltersAreaEnumTypeTransformer().decode(value);
-
-  static List<CreateActionLogExportRequestFiltersAreaEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateActionLogExportRequestFiltersAreaEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateActionLogExportRequestFiltersAreaEnum>[];
+  /// Returns a [List] containing instances of [CreateActionLogExportRequestFiltersAreaEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateActionLogExportRequestFiltersAreaEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateActionLogExportRequestFiltersAreaEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateActionLogExportRequestFiltersAreaEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateActionLogExportRequestFiltersAreaEnum] to String,
@@ -314,9 +427,10 @@ class CreateActionLogExportRequestFiltersAreaEnumTypeTransformer {
 
   const CreateActionLogExportRequestFiltersAreaEnumTypeTransformer._();
 
-  String encode(CreateActionLogExportRequestFiltersAreaEnum data) => data.value;
+  String encode(CreateActionLogExportRequestFiltersAreaEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateActionLogExportRequestFiltersAreaEnum.
+  /// Returns the instance of [CreateActionLogExportRequestFiltersAreaEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -324,9 +438,12 @@ class CreateActionLogExportRequestFiltersAreaEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateActionLogExportRequestFiltersAreaEnum decode(dynamic data, {bool allowNull}) {
+  CreateActionLogExportRequestFiltersAreaEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateActionLogExportRequestFiltersAreaEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'listings': return CreateActionLogExportRequestFiltersAreaEnum.listings;
         case r'inventory': return CreateActionLogExportRequestFiltersAreaEnum.inventory;
         case r'orders': return CreateActionLogExportRequestFiltersAreaEnum.orders;
@@ -339,7 +456,7 @@ class CreateActionLogExportRequestFiltersAreaEnumTypeTransformer {
         case r'account': return CreateActionLogExportRequestFiltersAreaEnum.account;
         case r'emails': return CreateActionLogExportRequestFiltersAreaEnum.emails;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -347,8 +464,8 @@ class CreateActionLogExportRequestFiltersAreaEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateActionLogExportRequestFiltersAreaEnumTypeTransformer] instance.
-  static CreateActionLogExportRequestFiltersAreaEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateActionLogExportRequestFiltersAreaEnumTypeTransformer? _instance;
 }
 
 

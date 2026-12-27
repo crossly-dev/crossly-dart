@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class PassportDraftResponseDataSkipped {
   /// Returns a new [PassportDraftResponseDataSkipped] instance.
   PassportDraftResponseDataSkipped({
-    @required this.id,
-    @required this.reason,
+    required this.id,
+    required this.reason,
   });
 
   String id;
@@ -23,69 +23,95 @@ class PassportDraftResponseDataSkipped {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is PassportDraftResponseDataSkipped &&
-     other.id == id &&
-     other.reason == reason;
+    other.id == id &&
+    other.reason == reason;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (reason == null ? 0 : reason.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (reason.hashCode);
 
   @override
   String toString() => 'PassportDraftResponseDataSkipped[id=$id, reason=$reason]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'reason'] = reason;
+      json[r'id'] = this.id;
+      json[r'reason'] = this.reason;
     return json;
   }
 
   /// Returns a new [PassportDraftResponseDataSkipped] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static PassportDraftResponseDataSkipped fromJson(dynamic value) {
+  static PassportDraftResponseDataSkipped? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "PassportDraftResponseDataSkipped[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "PassportDraftResponseDataSkipped[id]" has a null value in JSON.');
+        assert(json.containsKey(r'reason'), 'Required key "PassportDraftResponseDataSkipped[reason]" is missing from JSON.');
+        assert(json[r'reason'] != null, 'Required key "PassportDraftResponseDataSkipped[reason]" has a null value in JSON.');
+        return true;
+      }());
+
       return PassportDraftResponseDataSkipped(
-        id: mapValueOfType<String>(json, r'id'),
-        reason: mapValueOfType<String>(json, r'reason'),
+        id: mapValueOfType<String>(json, r'id')!,
+        reason: mapValueOfType<String>(json, r'reason')!,
       );
     }
     return null;
   }
 
-  static List<PassportDraftResponseDataSkipped> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(PassportDraftResponseDataSkipped.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <PassportDraftResponseDataSkipped>[];
+  static List<PassportDraftResponseDataSkipped> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <PassportDraftResponseDataSkipped>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = PassportDraftResponseDataSkipped.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, PassportDraftResponseDataSkipped> mapFromJson(dynamic json) {
     final map = <String, PassportDraftResponseDataSkipped>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = PassportDraftResponseDataSkipped.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = PassportDraftResponseDataSkipped.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of PassportDraftResponseDataSkipped-objects as value to a dart map
-  static Map<String, List<PassportDraftResponseDataSkipped>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<PassportDraftResponseDataSkipped>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<PassportDraftResponseDataSkipped>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = PassportDraftResponseDataSkipped.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = PassportDraftResponseDataSkipped.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'reason',
+  };
 }
 

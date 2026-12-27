@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,20 +13,20 @@ part of openapi.api;
 class ListVaultMarketFollowCopyWatchAlertsItem {
   /// Returns a new [ListVaultMarketFollowCopyWatchAlertsItem] instance.
   ListVaultMarketFollowCopyWatchAlertsItem({
-    @required this.id,
-    @required this.by,
-    @required this.side,
-    @required this.quantity,
+    required this.id,
+    required this.by,
+    required this.side,
+    required this.quantity,
     this.limitCents,
-    @required this.bookKey,
+    required this.bookKey,
     this.name,
     this.label,
     this.imageUrl,
-    @required this.placedAt,
-    @required this.at,
-    @required this.read,
-    @required this.stillResting,
-    @required this.marketHref,
+    required this.placedAt,
+    required this.at,
+    required this.read,
+    required this.stillResting,
+    required this.marketHref,
   });
 
   String id;
@@ -37,15 +37,15 @@ class ListVaultMarketFollowCopyWatchAlertsItem {
 
   num quantity;
 
-  num limitCents;
+  num? limitCents;
 
   String bookKey;
 
-  String name;
+  String? name;
 
-  String label;
+  String? label;
 
-  String imageUrl;
+  String? imageUrl;
 
   String placedAt;
 
@@ -59,161 +59,224 @@ class ListVaultMarketFollowCopyWatchAlertsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketFollowCopyWatchAlertsItem &&
-     other.id == id &&
-     other.by == by &&
-     other.side == side &&
-     other.quantity == quantity &&
-     other.limitCents == limitCents &&
-     other.bookKey == bookKey &&
-     other.name == name &&
-     other.label == label &&
-     other.imageUrl == imageUrl &&
-     other.placedAt == placedAt &&
-     other.at == at &&
-     other.read == read &&
-     other.stillResting == stillResting &&
-     other.marketHref == marketHref;
+    other.id == id &&
+    other.by == by &&
+    other.side == side &&
+    other.quantity == quantity &&
+    other.limitCents == limitCents &&
+    other.bookKey == bookKey &&
+    other.name == name &&
+    other.label == label &&
+    other.imageUrl == imageUrl &&
+    other.placedAt == placedAt &&
+    other.at == at &&
+    other.read == read &&
+    other.stillResting == stillResting &&
+    other.marketHref == marketHref;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (by == null ? 0 : by.hashCode) +
-    (side == null ? 0 : side.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (limitCents == null ? 0 : limitCents.hashCode) +
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (placedAt == null ? 0 : placedAt.hashCode) +
-    (at == null ? 0 : at.hashCode) +
-    (read == null ? 0 : read.hashCode) +
-    (stillResting == null ? 0 : stillResting.hashCode) +
-    (marketHref == null ? 0 : marketHref.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (by.hashCode) +
+    (side.hashCode) +
+    (quantity.hashCode) +
+    (limitCents == null ? 0 : limitCents!.hashCode) +
+    (bookKey.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (label == null ? 0 : label!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (placedAt.hashCode) +
+    (at.hashCode) +
+    (read.hashCode) +
+    (stillResting.hashCode) +
+    (marketHref.hashCode);
 
   @override
   String toString() => 'ListVaultMarketFollowCopyWatchAlertsItem[id=$id, by=$by, side=$side, quantity=$quantity, limitCents=$limitCents, bookKey=$bookKey, name=$name, label=$label, imageUrl=$imageUrl, placedAt=$placedAt, at=$at, read=$read, stillResting=$stillResting, marketHref=$marketHref]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'by'] = by;
-      json[r'side'] = side;
-      json[r'quantity'] = quantity;
-    if (limitCents != null) {
-      json[r'limitCents'] = limitCents;
+      json[r'id'] = this.id;
+      json[r'by'] = this.by;
+      json[r'side'] = this.side;
+      json[r'quantity'] = this.quantity;
+    if (this.limitCents != null) {
+      json[r'limitCents'] = this.limitCents;
+    } else {
+      json[r'limitCents'] = null;
     }
-      json[r'bookKey'] = bookKey;
-    if (name != null) {
-      json[r'name'] = name;
+      json[r'bookKey'] = this.bookKey;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (label != null) {
-      json[r'label'] = label;
+    if (this.label != null) {
+      json[r'label'] = this.label;
+    } else {
+      json[r'label'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-      json[r'placedAt'] = placedAt;
-      json[r'at'] = at;
-      json[r'read'] = read;
-      json[r'stillResting'] = stillResting;
-      json[r'marketHref'] = marketHref;
+      json[r'placedAt'] = this.placedAt;
+      json[r'at'] = this.at;
+      json[r'read'] = this.read;
+      json[r'stillResting'] = this.stillResting;
+      json[r'marketHref'] = this.marketHref;
     return json;
   }
 
   /// Returns a new [ListVaultMarketFollowCopyWatchAlertsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketFollowCopyWatchAlertsItem fromJson(dynamic value) {
+  static ListVaultMarketFollowCopyWatchAlertsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'by'), 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[by]" is missing from JSON.');
+        assert(json[r'by'] != null, 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[by]" has a null value in JSON.');
+        assert(json.containsKey(r'side'), 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[side]" is missing from JSON.');
+        assert(json[r'side'] != null, 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[side]" has a null value in JSON.');
+        assert(json.containsKey(r'quantity'), 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[quantity]" is missing from JSON.');
+        assert(json[r'quantity'] != null, 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[quantity]" has a null value in JSON.');
+        assert(json.containsKey(r'bookKey'), 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'placedAt'), 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[placedAt]" is missing from JSON.');
+        assert(json[r'placedAt'] != null, 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[placedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'at'), 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[at]" is missing from JSON.');
+        assert(json[r'at'] != null, 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[at]" has a null value in JSON.');
+        assert(json.containsKey(r'read'), 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[read]" is missing from JSON.');
+        assert(json[r'read'] != null, 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[read]" has a null value in JSON.');
+        assert(json.containsKey(r'stillResting'), 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[stillResting]" is missing from JSON.');
+        assert(json[r'stillResting'] != null, 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[stillResting]" has a null value in JSON.');
+        assert(json.containsKey(r'marketHref'), 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[marketHref]" is missing from JSON.');
+        assert(json[r'marketHref'] != null, 'Required key "ListVaultMarketFollowCopyWatchAlertsItem[marketHref]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketFollowCopyWatchAlertsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        by: ListVaultMarketFollowCopyWatchAlertsItemBy.fromJson(json[r'by']),
-        side: ListVaultMarketFollowCopyWatchAlertsItemSideEnum.fromJson(json[r'side']),
-        quantity: json[r'quantity'] == null
-          ? null
-          : num.parse(json[r'quantity'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        by: ListVaultMarketFollowCopyWatchAlertsItemBy.fromJson(json[r'by'])!,
+        side: ListVaultMarketFollowCopyWatchAlertsItemSideEnum.fromJson(json[r'side'])!,
+        quantity: num.parse('${json[r'quantity']}'),
         limitCents: json[r'limitCents'] == null
-          ? null
-          : num.parse(json[r'limitCents'].toString()),
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
+            ? null
+            : num.parse('${json[r'limitCents']}'),
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
         name: mapValueOfType<String>(json, r'name'),
         label: mapValueOfType<String>(json, r'label'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
-        placedAt: mapValueOfType<String>(json, r'placedAt'),
-        at: mapValueOfType<String>(json, r'at'),
-        read: mapValueOfType<bool>(json, r'read'),
-        stillResting: mapValueOfType<bool>(json, r'stillResting'),
-        marketHref: mapValueOfType<String>(json, r'marketHref'),
+        placedAt: mapValueOfType<String>(json, r'placedAt')!,
+        at: mapValueOfType<String>(json, r'at')!,
+        read: mapValueOfType<bool>(json, r'read')!,
+        stillResting: mapValueOfType<bool>(json, r'stillResting')!,
+        marketHref: mapValueOfType<String>(json, r'marketHref')!,
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketFollowCopyWatchAlertsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketFollowCopyWatchAlertsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketFollowCopyWatchAlertsItem>[];
+  static List<ListVaultMarketFollowCopyWatchAlertsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketFollowCopyWatchAlertsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketFollowCopyWatchAlertsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketFollowCopyWatchAlertsItem> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketFollowCopyWatchAlertsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketFollowCopyWatchAlertsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketFollowCopyWatchAlertsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketFollowCopyWatchAlertsItem-objects as value to a dart map
-  static Map<String, List<ListVaultMarketFollowCopyWatchAlertsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketFollowCopyWatchAlertsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketFollowCopyWatchAlertsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketFollowCopyWatchAlertsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketFollowCopyWatchAlertsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'by',
+    'side',
+    'quantity',
+    'bookKey',
+    'placedAt',
+    'at',
+    'read',
+    'stillResting',
+    'marketHref',
+  };
 }
 
 
-class ListVaultMarketFollowCopyWatchAlertsItemSideEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketFollowCopyWatchAlertsItemSideEnum._(this.value);
+enum ListVaultMarketFollowCopyWatchAlertsItemSideEnum {
+  buy._(r'buy'),
+  sell._(r'sell'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketFollowCopyWatchAlertsItemSideEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const buy = ListVaultMarketFollowCopyWatchAlertsItemSideEnum._(r'buy');
-  static const sell = ListVaultMarketFollowCopyWatchAlertsItemSideEnum._(r'sell');
+  /// Returns the instance of [ListVaultMarketFollowCopyWatchAlertsItemSideEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketFollowCopyWatchAlertsItemSideEnum? fromJson(dynamic value) => ListVaultMarketFollowCopyWatchAlertsItemSideEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketFollowCopyWatchAlertsItemSideEnum].
-  static const values = <ListVaultMarketFollowCopyWatchAlertsItemSideEnum>[
-    buy,
-    sell,
-  ];
-
-  static ListVaultMarketFollowCopyWatchAlertsItemSideEnum fromJson(dynamic value) =>
-    ListVaultMarketFollowCopyWatchAlertsItemSideEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketFollowCopyWatchAlertsItemSideEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketFollowCopyWatchAlertsItemSideEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketFollowCopyWatchAlertsItemSideEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketFollowCopyWatchAlertsItemSideEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketFollowCopyWatchAlertsItemSideEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketFollowCopyWatchAlertsItemSideEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketFollowCopyWatchAlertsItemSideEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketFollowCopyWatchAlertsItemSideEnum] to String,
@@ -223,9 +286,10 @@ class ListVaultMarketFollowCopyWatchAlertsItemSideEnumTypeTransformer {
 
   const ListVaultMarketFollowCopyWatchAlertsItemSideEnumTypeTransformer._();
 
-  String encode(ListVaultMarketFollowCopyWatchAlertsItemSideEnum data) => data.value;
+  String encode(ListVaultMarketFollowCopyWatchAlertsItemSideEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketFollowCopyWatchAlertsItemSideEnum.
+  /// Returns the instance of [ListVaultMarketFollowCopyWatchAlertsItemSideEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -233,13 +297,16 @@ class ListVaultMarketFollowCopyWatchAlertsItemSideEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketFollowCopyWatchAlertsItemSideEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketFollowCopyWatchAlertsItemSideEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketFollowCopyWatchAlertsItemSideEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'buy': return ListVaultMarketFollowCopyWatchAlertsItemSideEnum.buy;
         case r'sell': return ListVaultMarketFollowCopyWatchAlertsItemSideEnum.sell;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -247,8 +314,8 @@ class ListVaultMarketFollowCopyWatchAlertsItemSideEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketFollowCopyWatchAlertsItemSideEnumTypeTransformer] instance.
-  static ListVaultMarketFollowCopyWatchAlertsItemSideEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketFollowCopyWatchAlertsItemSideEnumTypeTransformer? _instance;
 }
 
 

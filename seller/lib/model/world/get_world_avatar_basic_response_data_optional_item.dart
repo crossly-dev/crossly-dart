@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,40 +11,44 @@
 part of openapi.api;
 
 
-class GetWorldAvatarBasicResponseDataOptionalItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldAvatarBasicResponseDataOptionalItem._(this.value);
+enum GetWorldAvatarBasicResponseDataOptionalItem {
+  top._(r'top'),
+  bottom._(r'bottom'),
+  shoes._(r'shoes'),
+  outer._(r'outer'),
+  hat._(r'hat'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldAvatarBasicResponseDataOptionalItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const top = GetWorldAvatarBasicResponseDataOptionalItem._(r'top');
-  static const bottom = GetWorldAvatarBasicResponseDataOptionalItem._(r'bottom');
-  static const shoes = GetWorldAvatarBasicResponseDataOptionalItem._(r'shoes');
-  static const outer = GetWorldAvatarBasicResponseDataOptionalItem._(r'outer');
-  static const hat = GetWorldAvatarBasicResponseDataOptionalItem._(r'hat');
+  /// Returns the instance of [GetWorldAvatarBasicResponseDataOptionalItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldAvatarBasicResponseDataOptionalItem? fromJson(dynamic value) => GetWorldAvatarBasicResponseDataOptionalItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldAvatarBasicResponseDataOptionalItem].
-  static const values = <GetWorldAvatarBasicResponseDataOptionalItem>[
-    top,
-    bottom,
-    shoes,
-    outer,
-    hat,
-  ];
-
-  static GetWorldAvatarBasicResponseDataOptionalItem fromJson(dynamic value) =>
-    GetWorldAvatarBasicResponseDataOptionalItemTypeTransformer().decode(value);
-
-  static List<GetWorldAvatarBasicResponseDataOptionalItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAvatarBasicResponseDataOptionalItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAvatarBasicResponseDataOptionalItem>[];
+  /// Returns a [List] containing instances of [GetWorldAvatarBasicResponseDataOptionalItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldAvatarBasicResponseDataOptionalItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAvatarBasicResponseDataOptionalItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAvatarBasicResponseDataOptionalItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldAvatarBasicResponseDataOptionalItem] to String,
@@ -54,9 +58,11 @@ class GetWorldAvatarBasicResponseDataOptionalItemTypeTransformer {
 
   const GetWorldAvatarBasicResponseDataOptionalItemTypeTransformer._();
 
-  String encode(GetWorldAvatarBasicResponseDataOptionalItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetWorldAvatarBasicResponseDataOptionalItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldAvatarBasicResponseDataOptionalItem.
+  /// Returns the instance of [GetWorldAvatarBasicResponseDataOptionalItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -64,16 +70,19 @@ class GetWorldAvatarBasicResponseDataOptionalItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldAvatarBasicResponseDataOptionalItem decode(dynamic data, {bool allowNull}) {
+  GetWorldAvatarBasicResponseDataOptionalItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldAvatarBasicResponseDataOptionalItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'top': return GetWorldAvatarBasicResponseDataOptionalItem.top;
         case r'bottom': return GetWorldAvatarBasicResponseDataOptionalItem.bottom;
         case r'shoes': return GetWorldAvatarBasicResponseDataOptionalItem.shoes;
         case r'outer': return GetWorldAvatarBasicResponseDataOptionalItem.outer;
         case r'hat': return GetWorldAvatarBasicResponseDataOptionalItem.hat;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -81,7 +90,7 @@ class GetWorldAvatarBasicResponseDataOptionalItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldAvatarBasicResponseDataOptionalItemTypeTransformer] instance.
-  static GetWorldAvatarBasicResponseDataOptionalItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldAvatarBasicResponseDataOptionalItemTypeTransformer? _instance;
 }
 

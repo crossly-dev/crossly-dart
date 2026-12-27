@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetVaultMarketHomeUnitResponseHome {
   /// Returns a new [GetVaultMarketHomeUnitResponseHome] instance.
   GetVaultMarketHomeUnitResponseHome({
-    @required this.slug,
-    @required this.privacy,
-    @required this.path,
+    required this.slug,
+    required this.privacy,
+    required this.path,
   });
 
   String slug;
@@ -26,107 +26,142 @@ class GetVaultMarketHomeUnitResponseHome {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketHomeUnitResponseHome &&
-     other.slug == slug &&
-     other.privacy == privacy &&
-     other.path == path;
+    other.slug == slug &&
+    other.privacy == privacy &&
+    other.path == path;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (slug == null ? 0 : slug.hashCode) +
-    (privacy == null ? 0 : privacy.hashCode) +
-    (path == null ? 0 : path.hashCode);
+    // ignore: unnecessary_parenthesis
+    (slug.hashCode) +
+    (privacy.hashCode) +
+    (path.hashCode);
 
   @override
   String toString() => 'GetVaultMarketHomeUnitResponseHome[slug=$slug, privacy=$privacy, path=$path]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'slug'] = slug;
-      json[r'privacy'] = privacy;
-      json[r'path'] = path;
+      json[r'slug'] = this.slug;
+      json[r'privacy'] = this.privacy;
+      json[r'path'] = this.path;
     return json;
   }
 
   /// Returns a new [GetVaultMarketHomeUnitResponseHome] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketHomeUnitResponseHome fromJson(dynamic value) {
+  static GetVaultMarketHomeUnitResponseHome? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'slug'), 'Required key "GetVaultMarketHomeUnitResponseHome[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "GetVaultMarketHomeUnitResponseHome[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'privacy'), 'Required key "GetVaultMarketHomeUnitResponseHome[privacy]" is missing from JSON.');
+        assert(json[r'privacy'] != null, 'Required key "GetVaultMarketHomeUnitResponseHome[privacy]" has a null value in JSON.');
+        assert(json.containsKey(r'path'), 'Required key "GetVaultMarketHomeUnitResponseHome[path]" is missing from JSON.');
+        assert(json[r'path'] != null, 'Required key "GetVaultMarketHomeUnitResponseHome[path]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketHomeUnitResponseHome(
-        slug: mapValueOfType<String>(json, r'slug'),
-        privacy: GetVaultMarketHomeUnitResponseHomePrivacyEnum.fromJson(json[r'privacy']),
-        path: mapValueOfType<String>(json, r'path'),
+        slug: mapValueOfType<String>(json, r'slug')!,
+        privacy: GetVaultMarketHomeUnitResponseHomePrivacyEnum.fromJson(json[r'privacy'])!,
+        path: mapValueOfType<String>(json, r'path')!,
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketHomeUnitResponseHome> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketHomeUnitResponseHome.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketHomeUnitResponseHome>[];
+  static List<GetVaultMarketHomeUnitResponseHome> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketHomeUnitResponseHome>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketHomeUnitResponseHome.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketHomeUnitResponseHome> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketHomeUnitResponseHome>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketHomeUnitResponseHome.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketHomeUnitResponseHome.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketHomeUnitResponseHome-objects as value to a dart map
-  static Map<String, List<GetVaultMarketHomeUnitResponseHome>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketHomeUnitResponseHome>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketHomeUnitResponseHome>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketHomeUnitResponseHome.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketHomeUnitResponseHome.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'slug',
+    'privacy',
+    'path',
+  };
 }
 
 
-class GetVaultMarketHomeUnitResponseHomePrivacyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketHomeUnitResponseHomePrivacyEnum._(this.value);
+enum GetVaultMarketHomeUnitResponseHomePrivacyEnum {
+  open._(r'open'),
+  friends._(r'friends'),
+  locked._(r'locked'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketHomeUnitResponseHomePrivacyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const open = GetVaultMarketHomeUnitResponseHomePrivacyEnum._(r'open');
-  static const friends = GetVaultMarketHomeUnitResponseHomePrivacyEnum._(r'friends');
-  static const locked = GetVaultMarketHomeUnitResponseHomePrivacyEnum._(r'locked');
+  /// Returns the instance of [GetVaultMarketHomeUnitResponseHomePrivacyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketHomeUnitResponseHomePrivacyEnum? fromJson(dynamic value) => GetVaultMarketHomeUnitResponseHomePrivacyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketHomeUnitResponseHomePrivacyEnum].
-  static const values = <GetVaultMarketHomeUnitResponseHomePrivacyEnum>[
-    open,
-    friends,
-    locked,
-  ];
-
-  static GetVaultMarketHomeUnitResponseHomePrivacyEnum fromJson(dynamic value) =>
-    GetVaultMarketHomeUnitResponseHomePrivacyEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketHomeUnitResponseHomePrivacyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketHomeUnitResponseHomePrivacyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketHomeUnitResponseHomePrivacyEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketHomeUnitResponseHomePrivacyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketHomeUnitResponseHomePrivacyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketHomeUnitResponseHomePrivacyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketHomeUnitResponseHomePrivacyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketHomeUnitResponseHomePrivacyEnum] to String,
@@ -136,9 +171,10 @@ class GetVaultMarketHomeUnitResponseHomePrivacyEnumTypeTransformer {
 
   const GetVaultMarketHomeUnitResponseHomePrivacyEnumTypeTransformer._();
 
-  String encode(GetVaultMarketHomeUnitResponseHomePrivacyEnum data) => data.value;
+  String encode(GetVaultMarketHomeUnitResponseHomePrivacyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketHomeUnitResponseHomePrivacyEnum.
+  /// Returns the instance of [GetVaultMarketHomeUnitResponseHomePrivacyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -146,14 +182,17 @@ class GetVaultMarketHomeUnitResponseHomePrivacyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketHomeUnitResponseHomePrivacyEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketHomeUnitResponseHomePrivacyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketHomeUnitResponseHomePrivacyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'open': return GetVaultMarketHomeUnitResponseHomePrivacyEnum.open;
         case r'friends': return GetVaultMarketHomeUnitResponseHomePrivacyEnum.friends;
         case r'locked': return GetVaultMarketHomeUnitResponseHomePrivacyEnum.locked;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -161,8 +200,8 @@ class GetVaultMarketHomeUnitResponseHomePrivacyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketHomeUnitResponseHomePrivacyEnumTypeTransformer] instance.
-  static GetVaultMarketHomeUnitResponseHomePrivacyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketHomeUnitResponseHomePrivacyEnumTypeTransformer? _instance;
 }
 
 

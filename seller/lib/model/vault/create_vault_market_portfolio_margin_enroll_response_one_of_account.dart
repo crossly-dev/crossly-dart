@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount {
   /// Returns a new [CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount] instance.
   CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount({
-    @required this.accountId,
-    @required this.kind,
-    @required this.label,
+    required this.accountId,
+    required this.kind,
+    required this.label,
     this.subaccountId,
     this.entityId,
   });
@@ -26,40 +26,44 @@ class CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount {
 
   String label;
 
-  String subaccountId;
+  String? subaccountId;
 
-  String entityId;
+  String? entityId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount &&
-     other.accountId == accountId &&
-     other.kind == kind &&
-     other.label == label &&
-     other.subaccountId == subaccountId &&
-     other.entityId == entityId;
+    other.accountId == accountId &&
+    other.kind == kind &&
+    other.label == label &&
+    other.subaccountId == subaccountId &&
+    other.entityId == entityId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (accountId == null ? 0 : accountId.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (subaccountId == null ? 0 : subaccountId.hashCode) +
-    (entityId == null ? 0 : entityId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (accountId.hashCode) +
+    (kind.hashCode) +
+    (label.hashCode) +
+    (subaccountId == null ? 0 : subaccountId!.hashCode) +
+    (entityId == null ? 0 : entityId!.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount[accountId=$accountId, kind=$kind, label=$label, subaccountId=$subaccountId, entityId=$entityId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'accountId'] = accountId;
-      json[r'kind'] = kind;
-      json[r'label'] = label;
-    if (subaccountId != null) {
-      json[r'subaccountId'] = subaccountId;
+      json[r'accountId'] = this.accountId;
+      json[r'kind'] = this.kind;
+      json[r'label'] = this.label;
+    if (this.subaccountId != null) {
+      json[r'subaccountId'] = this.subaccountId;
+    } else {
+      json[r'subaccountId'] = null;
     }
-    if (entityId != null) {
-      json[r'entityId'] = entityId;
+    if (this.entityId != null) {
+      json[r'entityId'] = this.entityId;
+    } else {
+      json[r'entityId'] = null;
     }
     return json;
   }
@@ -67,13 +71,27 @@ class CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount {
   /// Returns a new [CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount fromJson(dynamic value) {
+  static CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'accountId'), 'Required key "CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount[accountId]" is missing from JSON.');
+        assert(json[r'accountId'] != null, 'Required key "CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount[accountId]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount[label]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount(
-        accountId: mapValueOfType<String>(json, r'accountId'),
-        kind: CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum.fromJson(json[r'kind']),
-        label: mapValueOfType<String>(json, r'label'),
+        accountId: mapValueOfType<String>(json, r'accountId')!,
+        kind: CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum.fromJson(json[r'kind'])!,
+        label: mapValueOfType<String>(json, r'label')!,
         subaccountId: mapValueOfType<String>(json, r'subaccountId'),
         entityId: mapValueOfType<String>(json, r'entityId'),
       );
@@ -81,68 +99,90 @@ class CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount {
     return null;
   }
 
-  static List<CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount>[];
+  static List<CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccount.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'accountId',
+    'kind',
+    'label',
+  };
 }
 
 
-class CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum._(this.value);
+enum CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum {
+  individual._(r'individual'),
+  subaccount._(r'subaccount'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const individual = CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum._(r'individual');
-  static const subaccount = CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum._(r'subaccount');
+  /// Returns the instance of [CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum? fromJson(dynamic value) => CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum].
-  static const values = <CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum>[
-    individual,
-    subaccount,
-  ];
-
-  static CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum fromJson(dynamic value) =>
-    CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum] to String,
@@ -152,9 +192,10 @@ class CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnumTypeTran
 
   const CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum data) => data.value;
+  String encode(CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum.
+  /// Returns the instance of [CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -162,13 +203,16 @@ class CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnumTypeTran
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'individual': return CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum.individual;
         case r'subaccount': return CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnum.subaccount;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -176,8 +220,8 @@ class CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnumTypeTran
     return null;
   }
 
-  /// Singleton [CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnumTypeTransformer] instance.
-  static CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketPortfolioMarginEnrollResponseOneOfAccountKindEnumTypeTransformer? _instance;
 }
 
 

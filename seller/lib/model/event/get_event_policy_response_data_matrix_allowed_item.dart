@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,52 +11,50 @@
 part of openapi.api;
 
 
-class GetEventPolicyResponseDataMatrixAllowedItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetEventPolicyResponseDataMatrixAllowedItem._(this.value);
+enum GetEventPolicyResponseDataMatrixAllowedItem {
+  ignore._(r'ignore'),
+  record._(r'record'),
+  notify._(r'notify'),
+  review._(r'review'),
+  markEnded._(r'mark_ended'),
+  import_._(r'import'),
+  recordAndDelist._(r'record_and_delist'),
+  importAndRecord._(r'import_and_record'),
+  markEndedAndDelist._(r'mark_ended_and_delist'),
+  apply._(r'apply'),
+  applyAndRestock._(r'apply_and_restock'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetEventPolicyResponseDataMatrixAllowedItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const record = GetEventPolicyResponseDataMatrixAllowedItem._(r'record');
-  static const ignore = GetEventPolicyResponseDataMatrixAllowedItem._(r'ignore');
-  static const notify = GetEventPolicyResponseDataMatrixAllowedItem._(r'notify');
-  static const review = GetEventPolicyResponseDataMatrixAllowedItem._(r'review');
-  static const markEnded = GetEventPolicyResponseDataMatrixAllowedItem._(r'mark_ended');
-  static const import_ = GetEventPolicyResponseDataMatrixAllowedItem._(r'import');
-  static const recordAndDelist = GetEventPolicyResponseDataMatrixAllowedItem._(r'record_and_delist');
-  static const importAndRecord = GetEventPolicyResponseDataMatrixAllowedItem._(r'import_and_record');
-  static const markEndedAndDelist = GetEventPolicyResponseDataMatrixAllowedItem._(r'mark_ended_and_delist');
-  static const apply = GetEventPolicyResponseDataMatrixAllowedItem._(r'apply');
-  static const applyAndRestock = GetEventPolicyResponseDataMatrixAllowedItem._(r'apply_and_restock');
+  /// Returns the instance of [GetEventPolicyResponseDataMatrixAllowedItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetEventPolicyResponseDataMatrixAllowedItem? fromJson(dynamic value) => GetEventPolicyResponseDataMatrixAllowedItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetEventPolicyResponseDataMatrixAllowedItem].
-  static const values = <GetEventPolicyResponseDataMatrixAllowedItem>[
-    record,
-    ignore,
-    notify,
-    review,
-    markEnded,
-    import_,
-    recordAndDelist,
-    importAndRecord,
-    markEndedAndDelist,
-    apply,
-    applyAndRestock,
-  ];
-
-  static GetEventPolicyResponseDataMatrixAllowedItem fromJson(dynamic value) =>
-    GetEventPolicyResponseDataMatrixAllowedItemTypeTransformer().decode(value);
-
-  static List<GetEventPolicyResponseDataMatrixAllowedItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetEventPolicyResponseDataMatrixAllowedItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetEventPolicyResponseDataMatrixAllowedItem>[];
+  /// Returns a [List] containing instances of [GetEventPolicyResponseDataMatrixAllowedItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetEventPolicyResponseDataMatrixAllowedItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetEventPolicyResponseDataMatrixAllowedItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetEventPolicyResponseDataMatrixAllowedItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetEventPolicyResponseDataMatrixAllowedItem] to String,
@@ -66,9 +64,11 @@ class GetEventPolicyResponseDataMatrixAllowedItemTypeTransformer {
 
   const GetEventPolicyResponseDataMatrixAllowedItemTypeTransformer._();
 
-  String encode(GetEventPolicyResponseDataMatrixAllowedItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetEventPolicyResponseDataMatrixAllowedItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetEventPolicyResponseDataMatrixAllowedItem.
+  /// Returns the instance of [GetEventPolicyResponseDataMatrixAllowedItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -76,11 +76,14 @@ class GetEventPolicyResponseDataMatrixAllowedItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetEventPolicyResponseDataMatrixAllowedItem decode(dynamic data, {bool allowNull}) {
+  GetEventPolicyResponseDataMatrixAllowedItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetEventPolicyResponseDataMatrixAllowedItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'record': return GetEventPolicyResponseDataMatrixAllowedItem.record;
+      switch (data) {
         case r'ignore': return GetEventPolicyResponseDataMatrixAllowedItem.ignore;
+        case r'record': return GetEventPolicyResponseDataMatrixAllowedItem.record;
         case r'notify': return GetEventPolicyResponseDataMatrixAllowedItem.notify;
         case r'review': return GetEventPolicyResponseDataMatrixAllowedItem.review;
         case r'mark_ended': return GetEventPolicyResponseDataMatrixAllowedItem.markEnded;
@@ -91,7 +94,7 @@ class GetEventPolicyResponseDataMatrixAllowedItemTypeTransformer {
         case r'apply': return GetEventPolicyResponseDataMatrixAllowedItem.apply;
         case r'apply_and_restock': return GetEventPolicyResponseDataMatrixAllowedItem.applyAndRestock;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -99,7 +102,7 @@ class GetEventPolicyResponseDataMatrixAllowedItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetEventPolicyResponseDataMatrixAllowedItemTypeTransformer] instance.
-  static GetEventPolicyResponseDataMatrixAllowedItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetEventPolicyResponseDataMatrixAllowedItemTypeTransformer? _instance;
 }
 

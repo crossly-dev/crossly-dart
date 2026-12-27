@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class ListFundingRepaymentsItem {
   /// Returns a new [ListFundingRepaymentsItem] instance.
   ListFundingRepaymentsItem({
-    @required this.id,
-    @required this.source_,
-    @required this.amountCents,
-    @required this.appliedCents,
-    @required this.refundedCents,
-    @required this.status,
+    required this.id,
+    required this.source_,
+    required this.amountCents,
+    required this.appliedCents,
+    required this.refundedCents,
+    required this.status,
     this.stripePaymentIntentId,
     this.failure,
-    @required this.createdAt,
+    required this.createdAt,
     this.settledAt,
   });
 
@@ -37,61 +37,67 @@ class ListFundingRepaymentsItem {
 
   String status;
 
-  String stripePaymentIntentId;
+  String? stripePaymentIntentId;
 
-  String failure;
+  String? failure;
 
   String createdAt;
 
-  String settledAt;
+  String? settledAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListFundingRepaymentsItem &&
-     other.id == id &&
-     other.source_ == source_ &&
-     other.amountCents == amountCents &&
-     other.appliedCents == appliedCents &&
-     other.refundedCents == refundedCents &&
-     other.status == status &&
-     other.stripePaymentIntentId == stripePaymentIntentId &&
-     other.failure == failure &&
-     other.createdAt == createdAt &&
-     other.settledAt == settledAt;
+    other.id == id &&
+    other.source_ == source_ &&
+    other.amountCents == amountCents &&
+    other.appliedCents == appliedCents &&
+    other.refundedCents == refundedCents &&
+    other.status == status &&
+    other.stripePaymentIntentId == stripePaymentIntentId &&
+    other.failure == failure &&
+    other.createdAt == createdAt &&
+    other.settledAt == settledAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (appliedCents == null ? 0 : appliedCents.hashCode) +
-    (refundedCents == null ? 0 : refundedCents.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (stripePaymentIntentId == null ? 0 : stripePaymentIntentId.hashCode) +
-    (failure == null ? 0 : failure.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (settledAt == null ? 0 : settledAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (source_.hashCode) +
+    (amountCents.hashCode) +
+    (appliedCents.hashCode) +
+    (refundedCents.hashCode) +
+    (status.hashCode) +
+    (stripePaymentIntentId == null ? 0 : stripePaymentIntentId!.hashCode) +
+    (failure == null ? 0 : failure!.hashCode) +
+    (createdAt.hashCode) +
+    (settledAt == null ? 0 : settledAt!.hashCode);
 
   @override
   String toString() => 'ListFundingRepaymentsItem[id=$id, source_=$source_, amountCents=$amountCents, appliedCents=$appliedCents, refundedCents=$refundedCents, status=$status, stripePaymentIntentId=$stripePaymentIntentId, failure=$failure, createdAt=$createdAt, settledAt=$settledAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'source'] = source_;
-      json[r'amountCents'] = amountCents;
-      json[r'appliedCents'] = appliedCents;
-      json[r'refundedCents'] = refundedCents;
-      json[r'status'] = status;
-    if (stripePaymentIntentId != null) {
-      json[r'stripePaymentIntentId'] = stripePaymentIntentId;
+      json[r'id'] = this.id;
+      json[r'source'] = this.source_;
+      json[r'amountCents'] = this.amountCents;
+      json[r'appliedCents'] = this.appliedCents;
+      json[r'refundedCents'] = this.refundedCents;
+      json[r'status'] = this.status;
+    if (this.stripePaymentIntentId != null) {
+      json[r'stripePaymentIntentId'] = this.stripePaymentIntentId;
+    } else {
+      json[r'stripePaymentIntentId'] = null;
     }
-    if (failure != null) {
-      json[r'failure'] = failure;
+    if (this.failure != null) {
+      json[r'failure'] = this.failure;
+    } else {
+      json[r'failure'] = null;
     }
-      json[r'createdAt'] = createdAt;
-    if (settledAt != null) {
-      json[r'settledAt'] = settledAt;
+      json[r'createdAt'] = this.createdAt;
+    if (this.settledAt != null) {
+      json[r'settledAt'] = this.settledAt;
+    } else {
+      json[r'settledAt'] = null;
     }
     return json;
   }
@@ -99,61 +105,96 @@ class ListFundingRepaymentsItem {
   /// Returns a new [ListFundingRepaymentsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListFundingRepaymentsItem fromJson(dynamic value) {
+  static ListFundingRepaymentsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListFundingRepaymentsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListFundingRepaymentsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "ListFundingRepaymentsItem[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "ListFundingRepaymentsItem[source]" has a null value in JSON.');
+        assert(json.containsKey(r'amountCents'), 'Required key "ListFundingRepaymentsItem[amountCents]" is missing from JSON.');
+        assert(json[r'amountCents'] != null, 'Required key "ListFundingRepaymentsItem[amountCents]" has a null value in JSON.');
+        assert(json.containsKey(r'appliedCents'), 'Required key "ListFundingRepaymentsItem[appliedCents]" is missing from JSON.');
+        assert(json[r'appliedCents'] != null, 'Required key "ListFundingRepaymentsItem[appliedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'refundedCents'), 'Required key "ListFundingRepaymentsItem[refundedCents]" is missing from JSON.');
+        assert(json[r'refundedCents'] != null, 'Required key "ListFundingRepaymentsItem[refundedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListFundingRepaymentsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListFundingRepaymentsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListFundingRepaymentsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListFundingRepaymentsItem[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListFundingRepaymentsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        source_: mapValueOfType<String>(json, r'source'),
-        amountCents: json[r'amountCents'] == null
-          ? null
-          : num.parse(json[r'amountCents'].toString()),
-        appliedCents: json[r'appliedCents'] == null
-          ? null
-          : num.parse(json[r'appliedCents'].toString()),
-        refundedCents: json[r'refundedCents'] == null
-          ? null
-          : num.parse(json[r'refundedCents'].toString()),
-        status: mapValueOfType<String>(json, r'status'),
+        id: mapValueOfType<String>(json, r'id')!,
+        source_: mapValueOfType<String>(json, r'source')!,
+        amountCents: num.parse('${json[r'amountCents']}'),
+        appliedCents: num.parse('${json[r'appliedCents']}'),
+        refundedCents: num.parse('${json[r'refundedCents']}'),
+        status: mapValueOfType<String>(json, r'status')!,
         stripePaymentIntentId: mapValueOfType<String>(json, r'stripePaymentIntentId'),
         failure: mapValueOfType<String>(json, r'failure'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
         settledAt: mapValueOfType<String>(json, r'settledAt'),
       );
     }
     return null;
   }
 
-  static List<ListFundingRepaymentsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListFundingRepaymentsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListFundingRepaymentsItem>[];
+  static List<ListFundingRepaymentsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListFundingRepaymentsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListFundingRepaymentsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListFundingRepaymentsItem> mapFromJson(dynamic json) {
     final map = <String, ListFundingRepaymentsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListFundingRepaymentsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListFundingRepaymentsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListFundingRepaymentsItem-objects as value to a dart map
-  static Map<String, List<ListFundingRepaymentsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListFundingRepaymentsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListFundingRepaymentsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListFundingRepaymentsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListFundingRepaymentsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'source',
+    'amountCents',
+    'appliedCents',
+    'refundedCents',
+    'status',
+    'createdAt',
+  };
 }
 

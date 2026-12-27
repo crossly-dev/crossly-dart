@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class NFTMarketApi {
-  NFTMarketApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  NFTMarketApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class NFTMarketApi {
   /// Parameters:
   ///
   /// * [CreateNftMarketExternalResaleRequest] createNftMarketExternalResaleRequest (required):
-  Future<Response> createNftMarketExternalResaleWithHttpInfo(CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest,) async {
-    // Verify required params are set.
-    if (createNftMarketExternalResaleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createNftMarketExternalResaleRequest');
-    }
-
+  Future<Response> createNftMarketExternalResaleWithHttpInfo(CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/nft-market/external-resale';
 
     // ignore: prefer_final_locals
-    Object postBody = createNftMarketExternalResaleRequest;
+    Object? postBody = createNftMarketExternalResaleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class NFTMarketApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class NFTMarketApi {
   /// Parameters:
   ///
   /// * [CreateNftMarketExternalResaleRequest] createNftMarketExternalResaleRequest (required):
-  Future<CreateNftMarketExternalResaleResponse> createNftMarketExternalResale(CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest,) async {
-    final response = await createNftMarketExternalResaleWithHttpInfo(createNftMarketExternalResaleRequest,);
+  Future<CreateNftMarketExternalResaleResponse?> createNftMarketExternalResale(CreateNftMarketExternalResaleRequest createNftMarketExternalResaleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createNftMarketExternalResaleWithHttpInfo(createNftMarketExternalResaleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateNftMarketExternalResaleResponse',) as CreateNftMarketExternalResaleResponse;
     
     }
-    return Future<CreateNftMarketExternalResaleResponse>.value();
+    return null;
   }
 
   /// List an NFT you own for resale on the Crossly marketplace.
@@ -82,23 +76,17 @@ class NFTMarketApi {
   /// Parameters:
   ///
   /// * [CreateNftMarketListingRequest] createNftMarketListingRequest (required):
-  Future<Response> createNftMarketListingWithHttpInfo(CreateNftMarketListingRequest createNftMarketListingRequest,) async {
-    // Verify required params are set.
-    if (createNftMarketListingRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createNftMarketListingRequest');
-    }
-
+  Future<Response> createNftMarketListingWithHttpInfo(CreateNftMarketListingRequest createNftMarketListingRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/nft-market/listings';
 
     // ignore: prefer_final_locals
-    Object postBody = createNftMarketListingRequest;
+    Object? postBody = createNftMarketListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -109,8 +97,8 @@ class NFTMarketApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -119,19 +107,19 @@ class NFTMarketApi {
   /// Parameters:
   ///
   /// * [CreateNftMarketListingRequest] createNftMarketListingRequest (required):
-  Future<CreateNftMarketListingResponse> createNftMarketListing(CreateNftMarketListingRequest createNftMarketListingRequest,) async {
-    final response = await createNftMarketListingWithHttpInfo(createNftMarketListingRequest,);
+  Future<CreateNftMarketListingResponse?> createNftMarketListing(CreateNftMarketListingRequest createNftMarketListingRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createNftMarketListingWithHttpInfo(createNftMarketListingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateNftMarketListingResponse',) as CreateNftMarketListingResponse;
     
     }
-    return Future<CreateNftMarketListingResponse>.value();
+    return null;
   }
 
   /// Cancel one of your open NFT listings.
@@ -141,24 +129,18 @@ class NFTMarketApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createNftMarketListingCancelWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createNftMarketListingCancelWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/nft-market/listings/{id}/cancel'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -169,8 +151,8 @@ class NFTMarketApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -179,19 +161,19 @@ class NFTMarketApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> createNftMarketListingCancel(String id,) async {
-    final response = await createNftMarketListingCancelWithHttpInfo(id,);
+  Future<OkResponse?> createNftMarketListingCancel(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createNftMarketListingCancelWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Ops: record a finalized on-Crossly NFT sale (verifies the royalty landed, funds the pot). Admin PAT only.
@@ -203,27 +185,18 @@ class NFTMarketApi {
   /// * [String] id (required):
   ///
   /// * [CreateNftMarketListingConfirmSaleRequest] createNftMarketListingConfirmSaleRequest (required):
-  Future<Response> createNftMarketListingConfirmSaleWithHttpInfo(String id, CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createNftMarketListingConfirmSaleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createNftMarketListingConfirmSaleRequest');
-    }
-
+  Future<Response> createNftMarketListingConfirmSaleWithHttpInfo(String id, CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/nft-market/listings/{id}/confirm-sale'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createNftMarketListingConfirmSaleRequest;
+    Object? postBody = createNftMarketListingConfirmSaleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -234,8 +207,8 @@ class NFTMarketApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -246,36 +219,35 @@ class NFTMarketApi {
   /// * [String] id (required):
   ///
   /// * [CreateNftMarketListingConfirmSaleRequest] createNftMarketListingConfirmSaleRequest (required):
-  Future<OkResponse> createNftMarketListingConfirmSale(String id, CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest,) async {
-    final response = await createNftMarketListingConfirmSaleWithHttpInfo(id, createNftMarketListingConfirmSaleRequest,);
+  Future<OkResponse?> createNftMarketListingConfirmSale(String id, CreateNftMarketListingConfirmSaleRequest createNftMarketListingConfirmSaleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createNftMarketListingConfirmSaleWithHttpInfo(id, createNftMarketListingConfirmSaleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Browse open on-platform NFT listings (Crossly cosmetics for resale in CBX/SOL).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getNftMarketListingWithHttpInfo() async {
+  Future<Response> getNftMarketListingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/nft-market/listings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -286,24 +258,24 @@ class NFTMarketApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Browse open on-platform NFT listings (Crossly cosmetics for resale in CBX/SOL).
-  Future<GetNftMarketListingResponse> getNftMarketListing() async {
-    final response = await getNftMarketListingWithHttpInfo();
+  Future<GetNftMarketListingResponse?> getNftMarketListing({ Future<void>? abortTrigger, }) async {
+    final response = await getNftMarketListingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetNftMarketListingResponse',) as GetNftMarketListingResponse;
     
     }
-    return Future<GetNftMarketListingResponse>.value();
+    return null;
   }
 }

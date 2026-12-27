@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,34 +13,34 @@ part of openapi.api;
 class CreateVaultMarketProOrderResponse {
   /// Returns a new [CreateVaultMarketProOrderResponse] instance.
   CreateVaultMarketProOrderResponse({
-    @required this.id,
+    required this.id,
     this.clientOrderId,
-    @required this.source_,
-    @required this.bookKey,
-    @required this.side,
-    @required this.type,
-    @required this.tif,
-    @required this.postOnly,
-    @required this.quantity,
-    @required this.filledQuantity,
+    required this.source_,
+    required this.bookKey,
+    required this.side,
+    required this.type,
+    required this.tif,
+    required this.postOnly,
+    required this.quantity,
+    required this.filledQuantity,
     this.avgFillCents,
     this.limitCents,
     this.stopCents,
     this.displayQuantity,
     this.algo,
     this.algoEndsAt,
-    @required this.funding,
-    @required this.status,
+    required this.funding,
+    required this.status,
     this.rejectReason,
     this.expiresAt,
-    @required this.createdAt,
-    @required this.updatedAt,
+    required this.createdAt,
+    required this.updatedAt,
     this.holderAccountId,
   });
 
   String id;
 
-  String clientOrderId;
+  String? clientOrderId;
 
   String source_;
 
@@ -58,133 +58,153 @@ class CreateVaultMarketProOrderResponse {
 
   num filledQuantity;
 
-  num avgFillCents;
+  num? avgFillCents;
 
-  num limitCents;
+  num? limitCents;
 
-  num stopCents;
+  num? stopCents;
 
-  num displayQuantity;
+  num? displayQuantity;
 
-  CreateVaultMarketProOrderResponseAlgoEnum algo;
+  CreateVaultMarketProOrderResponseAlgoEnum? algo;
 
-  String algoEndsAt;
+  String? algoEndsAt;
 
   String funding;
 
   String status;
 
-  String rejectReason;
+  String? rejectReason;
 
-  String expiresAt;
+  String? expiresAt;
 
   String createdAt;
 
   String updatedAt;
 
   /// The firm sub-account's holder account it is booked to (null = your own account).
-  String holderAccountId;
+  String? holderAccountId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketProOrderResponse &&
-     other.id == id &&
-     other.clientOrderId == clientOrderId &&
-     other.source_ == source_ &&
-     other.bookKey == bookKey &&
-     other.side == side &&
-     other.type == type &&
-     other.tif == tif &&
-     other.postOnly == postOnly &&
-     other.quantity == quantity &&
-     other.filledQuantity == filledQuantity &&
-     other.avgFillCents == avgFillCents &&
-     other.limitCents == limitCents &&
-     other.stopCents == stopCents &&
-     other.displayQuantity == displayQuantity &&
-     other.algo == algo &&
-     other.algoEndsAt == algoEndsAt &&
-     other.funding == funding &&
-     other.status == status &&
-     other.rejectReason == rejectReason &&
-     other.expiresAt == expiresAt &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt &&
-     other.holderAccountId == holderAccountId;
+    other.id == id &&
+    other.clientOrderId == clientOrderId &&
+    other.source_ == source_ &&
+    other.bookKey == bookKey &&
+    other.side == side &&
+    other.type == type &&
+    other.tif == tif &&
+    other.postOnly == postOnly &&
+    other.quantity == quantity &&
+    other.filledQuantity == filledQuantity &&
+    other.avgFillCents == avgFillCents &&
+    other.limitCents == limitCents &&
+    other.stopCents == stopCents &&
+    other.displayQuantity == displayQuantity &&
+    other.algo == algo &&
+    other.algoEndsAt == algoEndsAt &&
+    other.funding == funding &&
+    other.status == status &&
+    other.rejectReason == rejectReason &&
+    other.expiresAt == expiresAt &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt &&
+    other.holderAccountId == holderAccountId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (clientOrderId == null ? 0 : clientOrderId.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (side == null ? 0 : side.hashCode) +
-    (type == null ? 0 : type.hashCode) +
-    (tif == null ? 0 : tif.hashCode) +
-    (postOnly == null ? 0 : postOnly.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (filledQuantity == null ? 0 : filledQuantity.hashCode) +
-    (avgFillCents == null ? 0 : avgFillCents.hashCode) +
-    (limitCents == null ? 0 : limitCents.hashCode) +
-    (stopCents == null ? 0 : stopCents.hashCode) +
-    (displayQuantity == null ? 0 : displayQuantity.hashCode) +
-    (algo == null ? 0 : algo.hashCode) +
-    (algoEndsAt == null ? 0 : algoEndsAt.hashCode) +
-    (funding == null ? 0 : funding.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (rejectReason == null ? 0 : rejectReason.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (holderAccountId == null ? 0 : holderAccountId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (clientOrderId == null ? 0 : clientOrderId!.hashCode) +
+    (source_.hashCode) +
+    (bookKey.hashCode) +
+    (side.hashCode) +
+    (type.hashCode) +
+    (tif.hashCode) +
+    (postOnly.hashCode) +
+    (quantity.hashCode) +
+    (filledQuantity.hashCode) +
+    (avgFillCents == null ? 0 : avgFillCents!.hashCode) +
+    (limitCents == null ? 0 : limitCents!.hashCode) +
+    (stopCents == null ? 0 : stopCents!.hashCode) +
+    (displayQuantity == null ? 0 : displayQuantity!.hashCode) +
+    (algo == null ? 0 : algo!.hashCode) +
+    (algoEndsAt == null ? 0 : algoEndsAt!.hashCode) +
+    (funding.hashCode) +
+    (status.hashCode) +
+    (rejectReason == null ? 0 : rejectReason!.hashCode) +
+    (expiresAt == null ? 0 : expiresAt!.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode) +
+    (holderAccountId == null ? 0 : holderAccountId!.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketProOrderResponse[id=$id, clientOrderId=$clientOrderId, source_=$source_, bookKey=$bookKey, side=$side, type=$type, tif=$tif, postOnly=$postOnly, quantity=$quantity, filledQuantity=$filledQuantity, avgFillCents=$avgFillCents, limitCents=$limitCents, stopCents=$stopCents, displayQuantity=$displayQuantity, algo=$algo, algoEndsAt=$algoEndsAt, funding=$funding, status=$status, rejectReason=$rejectReason, expiresAt=$expiresAt, createdAt=$createdAt, updatedAt=$updatedAt, holderAccountId=$holderAccountId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-    if (clientOrderId != null) {
-      json[r'clientOrderId'] = clientOrderId;
+      json[r'id'] = this.id;
+    if (this.clientOrderId != null) {
+      json[r'clientOrderId'] = this.clientOrderId;
+    } else {
+      json[r'clientOrderId'] = null;
     }
-      json[r'source'] = source_;
-      json[r'bookKey'] = bookKey;
-      json[r'side'] = side;
-      json[r'type'] = type;
-      json[r'tif'] = tif;
-      json[r'postOnly'] = postOnly;
-      json[r'quantity'] = quantity;
-      json[r'filledQuantity'] = filledQuantity;
-    if (avgFillCents != null) {
-      json[r'avgFillCents'] = avgFillCents;
+      json[r'source'] = this.source_;
+      json[r'bookKey'] = this.bookKey;
+      json[r'side'] = this.side;
+      json[r'type'] = this.type;
+      json[r'tif'] = this.tif;
+      json[r'postOnly'] = this.postOnly;
+      json[r'quantity'] = this.quantity;
+      json[r'filledQuantity'] = this.filledQuantity;
+    if (this.avgFillCents != null) {
+      json[r'avgFillCents'] = this.avgFillCents;
+    } else {
+      json[r'avgFillCents'] = null;
     }
-    if (limitCents != null) {
-      json[r'limitCents'] = limitCents;
+    if (this.limitCents != null) {
+      json[r'limitCents'] = this.limitCents;
+    } else {
+      json[r'limitCents'] = null;
     }
-    if (stopCents != null) {
-      json[r'stopCents'] = stopCents;
+    if (this.stopCents != null) {
+      json[r'stopCents'] = this.stopCents;
+    } else {
+      json[r'stopCents'] = null;
     }
-    if (displayQuantity != null) {
-      json[r'displayQuantity'] = displayQuantity;
+    if (this.displayQuantity != null) {
+      json[r'displayQuantity'] = this.displayQuantity;
+    } else {
+      json[r'displayQuantity'] = null;
     }
-    if (algo != null) {
-      json[r'algo'] = algo;
+    if (this.algo != null) {
+      json[r'algo'] = this.algo;
+    } else {
+      json[r'algo'] = null;
     }
-    if (algoEndsAt != null) {
-      json[r'algoEndsAt'] = algoEndsAt;
+    if (this.algoEndsAt != null) {
+      json[r'algoEndsAt'] = this.algoEndsAt;
+    } else {
+      json[r'algoEndsAt'] = null;
     }
-      json[r'funding'] = funding;
-      json[r'status'] = status;
-    if (rejectReason != null) {
-      json[r'rejectReason'] = rejectReason;
+      json[r'funding'] = this.funding;
+      json[r'status'] = this.status;
+    if (this.rejectReason != null) {
+      json[r'rejectReason'] = this.rejectReason;
+    } else {
+      json[r'rejectReason'] = null;
     }
-    if (expiresAt != null) {
-      json[r'expiresAt'] = expiresAt;
+    if (this.expiresAt != null) {
+      json[r'expiresAt'] = this.expiresAt;
+    } else {
+      json[r'expiresAt'] = null;
     }
-      json[r'createdAt'] = createdAt;
-      json[r'updatedAt'] = updatedAt;
-    if (holderAccountId != null) {
-      json[r'holderAccountId'] = holderAccountId;
+      json[r'createdAt'] = this.createdAt;
+      json[r'updatedAt'] = this.updatedAt;
+    if (this.holderAccountId != null) {
+      json[r'holderAccountId'] = this.holderAccountId;
+    } else {
+      json[r'holderAccountId'] = null;
     }
     return json;
   }
@@ -192,112 +212,174 @@ class CreateVaultMarketProOrderResponse {
   /// Returns a new [CreateVaultMarketProOrderResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketProOrderResponse fromJson(dynamic value) {
+  static CreateVaultMarketProOrderResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "CreateVaultMarketProOrderResponse[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateVaultMarketProOrderResponse[id]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "CreateVaultMarketProOrderResponse[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "CreateVaultMarketProOrderResponse[source]" has a null value in JSON.');
+        assert(json.containsKey(r'bookKey'), 'Required key "CreateVaultMarketProOrderResponse[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "CreateVaultMarketProOrderResponse[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'side'), 'Required key "CreateVaultMarketProOrderResponse[side]" is missing from JSON.');
+        assert(json[r'side'] != null, 'Required key "CreateVaultMarketProOrderResponse[side]" has a null value in JSON.');
+        assert(json.containsKey(r'type'), 'Required key "CreateVaultMarketProOrderResponse[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "CreateVaultMarketProOrderResponse[type]" has a null value in JSON.');
+        assert(json.containsKey(r'tif'), 'Required key "CreateVaultMarketProOrderResponse[tif]" is missing from JSON.');
+        assert(json[r'tif'] != null, 'Required key "CreateVaultMarketProOrderResponse[tif]" has a null value in JSON.');
+        assert(json.containsKey(r'postOnly'), 'Required key "CreateVaultMarketProOrderResponse[postOnly]" is missing from JSON.');
+        assert(json[r'postOnly'] != null, 'Required key "CreateVaultMarketProOrderResponse[postOnly]" has a null value in JSON.');
+        assert(json.containsKey(r'quantity'), 'Required key "CreateVaultMarketProOrderResponse[quantity]" is missing from JSON.');
+        assert(json[r'quantity'] != null, 'Required key "CreateVaultMarketProOrderResponse[quantity]" has a null value in JSON.');
+        assert(json.containsKey(r'filledQuantity'), 'Required key "CreateVaultMarketProOrderResponse[filledQuantity]" is missing from JSON.');
+        assert(json[r'filledQuantity'] != null, 'Required key "CreateVaultMarketProOrderResponse[filledQuantity]" has a null value in JSON.');
+        assert(json.containsKey(r'funding'), 'Required key "CreateVaultMarketProOrderResponse[funding]" is missing from JSON.');
+        assert(json[r'funding'] != null, 'Required key "CreateVaultMarketProOrderResponse[funding]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "CreateVaultMarketProOrderResponse[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "CreateVaultMarketProOrderResponse[status]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "CreateVaultMarketProOrderResponse[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "CreateVaultMarketProOrderResponse[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "CreateVaultMarketProOrderResponse[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "CreateVaultMarketProOrderResponse[updatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketProOrderResponse(
-        id: mapValueOfType<String>(json, r'id'),
+        id: mapValueOfType<String>(json, r'id')!,
         clientOrderId: mapValueOfType<String>(json, r'clientOrderId'),
-        source_: mapValueOfType<String>(json, r'source'),
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
-        side: CreateVaultMarketProOrderResponseSideEnum.fromJson(json[r'side']),
-        type: CreateVaultMarketProOrderResponseTypeEnum.fromJson(json[r'type']),
-        tif: CreateVaultMarketProOrderResponseTifEnum.fromJson(json[r'tif']),
-        postOnly: mapValueOfType<bool>(json, r'postOnly'),
-        quantity: json[r'quantity'] == null
-          ? null
-          : num.parse(json[r'quantity'].toString()),
-        filledQuantity: json[r'filledQuantity'] == null
-          ? null
-          : num.parse(json[r'filledQuantity'].toString()),
+        source_: mapValueOfType<String>(json, r'source')!,
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
+        side: CreateVaultMarketProOrderResponseSideEnum.fromJson(json[r'side'])!,
+        type: CreateVaultMarketProOrderResponseTypeEnum.fromJson(json[r'type'])!,
+        tif: CreateVaultMarketProOrderResponseTifEnum.fromJson(json[r'tif'])!,
+        postOnly: mapValueOfType<bool>(json, r'postOnly')!,
+        quantity: num.parse('${json[r'quantity']}'),
+        filledQuantity: num.parse('${json[r'filledQuantity']}'),
         avgFillCents: json[r'avgFillCents'] == null
-          ? null
-          : num.parse(json[r'avgFillCents'].toString()),
+            ? null
+            : num.parse('${json[r'avgFillCents']}'),
         limitCents: json[r'limitCents'] == null
-          ? null
-          : num.parse(json[r'limitCents'].toString()),
+            ? null
+            : num.parse('${json[r'limitCents']}'),
         stopCents: json[r'stopCents'] == null
-          ? null
-          : num.parse(json[r'stopCents'].toString()),
+            ? null
+            : num.parse('${json[r'stopCents']}'),
         displayQuantity: json[r'displayQuantity'] == null
-          ? null
-          : num.parse(json[r'displayQuantity'].toString()),
+            ? null
+            : num.parse('${json[r'displayQuantity']}'),
         algo: CreateVaultMarketProOrderResponseAlgoEnum.fromJson(json[r'algo']),
         algoEndsAt: mapValueOfType<String>(json, r'algoEndsAt'),
-        funding: mapValueOfType<String>(json, r'funding'),
-        status: mapValueOfType<String>(json, r'status'),
+        funding: mapValueOfType<String>(json, r'funding')!,
+        status: mapValueOfType<String>(json, r'status')!,
         rejectReason: mapValueOfType<String>(json, r'rejectReason'),
         expiresAt: mapValueOfType<String>(json, r'expiresAt'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
         holderAccountId: mapValueOfType<String>(json, r'holderAccountId'),
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketProOrderResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketProOrderResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketProOrderResponse>[];
+  static List<CreateVaultMarketProOrderResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketProOrderResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketProOrderResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketProOrderResponse> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketProOrderResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketProOrderResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketProOrderResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketProOrderResponse-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketProOrderResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketProOrderResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketProOrderResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketProOrderResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketProOrderResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'source',
+    'bookKey',
+    'side',
+    'type',
+    'tif',
+    'postOnly',
+    'quantity',
+    'filledQuantity',
+    'funding',
+    'status',
+    'createdAt',
+    'updatedAt',
+  };
 }
 
 
-class CreateVaultMarketProOrderResponseSideEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketProOrderResponseSideEnum._(this.value);
+enum CreateVaultMarketProOrderResponseSideEnum {
+  buy._(r'buy'),
+  sell._(r'sell'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketProOrderResponseSideEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const buy = CreateVaultMarketProOrderResponseSideEnum._(r'buy');
-  static const sell = CreateVaultMarketProOrderResponseSideEnum._(r'sell');
+  /// Returns the instance of [CreateVaultMarketProOrderResponseSideEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketProOrderResponseSideEnum? fromJson(dynamic value) => CreateVaultMarketProOrderResponseSideEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketProOrderResponseSideEnum].
-  static const values = <CreateVaultMarketProOrderResponseSideEnum>[
-    buy,
-    sell,
-  ];
-
-  static CreateVaultMarketProOrderResponseSideEnum fromJson(dynamic value) =>
-    CreateVaultMarketProOrderResponseSideEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketProOrderResponseSideEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketProOrderResponseSideEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketProOrderResponseSideEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketProOrderResponseSideEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketProOrderResponseSideEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketProOrderResponseSideEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketProOrderResponseSideEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketProOrderResponseSideEnum] to String,
@@ -307,9 +389,10 @@ class CreateVaultMarketProOrderResponseSideEnumTypeTransformer {
 
   const CreateVaultMarketProOrderResponseSideEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketProOrderResponseSideEnum data) => data.value;
+  String encode(CreateVaultMarketProOrderResponseSideEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketProOrderResponseSideEnum.
+  /// Returns the instance of [CreateVaultMarketProOrderResponseSideEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -317,13 +400,16 @@ class CreateVaultMarketProOrderResponseSideEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketProOrderResponseSideEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketProOrderResponseSideEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketProOrderResponseSideEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'buy': return CreateVaultMarketProOrderResponseSideEnum.buy;
         case r'sell': return CreateVaultMarketProOrderResponseSideEnum.sell;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -331,44 +417,49 @@ class CreateVaultMarketProOrderResponseSideEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketProOrderResponseSideEnumTypeTransformer] instance.
-  static CreateVaultMarketProOrderResponseSideEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketProOrderResponseSideEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketProOrderResponseTypeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketProOrderResponseTypeEnum._(this.value);
+enum CreateVaultMarketProOrderResponseTypeEnum {
+  limit._(r'limit'),
+  market._(r'market'),
+  stop._(r'stop'),
+  stopLimit._(r'stop_limit'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketProOrderResponseTypeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const limit = CreateVaultMarketProOrderResponseTypeEnum._(r'limit');
-  static const market = CreateVaultMarketProOrderResponseTypeEnum._(r'market');
-  static const stop = CreateVaultMarketProOrderResponseTypeEnum._(r'stop');
-  static const stopLimit = CreateVaultMarketProOrderResponseTypeEnum._(r'stop_limit');
+  /// Returns the instance of [CreateVaultMarketProOrderResponseTypeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketProOrderResponseTypeEnum? fromJson(dynamic value) => CreateVaultMarketProOrderResponseTypeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketProOrderResponseTypeEnum].
-  static const values = <CreateVaultMarketProOrderResponseTypeEnum>[
-    limit,
-    market,
-    stop,
-    stopLimit,
-  ];
-
-  static CreateVaultMarketProOrderResponseTypeEnum fromJson(dynamic value) =>
-    CreateVaultMarketProOrderResponseTypeEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketProOrderResponseTypeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketProOrderResponseTypeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketProOrderResponseTypeEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketProOrderResponseTypeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketProOrderResponseTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketProOrderResponseTypeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketProOrderResponseTypeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketProOrderResponseTypeEnum] to String,
@@ -378,9 +469,10 @@ class CreateVaultMarketProOrderResponseTypeEnumTypeTransformer {
 
   const CreateVaultMarketProOrderResponseTypeEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketProOrderResponseTypeEnum data) => data.value;
+  String encode(CreateVaultMarketProOrderResponseTypeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketProOrderResponseTypeEnum.
+  /// Returns the instance of [CreateVaultMarketProOrderResponseTypeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -388,15 +480,18 @@ class CreateVaultMarketProOrderResponseTypeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketProOrderResponseTypeEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketProOrderResponseTypeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketProOrderResponseTypeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'limit': return CreateVaultMarketProOrderResponseTypeEnum.limit;
         case r'market': return CreateVaultMarketProOrderResponseTypeEnum.market;
         case r'stop': return CreateVaultMarketProOrderResponseTypeEnum.stop;
         case r'stop_limit': return CreateVaultMarketProOrderResponseTypeEnum.stopLimit;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -404,44 +499,49 @@ class CreateVaultMarketProOrderResponseTypeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketProOrderResponseTypeEnumTypeTransformer] instance.
-  static CreateVaultMarketProOrderResponseTypeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketProOrderResponseTypeEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketProOrderResponseTifEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketProOrderResponseTifEnum._(this.value);
+enum CreateVaultMarketProOrderResponseTifEnum {
+  gtc._(r'gtc'),
+  gtd._(r'gtd'),
+  ioc._(r'ioc'),
+  fok._(r'fok'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketProOrderResponseTifEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const gtc = CreateVaultMarketProOrderResponseTifEnum._(r'gtc');
-  static const gtd = CreateVaultMarketProOrderResponseTifEnum._(r'gtd');
-  static const ioc = CreateVaultMarketProOrderResponseTifEnum._(r'ioc');
-  static const fok = CreateVaultMarketProOrderResponseTifEnum._(r'fok');
+  /// Returns the instance of [CreateVaultMarketProOrderResponseTifEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketProOrderResponseTifEnum? fromJson(dynamic value) => CreateVaultMarketProOrderResponseTifEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketProOrderResponseTifEnum].
-  static const values = <CreateVaultMarketProOrderResponseTifEnum>[
-    gtc,
-    gtd,
-    ioc,
-    fok,
-  ];
-
-  static CreateVaultMarketProOrderResponseTifEnum fromJson(dynamic value) =>
-    CreateVaultMarketProOrderResponseTifEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketProOrderResponseTifEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketProOrderResponseTifEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketProOrderResponseTifEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketProOrderResponseTifEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketProOrderResponseTifEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketProOrderResponseTifEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketProOrderResponseTifEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketProOrderResponseTifEnum] to String,
@@ -451,9 +551,10 @@ class CreateVaultMarketProOrderResponseTifEnumTypeTransformer {
 
   const CreateVaultMarketProOrderResponseTifEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketProOrderResponseTifEnum data) => data.value;
+  String encode(CreateVaultMarketProOrderResponseTifEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketProOrderResponseTifEnum.
+  /// Returns the instance of [CreateVaultMarketProOrderResponseTifEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -461,15 +562,18 @@ class CreateVaultMarketProOrderResponseTifEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketProOrderResponseTifEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketProOrderResponseTifEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketProOrderResponseTifEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'gtc': return CreateVaultMarketProOrderResponseTifEnum.gtc;
         case r'gtd': return CreateVaultMarketProOrderResponseTifEnum.gtd;
         case r'ioc': return CreateVaultMarketProOrderResponseTifEnum.ioc;
         case r'fok': return CreateVaultMarketProOrderResponseTifEnum.fok;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -477,40 +581,47 @@ class CreateVaultMarketProOrderResponseTifEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketProOrderResponseTifEnumTypeTransformer] instance.
-  static CreateVaultMarketProOrderResponseTifEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketProOrderResponseTifEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketProOrderResponseAlgoEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketProOrderResponseAlgoEnum._(this.value);
+enum CreateVaultMarketProOrderResponseAlgoEnum {
+  twap._(r'twap'),
+  vwap._(r'vwap'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketProOrderResponseAlgoEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const twap = CreateVaultMarketProOrderResponseAlgoEnum._(r'twap');
-  static const vwap = CreateVaultMarketProOrderResponseAlgoEnum._(r'vwap');
+  /// Returns the instance of [CreateVaultMarketProOrderResponseAlgoEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketProOrderResponseAlgoEnum? fromJson(dynamic value) => CreateVaultMarketProOrderResponseAlgoEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketProOrderResponseAlgoEnum].
-  static const values = <CreateVaultMarketProOrderResponseAlgoEnum>[
-    twap,
-    vwap,
-  ];
-
-  static CreateVaultMarketProOrderResponseAlgoEnum fromJson(dynamic value) =>
-    CreateVaultMarketProOrderResponseAlgoEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketProOrderResponseAlgoEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketProOrderResponseAlgoEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketProOrderResponseAlgoEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketProOrderResponseAlgoEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketProOrderResponseAlgoEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketProOrderResponseAlgoEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketProOrderResponseAlgoEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketProOrderResponseAlgoEnum] to String,
@@ -520,9 +631,10 @@ class CreateVaultMarketProOrderResponseAlgoEnumTypeTransformer {
 
   const CreateVaultMarketProOrderResponseAlgoEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketProOrderResponseAlgoEnum data) => data.value;
+  String encode(CreateVaultMarketProOrderResponseAlgoEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketProOrderResponseAlgoEnum.
+  /// Returns the instance of [CreateVaultMarketProOrderResponseAlgoEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -530,13 +642,16 @@ class CreateVaultMarketProOrderResponseAlgoEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketProOrderResponseAlgoEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketProOrderResponseAlgoEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketProOrderResponseAlgoEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'twap': return CreateVaultMarketProOrderResponseAlgoEnum.twap;
         case r'vwap': return CreateVaultMarketProOrderResponseAlgoEnum.vwap;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -544,8 +659,8 @@ class CreateVaultMarketProOrderResponseAlgoEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketProOrderResponseAlgoEnumTypeTransformer] instance.
-  static CreateVaultMarketProOrderResponseAlgoEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketProOrderResponseAlgoEnumTypeTransformer? _instance;
 }
 
 

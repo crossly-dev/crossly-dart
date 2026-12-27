@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetHomeResponsePinCase {
   /// Returns a new [GetHomeResponsePinCase] instance.
   GetHomeResponsePinCase({
-    @required this.pin,
-    @required this.colour,
-    @required this.rarityPct,
+    required this.pin,
+    required this.colour,
+    required this.rarityPct,
   });
 
   String pin;
@@ -26,75 +26,102 @@ class GetHomeResponsePinCase {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetHomeResponsePinCase &&
-     other.pin == pin &&
-     other.colour == colour &&
-     other.rarityPct == rarityPct;
+    other.pin == pin &&
+    other.colour == colour &&
+    other.rarityPct == rarityPct;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (pin == null ? 0 : pin.hashCode) +
-    (colour == null ? 0 : colour.hashCode) +
-    (rarityPct == null ? 0 : rarityPct.hashCode);
+    // ignore: unnecessary_parenthesis
+    (pin.hashCode) +
+    (colour.hashCode) +
+    (rarityPct.hashCode);
 
   @override
   String toString() => 'GetHomeResponsePinCase[pin=$pin, colour=$colour, rarityPct=$rarityPct]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'pin'] = pin;
-      json[r'colour'] = colour;
-      json[r'rarityPct'] = rarityPct;
+      json[r'pin'] = this.pin;
+      json[r'colour'] = this.colour;
+      json[r'rarityPct'] = this.rarityPct;
     return json;
   }
 
   /// Returns a new [GetHomeResponsePinCase] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetHomeResponsePinCase fromJson(dynamic value) {
+  static GetHomeResponsePinCase? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'pin'), 'Required key "GetHomeResponsePinCase[pin]" is missing from JSON.');
+        assert(json[r'pin'] != null, 'Required key "GetHomeResponsePinCase[pin]" has a null value in JSON.');
+        assert(json.containsKey(r'colour'), 'Required key "GetHomeResponsePinCase[colour]" is missing from JSON.');
+        assert(json[r'colour'] != null, 'Required key "GetHomeResponsePinCase[colour]" has a null value in JSON.');
+        assert(json.containsKey(r'rarityPct'), 'Required key "GetHomeResponsePinCase[rarityPct]" is missing from JSON.');
+        assert(json[r'rarityPct'] != null, 'Required key "GetHomeResponsePinCase[rarityPct]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetHomeResponsePinCase(
-        pin: mapValueOfType<String>(json, r'pin'),
-        colour: mapValueOfType<String>(json, r'colour'),
-        rarityPct: json[r'rarityPct'] == null
-          ? null
-          : num.parse(json[r'rarityPct'].toString()),
+        pin: mapValueOfType<String>(json, r'pin')!,
+        colour: mapValueOfType<String>(json, r'colour')!,
+        rarityPct: num.parse('${json[r'rarityPct']}'),
       );
     }
     return null;
   }
 
-  static List<GetHomeResponsePinCase> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetHomeResponsePinCase.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetHomeResponsePinCase>[];
+  static List<GetHomeResponsePinCase> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetHomeResponsePinCase>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetHomeResponsePinCase.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetHomeResponsePinCase> mapFromJson(dynamic json) {
     final map = <String, GetHomeResponsePinCase>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetHomeResponsePinCase.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetHomeResponsePinCase.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetHomeResponsePinCase-objects as value to a dart map
-  static Map<String, List<GetHomeResponsePinCase>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetHomeResponsePinCase>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetHomeResponsePinCase>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetHomeResponsePinCase.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetHomeResponsePinCase.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'pin',
+    'colour',
+    'rarityPct',
+  };
 }
 

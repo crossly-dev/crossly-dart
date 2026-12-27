@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetVaultMarketPredictionMarketResponseRules {
   /// Returns a new [GetVaultMarketPredictionMarketResponseRules] instance.
   GetVaultMarketPredictionMarketResponseRules({
-    @required this.seriesCode,
-    @required this.text,
-    @required this.hash,
-    @required this.version,
+    required this.seriesCode,
+    required this.text,
+    required this.hash,
+    required this.version,
   });
 
   String seriesCode;
@@ -29,79 +29,109 @@ class GetVaultMarketPredictionMarketResponseRules {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketPredictionMarketResponseRules &&
-     other.seriesCode == seriesCode &&
-     other.text == text &&
-     other.hash == hash &&
-     other.version == version;
+    other.seriesCode == seriesCode &&
+    other.text == text &&
+    other.hash == hash &&
+    other.version == version;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (seriesCode == null ? 0 : seriesCode.hashCode) +
-    (text == null ? 0 : text.hashCode) +
-    (hash == null ? 0 : hash.hashCode) +
-    (version == null ? 0 : version.hashCode);
+    // ignore: unnecessary_parenthesis
+    (seriesCode.hashCode) +
+    (text.hashCode) +
+    (hash.hashCode) +
+    (version.hashCode);
 
   @override
   String toString() => 'GetVaultMarketPredictionMarketResponseRules[seriesCode=$seriesCode, text=$text, hash=$hash, version=$version]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'seriesCode'] = seriesCode;
-      json[r'text'] = text;
-      json[r'hash'] = hash;
-      json[r'version'] = version;
+      json[r'seriesCode'] = this.seriesCode;
+      json[r'text'] = this.text;
+      json[r'hash'] = this.hash;
+      json[r'version'] = this.version;
     return json;
   }
 
   /// Returns a new [GetVaultMarketPredictionMarketResponseRules] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketPredictionMarketResponseRules fromJson(dynamic value) {
+  static GetVaultMarketPredictionMarketResponseRules? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'seriesCode'), 'Required key "GetVaultMarketPredictionMarketResponseRules[seriesCode]" is missing from JSON.');
+        assert(json[r'seriesCode'] != null, 'Required key "GetVaultMarketPredictionMarketResponseRules[seriesCode]" has a null value in JSON.');
+        assert(json.containsKey(r'text'), 'Required key "GetVaultMarketPredictionMarketResponseRules[text]" is missing from JSON.');
+        assert(json[r'text'] != null, 'Required key "GetVaultMarketPredictionMarketResponseRules[text]" has a null value in JSON.');
+        assert(json.containsKey(r'hash'), 'Required key "GetVaultMarketPredictionMarketResponseRules[hash]" is missing from JSON.');
+        assert(json[r'hash'] != null, 'Required key "GetVaultMarketPredictionMarketResponseRules[hash]" has a null value in JSON.');
+        assert(json.containsKey(r'version'), 'Required key "GetVaultMarketPredictionMarketResponseRules[version]" is missing from JSON.');
+        assert(json[r'version'] != null, 'Required key "GetVaultMarketPredictionMarketResponseRules[version]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketPredictionMarketResponseRules(
-        seriesCode: mapValueOfType<String>(json, r'seriesCode'),
-        text: mapValueOfType<String>(json, r'text'),
-        hash: mapValueOfType<String>(json, r'hash'),
-        version: json[r'version'] == null
-          ? null
-          : num.parse(json[r'version'].toString()),
+        seriesCode: mapValueOfType<String>(json, r'seriesCode')!,
+        text: mapValueOfType<String>(json, r'text')!,
+        hash: mapValueOfType<String>(json, r'hash')!,
+        version: num.parse('${json[r'version']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketPredictionMarketResponseRules> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPredictionMarketResponseRules.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPredictionMarketResponseRules>[];
+  static List<GetVaultMarketPredictionMarketResponseRules> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPredictionMarketResponseRules>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPredictionMarketResponseRules.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketPredictionMarketResponseRules> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketPredictionMarketResponseRules>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketPredictionMarketResponseRules.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketPredictionMarketResponseRules.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketPredictionMarketResponseRules-objects as value to a dart map
-  static Map<String, List<GetVaultMarketPredictionMarketResponseRules>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketPredictionMarketResponseRules>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketPredictionMarketResponseRules>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketPredictionMarketResponseRules.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketPredictionMarketResponseRules.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'seriesCode',
+    'text',
+    'hash',
+    'version',
+  };
 }
 

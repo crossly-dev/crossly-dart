@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class ListBillingPlansItem {
   /// Returns a new [ListBillingPlansItem] instance.
   ListBillingPlansItem({
-    @required this.tier,
-    @required this.name,
-    @required this.monthlyUsd,
-    @required this.yearlyUsd,
-    @required this.priceSource,
+    required this.tier,
+    required this.name,
+    required this.monthlyUsd,
+    required this.yearlyUsd,
+    required this.priceSource,
     this.features = const [],
-    @required this.limits,
+    required this.limits,
   });
 
   ListBillingPlansItemTierEnum tier;
@@ -39,133 +39,174 @@ class ListBillingPlansItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListBillingPlansItem &&
-     other.tier == tier &&
-     other.name == name &&
-     other.monthlyUsd == monthlyUsd &&
-     other.yearlyUsd == yearlyUsd &&
-     other.priceSource == priceSource &&
-     other.features == features &&
-     other.limits == limits;
+    other.tier == tier &&
+    other.name == name &&
+    other.monthlyUsd == monthlyUsd &&
+    other.yearlyUsd == yearlyUsd &&
+    other.priceSource == priceSource &&
+    _deepEquality.equals(other.features, features) &&
+    other.limits == limits;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (tier == null ? 0 : tier.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (monthlyUsd == null ? 0 : monthlyUsd.hashCode) +
-    (yearlyUsd == null ? 0 : yearlyUsd.hashCode) +
-    (priceSource == null ? 0 : priceSource.hashCode) +
-    (features == null ? 0 : features.hashCode) +
-    (limits == null ? 0 : limits.hashCode);
+    // ignore: unnecessary_parenthesis
+    (tier.hashCode) +
+    (name.hashCode) +
+    (monthlyUsd.hashCode) +
+    (yearlyUsd.hashCode) +
+    (priceSource.hashCode) +
+    (features.hashCode) +
+    (limits.hashCode);
 
   @override
   String toString() => 'ListBillingPlansItem[tier=$tier, name=$name, monthlyUsd=$monthlyUsd, yearlyUsd=$yearlyUsd, priceSource=$priceSource, features=$features, limits=$limits]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'tier'] = tier;
-      json[r'name'] = name;
-      json[r'monthlyUsd'] = monthlyUsd;
-      json[r'yearlyUsd'] = yearlyUsd;
-      json[r'priceSource'] = priceSource;
-      json[r'features'] = features;
-      json[r'limits'] = limits;
+      json[r'tier'] = this.tier;
+      json[r'name'] = this.name;
+      json[r'monthlyUsd'] = this.monthlyUsd;
+      json[r'yearlyUsd'] = this.yearlyUsd;
+      json[r'priceSource'] = this.priceSource;
+      json[r'features'] = this.features;
+      json[r'limits'] = this.limits;
     return json;
   }
 
   /// Returns a new [ListBillingPlansItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListBillingPlansItem fromJson(dynamic value) {
+  static ListBillingPlansItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'tier'), 'Required key "ListBillingPlansItem[tier]" is missing from JSON.');
+        assert(json[r'tier'] != null, 'Required key "ListBillingPlansItem[tier]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListBillingPlansItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListBillingPlansItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'monthlyUsd'), 'Required key "ListBillingPlansItem[monthlyUsd]" is missing from JSON.');
+        assert(json[r'monthlyUsd'] != null, 'Required key "ListBillingPlansItem[monthlyUsd]" has a null value in JSON.');
+        assert(json.containsKey(r'yearlyUsd'), 'Required key "ListBillingPlansItem[yearlyUsd]" is missing from JSON.');
+        assert(json[r'yearlyUsd'] != null, 'Required key "ListBillingPlansItem[yearlyUsd]" has a null value in JSON.');
+        assert(json.containsKey(r'priceSource'), 'Required key "ListBillingPlansItem[priceSource]" is missing from JSON.');
+        assert(json[r'priceSource'] != null, 'Required key "ListBillingPlansItem[priceSource]" has a null value in JSON.');
+        assert(json.containsKey(r'features'), 'Required key "ListBillingPlansItem[features]" is missing from JSON.');
+        assert(json[r'features'] != null, 'Required key "ListBillingPlansItem[features]" has a null value in JSON.');
+        assert(json.containsKey(r'limits'), 'Required key "ListBillingPlansItem[limits]" is missing from JSON.');
+        assert(json[r'limits'] != null, 'Required key "ListBillingPlansItem[limits]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListBillingPlansItem(
-        tier: ListBillingPlansItemTierEnum.fromJson(json[r'tier']),
-        name: mapValueOfType<String>(json, r'name'),
-        monthlyUsd: json[r'monthlyUsd'] == null
-          ? null
-          : num.parse(json[r'monthlyUsd'].toString()),
-        yearlyUsd: json[r'yearlyUsd'] == null
-          ? null
-          : num.parse(json[r'yearlyUsd'].toString()),
-        priceSource: ListBillingPlansItemPriceSourceEnum.fromJson(json[r'priceSource']),
-        features: json[r'features'] is List
-          ? (json[r'features'] as List).cast<String>()
-          : null,
-        limits: ListBillingPlansItemLimits.fromJson(json[r'limits']),
+        tier: ListBillingPlansItemTierEnum.fromJson(json[r'tier'])!,
+        name: mapValueOfType<String>(json, r'name')!,
+        monthlyUsd: num.parse('${json[r'monthlyUsd']}'),
+        yearlyUsd: num.parse('${json[r'yearlyUsd']}'),
+        priceSource: ListBillingPlansItemPriceSourceEnum.fromJson(json[r'priceSource'])!,
+        features: json[r'features'] is Iterable
+            ? (json[r'features'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        limits: ListBillingPlansItemLimits.fromJson(json[r'limits'])!,
       );
     }
     return null;
   }
 
-  static List<ListBillingPlansItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListBillingPlansItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListBillingPlansItem>[];
+  static List<ListBillingPlansItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListBillingPlansItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListBillingPlansItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListBillingPlansItem> mapFromJson(dynamic json) {
     final map = <String, ListBillingPlansItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListBillingPlansItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListBillingPlansItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListBillingPlansItem-objects as value to a dart map
-  static Map<String, List<ListBillingPlansItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListBillingPlansItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListBillingPlansItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListBillingPlansItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListBillingPlansItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'tier',
+    'name',
+    'monthlyUsd',
+    'yearlyUsd',
+    'priceSource',
+    'features',
+    'limits',
+  };
 }
 
 
-class ListBillingPlansItemTierEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListBillingPlansItemTierEnum._(this.value);
+enum ListBillingPlansItemTierEnum {
+  free._(r'free'),
+  scale._(r'scale'),
+  business._(r'business'),
+  starter._(r'starter'),
+  pro._(r'pro'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListBillingPlansItemTierEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const free = ListBillingPlansItemTierEnum._(r'free');
-  static const scale = ListBillingPlansItemTierEnum._(r'scale');
-  static const business = ListBillingPlansItemTierEnum._(r'business');
-  static const starter = ListBillingPlansItemTierEnum._(r'starter');
-  static const pro = ListBillingPlansItemTierEnum._(r'pro');
+  /// Returns the instance of [ListBillingPlansItemTierEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListBillingPlansItemTierEnum? fromJson(dynamic value) => ListBillingPlansItemTierEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListBillingPlansItemTierEnum].
-  static const values = <ListBillingPlansItemTierEnum>[
-    free,
-    scale,
-    business,
-    starter,
-    pro,
-  ];
-
-  static ListBillingPlansItemTierEnum fromJson(dynamic value) =>
-    ListBillingPlansItemTierEnumTypeTransformer().decode(value);
-
-  static List<ListBillingPlansItemTierEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListBillingPlansItemTierEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListBillingPlansItemTierEnum>[];
+  /// Returns a [List] containing instances of [ListBillingPlansItemTierEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListBillingPlansItemTierEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListBillingPlansItemTierEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListBillingPlansItemTierEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListBillingPlansItemTierEnum] to String,
@@ -175,9 +216,10 @@ class ListBillingPlansItemTierEnumTypeTransformer {
 
   const ListBillingPlansItemTierEnumTypeTransformer._();
 
-  String encode(ListBillingPlansItemTierEnum data) => data.value;
+  String encode(ListBillingPlansItemTierEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListBillingPlansItemTierEnum.
+  /// Returns the instance of [ListBillingPlansItemTierEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -185,16 +227,19 @@ class ListBillingPlansItemTierEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListBillingPlansItemTierEnum decode(dynamic data, {bool allowNull}) {
+  ListBillingPlansItemTierEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListBillingPlansItemTierEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'free': return ListBillingPlansItemTierEnum.free;
         case r'scale': return ListBillingPlansItemTierEnum.scale;
         case r'business': return ListBillingPlansItemTierEnum.business;
         case r'starter': return ListBillingPlansItemTierEnum.starter;
         case r'pro': return ListBillingPlansItemTierEnum.pro;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -202,40 +247,47 @@ class ListBillingPlansItemTierEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListBillingPlansItemTierEnumTypeTransformer] instance.
-  static ListBillingPlansItemTierEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListBillingPlansItemTierEnumTypeTransformer? _instance;
 }
 
 
 /// 'stripe' = read from the Price checkout charges; 'catalog' = the PLAN_PRICES fallback.
-class ListBillingPlansItemPriceSourceEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListBillingPlansItemPriceSourceEnum._(this.value);
+enum ListBillingPlansItemPriceSourceEnum {
+  stripe._(r'stripe'),
+  catalog._(r'catalog'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListBillingPlansItemPriceSourceEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const stripe = ListBillingPlansItemPriceSourceEnum._(r'stripe');
-  static const catalog = ListBillingPlansItemPriceSourceEnum._(r'catalog');
+  /// Returns the instance of [ListBillingPlansItemPriceSourceEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListBillingPlansItemPriceSourceEnum? fromJson(dynamic value) => ListBillingPlansItemPriceSourceEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListBillingPlansItemPriceSourceEnum].
-  static const values = <ListBillingPlansItemPriceSourceEnum>[
-    stripe,
-    catalog,
-  ];
-
-  static ListBillingPlansItemPriceSourceEnum fromJson(dynamic value) =>
-    ListBillingPlansItemPriceSourceEnumTypeTransformer().decode(value);
-
-  static List<ListBillingPlansItemPriceSourceEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListBillingPlansItemPriceSourceEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListBillingPlansItemPriceSourceEnum>[];
+  /// Returns a [List] containing instances of [ListBillingPlansItemPriceSourceEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListBillingPlansItemPriceSourceEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListBillingPlansItemPriceSourceEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListBillingPlansItemPriceSourceEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListBillingPlansItemPriceSourceEnum] to String,
@@ -245,9 +297,10 @@ class ListBillingPlansItemPriceSourceEnumTypeTransformer {
 
   const ListBillingPlansItemPriceSourceEnumTypeTransformer._();
 
-  String encode(ListBillingPlansItemPriceSourceEnum data) => data.value;
+  String encode(ListBillingPlansItemPriceSourceEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListBillingPlansItemPriceSourceEnum.
+  /// Returns the instance of [ListBillingPlansItemPriceSourceEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -255,13 +308,16 @@ class ListBillingPlansItemPriceSourceEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListBillingPlansItemPriceSourceEnum decode(dynamic data, {bool allowNull}) {
+  ListBillingPlansItemPriceSourceEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListBillingPlansItemPriceSourceEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'stripe': return ListBillingPlansItemPriceSourceEnum.stripe;
         case r'catalog': return ListBillingPlansItemPriceSourceEnum.catalog;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -269,8 +325,8 @@ class ListBillingPlansItemPriceSourceEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListBillingPlansItemPriceSourceEnumTypeTransformer] instance.
-  static ListBillingPlansItemPriceSourceEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListBillingPlansItemPriceSourceEnumTypeTransformer? _instance;
 }
 
 

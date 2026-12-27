@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -18,38 +18,62 @@ class SpatialStreetAdmissionResponseData {
     this.address,
   });
 
-  bool withdrawn;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? withdrawn;
 
-  String decided;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? decided;
 
-  String address;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? address;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is SpatialStreetAdmissionResponseData &&
-     other.withdrawn == withdrawn &&
-     other.decided == decided &&
-     other.address == address;
+    other.withdrawn == withdrawn &&
+    other.decided == decided &&
+    other.address == address;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (withdrawn == null ? 0 : withdrawn.hashCode) +
-    (decided == null ? 0 : decided.hashCode) +
-    (address == null ? 0 : address.hashCode);
+    // ignore: unnecessary_parenthesis
+    (withdrawn == null ? 0 : withdrawn!.hashCode) +
+    (decided == null ? 0 : decided!.hashCode) +
+    (address == null ? 0 : address!.hashCode);
 
   @override
   String toString() => 'SpatialStreetAdmissionResponseData[withdrawn=$withdrawn, decided=$decided, address=$address]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (withdrawn != null) {
-      json[r'withdrawn'] = withdrawn;
+    if (this.withdrawn != null) {
+      json[r'withdrawn'] = this.withdrawn;
+    } else {
+      json[r'withdrawn'] = null;
     }
-    if (decided != null) {
-      json[r'decided'] = decided;
+    if (this.decided != null) {
+      json[r'decided'] = this.decided;
+    } else {
+      json[r'decided'] = null;
     }
-    if (address != null) {
-      json[r'address'] = address;
+    if (this.address != null) {
+      json[r'address'] = this.address;
+    } else {
+      json[r'address'] = null;
     }
     return json;
   }
@@ -57,9 +81,17 @@ class SpatialStreetAdmissionResponseData {
   /// Returns a new [SpatialStreetAdmissionResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static SpatialStreetAdmissionResponseData fromJson(dynamic value) {
+  static SpatialStreetAdmissionResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return SpatialStreetAdmissionResponseData(
         withdrawn: mapValueOfType<bool>(json, r'withdrawn'),
         decided: mapValueOfType<String>(json, r'decided'),
@@ -69,36 +101,48 @@ class SpatialStreetAdmissionResponseData {
     return null;
   }
 
-  static List<SpatialStreetAdmissionResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(SpatialStreetAdmissionResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <SpatialStreetAdmissionResponseData>[];
+  static List<SpatialStreetAdmissionResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <SpatialStreetAdmissionResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = SpatialStreetAdmissionResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, SpatialStreetAdmissionResponseData> mapFromJson(dynamic json) {
     final map = <String, SpatialStreetAdmissionResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = SpatialStreetAdmissionResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = SpatialStreetAdmissionResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of SpatialStreetAdmissionResponseData-objects as value to a dart map
-  static Map<String, List<SpatialStreetAdmissionResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<SpatialStreetAdmissionResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<SpatialStreetAdmissionResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = SpatialStreetAdmissionResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = SpatialStreetAdmissionResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

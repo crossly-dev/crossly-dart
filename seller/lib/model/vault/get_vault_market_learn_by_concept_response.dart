@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,15 +14,15 @@ class GetVaultMarketLearnByConceptResponse {
   /// Returns a new [GetVaultMarketLearnByConceptResponse] instance.
   GetVaultMarketLearnByConceptResponse({
     this.passedAt,
-    @required this.slug,
-    @required this.title,
-    @required this.summary,
+    required this.slug,
+    required this.title,
+    required this.summary,
     this.sections = const [],
     this.quiz = const [],
     this.related = const [],
   });
 
-  String passedAt;
+  String? passedAt;
 
   GetVaultMarketLearnByConceptResponseSlugEnum slug;
 
@@ -39,53 +39,75 @@ class GetVaultMarketLearnByConceptResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketLearnByConceptResponse &&
-     other.passedAt == passedAt &&
-     other.slug == slug &&
-     other.title == title &&
-     other.summary == summary &&
-     other.sections == sections &&
-     other.quiz == quiz &&
-     other.related == related;
+    other.passedAt == passedAt &&
+    other.slug == slug &&
+    other.title == title &&
+    other.summary == summary &&
+    _deepEquality.equals(other.sections, sections) &&
+    _deepEquality.equals(other.quiz, quiz) &&
+    _deepEquality.equals(other.related, related);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (passedAt == null ? 0 : passedAt.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (summary == null ? 0 : summary.hashCode) +
-    (sections == null ? 0 : sections.hashCode) +
-    (quiz == null ? 0 : quiz.hashCode) +
-    (related == null ? 0 : related.hashCode);
+    // ignore: unnecessary_parenthesis
+    (passedAt == null ? 0 : passedAt!.hashCode) +
+    (slug.hashCode) +
+    (title.hashCode) +
+    (summary.hashCode) +
+    (sections.hashCode) +
+    (quiz.hashCode) +
+    (related.hashCode);
 
   @override
   String toString() => 'GetVaultMarketLearnByConceptResponse[passedAt=$passedAt, slug=$slug, title=$title, summary=$summary, sections=$sections, quiz=$quiz, related=$related]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (passedAt != null) {
-      json[r'passedAt'] = passedAt;
+    if (this.passedAt != null) {
+      json[r'passedAt'] = this.passedAt;
+    } else {
+      json[r'passedAt'] = null;
     }
-      json[r'slug'] = slug;
-      json[r'title'] = title;
-      json[r'summary'] = summary;
-      json[r'sections'] = sections;
-      json[r'quiz'] = quiz;
-      json[r'related'] = related;
+      json[r'slug'] = this.slug;
+      json[r'title'] = this.title;
+      json[r'summary'] = this.summary;
+      json[r'sections'] = this.sections;
+      json[r'quiz'] = this.quiz;
+      json[r'related'] = this.related;
     return json;
   }
 
   /// Returns a new [GetVaultMarketLearnByConceptResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketLearnByConceptResponse fromJson(dynamic value) {
+  static GetVaultMarketLearnByConceptResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'slug'), 'Required key "GetVaultMarketLearnByConceptResponse[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "GetVaultMarketLearnByConceptResponse[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "GetVaultMarketLearnByConceptResponse[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "GetVaultMarketLearnByConceptResponse[title]" has a null value in JSON.');
+        assert(json.containsKey(r'summary'), 'Required key "GetVaultMarketLearnByConceptResponse[summary]" is missing from JSON.');
+        assert(json[r'summary'] != null, 'Required key "GetVaultMarketLearnByConceptResponse[summary]" has a null value in JSON.');
+        assert(json.containsKey(r'sections'), 'Required key "GetVaultMarketLearnByConceptResponse[sections]" is missing from JSON.');
+        assert(json[r'sections'] != null, 'Required key "GetVaultMarketLearnByConceptResponse[sections]" has a null value in JSON.');
+        assert(json.containsKey(r'quiz'), 'Required key "GetVaultMarketLearnByConceptResponse[quiz]" is missing from JSON.');
+        assert(json[r'quiz'] != null, 'Required key "GetVaultMarketLearnByConceptResponse[quiz]" has a null value in JSON.');
+        assert(json.containsKey(r'related'), 'Required key "GetVaultMarketLearnByConceptResponse[related]" is missing from JSON.');
+        assert(json[r'related'] != null, 'Required key "GetVaultMarketLearnByConceptResponse[related]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketLearnByConceptResponse(
         passedAt: mapValueOfType<String>(json, r'passedAt'),
-        slug: GetVaultMarketLearnByConceptResponseSlugEnum.fromJson(json[r'slug']),
-        title: mapValueOfType<String>(json, r'title'),
-        summary: mapValueOfType<String>(json, r'summary'),
+        slug: GetVaultMarketLearnByConceptResponseSlugEnum.fromJson(json[r'slug'])!,
+        title: mapValueOfType<String>(json, r'title')!,
+        summary: mapValueOfType<String>(json, r'summary')!,
         sections: GetVaultMarketLearnByConceptResponseSections.listFromJson(json[r'sections']),
         quiz: GetVaultMarketLearnByConceptResponseQuiz.listFromJson(json[r'quiz']),
         related: GetVaultMarketLearnByConceptResponseRelatedItem.listFromJson(json[r'related']),
@@ -94,80 +116,99 @@ class GetVaultMarketLearnByConceptResponse {
     return null;
   }
 
-  static List<GetVaultMarketLearnByConceptResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketLearnByConceptResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketLearnByConceptResponse>[];
+  static List<GetVaultMarketLearnByConceptResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketLearnByConceptResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketLearnByConceptResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketLearnByConceptResponse> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketLearnByConceptResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketLearnByConceptResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketLearnByConceptResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketLearnByConceptResponse-objects as value to a dart map
-  static Map<String, List<GetVaultMarketLearnByConceptResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketLearnByConceptResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketLearnByConceptResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketLearnByConceptResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketLearnByConceptResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'slug',
+    'title',
+    'summary',
+    'sections',
+    'quiz',
+    'related',
+  };
 }
 
 
-class GetVaultMarketLearnByConceptResponseSlugEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketLearnByConceptResponseSlugEnum._(this.value);
+enum GetVaultMarketLearnByConceptResponseSlugEnum {
+  lending._(r'lending'),
+  instantExit._(r'instant-exit'),
+  shorts._(r'shorts'),
+  liens._(r'liens'),
+  auctions._(r'auctions'),
+  indexes._(r'indexes'),
+  marks._(r'marks'),
+  vaultShares._(r'vault-shares'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketLearnByConceptResponseSlugEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const lending = GetVaultMarketLearnByConceptResponseSlugEnum._(r'lending');
-  static const instantExit = GetVaultMarketLearnByConceptResponseSlugEnum._(r'instant-exit');
-  static const shorts = GetVaultMarketLearnByConceptResponseSlugEnum._(r'shorts');
-  static const liens = GetVaultMarketLearnByConceptResponseSlugEnum._(r'liens');
-  static const auctions = GetVaultMarketLearnByConceptResponseSlugEnum._(r'auctions');
-  static const indexes = GetVaultMarketLearnByConceptResponseSlugEnum._(r'indexes');
-  static const marks = GetVaultMarketLearnByConceptResponseSlugEnum._(r'marks');
-  static const vaultShares = GetVaultMarketLearnByConceptResponseSlugEnum._(r'vault-shares');
+  /// Returns the instance of [GetVaultMarketLearnByConceptResponseSlugEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketLearnByConceptResponseSlugEnum? fromJson(dynamic value) => GetVaultMarketLearnByConceptResponseSlugEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketLearnByConceptResponseSlugEnum].
-  static const values = <GetVaultMarketLearnByConceptResponseSlugEnum>[
-    lending,
-    instantExit,
-    shorts,
-    liens,
-    auctions,
-    indexes,
-    marks,
-    vaultShares,
-  ];
-
-  static GetVaultMarketLearnByConceptResponseSlugEnum fromJson(dynamic value) =>
-    GetVaultMarketLearnByConceptResponseSlugEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketLearnByConceptResponseSlugEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketLearnByConceptResponseSlugEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketLearnByConceptResponseSlugEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketLearnByConceptResponseSlugEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketLearnByConceptResponseSlugEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketLearnByConceptResponseSlugEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketLearnByConceptResponseSlugEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketLearnByConceptResponseSlugEnum] to String,
@@ -177,9 +218,10 @@ class GetVaultMarketLearnByConceptResponseSlugEnumTypeTransformer {
 
   const GetVaultMarketLearnByConceptResponseSlugEnumTypeTransformer._();
 
-  String encode(GetVaultMarketLearnByConceptResponseSlugEnum data) => data.value;
+  String encode(GetVaultMarketLearnByConceptResponseSlugEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketLearnByConceptResponseSlugEnum.
+  /// Returns the instance of [GetVaultMarketLearnByConceptResponseSlugEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -187,9 +229,12 @@ class GetVaultMarketLearnByConceptResponseSlugEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketLearnByConceptResponseSlugEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketLearnByConceptResponseSlugEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketLearnByConceptResponseSlugEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'lending': return GetVaultMarketLearnByConceptResponseSlugEnum.lending;
         case r'instant-exit': return GetVaultMarketLearnByConceptResponseSlugEnum.instantExit;
         case r'shorts': return GetVaultMarketLearnByConceptResponseSlugEnum.shorts;
@@ -199,7 +244,7 @@ class GetVaultMarketLearnByConceptResponseSlugEnumTypeTransformer {
         case r'marks': return GetVaultMarketLearnByConceptResponseSlugEnum.marks;
         case r'vault-shares': return GetVaultMarketLearnByConceptResponseSlugEnum.vaultShares;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -207,8 +252,8 @@ class GetVaultMarketLearnByConceptResponseSlugEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketLearnByConceptResponseSlugEnumTypeTransformer] instance.
-  static GetVaultMarketLearnByConceptResponseSlugEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketLearnByConceptResponseSlugEnumTypeTransformer? _instance;
 }
 
 

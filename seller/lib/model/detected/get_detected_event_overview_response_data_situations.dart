@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,14 +13,14 @@ part of openapi.api;
 class GetDetectedEventOverviewResponseDataSituations {
   /// Returns a new [GetDetectedEventOverviewResponseDataSituations] instance.
   GetDetectedEventOverviewResponseDataSituations({
-    @required this.key,
-    @required this.topic,
-    @required this.title,
-    @required this.common,
-    @required this.readOnly,
-    @required this.sentence,
-    @required this.ruleRef,
-    @required this.changed,
+    required this.key,
+    required this.topic,
+    required this.title,
+    required this.common,
+    required this.readOnly,
+    required this.sentence,
+    required this.ruleRef,
+    required this.changed,
     this.overrides = const [],
   });
 
@@ -49,135 +49,186 @@ class GetDetectedEventOverviewResponseDataSituations {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetDetectedEventOverviewResponseDataSituations &&
-     other.key == key &&
-     other.topic == topic &&
-     other.title == title &&
-     other.common == common &&
-     other.readOnly == readOnly &&
-     other.sentence == sentence &&
-     other.ruleRef == ruleRef &&
-     other.changed == changed &&
-     other.overrides == overrides;
+    other.key == key &&
+    other.topic == topic &&
+    other.title == title &&
+    other.common == common &&
+    other.readOnly == readOnly &&
+    other.sentence == sentence &&
+    other.ruleRef == ruleRef &&
+    other.changed == changed &&
+    _deepEquality.equals(other.overrides, overrides);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (topic == null ? 0 : topic.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (common == null ? 0 : common.hashCode) +
-    (readOnly == null ? 0 : readOnly.hashCode) +
-    (sentence == null ? 0 : sentence.hashCode) +
-    (ruleRef == null ? 0 : ruleRef.hashCode) +
-    (changed == null ? 0 : changed.hashCode) +
-    (overrides == null ? 0 : overrides.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (topic.hashCode) +
+    (title.hashCode) +
+    (common.hashCode) +
+    (readOnly.hashCode) +
+    (sentence.hashCode) +
+    (ruleRef.hashCode) +
+    (changed.hashCode) +
+    (overrides.hashCode);
 
   @override
   String toString() => 'GetDetectedEventOverviewResponseDataSituations[key=$key, topic=$topic, title=$title, common=$common, readOnly=$readOnly, sentence=$sentence, ruleRef=$ruleRef, changed=$changed, overrides=$overrides]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'topic'] = topic;
-      json[r'title'] = title;
-      json[r'common'] = common;
-      json[r'readOnly'] = readOnly;
-      json[r'sentence'] = sentence;
-      json[r'ruleRef'] = ruleRef;
-      json[r'changed'] = changed;
-      json[r'overrides'] = overrides;
+      json[r'key'] = this.key;
+      json[r'topic'] = this.topic;
+      json[r'title'] = this.title;
+      json[r'common'] = this.common;
+      json[r'readOnly'] = this.readOnly;
+      json[r'sentence'] = this.sentence;
+      json[r'ruleRef'] = this.ruleRef;
+      json[r'changed'] = this.changed;
+      json[r'overrides'] = this.overrides;
     return json;
   }
 
   /// Returns a new [GetDetectedEventOverviewResponseDataSituations] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetDetectedEventOverviewResponseDataSituations fromJson(dynamic value) {
+  static GetDetectedEventOverviewResponseDataSituations? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "GetDetectedEventOverviewResponseDataSituations[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetDetectedEventOverviewResponseDataSituations[key]" has a null value in JSON.');
+        assert(json.containsKey(r'topic'), 'Required key "GetDetectedEventOverviewResponseDataSituations[topic]" is missing from JSON.');
+        assert(json[r'topic'] != null, 'Required key "GetDetectedEventOverviewResponseDataSituations[topic]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "GetDetectedEventOverviewResponseDataSituations[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "GetDetectedEventOverviewResponseDataSituations[title]" has a null value in JSON.');
+        assert(json.containsKey(r'common'), 'Required key "GetDetectedEventOverviewResponseDataSituations[common]" is missing from JSON.');
+        assert(json[r'common'] != null, 'Required key "GetDetectedEventOverviewResponseDataSituations[common]" has a null value in JSON.');
+        assert(json.containsKey(r'readOnly'), 'Required key "GetDetectedEventOverviewResponseDataSituations[readOnly]" is missing from JSON.');
+        assert(json[r'readOnly'] != null, 'Required key "GetDetectedEventOverviewResponseDataSituations[readOnly]" has a null value in JSON.');
+        assert(json.containsKey(r'sentence'), 'Required key "GetDetectedEventOverviewResponseDataSituations[sentence]" is missing from JSON.');
+        assert(json[r'sentence'] != null, 'Required key "GetDetectedEventOverviewResponseDataSituations[sentence]" has a null value in JSON.');
+        assert(json.containsKey(r'ruleRef'), 'Required key "GetDetectedEventOverviewResponseDataSituations[ruleRef]" is missing from JSON.');
+        assert(json[r'ruleRef'] != null, 'Required key "GetDetectedEventOverviewResponseDataSituations[ruleRef]" has a null value in JSON.');
+        assert(json.containsKey(r'changed'), 'Required key "GetDetectedEventOverviewResponseDataSituations[changed]" is missing from JSON.');
+        assert(json[r'changed'] != null, 'Required key "GetDetectedEventOverviewResponseDataSituations[changed]" has a null value in JSON.');
+        assert(json.containsKey(r'overrides'), 'Required key "GetDetectedEventOverviewResponseDataSituations[overrides]" is missing from JSON.');
+        assert(json[r'overrides'] != null, 'Required key "GetDetectedEventOverviewResponseDataSituations[overrides]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetDetectedEventOverviewResponseDataSituations(
-        key: mapValueOfType<String>(json, r'key'),
-        topic: GetDetectedEventOverviewResponseDataSituationsTopicEnum.fromJson(json[r'topic']),
-        title: mapValueOfType<String>(json, r'title'),
-        common: mapValueOfType<bool>(json, r'common'),
-        readOnly: mapValueOfType<bool>(json, r'readOnly'),
-        sentence: mapValueOfType<String>(json, r'sentence'),
-        ruleRef: mapValueOfType<String>(json, r'ruleRef'),
-        changed: mapValueOfType<bool>(json, r'changed'),
-        overrides: json[r'overrides'] is List ? (json[r'overrides'] as List).cast<Map<String, Object>>() : const [],
+        key: mapValueOfType<String>(json, r'key')!,
+        topic: GetDetectedEventOverviewResponseDataSituationsTopicEnum.fromJson(json[r'topic'])!,
+        title: mapValueOfType<String>(json, r'title')!,
+        common: mapValueOfType<bool>(json, r'common')!,
+        readOnly: mapValueOfType<bool>(json, r'readOnly')!,
+        sentence: mapValueOfType<String>(json, r'sentence')!,
+        ruleRef: mapValueOfType<String>(json, r'ruleRef')!,
+        changed: mapValueOfType<bool>(json, r'changed')!,
+        overrides: json[r'overrides'] is List ? (json[r'overrides'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
       );
     }
     return null;
   }
 
-  static List<GetDetectedEventOverviewResponseDataSituations> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDetectedEventOverviewResponseDataSituations.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDetectedEventOverviewResponseDataSituations>[];
+  static List<GetDetectedEventOverviewResponseDataSituations> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDetectedEventOverviewResponseDataSituations>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDetectedEventOverviewResponseDataSituations.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetDetectedEventOverviewResponseDataSituations> mapFromJson(dynamic json) {
     final map = <String, GetDetectedEventOverviewResponseDataSituations>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetDetectedEventOverviewResponseDataSituations.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetDetectedEventOverviewResponseDataSituations.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetDetectedEventOverviewResponseDataSituations-objects as value to a dart map
-  static Map<String, List<GetDetectedEventOverviewResponseDataSituations>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetDetectedEventOverviewResponseDataSituations>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetDetectedEventOverviewResponseDataSituations>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetDetectedEventOverviewResponseDataSituations.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetDetectedEventOverviewResponseDataSituations.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'topic',
+    'title',
+    'common',
+    'readOnly',
+    'sentence',
+    'ruleRef',
+    'changed',
+    'overrides',
+  };
 }
 
 
-class GetDetectedEventOverviewResponseDataSituationsTopicEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetDetectedEventOverviewResponseDataSituationsTopicEnum._(this.value);
+enum GetDetectedEventOverviewResponseDataSituationsTopicEnum {
+  sales._(r'sales'),
+  listings._(r'listings'),
+  orders._(r'orders'),
+  account._(r'account'),
+  buyers._(r'buyers'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetDetectedEventOverviewResponseDataSituationsTopicEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sales = GetDetectedEventOverviewResponseDataSituationsTopicEnum._(r'sales');
-  static const listings = GetDetectedEventOverviewResponseDataSituationsTopicEnum._(r'listings');
-  static const orders = GetDetectedEventOverviewResponseDataSituationsTopicEnum._(r'orders');
-  static const account = GetDetectedEventOverviewResponseDataSituationsTopicEnum._(r'account');
-  static const buyers = GetDetectedEventOverviewResponseDataSituationsTopicEnum._(r'buyers');
+  /// Returns the instance of [GetDetectedEventOverviewResponseDataSituationsTopicEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetDetectedEventOverviewResponseDataSituationsTopicEnum? fromJson(dynamic value) => GetDetectedEventOverviewResponseDataSituationsTopicEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetDetectedEventOverviewResponseDataSituationsTopicEnum].
-  static const values = <GetDetectedEventOverviewResponseDataSituationsTopicEnum>[
-    sales,
-    listings,
-    orders,
-    account,
-    buyers,
-  ];
-
-  static GetDetectedEventOverviewResponseDataSituationsTopicEnum fromJson(dynamic value) =>
-    GetDetectedEventOverviewResponseDataSituationsTopicEnumTypeTransformer().decode(value);
-
-  static List<GetDetectedEventOverviewResponseDataSituationsTopicEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDetectedEventOverviewResponseDataSituationsTopicEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDetectedEventOverviewResponseDataSituationsTopicEnum>[];
+  /// Returns a [List] containing instances of [GetDetectedEventOverviewResponseDataSituationsTopicEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetDetectedEventOverviewResponseDataSituationsTopicEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDetectedEventOverviewResponseDataSituationsTopicEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDetectedEventOverviewResponseDataSituationsTopicEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetDetectedEventOverviewResponseDataSituationsTopicEnum] to String,
@@ -187,9 +238,10 @@ class GetDetectedEventOverviewResponseDataSituationsTopicEnumTypeTransformer {
 
   const GetDetectedEventOverviewResponseDataSituationsTopicEnumTypeTransformer._();
 
-  String encode(GetDetectedEventOverviewResponseDataSituationsTopicEnum data) => data.value;
+  String encode(GetDetectedEventOverviewResponseDataSituationsTopicEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetDetectedEventOverviewResponseDataSituationsTopicEnum.
+  /// Returns the instance of [GetDetectedEventOverviewResponseDataSituationsTopicEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -197,16 +249,19 @@ class GetDetectedEventOverviewResponseDataSituationsTopicEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetDetectedEventOverviewResponseDataSituationsTopicEnum decode(dynamic data, {bool allowNull}) {
+  GetDetectedEventOverviewResponseDataSituationsTopicEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetDetectedEventOverviewResponseDataSituationsTopicEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'sales': return GetDetectedEventOverviewResponseDataSituationsTopicEnum.sales;
         case r'listings': return GetDetectedEventOverviewResponseDataSituationsTopicEnum.listings;
         case r'orders': return GetDetectedEventOverviewResponseDataSituationsTopicEnum.orders;
         case r'account': return GetDetectedEventOverviewResponseDataSituationsTopicEnum.account;
         case r'buyers': return GetDetectedEventOverviewResponseDataSituationsTopicEnum.buyers;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -214,8 +269,8 @@ class GetDetectedEventOverviewResponseDataSituationsTopicEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetDetectedEventOverviewResponseDataSituationsTopicEnumTypeTransformer] instance.
-  static GetDetectedEventOverviewResponseDataSituationsTopicEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetDetectedEventOverviewResponseDataSituationsTopicEnumTypeTransformer? _instance;
 }
 
 

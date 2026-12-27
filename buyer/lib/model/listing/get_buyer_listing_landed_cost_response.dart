@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,19 +13,19 @@ part of openapi.api;
 class GetBuyerListingLandedCostResponse {
   /// Returns a new [GetBuyerListingLandedCostResponse] instance.
   GetBuyerListingLandedCostResponse({
-    @required this.slug,
-    @required this.destinationCountry,
+    required this.slug,
+    required this.destinationCountry,
     this.postalCode,
-    @required this.quantity,
-    @required this.currency,
-    @required this.shipsToCountry,
+    required this.quantity,
+    required this.currency,
+    required this.shipsToCountry,
     this.shippingCents,
-    @required this.status,
+    required this.status,
     this.incoterm,
-    @required this.dutiesCents,
-    @required this.taxesCents,
-    @required this.feesCents,
-    @required this.totalCents,
+    required this.dutiesCents,
+    required this.taxesCents,
+    required this.feesCents,
+    required this.totalCents,
     this.notice,
   });
 
@@ -33,7 +33,7 @@ class GetBuyerListingLandedCostResponse {
 
   String destinationCountry;
 
-  String postalCode;
+  String? postalCode;
 
   num quantity;
 
@@ -43,12 +43,12 @@ class GetBuyerListingLandedCostResponse {
   bool shipsToCountry;
 
   /// The default (cheapest) shipping service's price, in cents.
-  num shippingCents;
+  num? shippingCents;
 
   /// included: quoted and charged at checkout (DDP). unavailable: crosses a border, no quote (DDU). none: domestic.
   GetBuyerListingLandedCostResponseStatusEnum status;
 
-  GetBuyerListingLandedCostResponseIncotermEnum incoterm;
+  GetBuyerListingLandedCostResponseIncotermEnum? incoterm;
 
   num dutiesCents;
 
@@ -59,69 +59,77 @@ class GetBuyerListingLandedCostResponse {
   /// duties + taxes + fees, in cents.
   num totalCents;
 
-  String notice;
+  String? notice;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerListingLandedCostResponse &&
-     other.slug == slug &&
-     other.destinationCountry == destinationCountry &&
-     other.postalCode == postalCode &&
-     other.quantity == quantity &&
-     other.currency == currency &&
-     other.shipsToCountry == shipsToCountry &&
-     other.shippingCents == shippingCents &&
-     other.status == status &&
-     other.incoterm == incoterm &&
-     other.dutiesCents == dutiesCents &&
-     other.taxesCents == taxesCents &&
-     other.feesCents == feesCents &&
-     other.totalCents == totalCents &&
-     other.notice == notice;
+    other.slug == slug &&
+    other.destinationCountry == destinationCountry &&
+    other.postalCode == postalCode &&
+    other.quantity == quantity &&
+    other.currency == currency &&
+    other.shipsToCountry == shipsToCountry &&
+    other.shippingCents == shippingCents &&
+    other.status == status &&
+    other.incoterm == incoterm &&
+    other.dutiesCents == dutiesCents &&
+    other.taxesCents == taxesCents &&
+    other.feesCents == feesCents &&
+    other.totalCents == totalCents &&
+    other.notice == notice;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (slug == null ? 0 : slug.hashCode) +
-    (destinationCountry == null ? 0 : destinationCountry.hashCode) +
-    (postalCode == null ? 0 : postalCode.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (currency == null ? 0 : currency.hashCode) +
-    (shipsToCountry == null ? 0 : shipsToCountry.hashCode) +
-    (shippingCents == null ? 0 : shippingCents.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (incoterm == null ? 0 : incoterm.hashCode) +
-    (dutiesCents == null ? 0 : dutiesCents.hashCode) +
-    (taxesCents == null ? 0 : taxesCents.hashCode) +
-    (feesCents == null ? 0 : feesCents.hashCode) +
-    (totalCents == null ? 0 : totalCents.hashCode) +
-    (notice == null ? 0 : notice.hashCode);
+    // ignore: unnecessary_parenthesis
+    (slug.hashCode) +
+    (destinationCountry.hashCode) +
+    (postalCode == null ? 0 : postalCode!.hashCode) +
+    (quantity.hashCode) +
+    (currency.hashCode) +
+    (shipsToCountry.hashCode) +
+    (shippingCents == null ? 0 : shippingCents!.hashCode) +
+    (status.hashCode) +
+    (incoterm == null ? 0 : incoterm!.hashCode) +
+    (dutiesCents.hashCode) +
+    (taxesCents.hashCode) +
+    (feesCents.hashCode) +
+    (totalCents.hashCode) +
+    (notice == null ? 0 : notice!.hashCode);
 
   @override
   String toString() => 'GetBuyerListingLandedCostResponse[slug=$slug, destinationCountry=$destinationCountry, postalCode=$postalCode, quantity=$quantity, currency=$currency, shipsToCountry=$shipsToCountry, shippingCents=$shippingCents, status=$status, incoterm=$incoterm, dutiesCents=$dutiesCents, taxesCents=$taxesCents, feesCents=$feesCents, totalCents=$totalCents, notice=$notice]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'slug'] = slug;
-      json[r'destinationCountry'] = destinationCountry;
-    if (postalCode != null) {
-      json[r'postalCode'] = postalCode;
+      json[r'slug'] = this.slug;
+      json[r'destinationCountry'] = this.destinationCountry;
+    if (this.postalCode != null) {
+      json[r'postalCode'] = this.postalCode;
+    } else {
+      json[r'postalCode'] = null;
     }
-      json[r'quantity'] = quantity;
-      json[r'currency'] = currency;
-      json[r'shipsToCountry'] = shipsToCountry;
-    if (shippingCents != null) {
-      json[r'shippingCents'] = shippingCents;
+      json[r'quantity'] = this.quantity;
+      json[r'currency'] = this.currency;
+      json[r'shipsToCountry'] = this.shipsToCountry;
+    if (this.shippingCents != null) {
+      json[r'shippingCents'] = this.shippingCents;
+    } else {
+      json[r'shippingCents'] = null;
     }
-      json[r'status'] = status;
-    if (incoterm != null) {
-      json[r'incoterm'] = incoterm;
+      json[r'status'] = this.status;
+    if (this.incoterm != null) {
+      json[r'incoterm'] = this.incoterm;
+    } else {
+      json[r'incoterm'] = null;
     }
-      json[r'dutiesCents'] = dutiesCents;
-      json[r'taxesCents'] = taxesCents;
-      json[r'feesCents'] = feesCents;
-      json[r'totalCents'] = totalCents;
-    if (notice != null) {
-      json[r'notice'] = notice;
+      json[r'dutiesCents'] = this.dutiesCents;
+      json[r'taxesCents'] = this.taxesCents;
+      json[r'feesCents'] = this.feesCents;
+      json[r'totalCents'] = this.totalCents;
+    if (this.notice != null) {
+      json[r'notice'] = this.notice;
+    } else {
+      json[r'notice'] = null;
     }
     return json;
   }
@@ -129,105 +137,151 @@ class GetBuyerListingLandedCostResponse {
   /// Returns a new [GetBuyerListingLandedCostResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerListingLandedCostResponse fromJson(dynamic value) {
+  static GetBuyerListingLandedCostResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'slug'), 'Required key "GetBuyerListingLandedCostResponse[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "GetBuyerListingLandedCostResponse[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'destinationCountry'), 'Required key "GetBuyerListingLandedCostResponse[destinationCountry]" is missing from JSON.');
+        assert(json[r'destinationCountry'] != null, 'Required key "GetBuyerListingLandedCostResponse[destinationCountry]" has a null value in JSON.');
+        assert(json.containsKey(r'quantity'), 'Required key "GetBuyerListingLandedCostResponse[quantity]" is missing from JSON.');
+        assert(json[r'quantity'] != null, 'Required key "GetBuyerListingLandedCostResponse[quantity]" has a null value in JSON.');
+        assert(json.containsKey(r'currency'), 'Required key "GetBuyerListingLandedCostResponse[currency]" is missing from JSON.');
+        assert(json[r'currency'] != null, 'Required key "GetBuyerListingLandedCostResponse[currency]" has a null value in JSON.');
+        assert(json.containsKey(r'shipsToCountry'), 'Required key "GetBuyerListingLandedCostResponse[shipsToCountry]" is missing from JSON.');
+        assert(json[r'shipsToCountry'] != null, 'Required key "GetBuyerListingLandedCostResponse[shipsToCountry]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetBuyerListingLandedCostResponse[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetBuyerListingLandedCostResponse[status]" has a null value in JSON.');
+        assert(json.containsKey(r'dutiesCents'), 'Required key "GetBuyerListingLandedCostResponse[dutiesCents]" is missing from JSON.');
+        assert(json[r'dutiesCents'] != null, 'Required key "GetBuyerListingLandedCostResponse[dutiesCents]" has a null value in JSON.');
+        assert(json.containsKey(r'taxesCents'), 'Required key "GetBuyerListingLandedCostResponse[taxesCents]" is missing from JSON.');
+        assert(json[r'taxesCents'] != null, 'Required key "GetBuyerListingLandedCostResponse[taxesCents]" has a null value in JSON.');
+        assert(json.containsKey(r'feesCents'), 'Required key "GetBuyerListingLandedCostResponse[feesCents]" is missing from JSON.');
+        assert(json[r'feesCents'] != null, 'Required key "GetBuyerListingLandedCostResponse[feesCents]" has a null value in JSON.');
+        assert(json.containsKey(r'totalCents'), 'Required key "GetBuyerListingLandedCostResponse[totalCents]" is missing from JSON.');
+        assert(json[r'totalCents'] != null, 'Required key "GetBuyerListingLandedCostResponse[totalCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerListingLandedCostResponse(
-        slug: mapValueOfType<String>(json, r'slug'),
-        destinationCountry: mapValueOfType<String>(json, r'destinationCountry'),
+        slug: mapValueOfType<String>(json, r'slug')!,
+        destinationCountry: mapValueOfType<String>(json, r'destinationCountry')!,
         postalCode: mapValueOfType<String>(json, r'postalCode'),
-        quantity: json[r'quantity'] == null
-          ? null
-          : num.parse(json[r'quantity'].toString()),
-        currency: mapValueOfType<String>(json, r'currency'),
-        shipsToCountry: mapValueOfType<bool>(json, r'shipsToCountry'),
+        quantity: num.parse('${json[r'quantity']}'),
+        currency: mapValueOfType<String>(json, r'currency')!,
+        shipsToCountry: mapValueOfType<bool>(json, r'shipsToCountry')!,
         shippingCents: json[r'shippingCents'] == null
-          ? null
-          : num.parse(json[r'shippingCents'].toString()),
-        status: GetBuyerListingLandedCostResponseStatusEnum.fromJson(json[r'status']),
+            ? null
+            : num.parse('${json[r'shippingCents']}'),
+        status: GetBuyerListingLandedCostResponseStatusEnum.fromJson(json[r'status'])!,
         incoterm: GetBuyerListingLandedCostResponseIncotermEnum.fromJson(json[r'incoterm']),
-        dutiesCents: json[r'dutiesCents'] == null
-          ? null
-          : num.parse(json[r'dutiesCents'].toString()),
-        taxesCents: json[r'taxesCents'] == null
-          ? null
-          : num.parse(json[r'taxesCents'].toString()),
-        feesCents: json[r'feesCents'] == null
-          ? null
-          : num.parse(json[r'feesCents'].toString()),
-        totalCents: json[r'totalCents'] == null
-          ? null
-          : num.parse(json[r'totalCents'].toString()),
+        dutiesCents: num.parse('${json[r'dutiesCents']}'),
+        taxesCents: num.parse('${json[r'taxesCents']}'),
+        feesCents: num.parse('${json[r'feesCents']}'),
+        totalCents: num.parse('${json[r'totalCents']}'),
         notice: mapValueOfType<String>(json, r'notice'),
       );
     }
     return null;
   }
 
-  static List<GetBuyerListingLandedCostResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerListingLandedCostResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerListingLandedCostResponse>[];
+  static List<GetBuyerListingLandedCostResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerListingLandedCostResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerListingLandedCostResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerListingLandedCostResponse> mapFromJson(dynamic json) {
     final map = <String, GetBuyerListingLandedCostResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerListingLandedCostResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerListingLandedCostResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerListingLandedCostResponse-objects as value to a dart map
-  static Map<String, List<GetBuyerListingLandedCostResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerListingLandedCostResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerListingLandedCostResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerListingLandedCostResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerListingLandedCostResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'slug',
+    'destinationCountry',
+    'quantity',
+    'currency',
+    'shipsToCountry',
+    'status',
+    'dutiesCents',
+    'taxesCents',
+    'feesCents',
+    'totalCents',
+  };
 }
 
 /// included: quoted and charged at checkout (DDP). unavailable: crosses a border, no quote (DDU). none: domestic.
-class GetBuyerListingLandedCostResponseStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerListingLandedCostResponseStatusEnum._(this.value);
+enum GetBuyerListingLandedCostResponseStatusEnum {
+  none._(r'none'),
+  included._(r'included'),
+  unavailable._(r'unavailable'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerListingLandedCostResponseStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = GetBuyerListingLandedCostResponseStatusEnum._(r'none');
-  static const included = GetBuyerListingLandedCostResponseStatusEnum._(r'included');
-  static const unavailable = GetBuyerListingLandedCostResponseStatusEnum._(r'unavailable');
+  /// Returns the instance of [GetBuyerListingLandedCostResponseStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerListingLandedCostResponseStatusEnum? fromJson(dynamic value) => GetBuyerListingLandedCostResponseStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerListingLandedCostResponseStatusEnum].
-  static const values = <GetBuyerListingLandedCostResponseStatusEnum>[
-    none,
-    included,
-    unavailable,
-  ];
-
-  static GetBuyerListingLandedCostResponseStatusEnum fromJson(dynamic value) =>
-    GetBuyerListingLandedCostResponseStatusEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerListingLandedCostResponseStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerListingLandedCostResponseStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerListingLandedCostResponseStatusEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerListingLandedCostResponseStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerListingLandedCostResponseStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerListingLandedCostResponseStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerListingLandedCostResponseStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerListingLandedCostResponseStatusEnum] to String,
@@ -237,9 +291,10 @@ class GetBuyerListingLandedCostResponseStatusEnumTypeTransformer {
 
   const GetBuyerListingLandedCostResponseStatusEnumTypeTransformer._();
 
-  String encode(GetBuyerListingLandedCostResponseStatusEnum data) => data.value;
+  String encode(GetBuyerListingLandedCostResponseStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerListingLandedCostResponseStatusEnum.
+  /// Returns the instance of [GetBuyerListingLandedCostResponseStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -247,14 +302,17 @@ class GetBuyerListingLandedCostResponseStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerListingLandedCostResponseStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerListingLandedCostResponseStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerListingLandedCostResponseStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return GetBuyerListingLandedCostResponseStatusEnum.none;
         case r'included': return GetBuyerListingLandedCostResponseStatusEnum.included;
         case r'unavailable': return GetBuyerListingLandedCostResponseStatusEnum.unavailable;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -262,40 +320,47 @@ class GetBuyerListingLandedCostResponseStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBuyerListingLandedCostResponseStatusEnumTypeTransformer] instance.
-  static GetBuyerListingLandedCostResponseStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerListingLandedCostResponseStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class GetBuyerListingLandedCostResponseIncotermEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerListingLandedCostResponseIncotermEnum._(this.value);
+enum GetBuyerListingLandedCostResponseIncotermEnum {
+  DDP._(r'DDP'),
+  DDU._(r'DDU'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerListingLandedCostResponseIncotermEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const DDP = GetBuyerListingLandedCostResponseIncotermEnum._(r'DDP');
-  static const DDU = GetBuyerListingLandedCostResponseIncotermEnum._(r'DDU');
+  /// Returns the instance of [GetBuyerListingLandedCostResponseIncotermEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerListingLandedCostResponseIncotermEnum? fromJson(dynamic value) => GetBuyerListingLandedCostResponseIncotermEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerListingLandedCostResponseIncotermEnum].
-  static const values = <GetBuyerListingLandedCostResponseIncotermEnum>[
-    DDP,
-    DDU,
-  ];
-
-  static GetBuyerListingLandedCostResponseIncotermEnum fromJson(dynamic value) =>
-    GetBuyerListingLandedCostResponseIncotermEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerListingLandedCostResponseIncotermEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerListingLandedCostResponseIncotermEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerListingLandedCostResponseIncotermEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerListingLandedCostResponseIncotermEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerListingLandedCostResponseIncotermEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerListingLandedCostResponseIncotermEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerListingLandedCostResponseIncotermEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerListingLandedCostResponseIncotermEnum] to String,
@@ -305,9 +370,10 @@ class GetBuyerListingLandedCostResponseIncotermEnumTypeTransformer {
 
   const GetBuyerListingLandedCostResponseIncotermEnumTypeTransformer._();
 
-  String encode(GetBuyerListingLandedCostResponseIncotermEnum data) => data.value;
+  String encode(GetBuyerListingLandedCostResponseIncotermEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerListingLandedCostResponseIncotermEnum.
+  /// Returns the instance of [GetBuyerListingLandedCostResponseIncotermEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -315,13 +381,16 @@ class GetBuyerListingLandedCostResponseIncotermEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerListingLandedCostResponseIncotermEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerListingLandedCostResponseIncotermEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerListingLandedCostResponseIncotermEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'DDP': return GetBuyerListingLandedCostResponseIncotermEnum.DDP;
         case r'DDU': return GetBuyerListingLandedCostResponseIncotermEnum.DDU;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -329,8 +398,8 @@ class GetBuyerListingLandedCostResponseIncotermEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBuyerListingLandedCostResponseIncotermEnumTypeTransformer] instance.
-  static GetBuyerListingLandedCostResponseIncotermEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerListingLandedCostResponseIncotermEnumTypeTransformer? _instance;
 }
 
 

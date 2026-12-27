@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,11 +14,11 @@ class GetCosmDesignerTermResponseData {
   /// Returns a new [GetCosmDesignerTermResponseData] instance.
   GetCosmDesignerTermResponseData({
     this.policy,
-    @required this.chainUnlocked,
-    @required this.rates,
+    required this.chainUnlocked,
+    required this.rates,
   });
 
-  GetCosmDesignerTermResponseDataPolicy policy;
+  GetCosmDesignerTermResponseDataPolicy? policy;
 
   bool chainUnlocked;
 
@@ -26,75 +26,103 @@ class GetCosmDesignerTermResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCosmDesignerTermResponseData &&
-     other.policy == policy &&
-     other.chainUnlocked == chainUnlocked &&
-     other.rates == rates;
+    other.policy == policy &&
+    other.chainUnlocked == chainUnlocked &&
+    other.rates == rates;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (policy == null ? 0 : policy.hashCode) +
-    (chainUnlocked == null ? 0 : chainUnlocked.hashCode) +
-    (rates == null ? 0 : rates.hashCode);
+    // ignore: unnecessary_parenthesis
+    (policy == null ? 0 : policy!.hashCode) +
+    (chainUnlocked.hashCode) +
+    (rates.hashCode);
 
   @override
   String toString() => 'GetCosmDesignerTermResponseData[policy=$policy, chainUnlocked=$chainUnlocked, rates=$rates]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (policy != null) {
-      json[r'policy'] = policy;
+    if (this.policy != null) {
+      json[r'policy'] = this.policy;
+    } else {
+      json[r'policy'] = null;
     }
-      json[r'chainUnlocked'] = chainUnlocked;
-      json[r'rates'] = rates;
+      json[r'chainUnlocked'] = this.chainUnlocked;
+      json[r'rates'] = this.rates;
     return json;
   }
 
   /// Returns a new [GetCosmDesignerTermResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetCosmDesignerTermResponseData fromJson(dynamic value) {
+  static GetCosmDesignerTermResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'chainUnlocked'), 'Required key "GetCosmDesignerTermResponseData[chainUnlocked]" is missing from JSON.');
+        assert(json[r'chainUnlocked'] != null, 'Required key "GetCosmDesignerTermResponseData[chainUnlocked]" has a null value in JSON.');
+        assert(json.containsKey(r'rates'), 'Required key "GetCosmDesignerTermResponseData[rates]" is missing from JSON.');
+        assert(json[r'rates'] != null, 'Required key "GetCosmDesignerTermResponseData[rates]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetCosmDesignerTermResponseData(
         policy: GetCosmDesignerTermResponseDataPolicy.fromJson(json[r'policy']),
-        chainUnlocked: mapValueOfType<bool>(json, r'chainUnlocked'),
-        rates: GetCosmDesignerTermResponseDataRates.fromJson(json[r'rates']),
+        chainUnlocked: mapValueOfType<bool>(json, r'chainUnlocked')!,
+        rates: GetCosmDesignerTermResponseDataRates.fromJson(json[r'rates'])!,
       );
     }
     return null;
   }
 
-  static List<GetCosmDesignerTermResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCosmDesignerTermResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCosmDesignerTermResponseData>[];
+  static List<GetCosmDesignerTermResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCosmDesignerTermResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCosmDesignerTermResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetCosmDesignerTermResponseData> mapFromJson(dynamic json) {
     final map = <String, GetCosmDesignerTermResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetCosmDesignerTermResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetCosmDesignerTermResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetCosmDesignerTermResponseData-objects as value to a dart map
-  static Map<String, List<GetCosmDesignerTermResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetCosmDesignerTermResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetCosmDesignerTermResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetCosmDesignerTermResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetCosmDesignerTermResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'chainUnlocked',
+    'rates',
+  };
 }
 

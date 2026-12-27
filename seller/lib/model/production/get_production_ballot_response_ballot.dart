@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,19 +13,19 @@ part of openapi.api;
 class GetProductionBallotResponseBallot {
   /// Returns a new [GetProductionBallotResponseBallot] instance.
   GetProductionBallotResponseBallot({
-    @required this.candidateId,
-    @required this.name,
+    required this.candidateId,
+    required this.name,
     this.imageUrl,
-    @required this.status,
-    @required this.votes,
-    @required this.mine,
+    required this.status,
+    required this.votes,
+    required this.mine,
   });
 
   String candidateId;
 
   String name;
 
-  String imageUrl;
+  String? imageUrl;
 
   String status;
 
@@ -36,89 +36,124 @@ class GetProductionBallotResponseBallot {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetProductionBallotResponseBallot &&
-     other.candidateId == candidateId &&
-     other.name == name &&
-     other.imageUrl == imageUrl &&
-     other.status == status &&
-     other.votes == votes &&
-     other.mine == mine;
+    other.candidateId == candidateId &&
+    other.name == name &&
+    other.imageUrl == imageUrl &&
+    other.status == status &&
+    other.votes == votes &&
+    other.mine == mine;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (candidateId == null ? 0 : candidateId.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (votes == null ? 0 : votes.hashCode) +
-    (mine == null ? 0 : mine.hashCode);
+    // ignore: unnecessary_parenthesis
+    (candidateId.hashCode) +
+    (name.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (status.hashCode) +
+    (votes.hashCode) +
+    (mine.hashCode);
 
   @override
   String toString() => 'GetProductionBallotResponseBallot[candidateId=$candidateId, name=$name, imageUrl=$imageUrl, status=$status, votes=$votes, mine=$mine]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'candidateId'] = candidateId;
-      json[r'name'] = name;
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+      json[r'candidateId'] = this.candidateId;
+      json[r'name'] = this.name;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-      json[r'status'] = status;
-      json[r'votes'] = votes;
-      json[r'mine'] = mine;
+      json[r'status'] = this.status;
+      json[r'votes'] = this.votes;
+      json[r'mine'] = this.mine;
     return json;
   }
 
   /// Returns a new [GetProductionBallotResponseBallot] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetProductionBallotResponseBallot fromJson(dynamic value) {
+  static GetProductionBallotResponseBallot? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'candidateId'), 'Required key "GetProductionBallotResponseBallot[candidateId]" is missing from JSON.');
+        assert(json[r'candidateId'] != null, 'Required key "GetProductionBallotResponseBallot[candidateId]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetProductionBallotResponseBallot[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetProductionBallotResponseBallot[name]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetProductionBallotResponseBallot[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetProductionBallotResponseBallot[status]" has a null value in JSON.');
+        assert(json.containsKey(r'votes'), 'Required key "GetProductionBallotResponseBallot[votes]" is missing from JSON.');
+        assert(json[r'votes'] != null, 'Required key "GetProductionBallotResponseBallot[votes]" has a null value in JSON.');
+        assert(json.containsKey(r'mine'), 'Required key "GetProductionBallotResponseBallot[mine]" is missing from JSON.');
+        assert(json[r'mine'] != null, 'Required key "GetProductionBallotResponseBallot[mine]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetProductionBallotResponseBallot(
-        candidateId: mapValueOfType<String>(json, r'candidateId'),
-        name: mapValueOfType<String>(json, r'name'),
+        candidateId: mapValueOfType<String>(json, r'candidateId')!,
+        name: mapValueOfType<String>(json, r'name')!,
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
-        status: mapValueOfType<String>(json, r'status'),
-        votes: json[r'votes'] == null
-          ? null
-          : num.parse(json[r'votes'].toString()),
-        mine: mapValueOfType<bool>(json, r'mine'),
+        status: mapValueOfType<String>(json, r'status')!,
+        votes: num.parse('${json[r'votes']}'),
+        mine: mapValueOfType<bool>(json, r'mine')!,
       );
     }
     return null;
   }
 
-  static List<GetProductionBallotResponseBallot> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetProductionBallotResponseBallot.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetProductionBallotResponseBallot>[];
+  static List<GetProductionBallotResponseBallot> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetProductionBallotResponseBallot>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetProductionBallotResponseBallot.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetProductionBallotResponseBallot> mapFromJson(dynamic json) {
     final map = <String, GetProductionBallotResponseBallot>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetProductionBallotResponseBallot.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetProductionBallotResponseBallot.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetProductionBallotResponseBallot-objects as value to a dart map
-  static Map<String, List<GetProductionBallotResponseBallot>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetProductionBallotResponseBallot>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetProductionBallotResponseBallot>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetProductionBallotResponseBallot.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetProductionBallotResponseBallot.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'candidateId',
+    'name',
+    'status',
+    'votes',
+    'mine',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class ListCreatorExperienceKeysItem {
   /// Returns a new [ListCreatorExperienceKeysItem] instance.
   ListCreatorExperienceKeysItem({
-    @required this.id,
-    @required this.name,
-    @required this.prefix,
-    @required this.environment,
+    required this.id,
+    required this.name,
+    required this.prefix,
+    required this.environment,
     this.scopes = const [],
     this.experienceIds = const [],
     this.ipAllowlist = const [],
@@ -24,7 +24,7 @@ class ListCreatorExperienceKeysItem {
     this.lastUsedAt,
     this.lastUsedIp,
     this.rotatedFromId,
-    @required this.createdAt,
+    required this.createdAt,
   });
 
   String id;
@@ -41,135 +41,187 @@ class ListCreatorExperienceKeysItem {
 
   List<String> ipAllowlist;
 
-  String expiresAt;
+  String? expiresAt;
 
-  String lastUsedAt;
+  String? lastUsedAt;
 
-  String lastUsedIp;
+  String? lastUsedIp;
 
-  String rotatedFromId;
+  String? rotatedFromId;
 
   String createdAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListCreatorExperienceKeysItem &&
-     other.id == id &&
-     other.name == name &&
-     other.prefix == prefix &&
-     other.environment == environment &&
-     other.scopes == scopes &&
-     other.experienceIds == experienceIds &&
-     other.ipAllowlist == ipAllowlist &&
-     other.expiresAt == expiresAt &&
-     other.lastUsedAt == lastUsedAt &&
-     other.lastUsedIp == lastUsedIp &&
-     other.rotatedFromId == rotatedFromId &&
-     other.createdAt == createdAt;
+    other.id == id &&
+    other.name == name &&
+    other.prefix == prefix &&
+    other.environment == environment &&
+    _deepEquality.equals(other.scopes, scopes) &&
+    _deepEquality.equals(other.experienceIds, experienceIds) &&
+    _deepEquality.equals(other.ipAllowlist, ipAllowlist) &&
+    other.expiresAt == expiresAt &&
+    other.lastUsedAt == lastUsedAt &&
+    other.lastUsedIp == lastUsedIp &&
+    other.rotatedFromId == rotatedFromId &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (prefix == null ? 0 : prefix.hashCode) +
-    (environment == null ? 0 : environment.hashCode) +
-    (scopes == null ? 0 : scopes.hashCode) +
-    (experienceIds == null ? 0 : experienceIds.hashCode) +
-    (ipAllowlist == null ? 0 : ipAllowlist.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (lastUsedAt == null ? 0 : lastUsedAt.hashCode) +
-    (lastUsedIp == null ? 0 : lastUsedIp.hashCode) +
-    (rotatedFromId == null ? 0 : rotatedFromId.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (name.hashCode) +
+    (prefix.hashCode) +
+    (environment.hashCode) +
+    (scopes.hashCode) +
+    (experienceIds.hashCode) +
+    (ipAllowlist.hashCode) +
+    (expiresAt == null ? 0 : expiresAt!.hashCode) +
+    (lastUsedAt == null ? 0 : lastUsedAt!.hashCode) +
+    (lastUsedIp == null ? 0 : lastUsedIp!.hashCode) +
+    (rotatedFromId == null ? 0 : rotatedFromId!.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'ListCreatorExperienceKeysItem[id=$id, name=$name, prefix=$prefix, environment=$environment, scopes=$scopes, experienceIds=$experienceIds, ipAllowlist=$ipAllowlist, expiresAt=$expiresAt, lastUsedAt=$lastUsedAt, lastUsedIp=$lastUsedIp, rotatedFromId=$rotatedFromId, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'name'] = name;
-      json[r'prefix'] = prefix;
-      json[r'environment'] = environment;
-      json[r'scopes'] = scopes;
-      json[r'experienceIds'] = experienceIds;
-      json[r'ipAllowlist'] = ipAllowlist;
-    if (expiresAt != null) {
-      json[r'expiresAt'] = expiresAt;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+      json[r'prefix'] = this.prefix;
+      json[r'environment'] = this.environment;
+      json[r'scopes'] = this.scopes;
+      json[r'experienceIds'] = this.experienceIds;
+      json[r'ipAllowlist'] = this.ipAllowlist;
+    if (this.expiresAt != null) {
+      json[r'expiresAt'] = this.expiresAt;
+    } else {
+      json[r'expiresAt'] = null;
     }
-    if (lastUsedAt != null) {
-      json[r'lastUsedAt'] = lastUsedAt;
+    if (this.lastUsedAt != null) {
+      json[r'lastUsedAt'] = this.lastUsedAt;
+    } else {
+      json[r'lastUsedAt'] = null;
     }
-    if (lastUsedIp != null) {
-      json[r'lastUsedIp'] = lastUsedIp;
+    if (this.lastUsedIp != null) {
+      json[r'lastUsedIp'] = this.lastUsedIp;
+    } else {
+      json[r'lastUsedIp'] = null;
     }
-    if (rotatedFromId != null) {
-      json[r'rotatedFromId'] = rotatedFromId;
+    if (this.rotatedFromId != null) {
+      json[r'rotatedFromId'] = this.rotatedFromId;
+    } else {
+      json[r'rotatedFromId'] = null;
     }
-      json[r'createdAt'] = createdAt;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [ListCreatorExperienceKeysItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListCreatorExperienceKeysItem fromJson(dynamic value) {
+  static ListCreatorExperienceKeysItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListCreatorExperienceKeysItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListCreatorExperienceKeysItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListCreatorExperienceKeysItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListCreatorExperienceKeysItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'prefix'), 'Required key "ListCreatorExperienceKeysItem[prefix]" is missing from JSON.');
+        assert(json[r'prefix'] != null, 'Required key "ListCreatorExperienceKeysItem[prefix]" has a null value in JSON.');
+        assert(json.containsKey(r'environment'), 'Required key "ListCreatorExperienceKeysItem[environment]" is missing from JSON.');
+        assert(json[r'environment'] != null, 'Required key "ListCreatorExperienceKeysItem[environment]" has a null value in JSON.');
+        assert(json.containsKey(r'scopes'), 'Required key "ListCreatorExperienceKeysItem[scopes]" is missing from JSON.');
+        assert(json[r'scopes'] != null, 'Required key "ListCreatorExperienceKeysItem[scopes]" has a null value in JSON.');
+        assert(json.containsKey(r'experienceIds'), 'Required key "ListCreatorExperienceKeysItem[experienceIds]" is missing from JSON.');
+        assert(json[r'experienceIds'] != null, 'Required key "ListCreatorExperienceKeysItem[experienceIds]" has a null value in JSON.');
+        assert(json.containsKey(r'ipAllowlist'), 'Required key "ListCreatorExperienceKeysItem[ipAllowlist]" is missing from JSON.');
+        assert(json[r'ipAllowlist'] != null, 'Required key "ListCreatorExperienceKeysItem[ipAllowlist]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListCreatorExperienceKeysItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListCreatorExperienceKeysItem[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListCreatorExperienceKeysItem(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
-        prefix: mapValueOfType<String>(json, r'prefix'),
-        environment: mapValueOfType<String>(json, r'environment'),
-        scopes: json[r'scopes'] is List
-          ? (json[r'scopes'] as List).cast<String>()
-          : null,
-        experienceIds: json[r'experienceIds'] is List
-          ? (json[r'experienceIds'] as List).cast<String>()
-          : null,
-        ipAllowlist: json[r'ipAllowlist'] is List
-          ? (json[r'ipAllowlist'] as List).cast<String>()
-          : null,
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        prefix: mapValueOfType<String>(json, r'prefix')!,
+        environment: mapValueOfType<String>(json, r'environment')!,
+        scopes: json[r'scopes'] is Iterable
+            ? (json[r'scopes'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        experienceIds: json[r'experienceIds'] is Iterable
+            ? (json[r'experienceIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        ipAllowlist: json[r'ipAllowlist'] is Iterable
+            ? (json[r'ipAllowlist'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         expiresAt: mapValueOfType<String>(json, r'expiresAt'),
         lastUsedAt: mapValueOfType<String>(json, r'lastUsedAt'),
         lastUsedIp: mapValueOfType<String>(json, r'lastUsedIp'),
         rotatedFromId: mapValueOfType<String>(json, r'rotatedFromId'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<ListCreatorExperienceKeysItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorExperienceKeysItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorExperienceKeysItem>[];
+  static List<ListCreatorExperienceKeysItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorExperienceKeysItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorExperienceKeysItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListCreatorExperienceKeysItem> mapFromJson(dynamic json) {
     final map = <String, ListCreatorExperienceKeysItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListCreatorExperienceKeysItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListCreatorExperienceKeysItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListCreatorExperienceKeysItem-objects as value to a dart map
-  static Map<String, List<ListCreatorExperienceKeysItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListCreatorExperienceKeysItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListCreatorExperienceKeysItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListCreatorExperienceKeysItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListCreatorExperienceKeysItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'name',
+    'prefix',
+    'environment',
+    'scopes',
+    'experienceIds',
+    'ipAllowlist',
+    'createdAt',
+  };
 }
 

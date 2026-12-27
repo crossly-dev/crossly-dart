@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -18,38 +18,44 @@ class GetWebhookDeliveryResponseResponse {
     this.durationMs,
   });
 
-  num statusCode;
+  num? statusCode;
 
-  String body;
+  String? body;
 
-  num durationMs;
+  num? durationMs;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWebhookDeliveryResponseResponse &&
-     other.statusCode == statusCode &&
-     other.body == body &&
-     other.durationMs == durationMs;
+    other.statusCode == statusCode &&
+    other.body == body &&
+    other.durationMs == durationMs;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (statusCode == null ? 0 : statusCode.hashCode) +
-    (body == null ? 0 : body.hashCode) +
-    (durationMs == null ? 0 : durationMs.hashCode);
+    // ignore: unnecessary_parenthesis
+    (statusCode == null ? 0 : statusCode!.hashCode) +
+    (body == null ? 0 : body!.hashCode) +
+    (durationMs == null ? 0 : durationMs!.hashCode);
 
   @override
   String toString() => 'GetWebhookDeliveryResponseResponse[statusCode=$statusCode, body=$body, durationMs=$durationMs]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (statusCode != null) {
-      json[r'statusCode'] = statusCode;
+    if (this.statusCode != null) {
+      json[r'statusCode'] = this.statusCode;
+    } else {
+      json[r'statusCode'] = null;
     }
-    if (body != null) {
-      json[r'body'] = body;
+    if (this.body != null) {
+      json[r'body'] = this.body;
+    } else {
+      json[r'body'] = null;
     }
-    if (durationMs != null) {
-      json[r'durationMs'] = durationMs;
+    if (this.durationMs != null) {
+      json[r'durationMs'] = this.durationMs;
+    } else {
+      json[r'durationMs'] = null;
     }
     return json;
   }
@@ -57,52 +63,72 @@ class GetWebhookDeliveryResponseResponse {
   /// Returns a new [GetWebhookDeliveryResponseResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWebhookDeliveryResponseResponse fromJson(dynamic value) {
+  static GetWebhookDeliveryResponseResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetWebhookDeliveryResponseResponse(
         statusCode: json[r'statusCode'] == null
-          ? null
-          : num.parse(json[r'statusCode'].toString()),
+            ? null
+            : num.parse('${json[r'statusCode']}'),
         body: mapValueOfType<String>(json, r'body'),
         durationMs: json[r'durationMs'] == null
-          ? null
-          : num.parse(json[r'durationMs'].toString()),
+            ? null
+            : num.parse('${json[r'durationMs']}'),
       );
     }
     return null;
   }
 
-  static List<GetWebhookDeliveryResponseResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWebhookDeliveryResponseResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWebhookDeliveryResponseResponse>[];
+  static List<GetWebhookDeliveryResponseResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWebhookDeliveryResponseResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWebhookDeliveryResponseResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWebhookDeliveryResponseResponse> mapFromJson(dynamic json) {
     final map = <String, GetWebhookDeliveryResponseResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWebhookDeliveryResponseResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWebhookDeliveryResponseResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWebhookDeliveryResponseResponse-objects as value to a dart map
-  static Map<String, List<GetWebhookDeliveryResponseResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWebhookDeliveryResponseResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWebhookDeliveryResponseResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWebhookDeliveryResponseResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWebhookDeliveryResponseResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

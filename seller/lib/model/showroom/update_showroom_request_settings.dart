@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class UpdateShowroomRequestSettings {
   /// Returns a new [UpdateShowroomRequestSettings] instance.
   UpdateShowroomRequestSettings({
-    @required this.visibility,
-    @required this.openToAll,
+    required this.visibility,
+    required this.openToAll,
     this.groupBy = const [],
     this.sortBy = const [],
-    @required this.overlay,
+    required this.overlay,
     this.autoIncludeInventory,
     this.hours,
   });
@@ -35,46 +35,56 @@ class UpdateShowroomRequestSettings {
   UpdateShowroomRequestSettingsOverlayEnum overlay;
 
   /// Opt-in: stand every live item of the store on its fixtures automatically. Off (the default for a new showroom) = the showroom shows exactly what is pinned. Omitted on a write = unchanged.
-  bool autoIncludeInventory;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? autoIncludeInventory;
 
-  UpdateShowroom2ResponseDataSettingsHours hours;
+  UpdateShowroom2ResponseDataSettingsHours? hours;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateShowroomRequestSettings &&
-     other.visibility == visibility &&
-     other.openToAll == openToAll &&
-     other.groupBy == groupBy &&
-     other.sortBy == sortBy &&
-     other.overlay == overlay &&
-     other.autoIncludeInventory == autoIncludeInventory &&
-     other.hours == hours;
+    other.visibility == visibility &&
+    other.openToAll == openToAll &&
+    _deepEquality.equals(other.groupBy, groupBy) &&
+    _deepEquality.equals(other.sortBy, sortBy) &&
+    other.overlay == overlay &&
+    other.autoIncludeInventory == autoIncludeInventory &&
+    other.hours == hours;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (visibility == null ? 0 : visibility.hashCode) +
-    (openToAll == null ? 0 : openToAll.hashCode) +
-    (groupBy == null ? 0 : groupBy.hashCode) +
-    (sortBy == null ? 0 : sortBy.hashCode) +
-    (overlay == null ? 0 : overlay.hashCode) +
-    (autoIncludeInventory == null ? 0 : autoIncludeInventory.hashCode) +
-    (hours == null ? 0 : hours.hashCode);
+    // ignore: unnecessary_parenthesis
+    (visibility.hashCode) +
+    (openToAll.hashCode) +
+    (groupBy.hashCode) +
+    (sortBy.hashCode) +
+    (overlay.hashCode) +
+    (autoIncludeInventory == null ? 0 : autoIncludeInventory!.hashCode) +
+    (hours == null ? 0 : hours!.hashCode);
 
   @override
   String toString() => 'UpdateShowroomRequestSettings[visibility=$visibility, openToAll=$openToAll, groupBy=$groupBy, sortBy=$sortBy, overlay=$overlay, autoIncludeInventory=$autoIncludeInventory, hours=$hours]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'visibility'] = visibility;
-      json[r'openToAll'] = openToAll;
-      json[r'groupBy'] = groupBy;
-      json[r'sortBy'] = sortBy;
-      json[r'overlay'] = overlay;
-    if (autoIncludeInventory != null) {
-      json[r'autoIncludeInventory'] = autoIncludeInventory;
+      json[r'visibility'] = this.visibility;
+      json[r'openToAll'] = this.openToAll;
+      json[r'groupBy'] = this.groupBy;
+      json[r'sortBy'] = this.sortBy;
+      json[r'overlay'] = this.overlay;
+    if (this.autoIncludeInventory != null) {
+      json[r'autoIncludeInventory'] = this.autoIncludeInventory;
+    } else {
+      json[r'autoIncludeInventory'] = null;
     }
-    if (hours != null) {
-      json[r'hours'] = hours;
+    if (this.hours != null) {
+      json[r'hours'] = this.hours;
+    } else {
+      json[r'hours'] = null;
     }
     return json;
   }
@@ -82,15 +92,33 @@ class UpdateShowroomRequestSettings {
   /// Returns a new [UpdateShowroomRequestSettings] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateShowroomRequestSettings fromJson(dynamic value) {
+  static UpdateShowroomRequestSettings? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'visibility'), 'Required key "UpdateShowroomRequestSettings[visibility]" is missing from JSON.');
+        assert(json[r'visibility'] != null, 'Required key "UpdateShowroomRequestSettings[visibility]" has a null value in JSON.');
+        assert(json.containsKey(r'openToAll'), 'Required key "UpdateShowroomRequestSettings[openToAll]" is missing from JSON.');
+        assert(json[r'openToAll'] != null, 'Required key "UpdateShowroomRequestSettings[openToAll]" has a null value in JSON.');
+        assert(json.containsKey(r'groupBy'), 'Required key "UpdateShowroomRequestSettings[groupBy]" is missing from JSON.');
+        assert(json[r'groupBy'] != null, 'Required key "UpdateShowroomRequestSettings[groupBy]" has a null value in JSON.');
+        assert(json.containsKey(r'sortBy'), 'Required key "UpdateShowroomRequestSettings[sortBy]" is missing from JSON.');
+        assert(json[r'sortBy'] != null, 'Required key "UpdateShowroomRequestSettings[sortBy]" has a null value in JSON.');
+        assert(json.containsKey(r'overlay'), 'Required key "UpdateShowroomRequestSettings[overlay]" is missing from JSON.');
+        assert(json[r'overlay'] != null, 'Required key "UpdateShowroomRequestSettings[overlay]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateShowroomRequestSettings(
-        visibility: UpdateShowroomRequestSettingsVisibilityEnum.fromJson(json[r'visibility']),
-        openToAll: mapValueOfType<bool>(json, r'openToAll'),
+        visibility: UpdateShowroomRequestSettingsVisibilityEnum.fromJson(json[r'visibility'])!,
+        openToAll: mapValueOfType<bool>(json, r'openToAll')!,
         groupBy: UpdateShowroomRequestSettingsGroupByItem.listFromJson(json[r'groupBy']),
         sortBy: UpdateShowroomRequestSettingsSortByItem.listFromJson(json[r'sortBy']),
-        overlay: UpdateShowroomRequestSettingsOverlayEnum.fromJson(json[r'overlay']),
+        overlay: UpdateShowroomRequestSettingsOverlayEnum.fromJson(json[r'overlay'])!,
         autoIncludeInventory: mapValueOfType<bool>(json, r'autoIncludeInventory'),
         hours: UpdateShowroom2ResponseDataSettingsHours.fromJson(json[r'hours']),
       );
@@ -98,70 +126,93 @@ class UpdateShowroomRequestSettings {
     return null;
   }
 
-  static List<UpdateShowroomRequestSettings> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroomRequestSettings.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroomRequestSettings>[];
+  static List<UpdateShowroomRequestSettings> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroomRequestSettings>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroomRequestSettings.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateShowroomRequestSettings> mapFromJson(dynamic json) {
     final map = <String, UpdateShowroomRequestSettings>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateShowroomRequestSettings.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateShowroomRequestSettings.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateShowroomRequestSettings-objects as value to a dart map
-  static Map<String, List<UpdateShowroomRequestSettings>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateShowroomRequestSettings>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateShowroomRequestSettings>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateShowroomRequestSettings.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateShowroomRequestSettings.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'visibility',
+    'openToAll',
+    'groupBy',
+    'sortBy',
+    'overlay',
+  };
 }
 
 
-class UpdateShowroomRequestSettingsVisibilityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroomRequestSettingsVisibilityEnum._(this.value);
+enum UpdateShowroomRequestSettingsVisibilityEnum {
+  unlisted._(r'unlisted'),
+  private._(r'private'),
+  public._(r'public'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroomRequestSettingsVisibilityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const private = UpdateShowroomRequestSettingsVisibilityEnum._(r'private');
-  static const unlisted = UpdateShowroomRequestSettingsVisibilityEnum._(r'unlisted');
-  static const public = UpdateShowroomRequestSettingsVisibilityEnum._(r'public');
+  /// Returns the instance of [UpdateShowroomRequestSettingsVisibilityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroomRequestSettingsVisibilityEnum? fromJson(dynamic value) => UpdateShowroomRequestSettingsVisibilityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroomRequestSettingsVisibilityEnum].
-  static const values = <UpdateShowroomRequestSettingsVisibilityEnum>[
-    private,
-    unlisted,
-    public,
-  ];
-
-  static UpdateShowroomRequestSettingsVisibilityEnum fromJson(dynamic value) =>
-    UpdateShowroomRequestSettingsVisibilityEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroomRequestSettingsVisibilityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroomRequestSettingsVisibilityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroomRequestSettingsVisibilityEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroomRequestSettingsVisibilityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroomRequestSettingsVisibilityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroomRequestSettingsVisibilityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroomRequestSettingsVisibilityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroomRequestSettingsVisibilityEnum] to String,
@@ -171,9 +222,10 @@ class UpdateShowroomRequestSettingsVisibilityEnumTypeTransformer {
 
   const UpdateShowroomRequestSettingsVisibilityEnumTypeTransformer._();
 
-  String encode(UpdateShowroomRequestSettingsVisibilityEnum data) => data.value;
+  String encode(UpdateShowroomRequestSettingsVisibilityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroomRequestSettingsVisibilityEnum.
+  /// Returns the instance of [UpdateShowroomRequestSettingsVisibilityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -181,14 +233,17 @@ class UpdateShowroomRequestSettingsVisibilityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroomRequestSettingsVisibilityEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroomRequestSettingsVisibilityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroomRequestSettingsVisibilityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'private': return UpdateShowroomRequestSettingsVisibilityEnum.private;
+      switch (data) {
         case r'unlisted': return UpdateShowroomRequestSettingsVisibilityEnum.unlisted;
+        case r'private': return UpdateShowroomRequestSettingsVisibilityEnum.private;
         case r'public': return UpdateShowroomRequestSettingsVisibilityEnum.public;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -196,44 +251,49 @@ class UpdateShowroomRequestSettingsVisibilityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroomRequestSettingsVisibilityEnumTypeTransformer] instance.
-  static UpdateShowroomRequestSettingsVisibilityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroomRequestSettingsVisibilityEnumTypeTransformer? _instance;
 }
 
 
 /// The owner's default overlay in the 3D room (aging stock, capital held, listing status).
-class UpdateShowroomRequestSettingsOverlayEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroomRequestSettingsOverlayEnum._(this.value);
+enum UpdateShowroomRequestSettingsOverlayEnum {
+  status._(r'status'),
+  valueOption._(r'value'),
+  none._(r'none'),
+  aging._(r'aging'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroomRequestSettingsOverlayEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const status = UpdateShowroomRequestSettingsOverlayEnum._(r'status');
-  static const none = UpdateShowroomRequestSettingsOverlayEnum._(r'none');
-  static const valueOption = UpdateShowroomRequestSettingsOverlayEnum._(r'value');
-  static const aging = UpdateShowroomRequestSettingsOverlayEnum._(r'aging');
+  /// Returns the instance of [UpdateShowroomRequestSettingsOverlayEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroomRequestSettingsOverlayEnum? fromJson(dynamic value) => UpdateShowroomRequestSettingsOverlayEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroomRequestSettingsOverlayEnum].
-  static const values = <UpdateShowroomRequestSettingsOverlayEnum>[
-    status,
-    none,
-    valueOption,
-    aging,
-  ];
-
-  static UpdateShowroomRequestSettingsOverlayEnum fromJson(dynamic value) =>
-    UpdateShowroomRequestSettingsOverlayEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroomRequestSettingsOverlayEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroomRequestSettingsOverlayEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroomRequestSettingsOverlayEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroomRequestSettingsOverlayEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroomRequestSettingsOverlayEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroomRequestSettingsOverlayEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroomRequestSettingsOverlayEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroomRequestSettingsOverlayEnum] to String,
@@ -243,9 +303,10 @@ class UpdateShowroomRequestSettingsOverlayEnumTypeTransformer {
 
   const UpdateShowroomRequestSettingsOverlayEnumTypeTransformer._();
 
-  String encode(UpdateShowroomRequestSettingsOverlayEnum data) => data.value;
+  String encode(UpdateShowroomRequestSettingsOverlayEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroomRequestSettingsOverlayEnum.
+  /// Returns the instance of [UpdateShowroomRequestSettingsOverlayEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -253,15 +314,18 @@ class UpdateShowroomRequestSettingsOverlayEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroomRequestSettingsOverlayEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroomRequestSettingsOverlayEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroomRequestSettingsOverlayEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'status': return UpdateShowroomRequestSettingsOverlayEnum.status;
-        case r'none': return UpdateShowroomRequestSettingsOverlayEnum.none;
         case r'value': return UpdateShowroomRequestSettingsOverlayEnum.valueOption;
+        case r'none': return UpdateShowroomRequestSettingsOverlayEnum.none;
         case r'aging': return UpdateShowroomRequestSettingsOverlayEnum.aging;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -269,8 +333,8 @@ class UpdateShowroomRequestSettingsOverlayEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroomRequestSettingsOverlayEnumTypeTransformer] instance.
-  static UpdateShowroomRequestSettingsOverlayEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroomRequestSettingsOverlayEnumTypeTransformer? _instance;
 }
 
 

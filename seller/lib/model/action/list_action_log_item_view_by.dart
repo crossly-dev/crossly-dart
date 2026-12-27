@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class ListActionLogItemViewBy {
   /// Returns a new [ListActionLogItemViewBy] instance.
   ListActionLogItemViewBy({
-    @required this.label,
-    @required this.kind,
+    required this.label,
+    required this.kind,
   });
 
   String label;
@@ -23,113 +23,140 @@ class ListActionLogItemViewBy {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListActionLogItemViewBy &&
-     other.label == label &&
-     other.kind == kind;
+    other.label == label &&
+    other.kind == kind;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (label == null ? 0 : label.hashCode) +
-    (kind == null ? 0 : kind.hashCode);
+    // ignore: unnecessary_parenthesis
+    (label.hashCode) +
+    (kind.hashCode);
 
   @override
   String toString() => 'ListActionLogItemViewBy[label=$label, kind=$kind]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'label'] = label;
-      json[r'kind'] = kind;
+      json[r'label'] = this.label;
+      json[r'kind'] = this.kind;
     return json;
   }
 
   /// Returns a new [ListActionLogItemViewBy] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListActionLogItemViewBy fromJson(dynamic value) {
+  static ListActionLogItemViewBy? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'label'), 'Required key "ListActionLogItemViewBy[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "ListActionLogItemViewBy[label]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "ListActionLogItemViewBy[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "ListActionLogItemViewBy[kind]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListActionLogItemViewBy(
-        label: mapValueOfType<String>(json, r'label'),
-        kind: ListActionLogItemViewByKindEnum.fromJson(json[r'kind']),
+        label: mapValueOfType<String>(json, r'label')!,
+        kind: ListActionLogItemViewByKindEnum.fromJson(json[r'kind'])!,
       );
     }
     return null;
   }
 
-  static List<ListActionLogItemViewBy> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListActionLogItemViewBy.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListActionLogItemViewBy>[];
+  static List<ListActionLogItemViewBy> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListActionLogItemViewBy>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListActionLogItemViewBy.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListActionLogItemViewBy> mapFromJson(dynamic json) {
     final map = <String, ListActionLogItemViewBy>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListActionLogItemViewBy.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListActionLogItemViewBy.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListActionLogItemViewBy-objects as value to a dart map
-  static Map<String, List<ListActionLogItemViewBy>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListActionLogItemViewBy>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListActionLogItemViewBy>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListActionLogItemViewBy.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListActionLogItemViewBy.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'label',
+    'kind',
+  };
 }
 
 
-class ListActionLogItemViewByKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListActionLogItemViewByKindEnum._(this.value);
+enum ListActionLogItemViewByKindEnum {
+  unknown._(r'unknown'),
+  app._(r'app'),
+  person._(r'person'),
+  rule._(r'rule'),
+  sale._(r'sale'),
+  bulk._(r'bulk'),
+  schedule._(r'schedule'),
+  system._(r'system'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListActionLogItemViewByKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const app = ListActionLogItemViewByKindEnum._(r'app');
-  static const unknown = ListActionLogItemViewByKindEnum._(r'unknown');
-  static const person = ListActionLogItemViewByKindEnum._(r'person');
-  static const rule = ListActionLogItemViewByKindEnum._(r'rule');
-  static const sale = ListActionLogItemViewByKindEnum._(r'sale');
-  static const bulk = ListActionLogItemViewByKindEnum._(r'bulk');
-  static const schedule = ListActionLogItemViewByKindEnum._(r'schedule');
-  static const system = ListActionLogItemViewByKindEnum._(r'system');
+  /// Returns the instance of [ListActionLogItemViewByKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListActionLogItemViewByKindEnum? fromJson(dynamic value) => ListActionLogItemViewByKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListActionLogItemViewByKindEnum].
-  static const values = <ListActionLogItemViewByKindEnum>[
-    app,
-    unknown,
-    person,
-    rule,
-    sale,
-    bulk,
-    schedule,
-    system,
-  ];
-
-  static ListActionLogItemViewByKindEnum fromJson(dynamic value) =>
-    ListActionLogItemViewByKindEnumTypeTransformer().decode(value);
-
-  static List<ListActionLogItemViewByKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListActionLogItemViewByKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListActionLogItemViewByKindEnum>[];
+  /// Returns a [List] containing instances of [ListActionLogItemViewByKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListActionLogItemViewByKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListActionLogItemViewByKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListActionLogItemViewByKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListActionLogItemViewByKindEnum] to String,
@@ -139,9 +166,10 @@ class ListActionLogItemViewByKindEnumTypeTransformer {
 
   const ListActionLogItemViewByKindEnumTypeTransformer._();
 
-  String encode(ListActionLogItemViewByKindEnum data) => data.value;
+  String encode(ListActionLogItemViewByKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListActionLogItemViewByKindEnum.
+  /// Returns the instance of [ListActionLogItemViewByKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -149,11 +177,14 @@ class ListActionLogItemViewByKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListActionLogItemViewByKindEnum decode(dynamic data, {bool allowNull}) {
+  ListActionLogItemViewByKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListActionLogItemViewByKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'app': return ListActionLogItemViewByKindEnum.app;
+      switch (data) {
         case r'unknown': return ListActionLogItemViewByKindEnum.unknown;
+        case r'app': return ListActionLogItemViewByKindEnum.app;
         case r'person': return ListActionLogItemViewByKindEnum.person;
         case r'rule': return ListActionLogItemViewByKindEnum.rule;
         case r'sale': return ListActionLogItemViewByKindEnum.sale;
@@ -161,7 +192,7 @@ class ListActionLogItemViewByKindEnumTypeTransformer {
         case r'schedule': return ListActionLogItemViewByKindEnum.schedule;
         case r'system': return ListActionLogItemViewByKindEnum.system;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -169,8 +200,8 @@ class ListActionLogItemViewByKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListActionLogItemViewByKindEnumTypeTransformer] instance.
-  static ListActionLogItemViewByKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListActionLogItemViewByKindEnumTypeTransformer? _instance;
 }
 
 

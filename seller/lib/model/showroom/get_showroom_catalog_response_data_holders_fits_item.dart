@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,42 +11,45 @@
 part of openapi.api;
 
 
-class GetShowroomCatalogResponseDataHoldersFitsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetShowroomCatalogResponseDataHoldersFitsItem._(this.value);
+enum GetShowroomCatalogResponseDataHoldersFitsItem {
+  table._(r'table'),
+  bin._(r'bin'),
+  case_._(r'case'),
+  shelf._(r'shelf'),
+  wall._(r'wall'),
+  rack._(r'rack'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetShowroomCatalogResponseDataHoldersFitsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const table = GetShowroomCatalogResponseDataHoldersFitsItem._(r'table');
-  static const bin = GetShowroomCatalogResponseDataHoldersFitsItem._(r'bin');
-  static const case_ = GetShowroomCatalogResponseDataHoldersFitsItem._(r'case');
-  static const shelf = GetShowroomCatalogResponseDataHoldersFitsItem._(r'shelf');
-  static const wall = GetShowroomCatalogResponseDataHoldersFitsItem._(r'wall');
-  static const rack = GetShowroomCatalogResponseDataHoldersFitsItem._(r'rack');
+  /// Returns the instance of [GetShowroomCatalogResponseDataHoldersFitsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetShowroomCatalogResponseDataHoldersFitsItem? fromJson(dynamic value) => GetShowroomCatalogResponseDataHoldersFitsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetShowroomCatalogResponseDataHoldersFitsItem].
-  static const values = <GetShowroomCatalogResponseDataHoldersFitsItem>[
-    table,
-    bin,
-    case_,
-    shelf,
-    wall,
-    rack,
-  ];
-
-  static GetShowroomCatalogResponseDataHoldersFitsItem fromJson(dynamic value) =>
-    GetShowroomCatalogResponseDataHoldersFitsItemTypeTransformer().decode(value);
-
-  static List<GetShowroomCatalogResponseDataHoldersFitsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetShowroomCatalogResponseDataHoldersFitsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetShowroomCatalogResponseDataHoldersFitsItem>[];
+  /// Returns a [List] containing instances of [GetShowroomCatalogResponseDataHoldersFitsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetShowroomCatalogResponseDataHoldersFitsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetShowroomCatalogResponseDataHoldersFitsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetShowroomCatalogResponseDataHoldersFitsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetShowroomCatalogResponseDataHoldersFitsItem] to String,
@@ -56,9 +59,11 @@ class GetShowroomCatalogResponseDataHoldersFitsItemTypeTransformer {
 
   const GetShowroomCatalogResponseDataHoldersFitsItemTypeTransformer._();
 
-  String encode(GetShowroomCatalogResponseDataHoldersFitsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetShowroomCatalogResponseDataHoldersFitsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetShowroomCatalogResponseDataHoldersFitsItem.
+  /// Returns the instance of [GetShowroomCatalogResponseDataHoldersFitsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -66,9 +71,12 @@ class GetShowroomCatalogResponseDataHoldersFitsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetShowroomCatalogResponseDataHoldersFitsItem decode(dynamic data, {bool allowNull}) {
+  GetShowroomCatalogResponseDataHoldersFitsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetShowroomCatalogResponseDataHoldersFitsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'table': return GetShowroomCatalogResponseDataHoldersFitsItem.table;
         case r'bin': return GetShowroomCatalogResponseDataHoldersFitsItem.bin;
         case r'case': return GetShowroomCatalogResponseDataHoldersFitsItem.case_;
@@ -76,7 +84,7 @@ class GetShowroomCatalogResponseDataHoldersFitsItemTypeTransformer {
         case r'wall': return GetShowroomCatalogResponseDataHoldersFitsItem.wall;
         case r'rack': return GetShowroomCatalogResponseDataHoldersFitsItem.rack;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -84,7 +92,7 @@ class GetShowroomCatalogResponseDataHoldersFitsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetShowroomCatalogResponseDataHoldersFitsItemTypeTransformer] instance.
-  static GetShowroomCatalogResponseDataHoldersFitsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetShowroomCatalogResponseDataHoldersFitsItemTypeTransformer? _instance;
 }
 

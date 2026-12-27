@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,37 +13,37 @@ part of openapi.api;
 class GetIntegrationLinearResponseConnection {
   /// Returns a new [GetIntegrationLinearResponseConnection] instance.
   GetIntegrationLinearResponseConnection({
-    @required this.id,
-    @required this.status,
+    required this.id,
+    required this.status,
     this.organizationName,
     this.organizationUrlKey,
     this.workspaceUrl,
     this.team,
     this.project,
     this.labelIds = const [],
-    @required this.events,
+    required this.events,
     this.scopes = const [],
-    @required this.openIssues,
+    required this.openIssues,
     this.lastIssueAt,
     this.lastError,
-    @required this.connectedAt,
-    @required this.updatedAt,
+    required this.connectedAt,
+    required this.updatedAt,
   });
 
   String id;
 
   String status;
 
-  String organizationName;
+  String? organizationName;
 
-  String organizationUrlKey;
+  String? organizationUrlKey;
 
   /// linear.app/<urlKey>, or null when Linear gave no url key.
-  String workspaceUrl;
+  String? workspaceUrl;
 
-  GetIntegrationLinearResponseConnectionTeam team;
+  GetIntegrationLinearResponseConnectionTeam? team;
 
-  GetIntegrationLinearResponseConnectionProject project;
+  GetIntegrationLinearResponseConnectionProject? project;
 
   List<String> labelIds;
 
@@ -53,9 +53,9 @@ class GetIntegrationLinearResponseConnection {
 
   num openIssues;
 
-  String lastIssueAt;
+  String? lastIssueAt;
 
-  String lastError;
+  String? lastError;
 
   String connectedAt;
 
@@ -63,141 +63,197 @@ class GetIntegrationLinearResponseConnection {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetIntegrationLinearResponseConnection &&
-     other.id == id &&
-     other.status == status &&
-     other.organizationName == organizationName &&
-     other.organizationUrlKey == organizationUrlKey &&
-     other.workspaceUrl == workspaceUrl &&
-     other.team == team &&
-     other.project == project &&
-     other.labelIds == labelIds &&
-     other.events == events &&
-     other.scopes == scopes &&
-     other.openIssues == openIssues &&
-     other.lastIssueAt == lastIssueAt &&
-     other.lastError == lastError &&
-     other.connectedAt == connectedAt &&
-     other.updatedAt == updatedAt;
+    other.id == id &&
+    other.status == status &&
+    other.organizationName == organizationName &&
+    other.organizationUrlKey == organizationUrlKey &&
+    other.workspaceUrl == workspaceUrl &&
+    other.team == team &&
+    other.project == project &&
+    _deepEquality.equals(other.labelIds, labelIds) &&
+    other.events == events &&
+    _deepEquality.equals(other.scopes, scopes) &&
+    other.openIssues == openIssues &&
+    other.lastIssueAt == lastIssueAt &&
+    other.lastError == lastError &&
+    other.connectedAt == connectedAt &&
+    other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (organizationName == null ? 0 : organizationName.hashCode) +
-    (organizationUrlKey == null ? 0 : organizationUrlKey.hashCode) +
-    (workspaceUrl == null ? 0 : workspaceUrl.hashCode) +
-    (team == null ? 0 : team.hashCode) +
-    (project == null ? 0 : project.hashCode) +
-    (labelIds == null ? 0 : labelIds.hashCode) +
-    (events == null ? 0 : events.hashCode) +
-    (scopes == null ? 0 : scopes.hashCode) +
-    (openIssues == null ? 0 : openIssues.hashCode) +
-    (lastIssueAt == null ? 0 : lastIssueAt.hashCode) +
-    (lastError == null ? 0 : lastError.hashCode) +
-    (connectedAt == null ? 0 : connectedAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (status.hashCode) +
+    (organizationName == null ? 0 : organizationName!.hashCode) +
+    (organizationUrlKey == null ? 0 : organizationUrlKey!.hashCode) +
+    (workspaceUrl == null ? 0 : workspaceUrl!.hashCode) +
+    (team == null ? 0 : team!.hashCode) +
+    (project == null ? 0 : project!.hashCode) +
+    (labelIds.hashCode) +
+    (events.hashCode) +
+    (scopes.hashCode) +
+    (openIssues.hashCode) +
+    (lastIssueAt == null ? 0 : lastIssueAt!.hashCode) +
+    (lastError == null ? 0 : lastError!.hashCode) +
+    (connectedAt.hashCode) +
+    (updatedAt.hashCode);
 
   @override
   String toString() => 'GetIntegrationLinearResponseConnection[id=$id, status=$status, organizationName=$organizationName, organizationUrlKey=$organizationUrlKey, workspaceUrl=$workspaceUrl, team=$team, project=$project, labelIds=$labelIds, events=$events, scopes=$scopes, openIssues=$openIssues, lastIssueAt=$lastIssueAt, lastError=$lastError, connectedAt=$connectedAt, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'status'] = status;
-    if (organizationName != null) {
-      json[r'organizationName'] = organizationName;
+      json[r'id'] = this.id;
+      json[r'status'] = this.status;
+    if (this.organizationName != null) {
+      json[r'organizationName'] = this.organizationName;
+    } else {
+      json[r'organizationName'] = null;
     }
-    if (organizationUrlKey != null) {
-      json[r'organizationUrlKey'] = organizationUrlKey;
+    if (this.organizationUrlKey != null) {
+      json[r'organizationUrlKey'] = this.organizationUrlKey;
+    } else {
+      json[r'organizationUrlKey'] = null;
     }
-    if (workspaceUrl != null) {
-      json[r'workspaceUrl'] = workspaceUrl;
+    if (this.workspaceUrl != null) {
+      json[r'workspaceUrl'] = this.workspaceUrl;
+    } else {
+      json[r'workspaceUrl'] = null;
     }
-    if (team != null) {
-      json[r'team'] = team;
+    if (this.team != null) {
+      json[r'team'] = this.team;
+    } else {
+      json[r'team'] = null;
     }
-    if (project != null) {
-      json[r'project'] = project;
+    if (this.project != null) {
+      json[r'project'] = this.project;
+    } else {
+      json[r'project'] = null;
     }
-      json[r'labelIds'] = labelIds;
-      json[r'events'] = events;
-      json[r'scopes'] = scopes;
-      json[r'openIssues'] = openIssues;
-    if (lastIssueAt != null) {
-      json[r'lastIssueAt'] = lastIssueAt;
+      json[r'labelIds'] = this.labelIds;
+      json[r'events'] = this.events;
+      json[r'scopes'] = this.scopes;
+      json[r'openIssues'] = this.openIssues;
+    if (this.lastIssueAt != null) {
+      json[r'lastIssueAt'] = this.lastIssueAt;
+    } else {
+      json[r'lastIssueAt'] = null;
     }
-    if (lastError != null) {
-      json[r'lastError'] = lastError;
+    if (this.lastError != null) {
+      json[r'lastError'] = this.lastError;
+    } else {
+      json[r'lastError'] = null;
     }
-      json[r'connectedAt'] = connectedAt;
-      json[r'updatedAt'] = updatedAt;
+      json[r'connectedAt'] = this.connectedAt;
+      json[r'updatedAt'] = this.updatedAt;
     return json;
   }
 
   /// Returns a new [GetIntegrationLinearResponseConnection] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetIntegrationLinearResponseConnection fromJson(dynamic value) {
+  static GetIntegrationLinearResponseConnection? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetIntegrationLinearResponseConnection[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetIntegrationLinearResponseConnection[id]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetIntegrationLinearResponseConnection[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetIntegrationLinearResponseConnection[status]" has a null value in JSON.');
+        assert(json.containsKey(r'labelIds'), 'Required key "GetIntegrationLinearResponseConnection[labelIds]" is missing from JSON.');
+        assert(json[r'labelIds'] != null, 'Required key "GetIntegrationLinearResponseConnection[labelIds]" has a null value in JSON.');
+        assert(json.containsKey(r'events'), 'Required key "GetIntegrationLinearResponseConnection[events]" is missing from JSON.');
+        assert(json[r'events'] != null, 'Required key "GetIntegrationLinearResponseConnection[events]" has a null value in JSON.');
+        assert(json.containsKey(r'scopes'), 'Required key "GetIntegrationLinearResponseConnection[scopes]" is missing from JSON.');
+        assert(json[r'scopes'] != null, 'Required key "GetIntegrationLinearResponseConnection[scopes]" has a null value in JSON.');
+        assert(json.containsKey(r'openIssues'), 'Required key "GetIntegrationLinearResponseConnection[openIssues]" is missing from JSON.');
+        assert(json[r'openIssues'] != null, 'Required key "GetIntegrationLinearResponseConnection[openIssues]" has a null value in JSON.');
+        assert(json.containsKey(r'connectedAt'), 'Required key "GetIntegrationLinearResponseConnection[connectedAt]" is missing from JSON.');
+        assert(json[r'connectedAt'] != null, 'Required key "GetIntegrationLinearResponseConnection[connectedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "GetIntegrationLinearResponseConnection[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "GetIntegrationLinearResponseConnection[updatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetIntegrationLinearResponseConnection(
-        id: mapValueOfType<String>(json, r'id'),
-        status: mapValueOfType<String>(json, r'status'),
+        id: mapValueOfType<String>(json, r'id')!,
+        status: mapValueOfType<String>(json, r'status')!,
         organizationName: mapValueOfType<String>(json, r'organizationName'),
         organizationUrlKey: mapValueOfType<String>(json, r'organizationUrlKey'),
         workspaceUrl: mapValueOfType<String>(json, r'workspaceUrl'),
         team: GetIntegrationLinearResponseConnectionTeam.fromJson(json[r'team']),
         project: GetIntegrationLinearResponseConnectionProject.fromJson(json[r'project']),
-        labelIds: json[r'labelIds'] is List
-          ? (json[r'labelIds'] as List).cast<String>()
-          : null,
-        events: GetIntegrationLinearResponseConnectionEvents.fromJson(json[r'events']),
-        scopes: json[r'scopes'] is List
-          ? (json[r'scopes'] as List).cast<String>()
-          : null,
-        openIssues: json[r'openIssues'] == null
-          ? null
-          : num.parse(json[r'openIssues'].toString()),
+        labelIds: json[r'labelIds'] is Iterable
+            ? (json[r'labelIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        events: GetIntegrationLinearResponseConnectionEvents.fromJson(json[r'events'])!,
+        scopes: json[r'scopes'] is Iterable
+            ? (json[r'scopes'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        openIssues: num.parse('${json[r'openIssues']}'),
         lastIssueAt: mapValueOfType<String>(json, r'lastIssueAt'),
         lastError: mapValueOfType<String>(json, r'lastError'),
-        connectedAt: mapValueOfType<String>(json, r'connectedAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        connectedAt: mapValueOfType<String>(json, r'connectedAt')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
       );
     }
     return null;
   }
 
-  static List<GetIntegrationLinearResponseConnection> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetIntegrationLinearResponseConnection.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetIntegrationLinearResponseConnection>[];
+  static List<GetIntegrationLinearResponseConnection> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetIntegrationLinearResponseConnection>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetIntegrationLinearResponseConnection.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetIntegrationLinearResponseConnection> mapFromJson(dynamic json) {
     final map = <String, GetIntegrationLinearResponseConnection>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetIntegrationLinearResponseConnection.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetIntegrationLinearResponseConnection.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetIntegrationLinearResponseConnection-objects as value to a dart map
-  static Map<String, List<GetIntegrationLinearResponseConnection>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetIntegrationLinearResponseConnection>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetIntegrationLinearResponseConnection>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetIntegrationLinearResponseConnection.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetIntegrationLinearResponseConnection.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'status',
+    'labelIds',
+    'events',
+    'scopes',
+    'openIssues',
+    'connectedAt',
+    'updatedAt',
+  };
 }
 

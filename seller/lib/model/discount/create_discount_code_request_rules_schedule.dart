@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,54 +20,60 @@ class CreateDiscountCodeRequestRulesSchedule {
     this.storeTimeZone,
   });
 
-  String startsAt;
+  String? startsAt;
 
-  String endsAt;
+  String? endsAt;
 
   List<Map<String, Object>> windows;
 
   /// Whose clock the windows read.
-  CreateDiscountCodeRequestRulesScheduleTimeZoneEnum timeZone;
+  CreateDiscountCodeRequestRulesScheduleTimeZoneEnum? timeZone;
 
   /// The store's IANA zone (the api fills it from the store at save time).
-  String storeTimeZone;
+  String? storeTimeZone;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateDiscountCodeRequestRulesSchedule &&
-     other.startsAt == startsAt &&
-     other.endsAt == endsAt &&
-     other.windows == windows &&
-     other.timeZone == timeZone &&
-     other.storeTimeZone == storeTimeZone;
+    other.startsAt == startsAt &&
+    other.endsAt == endsAt &&
+    _deepEquality.equals(other.windows, windows) &&
+    other.timeZone == timeZone &&
+    other.storeTimeZone == storeTimeZone;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (startsAt == null ? 0 : startsAt.hashCode) +
-    (endsAt == null ? 0 : endsAt.hashCode) +
-    (windows == null ? 0 : windows.hashCode) +
-    (timeZone == null ? 0 : timeZone.hashCode) +
-    (storeTimeZone == null ? 0 : storeTimeZone.hashCode);
+    // ignore: unnecessary_parenthesis
+    (startsAt == null ? 0 : startsAt!.hashCode) +
+    (endsAt == null ? 0 : endsAt!.hashCode) +
+    (windows.hashCode) +
+    (timeZone == null ? 0 : timeZone!.hashCode) +
+    (storeTimeZone == null ? 0 : storeTimeZone!.hashCode);
 
   @override
   String toString() => 'CreateDiscountCodeRequestRulesSchedule[startsAt=$startsAt, endsAt=$endsAt, windows=$windows, timeZone=$timeZone, storeTimeZone=$storeTimeZone]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (startsAt != null) {
-      json[r'startsAt'] = startsAt;
+    if (this.startsAt != null) {
+      json[r'startsAt'] = this.startsAt;
+    } else {
+      json[r'startsAt'] = null;
     }
-    if (endsAt != null) {
-      json[r'endsAt'] = endsAt;
+    if (this.endsAt != null) {
+      json[r'endsAt'] = this.endsAt;
+    } else {
+      json[r'endsAt'] = null;
     }
-    if (windows != null) {
-      json[r'windows'] = windows;
+      json[r'windows'] = this.windows;
+    if (this.timeZone != null) {
+      json[r'timeZone'] = this.timeZone;
+    } else {
+      json[r'timeZone'] = null;
     }
-    if (timeZone != null) {
-      json[r'timeZone'] = timeZone;
-    }
-    if (storeTimeZone != null) {
-      json[r'storeTimeZone'] = storeTimeZone;
+    if (this.storeTimeZone != null) {
+      json[r'storeTimeZone'] = this.storeTimeZone;
+    } else {
+      json[r'storeTimeZone'] = null;
     }
     return json;
   }
@@ -75,13 +81,21 @@ class CreateDiscountCodeRequestRulesSchedule {
   /// Returns a new [CreateDiscountCodeRequestRulesSchedule] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateDiscountCodeRequestRulesSchedule fromJson(dynamic value) {
+  static CreateDiscountCodeRequestRulesSchedule? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateDiscountCodeRequestRulesSchedule(
         startsAt: mapValueOfType<String>(json, r'startsAt'),
         endsAt: mapValueOfType<String>(json, r'endsAt'),
-        windows: json[r'windows'] is List ? (json[r'windows'] as List).cast<Map<String, Object>>() : const [],
+        windows: json[r'windows'] is List ? (json[r'windows'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
         timeZone: CreateDiscountCodeRequestRulesScheduleTimeZoneEnum.fromJson(json[r'timeZone']),
         storeTimeZone: mapValueOfType<String>(json, r'storeTimeZone'),
       );
@@ -89,68 +103,87 @@ class CreateDiscountCodeRequestRulesSchedule {
     return null;
   }
 
-  static List<CreateDiscountCodeRequestRulesSchedule> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDiscountCodeRequestRulesSchedule.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDiscountCodeRequestRulesSchedule>[];
+  static List<CreateDiscountCodeRequestRulesSchedule> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDiscountCodeRequestRulesSchedule>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDiscountCodeRequestRulesSchedule.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateDiscountCodeRequestRulesSchedule> mapFromJson(dynamic json) {
     final map = <String, CreateDiscountCodeRequestRulesSchedule>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateDiscountCodeRequestRulesSchedule.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateDiscountCodeRequestRulesSchedule.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateDiscountCodeRequestRulesSchedule-objects as value to a dart map
-  static Map<String, List<CreateDiscountCodeRequestRulesSchedule>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateDiscountCodeRequestRulesSchedule>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateDiscountCodeRequestRulesSchedule>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateDiscountCodeRequestRulesSchedule.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateDiscountCodeRequestRulesSchedule.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 /// Whose clock the windows read.
-class CreateDiscountCodeRequestRulesScheduleTimeZoneEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateDiscountCodeRequestRulesScheduleTimeZoneEnum._(this.value);
+enum CreateDiscountCodeRequestRulesScheduleTimeZoneEnum {
+  store._(r'store'),
+  buyer._(r'buyer'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateDiscountCodeRequestRulesScheduleTimeZoneEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const store = CreateDiscountCodeRequestRulesScheduleTimeZoneEnum._(r'store');
-  static const buyer = CreateDiscountCodeRequestRulesScheduleTimeZoneEnum._(r'buyer');
+  /// Returns the instance of [CreateDiscountCodeRequestRulesScheduleTimeZoneEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateDiscountCodeRequestRulesScheduleTimeZoneEnum? fromJson(dynamic value) => CreateDiscountCodeRequestRulesScheduleTimeZoneEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateDiscountCodeRequestRulesScheduleTimeZoneEnum].
-  static const values = <CreateDiscountCodeRequestRulesScheduleTimeZoneEnum>[
-    store,
-    buyer,
-  ];
-
-  static CreateDiscountCodeRequestRulesScheduleTimeZoneEnum fromJson(dynamic value) =>
-    CreateDiscountCodeRequestRulesScheduleTimeZoneEnumTypeTransformer().decode(value);
-
-  static List<CreateDiscountCodeRequestRulesScheduleTimeZoneEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDiscountCodeRequestRulesScheduleTimeZoneEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDiscountCodeRequestRulesScheduleTimeZoneEnum>[];
+  /// Returns a [List] containing instances of [CreateDiscountCodeRequestRulesScheduleTimeZoneEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateDiscountCodeRequestRulesScheduleTimeZoneEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDiscountCodeRequestRulesScheduleTimeZoneEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDiscountCodeRequestRulesScheduleTimeZoneEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateDiscountCodeRequestRulesScheduleTimeZoneEnum] to String,
@@ -160,9 +193,10 @@ class CreateDiscountCodeRequestRulesScheduleTimeZoneEnumTypeTransformer {
 
   const CreateDiscountCodeRequestRulesScheduleTimeZoneEnumTypeTransformer._();
 
-  String encode(CreateDiscountCodeRequestRulesScheduleTimeZoneEnum data) => data.value;
+  String encode(CreateDiscountCodeRequestRulesScheduleTimeZoneEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateDiscountCodeRequestRulesScheduleTimeZoneEnum.
+  /// Returns the instance of [CreateDiscountCodeRequestRulesScheduleTimeZoneEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -170,13 +204,16 @@ class CreateDiscountCodeRequestRulesScheduleTimeZoneEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateDiscountCodeRequestRulesScheduleTimeZoneEnum decode(dynamic data, {bool allowNull}) {
+  CreateDiscountCodeRequestRulesScheduleTimeZoneEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateDiscountCodeRequestRulesScheduleTimeZoneEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'store': return CreateDiscountCodeRequestRulesScheduleTimeZoneEnum.store;
         case r'buyer': return CreateDiscountCodeRequestRulesScheduleTimeZoneEnum.buyer;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -184,8 +221,8 @@ class CreateDiscountCodeRequestRulesScheduleTimeZoneEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateDiscountCodeRequestRulesScheduleTimeZoneEnumTypeTransformer] instance.
-  static CreateDiscountCodeRequestRulesScheduleTimeZoneEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateDiscountCodeRequestRulesScheduleTimeZoneEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,7 +14,7 @@ class CreateAiCategorizeResponseColors {
   /// Returns a new [CreateAiCategorizeResponseColors] instance.
   CreateAiCategorizeResponseColors({
     this.value = const [],
-    @required this.confidence,
+    required this.confidence,
   });
 
   List<String> value;
@@ -23,73 +23,97 @@ class CreateAiCategorizeResponseColors {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateAiCategorizeResponseColors &&
-     other.value == value &&
-     other.confidence == confidence;
+    _deepEquality.equals(other.value, value) &&
+    other.confidence == confidence;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (value == null ? 0 : value.hashCode) +
-    (confidence == null ? 0 : confidence.hashCode);
+    // ignore: unnecessary_parenthesis
+    (value.hashCode) +
+    (confidence.hashCode);
 
   @override
   String toString() => 'CreateAiCategorizeResponseColors[value=$value, confidence=$confidence]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'value'] = value;
-      json[r'confidence'] = confidence;
+      json[r'value'] = this.value;
+      json[r'confidence'] = this.confidence;
     return json;
   }
 
   /// Returns a new [CreateAiCategorizeResponseColors] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateAiCategorizeResponseColors fromJson(dynamic value) {
+  static CreateAiCategorizeResponseColors? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'value'), 'Required key "CreateAiCategorizeResponseColors[value]" is missing from JSON.');
+        assert(json[r'value'] != null, 'Required key "CreateAiCategorizeResponseColors[value]" has a null value in JSON.');
+        assert(json.containsKey(r'confidence'), 'Required key "CreateAiCategorizeResponseColors[confidence]" is missing from JSON.');
+        assert(json[r'confidence'] != null, 'Required key "CreateAiCategorizeResponseColors[confidence]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateAiCategorizeResponseColors(
-        value: json[r'value'] is List
-          ? (json[r'value'] as List).cast<String>()
-          : null,
-        confidence: json[r'confidence'] == null
-          ? null
-          : num.parse(json[r'confidence'].toString()),
+        value: json[r'value'] is Iterable
+            ? (json[r'value'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        confidence: num.parse('${json[r'confidence']}'),
       );
     }
     return null;
   }
 
-  static List<CreateAiCategorizeResponseColors> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateAiCategorizeResponseColors.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateAiCategorizeResponseColors>[];
+  static List<CreateAiCategorizeResponseColors> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateAiCategorizeResponseColors>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateAiCategorizeResponseColors.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateAiCategorizeResponseColors> mapFromJson(dynamic json) {
     final map = <String, CreateAiCategorizeResponseColors>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateAiCategorizeResponseColors.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateAiCategorizeResponseColors.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateAiCategorizeResponseColors-objects as value to a dart map
-  static Map<String, List<CreateAiCategorizeResponseColors>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateAiCategorizeResponseColors>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateAiCategorizeResponseColors>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateAiCategorizeResponseColors.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateAiCategorizeResponseColors.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'value',
+    'confidence',
+  };
 }
 

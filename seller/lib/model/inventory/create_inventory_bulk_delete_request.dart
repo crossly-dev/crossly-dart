@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,34 +20,50 @@ class CreateInventoryBulkDeleteRequest {
 
   List<String> ids;
 
-  bool force;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? force;
 
-  bool deleteListings;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? deleteListings;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateInventoryBulkDeleteRequest &&
-     other.ids == ids &&
-     other.force == force &&
-     other.deleteListings == deleteListings;
+    _deepEquality.equals(other.ids, ids) &&
+    other.force == force &&
+    other.deleteListings == deleteListings;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (ids == null ? 0 : ids.hashCode) +
-    (force == null ? 0 : force.hashCode) +
-    (deleteListings == null ? 0 : deleteListings.hashCode);
+    // ignore: unnecessary_parenthesis
+    (ids.hashCode) +
+    (force == null ? 0 : force!.hashCode) +
+    (deleteListings == null ? 0 : deleteListings!.hashCode);
 
   @override
   String toString() => 'CreateInventoryBulkDeleteRequest[ids=$ids, force=$force, deleteListings=$deleteListings]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'ids'] = ids;
-    if (force != null) {
-      json[r'force'] = force;
+      json[r'ids'] = this.ids;
+    if (this.force != null) {
+      json[r'force'] = this.force;
+    } else {
+      json[r'force'] = null;
     }
-    if (deleteListings != null) {
-      json[r'deleteListings'] = deleteListings;
+    if (this.deleteListings != null) {
+      json[r'deleteListings'] = this.deleteListings;
+    } else {
+      json[r'deleteListings'] = null;
     }
     return json;
   }
@@ -55,13 +71,23 @@ class CreateInventoryBulkDeleteRequest {
   /// Returns a new [CreateInventoryBulkDeleteRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateInventoryBulkDeleteRequest fromJson(dynamic value) {
+  static CreateInventoryBulkDeleteRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'ids'), 'Required key "CreateInventoryBulkDeleteRequest[ids]" is missing from JSON.');
+        assert(json[r'ids'] != null, 'Required key "CreateInventoryBulkDeleteRequest[ids]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateInventoryBulkDeleteRequest(
-        ids: json[r'ids'] is List
-          ? (json[r'ids'] as List).cast<String>()
-          : null,
+        ids: json[r'ids'] is Iterable
+            ? (json[r'ids'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         force: mapValueOfType<bool>(json, r'force'),
         deleteListings: mapValueOfType<bool>(json, r'deleteListings'),
       );
@@ -69,36 +95,49 @@ class CreateInventoryBulkDeleteRequest {
     return null;
   }
 
-  static List<CreateInventoryBulkDeleteRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateInventoryBulkDeleteRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateInventoryBulkDeleteRequest>[];
+  static List<CreateInventoryBulkDeleteRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateInventoryBulkDeleteRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateInventoryBulkDeleteRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateInventoryBulkDeleteRequest> mapFromJson(dynamic json) {
     final map = <String, CreateInventoryBulkDeleteRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateInventoryBulkDeleteRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateInventoryBulkDeleteRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateInventoryBulkDeleteRequest-objects as value to a dart map
-  static Map<String, List<CreateInventoryBulkDeleteRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateInventoryBulkDeleteRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateInventoryBulkDeleteRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateInventoryBulkDeleteRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateInventoryBulkDeleteRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'ids',
+  };
 }
 

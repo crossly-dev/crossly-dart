@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetVaultMarketHallLoanResponse {
   /// Returns a new [GetVaultMarketHallLoanResponse] instance.
   GetVaultMarketHallLoanResponse({
-    @required this.exhibition,
-    @required this.rules,
-    @required this.reputation,
+    required this.exhibition,
+    required this.rules,
+    required this.reputation,
     this.loans = const [],
     this.eligible = const [],
   });
@@ -32,44 +32,62 @@ class GetVaultMarketHallLoanResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketHallLoanResponse &&
-     other.exhibition == exhibition &&
-     other.rules == rules &&
-     other.reputation == reputation &&
-     other.loans == loans &&
-     other.eligible == eligible;
+    other.exhibition == exhibition &&
+    other.rules == rules &&
+    other.reputation == reputation &&
+    _deepEquality.equals(other.loans, loans) &&
+    _deepEquality.equals(other.eligible, eligible);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (exhibition == null ? 0 : exhibition.hashCode) +
-    (rules == null ? 0 : rules.hashCode) +
-    (reputation == null ? 0 : reputation.hashCode) +
-    (loans == null ? 0 : loans.hashCode) +
-    (eligible == null ? 0 : eligible.hashCode);
+    // ignore: unnecessary_parenthesis
+    (exhibition.hashCode) +
+    (rules.hashCode) +
+    (reputation.hashCode) +
+    (loans.hashCode) +
+    (eligible.hashCode);
 
   @override
   String toString() => 'GetVaultMarketHallLoanResponse[exhibition=$exhibition, rules=$rules, reputation=$reputation, loans=$loans, eligible=$eligible]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'exhibition'] = exhibition;
-      json[r'rules'] = rules;
-      json[r'reputation'] = reputation;
-      json[r'loans'] = loans;
-      json[r'eligible'] = eligible;
+      json[r'exhibition'] = this.exhibition;
+      json[r'rules'] = this.rules;
+      json[r'reputation'] = this.reputation;
+      json[r'loans'] = this.loans;
+      json[r'eligible'] = this.eligible;
     return json;
   }
 
   /// Returns a new [GetVaultMarketHallLoanResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketHallLoanResponse fromJson(dynamic value) {
+  static GetVaultMarketHallLoanResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'exhibition'), 'Required key "GetVaultMarketHallLoanResponse[exhibition]" is missing from JSON.');
+        assert(json[r'exhibition'] != null, 'Required key "GetVaultMarketHallLoanResponse[exhibition]" has a null value in JSON.');
+        assert(json.containsKey(r'rules'), 'Required key "GetVaultMarketHallLoanResponse[rules]" is missing from JSON.');
+        assert(json[r'rules'] != null, 'Required key "GetVaultMarketHallLoanResponse[rules]" has a null value in JSON.');
+        assert(json.containsKey(r'reputation'), 'Required key "GetVaultMarketHallLoanResponse[reputation]" is missing from JSON.');
+        assert(json[r'reputation'] != null, 'Required key "GetVaultMarketHallLoanResponse[reputation]" has a null value in JSON.');
+        assert(json.containsKey(r'loans'), 'Required key "GetVaultMarketHallLoanResponse[loans]" is missing from JSON.');
+        assert(json[r'loans'] != null, 'Required key "GetVaultMarketHallLoanResponse[loans]" has a null value in JSON.');
+        assert(json.containsKey(r'eligible'), 'Required key "GetVaultMarketHallLoanResponse[eligible]" is missing from JSON.');
+        assert(json[r'eligible'] != null, 'Required key "GetVaultMarketHallLoanResponse[eligible]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketHallLoanResponse(
-        exhibition: GetVaultMarketHallLoanResponseExhibition.fromJson(json[r'exhibition']),
-        rules: GetVaultMarketHallLoanResponseRules.fromJson(json[r'rules']),
-        reputation: GetVaultMarketHallLoanResponseReputation.fromJson(json[r'reputation']),
+        exhibition: GetVaultMarketHallLoanResponseExhibition.fromJson(json[r'exhibition'])!,
+        rules: GetVaultMarketHallLoanResponseRules.fromJson(json[r'rules'])!,
+        reputation: GetVaultMarketHallLoanResponseReputation.fromJson(json[r'reputation'])!,
         loans: GetVaultMarketHallLoanResponseLoans.listFromJson(json[r'loans']),
         eligible: GetVaultMarketHallLoanResponseEligible.listFromJson(json[r'eligible']),
       );
@@ -77,36 +95,53 @@ class GetVaultMarketHallLoanResponse {
     return null;
   }
 
-  static List<GetVaultMarketHallLoanResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketHallLoanResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketHallLoanResponse>[];
+  static List<GetVaultMarketHallLoanResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketHallLoanResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketHallLoanResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketHallLoanResponse> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketHallLoanResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketHallLoanResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketHallLoanResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketHallLoanResponse-objects as value to a dart map
-  static Map<String, List<GetVaultMarketHallLoanResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketHallLoanResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketHallLoanResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketHallLoanResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketHallLoanResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'exhibition',
+    'rules',
+    'reputation',
+    'loans',
+    'eligible',
+  };
 }
 

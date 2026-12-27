@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class GetSpatialSpaceResponseDataSpaces {
   /// Returns a new [GetSpatialSpaceResponseDataSpaces] instance.
   GetSpatialSpaceResponseDataSpaces({
-    @required this.categorySlug,
-    @required this.label,
-    @required this.tagline,
-    @required this.presentation,
+    required this.categorySlug,
+    required this.label,
+    required this.tagline,
+    required this.presentation,
     this.itemModel,
     this.containers = const [],
-    @required this.itemSize,
+    required this.itemSize,
     this.facets = const [],
     this.gradedVariant,
   });
@@ -32,7 +32,7 @@ class GetSpatialSpaceResponseDataSpaces {
 
   GetSpatialSpaceResponseDataSpacesPresentationEnum presentation;
 
-  GetSpatialSpaceResponseDataSpacesItemModelEnum itemModel;
+  GetSpatialSpaceResponseDataSpacesItemModelEnum? itemModel;
 
   List<Map<String, Object>> containers;
 
@@ -40,50 +40,54 @@ class GetSpatialSpaceResponseDataSpaces {
 
   List<GetSpatialSpaceResponseDataSpacesFacetsItem> facets;
 
-  String gradedVariant;
+  String? gradedVariant;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetSpatialSpaceResponseDataSpaces &&
-     other.categorySlug == categorySlug &&
-     other.label == label &&
-     other.tagline == tagline &&
-     other.presentation == presentation &&
-     other.itemModel == itemModel &&
-     other.containers == containers &&
-     other.itemSize == itemSize &&
-     other.facets == facets &&
-     other.gradedVariant == gradedVariant;
+    other.categorySlug == categorySlug &&
+    other.label == label &&
+    other.tagline == tagline &&
+    other.presentation == presentation &&
+    other.itemModel == itemModel &&
+    _deepEquality.equals(other.containers, containers) &&
+    other.itemSize == itemSize &&
+    _deepEquality.equals(other.facets, facets) &&
+    other.gradedVariant == gradedVariant;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (categorySlug == null ? 0 : categorySlug.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (tagline == null ? 0 : tagline.hashCode) +
-    (presentation == null ? 0 : presentation.hashCode) +
-    (itemModel == null ? 0 : itemModel.hashCode) +
-    (containers == null ? 0 : containers.hashCode) +
-    (itemSize == null ? 0 : itemSize.hashCode) +
-    (facets == null ? 0 : facets.hashCode) +
-    (gradedVariant == null ? 0 : gradedVariant.hashCode);
+    // ignore: unnecessary_parenthesis
+    (categorySlug.hashCode) +
+    (label.hashCode) +
+    (tagline.hashCode) +
+    (presentation.hashCode) +
+    (itemModel == null ? 0 : itemModel!.hashCode) +
+    (containers.hashCode) +
+    (itemSize.hashCode) +
+    (facets.hashCode) +
+    (gradedVariant == null ? 0 : gradedVariant!.hashCode);
 
   @override
   String toString() => 'GetSpatialSpaceResponseDataSpaces[categorySlug=$categorySlug, label=$label, tagline=$tagline, presentation=$presentation, itemModel=$itemModel, containers=$containers, itemSize=$itemSize, facets=$facets, gradedVariant=$gradedVariant]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'categorySlug'] = categorySlug;
-      json[r'label'] = label;
-      json[r'tagline'] = tagline;
-      json[r'presentation'] = presentation;
-    if (itemModel != null) {
-      json[r'itemModel'] = itemModel;
+      json[r'categorySlug'] = this.categorySlug;
+      json[r'label'] = this.label;
+      json[r'tagline'] = this.tagline;
+      json[r'presentation'] = this.presentation;
+    if (this.itemModel != null) {
+      json[r'itemModel'] = this.itemModel;
+    } else {
+      json[r'itemModel'] = null;
     }
-      json[r'containers'] = containers;
-      json[r'itemSize'] = itemSize;
-      json[r'facets'] = facets;
-    if (gradedVariant != null) {
-      json[r'gradedVariant'] = gradedVariant;
+      json[r'containers'] = this.containers;
+      json[r'itemSize'] = this.itemSize;
+      json[r'facets'] = this.facets;
+    if (this.gradedVariant != null) {
+      json[r'gradedVariant'] = this.gradedVariant;
+    } else {
+      json[r'gradedVariant'] = null;
     }
     return json;
   }
@@ -91,17 +95,39 @@ class GetSpatialSpaceResponseDataSpaces {
   /// Returns a new [GetSpatialSpaceResponseDataSpaces] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetSpatialSpaceResponseDataSpaces fromJson(dynamic value) {
+  static GetSpatialSpaceResponseDataSpaces? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'categorySlug'), 'Required key "GetSpatialSpaceResponseDataSpaces[categorySlug]" is missing from JSON.');
+        assert(json[r'categorySlug'] != null, 'Required key "GetSpatialSpaceResponseDataSpaces[categorySlug]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "GetSpatialSpaceResponseDataSpaces[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "GetSpatialSpaceResponseDataSpaces[label]" has a null value in JSON.');
+        assert(json.containsKey(r'tagline'), 'Required key "GetSpatialSpaceResponseDataSpaces[tagline]" is missing from JSON.');
+        assert(json[r'tagline'] != null, 'Required key "GetSpatialSpaceResponseDataSpaces[tagline]" has a null value in JSON.');
+        assert(json.containsKey(r'presentation'), 'Required key "GetSpatialSpaceResponseDataSpaces[presentation]" is missing from JSON.');
+        assert(json[r'presentation'] != null, 'Required key "GetSpatialSpaceResponseDataSpaces[presentation]" has a null value in JSON.');
+        assert(json.containsKey(r'containers'), 'Required key "GetSpatialSpaceResponseDataSpaces[containers]" is missing from JSON.');
+        assert(json[r'containers'] != null, 'Required key "GetSpatialSpaceResponseDataSpaces[containers]" has a null value in JSON.');
+        assert(json.containsKey(r'itemSize'), 'Required key "GetSpatialSpaceResponseDataSpaces[itemSize]" is missing from JSON.');
+        assert(json[r'itemSize'] != null, 'Required key "GetSpatialSpaceResponseDataSpaces[itemSize]" has a null value in JSON.');
+        assert(json.containsKey(r'facets'), 'Required key "GetSpatialSpaceResponseDataSpaces[facets]" is missing from JSON.');
+        assert(json[r'facets'] != null, 'Required key "GetSpatialSpaceResponseDataSpaces[facets]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetSpatialSpaceResponseDataSpaces(
-        categorySlug: mapValueOfType<String>(json, r'categorySlug'),
-        label: mapValueOfType<String>(json, r'label'),
-        tagline: mapValueOfType<String>(json, r'tagline'),
-        presentation: GetSpatialSpaceResponseDataSpacesPresentationEnum.fromJson(json[r'presentation']),
+        categorySlug: mapValueOfType<String>(json, r'categorySlug')!,
+        label: mapValueOfType<String>(json, r'label')!,
+        tagline: mapValueOfType<String>(json, r'tagline')!,
+        presentation: GetSpatialSpaceResponseDataSpacesPresentationEnum.fromJson(json[r'presentation'])!,
         itemModel: GetSpatialSpaceResponseDataSpacesItemModelEnum.fromJson(json[r'itemModel']),
-        containers: json[r'containers'] is List ? (json[r'containers'] as List).cast<Map<String, Object>>() : const [],
-        itemSize: GetSpatialPublicResponseDataProfileItemSize.fromJson(json[r'itemSize']),
+        containers: json[r'containers'] is List ? (json[r'containers'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
+        itemSize: GetSpatialPublicResponseDataProfileItemSize.fromJson(json[r'itemSize'])!,
         facets: GetSpatialSpaceResponseDataSpacesFacetsItem.listFromJson(json[r'facets']),
         gradedVariant: mapValueOfType<String>(json, r'gradedVariant'),
       );
@@ -109,78 +135,99 @@ class GetSpatialSpaceResponseDataSpaces {
     return null;
   }
 
-  static List<GetSpatialSpaceResponseDataSpaces> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialSpaceResponseDataSpaces.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialSpaceResponseDataSpaces>[];
+  static List<GetSpatialSpaceResponseDataSpaces> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialSpaceResponseDataSpaces>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialSpaceResponseDataSpaces.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetSpatialSpaceResponseDataSpaces> mapFromJson(dynamic json) {
     final map = <String, GetSpatialSpaceResponseDataSpaces>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetSpatialSpaceResponseDataSpaces.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetSpatialSpaceResponseDataSpaces.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetSpatialSpaceResponseDataSpaces-objects as value to a dart map
-  static Map<String, List<GetSpatialSpaceResponseDataSpaces>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetSpatialSpaceResponseDataSpaces>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetSpatialSpaceResponseDataSpaces>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetSpatialSpaceResponseDataSpaces.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetSpatialSpaceResponseDataSpaces.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'categorySlug',
+    'label',
+    'tagline',
+    'presentation',
+    'containers',
+    'itemSize',
+    'facets',
+  };
 }
 
 
-class GetSpatialSpaceResponseDataSpacesPresentationEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetSpatialSpaceResponseDataSpacesPresentationEnum._(this.value);
+enum GetSpatialSpaceResponseDataSpacesPresentationEnum {
+  flat._(r'flat'),
+  slabbed._(r'slabbed'),
+  boxed._(r'boxed'),
+  cased._(r'cased'),
+  spined._(r'spined'),
+  hanging._(r'hanging'),
+  standing._(r'standing'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSpatialSpaceResponseDataSpacesPresentationEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const flat = GetSpatialSpaceResponseDataSpacesPresentationEnum._(r'flat');
-  static const slabbed = GetSpatialSpaceResponseDataSpacesPresentationEnum._(r'slabbed');
-  static const boxed = GetSpatialSpaceResponseDataSpacesPresentationEnum._(r'boxed');
-  static const cased = GetSpatialSpaceResponseDataSpacesPresentationEnum._(r'cased');
-  static const spined = GetSpatialSpaceResponseDataSpacesPresentationEnum._(r'spined');
-  static const hanging = GetSpatialSpaceResponseDataSpacesPresentationEnum._(r'hanging');
-  static const standing = GetSpatialSpaceResponseDataSpacesPresentationEnum._(r'standing');
+  /// Returns the instance of [GetSpatialSpaceResponseDataSpacesPresentationEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSpatialSpaceResponseDataSpacesPresentationEnum? fromJson(dynamic value) => GetSpatialSpaceResponseDataSpacesPresentationEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSpatialSpaceResponseDataSpacesPresentationEnum].
-  static const values = <GetSpatialSpaceResponseDataSpacesPresentationEnum>[
-    flat,
-    slabbed,
-    boxed,
-    cased,
-    spined,
-    hanging,
-    standing,
-  ];
-
-  static GetSpatialSpaceResponseDataSpacesPresentationEnum fromJson(dynamic value) =>
-    GetSpatialSpaceResponseDataSpacesPresentationEnumTypeTransformer().decode(value);
-
-  static List<GetSpatialSpaceResponseDataSpacesPresentationEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialSpaceResponseDataSpacesPresentationEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialSpaceResponseDataSpacesPresentationEnum>[];
+  /// Returns a [List] containing instances of [GetSpatialSpaceResponseDataSpacesPresentationEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSpatialSpaceResponseDataSpacesPresentationEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialSpaceResponseDataSpacesPresentationEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialSpaceResponseDataSpacesPresentationEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSpatialSpaceResponseDataSpacesPresentationEnum] to String,
@@ -190,9 +237,10 @@ class GetSpatialSpaceResponseDataSpacesPresentationEnumTypeTransformer {
 
   const GetSpatialSpaceResponseDataSpacesPresentationEnumTypeTransformer._();
 
-  String encode(GetSpatialSpaceResponseDataSpacesPresentationEnum data) => data.value;
+  String encode(GetSpatialSpaceResponseDataSpacesPresentationEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSpatialSpaceResponseDataSpacesPresentationEnum.
+  /// Returns the instance of [GetSpatialSpaceResponseDataSpacesPresentationEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -200,9 +248,12 @@ class GetSpatialSpaceResponseDataSpacesPresentationEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSpatialSpaceResponseDataSpacesPresentationEnum decode(dynamic data, {bool allowNull}) {
+  GetSpatialSpaceResponseDataSpacesPresentationEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSpatialSpaceResponseDataSpacesPresentationEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'flat': return GetSpatialSpaceResponseDataSpacesPresentationEnum.flat;
         case r'slabbed': return GetSpatialSpaceResponseDataSpacesPresentationEnum.slabbed;
         case r'boxed': return GetSpatialSpaceResponseDataSpacesPresentationEnum.boxed;
@@ -211,7 +262,7 @@ class GetSpatialSpaceResponseDataSpacesPresentationEnumTypeTransformer {
         case r'hanging': return GetSpatialSpaceResponseDataSpacesPresentationEnum.hanging;
         case r'standing': return GetSpatialSpaceResponseDataSpacesPresentationEnum.standing;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -219,228 +270,141 @@ class GetSpatialSpaceResponseDataSpacesPresentationEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSpatialSpaceResponseDataSpacesPresentationEnumTypeTransformer] instance.
-  static GetSpatialSpaceResponseDataSpacesPresentationEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSpatialSpaceResponseDataSpacesPresentationEnumTypeTransformer? _instance;
 }
 
 
 
-class GetSpatialSpaceResponseDataSpacesItemModelEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetSpatialSpaceResponseDataSpacesItemModelEnum._(this.value);
+enum GetSpatialSpaceResponseDataSpacesItemModelEnum {
+  itemCard._(r'item-card'),
+  itemCardSlab._(r'item-card-slab'),
+  itemComic._(r'item-comic'),
+  itemComicSlab._(r'item-comic-slab'),
+  itemVinyl._(r'item-vinyl'),
+  itemVinylDisc._(r'item-vinyl-disc'),
+  itemFunkoBox._(r'item-funko-box'),
+  itemLegoBox._(r'item-lego-box'),
+  itemMinifig._(r'item-minifig'),
+  itemGameCase._(r'item-game-case'),
+  itemBook._(r'item-book'),
+  itemFramedPrint._(r'item-framed-print'),
+  itemSneaker._(r'item-sneaker'),
+  itemSneakerCourt._(r'item-sneaker-court'),
+  itemSneakerHigh._(r'item-sneaker-high'),
+  itemSneakerCanvas._(r'item-sneaker-canvas'),
+  itemSlide._(r'item-slide'),
+  itemClog._(r'item-clog'),
+  itemBoot._(r'item-boot'),
+  itemBootChelsea._(r'item-boot-chelsea'),
+  itemBootCowboy._(r'item-boot-cowboy'),
+  itemBootShearling._(r'item-boot-shearling'),
+  itemHeel._(r'item-heel'),
+  itemLoafer._(r'item-loafer'),
+  itemOxford._(r'item-oxford'),
+  itemFlat._(r'item-flat'),
+  itemSandal._(r'item-sandal'),
+  itemCleat._(r'item-cleat'),
+  itemHandbag._(r'item-handbag'),
+  itemBagTote._(r'item-bag-tote'),
+  itemBagCrossbody._(r'item-bag-crossbody'),
+  itemBagBackpack._(r'item-bag-backpack'),
+  itemBagClutch._(r'item-bag-clutch'),
+  itemWatch._(r'item-watch'),
+  itemWatchBracelet._(r'item-watch-bracelet'),
+  itemWatchTank._(r'item-watch-tank'),
+  itemWatchSmart._(r'item-watch-smart'),
+  itemPhone._(r'item-phone'),
+  itemLaptop._(r'item-laptop'),
+  itemConsole._(r'item-console'),
+  itemController._(r'item-controller'),
+  itemHeadphones._(r'item-headphones'),
+  itemCamera._(r'item-camera'),
+  itemTablet._(r'item-tablet'),
+  itemHandheld._(r'item-handheld'),
+  itemMouse._(r'item-mouse'),
+  itemKeyboard._(r'item-keyboard'),
+  itemSpeaker._(r'item-speaker'),
+  itemEarbuds._(r'item-earbuds'),
+  itemTechBox._(r'item-tech-box'),
+  itemSkateDeck._(r'item-skate-deck'),
+  itemTee._(r'item-tee'),
+  itemHoodie._(r'item-hoodie'),
+  itemCrewneck._(r'item-crewneck'),
+  itemTeeLs._(r'item-tee-ls'),
+  itemJacket._(r'item-jacket'),
+  itemJeans._(r'item-jeans'),
+  itemDress._(r'item-dress'),
+  itemSkirt._(r'item-skirt'),
+  itemShorts._(r'item-shorts'),
+  itemTank._(r'item-tank'),
+  itemPolo._(r'item-polo'),
+  itemShirt._(r'item-shirt'),
+  itemVest._(r'item-vest'),
+  itemCap._(r'item-cap'),
+  itemBeanie._(r'item-beanie'),
+  itemBucket._(r'item-bucket'),
+  itemFlatCap._(r'item-flat-cap'),
+  itemBalaclava._(r'item-balaclava'),
+  itemSocks._(r'item-socks'),
+  itemGloves._(r'item-gloves'),
+  itemScarf._(r'item-scarf'),
+  itemKeychain._(r'item-keychain'),
+  itemSunglasses._(r'item-sunglasses'),
+  itemTie._(r'item-tie'),
+  itemHeadband._(r'item-headband'),
+  itemPinCard._(r'item-pin-card'),
+  itemMug._(r'item-mug'),
+  itemPlate._(r'item-plate'),
+  itemLighter._(r'item-lighter'),
+  itemBelt._(r'item-belt'),
+  itemRetailBox._(r'item-retail-box'),
+  itemRing._(r'item-ring'),
+  itemNecklace._(r'item-necklace'),
+  itemPerfume._(r'item-perfume'),
+  itemBoosterBox._(r'item-booster-box'),
+  itemBoosterPack._(r'item-booster-pack'),
+  itemBullionBar._(r'item-bullion-bar'),
+  itemBall._(r'item-ball'),
+  itemGuitar._(r'item-guitar'),
+  itemCoin._(r'item-coin'),
+  itemStamp._(r'item-stamp'),
+  itemBanknote._(r'item-banknote'),
+  itemFigure._(r'item-figure'),
+  itemFigureBox._(r'item-figure-box'),
+  itemFigureLoose._(r'item-figure-loose'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSpatialSpaceResponseDataSpacesItemModelEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const card = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-card');
-  static const cardSlab = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-card-slab');
-  static const comic = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-comic');
-  static const comicSlab = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-comic-slab');
-  static const vinyl = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-vinyl');
-  static const vinylDisc = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-vinyl-disc');
-  static const funkoBox = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-funko-box');
-  static const legoBox = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-lego-box');
-  static const minifig = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-minifig');
-  static const gameCase = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-game-case');
-  static const book = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-book');
-  static const framedPrint = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-framed-print');
-  static const sneaker = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-sneaker');
-  static const sneakerCourt = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-sneaker-court');
-  static const sneakerHigh = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-sneaker-high');
-  static const sneakerCanvas = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-sneaker-canvas');
-  static const slide = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-slide');
-  static const clog = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-clog');
-  static const boot = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-boot');
-  static const bootChelsea = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-boot-chelsea');
-  static const bootCowboy = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-boot-cowboy');
-  static const bootShearling = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-boot-shearling');
-  static const heel = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-heel');
-  static const loafer = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-loafer');
-  static const oxford = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-oxford');
-  static const flat = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-flat');
-  static const sandal = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-sandal');
-  static const cleat = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-cleat');
-  static const handbag = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-handbag');
-  static const bagTote = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-bag-tote');
-  static const bagCrossbody = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-bag-crossbody');
-  static const bagBackpack = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-bag-backpack');
-  static const bagClutch = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-bag-clutch');
-  static const watch = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-watch');
-  static const watchBracelet = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-watch-bracelet');
-  static const watchTank = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-watch-tank');
-  static const watchSmart = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-watch-smart');
-  static const phone = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-phone');
-  static const laptop = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-laptop');
-  static const console = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-console');
-  static const controller = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-controller');
-  static const headphones = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-headphones');
-  static const camera = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-camera');
-  static const tablet = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-tablet');
-  static const handheld = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-handheld');
-  static const mouse = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-mouse');
-  static const keyboard = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-keyboard');
-  static const speaker = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-speaker');
-  static const earbuds = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-earbuds');
-  static const techBox = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-tech-box');
-  static const skateDeck = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-skate-deck');
-  static const tee = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-tee');
-  static const hoodie = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-hoodie');
-  static const crewneck = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-crewneck');
-  static const teeLs = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-tee-ls');
-  static const jacket = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-jacket');
-  static const jeans = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-jeans');
-  static const dress = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-dress');
-  static const skirt = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-skirt');
-  static const shorts = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-shorts');
-  static const tank = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-tank');
-  static const polo = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-polo');
-  static const shirt = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-shirt');
-  static const vest = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-vest');
-  static const cap = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-cap');
-  static const beanie = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-beanie');
-  static const bucket = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-bucket');
-  static const flatCap = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-flat-cap');
-  static const balaclava = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-balaclava');
-  static const socks = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-socks');
-  static const gloves = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-gloves');
-  static const scarf = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-scarf');
-  static const keychain = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-keychain');
-  static const sunglasses = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-sunglasses');
-  static const tie = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-tie');
-  static const headband = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-headband');
-  static const pinCard = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-pin-card');
-  static const mug = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-mug');
-  static const plate = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-plate');
-  static const lighter = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-lighter');
-  static const belt = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-belt');
-  static const retailBox = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-retail-box');
-  static const ring = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-ring');
-  static const necklace = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-necklace');
-  static const perfume = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-perfume');
-  static const boosterBox = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-booster-box');
-  static const boosterPack = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-booster-pack');
-  static const bullionBar = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-bullion-bar');
-  static const ball = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-ball');
-  static const guitar = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-guitar');
-  static const coin = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-coin');
-  static const stamp = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-stamp');
-  static const banknote = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-banknote');
-  static const figure = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-figure');
-  static const figureBox = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-figure-box');
-  static const figureLoose = GetSpatialSpaceResponseDataSpacesItemModelEnum._(r'item-figure-loose');
+  /// Returns the instance of [GetSpatialSpaceResponseDataSpacesItemModelEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSpatialSpaceResponseDataSpacesItemModelEnum? fromJson(dynamic value) => GetSpatialSpaceResponseDataSpacesItemModelEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSpatialSpaceResponseDataSpacesItemModelEnum].
-  static const values = <GetSpatialSpaceResponseDataSpacesItemModelEnum>[
-    card,
-    cardSlab,
-    comic,
-    comicSlab,
-    vinyl,
-    vinylDisc,
-    funkoBox,
-    legoBox,
-    minifig,
-    gameCase,
-    book,
-    framedPrint,
-    sneaker,
-    sneakerCourt,
-    sneakerHigh,
-    sneakerCanvas,
-    slide,
-    clog,
-    boot,
-    bootChelsea,
-    bootCowboy,
-    bootShearling,
-    heel,
-    loafer,
-    oxford,
-    flat,
-    sandal,
-    cleat,
-    handbag,
-    bagTote,
-    bagCrossbody,
-    bagBackpack,
-    bagClutch,
-    watch,
-    watchBracelet,
-    watchTank,
-    watchSmart,
-    phone,
-    laptop,
-    console,
-    controller,
-    headphones,
-    camera,
-    tablet,
-    handheld,
-    mouse,
-    keyboard,
-    speaker,
-    earbuds,
-    techBox,
-    skateDeck,
-    tee,
-    hoodie,
-    crewneck,
-    teeLs,
-    jacket,
-    jeans,
-    dress,
-    skirt,
-    shorts,
-    tank,
-    polo,
-    shirt,
-    vest,
-    cap,
-    beanie,
-    bucket,
-    flatCap,
-    balaclava,
-    socks,
-    gloves,
-    scarf,
-    keychain,
-    sunglasses,
-    tie,
-    headband,
-    pinCard,
-    mug,
-    plate,
-    lighter,
-    belt,
-    retailBox,
-    ring,
-    necklace,
-    perfume,
-    boosterBox,
-    boosterPack,
-    bullionBar,
-    ball,
-    guitar,
-    coin,
-    stamp,
-    banknote,
-    figure,
-    figureBox,
-    figureLoose,
-  ];
-
-  static GetSpatialSpaceResponseDataSpacesItemModelEnum fromJson(dynamic value) =>
-    GetSpatialSpaceResponseDataSpacesItemModelEnumTypeTransformer().decode(value);
-
-  static List<GetSpatialSpaceResponseDataSpacesItemModelEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialSpaceResponseDataSpacesItemModelEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialSpaceResponseDataSpacesItemModelEnum>[];
+  /// Returns a [List] containing instances of [GetSpatialSpaceResponseDataSpacesItemModelEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSpatialSpaceResponseDataSpacesItemModelEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialSpaceResponseDataSpacesItemModelEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialSpaceResponseDataSpacesItemModelEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSpatialSpaceResponseDataSpacesItemModelEnum] to String,
@@ -450,9 +414,10 @@ class GetSpatialSpaceResponseDataSpacesItemModelEnumTypeTransformer {
 
   const GetSpatialSpaceResponseDataSpacesItemModelEnumTypeTransformer._();
 
-  String encode(GetSpatialSpaceResponseDataSpacesItemModelEnum data) => data.value;
+  String encode(GetSpatialSpaceResponseDataSpacesItemModelEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSpatialSpaceResponseDataSpacesItemModelEnum.
+  /// Returns the instance of [GetSpatialSpaceResponseDataSpacesItemModelEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -460,107 +425,110 @@ class GetSpatialSpaceResponseDataSpacesItemModelEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSpatialSpaceResponseDataSpacesItemModelEnum decode(dynamic data, {bool allowNull}) {
+  GetSpatialSpaceResponseDataSpacesItemModelEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSpatialSpaceResponseDataSpacesItemModelEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'item-card': return GetSpatialSpaceResponseDataSpacesItemModelEnum.card;
-        case r'item-card-slab': return GetSpatialSpaceResponseDataSpacesItemModelEnum.cardSlab;
-        case r'item-comic': return GetSpatialSpaceResponseDataSpacesItemModelEnum.comic;
-        case r'item-comic-slab': return GetSpatialSpaceResponseDataSpacesItemModelEnum.comicSlab;
-        case r'item-vinyl': return GetSpatialSpaceResponseDataSpacesItemModelEnum.vinyl;
-        case r'item-vinyl-disc': return GetSpatialSpaceResponseDataSpacesItemModelEnum.vinylDisc;
-        case r'item-funko-box': return GetSpatialSpaceResponseDataSpacesItemModelEnum.funkoBox;
-        case r'item-lego-box': return GetSpatialSpaceResponseDataSpacesItemModelEnum.legoBox;
-        case r'item-minifig': return GetSpatialSpaceResponseDataSpacesItemModelEnum.minifig;
-        case r'item-game-case': return GetSpatialSpaceResponseDataSpacesItemModelEnum.gameCase;
-        case r'item-book': return GetSpatialSpaceResponseDataSpacesItemModelEnum.book;
-        case r'item-framed-print': return GetSpatialSpaceResponseDataSpacesItemModelEnum.framedPrint;
-        case r'item-sneaker': return GetSpatialSpaceResponseDataSpacesItemModelEnum.sneaker;
-        case r'item-sneaker-court': return GetSpatialSpaceResponseDataSpacesItemModelEnum.sneakerCourt;
-        case r'item-sneaker-high': return GetSpatialSpaceResponseDataSpacesItemModelEnum.sneakerHigh;
-        case r'item-sneaker-canvas': return GetSpatialSpaceResponseDataSpacesItemModelEnum.sneakerCanvas;
-        case r'item-slide': return GetSpatialSpaceResponseDataSpacesItemModelEnum.slide;
-        case r'item-clog': return GetSpatialSpaceResponseDataSpacesItemModelEnum.clog;
-        case r'item-boot': return GetSpatialSpaceResponseDataSpacesItemModelEnum.boot;
-        case r'item-boot-chelsea': return GetSpatialSpaceResponseDataSpacesItemModelEnum.bootChelsea;
-        case r'item-boot-cowboy': return GetSpatialSpaceResponseDataSpacesItemModelEnum.bootCowboy;
-        case r'item-boot-shearling': return GetSpatialSpaceResponseDataSpacesItemModelEnum.bootShearling;
-        case r'item-heel': return GetSpatialSpaceResponseDataSpacesItemModelEnum.heel;
-        case r'item-loafer': return GetSpatialSpaceResponseDataSpacesItemModelEnum.loafer;
-        case r'item-oxford': return GetSpatialSpaceResponseDataSpacesItemModelEnum.oxford;
-        case r'item-flat': return GetSpatialSpaceResponseDataSpacesItemModelEnum.flat;
-        case r'item-sandal': return GetSpatialSpaceResponseDataSpacesItemModelEnum.sandal;
-        case r'item-cleat': return GetSpatialSpaceResponseDataSpacesItemModelEnum.cleat;
-        case r'item-handbag': return GetSpatialSpaceResponseDataSpacesItemModelEnum.handbag;
-        case r'item-bag-tote': return GetSpatialSpaceResponseDataSpacesItemModelEnum.bagTote;
-        case r'item-bag-crossbody': return GetSpatialSpaceResponseDataSpacesItemModelEnum.bagCrossbody;
-        case r'item-bag-backpack': return GetSpatialSpaceResponseDataSpacesItemModelEnum.bagBackpack;
-        case r'item-bag-clutch': return GetSpatialSpaceResponseDataSpacesItemModelEnum.bagClutch;
-        case r'item-watch': return GetSpatialSpaceResponseDataSpacesItemModelEnum.watch;
-        case r'item-watch-bracelet': return GetSpatialSpaceResponseDataSpacesItemModelEnum.watchBracelet;
-        case r'item-watch-tank': return GetSpatialSpaceResponseDataSpacesItemModelEnum.watchTank;
-        case r'item-watch-smart': return GetSpatialSpaceResponseDataSpacesItemModelEnum.watchSmart;
-        case r'item-phone': return GetSpatialSpaceResponseDataSpacesItemModelEnum.phone;
-        case r'item-laptop': return GetSpatialSpaceResponseDataSpacesItemModelEnum.laptop;
-        case r'item-console': return GetSpatialSpaceResponseDataSpacesItemModelEnum.console;
-        case r'item-controller': return GetSpatialSpaceResponseDataSpacesItemModelEnum.controller;
-        case r'item-headphones': return GetSpatialSpaceResponseDataSpacesItemModelEnum.headphones;
-        case r'item-camera': return GetSpatialSpaceResponseDataSpacesItemModelEnum.camera;
-        case r'item-tablet': return GetSpatialSpaceResponseDataSpacesItemModelEnum.tablet;
-        case r'item-handheld': return GetSpatialSpaceResponseDataSpacesItemModelEnum.handheld;
-        case r'item-mouse': return GetSpatialSpaceResponseDataSpacesItemModelEnum.mouse;
-        case r'item-keyboard': return GetSpatialSpaceResponseDataSpacesItemModelEnum.keyboard;
-        case r'item-speaker': return GetSpatialSpaceResponseDataSpacesItemModelEnum.speaker;
-        case r'item-earbuds': return GetSpatialSpaceResponseDataSpacesItemModelEnum.earbuds;
-        case r'item-tech-box': return GetSpatialSpaceResponseDataSpacesItemModelEnum.techBox;
-        case r'item-skate-deck': return GetSpatialSpaceResponseDataSpacesItemModelEnum.skateDeck;
-        case r'item-tee': return GetSpatialSpaceResponseDataSpacesItemModelEnum.tee;
-        case r'item-hoodie': return GetSpatialSpaceResponseDataSpacesItemModelEnum.hoodie;
-        case r'item-crewneck': return GetSpatialSpaceResponseDataSpacesItemModelEnum.crewneck;
-        case r'item-tee-ls': return GetSpatialSpaceResponseDataSpacesItemModelEnum.teeLs;
-        case r'item-jacket': return GetSpatialSpaceResponseDataSpacesItemModelEnum.jacket;
-        case r'item-jeans': return GetSpatialSpaceResponseDataSpacesItemModelEnum.jeans;
-        case r'item-dress': return GetSpatialSpaceResponseDataSpacesItemModelEnum.dress;
-        case r'item-skirt': return GetSpatialSpaceResponseDataSpacesItemModelEnum.skirt;
-        case r'item-shorts': return GetSpatialSpaceResponseDataSpacesItemModelEnum.shorts;
-        case r'item-tank': return GetSpatialSpaceResponseDataSpacesItemModelEnum.tank;
-        case r'item-polo': return GetSpatialSpaceResponseDataSpacesItemModelEnum.polo;
-        case r'item-shirt': return GetSpatialSpaceResponseDataSpacesItemModelEnum.shirt;
-        case r'item-vest': return GetSpatialSpaceResponseDataSpacesItemModelEnum.vest;
-        case r'item-cap': return GetSpatialSpaceResponseDataSpacesItemModelEnum.cap;
-        case r'item-beanie': return GetSpatialSpaceResponseDataSpacesItemModelEnum.beanie;
-        case r'item-bucket': return GetSpatialSpaceResponseDataSpacesItemModelEnum.bucket;
-        case r'item-flat-cap': return GetSpatialSpaceResponseDataSpacesItemModelEnum.flatCap;
-        case r'item-balaclava': return GetSpatialSpaceResponseDataSpacesItemModelEnum.balaclava;
-        case r'item-socks': return GetSpatialSpaceResponseDataSpacesItemModelEnum.socks;
-        case r'item-gloves': return GetSpatialSpaceResponseDataSpacesItemModelEnum.gloves;
-        case r'item-scarf': return GetSpatialSpaceResponseDataSpacesItemModelEnum.scarf;
-        case r'item-keychain': return GetSpatialSpaceResponseDataSpacesItemModelEnum.keychain;
-        case r'item-sunglasses': return GetSpatialSpaceResponseDataSpacesItemModelEnum.sunglasses;
-        case r'item-tie': return GetSpatialSpaceResponseDataSpacesItemModelEnum.tie;
-        case r'item-headband': return GetSpatialSpaceResponseDataSpacesItemModelEnum.headband;
-        case r'item-pin-card': return GetSpatialSpaceResponseDataSpacesItemModelEnum.pinCard;
-        case r'item-mug': return GetSpatialSpaceResponseDataSpacesItemModelEnum.mug;
-        case r'item-plate': return GetSpatialSpaceResponseDataSpacesItemModelEnum.plate;
-        case r'item-lighter': return GetSpatialSpaceResponseDataSpacesItemModelEnum.lighter;
-        case r'item-belt': return GetSpatialSpaceResponseDataSpacesItemModelEnum.belt;
-        case r'item-retail-box': return GetSpatialSpaceResponseDataSpacesItemModelEnum.retailBox;
-        case r'item-ring': return GetSpatialSpaceResponseDataSpacesItemModelEnum.ring;
-        case r'item-necklace': return GetSpatialSpaceResponseDataSpacesItemModelEnum.necklace;
-        case r'item-perfume': return GetSpatialSpaceResponseDataSpacesItemModelEnum.perfume;
-        case r'item-booster-box': return GetSpatialSpaceResponseDataSpacesItemModelEnum.boosterBox;
-        case r'item-booster-pack': return GetSpatialSpaceResponseDataSpacesItemModelEnum.boosterPack;
-        case r'item-bullion-bar': return GetSpatialSpaceResponseDataSpacesItemModelEnum.bullionBar;
-        case r'item-ball': return GetSpatialSpaceResponseDataSpacesItemModelEnum.ball;
-        case r'item-guitar': return GetSpatialSpaceResponseDataSpacesItemModelEnum.guitar;
-        case r'item-coin': return GetSpatialSpaceResponseDataSpacesItemModelEnum.coin;
-        case r'item-stamp': return GetSpatialSpaceResponseDataSpacesItemModelEnum.stamp;
-        case r'item-banknote': return GetSpatialSpaceResponseDataSpacesItemModelEnum.banknote;
-        case r'item-figure': return GetSpatialSpaceResponseDataSpacesItemModelEnum.figure;
-        case r'item-figure-box': return GetSpatialSpaceResponseDataSpacesItemModelEnum.figureBox;
-        case r'item-figure-loose': return GetSpatialSpaceResponseDataSpacesItemModelEnum.figureLoose;
+      switch (data) {
+        case r'item-card': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemCard;
+        case r'item-card-slab': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemCardSlab;
+        case r'item-comic': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemComic;
+        case r'item-comic-slab': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemComicSlab;
+        case r'item-vinyl': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemVinyl;
+        case r'item-vinyl-disc': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemVinylDisc;
+        case r'item-funko-box': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemFunkoBox;
+        case r'item-lego-box': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemLegoBox;
+        case r'item-minifig': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemMinifig;
+        case r'item-game-case': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemGameCase;
+        case r'item-book': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBook;
+        case r'item-framed-print': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemFramedPrint;
+        case r'item-sneaker': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemSneaker;
+        case r'item-sneaker-court': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemSneakerCourt;
+        case r'item-sneaker-high': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemSneakerHigh;
+        case r'item-sneaker-canvas': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemSneakerCanvas;
+        case r'item-slide': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemSlide;
+        case r'item-clog': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemClog;
+        case r'item-boot': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBoot;
+        case r'item-boot-chelsea': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBootChelsea;
+        case r'item-boot-cowboy': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBootCowboy;
+        case r'item-boot-shearling': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBootShearling;
+        case r'item-heel': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemHeel;
+        case r'item-loafer': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemLoafer;
+        case r'item-oxford': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemOxford;
+        case r'item-flat': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemFlat;
+        case r'item-sandal': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemSandal;
+        case r'item-cleat': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemCleat;
+        case r'item-handbag': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemHandbag;
+        case r'item-bag-tote': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBagTote;
+        case r'item-bag-crossbody': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBagCrossbody;
+        case r'item-bag-backpack': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBagBackpack;
+        case r'item-bag-clutch': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBagClutch;
+        case r'item-watch': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemWatch;
+        case r'item-watch-bracelet': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemWatchBracelet;
+        case r'item-watch-tank': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemWatchTank;
+        case r'item-watch-smart': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemWatchSmart;
+        case r'item-phone': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemPhone;
+        case r'item-laptop': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemLaptop;
+        case r'item-console': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemConsole;
+        case r'item-controller': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemController;
+        case r'item-headphones': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemHeadphones;
+        case r'item-camera': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemCamera;
+        case r'item-tablet': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemTablet;
+        case r'item-handheld': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemHandheld;
+        case r'item-mouse': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemMouse;
+        case r'item-keyboard': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemKeyboard;
+        case r'item-speaker': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemSpeaker;
+        case r'item-earbuds': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemEarbuds;
+        case r'item-tech-box': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemTechBox;
+        case r'item-skate-deck': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemSkateDeck;
+        case r'item-tee': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemTee;
+        case r'item-hoodie': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemHoodie;
+        case r'item-crewneck': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemCrewneck;
+        case r'item-tee-ls': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemTeeLs;
+        case r'item-jacket': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemJacket;
+        case r'item-jeans': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemJeans;
+        case r'item-dress': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemDress;
+        case r'item-skirt': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemSkirt;
+        case r'item-shorts': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemShorts;
+        case r'item-tank': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemTank;
+        case r'item-polo': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemPolo;
+        case r'item-shirt': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemShirt;
+        case r'item-vest': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemVest;
+        case r'item-cap': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemCap;
+        case r'item-beanie': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBeanie;
+        case r'item-bucket': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBucket;
+        case r'item-flat-cap': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemFlatCap;
+        case r'item-balaclava': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBalaclava;
+        case r'item-socks': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemSocks;
+        case r'item-gloves': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemGloves;
+        case r'item-scarf': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemScarf;
+        case r'item-keychain': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemKeychain;
+        case r'item-sunglasses': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemSunglasses;
+        case r'item-tie': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemTie;
+        case r'item-headband': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemHeadband;
+        case r'item-pin-card': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemPinCard;
+        case r'item-mug': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemMug;
+        case r'item-plate': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemPlate;
+        case r'item-lighter': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemLighter;
+        case r'item-belt': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBelt;
+        case r'item-retail-box': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemRetailBox;
+        case r'item-ring': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemRing;
+        case r'item-necklace': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemNecklace;
+        case r'item-perfume': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemPerfume;
+        case r'item-booster-box': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBoosterBox;
+        case r'item-booster-pack': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBoosterPack;
+        case r'item-bullion-bar': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBullionBar;
+        case r'item-ball': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBall;
+        case r'item-guitar': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemGuitar;
+        case r'item-coin': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemCoin;
+        case r'item-stamp': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemStamp;
+        case r'item-banknote': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemBanknote;
+        case r'item-figure': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemFigure;
+        case r'item-figure-box': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemFigureBox;
+        case r'item-figure-loose': return GetSpatialSpaceResponseDataSpacesItemModelEnum.itemFigureLoose;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -568,8 +536,8 @@ class GetSpatialSpaceResponseDataSpacesItemModelEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSpatialSpaceResponseDataSpacesItemModelEnumTypeTransformer] instance.
-  static GetSpatialSpaceResponseDataSpacesItemModelEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSpatialSpaceResponseDataSpacesItemModelEnumTypeTransformer? _instance;
 }
 
 

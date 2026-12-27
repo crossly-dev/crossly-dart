@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetWorldRatingQuestionnaireResponseDataRatings {
   /// Returns a new [GetWorldRatingQuestionnaireResponseDataRatings] instance.
   GetWorldRatingQuestionnaireResponseDataRatings({
-    @required this.rating,
-    @required this.label,
-    @required this.minAge,
+    required this.rating,
+    required this.label,
+    required this.minAge,
   });
 
   GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum rating;
@@ -26,109 +26,142 @@ class GetWorldRatingQuestionnaireResponseDataRatings {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldRatingQuestionnaireResponseDataRatings &&
-     other.rating == rating &&
-     other.label == label &&
-     other.minAge == minAge;
+    other.rating == rating &&
+    other.label == label &&
+    other.minAge == minAge;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (rating == null ? 0 : rating.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (minAge == null ? 0 : minAge.hashCode);
+    // ignore: unnecessary_parenthesis
+    (rating.hashCode) +
+    (label.hashCode) +
+    (minAge.hashCode);
 
   @override
   String toString() => 'GetWorldRatingQuestionnaireResponseDataRatings[rating=$rating, label=$label, minAge=$minAge]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'rating'] = rating;
-      json[r'label'] = label;
-      json[r'minAge'] = minAge;
+      json[r'rating'] = this.rating;
+      json[r'label'] = this.label;
+      json[r'minAge'] = this.minAge;
     return json;
   }
 
   /// Returns a new [GetWorldRatingQuestionnaireResponseDataRatings] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldRatingQuestionnaireResponseDataRatings fromJson(dynamic value) {
+  static GetWorldRatingQuestionnaireResponseDataRatings? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'rating'), 'Required key "GetWorldRatingQuestionnaireResponseDataRatings[rating]" is missing from JSON.');
+        assert(json[r'rating'] != null, 'Required key "GetWorldRatingQuestionnaireResponseDataRatings[rating]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "GetWorldRatingQuestionnaireResponseDataRatings[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "GetWorldRatingQuestionnaireResponseDataRatings[label]" has a null value in JSON.');
+        assert(json.containsKey(r'minAge'), 'Required key "GetWorldRatingQuestionnaireResponseDataRatings[minAge]" is missing from JSON.');
+        assert(json[r'minAge'] != null, 'Required key "GetWorldRatingQuestionnaireResponseDataRatings[minAge]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldRatingQuestionnaireResponseDataRatings(
-        rating: GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum.fromJson(json[r'rating']),
-        label: mapValueOfType<String>(json, r'label'),
-        minAge: json[r'minAge'] == null
-          ? null
-          : num.parse(json[r'minAge'].toString()),
+        rating: GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum.fromJson(json[r'rating'])!,
+        label: mapValueOfType<String>(json, r'label')!,
+        minAge: num.parse('${json[r'minAge']}'),
       );
     }
     return null;
   }
 
-  static List<GetWorldRatingQuestionnaireResponseDataRatings> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldRatingQuestionnaireResponseDataRatings.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldRatingQuestionnaireResponseDataRatings>[];
+  static List<GetWorldRatingQuestionnaireResponseDataRatings> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldRatingQuestionnaireResponseDataRatings>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldRatingQuestionnaireResponseDataRatings.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldRatingQuestionnaireResponseDataRatings> mapFromJson(dynamic json) {
     final map = <String, GetWorldRatingQuestionnaireResponseDataRatings>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldRatingQuestionnaireResponseDataRatings.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldRatingQuestionnaireResponseDataRatings.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldRatingQuestionnaireResponseDataRatings-objects as value to a dart map
-  static Map<String, List<GetWorldRatingQuestionnaireResponseDataRatings>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldRatingQuestionnaireResponseDataRatings>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldRatingQuestionnaireResponseDataRatings>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldRatingQuestionnaireResponseDataRatings.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldRatingQuestionnaireResponseDataRatings.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'rating',
+    'label',
+    'minAge',
+  };
 }
 
 
-class GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum._(this.value);
+enum GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum {
+  everyone._(r'everyone'),
+  teen._(r'teen'),
+  mature._(r'mature'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const everyone = GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum._(r'everyone');
-  static const teen = GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum._(r'teen');
-  static const mature = GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum._(r'mature');
+  /// Returns the instance of [GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum? fromJson(dynamic value) => GetWorldRatingQuestionnaireResponseDataRatingsRatingEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum].
-  static const values = <GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum>[
-    everyone,
-    teen,
-    mature,
-  ];
-
-  static GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum fromJson(dynamic value) =>
-    GetWorldRatingQuestionnaireResponseDataRatingsRatingEnumTypeTransformer().decode(value);
-
-  static List<GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum>[];
+  /// Returns a [List] containing instances of [GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum] to String,
@@ -138,9 +171,10 @@ class GetWorldRatingQuestionnaireResponseDataRatingsRatingEnumTypeTransformer {
 
   const GetWorldRatingQuestionnaireResponseDataRatingsRatingEnumTypeTransformer._();
 
-  String encode(GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum data) => data.value;
+  String encode(GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum.
+  /// Returns the instance of [GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -148,14 +182,17 @@ class GetWorldRatingQuestionnaireResponseDataRatingsRatingEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'everyone': return GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum.everyone;
         case r'teen': return GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum.teen;
         case r'mature': return GetWorldRatingQuestionnaireResponseDataRatingsRatingEnum.mature;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -163,8 +200,8 @@ class GetWorldRatingQuestionnaireResponseDataRatingsRatingEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldRatingQuestionnaireResponseDataRatingsRatingEnumTypeTransformer] instance.
-  static GetWorldRatingQuestionnaireResponseDataRatingsRatingEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldRatingQuestionnaireResponseDataRatingsRatingEnumTypeTransformer? _instance;
 }
 
 

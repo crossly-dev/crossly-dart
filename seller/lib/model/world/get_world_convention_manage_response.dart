@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class GetWorldConventionManageResponse {
   /// Returns a new [GetWorldConventionManageResponse] instance.
   GetWorldConventionManageResponse({
-    @required this.convention,
+    required this.convention,
     this.tiers = const [],
     this.walkIn,
     this.sellers = const [],
@@ -24,42 +24,46 @@ class GetWorldConventionManageResponse {
 
   List<GetWorldConventionManageResponseTiers> tiers;
 
-  GetWorldConventionManageResponseWalkIn walkIn;
+  GetWorldConventionManageResponseWalkIn? walkIn;
 
   List<GetWorldConventionManageResponseSellers> sellers;
 
-  GetWorldConventionManageResponseVenue venue;
+  GetWorldConventionManageResponseVenue? venue;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldConventionManageResponse &&
-     other.convention == convention &&
-     other.tiers == tiers &&
-     other.walkIn == walkIn &&
-     other.sellers == sellers &&
-     other.venue == venue;
+    other.convention == convention &&
+    _deepEquality.equals(other.tiers, tiers) &&
+    other.walkIn == walkIn &&
+    _deepEquality.equals(other.sellers, sellers) &&
+    other.venue == venue;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (convention == null ? 0 : convention.hashCode) +
-    (tiers == null ? 0 : tiers.hashCode) +
-    (walkIn == null ? 0 : walkIn.hashCode) +
-    (sellers == null ? 0 : sellers.hashCode) +
-    (venue == null ? 0 : venue.hashCode);
+    // ignore: unnecessary_parenthesis
+    (convention.hashCode) +
+    (tiers.hashCode) +
+    (walkIn == null ? 0 : walkIn!.hashCode) +
+    (sellers.hashCode) +
+    (venue == null ? 0 : venue!.hashCode);
 
   @override
   String toString() => 'GetWorldConventionManageResponse[convention=$convention, tiers=$tiers, walkIn=$walkIn, sellers=$sellers, venue=$venue]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'convention'] = convention;
-      json[r'tiers'] = tiers;
-    if (walkIn != null) {
-      json[r'walkIn'] = walkIn;
+      json[r'convention'] = this.convention;
+      json[r'tiers'] = this.tiers;
+    if (this.walkIn != null) {
+      json[r'walkIn'] = this.walkIn;
+    } else {
+      json[r'walkIn'] = null;
     }
-      json[r'sellers'] = sellers;
-    if (venue != null) {
-      json[r'venue'] = venue;
+      json[r'sellers'] = this.sellers;
+    if (this.venue != null) {
+      json[r'venue'] = this.venue;
+    } else {
+      json[r'venue'] = null;
     }
     return json;
   }
@@ -67,11 +71,25 @@ class GetWorldConventionManageResponse {
   /// Returns a new [GetWorldConventionManageResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldConventionManageResponse fromJson(dynamic value) {
+  static GetWorldConventionManageResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'convention'), 'Required key "GetWorldConventionManageResponse[convention]" is missing from JSON.');
+        assert(json[r'convention'] != null, 'Required key "GetWorldConventionManageResponse[convention]" has a null value in JSON.');
+        assert(json.containsKey(r'tiers'), 'Required key "GetWorldConventionManageResponse[tiers]" is missing from JSON.');
+        assert(json[r'tiers'] != null, 'Required key "GetWorldConventionManageResponse[tiers]" has a null value in JSON.');
+        assert(json.containsKey(r'sellers'), 'Required key "GetWorldConventionManageResponse[sellers]" is missing from JSON.');
+        assert(json[r'sellers'] != null, 'Required key "GetWorldConventionManageResponse[sellers]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldConventionManageResponse(
-        convention: GetWorldConventionManageResponseConvention.fromJson(json[r'convention']),
+        convention: GetWorldConventionManageResponseConvention.fromJson(json[r'convention'])!,
         tiers: GetWorldConventionManageResponseTiers.listFromJson(json[r'tiers']),
         walkIn: GetWorldConventionManageResponseWalkIn.fromJson(json[r'walkIn']),
         sellers: GetWorldConventionManageResponseSellers.listFromJson(json[r'sellers']),
@@ -81,36 +99,51 @@ class GetWorldConventionManageResponse {
     return null;
   }
 
-  static List<GetWorldConventionManageResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldConventionManageResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldConventionManageResponse>[];
+  static List<GetWorldConventionManageResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldConventionManageResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldConventionManageResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldConventionManageResponse> mapFromJson(dynamic json) {
     final map = <String, GetWorldConventionManageResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldConventionManageResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldConventionManageResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldConventionManageResponse-objects as value to a dart map
-  static Map<String, List<GetWorldConventionManageResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldConventionManageResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldConventionManageResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldConventionManageResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldConventionManageResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'convention',
+    'tiers',
+    'sellers',
+  };
 }
 

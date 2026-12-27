@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,36 +11,42 @@
 part of openapi.api;
 
 
-class UpdateEmailProviderUsResponseDataUsesItem {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateEmailProviderUsResponseDataUsesItem._(this.value);
+enum UpdateEmailProviderUsResponseDataUsesItem {
+  invoices._(r'invoices'),
+  lookbooks._(r'lookbooks'),
+  receipts._(r'receipts'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateEmailProviderUsResponseDataUsesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const invoices = UpdateEmailProviderUsResponseDataUsesItem._(r'invoices');
-  static const lookbooks = UpdateEmailProviderUsResponseDataUsesItem._(r'lookbooks');
-  static const receipts = UpdateEmailProviderUsResponseDataUsesItem._(r'receipts');
+  /// Returns the instance of [UpdateEmailProviderUsResponseDataUsesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateEmailProviderUsResponseDataUsesItem? fromJson(dynamic value) => UpdateEmailProviderUsResponseDataUsesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateEmailProviderUsResponseDataUsesItem].
-  static const values = <UpdateEmailProviderUsResponseDataUsesItem>[
-    invoices,
-    lookbooks,
-    receipts,
-  ];
-
-  static UpdateEmailProviderUsResponseDataUsesItem fromJson(dynamic value) =>
-    UpdateEmailProviderUsResponseDataUsesItemTypeTransformer().decode(value);
-
-  static List<UpdateEmailProviderUsResponseDataUsesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateEmailProviderUsResponseDataUsesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateEmailProviderUsResponseDataUsesItem>[];
+  /// Returns a [List] containing instances of [UpdateEmailProviderUsResponseDataUsesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateEmailProviderUsResponseDataUsesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateEmailProviderUsResponseDataUsesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateEmailProviderUsResponseDataUsesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateEmailProviderUsResponseDataUsesItem] to String,
@@ -50,9 +56,11 @@ class UpdateEmailProviderUsResponseDataUsesItemTypeTransformer {
 
   const UpdateEmailProviderUsResponseDataUsesItemTypeTransformer._();
 
-  String encode(UpdateEmailProviderUsResponseDataUsesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(UpdateEmailProviderUsResponseDataUsesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateEmailProviderUsResponseDataUsesItem.
+  /// Returns the instance of [UpdateEmailProviderUsResponseDataUsesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -60,14 +68,17 @@ class UpdateEmailProviderUsResponseDataUsesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateEmailProviderUsResponseDataUsesItem decode(dynamic data, {bool allowNull}) {
+  UpdateEmailProviderUsResponseDataUsesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateEmailProviderUsResponseDataUsesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'invoices': return UpdateEmailProviderUsResponseDataUsesItem.invoices;
         case r'lookbooks': return UpdateEmailProviderUsResponseDataUsesItem.lookbooks;
         case r'receipts': return UpdateEmailProviderUsResponseDataUsesItem.receipts;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -75,7 +86,7 @@ class UpdateEmailProviderUsResponseDataUsesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateEmailProviderUsResponseDataUsesItemTypeTransformer] instance.
-  static UpdateEmailProviderUsResponseDataUsesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateEmailProviderUsResponseDataUsesItemTypeTransformer? _instance;
 }
 

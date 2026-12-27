@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class InventoryApi {
-  InventoryApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  InventoryApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,24 +23,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createCatalogMatchConfirmWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createCatalogMatchConfirmWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/catalog-matches/{id}/confirm'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -51,8 +45,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -61,19 +55,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateCatalogMatchConfirmResponse> createCatalogMatchConfirm(String id,) async {
-    final response = await createCatalogMatchConfirmWithHttpInfo(id,);
+  Future<CreateCatalogMatchConfirmResponse?> createCatalogMatchConfirm(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createCatalogMatchConfirmWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCatalogMatchConfirmResponse',) as CreateCatalogMatchConfirmResponse;
     
     }
-    return Future<CreateCatalogMatchConfirmResponse>.value();
+    return null;
   }
 
   /// Dismiss a catalog-match suggestion. That product is never suggested for this item again.
@@ -83,24 +77,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createCatalogMatchDismissWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createCatalogMatchDismissWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/catalog-matches/{id}/dismiss'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -111,8 +99,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -121,19 +109,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateCatalogMatchConfirmResponse> createCatalogMatchDismiss(String id,) async {
-    final response = await createCatalogMatchDismissWithHttpInfo(id,);
+  Future<CreateCatalogMatchConfirmResponse?> createCatalogMatchDismiss(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createCatalogMatchDismissWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCatalogMatchConfirmResponse',) as CreateCatalogMatchConfirmResponse;
     
     }
-    return Future<CreateCatalogMatchConfirmResponse>.value();
+    return null;
   }
 
   /// Create a new inventory item.
@@ -143,23 +131,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryRequest] createInventoryRequest (required):
-  Future<Response> createInventoryWithHttpInfo(CreateInventoryRequest createInventoryRequest,) async {
-    // Verify required params are set.
-    if (createInventoryRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryRequest');
-    }
-
+  Future<Response> createInventoryWithHttpInfo(CreateInventoryRequest createInventoryRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory';
 
     // ignore: prefer_final_locals
-    Object postBody = createInventoryRequest;
+    Object? postBody = createInventoryRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -170,8 +152,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -180,19 +162,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryRequest] createInventoryRequest (required):
-  Future<CreateInventoryResponse> createInventory(CreateInventoryRequest createInventoryRequest,) async {
-    final response = await createInventoryWithHttpInfo(createInventoryRequest,);
+  Future<CreateInventoryResponse?> createInventory(CreateInventoryRequest createInventoryRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createInventoryWithHttpInfo(createInventoryRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryResponse',) as CreateInventoryResponse;
     
     }
-    return Future<CreateInventoryResponse>.value();
+    return null;
   }
 
   /// Adjust stock with a reason.
@@ -206,27 +188,18 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [CreateInventoryAdjustRequest] createInventoryAdjustRequest (required):
-  Future<Response> createInventoryAdjustWithHttpInfo(String id, CreateInventoryAdjustRequest createInventoryAdjustRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createInventoryAdjustRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryAdjustRequest');
-    }
-
+  Future<Response> createInventoryAdjustWithHttpInfo(String id, CreateInventoryAdjustRequest createInventoryAdjustRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/{id}/adjust'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createInventoryAdjustRequest;
+    Object? postBody = createInventoryAdjustRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -237,8 +210,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -251,19 +224,19 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [CreateInventoryAdjustRequest] createInventoryAdjustRequest (required):
-  Future<CreateInventoryAdjustResponse> createInventoryAdjust(String id, CreateInventoryAdjustRequest createInventoryAdjustRequest,) async {
-    final response = await createInventoryAdjustWithHttpInfo(id, createInventoryAdjustRequest,);
+  Future<CreateInventoryAdjustResponse?> createInventoryAdjust(String id, CreateInventoryAdjustRequest createInventoryAdjustRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createInventoryAdjustWithHttpInfo(id, createInventoryAdjustRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryAdjustResponse',) as CreateInventoryAdjustResponse;
     
     }
-    return Future<CreateInventoryAdjustResponse>.value();
+    return null;
   }
 
   /// Bulk archive inventory items (soft).
@@ -273,23 +246,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest (required):
-  Future<Response> createInventoryBulkArchiveWithHttpInfo(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest,) async {
-    // Verify required params are set.
-    if (createSaleBulkDeleteRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSaleBulkDeleteRequest');
-    }
-
+  Future<Response> createInventoryBulkArchiveWithHttpInfo(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/bulk-archive';
 
     // ignore: prefer_final_locals
-    Object postBody = createSaleBulkDeleteRequest;
+    Object? postBody = createSaleBulkDeleteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -300,8 +267,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -310,19 +277,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest (required):
-  Future<CreateInventoryBulkArchiveResponse> createInventoryBulkArchive(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest,) async {
-    final response = await createInventoryBulkArchiveWithHttpInfo(createSaleBulkDeleteRequest,);
+  Future<CreateInventoryBulkArchiveResponse?> createInventoryBulkArchive(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createInventoryBulkArchiveWithHttpInfo(createSaleBulkDeleteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryBulkArchiveResponse',) as CreateInventoryBulkArchiveResponse;
     
     }
-    return Future<CreateInventoryBulkArchiveResponse>.value();
+    return null;
   }
 
   /// Bulk delete inventory items (delinks listings).
@@ -332,23 +299,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryBulkDeleteRequest] createInventoryBulkDeleteRequest (required):
-  Future<Response> createInventoryBulkDeleteWithHttpInfo(CreateInventoryBulkDeleteRequest createInventoryBulkDeleteRequest,) async {
-    // Verify required params are set.
-    if (createInventoryBulkDeleteRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryBulkDeleteRequest');
-    }
-
+  Future<Response> createInventoryBulkDeleteWithHttpInfo(CreateInventoryBulkDeleteRequest createInventoryBulkDeleteRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/bulk-delete';
 
     // ignore: prefer_final_locals
-    Object postBody = createInventoryBulkDeleteRequest;
+    Object? postBody = createInventoryBulkDeleteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -359,8 +320,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -369,19 +330,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryBulkDeleteRequest] createInventoryBulkDeleteRequest (required):
-  Future<CreateInventoryBulkDeleteResponse> createInventoryBulkDelete(CreateInventoryBulkDeleteRequest createInventoryBulkDeleteRequest,) async {
-    final response = await createInventoryBulkDeleteWithHttpInfo(createInventoryBulkDeleteRequest,);
+  Future<CreateInventoryBulkDeleteResponse?> createInventoryBulkDelete(CreateInventoryBulkDeleteRequest createInventoryBulkDeleteRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createInventoryBulkDeleteWithHttpInfo(createInventoryBulkDeleteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryBulkDeleteResponse',) as CreateInventoryBulkDeleteResponse;
     
     }
-    return Future<CreateInventoryBulkDeleteResponse>.value();
+    return null;
   }
 
   /// Bulk add/remove labels on inventory items.
@@ -391,23 +352,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryBulkLabelRequest] createInventoryBulkLabelRequest (required):
-  Future<Response> createInventoryBulkLabelWithHttpInfo(CreateInventoryBulkLabelRequest createInventoryBulkLabelRequest,) async {
-    // Verify required params are set.
-    if (createInventoryBulkLabelRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryBulkLabelRequest');
-    }
-
+  Future<Response> createInventoryBulkLabelWithHttpInfo(CreateInventoryBulkLabelRequest createInventoryBulkLabelRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/bulk-labels';
 
     // ignore: prefer_final_locals
-    Object postBody = createInventoryBulkLabelRequest;
+    Object? postBody = createInventoryBulkLabelRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -418,8 +373,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -428,19 +383,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryBulkLabelRequest] createInventoryBulkLabelRequest (required):
-  Future<CreateInventoryBulkLabelResponse> createInventoryBulkLabel(CreateInventoryBulkLabelRequest createInventoryBulkLabelRequest,) async {
-    final response = await createInventoryBulkLabelWithHttpInfo(createInventoryBulkLabelRequest,);
+  Future<CreateInventoryBulkLabelResponse?> createInventoryBulkLabel(CreateInventoryBulkLabelRequest createInventoryBulkLabelRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createInventoryBulkLabelWithHttpInfo(createInventoryBulkLabelRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryBulkLabelResponse',) as CreateInventoryBulkLabelResponse;
     
     }
-    return Future<CreateInventoryBulkLabelResponse>.value();
+    return null;
   }
 
   /// Set / add / subtract stock across many items, or set a stock per item; syncs live listings.
@@ -448,18 +403,17 @@ class InventoryApi {
   /// Two bodies. {ids, mode: \"set\"|\"increase\"|\"decrease\", value, syncMarketplaces?} applies one value to every id. {mode: \"set\", items: [{id, quantity}], syncMarketplaces?} sets each item to its own quantity (1-5000 items, each id once; a repeated id, more than 5000 items, or a body mixing items with ids/value is a 400 naming both shapes). The value is the AVAILABLE stock (reserved units of open orders are kept). Stock changes at once; live listings are pushed in the background against the returned bulkJobId (anything dropping to 0 is delisted). Response: {affected, skipped, bulkJobId?}: skipped = ids that did not move (already at that number, or not yours). Send an Idempotency-Key to retry safely.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createInventoryBulkQuantityWithHttpInfo() async {
+  Future<Response> createInventoryBulkQuantityWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/bulk-quantity';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -470,27 +424,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Set / add / subtract stock across many items, or set a stock per item; syncs live listings.
   ///
   /// Two bodies. {ids, mode: \"set\"|\"increase\"|\"decrease\", value, syncMarketplaces?} applies one value to every id. {mode: \"set\", items: [{id, quantity}], syncMarketplaces?} sets each item to its own quantity (1-5000 items, each id once; a repeated id, more than 5000 items, or a body mixing items with ids/value is a 400 naming both shapes). The value is the AVAILABLE stock (reserved units of open orders are kept). Stock changes at once; live listings are pushed in the background against the returned bulkJobId (anything dropping to 0 is delisted). Response: {affected, skipped, bulkJobId?}: skipped = ids that did not move (already at that number, or not yours). Send an Idempotency-Key to retry safely.
-  Future<CreateInventoryBulkQuantityResponse> createInventoryBulkQuantity() async {
-    final response = await createInventoryBulkQuantityWithHttpInfo();
+  Future<CreateInventoryBulkQuantityResponse?> createInventoryBulkQuantity({ Future<void>? abortTrigger, }) async {
+    final response = await createInventoryBulkQuantityWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryBulkQuantityResponse',) as CreateInventoryBulkQuantityResponse;
     
     }
-    return Future<CreateInventoryBulkQuantityResponse>.value();
+    return null;
   }
 
   /// Restore archived inventory items (status returns to active, or sold_out when no stock).
@@ -500,23 +454,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest (required):
-  Future<Response> createInventoryBulkRestoreWithHttpInfo(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest,) async {
-    // Verify required params are set.
-    if (createSaleBulkDeleteRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSaleBulkDeleteRequest');
-    }
-
+  Future<Response> createInventoryBulkRestoreWithHttpInfo(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/bulk-restore';
 
     // ignore: prefer_final_locals
-    Object postBody = createSaleBulkDeleteRequest;
+    Object? postBody = createSaleBulkDeleteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -527,8 +475,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -537,19 +485,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateSaleBulkDeleteRequest] createSaleBulkDeleteRequest (required):
-  Future<CreateInventoryBulkRestoreResponse> createInventoryBulkRestore(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest,) async {
-    final response = await createInventoryBulkRestoreWithHttpInfo(createSaleBulkDeleteRequest,);
+  Future<CreateInventoryBulkRestoreResponse?> createInventoryBulkRestore(CreateSaleBulkDeleteRequest createSaleBulkDeleteRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createInventoryBulkRestoreWithHttpInfo(createSaleBulkDeleteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryBulkRestoreResponse',) as CreateInventoryBulkRestoreResponse;
     
     }
-    return Future<CreateInventoryBulkRestoreResponse>.value();
+    return null;
   }
 
   /// Run catalog matching for one item now. An identifier (UPC, style code, catalogue number) that resolves to exactly one product links it; otherwise likely products are returned as suggestions to confirm.
@@ -559,24 +507,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createInventoryCatalogMatchRefreshWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createInventoryCatalogMatchRefreshWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/{id}/catalog-matches/refresh'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -587,8 +529,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -597,19 +539,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateInventoryCatalogMatchRefreshResponse> createInventoryCatalogMatchRefresh(String id,) async {
-    final response = await createInventoryCatalogMatchRefreshWithHttpInfo(id,);
+  Future<CreateInventoryCatalogMatchRefreshResponse?> createInventoryCatalogMatchRefresh(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createInventoryCatalogMatchRefreshWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryCatalogMatchRefreshResponse',) as CreateInventoryCatalogMatchRefreshResponse;
     
     }
-    return Future<CreateInventoryCatalogMatchRefreshResponse>.value();
+    return null;
   }
 
   /// Export inventory as CSV. Round-trips back through csv/import.
@@ -619,20 +561,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryCsvExportRequest] createInventoryCsvExportRequest:
-  Future<Response> createInventoryCsvExportWithHttpInfo({ CreateInventoryCsvExportRequest createInventoryCsvExportRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createInventoryCsvExportWithHttpInfo({ CreateInventoryCsvExportRequest? createInventoryCsvExportRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/csv/export';
 
     // ignore: prefer_final_locals
-    Object postBody = createInventoryCsvExportRequest;
+    Object? postBody = createInventoryCsvExportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -643,8 +582,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -653,19 +592,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryCsvExportRequest] createInventoryCsvExportRequest:
-  Future<String> createInventoryCsvExport({ CreateInventoryCsvExportRequest createInventoryCsvExportRequest, }) async {
-    final response = await createInventoryCsvExportWithHttpInfo( createInventoryCsvExportRequest: createInventoryCsvExportRequest, );
+  Future<String?> createInventoryCsvExport({ CreateInventoryCsvExportRequest? createInventoryCsvExportRequest, Future<void>? abortTrigger, }) async {
+    final response = await createInventoryCsvExportWithHttpInfo(createInventoryCsvExportRequest: createInventoryCsvExportRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'String',) as String;
     
     }
-    return Future<String>.value();
+    return null;
   }
 
   /// Import a CSV. Rows whose sku matches an existing item update it; others are added. Pass dryRun to preview.
@@ -675,23 +614,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryCsvImportRequest] createInventoryCsvImportRequest (required):
-  Future<Response> createInventoryCsvImportWithHttpInfo(CreateInventoryCsvImportRequest createInventoryCsvImportRequest,) async {
-    // Verify required params are set.
-    if (createInventoryCsvImportRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryCsvImportRequest');
-    }
-
+  Future<Response> createInventoryCsvImportWithHttpInfo(CreateInventoryCsvImportRequest createInventoryCsvImportRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/csv/import';
 
     // ignore: prefer_final_locals
-    Object postBody = createInventoryCsvImportRequest;
+    Object? postBody = createInventoryCsvImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -702,8 +635,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -712,19 +645,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryCsvImportRequest] createInventoryCsvImportRequest (required):
-  Future<CreateInventoryCsvImportResponse> createInventoryCsvImport(CreateInventoryCsvImportRequest createInventoryCsvImportRequest,) async {
-    final response = await createInventoryCsvImportWithHttpInfo(createInventoryCsvImportRequest,);
+  Future<CreateInventoryCsvImportResponse?> createInventoryCsvImport(CreateInventoryCsvImportRequest createInventoryCsvImportRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createInventoryCsvImportWithHttpInfo(createInventoryCsvImportRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryCsvImportResponse',) as CreateInventoryCsvImportResponse;
     
     }
-    return Future<CreateInventoryCsvImportResponse>.value();
+    return null;
   }
 
   /// Release an inventory hold.
@@ -738,24 +671,18 @@ class InventoryApi {
   /// * [String] holdId (required):
   ///
   /// * [CreateInventoryHoldReleaseRequest] createInventoryHoldReleaseRequest:
-  Future<Response> createInventoryHoldReleaseWithHttpInfo(String holdId, { CreateInventoryHoldReleaseRequest createInventoryHoldReleaseRequest, }) async {
-    // Verify required params are set.
-    if (holdId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: holdId');
-    }
-
+  Future<Response> createInventoryHoldReleaseWithHttpInfo(String holdId, { CreateInventoryHoldReleaseRequest? createInventoryHoldReleaseRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/holds/{holdId}/release'
       .replaceAll('{holdId}', holdId);
 
     // ignore: prefer_final_locals
-    Object postBody = createInventoryHoldReleaseRequest;
+    Object? postBody = createInventoryHoldReleaseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -766,8 +693,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -780,19 +707,19 @@ class InventoryApi {
   /// * [String] holdId (required):
   ///
   /// * [CreateInventoryHoldReleaseRequest] createInventoryHoldReleaseRequest:
-  Future<CreateInventoryHoldReleaseResponse> createInventoryHoldRelease(String holdId, { CreateInventoryHoldReleaseRequest createInventoryHoldReleaseRequest, }) async {
-    final response = await createInventoryHoldReleaseWithHttpInfo(holdId,  createInventoryHoldReleaseRequest: createInventoryHoldReleaseRequest, );
+  Future<CreateInventoryHoldReleaseResponse?> createInventoryHoldRelease(String holdId, { CreateInventoryHoldReleaseRequest? createInventoryHoldReleaseRequest, Future<void>? abortTrigger, }) async {
+    final response = await createInventoryHoldReleaseWithHttpInfo(holdId, createInventoryHoldReleaseRequest: createInventoryHoldReleaseRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryHoldReleaseResponse',) as CreateInventoryHoldReleaseResponse;
     
     }
-    return Future<CreateInventoryHoldReleaseResponse>.value();
+    return null;
   }
 
   /// Print inventory labels: SKU / QR labels for items, or bin labels for locations.
@@ -804,20 +731,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryLabelPrintRequest] createInventoryLabelPrintRequest:
-  Future<Response> createInventoryLabelPrintWithHttpInfo({ CreateInventoryLabelPrintRequest createInventoryLabelPrintRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createInventoryLabelPrintWithHttpInfo({ CreateInventoryLabelPrintRequest? createInventoryLabelPrintRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/labels/print';
 
     // ignore: prefer_final_locals
-    Object postBody = createInventoryLabelPrintRequest;
+    Object? postBody = createInventoryLabelPrintRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -828,8 +752,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -840,19 +764,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryLabelPrintRequest] createInventoryLabelPrintRequest:
-  Future<CreateInventoryLabelPrintResponse> createInventoryLabelPrint({ CreateInventoryLabelPrintRequest createInventoryLabelPrintRequest, }) async {
-    final response = await createInventoryLabelPrintWithHttpInfo( createInventoryLabelPrintRequest: createInventoryLabelPrintRequest, );
+  Future<CreateInventoryLabelPrintResponse?> createInventoryLabelPrint({ CreateInventoryLabelPrintRequest? createInventoryLabelPrintRequest, Future<void>? abortTrigger, }) async {
+    final response = await createInventoryLabelPrintWithHttpInfo(createInventoryLabelPrintRequest: createInventoryLabelPrintRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryLabelPrintResponse',) as CreateInventoryLabelPrintResponse;
     
     }
-    return Future<CreateInventoryLabelPrintResponse>.value();
+    return null;
   }
 
   /// Rename a label across every inventory item.
@@ -862,23 +786,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateListingTagRenameRequest] createListingTagRenameRequest (required):
-  Future<Response> createInventoryLabelRenameWithHttpInfo(CreateListingTagRenameRequest createListingTagRenameRequest,) async {
-    // Verify required params are set.
-    if (createListingTagRenameRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingTagRenameRequest');
-    }
-
+  Future<Response> createInventoryLabelRenameWithHttpInfo(CreateListingTagRenameRequest createListingTagRenameRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/labels/rename';
 
     // ignore: prefer_final_locals
-    Object postBody = createListingTagRenameRequest;
+    Object? postBody = createListingTagRenameRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -889,8 +807,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -899,19 +817,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateListingTagRenameRequest] createListingTagRenameRequest (required):
-  Future<UpdatedResponse> createInventoryLabelRename(CreateListingTagRenameRequest createListingTagRenameRequest,) async {
-    final response = await createInventoryLabelRenameWithHttpInfo(createListingTagRenameRequest,);
+  Future<UpdatedResponse?> createInventoryLabelRename(CreateListingTagRenameRequest createListingTagRenameRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createInventoryLabelRenameWithHttpInfo(createListingTagRenameRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdatedResponse',) as UpdatedResponse;
     
     }
-    return Future<UpdatedResponse>.value();
+    return null;
   }
 
   /// Merge inventory items that are the same physical item into one (stock is not summed).
@@ -921,23 +839,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryMergeRequest] createInventoryMergeRequest (required):
-  Future<Response> createInventoryMergeWithHttpInfo(CreateInventoryMergeRequest createInventoryMergeRequest,) async {
-    // Verify required params are set.
-    if (createInventoryMergeRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryMergeRequest');
-    }
-
+  Future<Response> createInventoryMergeWithHttpInfo(CreateInventoryMergeRequest createInventoryMergeRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/merge';
 
     // ignore: prefer_final_locals
-    Object postBody = createInventoryMergeRequest;
+    Object? postBody = createInventoryMergeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -948,8 +860,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -958,19 +870,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryMergeRequest] createInventoryMergeRequest (required):
-  Future<CreateInventoryMergeResponse> createInventoryMerge(CreateInventoryMergeRequest createInventoryMergeRequest,) async {
-    final response = await createInventoryMergeWithHttpInfo(createInventoryMergeRequest,);
+  Future<CreateInventoryMergeResponse?> createInventoryMerge(CreateInventoryMergeRequest createInventoryMergeRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createInventoryMergeWithHttpInfo(createInventoryMergeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryMergeResponse',) as CreateInventoryMergeResponse;
     
     }
-    return Future<CreateInventoryMergeResponse>.value();
+    return null;
   }
 
   /// Move inventory items to a location.
@@ -982,23 +894,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryMoveRequest] createInventoryMoveRequest (required):
-  Future<Response> createInventoryMoveWithHttpInfo(CreateInventoryMoveRequest createInventoryMoveRequest,) async {
-    // Verify required params are set.
-    if (createInventoryMoveRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryMoveRequest');
-    }
-
+  Future<Response> createInventoryMoveWithHttpInfo(CreateInventoryMoveRequest createInventoryMoveRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/move';
 
     // ignore: prefer_final_locals
-    Object postBody = createInventoryMoveRequest;
+    Object? postBody = createInventoryMoveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1009,8 +915,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1021,19 +927,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryMoveRequest] createInventoryMoveRequest (required):
-  Future<CreateInventoryMoveResponse> createInventoryMove(CreateInventoryMoveRequest createInventoryMoveRequest,) async {
-    final response = await createInventoryMoveWithHttpInfo(createInventoryMoveRequest,);
+  Future<CreateInventoryMoveResponse?> createInventoryMove(CreateInventoryMoveRequest createInventoryMoveRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createInventoryMoveWithHttpInfo(createInventoryMoveRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryMoveResponse',) as CreateInventoryMoveResponse;
     
     }
-    return Future<CreateInventoryMoveResponse>.value();
+    return null;
   }
 
   /// Apply a stock count as a recount.
@@ -1047,24 +953,18 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [CreateInventoryStockCountApplyRequest] createInventoryStockCountApplyRequest:
-  Future<Response> createInventoryStockCountApplyWithHttpInfo(String id, { CreateInventoryStockCountApplyRequest createInventoryStockCountApplyRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createInventoryStockCountApplyWithHttpInfo(String id, { CreateInventoryStockCountApplyRequest? createInventoryStockCountApplyRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/stock-counts/{id}/apply'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createInventoryStockCountApplyRequest;
+    Object? postBody = createInventoryStockCountApplyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1075,8 +975,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1089,19 +989,19 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [CreateInventoryStockCountApplyRequest] createInventoryStockCountApplyRequest:
-  Future<CreateInventoryStockCountApplyResponse> createInventoryStockCountApply(String id, { CreateInventoryStockCountApplyRequest createInventoryStockCountApplyRequest, }) async {
-    final response = await createInventoryStockCountApplyWithHttpInfo(id,  createInventoryStockCountApplyRequest: createInventoryStockCountApplyRequest, );
+  Future<CreateInventoryStockCountApplyResponse?> createInventoryStockCountApply(String id, { CreateInventoryStockCountApplyRequest? createInventoryStockCountApplyRequest, Future<void>? abortTrigger, }) async {
+    final response = await createInventoryStockCountApplyWithHttpInfo(id, createInventoryStockCountApplyRequest: createInventoryStockCountApplyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryStockCountApplyResponse',) as CreateInventoryStockCountApplyResponse;
     
     }
-    return Future<CreateInventoryStockCountApplyResponse>.value();
+    return null;
   }
 
   /// Record a serial, IMEI, or licence key against an inventory item.
@@ -1115,27 +1015,18 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [CreateInventoryUnitIdentifierRequest] createInventoryUnitIdentifierRequest (required):
-  Future<Response> createInventoryUnitIdentifierWithHttpInfo(String id, CreateInventoryUnitIdentifierRequest createInventoryUnitIdentifierRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createInventoryUnitIdentifierRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryUnitIdentifierRequest');
-    }
-
+  Future<Response> createInventoryUnitIdentifierWithHttpInfo(String id, CreateInventoryUnitIdentifierRequest createInventoryUnitIdentifierRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/{id}/units/identifiers'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createInventoryUnitIdentifierRequest;
+    Object? postBody = createInventoryUnitIdentifierRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1146,8 +1037,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1160,19 +1051,19 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [CreateInventoryUnitIdentifierRequest] createInventoryUnitIdentifierRequest (required):
-  Future<CreateInventoryUnitIdentifierResponse> createInventoryUnitIdentifier(String id, CreateInventoryUnitIdentifierRequest createInventoryUnitIdentifierRequest,) async {
-    final response = await createInventoryUnitIdentifierWithHttpInfo(id, createInventoryUnitIdentifierRequest,);
+  Future<CreateInventoryUnitIdentifierResponse?> createInventoryUnitIdentifier(String id, CreateInventoryUnitIdentifierRequest createInventoryUnitIdentifierRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createInventoryUnitIdentifierWithHttpInfo(id, createInventoryUnitIdentifierRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryUnitIdentifierResponse',) as CreateInventoryUnitIdentifierResponse;
     
     }
-    return Future<CreateInventoryUnitIdentifierResponse>.value();
+    return null;
   }
 
   /// Find a unit by identifier, or by any scanned code.
@@ -1184,23 +1075,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryUnitLookupRequest] createInventoryUnitLookupRequest (required):
-  Future<Response> createInventoryUnitLookupWithHttpInfo(CreateInventoryUnitLookupRequest createInventoryUnitLookupRequest,) async {
-    // Verify required params are set.
-    if (createInventoryUnitLookupRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createInventoryUnitLookupRequest');
-    }
-
+  Future<Response> createInventoryUnitLookupWithHttpInfo(CreateInventoryUnitLookupRequest createInventoryUnitLookupRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/units/lookup';
 
     // ignore: prefer_final_locals
-    Object postBody = createInventoryUnitLookupRequest;
+    Object? postBody = createInventoryUnitLookupRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1211,8 +1096,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1223,19 +1108,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateInventoryUnitLookupRequest] createInventoryUnitLookupRequest (required):
-  Future<CreateInventoryUnitLookupResponse> createInventoryUnitLookup(CreateInventoryUnitLookupRequest createInventoryUnitLookupRequest,) async {
-    final response = await createInventoryUnitLookupWithHttpInfo(createInventoryUnitLookupRequest,);
+  Future<CreateInventoryUnitLookupResponse?> createInventoryUnitLookup(CreateInventoryUnitLookupRequest createInventoryUnitLookupRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createInventoryUnitLookupWithHttpInfo(createInventoryUnitLookupRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryUnitLookupResponse',) as CreateInventoryUnitLookupResponse;
     
     }
-    return Future<CreateInventoryUnitLookupResponse>.value();
+    return null;
   }
 
   /// Create an inventory location.
@@ -1247,23 +1132,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateLocationRequest] createLocationRequest (required):
-  Future<Response> createLocationWithHttpInfo(CreateLocationRequest createLocationRequest,) async {
-    // Verify required params are set.
-    if (createLocationRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createLocationRequest');
-    }
-
+  Future<Response> createLocationWithHttpInfo(CreateLocationRequest createLocationRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/locations';
 
     // ignore: prefer_final_locals
-    Object postBody = createLocationRequest;
+    Object? postBody = createLocationRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1274,8 +1153,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1286,19 +1165,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateLocationRequest] createLocationRequest (required):
-  Future<LocationResponse> createLocation(CreateLocationRequest createLocationRequest,) async {
-    final response = await createLocationWithHttpInfo(createLocationRequest,);
+  Future<LocationResponse?> createLocation(CreateLocationRequest createLocationRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createLocationWithHttpInfo(createLocationRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'LocationResponse',) as LocationResponse;
     
     }
-    return Future<LocationResponse>.value();
+    return null;
   }
 
   /// Create a restock purchase order.
@@ -1310,23 +1189,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateRestockOrderRequest] createRestockOrderRequest (required):
-  Future<Response> createRestockOrderWithHttpInfo(CreateRestockOrderRequest createRestockOrderRequest,) async {
-    // Verify required params are set.
-    if (createRestockOrderRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createRestockOrderRequest');
-    }
-
+  Future<Response> createRestockOrderWithHttpInfo(CreateRestockOrderRequest createRestockOrderRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/restock-orders';
 
     // ignore: prefer_final_locals
-    Object postBody = createRestockOrderRequest;
+    Object? postBody = createRestockOrderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1337,8 +1210,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1349,19 +1222,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [CreateRestockOrderRequest] createRestockOrderRequest (required):
-  Future<CreateRestockOrderResponse> createRestockOrder(CreateRestockOrderRequest createRestockOrderRequest,) async {
-    final response = await createRestockOrderWithHttpInfo(createRestockOrderRequest,);
+  Future<CreateRestockOrderResponse?> createRestockOrder(CreateRestockOrderRequest createRestockOrderRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createRestockOrderWithHttpInfo(createRestockOrderRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateRestockOrderResponse',) as CreateRestockOrderResponse;
     
     }
-    return Future<CreateRestockOrderResponse>.value();
+    return null;
   }
 
   /// Pay a restock purchase order with Crossly Funding.
@@ -1375,27 +1248,18 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [CreateRestockOrderPayWithFundingRequest] createRestockOrderPayWithFundingRequest (required):
-  Future<Response> createRestockOrderPayWithFundingWithHttpInfo(String id, CreateRestockOrderPayWithFundingRequest createRestockOrderPayWithFundingRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createRestockOrderPayWithFundingRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createRestockOrderPayWithFundingRequest');
-    }
-
+  Future<Response> createRestockOrderPayWithFundingWithHttpInfo(String id, CreateRestockOrderPayWithFundingRequest createRestockOrderPayWithFundingRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/restock-orders/{id}/pay-with-funding'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createRestockOrderPayWithFundingRequest;
+    Object? postBody = createRestockOrderPayWithFundingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1406,8 +1270,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1420,19 +1284,19 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [CreateRestockOrderPayWithFundingRequest] createRestockOrderPayWithFundingRequest (required):
-  Future<CreateRestockOrderPayWithFundingResponse> createRestockOrderPayWithFunding(String id, CreateRestockOrderPayWithFundingRequest createRestockOrderPayWithFundingRequest,) async {
-    final response = await createRestockOrderPayWithFundingWithHttpInfo(id, createRestockOrderPayWithFundingRequest,);
+  Future<CreateRestockOrderPayWithFundingResponse?> createRestockOrderPayWithFunding(String id, CreateRestockOrderPayWithFundingRequest createRestockOrderPayWithFundingRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createRestockOrderPayWithFundingWithHttpInfo(id, createRestockOrderPayWithFundingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateRestockOrderPayWithFundingResponse',) as CreateRestockOrderPayWithFundingResponse;
     
     }
-    return Future<CreateRestockOrderPayWithFundingResponse>.value();
+    return null;
   }
 
   /// Receive units of a restock purchase order into stock.
@@ -1446,27 +1310,18 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [CreateRestockOrderReceiveRequest] createRestockOrderReceiveRequest (required):
-  Future<Response> createRestockOrderReceiveWithHttpInfo(String id, CreateRestockOrderReceiveRequest createRestockOrderReceiveRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createRestockOrderReceiveRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createRestockOrderReceiveRequest');
-    }
-
+  Future<Response> createRestockOrderReceiveWithHttpInfo(String id, CreateRestockOrderReceiveRequest createRestockOrderReceiveRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/restock-orders/{id}/receive'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createRestockOrderReceiveRequest;
+    Object? postBody = createRestockOrderReceiveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1477,8 +1332,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1491,19 +1346,19 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [CreateRestockOrderReceiveRequest] createRestockOrderReceiveRequest (required):
-  Future<CreateRestockOrderReceiveResponse> createRestockOrderReceive(String id, CreateRestockOrderReceiveRequest createRestockOrderReceiveRequest,) async {
-    final response = await createRestockOrderReceiveWithHttpInfo(id, createRestockOrderReceiveRequest,);
+  Future<CreateRestockOrderReceiveResponse?> createRestockOrderReceive(String id, CreateRestockOrderReceiveRequest createRestockOrderReceiveRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createRestockOrderReceiveWithHttpInfo(id, createRestockOrderReceiveRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateRestockOrderReceiveResponse',) as CreateRestockOrderReceiveResponse;
     
     }
-    return Future<CreateRestockOrderReceiveResponse>.value();
+    return null;
   }
 
   /// Offer your plot for lease.
@@ -1515,24 +1370,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialPropertyDeedLeaseWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createSpatialPropertyDeedLeaseWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/property/deeds/{id}/lease'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1543,8 +1392,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1555,19 +1404,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateSpatialPropertyDeedLeaseResponse> createSpatialPropertyDeedLease(String id,) async {
-    final response = await createSpatialPropertyDeedLeaseWithHttpInfo(id,);
+  Future<CreateSpatialPropertyDeedLeaseResponse?> createSpatialPropertyDeedLease(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createSpatialPropertyDeedLeaseWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSpatialPropertyDeedLeaseResponse',) as CreateSpatialPropertyDeedLeaseResponse;
     
     }
-    return Future<CreateSpatialPropertyDeedLeaseResponse>.value();
+    return null;
   }
 
   /// List your plot for resale.
@@ -1579,24 +1428,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialPropertyDeedListWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createSpatialPropertyDeedListWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/property/deeds/{id}/list'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1607,8 +1450,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1619,19 +1462,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateSpatialPropertyDeedListResponse> createSpatialPropertyDeedList(String id,) async {
-    final response = await createSpatialPropertyDeedListWithHttpInfo(id,);
+  Future<CreateSpatialPropertyDeedListResponse?> createSpatialPropertyDeedList(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createSpatialPropertyDeedListWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSpatialPropertyDeedListResponse',) as CreateSpatialPropertyDeedListResponse;
     
     }
-    return Future<CreateSpatialPropertyDeedListResponse>.value();
+    return null;
   }
 
   /// Pay a plot's maintenance forward.
@@ -1643,24 +1486,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialPropertyDeedMaintenanceWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createSpatialPropertyDeedMaintenanceWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/property/deeds/{id}/maintenance'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1671,8 +1508,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1683,19 +1520,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateSpatialPropertyDeedMaintenanceResponse> createSpatialPropertyDeedMaintenance(String id,) async {
-    final response = await createSpatialPropertyDeedMaintenanceWithHttpInfo(id,);
+  Future<CreateSpatialPropertyDeedMaintenanceResponse?> createSpatialPropertyDeedMaintenance(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createSpatialPropertyDeedMaintenanceWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSpatialPropertyDeedMaintenanceResponse',) as CreateSpatialPropertyDeedMaintenanceResponse;
     
     }
-    return Future<CreateSpatialPropertyDeedMaintenanceResponse>.value();
+    return null;
   }
 
   /// Take a plot on lease.
@@ -1707,24 +1544,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialPropertyLeaseAcceptWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createSpatialPropertyLeaseAcceptWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/property/leases/{id}/accept'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1735,8 +1566,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1747,19 +1578,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateWorldMarketPlotRentResponse> createSpatialPropertyLeaseAccept(String id,) async {
-    final response = await createSpatialPropertyLeaseAcceptWithHttpInfo(id,);
+  Future<CreateWorldMarketPlotRentResponse?> createSpatialPropertyLeaseAccept(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createSpatialPropertyLeaseAcceptWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldMarketPlotRentResponse',) as CreateWorldMarketPlotRentResponse;
     
     }
-    return Future<CreateWorldMarketPlotRentResponse>.value();
+    return null;
   }
 
   /// End a lease (owner or tenant).
@@ -1771,24 +1602,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialPropertyLeaseEndWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createSpatialPropertyLeaseEndWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/property/leases/{id}/end'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1799,8 +1624,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1811,19 +1636,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateSpatialPropertyLeaseEndResponse> createSpatialPropertyLeaseEnd(String id,) async {
-    final response = await createSpatialPropertyLeaseEndWithHttpInfo(id,);
+  Future<CreateSpatialPropertyLeaseEndResponse?> createSpatialPropertyLeaseEnd(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createSpatialPropertyLeaseEndWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSpatialPropertyLeaseEndResponse',) as CreateSpatialPropertyLeaseEndResponse;
     
     }
-    return Future<CreateSpatialPropertyLeaseEndResponse>.value();
+    return null;
   }
 
   /// Pay rent forward.
@@ -1835,24 +1660,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialPropertyLeaseRentWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createSpatialPropertyLeaseRentWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/property/leases/{id}/rent'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1863,8 +1682,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1875,19 +1694,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateSpatialPropertyLeaseRentResponse> createSpatialPropertyLeaseRent(String id,) async {
-    final response = await createSpatialPropertyLeaseRentWithHttpInfo(id,);
+  Future<CreateSpatialPropertyLeaseRentResponse?> createSpatialPropertyLeaseRent(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createSpatialPropertyLeaseRentWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSpatialPropertyLeaseRentResponse',) as CreateSpatialPropertyLeaseRentResponse;
     
     }
-    return Future<CreateSpatialPropertyLeaseRentResponse>.value();
+    return null;
   }
 
   /// Buy a plot on the resale market, in CBX.
@@ -1899,24 +1718,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialPropertyListingBuyWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createSpatialPropertyListingBuyWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/property/listings/{id}/buy'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1927,8 +1740,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1939,19 +1752,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateSpatialPropertyListingBuyResponse> createSpatialPropertyListingBuy(String id,) async {
-    final response = await createSpatialPropertyListingBuyWithHttpInfo(id,);
+  Future<CreateSpatialPropertyListingBuyResponse?> createSpatialPropertyListingBuy(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createSpatialPropertyListingBuyWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSpatialPropertyListingBuyResponse',) as CreateSpatialPropertyListingBuyResponse;
     
     }
-    return Future<CreateSpatialPropertyListingBuyResponse>.value();
+    return null;
   }
 
   /// Take your plot off the market.
@@ -1963,24 +1776,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialPropertyListingCancelWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createSpatialPropertyListingCancelWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/property/listings/{id}/cancel'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1991,8 +1798,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2003,19 +1810,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteWorldJobShiftResponse> createSpatialPropertyListingCancel(String id,) async {
-    final response = await createSpatialPropertyListingCancelWithHttpInfo(id,);
+  Future<DeleteWorldJobShiftResponse?> createSpatialPropertyListingCancel(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createSpatialPropertyListingCancelWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteWorldJobShiftResponse',) as DeleteWorldJobShiftResponse;
     
     }
-    return Future<DeleteWorldJobShiftResponse>.value();
+    return null;
   }
 
   /// Pay a staff member's wage forward.
@@ -2027,24 +1834,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] grantId (required):
-  Future<Response> createSpatialShopStaffPayWithHttpInfo(String grantId,) async {
-    // Verify required params are set.
-    if (grantId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: grantId');
-    }
-
+  Future<Response> createSpatialShopStaffPayWithHttpInfo(String grantId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/shop/staff/{grantId}/pay'
       .replaceAll('{grantId}', grantId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2055,8 +1856,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2067,19 +1868,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] grantId (required):
-  Future<CreateSpatialShopStaffPayResponse> createSpatialShopStaffPay(String grantId,) async {
-    final response = await createSpatialShopStaffPayWithHttpInfo(grantId,);
+  Future<CreateSpatialShopStaffPayResponse?> createSpatialShopStaffPay(String grantId, { Future<void>? abortTrigger, }) async {
+    final response = await createSpatialShopStaffPayWithHttpInfo(grantId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSpatialShopStaffPayResponse',) as CreateSpatialShopStaffPayResponse;
     
     }
-    return Future<CreateSpatialShopStaffPayResponse>.value();
+    return null;
   }
 
   /// Put your shop on a street.
@@ -2091,24 +1892,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> createSpatialStreetClaimWithHttpInfo(String slug,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> createSpatialStreetClaimWithHttpInfo(String slug, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/streets/{slug}/claim'
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2119,8 +1914,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2131,19 +1926,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<CreateSpatialStreetClaimResponse> createSpatialStreetClaim(String slug,) async {
-    final response = await createSpatialStreetClaimWithHttpInfo(slug,);
+  Future<CreateSpatialStreetClaimResponse?> createSpatialStreetClaim(String slug, { Future<void>? abortTrigger, }) async {
+    final response = await createSpatialStreetClaimWithHttpInfo(slug, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSpatialStreetClaimResponse',) as CreateSpatialStreetClaimResponse;
     
     }
-    return Future<CreateSpatialStreetClaimResponse>.value();
+    return null;
   }
 
   /// Pay a street's upkeep forward.
@@ -2155,24 +1950,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialStreetOwnedUpkeepWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createSpatialStreetOwnedUpkeepWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/streets/owned/{id}/upkeep'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2183,8 +1972,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2195,19 +1984,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateSpatialStreetOwnedUpkeepResponse> createSpatialStreetOwnedUpkeep(String id,) async {
-    final response = await createSpatialStreetOwnedUpkeepWithHttpInfo(id,);
+  Future<CreateSpatialStreetOwnedUpkeepResponse?> createSpatialStreetOwnedUpkeep(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createSpatialStreetOwnedUpkeepWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSpatialStreetOwnedUpkeepResponse',) as CreateSpatialStreetOwnedUpkeepResponse;
     
     }
-    return Future<CreateSpatialStreetOwnedUpkeepResponse>.value();
+    return null;
   }
 
   /// Buy a vacant plot from Crossly, in CBX.
@@ -2221,28 +2010,19 @@ class InventoryApi {
   /// * [String] slug (required):
   ///
   /// * [String] number (required):
-  Future<Response> createSpatialStreetPlotBuyWithHttpInfo(String slug, String number,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-    if (number == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: number');
-    }
-
+  Future<Response> createSpatialStreetPlotBuyWithHttpInfo(String slug, String number, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/streets/{slug}/plots/{number}/buy'
       .replaceAll('{slug}', slug)
       .replaceAll('{number}', number);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2253,8 +2033,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2267,19 +2047,19 @@ class InventoryApi {
   /// * [String] slug (required):
   ///
   /// * [String] number (required):
-  Future<CreateSpatialStreetPlotBuyResponse> createSpatialStreetPlotBuy(String slug, String number,) async {
-    final response = await createSpatialStreetPlotBuyWithHttpInfo(slug, number,);
+  Future<CreateSpatialStreetPlotBuyResponse?> createSpatialStreetPlotBuy(String slug, String number, { Future<void>? abortTrigger, }) async {
+    final response = await createSpatialStreetPlotBuyWithHttpInfo(slug, number, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSpatialStreetPlotBuyResponse',) as CreateSpatialStreetPlotBuyResponse;
     
     }
-    return Future<CreateSpatialStreetPlotBuyResponse>.value();
+    return null;
   }
 
   /// Ask to found a street.
@@ -2287,18 +2067,17 @@ class InventoryApi {
   /// Body `{ name, slug?, admission? }`. Free: the name (3-32 letters, numbers, spaces and ' & . -) and its web address (derived from the name when omitted) are held for Crossly's review. Crossly's own streets and room addresses are never available. You need a public shop, and hold one street at most. 409 when the address is taken or you already hold one.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createSpatialStreetRequestWithHttpInfo() async {
+  Future<Response> createSpatialStreetRequestWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/streets/requests';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2309,27 +2088,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Ask to found a street.
   ///
   /// Body `{ name, slug?, admission? }`. Free: the name (3-32 letters, numbers, spaces and ' & . -) and its web address (derived from the name when omitted) are held for Crossly's review. Crossly's own streets and room addresses are never available. You need a public shop, and hold one street at most. 409 when the address is taken or you already hold one.
-  Future<SpatialStreetResponse> createSpatialStreetRequest() async {
-    final response = await createSpatialStreetRequestWithHttpInfo();
+  Future<SpatialStreetResponse?> createSpatialStreetRequest({ Future<void>? abortTrigger, }) async {
+    final response = await createSpatialStreetRequestWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SpatialStreetResponse',) as SpatialStreetResponse;
     
     }
-    return Future<SpatialStreetResponse>.value();
+    return null;
   }
 
   /// Found an approved street, in CBX.
@@ -2341,24 +2120,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSpatialStreetRequestFoundWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createSpatialStreetRequestFoundWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/streets/requests/{id}/found'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2369,8 +2142,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2381,19 +2154,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<SpatialStreetResponse> createSpatialStreetRequestFound(String id,) async {
-    final response = await createSpatialStreetRequestFoundWithHttpInfo(id,);
+  Future<SpatialStreetResponse?> createSpatialStreetRequestFound(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createSpatialStreetRequestFoundWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SpatialStreetResponse',) as SpatialStreetResponse;
     
     }
-    return Future<SpatialStreetResponse>.value();
+    return null;
   }
 
   /// Soft-archive an inventory item.
@@ -2403,24 +2176,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteInventoryWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteInventoryWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2431,8 +2198,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2441,19 +2208,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteInventory(String id,) async {
-    final response = await deleteInventoryWithHttpInfo(id,);
+  Future<OkResponse?> deleteInventory(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteInventoryWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Archive an inventory location.
@@ -2465,24 +2232,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteLocationWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteLocationWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/locations/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2493,8 +2254,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2505,19 +2266,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<LocationResponse> deleteLocation(String id,) async {
-    final response = await deleteLocationWithHttpInfo(id,);
+  Future<LocationResponse?> deleteLocation(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteLocationWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'LocationResponse',) as LocationResponse;
     
     }
-    return Future<LocationResponse>.value();
+    return null;
   }
 
   /// Delete a draft restock purchase order.
@@ -2529,24 +2290,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteRestockOrderWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteRestockOrderWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/restock-orders/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2557,8 +2312,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2569,19 +2324,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteWorldOutfitResponse> deleteRestockOrder(String id,) async {
-    final response = await deleteRestockOrderWithHttpInfo(id,);
+  Future<DeleteWorldOutfitResponse?> deleteRestockOrder(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteRestockOrderWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteWorldOutfitResponse',) as DeleteWorldOutfitResponse;
     
     }
-    return Future<DeleteWorldOutfitResponse>.value();
+    return null;
   }
 
   /// Take your shop off a street.
@@ -2593,24 +2348,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> deleteSpatialStreetPlotWithHttpInfo(String slug,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> deleteSpatialStreetPlotWithHttpInfo(String slug, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/streets/{slug}/plot'
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2621,8 +2370,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2633,19 +2382,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<CreateWorldCrewLeaveResponse> deleteSpatialStreetPlot(String slug,) async {
-    final response = await deleteSpatialStreetPlotWithHttpInfo(slug,);
+  Future<CreateWorldCrewLeaveResponse?> deleteSpatialStreetPlot(String slug, { Future<void>? abortTrigger, }) async {
+    final response = await deleteSpatialStreetPlotWithHttpInfo(slug, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldCrewLeaveResponse',) as CreateWorldCrewLeaveResponse;
     
     }
-    return Future<CreateWorldCrewLeaveResponse>.value();
+    return null;
   }
 
   /// The results of one of your metaverse events (a Branding event of type scavenger_hunt or pack_break): for a hunt -- status, place, coins and clues, players, finishers, winners (place, masked name, when) and the rewards paid or failed per kind; for a pack break -- status, whether it is live on the stage, spots, spots sold and hits revealed. 404 for an event that is not a World event of yours.
@@ -2655,24 +2404,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] eventId (required):
-  Future<Response> getGameEventSummaryWithHttpInfo(String eventId,) async {
-    // Verify required params are set.
-    if (eventId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: eventId');
-    }
-
+  Future<Response> getGameEventSummaryWithHttpInfo(String eventId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/games/events/{eventId}/summary'
       .replaceAll('{eventId}', eventId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2683,8 +2426,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2693,19 +2436,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] eventId (required):
-  Future<GetGameEventSummaryResponse> getGameEventSummary(String eventId,) async {
-    final response = await getGameEventSummaryWithHttpInfo(eventId,);
+  Future<GetGameEventSummaryResponse?> getGameEventSummary(String eventId, { Future<void>? abortTrigger, }) async {
+    final response = await getGameEventSummaryWithHttpInfo(eventId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetGameEventSummaryResponse',) as GetGameEventSummaryResponse;
     
     }
-    return Future<GetGameEventSummaryResponse>.value();
+    return null;
   }
 
   /// One of your scavenger hunts as the in-world builder sees it: place, rules (days, time limit, hints, winners, ordered), rewards, the build document (coins and clue signs with positions), what still blocks publishing, and buildLink -- the Worlds app link that opens the builder. Read-only: coins are placed in the World.
@@ -2715,24 +2458,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getGameHuntBuildWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getGameHuntBuildWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/games/hunts/{id}/build'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2743,8 +2480,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2753,36 +2490,35 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetGameHuntBuildResponse> getGameHuntBuild(String id,) async {
-    final response = await getGameHuntBuildWithHttpInfo(id,);
+  Future<GetGameHuntBuildResponse?> getGameHuntBuild(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getGameHuntBuildWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetGameHuntBuildResponse',) as GetGameHuntBuildResponse;
     
     }
-    return Future<GetGameHuntBuildResponse>.value();
+    return null;
   }
 
   /// Game leaderboards: for each of Price Guess (wins, then points), scavenger hunts (finished) and speed trades (won), the top ten this week (Monday 00:00 UTC on) under week and of all time under all -- rank, name, named, value and, for Price Guess, score. A name appears only for somebody who chose to be seen by name in Crossly World; everyone else is \"A player\" in their place.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getGameLeaderboardWithHttpInfo() async {
+  Future<Response> getGameLeaderboardWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/games/leaderboards';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2793,25 +2529,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Game leaderboards: for each of Price Guess (wins, then points), scavenger hunts (finished) and speed trades (won), the top ten this week (Monday 00:00 UTC on) under week and of all time under all -- rank, name, named, value and, for Price Guess, score. A name appears only for somebody who chose to be seen by name in Crossly World; everyone else is \"A player\" in their place.
-  Future<GetGameLeaderboardResponse> getGameLeaderboard() async {
-    final response = await getGameLeaderboardWithHttpInfo();
+  Future<GetGameLeaderboardResponse?> getGameLeaderboard({ Future<void>? abortTrigger, }) async {
+    final response = await getGameLeaderboardWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetGameLeaderboardResponse',) as GetGameLeaderboardResponse;
     
     }
-    return Future<GetGameLeaderboardResponse>.value();
+    return null;
   }
 
   /// A home by its address, as you may see it: open homes to anybody, friends-only homes to mutual follows, locked homes to their owner. 404 when you may not enter.
@@ -2821,24 +2557,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> getHomeWithHttpInfo(String slug,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> getHomeWithHttpInfo(String slug, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/homes/{slug}'
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2849,8 +2579,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2859,36 +2589,35 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<GetHomeResponse> getHome(String slug,) async {
-    final response = await getHomeWithHttpInfo(slug,);
+  Future<GetHomeResponse?> getHome(String slug, { Future<void>? abortTrigger, }) async {
+    final response = await getHomeWithHttpInfo(slug, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetHomeResponse',) as GetHomeResponse;
     
     }
-    return Future<GetHomeResponse>.value();
+    return null;
   }
 
   /// Your Crossly World home: its address, privacy (open / friends / locked), theme, the room, the layout (each piece with what it shows -- things you no longer own are left out at read time) and the guestbook. Made on first read.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getHomeMineWithHttpInfo() async {
+  Future<Response> getHomeMineWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/homes/mine';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2899,25 +2628,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your Crossly World home: its address, privacy (open / friends / locked), theme, the room, the layout (each piece with what it shows -- things you no longer own are left out at read time) and the guestbook. Made on first read.
-  Future<GetHomeResponse> getHomeMine() async {
-    final response = await getHomeMineWithHttpInfo();
+  Future<GetHomeResponse?> getHomeMine({ Future<void>? abortTrigger, }) async {
+    final response = await getHomeMineWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetHomeResponse',) as GetHomeResponse;
     
     }
-    return Future<GetHomeResponse>.value();
+    return null;
   }
 
   /// Get one inventory item with platform listings.
@@ -2927,24 +2656,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getInventoryWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getInventoryWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2955,8 +2678,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2965,36 +2688,35 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetInventoryResponse> getInventory(String id,) async {
-    final response = await getInventoryWithHttpInfo(id,);
+  Future<GetInventoryResponse?> getInventory(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getInventoryWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryResponse',) as GetInventoryResponse;
     
     }
-    return Future<GetInventoryResponse>.value();
+    return null;
   }
 
   /// Unsold stock by days since first listed (unlisted, 0-7, 7-30, 30-90, 90+), each bucket with items, units, known cost (items without a cost counted separately) and listed value.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getInventoryAgingWithHttpInfo() async {
+  Future<Response> getInventoryAgingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/aging';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3005,25 +2727,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Unsold stock by days since first listed (unlisted, 0-7, 7-30, 30-90, 90+), each bucket with items, units, known cost (items without a cost counted separately) and listed value.
-  Future<GetInventoryAgingResponse> getInventoryAging() async {
-    final response = await getInventoryAgingWithHttpInfo();
+  Future<GetInventoryAgingResponse?> getInventoryAging({ Future<void>? abortTrigger, }) async {
+    final response = await getInventoryAgingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryAgingResponse',) as GetInventoryAgingResponse;
     
     }
-    return Future<GetInventoryAgingResponse>.value();
+    return null;
   }
 
   /// One inventory item's catalog binding (if confirmed) and its pending match suggestions.
@@ -3033,24 +2755,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getInventoryCatalogMatchWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getInventoryCatalogMatchWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/{id}/catalog-matches'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3061,8 +2777,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3071,36 +2787,35 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetInventoryCatalogMatchResponse> getInventoryCatalogMatch(String id,) async {
-    final response = await getInventoryCatalogMatchWithHttpInfo(id,);
+  Future<GetInventoryCatalogMatchResponse?> getInventoryCatalogMatch(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getInventoryCatalogMatchWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryCatalogMatchResponse',) as GetInventoryCatalogMatchResponse;
     
     }
-    return Future<GetInventoryCatalogMatchResponse>.value();
+    return null;
   }
 
   /// Distinct brands + categories across this user's inventory.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getInventoryFacetWithHttpInfo() async {
+  Future<Response> getInventoryFacetWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/facets';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3111,25 +2826,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Distinct brands + categories across this user's inventory.
-  Future<GetListingFacetResponse> getInventoryFacet() async {
-    final response = await getInventoryFacetWithHttpInfo();
+  Future<GetListingFacetResponse?> getInventoryFacet({ Future<void>? abortTrigger, }) async {
+    final response = await getInventoryFacetWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetListingFacetResponse',) as GetListingFacetResponse;
     
     }
-    return Future<GetListingFacetResponse>.value();
+    return null;
   }
 
   /// Get an inventory kit's contents.
@@ -3141,24 +2856,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getInventoryKitWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getInventoryKitWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/{id}/kit'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3169,8 +2878,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3181,36 +2890,35 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetInventoryKitResponse> getInventoryKit(String id,) async {
-    final response = await getInventoryKitWithHttpInfo(id,);
+  Future<GetInventoryKitResponse?> getInventoryKit(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getInventoryKitWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryKitResponse',) as GetInventoryKitResponse;
     
     }
-    return Future<GetInventoryKitResponse>.value();
+    return null;
   }
 
   /// List every distinct label across this user's inventory.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getInventoryLabelWithHttpInfo() async {
+  Future<Response> getInventoryLabelWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/labels';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3221,25 +2929,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List every distinct label across this user's inventory.
-  Future<GetInventoryLabelResponse> getInventoryLabel() async {
-    final response = await getInventoryLabelWithHttpInfo();
+  Future<GetInventoryLabelResponse?> getInventoryLabel({ Future<void>? abortTrigger, }) async {
+    final response = await getInventoryLabelWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryLabelResponse',) as GetInventoryLabelResponse;
     
     }
-    return Future<GetInventoryLabelResponse>.value();
+    return null;
   }
 
   /// The store's default label template and fields, and every template.
@@ -3247,18 +2955,17 @@ class InventoryApi {
   /// What Print labels starts with when a print names no template or fields. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getInventoryLabelPrintSettingWithHttpInfo() async {
+  Future<Response> getInventoryLabelPrintSettingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/labels/print-settings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3269,44 +2976,43 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store's default label template and fields, and every template.
   ///
   /// What Print labels starts with when a print names no template or fields. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
-  Future<GetInventoryLabelPrintSettingResponse> getInventoryLabelPrintSetting() async {
-    final response = await getInventoryLabelPrintSettingWithHttpInfo();
+  Future<GetInventoryLabelPrintSettingResponse?> getInventoryLabelPrintSetting({ Future<void>? abortTrigger, }) async {
+    final response = await getInventoryLabelPrintSettingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryLabelPrintSettingResponse',) as GetInventoryLabelPrintSettingResponse;
     
     }
-    return Future<GetInventoryLabelPrintSettingResponse>.value();
+    return null;
   }
 
   /// List distinct labels with usage counts + colors.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getInventoryLabelStatWithHttpInfo() async {
+  Future<Response> getInventoryLabelStatWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/labels/stats';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3317,25 +3023,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List distinct labels with usage counts + colors.
-  Future<GetInventoryLabelStatResponse> getInventoryLabelStat() async {
-    final response = await getInventoryLabelStatWithHttpInfo();
+  Future<GetInventoryLabelStatResponse?> getInventoryLabelStat({ Future<void>? abortTrigger, }) async {
+    final response = await getInventoryLabelStatWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryLabelStatResponse',) as GetInventoryLabelStatResponse;
     
     }
-    return Future<GetInventoryLabelStatResponse>.value();
+    return null;
   }
 
   /// Cohort sell-through: of the items first listed in the window (default 30-60 days ago), the share sold within 30 days of listing, with n, immature items left out, and the change vs the previous window in percentage points (pp).
@@ -3347,27 +3053,24 @@ class InventoryApi {
   /// * [String] start:
   ///
   /// * [String] end:
-  Future<Response> getInventorySellThroughWithHttpInfo({ String start, String end, }) async {
-    // Verify required params are set.
-
+  Future<Response> getInventorySellThroughWithHttpInfo({ String? start, String? end, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/sell-through';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (start != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'start', start));
+      queryParams.addAll(_queryParams('', 'start', start));
     }
     if (end != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'end', end));
+      queryParams.addAll(_queryParams('', 'end', end));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3378,8 +3081,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3390,19 +3093,19 @@ class InventoryApi {
   /// * [String] start:
   ///
   /// * [String] end:
-  Future<GetInventorySellThroughResponse> getInventorySellThrough({ String start, String end, }) async {
-    final response = await getInventorySellThroughWithHttpInfo( start: start, end: end, );
+  Future<GetInventorySellThroughResponse?> getInventorySellThrough({ String? start, String? end, Future<void>? abortTrigger, }) async {
+    final response = await getInventorySellThroughWithHttpInfo(start: start, end: end, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventorySellThroughResponse',) as GetInventorySellThroughResponse;
     
     }
-    return Future<GetInventorySellThroughResponse>.value();
+    return null;
   }
 
   /// Check whether a SKU is already in use on this user's inventory.
@@ -3412,25 +3115,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] sku (required):
-  Future<Response> getInventorySkuExistWithHttpInfo(String sku,) async {
-    // Verify required params are set.
-    if (sku == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: sku');
-    }
-
+  Future<Response> getInventorySkuExistWithHttpInfo(String sku, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/sku-exists';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sku', sku));
+      queryParams.addAll(_queryParams('', 'sku', sku));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3441,8 +3138,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3451,19 +3148,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] sku (required):
-  Future<GetListingSkuExistResponse> getInventorySkuExist(String sku,) async {
-    final response = await getInventorySkuExistWithHttpInfo(sku,);
+  Future<GetListingSkuExistResponse?> getInventorySkuExist(String sku, { Future<void>? abortTrigger, }) async {
+    final response = await getInventorySkuExistWithHttpInfo(sku, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetListingSkuExistResponse',) as GetListingSkuExistResponse;
     
     }
-    return Future<GetListingSkuExistResponse>.value();
+    return null;
   }
 
   /// Stale listings: active listings live at least `days` (60, 90 default, or 180) since they first went live, oldest first, each with days listed, likes and known shelf cost in cents (null when unknown); the page carries the cost tied up in the whole set and how many have no known cost.
@@ -3477,30 +3174,27 @@ class InventoryApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<Response> getInventoryStaleWithHttpInfo({ num days, num page, num pageSize, }) async {
-    // Verify required params are set.
-
+  Future<Response> getInventoryStaleWithHttpInfo({ num? days, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/stale';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (days != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+      queryParams.addAll(_queryParams('', 'days', days));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (pageSize != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+      queryParams.addAll(_queryParams('', 'pageSize', pageSize));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3511,8 +3205,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3525,19 +3219,19 @@ class InventoryApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<GetInventoryStaleResponse> getInventoryStale({ num days, num page, num pageSize, }) async {
-    final response = await getInventoryStaleWithHttpInfo( days: days, page: page, pageSize: pageSize, );
+  Future<GetInventoryStaleResponse?> getInventoryStale({ num? days, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
+    final response = await getInventoryStaleWithHttpInfo(days: days, page: page, pageSize: pageSize, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryStaleResponse',) as GetInventoryStaleResponse;
     
     }
-    return Future<GetInventoryStaleResponse>.value();
+    return null;
   }
 
   /// Get a stock count with its lines.
@@ -3549,24 +3243,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getInventoryStockCountWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getInventoryStockCountWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/stock-counts/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3577,8 +3265,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3589,19 +3277,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetInventoryStockCountResponse> getInventoryStockCount(String id,) async {
-    final response = await getInventoryStockCountWithHttpInfo(id,);
+  Future<GetInventoryStockCountResponse?> getInventoryStockCount(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getInventoryStockCountWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryStockCountResponse',) as GetInventoryStockCountResponse;
     
     }
-    return Future<GetInventoryStockCountResponse>.value();
+    return null;
   }
 
   /// Get what a stock count found against the books.
@@ -3613,24 +3301,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getInventoryStockCountVarianceWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getInventoryStockCountVarianceWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/stock-counts/{id}/variance'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3641,8 +3323,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3653,19 +3335,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetInventoryStockCountVarianceResponse> getInventoryStockCountVariance(String id,) async {
-    final response = await getInventoryStockCountVarianceWithHttpInfo(id,);
+  Future<GetInventoryStockCountVarianceResponse?> getInventoryStockCountVariance(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getInventoryStockCountVarianceWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryStockCountVarianceResponse',) as GetInventoryStockCountVarianceResponse;
     
     }
-    return Future<GetInventoryStockCountVarianceResponse>.value();
+    return null;
   }
 
   /// Cost and listed value of unsold stock over time, oldest first (one point per nightly snapshot).
@@ -3675,24 +3357,21 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [num] days:
-  Future<Response> getInventoryValueHistoryWithHttpInfo({ num days, }) async {
-    // Verify required params are set.
-
+  Future<Response> getInventoryValueHistoryWithHttpInfo({ num? days, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/value-history';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (days != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+      queryParams.addAll(_queryParams('', 'days', days));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3703,8 +3382,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3713,19 +3392,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [num] days:
-  Future<GetInventoryValueHistoryResponse> getInventoryValueHistory({ num days, }) async {
-    final response = await getInventoryValueHistoryWithHttpInfo( days: days, );
+  Future<GetInventoryValueHistoryResponse?> getInventoryValueHistory({ num? days, Future<void>? abortTrigger, }) async {
+    final response = await getInventoryValueHistoryWithHttpInfo(days: days, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryValueHistoryResponse',) as GetInventoryValueHistoryResponse;
     
     }
-    return Future<GetInventoryValueHistoryResponse>.value();
+    return null;
   }
 
   /// Get what is stored in one inventory location.
@@ -3737,24 +3416,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getLocationContentWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getLocationContentWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/locations/{id}/contents'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3765,8 +3438,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3777,36 +3450,35 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetLocationContentResponse> getLocationContent(String id,) async {
-    final response = await getLocationContentWithHttpInfo(id,);
+  Future<GetLocationContentResponse?> getLocationContent(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getLocationContentWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetLocationContentResponse',) as GetLocationContentResponse;
     
     }
-    return Future<GetLocationContentResponse>.value();
+    return null;
   }
 
   /// The Crossly World Main Stage right now: the live show (title, kind, host lineup), the stream on its big screen while a lineup host is on air, how many people are there (it holds 64 per copy and opens copies as it fills) and what is on next.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getMainStageWithHttpInfo() async {
+  Future<Response> getMainStageWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/main-stage';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3817,42 +3489,41 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The Crossly World Main Stage right now: the live show (title, kind, host lineup), the stream on its big screen while a lineup host is on air, how many people are there (it holds 64 per copy and opens copies as it fills) and what is on next.
-  Future<GetMainStageResponse> getMainStage() async {
-    final response = await getMainStageWithHttpInfo();
+  Future<GetMainStageResponse?> getMainStage({ Future<void>? abortTrigger, }) async {
+    final response = await getMainStageWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetMainStageResponse',) as GetMainStageResponse;
     
     }
-    return Future<GetMainStageResponse>.value();
+    return null;
   }
 
   /// Your Crossly World pets: every kind (cat, dog, slab bot) with whether you own it, when it was earned and the ways to earn it (a quest or a reputation level -- pets are never sold), plus the pet walking beside you and the one greeting visitors at your shop door.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getPetMineWithHttpInfo() async {
+  Future<Response> getPetMineWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/pets/mine';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3863,25 +3534,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your Crossly World pets: every kind (cat, dog, slab bot) with whether you own it, when it was earned and the ways to earn it (a quest or a reputation level -- pets are never sold), plus the pet walking beside you and the one greeting visitors at your shop door.
-  Future<GetPetMineResponse> getPetMine() async {
-    final response = await getPetMineWithHttpInfo();
+  Future<GetPetMineResponse?> getPetMine({ Future<void>? abortTrigger, }) async {
+    final response = await getPetMineWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPetMineResponse',) as GetPetMineResponse;
     
     }
-    return Future<GetPetMineResponse>.value();
+    return null;
   }
 
   /// Somebody's public reputation levels by their storefront handle: the level on each track and their nameplate badge. 404 for an unknown handle.
@@ -3891,24 +3562,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] profile (required):
-  Future<Response> getReputationWithHttpInfo(String profile,) async {
-    // Verify required params are set.
-    if (profile == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: profile');
-    }
-
+  Future<Response> getReputationWithHttpInfo(String profile, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/reputation/{profile}'
       .replaceAll('{profile}', profile);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3919,8 +3584,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3929,36 +3594,35 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] profile (required):
-  Future<GetReputationResponse> getReputation(String profile,) async {
-    final response = await getReputationWithHttpInfo(profile,);
+  Future<GetReputationResponse?> getReputation(String profile, { Future<void>? abortTrigger, }) async {
+    final response = await getReputationWithHttpInfo(profile, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetReputationResponse',) as GetReputationResponse;
     
     }
-    return Future<GetReputationResponse>.value();
+    return null;
   }
 
   /// Your Crossly World reputation: four tracks (trader, collector, seller, host) with points, level, what each level has unlocked and the next unlock, and how the points were earned (recency-weighted; a lost dispute or a failed authentication costs points). Earned from real activity only; nothing buys a level.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getReputationMineWithHttpInfo() async {
+  Future<Response> getReputationMineWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/reputation/mine';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3969,25 +3633,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your Crossly World reputation: four tracks (trader, collector, seller, host) with points, level, what each level has unlocked and the next unlock, and how the points were earned (recency-weighted; a lost dispute or a failed authentication costs points). Earned from real activity only; nothing buys a level.
-  Future<GetReputationMineResponse> getReputationMine() async {
-    final response = await getReputationMineWithHttpInfo();
+  Future<GetReputationMineResponse?> getReputationMine({ Future<void>? abortTrigger, }) async {
+    final response = await getReputationMineWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetReputationMineResponse',) as GetReputationMineResponse;
     
     }
-    return Future<GetReputationMineResponse>.value();
+    return null;
   }
 
   /// Get a restock purchase order with its lines and receipts.
@@ -3999,24 +3663,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getRestockOrderWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getRestockOrderWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/restock-orders/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4027,8 +3685,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4039,19 +3697,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetRestockOrderResponse> getRestockOrder(String id,) async {
-    final response = await getRestockOrderWithHttpInfo(id,);
+  Future<GetRestockOrderResponse?> getRestockOrder(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getRestockOrderWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetRestockOrderResponse',) as GetRestockOrderResponse;
     
     }
-    return Future<GetRestockOrderResponse>.value();
+    return null;
   }
 
   /// The shop at an address.
@@ -4065,28 +3723,19 @@ class InventoryApi {
   /// * [String] street (required):
   ///
   /// * [String] number (required):
-  Future<Response> getSpatialAddressWithHttpInfo(String street, String number,) async {
-    // Verify required params are set.
-    if (street == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: street');
-    }
-    if (number == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: number');
-    }
-
+  Future<Response> getSpatialAddressWithHttpInfo(String street, String number, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/address/{street}/{number}'
       .replaceAll('{street}', street)
       .replaceAll('{number}', number);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4097,8 +3746,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4111,19 +3760,19 @@ class InventoryApi {
   /// * [String] street (required):
   ///
   /// * [String] number (required):
-  Future<GetSpatialAddressResponse> getSpatialAddress(String street, String number,) async {
-    final response = await getSpatialAddressWithHttpInfo(street, number,);
+  Future<GetSpatialAddressResponse?> getSpatialAddress(String street, String number, { Future<void>? abortTrigger, }) async {
+    final response = await getSpatialAddressWithHttpInfo(street, number, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialAddressResponse',) as GetSpatialAddressResponse;
     
     }
-    return Future<GetSpatialAddressResponse>.value();
+    return null;
   }
 
   /// A shared saleroom, opened by its public share handle.
@@ -4135,24 +3784,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> getSpatialAuctionPublicWithHttpInfo(String slug,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> getSpatialAuctionPublicWithHttpInfo(String slug, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/auction/public/{slug}'
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4163,8 +3806,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4175,19 +3818,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<GetSpatialAuctionPublicResponse> getSpatialAuctionPublic(String slug,) async {
-    final response = await getSpatialAuctionPublicWithHttpInfo(slug,);
+  Future<GetSpatialAuctionPublicResponse?> getSpatialAuctionPublic(String slug, { Future<void>? abortTrigger, }) async {
+    final response = await getSpatialAuctionPublicWithHttpInfo(slug, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialAuctionPublicResponse',) as GetSpatialAuctionPublicResponse;
     
     }
-    return Future<GetSpatialAuctionPublicResponse>.value();
+    return null;
   }
 
   /// What the rostrum says in this room, right now.
@@ -4199,24 +3842,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] sceneId (required):
-  Future<Response> getSpatialAuctionRoomWithHttpInfo(String sceneId,) async {
-    // Verify required params are set.
-    if (sceneId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: sceneId');
-    }
-
+  Future<Response> getSpatialAuctionRoomWithHttpInfo(String sceneId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/auction/rooms/{sceneId}'
       .replaceAll('{sceneId}', sceneId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4227,8 +3864,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4239,36 +3876,35 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] sceneId (required):
-  Future<GetSpatialAuctionRoomResponse> getSpatialAuctionRoom(String sceneId,) async {
-    final response = await getSpatialAuctionRoomWithHttpInfo(sceneId,);
+  Future<GetSpatialAuctionRoomResponse?> getSpatialAuctionRoom(String sceneId, { Future<void>? abortTrigger, }) async {
+    final response = await getSpatialAuctionRoomWithHttpInfo(sceneId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialAuctionRoomResponse',) as GetSpatialAuctionRoomResponse;
     
     }
-    return Future<GetSpatialAuctionRoomResponse>.value();
+    return null;
   }
 
   /// Your Crossly World emotes: every emote pack (unlocked or not, with the quest that unlocks it), your 8-slot emote wheel as stored and as it shows (labels, locks, ready dots), and the moments earned and not yet played.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getSpatialEmoteWithHttpInfo() async {
+  Future<Response> getSpatialEmoteWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/emotes';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4279,25 +3915,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your Crossly World emotes: every emote pack (unlocked or not, with the quest that unlocks it), your 8-slot emote wheel as stored and as it shows (labels, locks, ready dots), and the moments earned and not yet played.
-  Future<GetSpatialEmoteResponse> getSpatialEmote() async {
-    final response = await getSpatialEmoteWithHttpInfo();
+  Future<GetSpatialEmoteResponse?> getSpatialEmote({ Future<void>? abortTrigger, }) async {
+    final response = await getSpatialEmoteWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialEmoteResponse',) as GetSpatialEmoteResponse;
     
     }
-    return Future<GetSpatialEmoteResponse>.value();
+    return null;
   }
 
   /// How the shop employee in one of your rooms is configured.
@@ -4309,25 +3945,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] sceneId (required):
-  Future<Response> getSpatialEmployeeConfigWithHttpInfo(String sceneId,) async {
-    // Verify required params are set.
-    if (sceneId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: sceneId');
-    }
-
+  Future<Response> getSpatialEmployeeConfigWithHttpInfo(String sceneId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/employee/config';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sceneId', sceneId));
+      queryParams.addAll(_queryParams('', 'sceneId', sceneId));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4338,8 +3968,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4350,36 +3980,35 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] sceneId (required):
-  Future<GetSpatialEmployeeConfigResponse> getSpatialEmployeeConfig(String sceneId,) async {
-    final response = await getSpatialEmployeeConfigWithHttpInfo(sceneId,);
+  Future<GetSpatialEmployeeConfigResponse?> getSpatialEmployeeConfig(String sceneId, { Future<void>? abortTrigger, }) async {
+    final response = await getSpatialEmployeeConfigWithHttpInfo(sceneId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialEmployeeConfigResponse',) as GetSpatialEmployeeConfigResponse;
     
     }
-    return Future<GetSpatialEmployeeConfigResponse>.value();
+    return null;
   }
 
   /// Your Crossly World party: party is null when you are in none, else its id, leader and up to 8 members (each with the place and copy they are in right now, or null), plus the invites it has out. invites lists the invites waiting for you.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getSpatialPartyWithHttpInfo() async {
+  Future<Response> getSpatialPartyWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/party';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4390,25 +4019,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your Crossly World party: party is null when you are in none, else its id, leader and up to 8 members (each with the place and copy they are in right now, or null), plus the invites it has out. invites lists the invites waiting for you.
-  Future<GetSpatialPartyResponse> getSpatialParty() async {
-    final response = await getSpatialPartyWithHttpInfo();
+  Future<GetSpatialPartyResponse?> getSpatialParty({ Future<void>? abortTrigger, }) async {
+    final response = await getSpatialPartyWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialPartyResponse',) as GetSpatialPartyResponse;
     
     }
-    return Future<GetSpatialPartyResponse>.value();
+    return null;
   }
 
   /// Your plots and tenancies.
@@ -4416,18 +4045,17 @@ class InventoryApi {
   /// Each deed with its address, price, weekly maintenance, `paidThrough`, `status` (active, grace, delinquent — a delinquent owner cannot collect rent; past three weeks late a deed is foreclosed) and any lease; plus the leases you rent as a tenant.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getSpatialPropertyWithHttpInfo() async {
+  Future<Response> getSpatialPropertyWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/property';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4438,27 +4066,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your plots and tenancies.
   ///
   /// Each deed with its address, price, weekly maintenance, `paidThrough`, `status` (active, grace, delinquent — a delinquent owner cannot collect rent; past three weeks late a deed is foreclosed) and any lease; plus the leases you rent as a tenant.
-  Future<GetSpatialPropertyResponse> getSpatialProperty() async {
-    final response = await getSpatialPropertyWithHttpInfo();
+  Future<GetSpatialPropertyResponse?> getSpatialProperty({ Future<void>? abortTrigger, }) async {
+    final response = await getSpatialPropertyWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialPropertyResponse',) as GetSpatialPropertyResponse;
     
     }
-    return Future<GetSpatialPropertyResponse>.value();
+    return null;
   }
 
   /// A shared room, as a visitor sees it.
@@ -4470,24 +4098,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> getSpatialPublicWithHttpInfo(String slug,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> getSpatialPublicWithHttpInfo(String slug, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/public/{slug}'
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4498,8 +4120,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4510,19 +4132,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<GetSpatialPublicResponse> getSpatialPublic(String slug,) async {
-    final response = await getSpatialPublicWithHttpInfo(slug,);
+  Future<GetSpatialPublicResponse?> getSpatialPublic(String slug, { Future<void>? abortTrigger, }) async {
+    final response = await getSpatialPublicWithHttpInfo(slug, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialPublicResponse',) as GetSpatialPublicResponse;
     
     }
-    return Future<GetSpatialPublicResponse>.value();
+    return null;
   }
 
   /// A solved room: every item, where it sits, and why.
@@ -4534,24 +4156,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getSpatialSceneWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getSpatialSceneWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/scenes/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4562,8 +4178,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4574,19 +4190,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetSpatialSceneResponse> getSpatialScene(String id,) async {
-    final response = await getSpatialSceneWithHttpInfo(id,);
+  Future<GetSpatialSceneResponse?> getSpatialScene(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getSpatialSceneWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialSceneResponse',) as GetSpatialSceneResponse;
     
     }
-    return Future<GetSpatialSceneResponse>.value();
+    return null;
   }
 
   /// A warehouse room: your racks, where they stand, and what is on each.
@@ -4598,24 +4214,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getSpatialSceneWarehouseWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getSpatialSceneWarehouseWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/scenes/{id}/warehouse'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4626,8 +4236,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4638,19 +4248,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetSpatialSceneWarehouseResponse> getSpatialSceneWarehouse(String id,) async {
-    final response = await getSpatialSceneWarehouseWithHttpInfo(id,);
+  Future<GetSpatialSceneWarehouseResponse?> getSpatialSceneWarehouse(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getSpatialSceneWarehouseWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialSceneWarehouseResponse',) as GetSpatialSceneWarehouseResponse;
     
     }
-    return Future<GetSpatialSceneWarehouseResponse>.value();
+    return null;
   }
 
   /// Your shop's staff and their wages.
@@ -4658,18 +4268,17 @@ class InventoryApi {
   /// Staff are people holding a `staff` grant on your shop (invite them through the room-sharing flow). They may arrange the shop and move its stock, nothing else. `wageWeeklyCents` is paid by you in CBX; `pending` is an invite not yet accepted.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getSpatialShopStaffWithHttpInfo() async {
+  Future<Response> getSpatialShopStaffWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/shop/staff';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4680,27 +4289,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your shop's staff and their wages.
   ///
   /// Staff are people holding a `staff` grant on your shop (invite them through the room-sharing flow). They may arrange the shop and move its stock, nothing else. `wageWeeklyCents` is paid by you in CBX; `pending` is an invite not yet accepted.
-  Future<GetSpatialShopStaffResponse> getSpatialShopStaff() async {
-    final response = await getSpatialShopStaffWithHttpInfo();
+  Future<GetSpatialShopStaffResponse?> getSpatialShopStaff({ Future<void>? abortTrigger, }) async {
+    final response = await getSpatialShopStaffWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialShopStaffResponse',) as GetSpatialShopStaffResponse;
     
     }
-    return Future<GetSpatialShopStaffResponse>.value();
+    return null;
   }
 
   /// A street: every plot and the shop open on each.
@@ -4712,24 +4321,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> getSpatialStreetWithHttpInfo(String slug,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> getSpatialStreetWithHttpInfo(String slug, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/streets/{slug}'
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4740,8 +4343,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4752,19 +4355,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<GetSpatialStreetResponse> getSpatialStreet(String slug,) async {
-    final response = await getSpatialStreetWithHttpInfo(slug,);
+  Future<GetSpatialStreetResponse?> getSpatialStreet(String slug, { Future<void>? abortTrigger, }) async {
+    final response = await getSpatialStreetWithHttpInfo(slug, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialStreetResponse',) as GetSpatialStreetResponse;
     
     }
-    return Future<GetSpatialStreetResponse>.value();
+    return null;
   }
 
   /// What founding a street costs.
@@ -4772,18 +4375,17 @@ class InventoryApi {
   /// The founding premium `priceCents` (paid in CBX at spot, from EARNED balance), weekly upkeep `maintenanceWeeklyCents`, `includedWeeks` of upkeep included, `plots` on a founded street, `maxPerOwner`, the `admissions` an owner may pick (open | apply | invite), `cbx` {open, reason} -- closed until mint -- and, for the token owner, `refusal`: why they cannot ask yet (no public shop, already holding a street), or null.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getSpatialStreetFoundingWithHttpInfo() async {
+  Future<Response> getSpatialStreetFoundingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/streets/founding';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4794,27 +4396,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// What founding a street costs.
   ///
   /// The founding premium `priceCents` (paid in CBX at spot, from EARNED balance), weekly upkeep `maintenanceWeeklyCents`, `includedWeeks` of upkeep included, `plots` on a founded street, `maxPerOwner`, the `admissions` an owner may pick (open | apply | invite), `cbx` {open, reason} -- closed until mint -- and, for the token owner, `refusal`: why they cannot ask yet (no public shop, already holding a street), or null.
-  Future<GetSpatialStreetFoundingResponse> getSpatialStreetFounding() async {
-    final response = await getSpatialStreetFoundingWithHttpInfo();
+  Future<GetSpatialStreetFoundingResponse?> getSpatialStreetFounding({ Future<void>? abortTrigger, }) async {
+    final response = await getSpatialStreetFoundingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialStreetFoundingResponse',) as GetSpatialStreetFoundingResponse;
     
     }
-    return Future<GetSpatialStreetFoundingResponse>.value();
+    return null;
   }
 
   /// What a plot costs.
@@ -4828,28 +4430,19 @@ class InventoryApi {
   /// * [String] slug (required):
   ///
   /// * [String] number (required):
-  Future<Response> getSpatialStreetPlotQuoteWithHttpInfo(String slug, String number,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-    if (number == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: number');
-    }
-
+  Future<Response> getSpatialStreetPlotQuoteWithHttpInfo(String slug, String number, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/streets/{slug}/plots/{number}/quote'
       .replaceAll('{slug}', slug)
       .replaceAll('{number}', number);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4860,8 +4453,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4874,36 +4467,35 @@ class InventoryApi {
   /// * [String] slug (required):
   ///
   /// * [String] number (required):
-  Future<GetSpatialStreetPlotQuoteResponse> getSpatialStreetPlotQuote(String slug, String number,) async {
-    final response = await getSpatialStreetPlotQuoteWithHttpInfo(slug, number,);
+  Future<GetSpatialStreetPlotQuoteResponse?> getSpatialStreetPlotQuote(String slug, String number, { Future<void>? abortTrigger, }) async {
+    final response = await getSpatialStreetPlotQuoteWithHttpInfo(slug, number, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSpatialStreetPlotQuoteResponse',) as GetSpatialStreetPlotQuoteResponse;
     
     }
-    return Future<GetSpatialStreetPlotQuoteResponse>.value();
+    return null;
   }
 
   /// Crossly World's pulse, aggregated with no people in it: the public world shops that made a sale today (slugs only -- never counts, amounts or buyers), the times the world's shops passed each sales milestone today (each fires a fireworks show), and what Crossly Cares took in this month against the Commons fountain's mark.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getWorldPulseWithHttpInfo() async {
+  Future<Response> getWorldPulseWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/world/pulse';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4914,25 +4506,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Crossly World's pulse, aggregated with no people in it: the public world shops that made a sale today (slugs only -- never counts, amounts or buyers), the times the world's shops passed each sales milestone today (each fires a fireworks show), and what Crossly Cares took in this month against the Commons fountain's mark.
-  Future<GetWorldPulseResponse> getWorldPulse() async {
-    final response = await getWorldPulseWithHttpInfo();
+  Future<GetWorldPulseResponse?> getWorldPulse({ Future<void>? abortTrigger, }) async {
+    final response = await getWorldPulseWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldPulseResponse',) as GetWorldPulseResponse;
     
     }
-    return Future<GetWorldPulseResponse>.value();
+    return null;
   }
 
   /// Your room's funnel over the last `days` (1-35, default 30): visitors (people, once a day), looks, items opened, checkouts started from the room, paid sales and revenueCents. Sales count only lines the room itself put in a cart.
@@ -4944,28 +4536,22 @@ class InventoryApi {
   /// * [String] sceneId (required):
   ///
   /// * [int] days:
-  Future<Response> getWorldRoomFunnelWithHttpInfo(String sceneId, { int days, }) async {
-    // Verify required params are set.
-    if (sceneId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: sceneId');
-    }
-
+  Future<Response> getWorldRoomFunnelWithHttpInfo(String sceneId, { int? days, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/world/rooms/{sceneId}/funnel'
       .replaceAll('{sceneId}', sceneId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (days != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+      queryParams.addAll(_queryParams('', 'days', days));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -4976,8 +4562,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -4988,19 +4574,19 @@ class InventoryApi {
   /// * [String] sceneId (required):
   ///
   /// * [int] days:
-  Future<GetWorldRoomFunnelResponse> getWorldRoomFunnel(String sceneId, { int days, }) async {
-    final response = await getWorldRoomFunnelWithHttpInfo(sceneId,  days: days, );
+  Future<GetWorldRoomFunnelResponse?> getWorldRoomFunnel(String sceneId, { int? days, Future<void>? abortTrigger, }) async {
+    final response = await getWorldRoomFunnelWithHttpInfo(sceneId, days: days, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldRoomFunnelResponse',) as GetWorldRoomFunnelResponse;
     
     }
-    return Future<GetWorldRoomFunnelResponse>.value();
+    return null;
   }
 
   /// Where a Crossly listing sits on a shelf in a public room right now (roomSlug, roomName, itemId), or data:null when it is in no room.
@@ -5010,24 +4596,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] listingSlug (required):
-  Future<Response> getWorldShelfWithHttpInfo(String listingSlug,) async {
-    // Verify required params are set.
-    if (listingSlug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: listingSlug');
-    }
-
+  Future<Response> getWorldShelfWithHttpInfo(String listingSlug, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/world/shelf/{listingSlug}'
       .replaceAll('{listingSlug}', listingSlug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5038,8 +4618,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -5048,19 +4628,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] listingSlug (required):
-  Future<GetWorldShelfResponse> getWorldShelf(String listingSlug,) async {
-    final response = await getWorldShelfWithHttpInfo(listingSlug,);
+  Future<GetWorldShelfResponse?> getWorldShelf(String listingSlug, { Future<void>? abortTrigger, }) async {
+    final response = await getWorldShelfWithHttpInfo(listingSlug, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldShelfResponse',) as GetWorldShelfResponse;
     
     }
-    return Future<GetWorldShelfResponse>.value();
+    return null;
   }
 
   /// The cheapest copy of a catalogue piece for sale on Crossly now, matched by the catalogue id (listingSlug, priceCents, and the room and item when it stands on a shelf), or data:null.
@@ -5070,24 +4650,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] skuId (required):
-  Future<Response> getWorldSkusCheapestWithHttpInfo(String skuId,) async {
-    // Verify required params are set.
-    if (skuId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: skuId');
-    }
-
+  Future<Response> getWorldSkusCheapestWithHttpInfo(String skuId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/world/skus/{skuId}/cheapest'
       .replaceAll('{skuId}', skuId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5098,8 +4672,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -5108,19 +4682,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] skuId (required):
-  Future<GetWorldSkusCheapestResponse> getWorldSkusCheapest(String skuId,) async {
-    final response = await getWorldSkusCheapestWithHttpInfo(skuId,);
+  Future<GetWorldSkusCheapestResponse?> getWorldSkusCheapest(String skuId, { Future<void>? abortTrigger, }) async {
+    final response = await getWorldSkusCheapestWithHttpInfo(skuId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldSkusCheapestResponse',) as GetWorldSkusCheapestResponse;
     
     }
-    return Future<GetWorldSkusCheapestResponse>.value();
+    return null;
   }
 
   /// Pending catalog-match suggestions: inventory items that look like a catalog product, awaiting your confirm.
@@ -5133,27 +4707,24 @@ class InventoryApi {
   ///
   /// * [DateTime] before:
   ///   Keyset cursor: createdAt of the last row seen.
-  Future<Response> listCatalogMatchesWithHttpInfo({ int limit, DateTime before, }) async {
-    // Verify required params are set.
-
+  Future<Response> listCatalogMatchesWithHttpInfo({ int? limit, DateTime? before, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/catalog-matches';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (before != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'before', before));
+      queryParams.addAll(_queryParams('', 'before', before));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5164,8 +4735,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -5177,36 +4748,35 @@ class InventoryApi {
   ///
   /// * [DateTime] before:
   ///   Keyset cursor: createdAt of the last row seen.
-  Future<ListCatalogMatchesResponse> listCatalogMatches({ int limit, DateTime before, }) async {
-    final response = await listCatalogMatchesWithHttpInfo( limit: limit, before: before, );
+  Future<ListCatalogMatchesResponse?> listCatalogMatches({ int? limit, DateTime? before, Future<void>? abortTrigger, }) async {
+    final response = await listCatalogMatchesWithHttpInfo(limit: limit, before: before, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCatalogMatchesResponse',) as ListCatalogMatchesResponse;
     
     }
-    return Future<ListCatalogMatchesResponse>.value();
+    return null;
   }
 
   /// Live and upcoming Crossly World festivals, soonest first: a weekend when every street wears one decor and the festival quest line (limited pins) counts. meta.live is the festival on now, if any.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listFestivalsWithHttpInfo() async {
+  Future<Response> listFestivalsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/festivals';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5217,42 +4787,41 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Live and upcoming Crossly World festivals, soonest first: a weekend when every street wears one decor and the festival quest line (limited pins) counts. meta.live is the festival on now, if any.
-  Future<ListFestivalsResponse> listFestivals() async {
-    final response = await listFestivalsWithHttpInfo();
+  Future<ListFestivalsResponse?> listFestivals({ Future<void>? abortTrigger, }) async {
+    final response = await listFestivalsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListFestivalsResponse',) as ListFestivalsResponse;
     
     }
-    return Future<ListFestivalsResponse>.value();
+    return null;
   }
 
   /// Pack breaks staged on shop stages in Crossly World, live first then soonest: the break, its shop, start time, spots (taken or not, buyer masked), hits revealed so far, and buyUrl -- the break's page on crossly.net, the only place a spot is bought (null once every spot has sold).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listGameBreakUpcomingWithHttpInfo() async {
+  Future<Response> listGameBreakUpcomingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/games/breaks/upcoming';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5263,42 +4832,41 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Pack breaks staged on shop stages in Crossly World, live first then soonest: the break, its shop, start time, spots (taken or not, buyer masked), hits revealed so far, and buyUrl -- the break's page on crossly.net, the only place a spot is bought (null once every spot has sold).
-  Future<ListGameBreakUpcomingResponse> listGameBreakUpcoming() async {
-    final response = await listGameBreakUpcomingWithHttpInfo();
+  Future<ListGameBreakUpcomingResponse?> listGameBreakUpcoming({ Future<void>? abortTrigger, }) async {
+    final response = await listGameBreakUpcomingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListGameBreakUpcomingResponse',) as ListGameBreakUpcomingResponse;
     
     }
-    return Future<ListGameBreakUpcomingResponse>.value();
+    return null;
   }
 
   /// Your scavenger hunts (spec WD6: made from Branding events, built in Crossly World), newest first: title, place slug, the event it belongs to (eventId), your discount code if it rewards one, whether it is a draft (not yet built and published), live or ended, its coins, and how many people finished.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listGameHuntMineWithHttpInfo() async {
+  Future<Response> listGameHuntMineWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/games/hunts/mine';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5309,25 +4877,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your scavenger hunts (spec WD6: made from Branding events, built in Crossly World), newest first: title, place slug, the event it belongs to (eventId), your discount code if it rewards one, whether it is a draft (not yet built and published), live or ended, its coins, and how many people finished.
-  Future<ListGameHuntMineResponse> listGameHuntMine() async {
-    final response = await listGameHuntMineWithHttpInfo();
+  Future<ListGameHuntMineResponse?> listGameHuntMine({ Future<void>? abortTrigger, }) async {
+    final response = await listGameHuntMineWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListGameHuntMineResponse',) as ListGameHuntMineResponse;
     
     }
-    return Future<ListGameHuntMineResponse>.value();
+    return null;
   }
 
   /// Scavenger hunts running now in Crossly World shops and pop-up stalls, ending soonest first: title, shop (name and slug -- for a hunt at a stall, the street slug, with stall.bookingId set), how many tokens, what finishing unlocks (\"10% off\" -- never the code), when it ends and how many people have finished. Optional place filters to one shop or street slug.
@@ -5337,24 +4905,21 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] place:
-  Future<Response> listGameHuntsWithHttpInfo({ String place, }) async {
-    // Verify required params are set.
-
+  Future<Response> listGameHuntsWithHttpInfo({ String? place, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/games/hunts';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (place != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'place', place));
+      queryParams.addAll(_queryParams('', 'place', place));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5365,8 +4930,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -5375,36 +4940,35 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] place:
-  Future<ListGameHuntsResponse> listGameHunts({ String place, }) async {
-    final response = await listGameHuntsWithHttpInfo( place: place, );
+  Future<ListGameHuntsResponse?> listGameHunts({ String? place, Future<void>? abortTrigger, }) async {
+    final response = await listGameHuntsWithHttpInfo(place: place, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListGameHuntsResponse',) as ListGameHuntsResponse;
     
     }
-    return Future<ListGameHuntsResponse>.value();
+    return null;
   }
 
   /// Your market-game results, newest first: game (price_guess, price_guess_solo, hunt, speed_trade, break_host), the round/hunt/trade/break id, score, whether you won, Bucks prize in cents (0 while prizes are pins only) and detail. meta.unlocks lists the hunt coupons you earned (with their codes); meta.hits the break hits pulled for spots you bought, with the order each ships with.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listGameResultMineWithHttpInfo() async {
+  Future<Response> listGameResultMineWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/games/results/mine';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5415,42 +4979,41 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your market-game results, newest first: game (price_guess, price_guess_solo, hunt, speed_trade, break_host), the round/hunt/trade/break id, score, whether you won, Bucks prize in cents (0 while prizes are pins only) and detail. meta.unlocks lists the hunt coupons you earned (with their codes); meta.hits the break hits pulled for spots you bought, with the order each ships with.
-  Future<ListGameResultMineResponse> listGameResultMine() async {
-    final response = await listGameResultMineWithHttpInfo();
+  Future<ListGameResultMineResponse?> listGameResultMine({ Future<void>? abortTrigger, }) async {
+    final response = await listGameResultMineWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListGameResultMineResponse',) as ListGameResultMineResponse;
     
     }
-    return Future<ListGameResultMineResponse>.value();
+    return null;
   }
 
   /// Your co-builders: friends you let rearrange your home in the world (move, turn, take out your things, add free furniture; never your bought pieces). Each: userId, name, friends (false once the friendship ended: listed but powerless).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listHomeMineBuildersWithHttpInfo() async {
+  Future<Response> listHomeMineBuildersWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/homes/mine/builders';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5461,42 +5024,41 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your co-builders: friends you let rearrange your home in the world (move, turn, take out your things, add free furniture; never your bought pieces). Each: userId, name, friends (false once the friendship ended: listed but powerless).
-  Future<ListHomeMineBuildersResponse> listHomeMineBuilders() async {
-    final response = await listHomeMineBuildersWithHttpInfo();
+  Future<ListHomeMineBuildersResponse?> listHomeMineBuilders({ Future<void>? abortTrigger, }) async {
+    final response = await listHomeMineBuildersWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListHomeMineBuildersResponse',) as ListHomeMineBuildersResponse;
     
     }
-    return Future<ListHomeMineBuildersResponse>.value();
+    return null;
   }
 
   /// Home of the week: open homes by how many different people signed their guestbook in the last 7 days, most first.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listHomeOfTheWeekWithHttpInfo() async {
+  Future<Response> listHomeOfTheWeekWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/homes/of-the-week';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5507,25 +5069,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Home of the week: open homes by how many different people signed their guestbook in the last 7 days, most first.
-  Future<ListHomeOfTheWeekResponse> listHomeOfTheWeek() async {
-    final response = await listHomeOfTheWeekWithHttpInfo();
+  Future<ListHomeOfTheWeekResponse?> listHomeOfTheWeek({ Future<void>? abortTrigger, }) async {
+    final response = await listHomeOfTheWeekWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListHomeOfTheWeekResponse',) as ListHomeOfTheWeekResponse;
     
     }
-    return Future<ListHomeOfTheWeekResponse>.value();
+    return null;
   }
 
   /// List inventory items.
@@ -5562,54 +5124,51 @@ class InventoryApi {
   ///
   /// * [DateTime] updatedSince:
   ///   Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
-  Future<Response> listInventoryWithHttpInfo({ int page, int limit, String search, String status, String kind, String platforms, String platformMode, String kits, String assignee, String sku, DateTime updatedSince, }) async {
-    // Verify required params are set.
-
+  Future<Response> listInventoryWithHttpInfo({ int? page, int? limit, String? search, String? status, String? kind, String? platforms, String? platformMode, String? kits, String? assignee, String? sku, DateTime? updatedSince, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (search != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'search', search));
+      queryParams.addAll(_queryParams('', 'search', search));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (kind != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'kind', kind));
+      queryParams.addAll(_queryParams('', 'kind', kind));
     }
     if (platforms != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platforms', platforms));
+      queryParams.addAll(_queryParams('', 'platforms', platforms));
     }
     if (platformMode != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platformMode', platformMode));
+      queryParams.addAll(_queryParams('', 'platformMode', platformMode));
     }
     if (kits != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'kits', kits));
+      queryParams.addAll(_queryParams('', 'kits', kits));
     }
     if (assignee != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'assignee', assignee));
+      queryParams.addAll(_queryParams('', 'assignee', assignee));
     }
     if (sku != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sku', sku));
+      queryParams.addAll(_queryParams('', 'sku', sku));
     }
     if (updatedSince != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'updatedSince', updatedSince));
+      queryParams.addAll(_queryParams('', 'updatedSince', updatedSince));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5620,8 +5179,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -5657,19 +5216,19 @@ class InventoryApi {
   ///
   /// * [DateTime] updatedSince:
   ///   Only rows created or changed at or after this time (ISO 8601), oldest change first. Poll with the updatedAt of the last row you saw.
-  Future<ListInventoryResponse> listInventory({ int page, int limit, String search, String status, String kind, String platforms, String platformMode, String kits, String assignee, String sku, DateTime updatedSince, }) async {
-    final response = await listInventoryWithHttpInfo( page: page, limit: limit, search: search, status: status, kind: kind, platforms: platforms, platformMode: platformMode, kits: kits, assignee: assignee, sku: sku, updatedSince: updatedSince, );
+  Future<ListInventoryResponse?> listInventory({ int? page, int? limit, String? search, String? status, String? kind, String? platforms, String? platformMode, String? kits, String? assignee, String? sku, DateTime? updatedSince, Future<void>? abortTrigger, }) async {
+    final response = await listInventoryWithHttpInfo(page: page, limit: limit, search: search, status: status, kind: kind, platforms: platforms, platformMode: platformMode, kits: kits, assignee: assignee, sku: sku, updatedSince: updatedSince, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInventoryResponse',) as ListInventoryResponse;
     
     }
-    return Future<ListInventoryResponse>.value();
+    return null;
   }
 
   /// Activity log for an inventory item (created/sold/edited/etc.).
@@ -5681,28 +5240,22 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [int] limit:
-  Future<Response> listInventoryActivityWithHttpInfo(String id, { int limit, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listInventoryActivityWithHttpInfo(String id, { int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/{id}/activity'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5713,8 +5266,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -5725,19 +5278,19 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [int] limit:
-  Future<ListInventoryActivityResponse> listInventoryActivity(String id, { int limit, }) async {
-    final response = await listInventoryActivityWithHttpInfo(id,  limit: limit, );
+  Future<ListInventoryActivityResponse?> listInventoryActivity(String id, { int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listInventoryActivityWithHttpInfo(id, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInventoryActivityResponse',) as ListInventoryActivityResponse;
     
     }
-    return Future<ListInventoryActivityResponse>.value();
+    return null;
   }
 
   /// List stock adjustments (the adjustments ledger).
@@ -5759,39 +5312,36 @@ class InventoryApi {
   /// * [num] limit:
   ///
   /// * [String] before:
-  Future<Response> listInventoryAdjustmentsWithHttpInfo({ String reason, String from, String to, String itemId, num limit, String before, }) async {
-    // Verify required params are set.
-
+  Future<Response> listInventoryAdjustmentsWithHttpInfo({ String? reason, String? from, String? to, String? itemId, num? limit, String? before, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/adjustments';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (reason != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'reason', reason));
+      queryParams.addAll(_queryParams('', 'reason', reason));
     }
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
     if (itemId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'itemId', itemId));
+      queryParams.addAll(_queryParams('', 'itemId', itemId));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (before != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'before', before));
+      queryParams.addAll(_queryParams('', 'before', before));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5802,8 +5352,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -5824,19 +5374,19 @@ class InventoryApi {
   /// * [num] limit:
   ///
   /// * [String] before:
-  Future<ListInventoryAdjustmentsResponse> listInventoryAdjustments({ String reason, String from, String to, String itemId, num limit, String before, }) async {
-    final response = await listInventoryAdjustmentsWithHttpInfo( reason: reason, from: from, to: to, itemId: itemId, limit: limit, before: before, );
+  Future<ListInventoryAdjustmentsResponse?> listInventoryAdjustments({ String? reason, String? from, String? to, String? itemId, num? limit, String? before, Future<void>? abortTrigger, }) async {
+    final response = await listInventoryAdjustmentsWithHttpInfo(reason: reason, from: from, to: to, itemId: itemId, limit: limit, before: before, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInventoryAdjustmentsResponse',) as ListInventoryAdjustmentsResponse;
     
     }
-    return Future<ListInventoryAdjustmentsResponse>.value();
+    return null;
   }
 
   /// List the stock problems the holds ledger finds.
@@ -5844,18 +5394,17 @@ class InventoryApi {
   /// `held_but_listed`: every unit of an item is held for a program while a marketplace listing is still live. `expired_hold_unreleased`: a hold ran past its expiry and still keeps its units off sale.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listInventoryHoldIssuesWithHttpInfo() async {
+  Future<Response> listInventoryHoldIssuesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/holds/issues';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5866,27 +5415,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List the stock problems the holds ledger finds.
   ///
   /// `held_but_listed`: every unit of an item is held for a program while a marketplace listing is still live. `expired_hold_unreleased`: a hold ran past its expiry and still keeps its units off sale.
-  Future<ListInventoryHoldIssuesResponse> listInventoryHoldIssues() async {
-    final response = await listInventoryHoldIssuesWithHttpInfo();
+  Future<ListInventoryHoldIssuesResponse?> listInventoryHoldIssues({ Future<void>? abortTrigger, }) async {
+    final response = await listInventoryHoldIssuesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInventoryHoldIssuesResponse',) as ListInventoryHoldIssuesResponse;
     
     }
-    return Future<ListInventoryHoldIssuesResponse>.value();
+    return null;
   }
 
   /// List the holds on an inventory item.
@@ -5900,28 +5449,22 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [bool] history:
-  Future<Response> listInventoryHoldsWithHttpInfo(String id, { bool history, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listInventoryHoldsWithHttpInfo(String id, { bool? history, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/{id}/holds'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (history != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'history', history));
+      queryParams.addAll(_queryParams('', 'history', history));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -5932,8 +5475,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -5946,19 +5489,19 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [bool] history:
-  Future<ListInventoryHoldsResponse> listInventoryHolds(String id, { bool history, }) async {
-    final response = await listInventoryHoldsWithHttpInfo(id,  history: history, );
+  Future<ListInventoryHoldsResponse?> listInventoryHolds(String id, { bool? history, Future<void>? abortTrigger, }) async {
+    final response = await listInventoryHoldsWithHttpInfo(id, history: history, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInventoryHoldsResponse',) as ListInventoryHoldsResponse;
     
     }
-    return Future<ListInventoryHoldsResponse>.value();
+    return null;
   }
 
   /// Filter inventory → return matching id list.
@@ -5987,42 +5530,39 @@ class InventoryApi {
   ///
   /// * [String] assignee:
   ///   Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
-  Future<Response> listInventoryIdsWithHttpInfo({ String status, String search, String category, String platform, String labels, String kind, String assignee, }) async {
-    // Verify required params are set.
-
+  Future<Response> listInventoryIdsWithHttpInfo({ String? status, String? search, String? category, String? platform, String? labels, String? kind, String? assignee, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/ids';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (search != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'search', search));
+      queryParams.addAll(_queryParams('', 'search', search));
     }
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (platform != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+      queryParams.addAll(_queryParams('', 'platform', platform));
     }
     if (labels != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+      queryParams.addAll(_queryParams('', 'labels', labels));
     }
     if (kind != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'kind', kind));
+      queryParams.addAll(_queryParams('', 'kind', kind));
     }
     if (assignee != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'assignee', assignee));
+      queryParams.addAll(_queryParams('', 'assignee', assignee));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6033,8 +5573,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -6062,19 +5602,19 @@ class InventoryApi {
   ///
   /// * [String] assignee:
   ///   Work assignment: 'me' (your own seat), 'none' (unassigned), 'any' (assigned to someone) or a team member id.
-  Future<ListListingIdsResponse> listInventoryIds({ String status, String search, String category, String platform, String labels, String kind, String assignee, }) async {
-    final response = await listInventoryIdsWithHttpInfo( status: status, search: search, category: category, platform: platform, labels: labels, kind: kind, assignee: assignee, );
+  Future<ListListingIdsResponse?> listInventoryIds({ String? status, String? search, String? category, String? platform, String? labels, String? kind, String? assignee, Future<void>? abortTrigger, }) async {
+    final response = await listInventoryIdsWithHttpInfo(status: status, search: search, category: category, platform: platform, labels: labels, kind: kind, assignee: assignee, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListListingIdsResponse',) as ListListingIdsResponse;
     
     }
-    return Future<ListListingIdsResponse>.value();
+    return null;
   }
 
   /// List items due a restock (at or below their reorder point).
@@ -6086,24 +5626,21 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [num] limit:
-  Future<Response> listInventoryReorderWithHttpInfo({ num limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listInventoryReorderWithHttpInfo({ num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/reorder';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6114,8 +5651,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -6126,19 +5663,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [num] limit:
-  Future<ListInventoryReorderResponse> listInventoryReorder({ num limit, }) async {
-    final response = await listInventoryReorderWithHttpInfo( limit: limit, );
+  Future<ListInventoryReorderResponse?> listInventoryReorder({ num? limit, Future<void>? abortTrigger, }) async {
+    final response = await listInventoryReorderWithHttpInfo(limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInventoryReorderResponse',) as ListInventoryReorderResponse;
     
     }
-    return Future<ListInventoryReorderResponse>.value();
+    return null;
   }
 
   /// List stock counts.
@@ -6152,27 +5689,24 @@ class InventoryApi {
   /// * [String] status:
   ///
   /// * [num] limit:
-  Future<Response> listInventoryStockCountsWithHttpInfo({ String status, num limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listInventoryStockCountsWithHttpInfo({ String? status, num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/stock-counts';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6183,8 +5717,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -6197,19 +5731,19 @@ class InventoryApi {
   /// * [String] status:
   ///
   /// * [num] limit:
-  Future<ListInventoryStockCountsResponse> listInventoryStockCounts({ String status, num limit, }) async {
-    final response = await listInventoryStockCountsWithHttpInfo( status: status, limit: limit, );
+  Future<ListInventoryStockCountsResponse?> listInventoryStockCounts({ String? status, num? limit, Future<void>? abortTrigger, }) async {
+    final response = await listInventoryStockCountsWithHttpInfo(status: status, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInventoryStockCountsResponse',) as ListInventoryStockCountsResponse;
     
     }
-    return Future<ListInventoryStockCountsResponse>.value();
+    return null;
   }
 
   /// List the individually identified units of an inventory item.
@@ -6221,24 +5755,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> listInventoryUnitsWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listInventoryUnitsWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/{id}/units'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6249,8 +5777,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -6261,19 +5789,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListInventoryUnitsResponse> listInventoryUnits(String id,) async {
-    final response = await listInventoryUnitsWithHttpInfo(id,);
+  Future<ListInventoryUnitsResponse?> listInventoryUnits(String id, { Future<void>? abortTrigger, }) async {
+    final response = await listInventoryUnitsWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListInventoryUnitsResponse',) as ListInventoryUnitsResponse;
     
     }
-    return Future<ListInventoryUnitsResponse>.value();
+    return null;
   }
 
   /// Open price checks appraisers can answer (Collector level 3+ holding 3+ pieces in the category), newest first, optionally one market category. Each has its bounty; meta.payOn says whether bounties are paid yet.
@@ -6285,27 +5813,24 @@ class InventoryApi {
   /// * [String] category:
   ///
   /// * [int] limit:
-  Future<Response> listJobAppraisalsWithHttpInfo({ String category, int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listJobAppraisalsWithHttpInfo({ String? category, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/jobs/appraisals';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6316,8 +5841,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -6328,19 +5853,19 @@ class InventoryApi {
   /// * [String] category:
   ///
   /// * [int] limit:
-  Future<ListJobAppraisalsResponse> listJobAppraisals({ String category, int limit, }) async {
-    final response = await listJobAppraisalsWithHttpInfo( category: category, limit: limit, );
+  Future<ListJobAppraisalsResponse?> listJobAppraisals({ String? category, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listJobAppraisalsWithHttpInfo(category: category, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListJobAppraisalsResponse',) as ListJobAppraisalsResponse;
     
     }
-    return Future<ListJobAppraisalsResponse>.value();
+    return null;
   }
 
   /// Open shifts on the Crossly World Jobs board, soonest first: shop staff shifts in boutiques and grading-desk helper shifts, each with its window, place and pay. meta.payOn says whether Crossly is paying jobs yet.
@@ -6350,24 +5875,21 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [int] limit:
-  Future<Response> listJobShiftsWithHttpInfo({ int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listJobShiftsWithHttpInfo({ int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/jobs/shifts';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6378,8 +5900,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -6388,19 +5910,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [int] limit:
-  Future<ListJobShiftsResponse> listJobShifts({ int limit, }) async {
-    final response = await listJobShiftsWithHttpInfo( limit: limit, );
+  Future<ListJobShiftsResponse?> listJobShifts({ int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listJobShiftsWithHttpInfo(limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListJobShiftsResponse',) as ListJobShiftsResponse;
     
     }
-    return Future<ListJobShiftsResponse>.value();
+    return null;
   }
 
   /// List the store's inventory locations (warehouses, zones, shelves, bins).
@@ -6413,24 +5935,21 @@ class InventoryApi {
   ///
   /// * [bool] archived:
   ///   true = archived locations too.
-  Future<Response> listLocationsWithHttpInfo({ bool archived, }) async {
-    // Verify required params are set.
-
+  Future<Response> listLocationsWithHttpInfo({ bool? archived, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/locations';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (archived != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'archived', archived));
+      queryParams.addAll(_queryParams('', 'archived', archived));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6441,8 +5960,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -6454,36 +5973,35 @@ class InventoryApi {
   ///
   /// * [bool] archived:
   ///   true = archived locations too.
-  Future<ListLocationsResponse> listLocations({ bool archived, }) async {
-    final response = await listLocationsWithHttpInfo( archived: archived, );
+  Future<ListLocationsResponse?> listLocations({ bool? archived, Future<void>? abortTrigger, }) async {
+    final response = await listLocationsWithHttpInfo(archived: archived, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListLocationsResponse',) as ListLocationsResponse;
     
     }
-    return Future<ListLocationsResponse>.value();
+    return null;
   }
 
   /// Live and upcoming Main Stage events, soonest first: brand launches, creator meetups, talks, live sales and festival shows, each with its window and host lineup.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listMainStageEventsWithHttpInfo() async {
+  Future<Response> listMainStageEventsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/main-stage/events';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6494,25 +6012,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Live and upcoming Main Stage events, soonest first: brand launches, creator meetups, talks, live sales and festival shows, each with its window and host lineup.
-  Future<ListMainStageEventsResponse> listMainStageEvents() async {
-    final response = await listMainStageEventsWithHttpInfo();
+  Future<ListMainStageEventsResponse?> listMainStageEvents({ Future<void>? abortTrigger, }) async {
+    final response = await listMainStageEventsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMainStageEventsResponse',) as ListMainStageEventsResponse;
     
     }
-    return Future<ListMainStageEventsResponse>.value();
+    return null;
   }
 
   /// List restock purchase orders.
@@ -6526,27 +6044,24 @@ class InventoryApi {
   /// * [String] status:
   ///
   /// * [num] limit:
-  Future<Response> listRestockOrdersWithHttpInfo({ String status, num limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listRestockOrdersWithHttpInfo({ String? status, num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/restock-orders';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6557,8 +6072,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -6571,19 +6086,19 @@ class InventoryApi {
   /// * [String] status:
   ///
   /// * [num] limit:
-  Future<ListRestockOrdersResponse> listRestockOrders({ String status, num limit, }) async {
-    final response = await listRestockOrdersWithHttpInfo( status: status, limit: limit, );
+  Future<ListRestockOrdersResponse?> listRestockOrders({ String? status, num? limit, Future<void>? abortTrigger, }) async {
+    final response = await listRestockOrdersWithHttpInfo(status: status, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListRestockOrdersResponse',) as ListRestockOrdersResponse;
     
     }
-    return Future<ListRestockOrdersResponse>.value();
+    return null;
   }
 
   /// The catalogue: every lot in the session this room is hosting.
@@ -6595,24 +6110,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] sceneId (required):
-  Future<Response> listSpatialAuctionRoomLotsWithHttpInfo(String sceneId,) async {
-    // Verify required params are set.
-    if (sceneId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: sceneId');
-    }
-
+  Future<Response> listSpatialAuctionRoomLotsWithHttpInfo(String sceneId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/auction/rooms/{sceneId}/lots'
       .replaceAll('{sceneId}', sceneId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6623,8 +6132,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -6635,19 +6144,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] sceneId (required):
-  Future<ListSpatialAuctionRoomLotsResponse> listSpatialAuctionRoomLots(String sceneId,) async {
-    final response = await listSpatialAuctionRoomLotsWithHttpInfo(sceneId,);
+  Future<ListSpatialAuctionRoomLotsResponse?> listSpatialAuctionRoomLots(String sceneId, { Future<void>? abortTrigger, }) async {
+    final response = await listSpatialAuctionRoomLotsWithHttpInfo(sceneId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialAuctionRoomLotsResponse',) as ListSpatialAuctionRoomLotsResponse;
     
     }
-    return Future<ListSpatialAuctionRoomLotsResponse>.value();
+    return null;
   }
 
   /// Rooms of yours that are hosting an auction.
@@ -6655,18 +6164,17 @@ class InventoryApi {
   /// One row per room you OWN that currently has a live-auction session bound into it, with that session's title, status and schedule joined in so you do not have to fetch each one to find out whether anything is running. Empty is the ordinary answer: hosting nothing is the normal state of every room on the platform. This is deliberately not \"rooms I could bid in\" — that is the public directory at /api/v1/spatial/public, and enumerating every stranger's saleroom here would be a different endpoint wearing this one's name. `topics.auction` is the WebSocket topic the price moves on; `topics.room` is null until the room has been shared.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSpatialAuctionRoomsWithHttpInfo() async {
+  Future<Response> listSpatialAuctionRoomsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/auction/rooms';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6677,27 +6185,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Rooms of yours that are hosting an auction.
   ///
   /// One row per room you OWN that currently has a live-auction session bound into it, with that session's title, status and schedule joined in so you do not have to fetch each one to find out whether anything is running. Empty is the ordinary answer: hosting nothing is the normal state of every room on the platform. This is deliberately not \"rooms I could bid in\" — that is the public directory at /api/v1/spatial/public, and enumerating every stranger's saleroom here would be a different endpoint wearing this one's name. `topics.auction` is the WebSocket topic the price moves on; `topics.room` is null until the room has been shared.
-  Future<ListSpatialAuctionRoomsResponse> listSpatialAuctionRooms() async {
-    final response = await listSpatialAuctionRoomsWithHttpInfo();
+  Future<ListSpatialAuctionRoomsResponse?> listSpatialAuctionRooms({ Future<void>? abortTrigger, }) async {
+    final response = await listSpatialAuctionRoomsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialAuctionRoomsResponse',) as ListSpatialAuctionRoomsResponse;
     
     }
-    return Future<ListSpatialAuctionRoomsResponse>.value();
+    return null;
   }
 
   /// Plots for resale.
@@ -6705,18 +6213,17 @@ class InventoryApi {
   /// Live resale listings, cheapest first: address, `priceCents` (paid in CBX at spot), Crossly's `feeCents` (the 2% CBX skim), weekly maintenance, and the deed's `status` and `paidThrough` — a buyer inherits the maintenance clock. `?street=` narrows to one street.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSpatialDeedListingsWithHttpInfo() async {
+  Future<Response> listSpatialDeedListingsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/deeds/listings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6727,27 +6234,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Plots for resale.
   ///
   /// Live resale listings, cheapest first: address, `priceCents` (paid in CBX at spot), Crossly's `feeCents` (the 2% CBX skim), weekly maintenance, and the deed's `status` and `paidThrough` — a buyer inherits the maintenance clock. `?street=` narrows to one street.
-  Future<ListSpatialDeedListingsResponse> listSpatialDeedListings() async {
-    final response = await listSpatialDeedListingsWithHttpInfo();
+  Future<ListSpatialDeedListingsResponse?> listSpatialDeedListings({ Future<void>? abortTrigger, }) async {
+    final response = await listSpatialDeedListingsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialDeedListingsResponse',) as ListSpatialDeedListingsResponse;
     
     }
-    return Future<ListSpatialDeedListingsResponse>.value();
+    return null;
   }
 
   /// The itemised bill: one row per customer-conversation.
@@ -6769,39 +6276,36 @@ class InventoryApi {
   /// * [int] page:
   ///
   /// * [int] limit:
-  Future<Response> listSpatialEmployeeSessionsWithHttpInfo({ String since, String until, String sceneId, bool unpaidOnly, int page, int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listSpatialEmployeeSessionsWithHttpInfo({ String? since, String? until, String? sceneId, bool? unpaidOnly, int? page, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/employee/sessions';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (since != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'since', since));
+      queryParams.addAll(_queryParams('', 'since', since));
     }
     if (until != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'until', until));
+      queryParams.addAll(_queryParams('', 'until', until));
     }
     if (sceneId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sceneId', sceneId));
+      queryParams.addAll(_queryParams('', 'sceneId', sceneId));
     }
     if (unpaidOnly != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'unpaidOnly', unpaidOnly));
+      queryParams.addAll(_queryParams('', 'unpaidOnly', unpaidOnly));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6812,8 +6316,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -6834,19 +6338,19 @@ class InventoryApi {
   /// * [int] page:
   ///
   /// * [int] limit:
-  Future<ListSpatialEmployeeSessionsResponse> listSpatialEmployeeSessions({ String since, String until, String sceneId, bool unpaidOnly, int page, int limit, }) async {
-    final response = await listSpatialEmployeeSessionsWithHttpInfo( since: since, until: until, sceneId: sceneId, unpaidOnly: unpaidOnly, page: page, limit: limit, );
+  Future<ListSpatialEmployeeSessionsResponse?> listSpatialEmployeeSessions({ String? since, String? until, String? sceneId, bool? unpaidOnly, int? page, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listSpatialEmployeeSessionsWithHttpInfo(since: since, until: until, sceneId: sceneId, unpaidOnly: unpaidOnly, page: page, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialEmployeeSessionsResponse',) as ListSpatialEmployeeSessionsResponse;
     
     }
-    return Future<ListSpatialEmployeeSessionsResponse>.value();
+    return null;
   }
 
   /// What your shop employees cost over a period, per room.
@@ -6862,30 +6366,27 @@ class InventoryApi {
   /// * [String] until:
   ///
   /// * [String] sceneId:
-  Future<Response> listSpatialEmployeeUsageWithHttpInfo({ String since, String until, String sceneId, }) async {
-    // Verify required params are set.
-
+  Future<Response> listSpatialEmployeeUsageWithHttpInfo({ String? since, String? until, String? sceneId, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/employee/usage';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (since != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'since', since));
+      queryParams.addAll(_queryParams('', 'since', since));
     }
     if (until != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'until', until));
+      queryParams.addAll(_queryParams('', 'until', until));
     }
     if (sceneId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sceneId', sceneId));
+      queryParams.addAll(_queryParams('', 'sceneId', sceneId));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6896,8 +6397,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -6912,19 +6413,19 @@ class InventoryApi {
   /// * [String] until:
   ///
   /// * [String] sceneId:
-  Future<ListSpatialEmployeeUsageResponse> listSpatialEmployeeUsage({ String since, String until, String sceneId, }) async {
-    final response = await listSpatialEmployeeUsageWithHttpInfo( since: since, until: until, sceneId: sceneId, );
+  Future<ListSpatialEmployeeUsageResponse?> listSpatialEmployeeUsage({ String? since, String? until, String? sceneId, Future<void>? abortTrigger, }) async {
+    final response = await listSpatialEmployeeUsageWithHttpInfo(since: since, until: until, sceneId: sceneId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialEmployeeUsageResponse',) as ListSpatialEmployeeUsageResponse;
     
     }
-    return Future<ListSpatialEmployeeUsageResponse>.value();
+    return null;
   }
 
   /// Your moment emotes, newest first: unbox (a Crossly purchase delivered), slab_flip (a card graded through Crossly Grading), handshake (a trade-table shake settled). Each plays once in a room; playedAt is null until then. ready=true lists only the unplayed ones.
@@ -6936,27 +6437,24 @@ class InventoryApi {
   /// * [int] limit:
   ///
   /// * [String] ready:
-  Future<Response> listSpatialMomentsWithHttpInfo({ int limit, String ready, }) async {
-    // Verify required params are set.
-
+  Future<Response> listSpatialMomentsWithHttpInfo({ int? limit, String? ready, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/moments';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (ready != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'ready', ready));
+      queryParams.addAll(_queryParams('', 'ready', ready));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -6967,8 +6465,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -6979,36 +6477,35 @@ class InventoryApi {
   /// * [int] limit:
   ///
   /// * [String] ready:
-  Future<ListSpatialMomentsResponse> listSpatialMoments({ int limit, String ready, }) async {
-    final response = await listSpatialMomentsWithHttpInfo( limit: limit, ready: ready, );
+  Future<ListSpatialMomentsResponse?> listSpatialMoments({ int? limit, String? ready, Future<void>? abortTrigger, }) async {
+    final response = await listSpatialMomentsWithHttpInfo(limit: limit, ready: ready, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialMomentsResponse',) as ListSpatialMomentsResponse;
     
     }
-    return Future<ListSpatialMomentsResponse>.value();
+    return null;
   }
 
   /// Your party's shared wishlist, newest first: each listing (title, price in cents, image, shop slug while it is live), who added it, and every member's thumb up or down with the totals. Empty when you are in no party.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSpatialPartyWishlistWithHttpInfo() async {
+  Future<Response> listSpatialPartyWishlistWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/party/wishlist';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7019,25 +6516,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your party's shared wishlist, newest first: each listing (title, price in cents, image, shop slug while it is live), who added it, and every member's thumb up or down with the totals. Empty when you are in no party.
-  Future<CreateWorldPartyWishlistResponse> listSpatialPartyWishlist() async {
-    final response = await listSpatialPartyWishlistWithHttpInfo();
+  Future<CreateWorldPartyWishlistResponse?> listSpatialPartyWishlist({ Future<void>? abortTrigger, }) async {
+    final response = await listSpatialPartyWishlistWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldPartyWishlistResponse',) as CreateWorldPartyWishlistResponse;
     
     }
-    return Future<CreateWorldPartyWishlistResponse>.value();
+    return null;
   }
 
   /// Public rooms anyone can walk into.
@@ -7045,18 +6542,17 @@ class InventoryApi {
   /// The directory behind world-hopping. A room becomes public when its owner shares it; this lists those, newest first, with enough to draw a doorway AND enough to choose one — name, slug, category, itemCount, up to four previewImages, forSaleCount, a priceFromCents/priceToCents band and updatedAt. The band is the cheapest and dearest thing for sale in the room, never a quote for one object: /api/public/spatial/{slug}/offers is the authority on that. Fetch the room itself from /api/public/spatial/{slug}. Rooms with no items are omitted: an empty room is not a destination.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSpatialPublicWithHttpInfo() async {
+  Future<Response> listSpatialPublicWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/public';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7067,27 +6563,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Public rooms anyone can walk into.
   ///
   /// The directory behind world-hopping. A room becomes public when its owner shares it; this lists those, newest first, with enough to draw a doorway AND enough to choose one — name, slug, category, itemCount, up to four previewImages, forSaleCount, a priceFromCents/priceToCents band and updatedAt. The band is the cheapest and dearest thing for sale in the room, never a quote for one object: /api/public/spatial/{slug}/offers is the authority on that. Fetch the room itself from /api/public/spatial/{slug}. Rooms with no items are omitted: an empty room is not a destination.
-  Future<ListSpatialPublicResponse> listSpatialPublic() async {
-    final response = await listSpatialPublicWithHttpInfo();
+  Future<ListSpatialPublicResponse?> listSpatialPublic({ Future<void>? abortTrigger, }) async {
+    final response = await listSpatialPublicWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialPublicResponse',) as ListSpatialPublicResponse;
     
     }
-    return Future<ListSpatialPublicResponse>.value();
+    return null;
   }
 
   /// What is for sale in a shared room.
@@ -7099,24 +6595,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> listSpatialPublicOffersWithHttpInfo(String slug,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> listSpatialPublicOffersWithHttpInfo(String slug, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/public/{slug}/offers'
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7127,8 +6617,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -7139,19 +6629,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<ListSpatialPublicOffersResponse> listSpatialPublicOffers(String slug,) async {
-    final response = await listSpatialPublicOffersWithHttpInfo(slug,);
+  Future<ListSpatialPublicOffersResponse?> listSpatialPublicOffers(String slug, { Future<void>? abortTrigger, }) async {
+    final response = await listSpatialPublicOffersWithHttpInfo(slug, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialPublicOffersResponse',) as ListSpatialPublicOffersResponse;
     
     }
-    return Future<ListSpatialPublicOffersResponse>.value();
+    return null;
   }
 
   /// Stock movements in a room over a time window.
@@ -7163,24 +6653,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> listSpatialSceneMovementsWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listSpatialSceneMovementsWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/scenes/{id}/movements'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7191,8 +6675,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -7203,19 +6687,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListSpatialSceneMovementsResponse> listSpatialSceneMovements(String id,) async {
-    final response = await listSpatialSceneMovementsWithHttpInfo(id,);
+  Future<ListSpatialSceneMovementsResponse?> listSpatialSceneMovements(String id, { Future<void>? abortTrigger, }) async {
+    final response = await listSpatialSceneMovementsWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialSceneMovementsResponse',) as ListSpatialSceneMovementsResponse;
     
     }
-    return Future<ListSpatialSceneMovementsResponse>.value();
+    return null;
   }
 
   /// The rooms this account has.
@@ -7223,18 +6707,17 @@ class InventoryApi {
   /// The seller's ONE shop (kind `shop`, every display in one boutique) and their warehouse. Both are created on first read rather than requiring setup, so this call is safe to treat as the entry point. Older per-category rooms may also be listed as kind `collection`; they are no longer created or shown to visitors.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSpatialScenesWithHttpInfo() async {
+  Future<Response> listSpatialScenesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/scenes';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7245,27 +6728,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The rooms this account has.
   ///
   /// The seller's ONE shop (kind `shop`, every display in one boutique) and their warehouse. Both are created on first read rather than requiring setup, so this call is safe to treat as the entry point. Older per-category rooms may also be listed as kind `collection`; they are no longer created or shown to visitors.
-  Future<ListSpatialScenesResponse> listSpatialScenes() async {
-    final response = await listSpatialScenesWithHttpInfo();
+  Future<ListSpatialScenesResponse?> listSpatialScenes({ Future<void>? abortTrigger, }) async {
+    final response = await listSpatialScenesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialScenesResponse',) as ListSpatialScenesResponse;
     
     }
-    return Future<ListSpatialScenesResponse>.value();
+    return null;
   }
 
   /// Your shop's addresses.
@@ -7273,18 +6756,17 @@ class InventoryApi {
   /// One per street your shop stands on, Main Street first.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSpatialShopAddressesWithHttpInfo() async {
+  Future<Response> listSpatialShopAddressesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/shop/addresses';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7295,27 +6777,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your shop's addresses.
   ///
   /// One per street your shop stands on, Main Street first.
-  Future<ListSpatialShopAddressesResponse> listSpatialShopAddresses() async {
-    final response = await listSpatialShopAddressesWithHttpInfo();
+  Future<ListSpatialShopAddressesResponse?> listSpatialShopAddresses({ Future<void>? abortTrigger, }) async {
+    final response = await listSpatialShopAddressesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialShopAddressesResponse',) as ListSpatialShopAddressesResponse;
     
     }
-    return Future<ListSpatialShopAddressesResponse>.value();
+    return null;
   }
 
   /// Shops you work in.
@@ -7323,18 +6805,17 @@ class InventoryApi {
   /// Each shop you hold a live staff grant on, with your wage.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSpatialStaffingWithHttpInfo() async {
+  Future<Response> listSpatialStaffingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/staffing';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7345,27 +6826,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Shops you work in.
   ///
   /// Each shop you hold a live staff grant on, with your wage.
-  Future<ListSpatialStaffingResponse> listSpatialStaffing() async {
-    final response = await listSpatialStaffingWithHttpInfo();
+  Future<ListSpatialStaffingResponse?> listSpatialStaffing({ Future<void>? abortTrigger, }) async {
+    final response = await listSpatialStaffingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialStaffingResponse',) as ListSpatialStaffingResponse;
     
     }
-    return Future<ListSpatialStaffingResponse>.value();
+    return null;
   }
 
   /// Streets your store holds.
@@ -7373,18 +6854,17 @@ class InventoryApi {
   /// Streets the store (`X-Storefront-Id`, else your default store) holds or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSpatialStreetMineWithHttpInfo() async {
+  Future<Response> listSpatialStreetMineWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/streets/mine';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7395,27 +6875,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Streets your store holds.
   ///
   /// Streets the store (`X-Storefront-Id`, else your default store) holds or asked to found, newest first: `status` (pending review, approved, founding, active, dormant, rejected, released), `upkeep` (active, grace, delinquent -- a delinquent owner collects no stall rent; three weeks late the street is foreclosed and closed), `paidThrough`, `admission`, `occupied` of `plotCount`, `pendingApplications`, and Crossly's `reviewNote`.
-  Future<ListSpatialStreetMineResponse> listSpatialStreetMine() async {
-    final response = await listSpatialStreetMineWithHttpInfo();
+  Future<ListSpatialStreetMineResponse?> listSpatialStreetMine({ Future<void>? abortTrigger, }) async {
+    final response = await listSpatialStreetMineWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialStreetMineResponse',) as ListSpatialStreetMineResponse;
     
     }
-    return Future<ListSpatialStreetMineResponse>.value();
+    return null;
   }
 
   /// Every street in the world.
@@ -7423,18 +6903,17 @@ class InventoryApi {
   /// Active streets with `plotCount` and how many plots are `occupied`. `platform: true` is Crossly's own street (Main Street), where every public shop has a plot.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSpatialStreetsWithHttpInfo() async {
+  Future<Response> listSpatialStreetsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/streets';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7445,44 +6924,43 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Every street in the world.
   ///
   /// Active streets with `plotCount` and how many plots are `occupied`. `platform: true` is Crossly's own street (Main Street), where every public shop has a plot.
-  Future<ListSpatialStreetsResponse> listSpatialStreets() async {
-    final response = await listSpatialStreetsWithHttpInfo();
+  Future<ListSpatialStreetsResponse?> listSpatialStreets({ Future<void>? abortTrigger, }) async {
+    final response = await listSpatialStreetsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSpatialStreetsResponse',) as ListSpatialStreetsResponse;
     
     }
-    return Future<ListSpatialStreetsResponse>.value();
+    return null;
   }
 
   /// The people you blocked in Crossly World, as you saw them (label, never the account behind a pseudonym), oldest first. Blocks are made in a room, on the person.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listWorldBlocksWithHttpInfo() async {
+  Future<Response> listWorldBlocksWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/world/blocks';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7493,25 +6971,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The people you blocked in Crossly World, as you saw them (label, never the account behind a pseudonym), oldest first. Blocks are made in a room, on the person.
-  Future<ListWorldBlocksResponse> listWorldBlocks() async {
-    final response = await listWorldBlocksWithHttpInfo();
+  Future<ListWorldBlocksResponse?> listWorldBlocks({ Future<void>? abortTrigger, }) async {
+    final response = await listWorldBlocksWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWorldBlocksResponse',) as ListWorldBlocksResponse;
     
     }
-    return Future<ListWorldBlocksResponse>.value();
+    return null;
   }
 
   /// Find an item on a shelf anywhere in Crossly World: what public rooms have for sale now, by title or catalogue name (q, 2+ characters). Each hit names the room (roomSlug) and the item (itemId); /c/<roomSlug>?item=<itemId> opens it there.
@@ -7521,24 +6999,21 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] q:
-  Future<Response> listWorldItemSearchWithHttpInfo({ String q, }) async {
-    // Verify required params are set.
-
+  Future<Response> listWorldItemSearchWithHttpInfo({ String? q, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/world/items/search';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7549,8 +7024,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -7559,19 +7034,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] q:
-  Future<ListWorldItemSearchResponse> listWorldItemSearch({ String q, }) async {
-    final response = await listWorldItemSearchWithHttpInfo( q: q, );
+  Future<ListWorldItemSearchResponse?> listWorldItemSearch({ String? q, Future<void>? abortTrigger, }) async {
+    final response = await listWorldItemSearchWithHttpInfo(q: q, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWorldItemSearchResponse',) as ListWorldItemSearchResponse;
     
     }
-    return Future<ListWorldItemSearchResponse>.value();
+    return null;
   }
 
   /// Items your room shows but does not sell that visitors said they would buy (\"I'd buy this\"), most wanted first: itemId and how many people.
@@ -7581,24 +7056,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] sceneId (required):
-  Future<Response> listWorldRoomWantsWithHttpInfo(String sceneId,) async {
-    // Verify required params are set.
-    if (sceneId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: sceneId');
-    }
-
+  Future<Response> listWorldRoomWantsWithHttpInfo(String sceneId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/world/rooms/{sceneId}/wants'
       .replaceAll('{sceneId}', sceneId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7609,8 +7078,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -7619,19 +7088,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] sceneId (required):
-  Future<ListWorldRoomWantsResponse> listWorldRoomWants(String sceneId,) async {
-    final response = await listWorldRoomWantsWithHttpInfo(sceneId,);
+  Future<ListWorldRoomWantsResponse?> listWorldRoomWants(String sceneId, { Future<void>? abortTrigger, }) async {
+    final response = await listWorldRoomWantsWithHttpInfo(sceneId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWorldRoomWantsResponse',) as ListWorldRoomWantsResponse;
     
     }
-    return Future<ListWorldRoomWantsResponse>.value();
+    return null;
   }
 
   /// Search the identified units of your store (serials, IMEIs) across every item.
@@ -7653,39 +7122,36 @@ class InventoryApi {
   /// * [num] limit:
   ///
   /// * [num] offset:
-  Future<Response> searchInventoryUnitsWithHttpInfo({ String q, String status, String locationId, String itemId, num limit, num offset, }) async {
-    // Verify required params are set.
-
+  Future<Response> searchInventoryUnitsWithHttpInfo({ String? q, String? status, String? locationId, String? itemId, num? limit, num? offset, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/units';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (locationId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'locationId', locationId));
+      queryParams.addAll(_queryParams('', 'locationId', locationId));
     }
     if (itemId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'itemId', itemId));
+      queryParams.addAll(_queryParams('', 'itemId', itemId));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (offset != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'offset', offset));
+      queryParams.addAll(_queryParams('', 'offset', offset));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7696,8 +7162,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -7718,19 +7184,19 @@ class InventoryApi {
   /// * [num] limit:
   ///
   /// * [num] offset:
-  Future<SearchInventoryUnitsResponse> searchInventoryUnits({ String q, String status, String locationId, String itemId, num limit, num offset, }) async {
-    final response = await searchInventoryUnitsWithHttpInfo( q: q, status: status, locationId: locationId, itemId: itemId, limit: limit, offset: offset, );
+  Future<SearchInventoryUnitsResponse?> searchInventoryUnits({ String? q, String? status, String? locationId, String? itemId, num? limit, num? offset, Future<void>? abortTrigger, }) async {
+    final response = await searchInventoryUnitsWithHttpInfo(q: q, status: status, locationId: locationId, itemId: itemId, limit: limit, offset: offset, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SearchInventoryUnitsResponse',) as SearchInventoryUnitsResponse;
     
     }
-    return Future<SearchInventoryUnitsResponse>.value();
+    return null;
   }
 
   /// Update an inventory item (partial).
@@ -7742,27 +7208,18 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [UpdateInventoryRequest] updateInventoryRequest (required):
-  Future<Response> updateInventoryWithHttpInfo(String id, UpdateInventoryRequest updateInventoryRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateInventoryRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateInventoryRequest');
-    }
-
+  Future<Response> updateInventoryWithHttpInfo(String id, UpdateInventoryRequest updateInventoryRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateInventoryRequest;
+    Object? postBody = updateInventoryRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -7773,8 +7230,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -7785,36 +7242,35 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [UpdateInventoryRequest] updateInventoryRequest (required):
-  Future<CreateInventoryResponse> updateInventory(String id, UpdateInventoryRequest updateInventoryRequest,) async {
-    final response = await updateInventoryWithHttpInfo(id, updateInventoryRequest,);
+  Future<CreateInventoryResponse?> updateInventory(String id, UpdateInventoryRequest updateInventoryRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateInventoryWithHttpInfo(id, updateInventoryRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInventoryResponse',) as CreateInventoryResponse;
     
     }
-    return Future<CreateInventoryResponse>.value();
+    return null;
   }
 
   /// Assign many inventory items to a teammate, round robin across several, or unassign them (null).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateInventoryAssigneeWithHttpInfo() async {
+  Future<Response> updateInventoryAssigneeWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/assignee';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7825,25 +7281,25 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Assign many inventory items to a teammate, round robin across several, or unassign them (null).
-  Future<UpdateOrderAssigneeResponse> updateInventoryAssignee() async {
-    final response = await updateInventoryAssigneeWithHttpInfo();
+  Future<UpdateOrderAssigneeResponse?> updateInventoryAssignee({ Future<void>? abortTrigger, }) async {
+    final response = await updateInventoryAssigneeWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateOrderAssigneeResponse',) as UpdateOrderAssigneeResponse;
     
     }
-    return Future<UpdateOrderAssigneeResponse>.value();
+    return null;
   }
 
   /// Assign one inventory item to a teammate, or unassign it (null).
@@ -7853,24 +7309,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> updateInventoryAssigneeByIdWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updateInventoryAssigneeByIdWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/{id}/assignee'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -7881,8 +7331,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -7891,19 +7341,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateOrderAssigneeByIdResponse> updateInventoryAssigneeById(String id,) async {
-    final response = await updateInventoryAssigneeByIdWithHttpInfo(id,);
+  Future<UpdateOrderAssigneeByIdResponse?> updateInventoryAssigneeById(String id, { Future<void>? abortTrigger, }) async {
+    final response = await updateInventoryAssigneeByIdWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateOrderAssigneeByIdResponse',) as UpdateOrderAssigneeByIdResponse;
     
     }
-    return Future<UpdateOrderAssigneeByIdResponse>.value();
+    return null;
   }
 
   /// Set an inventory kit's contents.
@@ -7917,27 +7367,18 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [UpdateInventoryKitRequest] updateInventoryKitRequest (required):
-  Future<Response> updateInventoryKitWithHttpInfo(String id, UpdateInventoryKitRequest updateInventoryKitRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateInventoryKitRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateInventoryKitRequest');
-    }
-
+  Future<Response> updateInventoryKitWithHttpInfo(String id, UpdateInventoryKitRequest updateInventoryKitRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/{id}/kit'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateInventoryKitRequest;
+    Object? postBody = updateInventoryKitRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -7948,8 +7389,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -7962,19 +7403,19 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [UpdateInventoryKitRequest] updateInventoryKitRequest (required):
-  Future<UpdateInventoryKitResponse> updateInventoryKit(String id, UpdateInventoryKitRequest updateInventoryKitRequest,) async {
-    final response = await updateInventoryKitWithHttpInfo(id, updateInventoryKitRequest,);
+  Future<UpdateInventoryKitResponse?> updateInventoryKit(String id, UpdateInventoryKitRequest updateInventoryKitRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateInventoryKitWithHttpInfo(id, updateInventoryKitRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateInventoryKitResponse',) as UpdateInventoryKitResponse;
     
     }
-    return Future<UpdateInventoryKitResponse>.value();
+    return null;
   }
 
   /// Set the store's default label template and fields.
@@ -7982,18 +7423,17 @@ class InventoryApi {
   /// Send `template` and/or `fields` (the full list); unknown keys are a 400. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateInventoryLabelPrintSettingWithHttpInfo() async {
+  Future<Response> updateInventoryLabelPrintSettingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/inventory/labels/print-settings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -8004,27 +7444,27 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Set the store's default label template and fields.
   ///
   /// Send `template` and/or `fields` (the full list); unknown keys are a 400. Templates: `sku_qr_2x1` (2 × 1 in roll, QR + text), `sku_barcode_2x1` (2 × 1 in roll, Code 128 of the SKU), `bin_4x6` (4 × 6 in: code large, QR, barcode), `avery_5160` (Letter sheet of 30). Fields: `title`, `sku`, `price`, `location`, `size`.
-  Future<GetInventoryLabelPrintSettingResponse> updateInventoryLabelPrintSetting() async {
-    final response = await updateInventoryLabelPrintSettingWithHttpInfo();
+  Future<GetInventoryLabelPrintSettingResponse?> updateInventoryLabelPrintSetting({ Future<void>? abortTrigger, }) async {
+    final response = await updateInventoryLabelPrintSettingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetInventoryLabelPrintSettingResponse',) as GetInventoryLabelPrintSettingResponse;
     
     }
-    return Future<GetInventoryLabelPrintSettingResponse>.value();
+    return null;
   }
 
   /// Change an inventory location.
@@ -8038,27 +7478,18 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [UpdateLocationRequest] updateLocationRequest (required):
-  Future<Response> updateLocationWithHttpInfo(String id, UpdateLocationRequest updateLocationRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateLocationRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateLocationRequest');
-    }
-
+  Future<Response> updateLocationWithHttpInfo(String id, UpdateLocationRequest updateLocationRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/locations/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateLocationRequest;
+    Object? postBody = updateLocationRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -8069,8 +7500,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -8083,19 +7514,19 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [UpdateLocationRequest] updateLocationRequest (required):
-  Future<LocationResponse> updateLocation(String id, UpdateLocationRequest updateLocationRequest,) async {
-    final response = await updateLocationWithHttpInfo(id, updateLocationRequest,);
+  Future<LocationResponse?> updateLocation(String id, UpdateLocationRequest updateLocationRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateLocationWithHttpInfo(id, updateLocationRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'LocationResponse',) as LocationResponse;
     
     }
-    return Future<LocationResponse>.value();
+    return null;
   }
 
   /// Update a restock purchase order, send it or close it.
@@ -8109,24 +7540,18 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [UpdateRestockOrderRequest] updateRestockOrderRequest:
-  Future<Response> updateRestockOrderWithHttpInfo(String id, { UpdateRestockOrderRequest updateRestockOrderRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updateRestockOrderWithHttpInfo(String id, { UpdateRestockOrderRequest? updateRestockOrderRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/restock-orders/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateRestockOrderRequest;
+    Object? postBody = updateRestockOrderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -8137,8 +7562,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -8151,19 +7576,19 @@ class InventoryApi {
   /// * [String] id (required):
   ///
   /// * [UpdateRestockOrderRequest] updateRestockOrderRequest:
-  Future<CreateRestockOrderResponse> updateRestockOrder(String id, { UpdateRestockOrderRequest updateRestockOrderRequest, }) async {
-    final response = await updateRestockOrderWithHttpInfo(id,  updateRestockOrderRequest: updateRestockOrderRequest, );
+  Future<CreateRestockOrderResponse?> updateRestockOrder(String id, { UpdateRestockOrderRequest? updateRestockOrderRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateRestockOrderWithHttpInfo(id, updateRestockOrderRequest: updateRestockOrderRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateRestockOrderResponse',) as CreateRestockOrderResponse;
     
     }
-    return Future<CreateRestockOrderResponse>.value();
+    return null;
   }
 
   /// Create or replace the shop employee in one of your rooms.
@@ -8175,20 +7600,17 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [UpdateSpatialEmployeeConfigRequest] updateSpatialEmployeeConfigRequest:
-  Future<Response> updateSpatialEmployeeConfigWithHttpInfo({ UpdateSpatialEmployeeConfigRequest updateSpatialEmployeeConfigRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> updateSpatialEmployeeConfigWithHttpInfo({ UpdateSpatialEmployeeConfigRequest? updateSpatialEmployeeConfigRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/employee/config';
 
     // ignore: prefer_final_locals
-    Object postBody = updateSpatialEmployeeConfigRequest;
+    Object? postBody = updateSpatialEmployeeConfigRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -8199,8 +7621,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -8211,19 +7633,19 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [UpdateSpatialEmployeeConfigRequest] updateSpatialEmployeeConfigRequest:
-  Future<UpdateSpatialEmployeeConfigResponse> updateSpatialEmployeeConfig({ UpdateSpatialEmployeeConfigRequest updateSpatialEmployeeConfigRequest, }) async {
-    final response = await updateSpatialEmployeeConfigWithHttpInfo( updateSpatialEmployeeConfigRequest: updateSpatialEmployeeConfigRequest, );
+  Future<UpdateSpatialEmployeeConfigResponse?> updateSpatialEmployeeConfig({ UpdateSpatialEmployeeConfigRequest? updateSpatialEmployeeConfigRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateSpatialEmployeeConfigWithHttpInfo(updateSpatialEmployeeConfigRequest: updateSpatialEmployeeConfigRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateSpatialEmployeeConfigResponse',) as UpdateSpatialEmployeeConfigResponse;
     
     }
-    return Future<UpdateSpatialEmployeeConfigResponse>.value();
+    return null;
   }
 
   /// Set a staff member's weekly wage.
@@ -8235,24 +7657,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] grantId (required):
-  Future<Response> updateSpatialShopStaffWageWithHttpInfo(String grantId,) async {
-    // Verify required params are set.
-    if (grantId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: grantId');
-    }
-
+  Future<Response> updateSpatialShopStaffWageWithHttpInfo(String grantId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/spatial/shop/staff/{grantId}/wage'
       .replaceAll('{grantId}', grantId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -8263,8 +7679,8 @@ class InventoryApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -8275,18 +7691,18 @@ class InventoryApi {
   /// Parameters:
   ///
   /// * [String] grantId (required):
-  Future<UpdateSpatialShopStaffWageResponse> updateSpatialShopStaffWage(String grantId,) async {
-    final response = await updateSpatialShopStaffWageWithHttpInfo(grantId,);
+  Future<UpdateSpatialShopStaffWageResponse?> updateSpatialShopStaffWage(String grantId, { Future<void>? abortTrigger, }) async {
+    final response = await updateSpatialShopStaffWageWithHttpInfo(grantId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateSpatialShopStaffWageResponse',) as UpdateSpatialShopStaffWageResponse;
     
     }
-    return Future<UpdateSpatialShopStaffWageResponse>.value();
+    return null;
   }
 }

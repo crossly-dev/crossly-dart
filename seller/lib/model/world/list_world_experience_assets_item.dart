@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,21 +13,21 @@ part of openapi.api;
 class ListWorldExperienceAssetsItem {
   /// Returns a new [ListWorldExperienceAssetsItem] instance.
   ListWorldExperienceAssetsItem({
-    @required this.id,
-    @required this.name,
-    @required this.sha256,
-    @required this.meshPath,
+    required this.id,
+    required this.name,
+    required this.sha256,
+    required this.meshPath,
     this.lodPath,
-    @required this.previewUrl,
+    required this.previewUrl,
     this.lodPreviewUrl,
-    @required this.bytes,
-    @required this.triangles,
+    required this.bytes,
+    required this.triangles,
     this.lodTriangles,
     this.meshSize = const [],
-    @required this.hullPoints,
-    @required this.moderation,
-    @required this.report,
-    @required this.createdAt,
+    required this.hullPoints,
+    required this.moderation,
+    required this.report,
+    required this.createdAt,
   });
 
   String id;
@@ -38,18 +38,18 @@ class ListWorldExperienceAssetsItem {
 
   String meshPath;
 
-  String lodPath;
+  String? lodPath;
 
   /// A URL the caller can load now: the plain path once reviewed, else a short-lived signed one.
   String previewUrl;
 
-  String lodPreviewUrl;
+  String? lodPreviewUrl;
 
   num bytes;
 
   num triangles;
 
-  num lodTriangles;
+  num? lodTriangles;
 
   List<num> meshSize;
 
@@ -64,169 +64,232 @@ class ListWorldExperienceAssetsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldExperienceAssetsItem &&
-     other.id == id &&
-     other.name == name &&
-     other.sha256 == sha256 &&
-     other.meshPath == meshPath &&
-     other.lodPath == lodPath &&
-     other.previewUrl == previewUrl &&
-     other.lodPreviewUrl == lodPreviewUrl &&
-     other.bytes == bytes &&
-     other.triangles == triangles &&
-     other.lodTriangles == lodTriangles &&
-     other.meshSize == meshSize &&
-     other.hullPoints == hullPoints &&
-     other.moderation == moderation &&
-     other.report == report &&
-     other.createdAt == createdAt;
+    other.id == id &&
+    other.name == name &&
+    other.sha256 == sha256 &&
+    other.meshPath == meshPath &&
+    other.lodPath == lodPath &&
+    other.previewUrl == previewUrl &&
+    other.lodPreviewUrl == lodPreviewUrl &&
+    other.bytes == bytes &&
+    other.triangles == triangles &&
+    other.lodTriangles == lodTriangles &&
+    _deepEquality.equals(other.meshSize, meshSize) &&
+    other.hullPoints == hullPoints &&
+    other.moderation == moderation &&
+    other.report == report &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (sha256 == null ? 0 : sha256.hashCode) +
-    (meshPath == null ? 0 : meshPath.hashCode) +
-    (lodPath == null ? 0 : lodPath.hashCode) +
-    (previewUrl == null ? 0 : previewUrl.hashCode) +
-    (lodPreviewUrl == null ? 0 : lodPreviewUrl.hashCode) +
-    (bytes == null ? 0 : bytes.hashCode) +
-    (triangles == null ? 0 : triangles.hashCode) +
-    (lodTriangles == null ? 0 : lodTriangles.hashCode) +
-    (meshSize == null ? 0 : meshSize.hashCode) +
-    (hullPoints == null ? 0 : hullPoints.hashCode) +
-    (moderation == null ? 0 : moderation.hashCode) +
-    (report == null ? 0 : report.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (name.hashCode) +
+    (sha256.hashCode) +
+    (meshPath.hashCode) +
+    (lodPath == null ? 0 : lodPath!.hashCode) +
+    (previewUrl.hashCode) +
+    (lodPreviewUrl == null ? 0 : lodPreviewUrl!.hashCode) +
+    (bytes.hashCode) +
+    (triangles.hashCode) +
+    (lodTriangles == null ? 0 : lodTriangles!.hashCode) +
+    (meshSize.hashCode) +
+    (hullPoints.hashCode) +
+    (moderation.hashCode) +
+    (report.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'ListWorldExperienceAssetsItem[id=$id, name=$name, sha256=$sha256, meshPath=$meshPath, lodPath=$lodPath, previewUrl=$previewUrl, lodPreviewUrl=$lodPreviewUrl, bytes=$bytes, triangles=$triangles, lodTriangles=$lodTriangles, meshSize=$meshSize, hullPoints=$hullPoints, moderation=$moderation, report=$report, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'name'] = name;
-      json[r'sha256'] = sha256;
-      json[r'meshPath'] = meshPath;
-    if (lodPath != null) {
-      json[r'lodPath'] = lodPath;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+      json[r'sha256'] = this.sha256;
+      json[r'meshPath'] = this.meshPath;
+    if (this.lodPath != null) {
+      json[r'lodPath'] = this.lodPath;
+    } else {
+      json[r'lodPath'] = null;
     }
-      json[r'previewUrl'] = previewUrl;
-    if (lodPreviewUrl != null) {
-      json[r'lodPreviewUrl'] = lodPreviewUrl;
+      json[r'previewUrl'] = this.previewUrl;
+    if (this.lodPreviewUrl != null) {
+      json[r'lodPreviewUrl'] = this.lodPreviewUrl;
+    } else {
+      json[r'lodPreviewUrl'] = null;
     }
-      json[r'bytes'] = bytes;
-      json[r'triangles'] = triangles;
-    if (lodTriangles != null) {
-      json[r'lodTriangles'] = lodTriangles;
+      json[r'bytes'] = this.bytes;
+      json[r'triangles'] = this.triangles;
+    if (this.lodTriangles != null) {
+      json[r'lodTriangles'] = this.lodTriangles;
+    } else {
+      json[r'lodTriangles'] = null;
     }
-      json[r'meshSize'] = meshSize;
-      json[r'hullPoints'] = hullPoints;
-      json[r'moderation'] = moderation;
-      json[r'report'] = report;
-      json[r'createdAt'] = createdAt;
+      json[r'meshSize'] = this.meshSize;
+      json[r'hullPoints'] = this.hullPoints;
+      json[r'moderation'] = this.moderation;
+      json[r'report'] = this.report;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [ListWorldExperienceAssetsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldExperienceAssetsItem fromJson(dynamic value) {
+  static ListWorldExperienceAssetsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListWorldExperienceAssetsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListWorldExperienceAssetsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListWorldExperienceAssetsItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListWorldExperienceAssetsItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'sha256'), 'Required key "ListWorldExperienceAssetsItem[sha256]" is missing from JSON.');
+        assert(json[r'sha256'] != null, 'Required key "ListWorldExperienceAssetsItem[sha256]" has a null value in JSON.');
+        assert(json.containsKey(r'meshPath'), 'Required key "ListWorldExperienceAssetsItem[meshPath]" is missing from JSON.');
+        assert(json[r'meshPath'] != null, 'Required key "ListWorldExperienceAssetsItem[meshPath]" has a null value in JSON.');
+        assert(json.containsKey(r'previewUrl'), 'Required key "ListWorldExperienceAssetsItem[previewUrl]" is missing from JSON.');
+        assert(json[r'previewUrl'] != null, 'Required key "ListWorldExperienceAssetsItem[previewUrl]" has a null value in JSON.');
+        assert(json.containsKey(r'bytes'), 'Required key "ListWorldExperienceAssetsItem[bytes]" is missing from JSON.');
+        assert(json[r'bytes'] != null, 'Required key "ListWorldExperienceAssetsItem[bytes]" has a null value in JSON.');
+        assert(json.containsKey(r'triangles'), 'Required key "ListWorldExperienceAssetsItem[triangles]" is missing from JSON.');
+        assert(json[r'triangles'] != null, 'Required key "ListWorldExperienceAssetsItem[triangles]" has a null value in JSON.');
+        assert(json.containsKey(r'meshSize'), 'Required key "ListWorldExperienceAssetsItem[meshSize]" is missing from JSON.');
+        assert(json[r'meshSize'] != null, 'Required key "ListWorldExperienceAssetsItem[meshSize]" has a null value in JSON.');
+        assert(json.containsKey(r'hullPoints'), 'Required key "ListWorldExperienceAssetsItem[hullPoints]" is missing from JSON.');
+        assert(json[r'hullPoints'] != null, 'Required key "ListWorldExperienceAssetsItem[hullPoints]" has a null value in JSON.');
+        assert(json.containsKey(r'moderation'), 'Required key "ListWorldExperienceAssetsItem[moderation]" is missing from JSON.');
+        assert(json[r'moderation'] != null, 'Required key "ListWorldExperienceAssetsItem[moderation]" has a null value in JSON.');
+        assert(json.containsKey(r'report'), 'Required key "ListWorldExperienceAssetsItem[report]" is missing from JSON.');
+        assert(json[r'report'] != null, 'Required key "ListWorldExperienceAssetsItem[report]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListWorldExperienceAssetsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListWorldExperienceAssetsItem[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorldExperienceAssetsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
-        sha256: mapValueOfType<String>(json, r'sha256'),
-        meshPath: mapValueOfType<String>(json, r'meshPath'),
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        sha256: mapValueOfType<String>(json, r'sha256')!,
+        meshPath: mapValueOfType<String>(json, r'meshPath')!,
         lodPath: mapValueOfType<String>(json, r'lodPath'),
-        previewUrl: mapValueOfType<String>(json, r'previewUrl'),
+        previewUrl: mapValueOfType<String>(json, r'previewUrl')!,
         lodPreviewUrl: mapValueOfType<String>(json, r'lodPreviewUrl'),
-        bytes: json[r'bytes'] == null
-          ? null
-          : num.parse(json[r'bytes'].toString()),
-        triangles: json[r'triangles'] == null
-          ? null
-          : num.parse(json[r'triangles'].toString()),
+        bytes: num.parse('${json[r'bytes']}'),
+        triangles: num.parse('${json[r'triangles']}'),
         lodTriangles: json[r'lodTriangles'] == null
-          ? null
-          : num.parse(json[r'lodTriangles'].toString()),
-        meshSize: json[r'meshSize'] is List
-          ? (json[r'meshSize'] as List).cast<num>()
-          : null,
-        hullPoints: json[r'hullPoints'] == null
-          ? null
-          : num.parse(json[r'hullPoints'].toString()),
-        moderation: ListWorldExperienceAssetsItemModerationEnum.fromJson(json[r'moderation']),
-        report: ListCreatorItemModelsItemReport.fromJson(json[r'report']),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+            ? null
+            : num.parse('${json[r'lodTriangles']}'),
+        meshSize: json[r'meshSize'] is Iterable
+            ? (json[r'meshSize'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
+        hullPoints: num.parse('${json[r'hullPoints']}'),
+        moderation: ListWorldExperienceAssetsItemModerationEnum.fromJson(json[r'moderation'])!,
+        report: ListCreatorItemModelsItemReport.fromJson(json[r'report'])!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<ListWorldExperienceAssetsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldExperienceAssetsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldExperienceAssetsItem>[];
+  static List<ListWorldExperienceAssetsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldExperienceAssetsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldExperienceAssetsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldExperienceAssetsItem> mapFromJson(dynamic json) {
     final map = <String, ListWorldExperienceAssetsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldExperienceAssetsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldExperienceAssetsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldExperienceAssetsItem-objects as value to a dart map
-  static Map<String, List<ListWorldExperienceAssetsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldExperienceAssetsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldExperienceAssetsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldExperienceAssetsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldExperienceAssetsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'name',
+    'sha256',
+    'meshPath',
+    'previewUrl',
+    'bytes',
+    'triangles',
+    'meshSize',
+    'hullPoints',
+    'moderation',
+    'report',
+    'createdAt',
+  };
 }
 
 /// pending = only you and your team see it until a reviewed publish uses it.
-class ListWorldExperienceAssetsItemModerationEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWorldExperienceAssetsItemModerationEnum._(this.value);
+enum ListWorldExperienceAssetsItemModerationEnum {
+  pending._(r'pending'),
+  approved._(r'approved'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWorldExperienceAssetsItemModerationEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const pending = ListWorldExperienceAssetsItemModerationEnum._(r'pending');
-  static const approved = ListWorldExperienceAssetsItemModerationEnum._(r'approved');
+  /// Returns the instance of [ListWorldExperienceAssetsItemModerationEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWorldExperienceAssetsItemModerationEnum? fromJson(dynamic value) => ListWorldExperienceAssetsItemModerationEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWorldExperienceAssetsItemModerationEnum].
-  static const values = <ListWorldExperienceAssetsItemModerationEnum>[
-    pending,
-    approved,
-  ];
-
-  static ListWorldExperienceAssetsItemModerationEnum fromJson(dynamic value) =>
-    ListWorldExperienceAssetsItemModerationEnumTypeTransformer().decode(value);
-
-  static List<ListWorldExperienceAssetsItemModerationEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldExperienceAssetsItemModerationEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldExperienceAssetsItemModerationEnum>[];
+  /// Returns a [List] containing instances of [ListWorldExperienceAssetsItemModerationEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWorldExperienceAssetsItemModerationEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldExperienceAssetsItemModerationEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldExperienceAssetsItemModerationEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWorldExperienceAssetsItemModerationEnum] to String,
@@ -236,9 +299,10 @@ class ListWorldExperienceAssetsItemModerationEnumTypeTransformer {
 
   const ListWorldExperienceAssetsItemModerationEnumTypeTransformer._();
 
-  String encode(ListWorldExperienceAssetsItemModerationEnum data) => data.value;
+  String encode(ListWorldExperienceAssetsItemModerationEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWorldExperienceAssetsItemModerationEnum.
+  /// Returns the instance of [ListWorldExperienceAssetsItemModerationEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -246,13 +310,16 @@ class ListWorldExperienceAssetsItemModerationEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWorldExperienceAssetsItemModerationEnum decode(dynamic data, {bool allowNull}) {
+  ListWorldExperienceAssetsItemModerationEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWorldExperienceAssetsItemModerationEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'pending': return ListWorldExperienceAssetsItemModerationEnum.pending;
         case r'approved': return ListWorldExperienceAssetsItemModerationEnum.approved;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -260,8 +327,8 @@ class ListWorldExperienceAssetsItemModerationEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWorldExperienceAssetsItemModerationEnumTypeTransformer] instance.
-  static ListWorldExperienceAssetsItemModerationEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWorldExperienceAssetsItemModerationEnumTypeTransformer? _instance;
 }
 
 

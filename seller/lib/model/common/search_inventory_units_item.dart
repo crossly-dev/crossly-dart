@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class SearchInventoryUnitsItem {
   /// Returns a new [SearchInventoryUnitsItem] instance.
   SearchInventoryUnitsItem({
-    @required this.id,
-    @required this.status,
-    @required this.inventoryItemId,
-    @required this.itemTitle,
+    required this.id,
+    required this.status,
+    required this.inventoryItemId,
+    required this.itemTitle,
     this.itemSku,
     this.locationId,
     this.locationCode,
@@ -25,8 +25,8 @@ class SearchInventoryUnitsItem {
     this.orderId,
     this.soldAt,
     this.notes,
-    @required this.createdAt,
-    @required this.updatedAt,
+    required this.createdAt,
+    required this.updatedAt,
     this.identifiers = const [],
   });
 
@@ -38,22 +38,22 @@ class SearchInventoryUnitsItem {
 
   String itemTitle;
 
-  String itemSku;
+  String? itemSku;
 
   /// The structured location; null when none is picked (`storageBin` may still hold free text).
-  String locationId;
+  String? locationId;
 
-  String locationCode;
+  String? locationCode;
 
-  String locationName;
+  String? locationName;
 
-  String storageBin;
+  String? storageBin;
 
-  String orderId;
+  String? orderId;
 
-  String soldAt;
+  String? soldAt;
 
-  String notes;
+  String? notes;
 
   String createdAt;
 
@@ -63,91 +63,129 @@ class SearchInventoryUnitsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is SearchInventoryUnitsItem &&
-     other.id == id &&
-     other.status == status &&
-     other.inventoryItemId == inventoryItemId &&
-     other.itemTitle == itemTitle &&
-     other.itemSku == itemSku &&
-     other.locationId == locationId &&
-     other.locationCode == locationCode &&
-     other.locationName == locationName &&
-     other.storageBin == storageBin &&
-     other.orderId == orderId &&
-     other.soldAt == soldAt &&
-     other.notes == notes &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt &&
-     other.identifiers == identifiers;
+    other.id == id &&
+    other.status == status &&
+    other.inventoryItemId == inventoryItemId &&
+    other.itemTitle == itemTitle &&
+    other.itemSku == itemSku &&
+    other.locationId == locationId &&
+    other.locationCode == locationCode &&
+    other.locationName == locationName &&
+    other.storageBin == storageBin &&
+    other.orderId == orderId &&
+    other.soldAt == soldAt &&
+    other.notes == notes &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt &&
+    _deepEquality.equals(other.identifiers, identifiers);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
-    (itemTitle == null ? 0 : itemTitle.hashCode) +
-    (itemSku == null ? 0 : itemSku.hashCode) +
-    (locationId == null ? 0 : locationId.hashCode) +
-    (locationCode == null ? 0 : locationCode.hashCode) +
-    (locationName == null ? 0 : locationName.hashCode) +
-    (storageBin == null ? 0 : storageBin.hashCode) +
-    (orderId == null ? 0 : orderId.hashCode) +
-    (soldAt == null ? 0 : soldAt.hashCode) +
-    (notes == null ? 0 : notes.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (identifiers == null ? 0 : identifiers.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (status.hashCode) +
+    (inventoryItemId.hashCode) +
+    (itemTitle.hashCode) +
+    (itemSku == null ? 0 : itemSku!.hashCode) +
+    (locationId == null ? 0 : locationId!.hashCode) +
+    (locationCode == null ? 0 : locationCode!.hashCode) +
+    (locationName == null ? 0 : locationName!.hashCode) +
+    (storageBin == null ? 0 : storageBin!.hashCode) +
+    (orderId == null ? 0 : orderId!.hashCode) +
+    (soldAt == null ? 0 : soldAt!.hashCode) +
+    (notes == null ? 0 : notes!.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode) +
+    (identifiers.hashCode);
 
   @override
   String toString() => 'SearchInventoryUnitsItem[id=$id, status=$status, inventoryItemId=$inventoryItemId, itemTitle=$itemTitle, itemSku=$itemSku, locationId=$locationId, locationCode=$locationCode, locationName=$locationName, storageBin=$storageBin, orderId=$orderId, soldAt=$soldAt, notes=$notes, createdAt=$createdAt, updatedAt=$updatedAt, identifiers=$identifiers]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'status'] = status;
-      json[r'inventoryItemId'] = inventoryItemId;
-      json[r'itemTitle'] = itemTitle;
-    if (itemSku != null) {
-      json[r'itemSku'] = itemSku;
+      json[r'id'] = this.id;
+      json[r'status'] = this.status;
+      json[r'inventoryItemId'] = this.inventoryItemId;
+      json[r'itemTitle'] = this.itemTitle;
+    if (this.itemSku != null) {
+      json[r'itemSku'] = this.itemSku;
+    } else {
+      json[r'itemSku'] = null;
     }
-    if (locationId != null) {
-      json[r'locationId'] = locationId;
+    if (this.locationId != null) {
+      json[r'locationId'] = this.locationId;
+    } else {
+      json[r'locationId'] = null;
     }
-    if (locationCode != null) {
-      json[r'locationCode'] = locationCode;
+    if (this.locationCode != null) {
+      json[r'locationCode'] = this.locationCode;
+    } else {
+      json[r'locationCode'] = null;
     }
-    if (locationName != null) {
-      json[r'locationName'] = locationName;
+    if (this.locationName != null) {
+      json[r'locationName'] = this.locationName;
+    } else {
+      json[r'locationName'] = null;
     }
-    if (storageBin != null) {
-      json[r'storageBin'] = storageBin;
+    if (this.storageBin != null) {
+      json[r'storageBin'] = this.storageBin;
+    } else {
+      json[r'storageBin'] = null;
     }
-    if (orderId != null) {
-      json[r'orderId'] = orderId;
+    if (this.orderId != null) {
+      json[r'orderId'] = this.orderId;
+    } else {
+      json[r'orderId'] = null;
     }
-    if (soldAt != null) {
-      json[r'soldAt'] = soldAt;
+    if (this.soldAt != null) {
+      json[r'soldAt'] = this.soldAt;
+    } else {
+      json[r'soldAt'] = null;
     }
-    if (notes != null) {
-      json[r'notes'] = notes;
+    if (this.notes != null) {
+      json[r'notes'] = this.notes;
+    } else {
+      json[r'notes'] = null;
     }
-      json[r'createdAt'] = createdAt;
-      json[r'updatedAt'] = updatedAt;
-      json[r'identifiers'] = identifiers;
+      json[r'createdAt'] = this.createdAt;
+      json[r'updatedAt'] = this.updatedAt;
+      json[r'identifiers'] = this.identifiers;
     return json;
   }
 
   /// Returns a new [SearchInventoryUnitsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static SearchInventoryUnitsItem fromJson(dynamic value) {
+  static SearchInventoryUnitsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "SearchInventoryUnitsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "SearchInventoryUnitsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "SearchInventoryUnitsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "SearchInventoryUnitsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'inventoryItemId'), 'Required key "SearchInventoryUnitsItem[inventoryItemId]" is missing from JSON.');
+        assert(json[r'inventoryItemId'] != null, 'Required key "SearchInventoryUnitsItem[inventoryItemId]" has a null value in JSON.');
+        assert(json.containsKey(r'itemTitle'), 'Required key "SearchInventoryUnitsItem[itemTitle]" is missing from JSON.');
+        assert(json[r'itemTitle'] != null, 'Required key "SearchInventoryUnitsItem[itemTitle]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "SearchInventoryUnitsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "SearchInventoryUnitsItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "SearchInventoryUnitsItem[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "SearchInventoryUnitsItem[updatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'identifiers'), 'Required key "SearchInventoryUnitsItem[identifiers]" is missing from JSON.');
+        assert(json[r'identifiers'] != null, 'Required key "SearchInventoryUnitsItem[identifiers]" has a null value in JSON.');
+        return true;
+      }());
+
       return SearchInventoryUnitsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        status: mapValueOfType<String>(json, r'status'),
-        inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
-        itemTitle: mapValueOfType<String>(json, r'itemTitle'),
+        id: mapValueOfType<String>(json, r'id')!,
+        status: mapValueOfType<String>(json, r'status')!,
+        inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId')!,
+        itemTitle: mapValueOfType<String>(json, r'itemTitle')!,
         itemSku: mapValueOfType<String>(json, r'itemSku'),
         locationId: mapValueOfType<String>(json, r'locationId'),
         locationCode: mapValueOfType<String>(json, r'locationCode'),
@@ -156,44 +194,63 @@ class SearchInventoryUnitsItem {
         orderId: mapValueOfType<String>(json, r'orderId'),
         soldAt: mapValueOfType<String>(json, r'soldAt'),
         notes: mapValueOfType<String>(json, r'notes'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
         identifiers: SearchInventoryUnitsItemIdentifiers.listFromJson(json[r'identifiers']),
       );
     }
     return null;
   }
 
-  static List<SearchInventoryUnitsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(SearchInventoryUnitsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <SearchInventoryUnitsItem>[];
+  static List<SearchInventoryUnitsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <SearchInventoryUnitsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = SearchInventoryUnitsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, SearchInventoryUnitsItem> mapFromJson(dynamic json) {
     final map = <String, SearchInventoryUnitsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = SearchInventoryUnitsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = SearchInventoryUnitsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of SearchInventoryUnitsItem-objects as value to a dart map
-  static Map<String, List<SearchInventoryUnitsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<SearchInventoryUnitsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<SearchInventoryUnitsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = SearchInventoryUnitsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = SearchInventoryUnitsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'status',
+    'inventoryItemId',
+    'itemTitle',
+    'createdAt',
+    'updatedAt',
+    'identifiers',
+  };
 }
 

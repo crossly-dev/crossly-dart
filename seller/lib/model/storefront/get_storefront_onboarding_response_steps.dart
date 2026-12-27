@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetStorefrontOnboardingResponseSteps {
   /// Returns a new [GetStorefrontOnboardingResponseSteps] instance.
   GetStorefrontOnboardingResponseSteps({
-    @required this.key,
-    @required this.done,
-    @required this.skippable,
-    @required this.path,
+    required this.key,
+    required this.done,
+    required this.skippable,
+    required this.path,
   });
 
   GetStorefrontOnboardingResponseStepsKeyEnum key;
@@ -31,117 +31,152 @@ class GetStorefrontOnboardingResponseSteps {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetStorefrontOnboardingResponseSteps &&
-     other.key == key &&
-     other.done == done &&
-     other.skippable == skippable &&
-     other.path == path;
+    other.key == key &&
+    other.done == done &&
+    other.skippable == skippable &&
+    other.path == path;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (done == null ? 0 : done.hashCode) +
-    (skippable == null ? 0 : skippable.hashCode) +
-    (path == null ? 0 : path.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (done.hashCode) +
+    (skippable.hashCode) +
+    (path.hashCode);
 
   @override
   String toString() => 'GetStorefrontOnboardingResponseSteps[key=$key, done=$done, skippable=$skippable, path=$path]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'done'] = done;
-      json[r'skippable'] = skippable;
-      json[r'path'] = path;
+      json[r'key'] = this.key;
+      json[r'done'] = this.done;
+      json[r'skippable'] = this.skippable;
+      json[r'path'] = this.path;
     return json;
   }
 
   /// Returns a new [GetStorefrontOnboardingResponseSteps] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetStorefrontOnboardingResponseSteps fromJson(dynamic value) {
+  static GetStorefrontOnboardingResponseSteps? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "GetStorefrontOnboardingResponseSteps[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetStorefrontOnboardingResponseSteps[key]" has a null value in JSON.');
+        assert(json.containsKey(r'done'), 'Required key "GetStorefrontOnboardingResponseSteps[done]" is missing from JSON.');
+        assert(json[r'done'] != null, 'Required key "GetStorefrontOnboardingResponseSteps[done]" has a null value in JSON.');
+        assert(json.containsKey(r'skippable'), 'Required key "GetStorefrontOnboardingResponseSteps[skippable]" is missing from JSON.');
+        assert(json[r'skippable'] != null, 'Required key "GetStorefrontOnboardingResponseSteps[skippable]" has a null value in JSON.');
+        assert(json.containsKey(r'path'), 'Required key "GetStorefrontOnboardingResponseSteps[path]" is missing from JSON.');
+        assert(json[r'path'] != null, 'Required key "GetStorefrontOnboardingResponseSteps[path]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetStorefrontOnboardingResponseSteps(
-        key: GetStorefrontOnboardingResponseStepsKeyEnum.fromJson(json[r'key']),
-        done: mapValueOfType<bool>(json, r'done'),
-        skippable: mapValueOfType<bool>(json, r'skippable'),
-        path: mapValueOfType<String>(json, r'path'),
+        key: GetStorefrontOnboardingResponseStepsKeyEnum.fromJson(json[r'key'])!,
+        done: mapValueOfType<bool>(json, r'done')!,
+        skippable: mapValueOfType<bool>(json, r'skippable')!,
+        path: mapValueOfType<String>(json, r'path')!,
       );
     }
     return null;
   }
 
-  static List<GetStorefrontOnboardingResponseSteps> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetStorefrontOnboardingResponseSteps.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetStorefrontOnboardingResponseSteps>[];
+  static List<GetStorefrontOnboardingResponseSteps> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetStorefrontOnboardingResponseSteps>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetStorefrontOnboardingResponseSteps.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetStorefrontOnboardingResponseSteps> mapFromJson(dynamic json) {
     final map = <String, GetStorefrontOnboardingResponseSteps>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetStorefrontOnboardingResponseSteps.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetStorefrontOnboardingResponseSteps.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetStorefrontOnboardingResponseSteps-objects as value to a dart map
-  static Map<String, List<GetStorefrontOnboardingResponseSteps>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetStorefrontOnboardingResponseSteps>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetStorefrontOnboardingResponseSteps>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetStorefrontOnboardingResponseSteps.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetStorefrontOnboardingResponseSteps.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'done',
+    'skippable',
+    'path',
+  };
 }
 
 
-class GetStorefrontOnboardingResponseStepsKeyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetStorefrontOnboardingResponseStepsKeyEnum._(this.value);
+enum GetStorefrontOnboardingResponseStepsKeyEnum {
+  nameOption._(r'name'),
+  payouts._(r'payouts'),
+  publish._(r'publish'),
+  look._(r'look'),
+  shipping_returns._(r'shipping_returns'),
+  first_listing._(r'first_listing'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetStorefrontOnboardingResponseStepsKeyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const nameOption = GetStorefrontOnboardingResponseStepsKeyEnum._(r'name');
-  static const payouts = GetStorefrontOnboardingResponseStepsKeyEnum._(r'payouts');
-  static const publish = GetStorefrontOnboardingResponseStepsKeyEnum._(r'publish');
-  static const look = GetStorefrontOnboardingResponseStepsKeyEnum._(r'look');
-  static const shipping_returns = GetStorefrontOnboardingResponseStepsKeyEnum._(r'shipping_returns');
-  static const first_listing = GetStorefrontOnboardingResponseStepsKeyEnum._(r'first_listing');
+  /// Returns the instance of [GetStorefrontOnboardingResponseStepsKeyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetStorefrontOnboardingResponseStepsKeyEnum? fromJson(dynamic value) => GetStorefrontOnboardingResponseStepsKeyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetStorefrontOnboardingResponseStepsKeyEnum].
-  static const values = <GetStorefrontOnboardingResponseStepsKeyEnum>[
-    nameOption,
-    payouts,
-    publish,
-    look,
-    shipping_returns,
-    first_listing,
-  ];
-
-  static GetStorefrontOnboardingResponseStepsKeyEnum fromJson(dynamic value) =>
-    GetStorefrontOnboardingResponseStepsKeyEnumTypeTransformer().decode(value);
-
-  static List<GetStorefrontOnboardingResponseStepsKeyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetStorefrontOnboardingResponseStepsKeyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetStorefrontOnboardingResponseStepsKeyEnum>[];
+  /// Returns a [List] containing instances of [GetStorefrontOnboardingResponseStepsKeyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetStorefrontOnboardingResponseStepsKeyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetStorefrontOnboardingResponseStepsKeyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetStorefrontOnboardingResponseStepsKeyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetStorefrontOnboardingResponseStepsKeyEnum] to String,
@@ -151,9 +186,10 @@ class GetStorefrontOnboardingResponseStepsKeyEnumTypeTransformer {
 
   const GetStorefrontOnboardingResponseStepsKeyEnumTypeTransformer._();
 
-  String encode(GetStorefrontOnboardingResponseStepsKeyEnum data) => data.value;
+  String encode(GetStorefrontOnboardingResponseStepsKeyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetStorefrontOnboardingResponseStepsKeyEnum.
+  /// Returns the instance of [GetStorefrontOnboardingResponseStepsKeyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -161,9 +197,12 @@ class GetStorefrontOnboardingResponseStepsKeyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetStorefrontOnboardingResponseStepsKeyEnum decode(dynamic data, {bool allowNull}) {
+  GetStorefrontOnboardingResponseStepsKeyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetStorefrontOnboardingResponseStepsKeyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'name': return GetStorefrontOnboardingResponseStepsKeyEnum.nameOption;
         case r'payouts': return GetStorefrontOnboardingResponseStepsKeyEnum.payouts;
         case r'publish': return GetStorefrontOnboardingResponseStepsKeyEnum.publish;
@@ -171,7 +210,7 @@ class GetStorefrontOnboardingResponseStepsKeyEnumTypeTransformer {
         case r'shipping_returns': return GetStorefrontOnboardingResponseStepsKeyEnum.shipping_returns;
         case r'first_listing': return GetStorefrontOnboardingResponseStepsKeyEnum.first_listing;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -179,8 +218,8 @@ class GetStorefrontOnboardingResponseStepsKeyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetStorefrontOnboardingResponseStepsKeyEnumTypeTransformer] instance.
-  static GetStorefrontOnboardingResponseStepsKeyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetStorefrontOnboardingResponseStepsKeyEnumTypeTransformer? _instance;
 }
 
 

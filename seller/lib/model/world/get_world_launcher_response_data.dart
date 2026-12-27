@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetWorldLauncherResponseData {
   /// Returns a new [GetWorldLauncherResponseData] instance.
   GetWorldLauncherResponseData({
-    @required this.weights,
-    @required this.generatedAt,
-    @required this.firstPartyShare,
+    required this.weights,
+    required this.generatedAt,
+    required this.firstPartyShare,
     this.portals = const [],
   });
 
@@ -31,79 +31,109 @@ class GetWorldLauncherResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldLauncherResponseData &&
-     other.weights == weights &&
-     other.generatedAt == generatedAt &&
-     other.firstPartyShare == firstPartyShare &&
-     other.portals == portals;
+    other.weights == weights &&
+    other.generatedAt == generatedAt &&
+    other.firstPartyShare == firstPartyShare &&
+    _deepEquality.equals(other.portals, portals);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (weights == null ? 0 : weights.hashCode) +
-    (generatedAt == null ? 0 : generatedAt.hashCode) +
-    (firstPartyShare == null ? 0 : firstPartyShare.hashCode) +
-    (portals == null ? 0 : portals.hashCode);
+    // ignore: unnecessary_parenthesis
+    (weights.hashCode) +
+    (generatedAt.hashCode) +
+    (firstPartyShare.hashCode) +
+    (portals.hashCode);
 
   @override
   String toString() => 'GetWorldLauncherResponseData[weights=$weights, generatedAt=$generatedAt, firstPartyShare=$firstPartyShare, portals=$portals]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'weights'] = weights;
-      json[r'generatedAt'] = generatedAt;
-      json[r'firstPartyShare'] = firstPartyShare;
-      json[r'portals'] = portals;
+      json[r'weights'] = this.weights;
+      json[r'generatedAt'] = this.generatedAt;
+      json[r'firstPartyShare'] = this.firstPartyShare;
+      json[r'portals'] = this.portals;
     return json;
   }
 
   /// Returns a new [GetWorldLauncherResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldLauncherResponseData fromJson(dynamic value) {
+  static GetWorldLauncherResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'weights'), 'Required key "GetWorldLauncherResponseData[weights]" is missing from JSON.');
+        assert(json[r'weights'] != null, 'Required key "GetWorldLauncherResponseData[weights]" has a null value in JSON.');
+        assert(json.containsKey(r'generatedAt'), 'Required key "GetWorldLauncherResponseData[generatedAt]" is missing from JSON.');
+        assert(json[r'generatedAt'] != null, 'Required key "GetWorldLauncherResponseData[generatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'firstPartyShare'), 'Required key "GetWorldLauncherResponseData[firstPartyShare]" is missing from JSON.');
+        assert(json[r'firstPartyShare'] != null, 'Required key "GetWorldLauncherResponseData[firstPartyShare]" has a null value in JSON.');
+        assert(json.containsKey(r'portals'), 'Required key "GetWorldLauncherResponseData[portals]" is missing from JSON.');
+        assert(json[r'portals'] != null, 'Required key "GetWorldLauncherResponseData[portals]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldLauncherResponseData(
-        weights: mapValueOfType<String>(json, r'weights'),
-        generatedAt: mapValueOfType<String>(json, r'generatedAt'),
-        firstPartyShare: json[r'firstPartyShare'] == null
-          ? null
-          : num.parse(json[r'firstPartyShare'].toString()),
+        weights: mapValueOfType<String>(json, r'weights')!,
+        generatedAt: mapValueOfType<String>(json, r'generatedAt')!,
+        firstPartyShare: num.parse('${json[r'firstPartyShare']}'),
         portals: GetWorldLauncherResponseDataPortals.listFromJson(json[r'portals']),
       );
     }
     return null;
   }
 
-  static List<GetWorldLauncherResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldLauncherResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldLauncherResponseData>[];
+  static List<GetWorldLauncherResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldLauncherResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldLauncherResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldLauncherResponseData> mapFromJson(dynamic json) {
     final map = <String, GetWorldLauncherResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldLauncherResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldLauncherResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldLauncherResponseData-objects as value to a dart map
-  static Map<String, List<GetWorldLauncherResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldLauncherResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldLauncherResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldLauncherResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldLauncherResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'weights',
+    'generatedAt',
+    'firstPartyShare',
+    'portals',
+  };
 }
 

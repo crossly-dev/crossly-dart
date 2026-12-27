@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,34 +11,41 @@
 part of openapi.api;
 
 
-class UpdateAccountNotificationPreference2RequestInheritItem {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateAccountNotificationPreference2RequestInheritItem._(this.value);
+enum UpdateAccountNotificationPreference2RequestInheritItem {
+  quietHours._(r'quietHours'),
+  digest._(r'digest'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateAccountNotificationPreference2RequestInheritItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const quietHours = UpdateAccountNotificationPreference2RequestInheritItem._(r'quietHours');
-  static const digest = UpdateAccountNotificationPreference2RequestInheritItem._(r'digest');
+  /// Returns the instance of [UpdateAccountNotificationPreference2RequestInheritItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateAccountNotificationPreference2RequestInheritItem? fromJson(dynamic value) => UpdateAccountNotificationPreference2RequestInheritItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateAccountNotificationPreference2RequestInheritItem].
-  static const values = <UpdateAccountNotificationPreference2RequestInheritItem>[
-    quietHours,
-    digest,
-  ];
-
-  static UpdateAccountNotificationPreference2RequestInheritItem fromJson(dynamic value) =>
-    UpdateAccountNotificationPreference2RequestInheritItemTypeTransformer().decode(value);
-
-  static List<UpdateAccountNotificationPreference2RequestInheritItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateAccountNotificationPreference2RequestInheritItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateAccountNotificationPreference2RequestInheritItem>[];
+  /// Returns a [List] containing instances of [UpdateAccountNotificationPreference2RequestInheritItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateAccountNotificationPreference2RequestInheritItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateAccountNotificationPreference2RequestInheritItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateAccountNotificationPreference2RequestInheritItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateAccountNotificationPreference2RequestInheritItem] to String,
@@ -48,9 +55,11 @@ class UpdateAccountNotificationPreference2RequestInheritItemTypeTransformer {
 
   const UpdateAccountNotificationPreference2RequestInheritItemTypeTransformer._();
 
-  String encode(UpdateAccountNotificationPreference2RequestInheritItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(UpdateAccountNotificationPreference2RequestInheritItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateAccountNotificationPreference2RequestInheritItem.
+  /// Returns the instance of [UpdateAccountNotificationPreference2RequestInheritItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -58,13 +67,16 @@ class UpdateAccountNotificationPreference2RequestInheritItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateAccountNotificationPreference2RequestInheritItem decode(dynamic data, {bool allowNull}) {
+  UpdateAccountNotificationPreference2RequestInheritItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateAccountNotificationPreference2RequestInheritItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'quietHours': return UpdateAccountNotificationPreference2RequestInheritItem.quietHours;
         case r'digest': return UpdateAccountNotificationPreference2RequestInheritItem.digest;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -72,7 +84,7 @@ class UpdateAccountNotificationPreference2RequestInheritItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateAccountNotificationPreference2RequestInheritItemTypeTransformer] instance.
-  static UpdateAccountNotificationPreference2RequestInheritItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateAccountNotificationPreference2RequestInheritItemTypeTransformer? _instance;
 }
 

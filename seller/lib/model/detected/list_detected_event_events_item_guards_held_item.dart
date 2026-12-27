@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,126 +11,87 @@
 part of openapi.api;
 
 
-class ListDetectedEventEventsItemGuardsHeldItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListDetectedEventEventsItemGuardsHeldItem._(this.value);
+enum ListDetectedEventEventsItemGuardsHeldItem {
+  ignore._(r'ignore'),
+  share._(r'share'),
+  relist._(r'relist'),
+  cancelOrder._(r'cancel_order'),
+  notify._(r'notify'),
+  ask._(r'ask'),
+  recordSale._(r'record_sale'),
+  voidSale._(r'void_sale'),
+  recordEvent._(r'record_event'),
+  linkToItem._(r'link_to_item'),
+  unlinkItem._(r'unlink_item'),
+  importAsItem._(r'import_as_item'),
+  createStub._(r'create_stub'),
+  attachHistoryOnly._(r'attach_history_only'),
+  decrementStock._(r'decrement_stock'),
+  restoreStock._(r'restore_stock'),
+  setStock._(r'set_stock'),
+  oversellAlert._(r'oversell_alert'),
+  syncSiblingQty._(r'sync_sibling_qty'),
+  delistSiblings._(r'delist_siblings'),
+  endSiblings._(r'end_siblings'),
+  relistSiblings._(r'relist_siblings'),
+  updateSiblings._(r'update_siblings'),
+  endThisListing._(r'end_this_listing'),
+  applyRemoteChange._(r'apply_remote_change'),
+  revertRemoteChange._(r'revert_remote_change'),
+  markEnded._(r'mark_ended'),
+  recordPlatformChange._(r'record_platform_change'),
+  applyOrderEvent._(r'apply_order_event'),
+  acceptCancelRequest._(r'accept_cancel_request'),
+  declineCancelRequest._(r'decline_cancel_request'),
+  markShipped._(r'mark_shipped'),
+  markDelivered._(r'mark_delivered'),
+  recordRefund._(r'record_refund'),
+  restockOnReturn._(r'restock_on_return'),
+  trackWithCrossly._(r'track_with_crossly'),
+  acceptOffer._(r'accept_offer'),
+  declineOffer._(r'decline_offer'),
+  counterOffer._(r'counter_offer'),
+  sendOfferToLikers._(r'send_offer_to_likers'),
+  reply._(r'reply'),
+  autoReplyVacation._(r'auto_reply_vacation'),
+  leaveFeedback._(r'leave_feedback'),
+  awaitConfirmation._(r'await_confirmation'),
+  fireAutomation._(r'fire_automation'),
+  outboundWebhook._(r'outbound_webhook'),
+  confirmJob._(r'confirm_job'),
+  logOnly._(r'log_only'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListDetectedEventEventsItemGuardsHeldItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const share = ListDetectedEventEventsItemGuardsHeldItem._(r'share');
-  static const relist = ListDetectedEventEventsItemGuardsHeldItem._(r'relist');
-  static const ignore = ListDetectedEventEventsItemGuardsHeldItem._(r'ignore');
-  static const cancelOrder = ListDetectedEventEventsItemGuardsHeldItem._(r'cancel_order');
-  static const notify = ListDetectedEventEventsItemGuardsHeldItem._(r'notify');
-  static const ask = ListDetectedEventEventsItemGuardsHeldItem._(r'ask');
-  static const recordSale = ListDetectedEventEventsItemGuardsHeldItem._(r'record_sale');
-  static const voidSale = ListDetectedEventEventsItemGuardsHeldItem._(r'void_sale');
-  static const recordEvent = ListDetectedEventEventsItemGuardsHeldItem._(r'record_event');
-  static const linkToItem = ListDetectedEventEventsItemGuardsHeldItem._(r'link_to_item');
-  static const unlinkItem = ListDetectedEventEventsItemGuardsHeldItem._(r'unlink_item');
-  static const importAsItem = ListDetectedEventEventsItemGuardsHeldItem._(r'import_as_item');
-  static const createStub = ListDetectedEventEventsItemGuardsHeldItem._(r'create_stub');
-  static const attachHistoryOnly = ListDetectedEventEventsItemGuardsHeldItem._(r'attach_history_only');
-  static const decrementStock = ListDetectedEventEventsItemGuardsHeldItem._(r'decrement_stock');
-  static const restoreStock = ListDetectedEventEventsItemGuardsHeldItem._(r'restore_stock');
-  static const setStock = ListDetectedEventEventsItemGuardsHeldItem._(r'set_stock');
-  static const oversellAlert = ListDetectedEventEventsItemGuardsHeldItem._(r'oversell_alert');
-  static const syncSiblingQty = ListDetectedEventEventsItemGuardsHeldItem._(r'sync_sibling_qty');
-  static const delistSiblings = ListDetectedEventEventsItemGuardsHeldItem._(r'delist_siblings');
-  static const endSiblings = ListDetectedEventEventsItemGuardsHeldItem._(r'end_siblings');
-  static const relistSiblings = ListDetectedEventEventsItemGuardsHeldItem._(r'relist_siblings');
-  static const updateSiblings = ListDetectedEventEventsItemGuardsHeldItem._(r'update_siblings');
-  static const endThisListing = ListDetectedEventEventsItemGuardsHeldItem._(r'end_this_listing');
-  static const applyRemoteChange = ListDetectedEventEventsItemGuardsHeldItem._(r'apply_remote_change');
-  static const revertRemoteChange = ListDetectedEventEventsItemGuardsHeldItem._(r'revert_remote_change');
-  static const markEnded = ListDetectedEventEventsItemGuardsHeldItem._(r'mark_ended');
-  static const recordPlatformChange = ListDetectedEventEventsItemGuardsHeldItem._(r'record_platform_change');
-  static const applyOrderEvent = ListDetectedEventEventsItemGuardsHeldItem._(r'apply_order_event');
-  static const acceptCancelRequest = ListDetectedEventEventsItemGuardsHeldItem._(r'accept_cancel_request');
-  static const declineCancelRequest = ListDetectedEventEventsItemGuardsHeldItem._(r'decline_cancel_request');
-  static const markShipped = ListDetectedEventEventsItemGuardsHeldItem._(r'mark_shipped');
-  static const markDelivered = ListDetectedEventEventsItemGuardsHeldItem._(r'mark_delivered');
-  static const recordRefund = ListDetectedEventEventsItemGuardsHeldItem._(r'record_refund');
-  static const restockOnReturn = ListDetectedEventEventsItemGuardsHeldItem._(r'restock_on_return');
-  static const trackWithCrossly = ListDetectedEventEventsItemGuardsHeldItem._(r'track_with_crossly');
-  static const acceptOffer = ListDetectedEventEventsItemGuardsHeldItem._(r'accept_offer');
-  static const declineOffer = ListDetectedEventEventsItemGuardsHeldItem._(r'decline_offer');
-  static const counterOffer = ListDetectedEventEventsItemGuardsHeldItem._(r'counter_offer');
-  static const sendOfferToLikers = ListDetectedEventEventsItemGuardsHeldItem._(r'send_offer_to_likers');
-  static const reply = ListDetectedEventEventsItemGuardsHeldItem._(r'reply');
-  static const autoReplyVacation = ListDetectedEventEventsItemGuardsHeldItem._(r'auto_reply_vacation');
-  static const leaveFeedback = ListDetectedEventEventsItemGuardsHeldItem._(r'leave_feedback');
-  static const awaitConfirmation = ListDetectedEventEventsItemGuardsHeldItem._(r'await_confirmation');
-  static const fireAutomation = ListDetectedEventEventsItemGuardsHeldItem._(r'fire_automation');
-  static const outboundWebhook = ListDetectedEventEventsItemGuardsHeldItem._(r'outbound_webhook');
-  static const confirmJob = ListDetectedEventEventsItemGuardsHeldItem._(r'confirm_job');
-  static const logOnly = ListDetectedEventEventsItemGuardsHeldItem._(r'log_only');
+  /// Returns the instance of [ListDetectedEventEventsItemGuardsHeldItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListDetectedEventEventsItemGuardsHeldItem? fromJson(dynamic value) => ListDetectedEventEventsItemGuardsHeldItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListDetectedEventEventsItemGuardsHeldItem].
-  static const values = <ListDetectedEventEventsItemGuardsHeldItem>[
-    share,
-    relist,
-    ignore,
-    cancelOrder,
-    notify,
-    ask,
-    recordSale,
-    voidSale,
-    recordEvent,
-    linkToItem,
-    unlinkItem,
-    importAsItem,
-    createStub,
-    attachHistoryOnly,
-    decrementStock,
-    restoreStock,
-    setStock,
-    oversellAlert,
-    syncSiblingQty,
-    delistSiblings,
-    endSiblings,
-    relistSiblings,
-    updateSiblings,
-    endThisListing,
-    applyRemoteChange,
-    revertRemoteChange,
-    markEnded,
-    recordPlatformChange,
-    applyOrderEvent,
-    acceptCancelRequest,
-    declineCancelRequest,
-    markShipped,
-    markDelivered,
-    recordRefund,
-    restockOnReturn,
-    trackWithCrossly,
-    acceptOffer,
-    declineOffer,
-    counterOffer,
-    sendOfferToLikers,
-    reply,
-    autoReplyVacation,
-    leaveFeedback,
-    awaitConfirmation,
-    fireAutomation,
-    outboundWebhook,
-    confirmJob,
-    logOnly,
-  ];
-
-  static ListDetectedEventEventsItemGuardsHeldItem fromJson(dynamic value) =>
-    ListDetectedEventEventsItemGuardsHeldItemTypeTransformer().decode(value);
-
-  static List<ListDetectedEventEventsItemGuardsHeldItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDetectedEventEventsItemGuardsHeldItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDetectedEventEventsItemGuardsHeldItem>[];
+  /// Returns a [List] containing instances of [ListDetectedEventEventsItemGuardsHeldItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListDetectedEventEventsItemGuardsHeldItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDetectedEventEventsItemGuardsHeldItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDetectedEventEventsItemGuardsHeldItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListDetectedEventEventsItemGuardsHeldItem] to String,
@@ -140,9 +101,11 @@ class ListDetectedEventEventsItemGuardsHeldItemTypeTransformer {
 
   const ListDetectedEventEventsItemGuardsHeldItemTypeTransformer._();
 
-  String encode(ListDetectedEventEventsItemGuardsHeldItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListDetectedEventEventsItemGuardsHeldItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListDetectedEventEventsItemGuardsHeldItem.
+  /// Returns the instance of [ListDetectedEventEventsItemGuardsHeldItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -150,12 +113,15 @@ class ListDetectedEventEventsItemGuardsHeldItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListDetectedEventEventsItemGuardsHeldItem decode(dynamic data, {bool allowNull}) {
+  ListDetectedEventEventsItemGuardsHeldItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListDetectedEventEventsItemGuardsHeldItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'ignore': return ListDetectedEventEventsItemGuardsHeldItem.ignore;
         case r'share': return ListDetectedEventEventsItemGuardsHeldItem.share;
         case r'relist': return ListDetectedEventEventsItemGuardsHeldItem.relist;
-        case r'ignore': return ListDetectedEventEventsItemGuardsHeldItem.ignore;
         case r'cancel_order': return ListDetectedEventEventsItemGuardsHeldItem.cancelOrder;
         case r'notify': return ListDetectedEventEventsItemGuardsHeldItem.notify;
         case r'ask': return ListDetectedEventEventsItemGuardsHeldItem.ask;
@@ -202,7 +168,7 @@ class ListDetectedEventEventsItemGuardsHeldItemTypeTransformer {
         case r'confirm_job': return ListDetectedEventEventsItemGuardsHeldItem.confirmJob;
         case r'log_only': return ListDetectedEventEventsItemGuardsHeldItem.logOnly;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -210,7 +176,7 @@ class ListDetectedEventEventsItemGuardsHeldItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListDetectedEventEventsItemGuardsHeldItemTypeTransformer] instance.
-  static ListDetectedEventEventsItemGuardsHeldItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListDetectedEventEventsItemGuardsHeldItemTypeTransformer? _instance;
 }
 

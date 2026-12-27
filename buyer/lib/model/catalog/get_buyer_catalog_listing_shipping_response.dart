@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -15,59 +15,59 @@ class GetBuyerCatalogListingShippingResponse {
   GetBuyerCatalogListingShippingResponse({
     this.cents,
     this.kind,
-    @required this.quantity,
+    required this.quantity,
     this.carrier,
     this.service,
-    @required this.cached,
+    required this.cached,
     this.freeShippingThresholdCents,
     this.destinationCountry,
-    @required this.shipsToCountry,
+    required this.shipsToCountry,
     this.noShipReason,
     this.noShipMessage,
-    this.rule,
-    @required this.partial,
+    this.rule = const {},
+    required this.partial,
     this.services = const [],
     this.defaultServiceId,
     this.calculatedAtCheckout,
-    @required this.international,
-    @required this.importChargesNote,
+    required this.international,
+    required this.importChargesNote,
   });
 
-  num cents;
+  num? cents;
 
-  String kind;
+  String? kind;
 
   num quantity;
 
-  String carrier;
+  String? carrier;
 
-  String service;
+  String? service;
 
   bool cached;
 
-  num freeShippingThresholdCents;
+  num? freeShippingThresholdCents;
 
-  String destinationCountry;
+  String? destinationCountry;
 
   bool shipsToCountry;
 
-  String noShipReason;
+  String? noShipReason;
 
   /// Why it doesn't ship here, as the buyer should read it; null when it does.
-  String noShipMessage;
+  String? noShipMessage;
 
   /// The seller's ship-to rule that decided a refusal; null when none did.
-  Map<String, Object> rule;
+  Map<String, Object>? rule;
 
   /// True when a fuller address (ZIP / postcode) could change the answer.
   bool partial;
 
   List<GetBuyerCatalogListingShippingResponseServices> services;
 
-  String defaultServiceId;
+  String? defaultServiceId;
 
   /// Buyer pays: calculated: no live label rate for this destination yet (give a ZIP); `cents` is null.
-  bool calculatedAtCheckout;
+  bool? calculatedAtCheckout;
 
   GetBuyerCatalogListingShippingResponseInternational international;
 
@@ -75,161 +75,222 @@ class GetBuyerCatalogListingShippingResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerCatalogListingShippingResponse &&
-     other.cents == cents &&
-     other.kind == kind &&
-     other.quantity == quantity &&
-     other.carrier == carrier &&
-     other.service == service &&
-     other.cached == cached &&
-     other.freeShippingThresholdCents == freeShippingThresholdCents &&
-     other.destinationCountry == destinationCountry &&
-     other.shipsToCountry == shipsToCountry &&
-     other.noShipReason == noShipReason &&
-     other.noShipMessage == noShipMessage &&
-     other.rule == rule &&
-     other.partial == partial &&
-     other.services == services &&
-     other.defaultServiceId == defaultServiceId &&
-     other.calculatedAtCheckout == calculatedAtCheckout &&
-     other.international == international &&
-     other.importChargesNote == importChargesNote;
+    other.cents == cents &&
+    other.kind == kind &&
+    other.quantity == quantity &&
+    other.carrier == carrier &&
+    other.service == service &&
+    other.cached == cached &&
+    other.freeShippingThresholdCents == freeShippingThresholdCents &&
+    other.destinationCountry == destinationCountry &&
+    other.shipsToCountry == shipsToCountry &&
+    other.noShipReason == noShipReason &&
+    other.noShipMessage == noShipMessage &&
+    _deepEquality.equals(other.rule, rule) &&
+    other.partial == partial &&
+    _deepEquality.equals(other.services, services) &&
+    other.defaultServiceId == defaultServiceId &&
+    other.calculatedAtCheckout == calculatedAtCheckout &&
+    other.international == international &&
+    other.importChargesNote == importChargesNote;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (cents == null ? 0 : cents.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (carrier == null ? 0 : carrier.hashCode) +
-    (service == null ? 0 : service.hashCode) +
-    (cached == null ? 0 : cached.hashCode) +
-    (freeShippingThresholdCents == null ? 0 : freeShippingThresholdCents.hashCode) +
-    (destinationCountry == null ? 0 : destinationCountry.hashCode) +
-    (shipsToCountry == null ? 0 : shipsToCountry.hashCode) +
-    (noShipReason == null ? 0 : noShipReason.hashCode) +
-    (noShipMessage == null ? 0 : noShipMessage.hashCode) +
-    (rule == null ? 0 : rule.hashCode) +
-    (partial == null ? 0 : partial.hashCode) +
-    (services == null ? 0 : services.hashCode) +
-    (defaultServiceId == null ? 0 : defaultServiceId.hashCode) +
-    (calculatedAtCheckout == null ? 0 : calculatedAtCheckout.hashCode) +
-    (international == null ? 0 : international.hashCode) +
-    (importChargesNote == null ? 0 : importChargesNote.hashCode);
+    // ignore: unnecessary_parenthesis
+    (cents == null ? 0 : cents!.hashCode) +
+    (kind == null ? 0 : kind!.hashCode) +
+    (quantity.hashCode) +
+    (carrier == null ? 0 : carrier!.hashCode) +
+    (service == null ? 0 : service!.hashCode) +
+    (cached.hashCode) +
+    (freeShippingThresholdCents == null ? 0 : freeShippingThresholdCents!.hashCode) +
+    (destinationCountry == null ? 0 : destinationCountry!.hashCode) +
+    (shipsToCountry.hashCode) +
+    (noShipReason == null ? 0 : noShipReason!.hashCode) +
+    (noShipMessage == null ? 0 : noShipMessage!.hashCode) +
+    (rule == null ? 0 : rule!.hashCode) +
+    (partial.hashCode) +
+    (services.hashCode) +
+    (defaultServiceId == null ? 0 : defaultServiceId!.hashCode) +
+    (calculatedAtCheckout == null ? 0 : calculatedAtCheckout!.hashCode) +
+    (international.hashCode) +
+    (importChargesNote.hashCode);
 
   @override
   String toString() => 'GetBuyerCatalogListingShippingResponse[cents=$cents, kind=$kind, quantity=$quantity, carrier=$carrier, service=$service, cached=$cached, freeShippingThresholdCents=$freeShippingThresholdCents, destinationCountry=$destinationCountry, shipsToCountry=$shipsToCountry, noShipReason=$noShipReason, noShipMessage=$noShipMessage, rule=$rule, partial=$partial, services=$services, defaultServiceId=$defaultServiceId, calculatedAtCheckout=$calculatedAtCheckout, international=$international, importChargesNote=$importChargesNote]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (cents != null) {
-      json[r'cents'] = cents;
+    if (this.cents != null) {
+      json[r'cents'] = this.cents;
+    } else {
+      json[r'cents'] = null;
     }
-    if (kind != null) {
-      json[r'kind'] = kind;
+    if (this.kind != null) {
+      json[r'kind'] = this.kind;
+    } else {
+      json[r'kind'] = null;
     }
-      json[r'quantity'] = quantity;
-    if (carrier != null) {
-      json[r'carrier'] = carrier;
+      json[r'quantity'] = this.quantity;
+    if (this.carrier != null) {
+      json[r'carrier'] = this.carrier;
+    } else {
+      json[r'carrier'] = null;
     }
-    if (service != null) {
-      json[r'service'] = service;
+    if (this.service != null) {
+      json[r'service'] = this.service;
+    } else {
+      json[r'service'] = null;
     }
-      json[r'cached'] = cached;
-    if (freeShippingThresholdCents != null) {
-      json[r'freeShippingThresholdCents'] = freeShippingThresholdCents;
+      json[r'cached'] = this.cached;
+    if (this.freeShippingThresholdCents != null) {
+      json[r'freeShippingThresholdCents'] = this.freeShippingThresholdCents;
+    } else {
+      json[r'freeShippingThresholdCents'] = null;
     }
-    if (destinationCountry != null) {
-      json[r'destinationCountry'] = destinationCountry;
+    if (this.destinationCountry != null) {
+      json[r'destinationCountry'] = this.destinationCountry;
+    } else {
+      json[r'destinationCountry'] = null;
     }
-      json[r'shipsToCountry'] = shipsToCountry;
-    if (noShipReason != null) {
-      json[r'noShipReason'] = noShipReason;
+      json[r'shipsToCountry'] = this.shipsToCountry;
+    if (this.noShipReason != null) {
+      json[r'noShipReason'] = this.noShipReason;
+    } else {
+      json[r'noShipReason'] = null;
     }
-    if (noShipMessage != null) {
-      json[r'noShipMessage'] = noShipMessage;
+    if (this.noShipMessage != null) {
+      json[r'noShipMessage'] = this.noShipMessage;
+    } else {
+      json[r'noShipMessage'] = null;
     }
-    if (rule != null) {
-      json[r'rule'] = rule;
+    if (this.rule != null) {
+      json[r'rule'] = this.rule;
+    } else {
+      json[r'rule'] = null;
     }
-      json[r'partial'] = partial;
-      json[r'services'] = services;
-    if (defaultServiceId != null) {
-      json[r'defaultServiceId'] = defaultServiceId;
+      json[r'partial'] = this.partial;
+      json[r'services'] = this.services;
+    if (this.defaultServiceId != null) {
+      json[r'defaultServiceId'] = this.defaultServiceId;
+    } else {
+      json[r'defaultServiceId'] = null;
     }
-    if (calculatedAtCheckout != null) {
-      json[r'calculatedAtCheckout'] = calculatedAtCheckout;
+    if (this.calculatedAtCheckout != null) {
+      json[r'calculatedAtCheckout'] = this.calculatedAtCheckout;
+    } else {
+      json[r'calculatedAtCheckout'] = null;
     }
-      json[r'international'] = international;
-      json[r'importChargesNote'] = importChargesNote;
+      json[r'international'] = this.international;
+      json[r'importChargesNote'] = this.importChargesNote;
     return json;
   }
 
   /// Returns a new [GetBuyerCatalogListingShippingResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerCatalogListingShippingResponse fromJson(dynamic value) {
+  static GetBuyerCatalogListingShippingResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'quantity'), 'Required key "GetBuyerCatalogListingShippingResponse[quantity]" is missing from JSON.');
+        assert(json[r'quantity'] != null, 'Required key "GetBuyerCatalogListingShippingResponse[quantity]" has a null value in JSON.');
+        assert(json.containsKey(r'cached'), 'Required key "GetBuyerCatalogListingShippingResponse[cached]" is missing from JSON.');
+        assert(json[r'cached'] != null, 'Required key "GetBuyerCatalogListingShippingResponse[cached]" has a null value in JSON.');
+        assert(json.containsKey(r'shipsToCountry'), 'Required key "GetBuyerCatalogListingShippingResponse[shipsToCountry]" is missing from JSON.');
+        assert(json[r'shipsToCountry'] != null, 'Required key "GetBuyerCatalogListingShippingResponse[shipsToCountry]" has a null value in JSON.');
+        assert(json.containsKey(r'partial'), 'Required key "GetBuyerCatalogListingShippingResponse[partial]" is missing from JSON.');
+        assert(json[r'partial'] != null, 'Required key "GetBuyerCatalogListingShippingResponse[partial]" has a null value in JSON.');
+        assert(json.containsKey(r'services'), 'Required key "GetBuyerCatalogListingShippingResponse[services]" is missing from JSON.');
+        assert(json[r'services'] != null, 'Required key "GetBuyerCatalogListingShippingResponse[services]" has a null value in JSON.');
+        assert(json.containsKey(r'international'), 'Required key "GetBuyerCatalogListingShippingResponse[international]" is missing from JSON.');
+        assert(json[r'international'] != null, 'Required key "GetBuyerCatalogListingShippingResponse[international]" has a null value in JSON.');
+        assert(json.containsKey(r'importChargesNote'), 'Required key "GetBuyerCatalogListingShippingResponse[importChargesNote]" is missing from JSON.');
+        assert(json[r'importChargesNote'] != null, 'Required key "GetBuyerCatalogListingShippingResponse[importChargesNote]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerCatalogListingShippingResponse(
         cents: json[r'cents'] == null
-          ? null
-          : num.parse(json[r'cents'].toString()),
+            ? null
+            : num.parse('${json[r'cents']}'),
         kind: mapValueOfType<String>(json, r'kind'),
-        quantity: json[r'quantity'] == null
-          ? null
-          : num.parse(json[r'quantity'].toString()),
+        quantity: num.parse('${json[r'quantity']}'),
         carrier: mapValueOfType<String>(json, r'carrier'),
         service: mapValueOfType<String>(json, r'service'),
-        cached: mapValueOfType<bool>(json, r'cached'),
+        cached: mapValueOfType<bool>(json, r'cached')!,
         freeShippingThresholdCents: json[r'freeShippingThresholdCents'] == null
-          ? null
-          : num.parse(json[r'freeShippingThresholdCents'].toString()),
+            ? null
+            : num.parse('${json[r'freeShippingThresholdCents']}'),
         destinationCountry: mapValueOfType<String>(json, r'destinationCountry'),
-        shipsToCountry: mapValueOfType<bool>(json, r'shipsToCountry'),
+        shipsToCountry: mapValueOfType<bool>(json, r'shipsToCountry')!,
         noShipReason: mapValueOfType<String>(json, r'noShipReason'),
         noShipMessage: mapValueOfType<String>(json, r'noShipMessage'),
-        rule: mapValueOfType<Map<String, Object>>(json, r'rule'),
-        partial: mapValueOfType<bool>(json, r'partial'),
+        rule: mapCastOfType<String, Object>(json, r'rule') ?? const {},
+        partial: mapValueOfType<bool>(json, r'partial')!,
         services: GetBuyerCatalogListingShippingResponseServices.listFromJson(json[r'services']),
         defaultServiceId: mapValueOfType<String>(json, r'defaultServiceId'),
         calculatedAtCheckout: mapValueOfType<bool>(json, r'calculatedAtCheckout'),
-        international: GetBuyerCatalogListingShippingResponseInternational.fromJson(json[r'international']),
-        importChargesNote: mapValueOfType<bool>(json, r'importChargesNote'),
+        international: GetBuyerCatalogListingShippingResponseInternational.fromJson(json[r'international'])!,
+        importChargesNote: mapValueOfType<bool>(json, r'importChargesNote')!,
       );
     }
     return null;
   }
 
-  static List<GetBuyerCatalogListingShippingResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerCatalogListingShippingResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerCatalogListingShippingResponse>[];
+  static List<GetBuyerCatalogListingShippingResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerCatalogListingShippingResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerCatalogListingShippingResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerCatalogListingShippingResponse> mapFromJson(dynamic json) {
     final map = <String, GetBuyerCatalogListingShippingResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerCatalogListingShippingResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerCatalogListingShippingResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerCatalogListingShippingResponse-objects as value to a dart map
-  static Map<String, List<GetBuyerCatalogListingShippingResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerCatalogListingShippingResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerCatalogListingShippingResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerCatalogListingShippingResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerCatalogListingShippingResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'quantity',
+    'cached',
+    'shipsToCountry',
+    'partial',
+    'services',
+    'international',
+    'importChargesNote',
+  };
 }
 

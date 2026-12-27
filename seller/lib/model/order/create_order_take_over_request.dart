@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -18,38 +18,56 @@ class CreateOrderTakeOverRequest {
     this.returnTo,
   });
 
-  CreateOrderTakeOverRequestModeEnum mode;
+  CreateOrderTakeOverRequestModeEnum? mode;
 
-  bool confirm;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? confirm;
 
-  String returnTo;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? returnTo;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateOrderTakeOverRequest &&
-     other.mode == mode &&
-     other.confirm == confirm &&
-     other.returnTo == returnTo;
+    other.mode == mode &&
+    other.confirm == confirm &&
+    other.returnTo == returnTo;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (mode == null ? 0 : mode.hashCode) +
-    (confirm == null ? 0 : confirm.hashCode) +
-    (returnTo == null ? 0 : returnTo.hashCode);
+    // ignore: unnecessary_parenthesis
+    (mode == null ? 0 : mode!.hashCode) +
+    (confirm == null ? 0 : confirm!.hashCode) +
+    (returnTo == null ? 0 : returnTo!.hashCode);
 
   @override
   String toString() => 'CreateOrderTakeOverRequest[mode=$mode, confirm=$confirm, returnTo=$returnTo]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (mode != null) {
-      json[r'mode'] = mode;
+    if (this.mode != null) {
+      json[r'mode'] = this.mode;
+    } else {
+      json[r'mode'] = null;
     }
-    if (confirm != null) {
-      json[r'confirm'] = confirm;
+    if (this.confirm != null) {
+      json[r'confirm'] = this.confirm;
+    } else {
+      json[r'confirm'] = null;
     }
-    if (returnTo != null) {
-      json[r'returnTo'] = returnTo;
+    if (this.returnTo != null) {
+      json[r'returnTo'] = this.returnTo;
+    } else {
+      json[r'returnTo'] = null;
     }
     return json;
   }
@@ -57,9 +75,17 @@ class CreateOrderTakeOverRequest {
   /// Returns a new [CreateOrderTakeOverRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateOrderTakeOverRequest fromJson(dynamic value) {
+  static CreateOrderTakeOverRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateOrderTakeOverRequest(
         mode: CreateOrderTakeOverRequestModeEnum.fromJson(json[r'mode']),
         confirm: mapValueOfType<bool>(json, r'confirm'),
@@ -69,68 +95,87 @@ class CreateOrderTakeOverRequest {
     return null;
   }
 
-  static List<CreateOrderTakeOverRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateOrderTakeOverRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateOrderTakeOverRequest>[];
+  static List<CreateOrderTakeOverRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateOrderTakeOverRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateOrderTakeOverRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateOrderTakeOverRequest> mapFromJson(dynamic json) {
     final map = <String, CreateOrderTakeOverRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateOrderTakeOverRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateOrderTakeOverRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateOrderTakeOverRequest-objects as value to a dart map
-  static Map<String, List<CreateOrderTakeOverRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateOrderTakeOverRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateOrderTakeOverRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateOrderTakeOverRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateOrderTakeOverRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class CreateOrderTakeOverRequestModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateOrderTakeOverRequestModeEnum._(this.value);
+enum CreateOrderTakeOverRequestModeEnum {
+  full._(r'full'),
+  direct._(r'direct'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateOrderTakeOverRequestModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const full = CreateOrderTakeOverRequestModeEnum._(r'full');
-  static const direct = CreateOrderTakeOverRequestModeEnum._(r'direct');
+  /// Returns the instance of [CreateOrderTakeOverRequestModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateOrderTakeOverRequestModeEnum? fromJson(dynamic value) => CreateOrderTakeOverRequestModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateOrderTakeOverRequestModeEnum].
-  static const values = <CreateOrderTakeOverRequestModeEnum>[
-    full,
-    direct,
-  ];
-
-  static CreateOrderTakeOverRequestModeEnum fromJson(dynamic value) =>
-    CreateOrderTakeOverRequestModeEnumTypeTransformer().decode(value);
-
-  static List<CreateOrderTakeOverRequestModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateOrderTakeOverRequestModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateOrderTakeOverRequestModeEnum>[];
+  /// Returns a [List] containing instances of [CreateOrderTakeOverRequestModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateOrderTakeOverRequestModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateOrderTakeOverRequestModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateOrderTakeOverRequestModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateOrderTakeOverRequestModeEnum] to String,
@@ -140,9 +185,10 @@ class CreateOrderTakeOverRequestModeEnumTypeTransformer {
 
   const CreateOrderTakeOverRequestModeEnumTypeTransformer._();
 
-  String encode(CreateOrderTakeOverRequestModeEnum data) => data.value;
+  String encode(CreateOrderTakeOverRequestModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateOrderTakeOverRequestModeEnum.
+  /// Returns the instance of [CreateOrderTakeOverRequestModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -150,13 +196,16 @@ class CreateOrderTakeOverRequestModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateOrderTakeOverRequestModeEnum decode(dynamic data, {bool allowNull}) {
+  CreateOrderTakeOverRequestModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateOrderTakeOverRequestModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'full': return CreateOrderTakeOverRequestModeEnum.full;
         case r'direct': return CreateOrderTakeOverRequestModeEnum.direct;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -164,8 +213,8 @@ class CreateOrderTakeOverRequestModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateOrderTakeOverRequestModeEnumTypeTransformer] instance.
-  static CreateOrderTakeOverRequestModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateOrderTakeOverRequestModeEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class GetVaultMarketCapacityResponse {
   /// Returns a new [GetVaultMarketCapacityResponse] instance.
   GetVaultMarketCapacityResponse({
-    @required this.index,
-    @required this.notionalCents,
-    @required this.bandBps,
-    @required this.participation,
-    @required this.constituents,
-    @required this.fillableNowCents,
-    @required this.fillableNowBps,
-    @required this.plannedCents,
-    @required this.daysToComplete,
+    required this.index,
+    required this.notionalCents,
+    required this.bandBps,
+    required this.participation,
+    required this.constituents,
+    required this.fillableNowCents,
+    required this.fillableNowBps,
+    required this.plannedCents,
+    required this.daysToComplete,
     this.unpriced = const [],
     this.perKey = const [],
     this.notes = const [],
@@ -54,129 +54,169 @@ class GetVaultMarketCapacityResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketCapacityResponse &&
-     other.index == index &&
-     other.notionalCents == notionalCents &&
-     other.bandBps == bandBps &&
-     other.participation == participation &&
-     other.constituents == constituents &&
-     other.fillableNowCents == fillableNowCents &&
-     other.fillableNowBps == fillableNowBps &&
-     other.plannedCents == plannedCents &&
-     other.daysToComplete == daysToComplete &&
-     other.unpriced == unpriced &&
-     other.perKey == perKey &&
-     other.notes == notes;
+    other.index == index &&
+    other.notionalCents == notionalCents &&
+    other.bandBps == bandBps &&
+    other.participation == participation &&
+    other.constituents == constituents &&
+    other.fillableNowCents == fillableNowCents &&
+    other.fillableNowBps == fillableNowBps &&
+    other.plannedCents == plannedCents &&
+    other.daysToComplete == daysToComplete &&
+    _deepEquality.equals(other.unpriced, unpriced) &&
+    _deepEquality.equals(other.perKey, perKey) &&
+    _deepEquality.equals(other.notes, notes);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (index == null ? 0 : index.hashCode) +
-    (notionalCents == null ? 0 : notionalCents.hashCode) +
-    (bandBps == null ? 0 : bandBps.hashCode) +
-    (participation == null ? 0 : participation.hashCode) +
-    (constituents == null ? 0 : constituents.hashCode) +
-    (fillableNowCents == null ? 0 : fillableNowCents.hashCode) +
-    (fillableNowBps == null ? 0 : fillableNowBps.hashCode) +
-    (plannedCents == null ? 0 : plannedCents.hashCode) +
-    (daysToComplete == null ? 0 : daysToComplete.hashCode) +
-    (unpriced == null ? 0 : unpriced.hashCode) +
-    (perKey == null ? 0 : perKey.hashCode) +
-    (notes == null ? 0 : notes.hashCode);
+    // ignore: unnecessary_parenthesis
+    (index.hashCode) +
+    (notionalCents.hashCode) +
+    (bandBps.hashCode) +
+    (participation.hashCode) +
+    (constituents.hashCode) +
+    (fillableNowCents.hashCode) +
+    (fillableNowBps.hashCode) +
+    (plannedCents.hashCode) +
+    (daysToComplete.hashCode) +
+    (unpriced.hashCode) +
+    (perKey.hashCode) +
+    (notes.hashCode);
 
   @override
   String toString() => 'GetVaultMarketCapacityResponse[index=$index, notionalCents=$notionalCents, bandBps=$bandBps, participation=$participation, constituents=$constituents, fillableNowCents=$fillableNowCents, fillableNowBps=$fillableNowBps, plannedCents=$plannedCents, daysToComplete=$daysToComplete, unpriced=$unpriced, perKey=$perKey, notes=$notes]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'index'] = index;
-      json[r'notionalCents'] = notionalCents;
-      json[r'bandBps'] = bandBps;
-      json[r'participation'] = participation;
-      json[r'constituents'] = constituents;
-      json[r'fillableNowCents'] = fillableNowCents;
-      json[r'fillableNowBps'] = fillableNowBps;
-      json[r'plannedCents'] = plannedCents;
-      json[r'daysToComplete'] = daysToComplete;
-      json[r'unpriced'] = unpriced;
-      json[r'perKey'] = perKey;
-      json[r'notes'] = notes;
+      json[r'index'] = this.index;
+      json[r'notionalCents'] = this.notionalCents;
+      json[r'bandBps'] = this.bandBps;
+      json[r'participation'] = this.participation;
+      json[r'constituents'] = this.constituents;
+      json[r'fillableNowCents'] = this.fillableNowCents;
+      json[r'fillableNowBps'] = this.fillableNowBps;
+      json[r'plannedCents'] = this.plannedCents;
+      json[r'daysToComplete'] = this.daysToComplete;
+      json[r'unpriced'] = this.unpriced;
+      json[r'perKey'] = this.perKey;
+      json[r'notes'] = this.notes;
     return json;
   }
 
   /// Returns a new [GetVaultMarketCapacityResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketCapacityResponse fromJson(dynamic value) {
+  static GetVaultMarketCapacityResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'index'), 'Required key "GetVaultMarketCapacityResponse[index]" is missing from JSON.');
+        assert(json[r'index'] != null, 'Required key "GetVaultMarketCapacityResponse[index]" has a null value in JSON.');
+        assert(json.containsKey(r'notionalCents'), 'Required key "GetVaultMarketCapacityResponse[notionalCents]" is missing from JSON.');
+        assert(json[r'notionalCents'] != null, 'Required key "GetVaultMarketCapacityResponse[notionalCents]" has a null value in JSON.');
+        assert(json.containsKey(r'bandBps'), 'Required key "GetVaultMarketCapacityResponse[bandBps]" is missing from JSON.');
+        assert(json[r'bandBps'] != null, 'Required key "GetVaultMarketCapacityResponse[bandBps]" has a null value in JSON.');
+        assert(json.containsKey(r'participation'), 'Required key "GetVaultMarketCapacityResponse[participation]" is missing from JSON.');
+        assert(json[r'participation'] != null, 'Required key "GetVaultMarketCapacityResponse[participation]" has a null value in JSON.');
+        assert(json.containsKey(r'constituents'), 'Required key "GetVaultMarketCapacityResponse[constituents]" is missing from JSON.');
+        assert(json[r'constituents'] != null, 'Required key "GetVaultMarketCapacityResponse[constituents]" has a null value in JSON.');
+        assert(json.containsKey(r'fillableNowCents'), 'Required key "GetVaultMarketCapacityResponse[fillableNowCents]" is missing from JSON.');
+        assert(json[r'fillableNowCents'] != null, 'Required key "GetVaultMarketCapacityResponse[fillableNowCents]" has a null value in JSON.');
+        assert(json.containsKey(r'fillableNowBps'), 'Required key "GetVaultMarketCapacityResponse[fillableNowBps]" is missing from JSON.');
+        assert(json[r'fillableNowBps'] != null, 'Required key "GetVaultMarketCapacityResponse[fillableNowBps]" has a null value in JSON.');
+        assert(json.containsKey(r'plannedCents'), 'Required key "GetVaultMarketCapacityResponse[plannedCents]" is missing from JSON.');
+        assert(json[r'plannedCents'] != null, 'Required key "GetVaultMarketCapacityResponse[plannedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'daysToComplete'), 'Required key "GetVaultMarketCapacityResponse[daysToComplete]" is missing from JSON.');
+        assert(json[r'daysToComplete'] != null, 'Required key "GetVaultMarketCapacityResponse[daysToComplete]" has a null value in JSON.');
+        assert(json.containsKey(r'unpriced'), 'Required key "GetVaultMarketCapacityResponse[unpriced]" is missing from JSON.');
+        assert(json[r'unpriced'] != null, 'Required key "GetVaultMarketCapacityResponse[unpriced]" has a null value in JSON.');
+        assert(json.containsKey(r'perKey'), 'Required key "GetVaultMarketCapacityResponse[perKey]" is missing from JSON.');
+        assert(json[r'perKey'] != null, 'Required key "GetVaultMarketCapacityResponse[perKey]" has a null value in JSON.');
+        assert(json.containsKey(r'notes'), 'Required key "GetVaultMarketCapacityResponse[notes]" is missing from JSON.');
+        assert(json[r'notes'] != null, 'Required key "GetVaultMarketCapacityResponse[notes]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketCapacityResponse(
-        index: mapValueOfType<String>(json, r'index'),
-        notionalCents: json[r'notionalCents'] == null
-          ? null
-          : num.parse(json[r'notionalCents'].toString()),
-        bandBps: json[r'bandBps'] == null
-          ? null
-          : num.parse(json[r'bandBps'].toString()),
-        participation: json[r'participation'] == null
-          ? null
-          : num.parse(json[r'participation'].toString()),
-        constituents: json[r'constituents'] == null
-          ? null
-          : num.parse(json[r'constituents'].toString()),
-        fillableNowCents: json[r'fillableNowCents'] == null
-          ? null
-          : num.parse(json[r'fillableNowCents'].toString()),
-        fillableNowBps: json[r'fillableNowBps'] == null
-          ? null
-          : num.parse(json[r'fillableNowBps'].toString()),
-        plannedCents: json[r'plannedCents'] == null
-          ? null
-          : num.parse(json[r'plannedCents'].toString()),
-        daysToComplete: json[r'daysToComplete'] == null
-          ? null
-          : num.parse(json[r'daysToComplete'].toString()),
-        unpriced: json[r'unpriced'] is List
-          ? (json[r'unpriced'] as List).cast<String>()
-          : null,
+        index: mapValueOfType<String>(json, r'index')!,
+        notionalCents: num.parse('${json[r'notionalCents']}'),
+        bandBps: num.parse('${json[r'bandBps']}'),
+        participation: num.parse('${json[r'participation']}'),
+        constituents: num.parse('${json[r'constituents']}'),
+        fillableNowCents: num.parse('${json[r'fillableNowCents']}'),
+        fillableNowBps: num.parse('${json[r'fillableNowBps']}'),
+        plannedCents: num.parse('${json[r'plannedCents']}'),
+        daysToComplete: num.parse('${json[r'daysToComplete']}'),
+        unpriced: json[r'unpriced'] is Iterable
+            ? (json[r'unpriced'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         perKey: GetVaultMarketCapacityResponsePerKeyItem.listFromJson(json[r'perKey']),
-        notes: json[r'notes'] is List
-          ? (json[r'notes'] as List).cast<String>()
-          : null,
+        notes: json[r'notes'] is Iterable
+            ? (json[r'notes'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketCapacityResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketCapacityResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketCapacityResponse>[];
+  static List<GetVaultMarketCapacityResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketCapacityResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketCapacityResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketCapacityResponse> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketCapacityResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketCapacityResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketCapacityResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketCapacityResponse-objects as value to a dart map
-  static Map<String, List<GetVaultMarketCapacityResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketCapacityResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketCapacityResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketCapacityResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketCapacityResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'index',
+    'notionalCents',
+    'bandBps',
+    'participation',
+    'constituents',
+    'fillableNowCents',
+    'fillableNowBps',
+    'plannedCents',
+    'daysToComplete',
+    'unpriced',
+    'perKey',
+    'notes',
+  };
 }
 

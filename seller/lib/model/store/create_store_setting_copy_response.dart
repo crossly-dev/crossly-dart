@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateStoreSettingCopyResponse {
   /// Returns a new [CreateStoreSettingCopyResponse] instance.
   CreateStoreSettingCopyResponse({
-    @required this.mode,
-    @required this.fromStorefrontId,
+    required this.mode,
+    required this.fromStorefrontId,
     this.stores = const [],
   });
 
@@ -26,105 +26,141 @@ class CreateStoreSettingCopyResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateStoreSettingCopyResponse &&
-     other.mode == mode &&
-     other.fromStorefrontId == fromStorefrontId &&
-     other.stores == stores;
+    other.mode == mode &&
+    other.fromStorefrontId == fromStorefrontId &&
+    _deepEquality.equals(other.stores, stores);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (mode == null ? 0 : mode.hashCode) +
-    (fromStorefrontId == null ? 0 : fromStorefrontId.hashCode) +
-    (stores == null ? 0 : stores.hashCode);
+    // ignore: unnecessary_parenthesis
+    (mode.hashCode) +
+    (fromStorefrontId.hashCode) +
+    (stores.hashCode);
 
   @override
   String toString() => 'CreateStoreSettingCopyResponse[mode=$mode, fromStorefrontId=$fromStorefrontId, stores=$stores]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'mode'] = mode;
-      json[r'fromStorefrontId'] = fromStorefrontId;
-      json[r'stores'] = stores;
+      json[r'mode'] = this.mode;
+      json[r'fromStorefrontId'] = this.fromStorefrontId;
+      json[r'stores'] = this.stores;
     return json;
   }
 
   /// Returns a new [CreateStoreSettingCopyResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateStoreSettingCopyResponse fromJson(dynamic value) {
+  static CreateStoreSettingCopyResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'mode'), 'Required key "CreateStoreSettingCopyResponse[mode]" is missing from JSON.');
+        assert(json[r'mode'] != null, 'Required key "CreateStoreSettingCopyResponse[mode]" has a null value in JSON.');
+        assert(json.containsKey(r'fromStorefrontId'), 'Required key "CreateStoreSettingCopyResponse[fromStorefrontId]" is missing from JSON.');
+        assert(json[r'fromStorefrontId'] != null, 'Required key "CreateStoreSettingCopyResponse[fromStorefrontId]" has a null value in JSON.');
+        assert(json.containsKey(r'stores'), 'Required key "CreateStoreSettingCopyResponse[stores]" is missing from JSON.');
+        assert(json[r'stores'] != null, 'Required key "CreateStoreSettingCopyResponse[stores]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateStoreSettingCopyResponse(
-        mode: CreateStoreSettingCopyResponseModeEnum.fromJson(json[r'mode']),
-        fromStorefrontId: mapValueOfType<String>(json, r'fromStorefrontId'),
+        mode: CreateStoreSettingCopyResponseModeEnum.fromJson(json[r'mode'])!,
+        fromStorefrontId: mapValueOfType<String>(json, r'fromStorefrontId')!,
         stores: CreateStoreSettingCopyResponseStores.listFromJson(json[r'stores']),
       );
     }
     return null;
   }
 
-  static List<CreateStoreSettingCopyResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateStoreSettingCopyResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateStoreSettingCopyResponse>[];
+  static List<CreateStoreSettingCopyResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateStoreSettingCopyResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateStoreSettingCopyResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateStoreSettingCopyResponse> mapFromJson(dynamic json) {
     final map = <String, CreateStoreSettingCopyResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateStoreSettingCopyResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateStoreSettingCopyResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateStoreSettingCopyResponse-objects as value to a dart map
-  static Map<String, List<CreateStoreSettingCopyResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateStoreSettingCopyResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateStoreSettingCopyResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateStoreSettingCopyResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateStoreSettingCopyResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'mode',
+    'fromStorefrontId',
+    'stores',
+  };
 }
 
 
-class CreateStoreSettingCopyResponseModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateStoreSettingCopyResponseModeEnum._(this.value);
+enum CreateStoreSettingCopyResponseModeEnum {
+  replace._(r'replace'),
+  merge._(r'merge'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateStoreSettingCopyResponseModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const replace = CreateStoreSettingCopyResponseModeEnum._(r'replace');
-  static const merge = CreateStoreSettingCopyResponseModeEnum._(r'merge');
+  /// Returns the instance of [CreateStoreSettingCopyResponseModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateStoreSettingCopyResponseModeEnum? fromJson(dynamic value) => CreateStoreSettingCopyResponseModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateStoreSettingCopyResponseModeEnum].
-  static const values = <CreateStoreSettingCopyResponseModeEnum>[
-    replace,
-    merge,
-  ];
-
-  static CreateStoreSettingCopyResponseModeEnum fromJson(dynamic value) =>
-    CreateStoreSettingCopyResponseModeEnumTypeTransformer().decode(value);
-
-  static List<CreateStoreSettingCopyResponseModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateStoreSettingCopyResponseModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateStoreSettingCopyResponseModeEnum>[];
+  /// Returns a [List] containing instances of [CreateStoreSettingCopyResponseModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateStoreSettingCopyResponseModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateStoreSettingCopyResponseModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateStoreSettingCopyResponseModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateStoreSettingCopyResponseModeEnum] to String,
@@ -134,9 +170,10 @@ class CreateStoreSettingCopyResponseModeEnumTypeTransformer {
 
   const CreateStoreSettingCopyResponseModeEnumTypeTransformer._();
 
-  String encode(CreateStoreSettingCopyResponseModeEnum data) => data.value;
+  String encode(CreateStoreSettingCopyResponseModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateStoreSettingCopyResponseModeEnum.
+  /// Returns the instance of [CreateStoreSettingCopyResponseModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -144,13 +181,16 @@ class CreateStoreSettingCopyResponseModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateStoreSettingCopyResponseModeEnum decode(dynamic data, {bool allowNull}) {
+  CreateStoreSettingCopyResponseModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateStoreSettingCopyResponseModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'replace': return CreateStoreSettingCopyResponseModeEnum.replace;
         case r'merge': return CreateStoreSettingCopyResponseModeEnum.merge;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -158,8 +198,8 @@ class CreateStoreSettingCopyResponseModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateStoreSettingCopyResponseModeEnumTypeTransformer] instance.
-  static CreateStoreSettingCopyResponseModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateStoreSettingCopyResponseModeEnumTypeTransformer? _instance;
 }
 
 

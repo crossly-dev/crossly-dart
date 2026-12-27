@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,41 +13,45 @@ part of openapi.api;
 class CreateTradeBlockEvolutionRecipeRequestInputB {
   /// Returns a new [CreateTradeBlockEvolutionRecipeRequestInputB] instance.
   CreateTradeBlockEvolutionRecipeRequestInputB({
-    @required this.variantId,
+    required this.variantId,
     this.condition,
     this.gradeKey,
   });
 
   String variantId;
 
-  String condition;
+  String? condition;
 
-  String gradeKey;
+  String? gradeKey;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateTradeBlockEvolutionRecipeRequestInputB &&
-     other.variantId == variantId &&
-     other.condition == condition &&
-     other.gradeKey == gradeKey;
+    other.variantId == variantId &&
+    other.condition == condition &&
+    other.gradeKey == gradeKey;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (variantId == null ? 0 : variantId.hashCode) +
-    (condition == null ? 0 : condition.hashCode) +
-    (gradeKey == null ? 0 : gradeKey.hashCode);
+    // ignore: unnecessary_parenthesis
+    (variantId.hashCode) +
+    (condition == null ? 0 : condition!.hashCode) +
+    (gradeKey == null ? 0 : gradeKey!.hashCode);
 
   @override
   String toString() => 'CreateTradeBlockEvolutionRecipeRequestInputB[variantId=$variantId, condition=$condition, gradeKey=$gradeKey]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'variantId'] = variantId;
-    if (condition != null) {
-      json[r'condition'] = condition;
+      json[r'variantId'] = this.variantId;
+    if (this.condition != null) {
+      json[r'condition'] = this.condition;
+    } else {
+      json[r'condition'] = null;
     }
-    if (gradeKey != null) {
-      json[r'gradeKey'] = gradeKey;
+    if (this.gradeKey != null) {
+      json[r'gradeKey'] = this.gradeKey;
+    } else {
+      json[r'gradeKey'] = null;
     }
     return json;
   }
@@ -55,11 +59,21 @@ class CreateTradeBlockEvolutionRecipeRequestInputB {
   /// Returns a new [CreateTradeBlockEvolutionRecipeRequestInputB] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateTradeBlockEvolutionRecipeRequestInputB fromJson(dynamic value) {
+  static CreateTradeBlockEvolutionRecipeRequestInputB? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'variantId'), 'Required key "CreateTradeBlockEvolutionRecipeRequestInputB[variantId]" is missing from JSON.');
+        assert(json[r'variantId'] != null, 'Required key "CreateTradeBlockEvolutionRecipeRequestInputB[variantId]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateTradeBlockEvolutionRecipeRequestInputB(
-        variantId: mapValueOfType<String>(json, r'variantId'),
+        variantId: mapValueOfType<String>(json, r'variantId')!,
         condition: mapValueOfType<String>(json, r'condition'),
         gradeKey: mapValueOfType<String>(json, r'gradeKey'),
       );
@@ -67,36 +81,49 @@ class CreateTradeBlockEvolutionRecipeRequestInputB {
     return null;
   }
 
-  static List<CreateTradeBlockEvolutionRecipeRequestInputB> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateTradeBlockEvolutionRecipeRequestInputB.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateTradeBlockEvolutionRecipeRequestInputB>[];
+  static List<CreateTradeBlockEvolutionRecipeRequestInputB> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateTradeBlockEvolutionRecipeRequestInputB>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateTradeBlockEvolutionRecipeRequestInputB.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateTradeBlockEvolutionRecipeRequestInputB> mapFromJson(dynamic json) {
     final map = <String, CreateTradeBlockEvolutionRecipeRequestInputB>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateTradeBlockEvolutionRecipeRequestInputB.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateTradeBlockEvolutionRecipeRequestInputB.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateTradeBlockEvolutionRecipeRequestInputB-objects as value to a dart map
-  static Map<String, List<CreateTradeBlockEvolutionRecipeRequestInputB>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateTradeBlockEvolutionRecipeRequestInputB>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateTradeBlockEvolutionRecipeRequestInputB>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateTradeBlockEvolutionRecipeRequestInputB.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateTradeBlockEvolutionRecipeRequestInputB.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'variantId',
+  };
 }
 

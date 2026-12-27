@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,100 +11,74 @@
 part of openapi.api;
 
 
-class CreateDetectedEventRuleReorderResponseDataFilterKindsItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(this.value);
+enum CreateDetectedEventRuleReorderResponseDataFilterKindsItem {
+  sale._(r'sale'),
+  refunded._(r'refunded'),
+  multiItemSale._(r'multi_item_sale'),
+  cancelRequested._(r'cancel_requested'),
+  orderCancelled._(r'order_cancelled'),
+  returnOpened._(r'return_opened'),
+  returnClosed._(r'return_closed'),
+  disputeOpened._(r'dispute_opened'),
+  disputeClosed._(r'dispute_closed'),
+  labelReady._(r'label_ready'),
+  trackingAdded._(r'tracking_added'),
+  shipped._(r'shipped'),
+  delivered._(r'delivered'),
+  payoutSent._(r'payout_sent'),
+  listingCreated._(r'listing_created'),
+  listingChanged._(r'listing_changed'),
+  listingEnded._(r'listing_ended'),
+  listingRemovedByPlatform._(r'listing_removed_by_platform'),
+  listingFlagged._(r'listing_flagged'),
+  relisted._(r'relisted'),
+  platformPriceDrop._(r'platform_price_drop'),
+  listingLikeAdded._(r'listing_like_added'),
+  watcherAdded._(r'watcher_added'),
+  offerReceived._(r'offer_received'),
+  offerUpdated._(r'offer_updated'),
+  messageReceived._(r'message_received'),
+  buyerQuestion._(r'buyer_question'),
+  bundleRequest._(r'bundle_request'),
+  feedbackReceived._(r'feedback_received'),
+  reviewLeft._(r'review_left'),
+  accountNotice._(r'account_notice'),
+  connectionLost._(r'connection_lost'),
+  connectionRestored._(r'connection_restored'),
+  platformPolicyChange._(r'platform_policy_change'),
+  contradiction._(r'contradiction'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sale = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'sale');
-  static const refunded = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'refunded');
-  static const multiItemSale = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'multi_item_sale');
-  static const cancelRequested = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'cancel_requested');
-  static const orderCancelled = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'order_cancelled');
-  static const returnOpened = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'return_opened');
-  static const returnClosed = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'return_closed');
-  static const disputeOpened = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'dispute_opened');
-  static const disputeClosed = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'dispute_closed');
-  static const labelReady = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'label_ready');
-  static const trackingAdded = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'tracking_added');
-  static const shipped = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'shipped');
-  static const delivered = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'delivered');
-  static const payoutSent = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'payout_sent');
-  static const listingCreated = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'listing_created');
-  static const listingChanged = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'listing_changed');
-  static const listingEnded = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'listing_ended');
-  static const listingRemovedByPlatform = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'listing_removed_by_platform');
-  static const listingFlagged = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'listing_flagged');
-  static const relisted = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'relisted');
-  static const platformPriceDrop = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'platform_price_drop');
-  static const listingLikeAdded = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'listing_like_added');
-  static const watcherAdded = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'watcher_added');
-  static const offerReceived = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'offer_received');
-  static const offerUpdated = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'offer_updated');
-  static const messageReceived = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'message_received');
-  static const buyerQuestion = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'buyer_question');
-  static const bundleRequest = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'bundle_request');
-  static const feedbackReceived = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'feedback_received');
-  static const reviewLeft = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'review_left');
-  static const accountNotice = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'account_notice');
-  static const connectionLost = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'connection_lost');
-  static const connectionRestored = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'connection_restored');
-  static const platformPolicyChange = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'platform_policy_change');
-  static const contradiction = CreateDetectedEventRuleReorderResponseDataFilterKindsItem._(r'contradiction');
+  /// Returns the instance of [CreateDetectedEventRuleReorderResponseDataFilterKindsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateDetectedEventRuleReorderResponseDataFilterKindsItem? fromJson(dynamic value) => CreateDetectedEventRuleReorderResponseDataFilterKindsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateDetectedEventRuleReorderResponseDataFilterKindsItem].
-  static const values = <CreateDetectedEventRuleReorderResponseDataFilterKindsItem>[
-    sale,
-    refunded,
-    multiItemSale,
-    cancelRequested,
-    orderCancelled,
-    returnOpened,
-    returnClosed,
-    disputeOpened,
-    disputeClosed,
-    labelReady,
-    trackingAdded,
-    shipped,
-    delivered,
-    payoutSent,
-    listingCreated,
-    listingChanged,
-    listingEnded,
-    listingRemovedByPlatform,
-    listingFlagged,
-    relisted,
-    platformPriceDrop,
-    listingLikeAdded,
-    watcherAdded,
-    offerReceived,
-    offerUpdated,
-    messageReceived,
-    buyerQuestion,
-    bundleRequest,
-    feedbackReceived,
-    reviewLeft,
-    accountNotice,
-    connectionLost,
-    connectionRestored,
-    platformPolicyChange,
-    contradiction,
-  ];
-
-  static CreateDetectedEventRuleReorderResponseDataFilterKindsItem fromJson(dynamic value) =>
-    CreateDetectedEventRuleReorderResponseDataFilterKindsItemTypeTransformer().decode(value);
-
-  static List<CreateDetectedEventRuleReorderResponseDataFilterKindsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDetectedEventRuleReorderResponseDataFilterKindsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDetectedEventRuleReorderResponseDataFilterKindsItem>[];
+  /// Returns a [List] containing instances of [CreateDetectedEventRuleReorderResponseDataFilterKindsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateDetectedEventRuleReorderResponseDataFilterKindsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDetectedEventRuleReorderResponseDataFilterKindsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDetectedEventRuleReorderResponseDataFilterKindsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateDetectedEventRuleReorderResponseDataFilterKindsItem] to String,
@@ -114,9 +88,11 @@ class CreateDetectedEventRuleReorderResponseDataFilterKindsItemTypeTransformer {
 
   const CreateDetectedEventRuleReorderResponseDataFilterKindsItemTypeTransformer._();
 
-  String encode(CreateDetectedEventRuleReorderResponseDataFilterKindsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateDetectedEventRuleReorderResponseDataFilterKindsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateDetectedEventRuleReorderResponseDataFilterKindsItem.
+  /// Returns the instance of [CreateDetectedEventRuleReorderResponseDataFilterKindsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -124,9 +100,12 @@ class CreateDetectedEventRuleReorderResponseDataFilterKindsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateDetectedEventRuleReorderResponseDataFilterKindsItem decode(dynamic data, {bool allowNull}) {
+  CreateDetectedEventRuleReorderResponseDataFilterKindsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateDetectedEventRuleReorderResponseDataFilterKindsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'sale': return CreateDetectedEventRuleReorderResponseDataFilterKindsItem.sale;
         case r'refunded': return CreateDetectedEventRuleReorderResponseDataFilterKindsItem.refunded;
         case r'multi_item_sale': return CreateDetectedEventRuleReorderResponseDataFilterKindsItem.multiItemSale;
@@ -163,7 +142,7 @@ class CreateDetectedEventRuleReorderResponseDataFilterKindsItemTypeTransformer {
         case r'platform_policy_change': return CreateDetectedEventRuleReorderResponseDataFilterKindsItem.platformPolicyChange;
         case r'contradiction': return CreateDetectedEventRuleReorderResponseDataFilterKindsItem.contradiction;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -171,7 +150,7 @@ class CreateDetectedEventRuleReorderResponseDataFilterKindsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateDetectedEventRuleReorderResponseDataFilterKindsItemTypeTransformer] instance.
-  static CreateDetectedEventRuleReorderResponseDataFilterKindsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateDetectedEventRuleReorderResponseDataFilterKindsItemTypeTransformer? _instance;
 }
 

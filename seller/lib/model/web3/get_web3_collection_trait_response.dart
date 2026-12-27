@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,79 +17,104 @@ class GetWeb3CollectionTraitResponse {
     this.traits = const [],
   });
 
-  num total;
+  num? total;
 
   List<GetWeb3CollectionTraitResponseTraits> traits;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWeb3CollectionTraitResponse &&
-     other.total == total &&
-     other.traits == traits;
+    other.total == total &&
+    _deepEquality.equals(other.traits, traits);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (total == null ? 0 : total.hashCode) +
-    (traits == null ? 0 : traits.hashCode);
+    // ignore: unnecessary_parenthesis
+    (total == null ? 0 : total!.hashCode) +
+    (traits.hashCode);
 
   @override
   String toString() => 'GetWeb3CollectionTraitResponse[total=$total, traits=$traits]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (total != null) {
-      json[r'total'] = total;
+    if (this.total != null) {
+      json[r'total'] = this.total;
+    } else {
+      json[r'total'] = null;
     }
-      json[r'traits'] = traits;
+      json[r'traits'] = this.traits;
     return json;
   }
 
   /// Returns a new [GetWeb3CollectionTraitResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWeb3CollectionTraitResponse fromJson(dynamic value) {
+  static GetWeb3CollectionTraitResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'traits'), 'Required key "GetWeb3CollectionTraitResponse[traits]" is missing from JSON.');
+        assert(json[r'traits'] != null, 'Required key "GetWeb3CollectionTraitResponse[traits]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWeb3CollectionTraitResponse(
         total: json[r'total'] == null
-          ? null
-          : num.parse(json[r'total'].toString()),
+            ? null
+            : num.parse('${json[r'total']}'),
         traits: GetWeb3CollectionTraitResponseTraits.listFromJson(json[r'traits']),
       );
     }
     return null;
   }
 
-  static List<GetWeb3CollectionTraitResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3CollectionTraitResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3CollectionTraitResponse>[];
+  static List<GetWeb3CollectionTraitResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3CollectionTraitResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3CollectionTraitResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWeb3CollectionTraitResponse> mapFromJson(dynamic json) {
     final map = <String, GetWeb3CollectionTraitResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWeb3CollectionTraitResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWeb3CollectionTraitResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWeb3CollectionTraitResponse-objects as value to a dart map
-  static Map<String, List<GetWeb3CollectionTraitResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWeb3CollectionTraitResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWeb3CollectionTraitResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWeb3CollectionTraitResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWeb3CollectionTraitResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'traits',
+  };
 }
 

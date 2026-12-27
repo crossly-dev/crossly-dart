@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateWeb3CrosslistRequest {
   /// Returns a new [CreateWeb3CrosslistRequest] instance.
   CreateWeb3CrosslistRequest({
-    @required this.chain,
+    required this.chain,
     this.orders = const [],
   });
 
@@ -23,109 +23,138 @@ class CreateWeb3CrosslistRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWeb3CrosslistRequest &&
-     other.chain == chain &&
-     other.orders == orders;
+    other.chain == chain &&
+    _deepEquality.equals(other.orders, orders);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (chain == null ? 0 : chain.hashCode) +
-    (orders == null ? 0 : orders.hashCode);
+    // ignore: unnecessary_parenthesis
+    (chain.hashCode) +
+    (orders.hashCode);
 
   @override
   String toString() => 'CreateWeb3CrosslistRequest[chain=$chain, orders=$orders]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'chain'] = chain;
-      json[r'orders'] = orders;
+      json[r'chain'] = this.chain;
+      json[r'orders'] = this.orders;
     return json;
   }
 
   /// Returns a new [CreateWeb3CrosslistRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWeb3CrosslistRequest fromJson(dynamic value) {
+  static CreateWeb3CrosslistRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'chain'), 'Required key "CreateWeb3CrosslistRequest[chain]" is missing from JSON.');
+        assert(json[r'chain'] != null, 'Required key "CreateWeb3CrosslistRequest[chain]" has a null value in JSON.');
+        assert(json.containsKey(r'orders'), 'Required key "CreateWeb3CrosslistRequest[orders]" is missing from JSON.');
+        assert(json[r'orders'] != null, 'Required key "CreateWeb3CrosslistRequest[orders]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWeb3CrosslistRequest(
-        chain: CreateWeb3CrosslistRequestChainEnum.fromJson(json[r'chain']),
+        chain: CreateWeb3CrosslistRequestChainEnum.fromJson(json[r'chain'])!,
         orders: CreateWeb3CrosslistRequestOrders.listFromJson(json[r'orders']),
       );
     }
     return null;
   }
 
-  static List<CreateWeb3CrosslistRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWeb3CrosslistRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWeb3CrosslistRequest>[];
+  static List<CreateWeb3CrosslistRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWeb3CrosslistRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWeb3CrosslistRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWeb3CrosslistRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWeb3CrosslistRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWeb3CrosslistRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWeb3CrosslistRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWeb3CrosslistRequest-objects as value to a dart map
-  static Map<String, List<CreateWeb3CrosslistRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWeb3CrosslistRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWeb3CrosslistRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWeb3CrosslistRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWeb3CrosslistRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'chain',
+    'orders',
+  };
 }
 
 
-class CreateWeb3CrosslistRequestChainEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWeb3CrosslistRequestChainEnum._(this.value);
+enum CreateWeb3CrosslistRequestChainEnum {
+  ethereum._(r'ethereum'),
+  base_._(r'base'),
+  polygon._(r'polygon'),
+  arbitrum._(r'arbitrum'),
+  optimism._(r'optimism'),
+  solana._(r'solana'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWeb3CrosslistRequestChainEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ethereum = CreateWeb3CrosslistRequestChainEnum._(r'ethereum');
-  static const base = CreateWeb3CrosslistRequestChainEnum._(r'base');
-  static const polygon = CreateWeb3CrosslistRequestChainEnum._(r'polygon');
-  static const arbitrum = CreateWeb3CrosslistRequestChainEnum._(r'arbitrum');
-  static const optimism = CreateWeb3CrosslistRequestChainEnum._(r'optimism');
-  static const solana = CreateWeb3CrosslistRequestChainEnum._(r'solana');
+  /// Returns the instance of [CreateWeb3CrosslistRequestChainEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWeb3CrosslistRequestChainEnum? fromJson(dynamic value) => CreateWeb3CrosslistRequestChainEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWeb3CrosslistRequestChainEnum].
-  static const values = <CreateWeb3CrosslistRequestChainEnum>[
-    ethereum,
-    base,
-    polygon,
-    arbitrum,
-    optimism,
-    solana,
-  ];
-
-  static CreateWeb3CrosslistRequestChainEnum fromJson(dynamic value) =>
-    CreateWeb3CrosslistRequestChainEnumTypeTransformer().decode(value);
-
-  static List<CreateWeb3CrosslistRequestChainEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWeb3CrosslistRequestChainEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWeb3CrosslistRequestChainEnum>[];
+  /// Returns a [List] containing instances of [CreateWeb3CrosslistRequestChainEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWeb3CrosslistRequestChainEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWeb3CrosslistRequestChainEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWeb3CrosslistRequestChainEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWeb3CrosslistRequestChainEnum] to String,
@@ -135,9 +164,10 @@ class CreateWeb3CrosslistRequestChainEnumTypeTransformer {
 
   const CreateWeb3CrosslistRequestChainEnumTypeTransformer._();
 
-  String encode(CreateWeb3CrosslistRequestChainEnum data) => data.value;
+  String encode(CreateWeb3CrosslistRequestChainEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWeb3CrosslistRequestChainEnum.
+  /// Returns the instance of [CreateWeb3CrosslistRequestChainEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -145,17 +175,20 @@ class CreateWeb3CrosslistRequestChainEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWeb3CrosslistRequestChainEnum decode(dynamic data, {bool allowNull}) {
+  CreateWeb3CrosslistRequestChainEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWeb3CrosslistRequestChainEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ethereum': return CreateWeb3CrosslistRequestChainEnum.ethereum;
-        case r'base': return CreateWeb3CrosslistRequestChainEnum.base;
+        case r'base': return CreateWeb3CrosslistRequestChainEnum.base_;
         case r'polygon': return CreateWeb3CrosslistRequestChainEnum.polygon;
         case r'arbitrum': return CreateWeb3CrosslistRequestChainEnum.arbitrum;
         case r'optimism': return CreateWeb3CrosslistRequestChainEnum.optimism;
         case r'solana': return CreateWeb3CrosslistRequestChainEnum.solana;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -163,8 +196,8 @@ class CreateWeb3CrosslistRequestChainEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWeb3CrosslistRequestChainEnumTypeTransformer] instance.
-  static CreateWeb3CrosslistRequestChainEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWeb3CrosslistRequestChainEnumTypeTransformer? _instance;
 }
 
 

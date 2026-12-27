@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -24,81 +24,99 @@ class CreateSkuPresetPreviewRequestFields {
     this.locationCode,
   });
 
-  String itemName;
+  String? itemName;
 
-  String brand;
+  String? brand;
 
-  String category;
+  String? category;
 
-  String condition;
+  String? condition;
 
-  String color;
+  String? color;
 
-  String size;
+  String? size;
 
-  Object price;
+  Object? price;
 
-  String source_;
+  String? source_;
 
   /// The item's location code, for `{location.code}`.
-  String locationCode;
+  String? locationCode;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateSkuPresetPreviewRequestFields &&
-     other.itemName == itemName &&
-     other.brand == brand &&
-     other.category == category &&
-     other.condition == condition &&
-     other.color == color &&
-     other.size == size &&
-     other.price == price &&
-     other.source_ == source_ &&
-     other.locationCode == locationCode;
+    other.itemName == itemName &&
+    other.brand == brand &&
+    other.category == category &&
+    other.condition == condition &&
+    other.color == color &&
+    other.size == size &&
+    other.price == price &&
+    other.source_ == source_ &&
+    other.locationCode == locationCode;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (itemName == null ? 0 : itemName.hashCode) +
-    (brand == null ? 0 : brand.hashCode) +
-    (category == null ? 0 : category.hashCode) +
-    (condition == null ? 0 : condition.hashCode) +
-    (color == null ? 0 : color.hashCode) +
-    (size == null ? 0 : size.hashCode) +
-    (price == null ? 0 : price.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (locationCode == null ? 0 : locationCode.hashCode);
+    // ignore: unnecessary_parenthesis
+    (itemName == null ? 0 : itemName!.hashCode) +
+    (brand == null ? 0 : brand!.hashCode) +
+    (category == null ? 0 : category!.hashCode) +
+    (condition == null ? 0 : condition!.hashCode) +
+    (color == null ? 0 : color!.hashCode) +
+    (size == null ? 0 : size!.hashCode) +
+    (price == null ? 0 : price!.hashCode) +
+    (source_ == null ? 0 : source_!.hashCode) +
+    (locationCode == null ? 0 : locationCode!.hashCode);
 
   @override
   String toString() => 'CreateSkuPresetPreviewRequestFields[itemName=$itemName, brand=$brand, category=$category, condition=$condition, color=$color, size=$size, price=$price, source_=$source_, locationCode=$locationCode]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (itemName != null) {
-      json[r'item_name'] = itemName;
+    if (this.itemName != null) {
+      json[r'item_name'] = this.itemName;
+    } else {
+      json[r'item_name'] = null;
     }
-    if (brand != null) {
-      json[r'brand'] = brand;
+    if (this.brand != null) {
+      json[r'brand'] = this.brand;
+    } else {
+      json[r'brand'] = null;
     }
-    if (category != null) {
-      json[r'category'] = category;
+    if (this.category != null) {
+      json[r'category'] = this.category;
+    } else {
+      json[r'category'] = null;
     }
-    if (condition != null) {
-      json[r'condition'] = condition;
+    if (this.condition != null) {
+      json[r'condition'] = this.condition;
+    } else {
+      json[r'condition'] = null;
     }
-    if (color != null) {
-      json[r'color'] = color;
+    if (this.color != null) {
+      json[r'color'] = this.color;
+    } else {
+      json[r'color'] = null;
     }
-    if (size != null) {
-      json[r'size'] = size;
+    if (this.size != null) {
+      json[r'size'] = this.size;
+    } else {
+      json[r'size'] = null;
     }
-    if (price != null) {
-      json[r'price'] = price;
+    if (this.price != null) {
+      json[r'price'] = this.price;
+    } else {
+      json[r'price'] = null;
     }
-    if (source_ != null) {
-      json[r'source'] = source_;
+    if (this.source_ != null) {
+      json[r'source'] = this.source_;
+    } else {
+      json[r'source'] = null;
     }
-    if (locationCode != null) {
-      json[r'location_code'] = locationCode;
+    if (this.locationCode != null) {
+      json[r'location_code'] = this.locationCode;
+    } else {
+      json[r'location_code'] = null;
     }
     return json;
   }
@@ -106,9 +124,17 @@ class CreateSkuPresetPreviewRequestFields {
   /// Returns a new [CreateSkuPresetPreviewRequestFields] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateSkuPresetPreviewRequestFields fromJson(dynamic value) {
+  static CreateSkuPresetPreviewRequestFields? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateSkuPresetPreviewRequestFields(
         itemName: mapValueOfType<String>(json, r'item_name'),
         brand: mapValueOfType<String>(json, r'brand'),
@@ -124,36 +150,48 @@ class CreateSkuPresetPreviewRequestFields {
     return null;
   }
 
-  static List<CreateSkuPresetPreviewRequestFields> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSkuPresetPreviewRequestFields.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSkuPresetPreviewRequestFields>[];
+  static List<CreateSkuPresetPreviewRequestFields> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSkuPresetPreviewRequestFields>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSkuPresetPreviewRequestFields.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateSkuPresetPreviewRequestFields> mapFromJson(dynamic json) {
     final map = <String, CreateSkuPresetPreviewRequestFields>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateSkuPresetPreviewRequestFields.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateSkuPresetPreviewRequestFields.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateSkuPresetPreviewRequestFields-objects as value to a dart map
-  static Map<String, List<CreateSkuPresetPreviewRequestFields>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateSkuPresetPreviewRequestFields>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateSkuPresetPreviewRequestFields>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateSkuPresetPreviewRequestFields.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateSkuPresetPreviewRequestFields.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

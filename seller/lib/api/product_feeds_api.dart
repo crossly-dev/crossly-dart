@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class ProductFeedsApi {
-  ProductFeedsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  ProductFeedsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [CreateProductFeedRequest] createProductFeedRequest (required):
-  Future<Response> createProductFeedWithHttpInfo(CreateProductFeedRequest createProductFeedRequest,) async {
-    // Verify required params are set.
-    if (createProductFeedRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductFeedRequest');
-    }
-
+  Future<Response> createProductFeedWithHttpInfo(CreateProductFeedRequest createProductFeedRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds';
 
     // ignore: prefer_final_locals
-    Object postBody = createProductFeedRequest;
+    Object? postBody = createProductFeedRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [CreateProductFeedRequest] createProductFeedRequest (required):
-  Future<ListProductFeedsItem> createProductFeed(CreateProductFeedRequest createProductFeedRequest,) async {
-    final response = await createProductFeedWithHttpInfo(createProductFeedRequest,);
+  Future<ListProductFeedsItem?> createProductFeed(CreateProductFeedRequest createProductFeedRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createProductFeedWithHttpInfo(createProductFeedRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProductFeedsItem',) as ListProductFeedsItem;
     
     }
-    return Future<ListProductFeedsItem>.value();
+    return null;
   }
 
   /// Copy the feed’s settings to other stores as new feeds, each with its own URL.
@@ -84,27 +78,18 @@ class ProductFeedsApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductFeedCopyRequest] createProductFeedCopyRequest (required):
-  Future<Response> createProductFeedCopyWithHttpInfo(String id, CreateProductFeedCopyRequest createProductFeedCopyRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createProductFeedCopyRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductFeedCopyRequest');
-    }
-
+  Future<Response> createProductFeedCopyWithHttpInfo(String id, CreateProductFeedCopyRequest createProductFeedCopyRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}/copy'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createProductFeedCopyRequest;
+    Object? postBody = createProductFeedCopyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -115,8 +100,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -127,19 +112,19 @@ class ProductFeedsApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductFeedCopyRequest] createProductFeedCopyRequest (required):
-  Future<CreateProductFeedCopyResponse> createProductFeedCopy(String id, CreateProductFeedCopyRequest createProductFeedCopyRequest,) async {
-    final response = await createProductFeedCopyWithHttpInfo(id, createProductFeedCopyRequest,);
+  Future<CreateProductFeedCopyResponse?> createProductFeedCopy(String id, CreateProductFeedCopyRequest createProductFeedCopyRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createProductFeedCopyWithHttpInfo(id, createProductFeedCopyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateProductFeedCopyResponse',) as CreateProductFeedCopyResponse;
     
     }
-    return Future<CreateProductFeedCopyResponse>.value();
+    return null;
   }
 
   /// Drop a scheduled feed’s stored copy so the next fetch builds it fresh.
@@ -149,24 +134,18 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createProductFeedRefreshWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createProductFeedRefreshWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}/refresh'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -177,8 +156,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -187,19 +166,19 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListProductFeedsItem> createProductFeedRefresh(String id,) async {
-    final response = await createProductFeedRefreshWithHttpInfo(id,);
+  Future<ListProductFeedsItem?> createProductFeedRefresh(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createProductFeedRefreshWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProductFeedsItem',) as ListProductFeedsItem;
     
     }
-    return Future<ListProductFeedsItem>.value();
+    return null;
   }
 
   /// End a rotation’s grace window now: the previous URL stops answering.
@@ -209,24 +188,18 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createProductFeedRevokePreviousWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createProductFeedRevokePreviousWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}/revoke-previous'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -237,8 +210,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -247,19 +220,19 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListProductFeedsItem> createProductFeedRevokePrevious(String id,) async {
-    final response = await createProductFeedRevokePreviousWithHttpInfo(id,);
+  Future<ListProductFeedsItem?> createProductFeedRevokePrevious(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createProductFeedRevokePreviousWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProductFeedsItem',) as ListProductFeedsItem;
     
     }
-    return Future<ListProductFeedsItem>.value();
+    return null;
   }
 
   /// Give the feed a new secret URL. The old URL keeps answering for graceHours (default: the feed’s setting; 0 = stops at once).
@@ -271,24 +244,18 @@ class ProductFeedsApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductFeedRotateRequest] createProductFeedRotateRequest:
-  Future<Response> createProductFeedRotateWithHttpInfo(String id, { CreateProductFeedRotateRequest createProductFeedRotateRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createProductFeedRotateWithHttpInfo(String id, { CreateProductFeedRotateRequest? createProductFeedRotateRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}/rotate'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createProductFeedRotateRequest;
+    Object? postBody = createProductFeedRotateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -299,8 +266,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -311,19 +278,19 @@ class ProductFeedsApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductFeedRotateRequest] createProductFeedRotateRequest:
-  Future<ListProductFeedsItem> createProductFeedRotate(String id, { CreateProductFeedRotateRequest createProductFeedRotateRequest, }) async {
-    final response = await createProductFeedRotateWithHttpInfo(id,  createProductFeedRotateRequest: createProductFeedRotateRequest, );
+  Future<ListProductFeedsItem?> createProductFeedRotate(String id, { CreateProductFeedRotateRequest? createProductFeedRotateRequest, Future<void>? abortTrigger, }) async {
+    final response = await createProductFeedRotateWithHttpInfo(id, createProductFeedRotateRequest: createProductFeedRotateRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProductFeedsItem',) as ListProductFeedsItem;
     
     }
-    return Future<ListProductFeedsItem>.value();
+    return null;
   }
 
   /// Delete a feed. Its URL stops answering immediately.
@@ -333,24 +300,18 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteProductFeedWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteProductFeedWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -361,8 +322,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -371,19 +332,19 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteProductFeed(String id,) async {
-    final response = await deleteProductFeedWithHttpInfo(id,);
+  Future<OkResponse?> deleteProductFeed(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteProductFeedWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Remove one listing’s override from this feed.
@@ -395,28 +356,19 @@ class ProductFeedsApi {
   /// * [String] id (required):
   ///
   /// * [String] listingId (required):
-  Future<Response> deleteProductFeedItemWithHttpInfo(String id, String listingId,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (listingId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: listingId');
-    }
-
+  Future<Response> deleteProductFeedItemWithHttpInfo(String id, String listingId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}/items/{listingId}'
       .replaceAll('{id}', id)
       .replaceAll('{listingId}', listingId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -427,8 +379,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -439,19 +391,19 @@ class ProductFeedsApi {
   /// * [String] id (required):
   ///
   /// * [String] listingId (required):
-  Future<OkResponse> deleteProductFeedItem(String id, String listingId,) async {
-    final response = await deleteProductFeedItemWithHttpInfo(id, listingId,);
+  Future<OkResponse?> deleteProductFeedItem(String id, String listingId, { Future<void>? abortTrigger, }) async {
+    final response = await deleteProductFeedItemWithHttpInfo(id, listingId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// One feed: its settings, URLs, store and domain, and when it was last fetched and by whom.
@@ -461,24 +413,18 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getProductFeedWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getProductFeedWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -489,8 +435,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -499,19 +445,19 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetProductFeedResponse> getProductFeed(String id,) async {
-    final response = await getProductFeedWithHttpInfo(id,);
+  Future<GetProductFeedResponse?> getProductFeed(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getProductFeedWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductFeedResponse',) as GetProductFeedResponse;
     
     }
-    return Future<GetProductFeedResponse>.value();
+    return null;
   }
 
   /// Who fetched the feed and when (90 days): the channel, status, served from copy or live, item count, size.
@@ -525,31 +471,25 @@ class ProductFeedsApi {
   /// * [DateTime] before:
   ///
   /// * [int] limit:
-  Future<Response> getProductFeedFetchWithHttpInfo(String id, { DateTime before, int limit, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getProductFeedFetchWithHttpInfo(String id, { DateTime? before, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}/fetches'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (before != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'before', before));
+      queryParams.addAll(_queryParams('', 'before', before));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -560,8 +500,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -574,19 +514,19 @@ class ProductFeedsApi {
   /// * [DateTime] before:
   ///
   /// * [int] limit:
-  Future<GetProductFeedFetchResponse> getProductFeedFetch(String id, { DateTime before, int limit, }) async {
-    final response = await getProductFeedFetchWithHttpInfo(id,  before: before, limit: limit, );
+  Future<GetProductFeedFetchResponse?> getProductFeedFetch(String id, { DateTime? before, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await getProductFeedFetchWithHttpInfo(id, before: before, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductFeedFetchResponse',) as GetProductFeedFetchResponse;
     
     }
-    return Future<GetProductFeedFetchResponse>.value();
+    return null;
   }
 
   /// The feed’s flagged items one page at a time, by issue code and severity. Pass nextCursor back as after.
@@ -604,37 +544,31 @@ class ProductFeedsApi {
   /// * [String] after:
   ///
   /// * [int] limit:
-  Future<Response> getProductFeedIssueWithHttpInfo(String id, { String code, String severity, String after, int limit, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getProductFeedIssueWithHttpInfo(String id, { String? code, String? severity, String? after, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}/issues'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (code != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'code', code));
+      queryParams.addAll(_queryParams('', 'code', code));
     }
     if (severity != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'severity', severity));
+      queryParams.addAll(_queryParams('', 'severity', severity));
     }
     if (after != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'after', after));
+      queryParams.addAll(_queryParams('', 'after', after));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -645,8 +579,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -663,19 +597,19 @@ class ProductFeedsApi {
   /// * [String] after:
   ///
   /// * [int] limit:
-  Future<GetProductFeedIssueResponse> getProductFeedIssue(String id, { String code, String severity, String after, int limit, }) async {
-    final response = await getProductFeedIssueWithHttpInfo(id,  code: code, severity: severity, after: after, limit: limit, );
+  Future<GetProductFeedIssueResponse?> getProductFeedIssue(String id, { String? code, String? severity, String? after, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await getProductFeedIssueWithHttpInfo(id, code: code, severity: severity, after: after, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductFeedIssueResponse',) as GetProductFeedIssueResponse;
     
     }
-    return Future<GetProductFeedIssueResponse>.value();
+    return null;
   }
 
   /// The feed’s per-item overrides (title, GTIN, category, custom labels… for this feed only).
@@ -685,24 +619,18 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getProductFeedItemWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getProductFeedItemWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}/items'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -713,8 +641,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -723,19 +651,19 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetProductFeedItemResponse> getProductFeedItem(String id,) async {
-    final response = await getProductFeedItemWithHttpInfo(id,);
+  Future<GetProductFeedItemResponse?> getProductFeedItem(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getProductFeedItemWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductFeedItemResponse',) as GetProductFeedItemResponse;
     
     }
-    return Future<GetProductFeedItemResponse>.value();
+    return null;
   }
 
   /// A page of the feed exactly as the channel reads it: every column per item, and the raw document text.
@@ -751,34 +679,28 @@ class ProductFeedsApi {
   /// * [String] after:
   ///
   /// * [int] limit:
-  Future<Response> getProductFeedPreviewWithHttpInfo(String id, { String format, String after, int limit, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getProductFeedPreviewWithHttpInfo(String id, { String? format, String? after, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}/preview'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (format != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'format', format));
+      queryParams.addAll(_queryParams('', 'format', format));
     }
     if (after != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'after', after));
+      queryParams.addAll(_queryParams('', 'after', after));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -789,8 +711,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -805,19 +727,19 @@ class ProductFeedsApi {
   /// * [String] after:
   ///
   /// * [int] limit:
-  Future<GetProductFeedPreviewResponse> getProductFeedPreview(String id, { String format, String after, int limit, }) async {
-    final response = await getProductFeedPreviewWithHttpInfo(id,  format: format, after: after, limit: limit, );
+  Future<GetProductFeedPreviewResponse?> getProductFeedPreview(String id, { String? format, String? after, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await getProductFeedPreviewWithHttpInfo(id, format: format, after: after, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductFeedPreviewResponse',) as GetProductFeedPreviewResponse;
     
     }
-    return Future<GetProductFeedPreviewResponse>.value();
+    return null;
   }
 
   /// Validate a feed: counts per issue, items with errors (held back) and warnings (sent, limited reach), sample items, store domain and currency.
@@ -827,24 +749,18 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getProductFeedReportWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getProductFeedReportWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}/report'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -855,8 +771,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -865,36 +781,35 @@ class ProductFeedsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetProductFeedReportResponse> getProductFeedReport(String id,) async {
-    final response = await getProductFeedReportWithHttpInfo(id,);
+  Future<GetProductFeedReportResponse?> getProductFeedReport(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getProductFeedReportWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductFeedReportResponse',) as GetProductFeedReportResponse;
     
     }
-    return Future<GetProductFeedReportResponse>.value();
+    return null;
   }
 
   /// List the store’s hosted product feeds (Google, Meta, TikTok, Pinterest, Bing, Snapchat, RSS/Atom, JSON, CSV) with their URLs and last-fetch stats.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listProductFeedsWithHttpInfo() async {
+  Future<Response> listProductFeedsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -905,25 +820,25 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List the store’s hosted product feeds (Google, Meta, TikTok, Pinterest, Bing, Snapchat, RSS/Atom, JSON, CSV) with their URLs and last-fetch stats.
-  Future<ListProductFeedsResponse> listProductFeeds() async {
-    final response = await listProductFeedsWithHttpInfo();
+  Future<ListProductFeedsResponse?> listProductFeeds({ Future<void>? abortTrigger, }) async {
+    final response = await listProductFeedsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProductFeedsResponse',) as ListProductFeedsResponse;
     
     }
-    return Future<ListProductFeedsResponse>.value();
+    return null;
   }
 
   /// Edit a feed: name, format, on/paused, which listings (filters), field mapping, currency and region, images, UTM, refresh schedule.
@@ -935,27 +850,18 @@ class ProductFeedsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateProductFeedRequest] updateProductFeedRequest (required):
-  Future<Response> updateProductFeedWithHttpInfo(String id, UpdateProductFeedRequest updateProductFeedRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateProductFeedRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateProductFeedRequest');
-    }
-
+  Future<Response> updateProductFeedWithHttpInfo(String id, UpdateProductFeedRequest updateProductFeedRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateProductFeedRequest;
+    Object? postBody = updateProductFeedRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -966,8 +872,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -978,19 +884,19 @@ class ProductFeedsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateProductFeedRequest] updateProductFeedRequest (required):
-  Future<ListProductFeedsItem> updateProductFeed(String id, UpdateProductFeedRequest updateProductFeedRequest,) async {
-    final response = await updateProductFeedWithHttpInfo(id, updateProductFeedRequest,);
+  Future<ListProductFeedsItem?> updateProductFeed(String id, UpdateProductFeedRequest updateProductFeedRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateProductFeedWithHttpInfo(id, updateProductFeedRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListProductFeedsItem',) as ListProductFeedsItem;
     
     }
-    return Future<ListProductFeedsItem>.value();
+    return null;
   }
 
   /// Set one listing’s override in this feed (the listing itself is unchanged). All fields empty removes it.
@@ -1004,31 +910,19 @@ class ProductFeedsApi {
   /// * [String] listingId (required):
   ///
   /// * [UpdateProductFeedItemRequest] updateProductFeedItemRequest (required):
-  Future<Response> updateProductFeedItemWithHttpInfo(String id, String listingId, UpdateProductFeedItemRequest updateProductFeedItemRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (listingId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: listingId');
-    }
-    if (updateProductFeedItemRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateProductFeedItemRequest');
-    }
-
+  Future<Response> updateProductFeedItemWithHttpInfo(String id, String listingId, UpdateProductFeedItemRequest updateProductFeedItemRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/product-feeds/{id}/items/{listingId}'
       .replaceAll('{id}', id)
       .replaceAll('{listingId}', listingId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateProductFeedItemRequest;
+    Object? postBody = updateProductFeedItemRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1039,8 +933,8 @@ class ProductFeedsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1053,18 +947,18 @@ class ProductFeedsApi {
   /// * [String] listingId (required):
   ///
   /// * [UpdateProductFeedItemRequest] updateProductFeedItemRequest (required):
-  Future<UpdateProductFeedItemResponse> updateProductFeedItem(String id, String listingId, UpdateProductFeedItemRequest updateProductFeedItemRequest,) async {
-    final response = await updateProductFeedItemWithHttpInfo(id, listingId, updateProductFeedItemRequest,);
+  Future<UpdateProductFeedItemResponse?> updateProductFeedItem(String id, String listingId, UpdateProductFeedItemRequest updateProductFeedItemRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateProductFeedItemWithHttpInfo(id, listingId, updateProductFeedItemRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateProductFeedItemResponse',) as UpdateProductFeedItemResponse;
     
     }
-    return Future<UpdateProductFeedItemResponse>.value();
+    return null;
   }
 }

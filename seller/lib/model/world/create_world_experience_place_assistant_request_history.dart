@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateWorldExperiencePlaceAssistantRequestHistory {
   /// Returns a new [CreateWorldExperiencePlaceAssistantRequestHistory] instance.
   CreateWorldExperiencePlaceAssistantRequestHistory({
-    @required this.role,
-    @required this.content,
+    required this.role,
+    required this.content,
   });
 
   CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum role;
@@ -23,101 +23,134 @@ class CreateWorldExperiencePlaceAssistantRequestHistory {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldExperiencePlaceAssistantRequestHistory &&
-     other.role == role &&
-     other.content == content;
+    other.role == role &&
+    other.content == content;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (role == null ? 0 : role.hashCode) +
-    (content == null ? 0 : content.hashCode);
+    // ignore: unnecessary_parenthesis
+    (role.hashCode) +
+    (content.hashCode);
 
   @override
   String toString() => 'CreateWorldExperiencePlaceAssistantRequestHistory[role=$role, content=$content]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'role'] = role;
-      json[r'content'] = content;
+      json[r'role'] = this.role;
+      json[r'content'] = this.content;
     return json;
   }
 
   /// Returns a new [CreateWorldExperiencePlaceAssistantRequestHistory] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldExperiencePlaceAssistantRequestHistory fromJson(dynamic value) {
+  static CreateWorldExperiencePlaceAssistantRequestHistory? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'role'), 'Required key "CreateWorldExperiencePlaceAssistantRequestHistory[role]" is missing from JSON.');
+        assert(json[r'role'] != null, 'Required key "CreateWorldExperiencePlaceAssistantRequestHistory[role]" has a null value in JSON.');
+        assert(json.containsKey(r'content'), 'Required key "CreateWorldExperiencePlaceAssistantRequestHistory[content]" is missing from JSON.');
+        assert(json[r'content'] != null, 'Required key "CreateWorldExperiencePlaceAssistantRequestHistory[content]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldExperiencePlaceAssistantRequestHistory(
-        role: CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum.fromJson(json[r'role']),
-        content: mapValueOfType<String>(json, r'content'),
+        role: CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum.fromJson(json[r'role'])!,
+        content: mapValueOfType<String>(json, r'content')!,
       );
     }
     return null;
   }
 
-  static List<CreateWorldExperiencePlaceAssistantRequestHistory> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperiencePlaceAssistantRequestHistory.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperiencePlaceAssistantRequestHistory>[];
+  static List<CreateWorldExperiencePlaceAssistantRequestHistory> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperiencePlaceAssistantRequestHistory>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperiencePlaceAssistantRequestHistory.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldExperiencePlaceAssistantRequestHistory> mapFromJson(dynamic json) {
     final map = <String, CreateWorldExperiencePlaceAssistantRequestHistory>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldExperiencePlaceAssistantRequestHistory.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldExperiencePlaceAssistantRequestHistory.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldExperiencePlaceAssistantRequestHistory-objects as value to a dart map
-  static Map<String, List<CreateWorldExperiencePlaceAssistantRequestHistory>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldExperiencePlaceAssistantRequestHistory>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldExperiencePlaceAssistantRequestHistory>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldExperiencePlaceAssistantRequestHistory.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldExperiencePlaceAssistantRequestHistory.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'role',
+    'content',
+  };
 }
 
 
-class CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum._(this.value);
+enum CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum {
+  user._(r'user'),
+  assistant._(r'assistant'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const user = CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum._(r'user');
-  static const assistant = CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum._(r'assistant');
+  /// Returns the instance of [CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum? fromJson(dynamic value) => CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum].
-  static const values = <CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum>[
-    user,
-    assistant,
-  ];
-
-  static CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum fromJson(dynamic value) =>
-    CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum] to String,
@@ -127,9 +160,10 @@ class CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnumTypeTransformer {
 
   const CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnumTypeTransformer._();
 
-  String encode(CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum data) => data.value;
+  String encode(CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum.
+  /// Returns the instance of [CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -137,13 +171,16 @@ class CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'user': return CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum.user;
         case r'assistant': return CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnum.assistant;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -151,8 +188,8 @@ class CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnumTypeTransformer] instance.
-  static CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldExperiencePlaceAssistantRequestHistoryRoleEnumTypeTransformer? _instance;
 }
 
 

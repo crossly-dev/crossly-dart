@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class TCGApi {
-  TCGApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  TCGApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,24 +25,18 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [DeckIdRequest] deckIdRequest:
-  Future<Response> createTcgChallengeWithHttpInfo(String game, { DeckIdRequest deckIdRequest, }) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> createTcgChallengeWithHttpInfo(String game, { DeckIdRequest? deckIdRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/challenges'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody = deckIdRequest;
+    Object? postBody = deckIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -53,8 +47,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -65,19 +59,19 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [DeckIdRequest] deckIdRequest:
-  Future<TcgResponse> createTcgChallenge(String game, { DeckIdRequest deckIdRequest, }) async {
-    final response = await createTcgChallengeWithHttpInfo(game,  deckIdRequest: deckIdRequest, );
+  Future<TcgResponse?> createTcgChallenge(String game, { DeckIdRequest? deckIdRequest, Future<void>? abortTrigger, }) async {
+    final response = await createTcgChallengeWithHttpInfo(game, deckIdRequest: deckIdRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TcgResponse',) as TcgResponse;
     
     }
-    return Future<TcgResponse>.value();
+    return null;
   }
 
   /// Create (no id) or update a deck: its lead (Crew Boss, Mastermind or Keeper) and 40 cards you own, checked against the deck rules of its game.
@@ -89,24 +83,18 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [CreateTcgDeckRequest] createTcgDeckRequest:
-  Future<Response> createTcgDeckWithHttpInfo(String game, { CreateTcgDeckRequest createTcgDeckRequest, }) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> createTcgDeckWithHttpInfo(String game, { CreateTcgDeckRequest? createTcgDeckRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/decks'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody = createTcgDeckRequest;
+    Object? postBody = createTcgDeckRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -117,8 +105,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -129,19 +117,19 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [CreateTcgDeckRequest] createTcgDeckRequest:
-  Future<CreateTcgDeckResponse> createTcgDeck(String game, { CreateTcgDeckRequest createTcgDeckRequest, }) async {
-    final response = await createTcgDeckWithHttpInfo(game,  createTcgDeckRequest: createTcgDeckRequest, );
+  Future<CreateTcgDeckResponse?> createTcgDeck(String game, { CreateTcgDeckRequest? createTcgDeckRequest, Future<void>? abortTrigger, }) async {
+    final response = await createTcgDeckWithHttpInfo(game, createTcgDeckRequest: createTcgDeckRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateTcgDeckResponse',) as CreateTcgDeckResponse;
     
     }
-    return Future<CreateTcgDeckResponse>.value();
+    return null;
   }
 
   /// Make one move: { action } as listed in the match's legal moves. The engine checks it.
@@ -153,24 +141,18 @@ class TCGApi {
   /// * [String] id (required):
   ///
   /// * [CreateTcgMatchActRequest] createTcgMatchActRequest:
-  Future<Response> createTcgMatchActWithHttpInfo(String id, { CreateTcgMatchActRequest createTcgMatchActRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createTcgMatchActWithHttpInfo(String id, { CreateTcgMatchActRequest? createTcgMatchActRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/matches/{id}/act'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createTcgMatchActRequest;
+    Object? postBody = createTcgMatchActRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -181,8 +163,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -193,19 +175,19 @@ class TCGApi {
   /// * [String] id (required):
   ///
   /// * [CreateTcgMatchActRequest] createTcgMatchActRequest:
-  Future<TcgResponse> createTcgMatchAct(String id, { CreateTcgMatchActRequest createTcgMatchActRequest, }) async {
-    final response = await createTcgMatchActWithHttpInfo(id,  createTcgMatchActRequest: createTcgMatchActRequest, );
+  Future<TcgResponse?> createTcgMatchAct(String id, { CreateTcgMatchActRequest? createTcgMatchActRequest, Future<void>? abortTrigger, }) async {
+    final response = await createTcgMatchActWithHttpInfo(id, createTcgMatchActRequest: createTcgMatchActRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TcgResponse',) as TcgResponse;
     
     }
-    return Future<TcgResponse>.value();
+    return null;
   }
 
   /// Join an open 1v1 challenge with one of your decks.
@@ -217,24 +199,18 @@ class TCGApi {
   /// * [String] id (required):
   ///
   /// * [DeckIdRequest] deckIdRequest:
-  Future<Response> createTcgMatchJoinWithHttpInfo(String id, { DeckIdRequest deckIdRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createTcgMatchJoinWithHttpInfo(String id, { DeckIdRequest? deckIdRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/matches/{id}/join'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = deckIdRequest;
+    Object? postBody = deckIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -245,8 +221,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -257,19 +233,19 @@ class TCGApi {
   /// * [String] id (required):
   ///
   /// * [DeckIdRequest] deckIdRequest:
-  Future<TcgResponse> createTcgMatchJoin(String id, { DeckIdRequest deckIdRequest, }) async {
-    final response = await createTcgMatchJoinWithHttpInfo(id,  deckIdRequest: deckIdRequest, );
+  Future<TcgResponse?> createTcgMatchJoin(String id, { DeckIdRequest? deckIdRequest, Future<void>? abortTrigger, }) async {
+    final response = await createTcgMatchJoinWithHttpInfo(id, deckIdRequest: deckIdRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TcgResponse',) as TcgResponse;
     
     }
-    return Future<TcgResponse>.value();
+    return null;
   }
 
   /// Open one of your earned packs: its eight cards join your collection.
@@ -279,24 +255,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createTcgPackOpenWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createTcgPackOpenWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/packs/{id}/open'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -307,8 +277,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -317,19 +287,19 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateTcgPackOpenResponse> createTcgPackOpen(String id,) async {
-    final response = await createTcgPackOpenWithHttpInfo(id,);
+  Future<CreateTcgPackOpenResponse?> createTcgPackOpen(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createTcgPackOpenWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateTcgPackOpenResponse',) as CreateTcgPackOpenResponse;
     
     }
-    return Future<CreateTcgPackOpenResponse>.value();
+    return null;
   }
 
   /// Start a practice match against the house bot with one of your decks.
@@ -341,24 +311,18 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [DeckIdRequest] deckIdRequest:
-  Future<Response> createTcgPracticeWithHttpInfo(String game, { DeckIdRequest deckIdRequest, }) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> createTcgPracticeWithHttpInfo(String game, { DeckIdRequest? deckIdRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/practice'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody = deckIdRequest;
+    Object? postBody = deckIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -369,8 +333,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -381,19 +345,19 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [DeckIdRequest] deckIdRequest:
-  Future<TcgResponse> createTcgPractice(String game, { DeckIdRequest deckIdRequest, }) async {
-    final response = await createTcgPracticeWithHttpInfo(game,  deckIdRequest: deckIdRequest, );
+  Future<TcgResponse?> createTcgPractice(String game, { DeckIdRequest? deckIdRequest, Future<void>? abortTrigger, }) async {
+    final response = await createTcgPracticeWithHttpInfo(game, deckIdRequest: deckIdRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TcgResponse',) as TcgResponse;
     
     }
-    return Future<TcgResponse>.value();
+    return null;
   }
 
   /// Join the ranked queue with an owned, legal deck (free). Returns the match at once when an opponent fits.
@@ -405,24 +369,18 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [DeckIdRequest] deckIdRequest:
-  Future<Response> createTcgQueueWithHttpInfo(String game, { DeckIdRequest deckIdRequest, }) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> createTcgQueueWithHttpInfo(String game, { DeckIdRequest? deckIdRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/queue'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody = deckIdRequest;
+    Object? postBody = deckIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -433,8 +391,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -445,19 +403,19 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [DeckIdRequest] deckIdRequest:
-  Future<CreateTcgQueueResponse> createTcgQueue(String game, { DeckIdRequest deckIdRequest, }) async {
-    final response = await createTcgQueueWithHttpInfo(game,  deckIdRequest: deckIdRequest, );
+  Future<CreateTcgQueueResponse?> createTcgQueue(String game, { DeckIdRequest? deckIdRequest, Future<void>? abortTrigger, }) async {
+    final response = await createTcgQueueWithHttpInfo(game, deckIdRequest: deckIdRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateTcgQueueResponse',) as CreateTcgQueueResponse;
     
     }
-    return Future<CreateTcgQueueResponse>.value();
+    return null;
   }
 
   /// Claim the free starter deck for a game, choosing its faction (once per account; account-bound, untradeable).
@@ -469,24 +427,18 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [CreateTcgStarterRequest] createTcgStarterRequest:
-  Future<Response> createTcgStarterWithHttpInfo(String game, { CreateTcgStarterRequest createTcgStarterRequest, }) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> createTcgStarterWithHttpInfo(String game, { CreateTcgStarterRequest? createTcgStarterRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/starter'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody = createTcgStarterRequest;
+    Object? postBody = createTcgStarterRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -497,8 +449,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -509,19 +461,19 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [CreateTcgStarterRequest] createTcgStarterRequest:
-  Future<CreateTcgStarterResponse> createTcgStarter(String game, { CreateTcgStarterRequest createTcgStarterRequest, }) async {
-    final response = await createTcgStarterWithHttpInfo(game,  createTcgStarterRequest: createTcgStarterRequest, );
+  Future<CreateTcgStarterResponse?> createTcgStarter(String game, { CreateTcgStarterRequest? createTcgStarterRequest, Future<void>? abortTrigger, }) async {
+    final response = await createTcgStarterWithHttpInfo(game, createTcgStarterRequest: createTcgStarterRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateTcgStarterResponse',) as CreateTcgStarterResponse;
     
     }
-    return Future<CreateTcgStarterResponse>.value();
+    return null;
   }
 
   /// Sit at a table with your free starter deck (claimed now if you never did: starter names it, else one is picked for you): joins the oldest open 1v1 challenge, or opens one; already waiting, your own seat back.
@@ -533,24 +485,18 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [CreateTcgTableRequest] createTcgTableRequest:
-  Future<Response> createTcgTableWithHttpInfo(String game, { CreateTcgTableRequest createTcgTableRequest, }) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> createTcgTableWithHttpInfo(String game, { CreateTcgTableRequest? createTcgTableRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/table'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody = createTcgTableRequest;
+    Object? postBody = createTcgTableRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -561,8 +507,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -573,19 +519,19 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [CreateTcgTableRequest] createTcgTableRequest:
-  Future<TcgResponse> createTcgTable(String game, { CreateTcgTableRequest createTcgTableRequest, }) async {
-    final response = await createTcgTableWithHttpInfo(game,  createTcgTableRequest: createTcgTableRequest, );
+  Future<TcgResponse?> createTcgTable(String game, { CreateTcgTableRequest? createTcgTableRequest, Future<void>? abortTrigger, }) async {
+    final response = await createTcgTableWithHttpInfo(game, createTcgTableRequest: createTcgTableRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TcgResponse',) as TcgResponse;
     
     }
-    return Future<TcgResponse>.value();
+    return null;
   }
 
   /// Host a Swiss tournament: name, optional top cut (4 or 8), round length, player cap and start time.
@@ -597,24 +543,18 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [CreateTcgTournamentRequest] createTcgTournamentRequest:
-  Future<Response> createTcgTournamentWithHttpInfo(String game, { CreateTcgTournamentRequest createTcgTournamentRequest, }) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> createTcgTournamentWithHttpInfo(String game, { CreateTcgTournamentRequest? createTcgTournamentRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/tournaments'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody = createTcgTournamentRequest;
+    Object? postBody = createTcgTournamentRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -625,8 +565,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -637,19 +577,19 @@ class TCGApi {
   /// * [String] game (required):
   ///
   /// * [CreateTcgTournamentRequest] createTcgTournamentRequest:
-  Future<CreateTcgTournamentResponse> createTcgTournament(String game, { CreateTcgTournamentRequest createTcgTournamentRequest, }) async {
-    final response = await createTcgTournamentWithHttpInfo(game,  createTcgTournamentRequest: createTcgTournamentRequest, );
+  Future<CreateTcgTournamentResponse?> createTcgTournament(String game, { CreateTcgTournamentRequest? createTcgTournamentRequest, Future<void>? abortTrigger, }) async {
+    final response = await createTcgTournamentWithHttpInfo(game, createTcgTournamentRequest: createTcgTournamentRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateTcgTournamentResponse',) as CreateTcgTournamentResponse;
     
     }
-    return Future<CreateTcgTournamentResponse>.value();
+    return null;
   }
 
   /// Leave a tournament before it starts, or drop from it (your results stand).
@@ -659,24 +599,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createTcgTournamentDropWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createTcgTournamentDropWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/tournaments/{id}/drop'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -687,8 +621,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -697,19 +631,19 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<TcgTournamentResponse> createTcgTournamentDrop(String id,) async {
-    final response = await createTcgTournamentDropWithHttpInfo(id,);
+  Future<TcgTournamentResponse?> createTcgTournamentDrop(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createTcgTournamentDropWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TcgTournamentResponse',) as TcgTournamentResponse;
     
     }
-    return Future<TcgTournamentResponse>.value();
+    return null;
   }
 
   /// Enter a tournament with an owned, legal deck before it starts.
@@ -721,24 +655,18 @@ class TCGApi {
   /// * [String] id (required):
   ///
   /// * [DeckIdRequest] deckIdRequest:
-  Future<Response> createTcgTournamentRegisterWithHttpInfo(String id, { DeckIdRequest deckIdRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createTcgTournamentRegisterWithHttpInfo(String id, { DeckIdRequest? deckIdRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/tournaments/{id}/register'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = deckIdRequest;
+    Object? postBody = deckIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -749,8 +677,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -761,19 +689,19 @@ class TCGApi {
   /// * [String] id (required):
   ///
   /// * [DeckIdRequest] deckIdRequest:
-  Future<TcgTournamentResponse> createTcgTournamentRegister(String id, { DeckIdRequest deckIdRequest, }) async {
-    final response = await createTcgTournamentRegisterWithHttpInfo(id,  deckIdRequest: deckIdRequest, );
+  Future<TcgTournamentResponse?> createTcgTournamentRegister(String id, { DeckIdRequest? deckIdRequest, Future<void>? abortTrigger, }) async {
+    final response = await createTcgTournamentRegisterWithHttpInfo(id, deckIdRequest: deckIdRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TcgTournamentResponse',) as TcgTournamentResponse;
     
     }
-    return Future<TcgTournamentResponse>.value();
+    return null;
   }
 
   /// As the host, start the tournament: Swiss rounds are sized to the field and round 1 is dealt.
@@ -783,24 +711,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createTcgTournamentStartWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createTcgTournamentStartWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/tournaments/{id}/start'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -811,8 +733,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -821,19 +743,19 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<TcgTournamentResponse> createTcgTournamentStart(String id,) async {
-    final response = await createTcgTournamentStartWithHttpInfo(id,);
+  Future<TcgTournamentResponse?> createTcgTournamentStart(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createTcgTournamentStartWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TcgTournamentResponse',) as TcgTournamentResponse;
     
     }
-    return Future<TcgTournamentResponse>.value();
+    return null;
   }
 
   /// Delete one of your decks.
@@ -843,24 +765,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteTcgDeckWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteTcgDeckWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/decks/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -871,8 +787,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -881,8 +797,8 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<void> deleteTcgDeck(String id,) async {
-    final response = await deleteTcgDeckWithHttpInfo(id,);
+  Future<void> deleteTcgDeck(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteTcgDeckWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -895,24 +811,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> deleteTcgQueueWithHttpInfo(String game,) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> deleteTcgQueueWithHttpInfo(String game, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/queue'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -923,8 +833,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -933,8 +843,8 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<void> deleteTcgQueue(String game,) async {
-    final response = await deleteTcgQueueWithHttpInfo(game,);
+  Future<void> deleteTcgQueue(String game, { Future<void>? abortTrigger, }) async {
+    final response = await deleteTcgQueueWithHttpInfo(game, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
@@ -947,24 +857,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getTcgCreatorGamePrintWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getTcgCreatorGamePrintWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/creator/games/{id}/print'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -975,8 +879,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -985,19 +889,19 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetTcgCreatorGamePrintResponse> getTcgCreatorGamePrint(String id,) async {
-    final response = await getTcgCreatorGamePrintWithHttpInfo(id,);
+  Future<GetTcgCreatorGamePrintResponse?> getTcgCreatorGamePrint(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getTcgCreatorGamePrintWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTcgCreatorGamePrintResponse',) as GetTcgCreatorGamePrintResponse;
     
     }
-    return Future<GetTcgCreatorGamePrintResponse>.value();
+    return null;
   }
 
   /// A PDF of your own creator card game (owner only): kind set | sheet | proof; ?version=, ?paper=letter|a4, ?card= for a proof. Binary (application/pdf).
@@ -1009,28 +913,19 @@ class TCGApi {
   /// * [String] id (required):
   ///
   /// * [String] kind (required):
-  Future<Response> getTcgCreatorGamePrintByKindWithHttpInfo(String id, String kind,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (kind == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: kind');
-    }
-
+  Future<Response> getTcgCreatorGamePrintByKindWithHttpInfo(String id, String kind, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/creator/games/{id}/print/{kind}'
       .replaceAll('{id}', id)
       .replaceAll('{kind}', kind);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1041,8 +936,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1053,19 +948,19 @@ class TCGApi {
   /// * [String] id (required):
   ///
   /// * [String] kind (required):
-  Future<MultipartFile> getTcgCreatorGamePrintByKind(String id, String kind,) async {
-    final response = await getTcgCreatorGamePrintByKindWithHttpInfo(id, kind,);
+  Future<MultipartFile?> getTcgCreatorGamePrintByKind(String id, String kind, { Future<void>? abortTrigger, }) async {
+    final response = await getTcgCreatorGamePrintByKindWithHttpInfo(id, kind, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'MultipartFile',) as MultipartFile;
     
     }
-    return Future<MultipartFile>.value();
+    return null;
   }
 
   /// The season's ranked leaderboard for a game: place, rating, tier and record (named only where the player chose to be).
@@ -1075,24 +970,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> getTcgLadderWithHttpInfo(String game,) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> getTcgLadderWithHttpInfo(String game, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/ladder'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1103,8 +992,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1113,19 +1002,19 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<GetTcgLadderResponse> getTcgLadder(String game,) async {
-    final response = await getTcgLadderWithHttpInfo(game,);
+  Future<GetTcgLadderResponse?> getTcgLadder(String game, { Future<void>? abortTrigger, }) async {
+    final response = await getTcgLadderWithHttpInfo(game, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTcgLadderResponse',) as GetTcgLadderResponse;
     
     }
-    return Future<GetTcgLadderResponse>.value();
+    return null;
   }
 
   /// Your ranked rating, tier, place and record this season, and whether you are queued.
@@ -1135,24 +1024,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> getTcgLadderMeWithHttpInfo(String game,) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> getTcgLadderMeWithHttpInfo(String game, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/ladder/me'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1163,8 +1046,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1173,19 +1056,19 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<GetTcgLadderMeResponse> getTcgLadderMe(String game,) async {
-    final response = await getTcgLadderMeWithHttpInfo(game,);
+  Future<GetTcgLadderMeResponse?> getTcgLadderMe(String game, { Future<void>? abortTrigger, }) async {
+    final response = await getTcgLadderMeWithHttpInfo(game, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTcgLadderMeResponse',) as GetTcgLadderMeResponse;
     
     }
-    return Future<GetTcgLadderMeResponse>.value();
+    return null;
   }
 
   /// Your recent matches, and open challenges you could join.
@@ -1195,24 +1078,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> getTcgMatchWithHttpInfo(String game,) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> getTcgMatchWithHttpInfo(String game, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/matches'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1223,8 +1100,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1233,19 +1110,19 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<GetTcgMatchResponse> getTcgMatch(String game,) async {
-    final response = await getTcgMatchWithHttpInfo(game,);
+  Future<GetTcgMatchResponse?> getTcgMatch(String game, { Future<void>? abortTrigger, }) async {
+    final response = await getTcgMatchWithHttpInfo(game, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTcgMatchResponse',) as GetTcgMatchResponse;
     
     }
-    return Future<GetTcgMatchResponse>.value();
+    return null;
   }
 
   /// Your view of a match (no hidden information) and, on your turn, every legal move.
@@ -1255,24 +1132,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getTcgMatchByIdWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getTcgMatchByIdWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/matches/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1283,8 +1154,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1293,19 +1164,19 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<TcgResponse> getTcgMatchById(String id,) async {
-    final response = await getTcgMatchByIdWithHttpInfo(id,);
+  Future<TcgResponse?> getTcgMatchById(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getTcgMatchByIdWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TcgResponse',) as TcgResponse;
     
     }
-    return Future<TcgResponse>.value();
+    return null;
   }
 
   /// Your starter faction, collection (card id -> copies), decks and earned packs.
@@ -1315,24 +1186,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> getTcgMeWithHttpInfo(String game,) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> getTcgMeWithHttpInfo(String game, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/me'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1343,8 +1208,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1353,19 +1218,19 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<GetTcgMeResponse> getTcgMe(String game,) async {
-    final response = await getTcgMeWithHttpInfo(game,);
+  Future<GetTcgMeResponse?> getTcgMe(String game, { Future<void>? abortTrigger, }) async {
+    final response = await getTcgMeWithHttpInfo(game, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTcgMeResponse',) as GetTcgMeResponse;
     
     }
-    return Future<GetTcgMeResponse>.value();
+    return null;
   }
 
   /// Print files for one of Crossly's own card games: a card proof (template), 3 x 3 Letter/A4 home sheets with crop marks, and the set's print file (63 x 88 mm, 3 mm bleed).
@@ -1375,24 +1240,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> getTcgPrintWithHttpInfo(String game,) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> getTcgPrintWithHttpInfo(String game, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/print'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1403,8 +1262,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1413,19 +1272,19 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<GetTcgPrintResponse> getTcgPrint(String game,) async {
-    final response = await getTcgPrintWithHttpInfo(game,);
+  Future<GetTcgPrintResponse?> getTcgPrint(String game, { Future<void>? abortTrigger, }) async {
+    final response = await getTcgPrintWithHttpInfo(game, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTcgPrintResponse',) as GetTcgPrintResponse;
     
     }
-    return Future<GetTcgPrintResponse>.value();
+    return null;
   }
 
   /// A tournament's standings (points, opponents' and game win %), this round's pairings and your seat.
@@ -1435,24 +1294,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getTcgTournamentWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getTcgTournamentWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/tournaments/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1463,8 +1316,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1473,19 +1326,19 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<TcgTournamentResponse> getTcgTournament(String id,) async {
-    final response = await getTcgTournamentWithHttpInfo(id,);
+  Future<TcgTournamentResponse?> getTcgTournament(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getTcgTournamentWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TcgTournamentResponse',) as TcgTournamentResponse;
     
     }
-    return Future<TcgTournamentResponse>.value();
+    return null;
   }
 
   /// The game's card pool: every card with its rules text, stats, rarity and collector number.
@@ -1495,24 +1348,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> listTcgCardsWithHttpInfo(String game,) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> listTcgCardsWithHttpInfo(String game, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/cards'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1523,8 +1370,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1533,36 +1380,35 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<ListTcgCardsResponse> listTcgCards(String game,) async {
-    final response = await listTcgCardsWithHttpInfo(game,);
+  Future<ListTcgCardsResponse?> listTcgCards(String game, { Future<void>? abortTrigger, }) async {
+    final response = await listTcgCardsWithHttpInfo(game, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListTcgCardsResponse',) as ListTcgCardsResponse;
     
     }
-    return Future<ListTcgCardsResponse>.value();
+    return null;
   }
 
   /// Crossly's own card games: id, name, seats and card count.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listTcgGamesWithHttpInfo() async {
+  Future<Response> listTcgGamesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/games';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1573,25 +1419,25 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Crossly's own card games: id, name, seats and card count.
-  Future<ListTcgGamesResponse> listTcgGames() async {
-    final response = await listTcgGamesWithHttpInfo();
+  Future<ListTcgGamesResponse?> listTcgGames({ Future<void>? abortTrigger, }) async {
+    final response = await listTcgGamesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListTcgGamesResponse',) as ListTcgGamesResponse;
     
     }
-    return Future<ListTcgGamesResponse>.value();
+    return null;
   }
 
   /// A game's recent and upcoming Swiss tournaments (free to enter; prizes are earned packs).
@@ -1601,24 +1447,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<Response> listTcgTournamentsWithHttpInfo(String game,) async {
-    // Verify required params are set.
-    if (game == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: game');
-    }
-
+  Future<Response> listTcgTournamentsWithHttpInfo(String game, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/tcg/{game}/tournaments'
       .replaceAll('{game}', game);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1629,8 +1469,8 @@ class TCGApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1639,18 +1479,18 @@ class TCGApi {
   /// Parameters:
   ///
   /// * [String] game (required):
-  Future<ListTcgTournamentsResponse> listTcgTournaments(String game,) async {
-    final response = await listTcgTournamentsWithHttpInfo(game,);
+  Future<ListTcgTournamentsResponse?> listTcgTournaments(String game, { Future<void>? abortTrigger, }) async {
+    final response = await listTcgTournamentsWithHttpInfo(game, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListTcgTournamentsResponse',) as ListTcgTournamentsResponse;
     
     }
-    return Future<ListTcgTournamentsResponse>.value();
+    return null;
   }
 }

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateAiHelpRequestContext {
   /// Returns a new [CreateAiHelpRequestContext] instance.
   CreateAiHelpRequestContext({
-    @required this.title,
-    @required this.slug,
-    @required this.body,
+    required this.title,
+    required this.slug,
+    required this.body,
   });
 
   String title;
@@ -26,73 +26,102 @@ class CreateAiHelpRequestContext {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateAiHelpRequestContext &&
-     other.title == title &&
-     other.slug == slug &&
-     other.body == body;
+    other.title == title &&
+    other.slug == slug &&
+    other.body == body;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (title == null ? 0 : title.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (body == null ? 0 : body.hashCode);
+    // ignore: unnecessary_parenthesis
+    (title.hashCode) +
+    (slug.hashCode) +
+    (body.hashCode);
 
   @override
   String toString() => 'CreateAiHelpRequestContext[title=$title, slug=$slug, body=$body]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'title'] = title;
-      json[r'slug'] = slug;
-      json[r'body'] = body;
+      json[r'title'] = this.title;
+      json[r'slug'] = this.slug;
+      json[r'body'] = this.body;
     return json;
   }
 
   /// Returns a new [CreateAiHelpRequestContext] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateAiHelpRequestContext fromJson(dynamic value) {
+  static CreateAiHelpRequestContext? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'title'), 'Required key "CreateAiHelpRequestContext[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "CreateAiHelpRequestContext[title]" has a null value in JSON.');
+        assert(json.containsKey(r'slug'), 'Required key "CreateAiHelpRequestContext[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "CreateAiHelpRequestContext[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'body'), 'Required key "CreateAiHelpRequestContext[body]" is missing from JSON.');
+        assert(json[r'body'] != null, 'Required key "CreateAiHelpRequestContext[body]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateAiHelpRequestContext(
-        title: mapValueOfType<String>(json, r'title'),
-        slug: mapValueOfType<String>(json, r'slug'),
-        body: mapValueOfType<String>(json, r'body'),
+        title: mapValueOfType<String>(json, r'title')!,
+        slug: mapValueOfType<String>(json, r'slug')!,
+        body: mapValueOfType<String>(json, r'body')!,
       );
     }
     return null;
   }
 
-  static List<CreateAiHelpRequestContext> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateAiHelpRequestContext.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateAiHelpRequestContext>[];
+  static List<CreateAiHelpRequestContext> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateAiHelpRequestContext>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateAiHelpRequestContext.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateAiHelpRequestContext> mapFromJson(dynamic json) {
     final map = <String, CreateAiHelpRequestContext>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateAiHelpRequestContext.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateAiHelpRequestContext.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateAiHelpRequestContext-objects as value to a dart map
-  static Map<String, List<CreateAiHelpRequestContext>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateAiHelpRequestContext>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateAiHelpRequestContext>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateAiHelpRequestContext.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateAiHelpRequestContext.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'title',
+    'slug',
+    'body',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class CreateBuyerAgentSessionResponseBriefPending {
   /// Returns a new [CreateBuyerAgentSessionResponseBriefPending] instance.
   CreateBuyerAgentSessionResponseBriefPending({
-    @required this.kind,
-    @required this.purchaseId,
-    @required this.title,
-    @required this.reason,
-    @required this.note,
+    required this.kind,
+    required this.purchaseId,
+    required this.title,
+    required this.reason,
+    required this.note,
     this.sellerHandle,
   });
 
@@ -31,39 +31,41 @@ class CreateBuyerAgentSessionResponseBriefPending {
 
   String note;
 
-  String sellerHandle;
+  String? sellerHandle;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerAgentSessionResponseBriefPending &&
-     other.kind == kind &&
-     other.purchaseId == purchaseId &&
-     other.title == title &&
-     other.reason == reason &&
-     other.note == note &&
-     other.sellerHandle == sellerHandle;
+    other.kind == kind &&
+    other.purchaseId == purchaseId &&
+    other.title == title &&
+    other.reason == reason &&
+    other.note == note &&
+    other.sellerHandle == sellerHandle;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (purchaseId == null ? 0 : purchaseId.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (reason == null ? 0 : reason.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (sellerHandle == null ? 0 : sellerHandle.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (purchaseId.hashCode) +
+    (title.hashCode) +
+    (reason.hashCode) +
+    (note.hashCode) +
+    (sellerHandle == null ? 0 : sellerHandle!.hashCode);
 
   @override
   String toString() => 'CreateBuyerAgentSessionResponseBriefPending[kind=$kind, purchaseId=$purchaseId, title=$title, reason=$reason, note=$note, sellerHandle=$sellerHandle]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'purchaseId'] = purchaseId;
-      json[r'title'] = title;
-      json[r'reason'] = reason;
-      json[r'note'] = note;
-    if (sellerHandle != null) {
-      json[r'sellerHandle'] = sellerHandle;
+      json[r'kind'] = this.kind;
+      json[r'purchaseId'] = this.purchaseId;
+      json[r'title'] = this.title;
+      json[r'reason'] = this.reason;
+      json[r'note'] = this.note;
+    if (this.sellerHandle != null) {
+      json[r'sellerHandle'] = this.sellerHandle;
+    } else {
+      json[r'sellerHandle'] = null;
     }
     return json;
   }
@@ -71,85 +73,126 @@ class CreateBuyerAgentSessionResponseBriefPending {
   /// Returns a new [CreateBuyerAgentSessionResponseBriefPending] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerAgentSessionResponseBriefPending fromJson(dynamic value) {
+  static CreateBuyerAgentSessionResponseBriefPending? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "CreateBuyerAgentSessionResponseBriefPending[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreateBuyerAgentSessionResponseBriefPending[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'purchaseId'), 'Required key "CreateBuyerAgentSessionResponseBriefPending[purchaseId]" is missing from JSON.');
+        assert(json[r'purchaseId'] != null, 'Required key "CreateBuyerAgentSessionResponseBriefPending[purchaseId]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "CreateBuyerAgentSessionResponseBriefPending[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "CreateBuyerAgentSessionResponseBriefPending[title]" has a null value in JSON.');
+        assert(json.containsKey(r'reason'), 'Required key "CreateBuyerAgentSessionResponseBriefPending[reason]" is missing from JSON.');
+        assert(json[r'reason'] != null, 'Required key "CreateBuyerAgentSessionResponseBriefPending[reason]" has a null value in JSON.');
+        assert(json.containsKey(r'note'), 'Required key "CreateBuyerAgentSessionResponseBriefPending[note]" is missing from JSON.');
+        assert(json[r'note'] != null, 'Required key "CreateBuyerAgentSessionResponseBriefPending[note]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateBuyerAgentSessionResponseBriefPending(
-        kind: CreateBuyerAgentSessionResponseBriefPendingKindEnum.fromJson(json[r'kind']),
-        purchaseId: mapValueOfType<String>(json, r'purchaseId'),
-        title: mapValueOfType<String>(json, r'title'),
-        reason: mapValueOfType<String>(json, r'reason'),
-        note: mapValueOfType<String>(json, r'note'),
+        kind: CreateBuyerAgentSessionResponseBriefPendingKindEnum.fromJson(json[r'kind'])!,
+        purchaseId: mapValueOfType<String>(json, r'purchaseId')!,
+        title: mapValueOfType<String>(json, r'title')!,
+        reason: mapValueOfType<String>(json, r'reason')!,
+        note: mapValueOfType<String>(json, r'note')!,
         sellerHandle: mapValueOfType<String>(json, r'sellerHandle'),
       );
     }
     return null;
   }
 
-  static List<CreateBuyerAgentSessionResponseBriefPending> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerAgentSessionResponseBriefPending.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerAgentSessionResponseBriefPending>[];
+  static List<CreateBuyerAgentSessionResponseBriefPending> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerAgentSessionResponseBriefPending>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerAgentSessionResponseBriefPending.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerAgentSessionResponseBriefPending> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerAgentSessionResponseBriefPending>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerAgentSessionResponseBriefPending.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerAgentSessionResponseBriefPending.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerAgentSessionResponseBriefPending-objects as value to a dart map
-  static Map<String, List<CreateBuyerAgentSessionResponseBriefPending>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerAgentSessionResponseBriefPending>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerAgentSessionResponseBriefPending>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerAgentSessionResponseBriefPending.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerAgentSessionResponseBriefPending.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'purchaseId',
+    'title',
+    'reason',
+    'note',
+  };
 }
 
 
-class CreateBuyerAgentSessionResponseBriefPendingKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateBuyerAgentSessionResponseBriefPendingKindEnum._(this.value);
+enum CreateBuyerAgentSessionResponseBriefPendingKindEnum {
+  cancel._(r'cancel'),
+  return_._(r'return'),
+  dispute._(r'dispute'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateBuyerAgentSessionResponseBriefPendingKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cancel = CreateBuyerAgentSessionResponseBriefPendingKindEnum._(r'cancel');
-  static const return_ = CreateBuyerAgentSessionResponseBriefPendingKindEnum._(r'return');
-  static const dispute = CreateBuyerAgentSessionResponseBriefPendingKindEnum._(r'dispute');
+  /// Returns the instance of [CreateBuyerAgentSessionResponseBriefPendingKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateBuyerAgentSessionResponseBriefPendingKindEnum? fromJson(dynamic value) => CreateBuyerAgentSessionResponseBriefPendingKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateBuyerAgentSessionResponseBriefPendingKindEnum].
-  static const values = <CreateBuyerAgentSessionResponseBriefPendingKindEnum>[
-    cancel,
-    return_,
-    dispute,
-  ];
-
-  static CreateBuyerAgentSessionResponseBriefPendingKindEnum fromJson(dynamic value) =>
-    CreateBuyerAgentSessionResponseBriefPendingKindEnumTypeTransformer().decode(value);
-
-  static List<CreateBuyerAgentSessionResponseBriefPendingKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerAgentSessionResponseBriefPendingKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerAgentSessionResponseBriefPendingKindEnum>[];
+  /// Returns a [List] containing instances of [CreateBuyerAgentSessionResponseBriefPendingKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateBuyerAgentSessionResponseBriefPendingKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerAgentSessionResponseBriefPendingKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerAgentSessionResponseBriefPendingKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateBuyerAgentSessionResponseBriefPendingKindEnum] to String,
@@ -159,9 +202,10 @@ class CreateBuyerAgentSessionResponseBriefPendingKindEnumTypeTransformer {
 
   const CreateBuyerAgentSessionResponseBriefPendingKindEnumTypeTransformer._();
 
-  String encode(CreateBuyerAgentSessionResponseBriefPendingKindEnum data) => data.value;
+  String encode(CreateBuyerAgentSessionResponseBriefPendingKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateBuyerAgentSessionResponseBriefPendingKindEnum.
+  /// Returns the instance of [CreateBuyerAgentSessionResponseBriefPendingKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -169,14 +213,17 @@ class CreateBuyerAgentSessionResponseBriefPendingKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateBuyerAgentSessionResponseBriefPendingKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateBuyerAgentSessionResponseBriefPendingKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateBuyerAgentSessionResponseBriefPendingKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cancel': return CreateBuyerAgentSessionResponseBriefPendingKindEnum.cancel;
         case r'return': return CreateBuyerAgentSessionResponseBriefPendingKindEnum.return_;
         case r'dispute': return CreateBuyerAgentSessionResponseBriefPendingKindEnum.dispute;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -184,8 +231,8 @@ class CreateBuyerAgentSessionResponseBriefPendingKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateBuyerAgentSessionResponseBriefPendingKindEnumTypeTransformer] instance.
-  static CreateBuyerAgentSessionResponseBriefPendingKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateBuyerAgentSessionResponseBriefPendingKindEnumTypeTransformer? _instance;
 }
 
 

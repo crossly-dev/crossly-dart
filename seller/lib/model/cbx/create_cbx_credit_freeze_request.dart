@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateCbxCreditFreezeRequest {
   /// Returns a new [CreateCbxCreditFreezeRequest] instance.
   CreateCbxCreditFreezeRequest({
-    @required this.sellerUserId,
-    @required this.reason,
+    required this.sellerUserId,
+    required this.reason,
   });
 
   String sellerUserId;
@@ -23,69 +23,95 @@ class CreateCbxCreditFreezeRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCbxCreditFreezeRequest &&
-     other.sellerUserId == sellerUserId &&
-     other.reason == reason;
+    other.sellerUserId == sellerUserId &&
+    other.reason == reason;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (reason == null ? 0 : reason.hashCode);
+    // ignore: unnecessary_parenthesis
+    (sellerUserId.hashCode) +
+    (reason.hashCode);
 
   @override
   String toString() => 'CreateCbxCreditFreezeRequest[sellerUserId=$sellerUserId, reason=$reason]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'sellerUserId'] = sellerUserId;
-      json[r'reason'] = reason;
+      json[r'sellerUserId'] = this.sellerUserId;
+      json[r'reason'] = this.reason;
     return json;
   }
 
   /// Returns a new [CreateCbxCreditFreezeRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateCbxCreditFreezeRequest fromJson(dynamic value) {
+  static CreateCbxCreditFreezeRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'sellerUserId'), 'Required key "CreateCbxCreditFreezeRequest[sellerUserId]" is missing from JSON.');
+        assert(json[r'sellerUserId'] != null, 'Required key "CreateCbxCreditFreezeRequest[sellerUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'reason'), 'Required key "CreateCbxCreditFreezeRequest[reason]" is missing from JSON.');
+        assert(json[r'reason'] != null, 'Required key "CreateCbxCreditFreezeRequest[reason]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateCbxCreditFreezeRequest(
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
-        reason: mapValueOfType<String>(json, r'reason'),
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId')!,
+        reason: mapValueOfType<String>(json, r'reason')!,
       );
     }
     return null;
   }
 
-  static List<CreateCbxCreditFreezeRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCbxCreditFreezeRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCbxCreditFreezeRequest>[];
+  static List<CreateCbxCreditFreezeRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCbxCreditFreezeRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCbxCreditFreezeRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateCbxCreditFreezeRequest> mapFromJson(dynamic json) {
     final map = <String, CreateCbxCreditFreezeRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateCbxCreditFreezeRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateCbxCreditFreezeRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateCbxCreditFreezeRequest-objects as value to a dart map
-  static Map<String, List<CreateCbxCreditFreezeRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateCbxCreditFreezeRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateCbxCreditFreezeRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateCbxCreditFreezeRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateCbxCreditFreezeRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'sellerUserId',
+    'reason',
+  };
 }
 

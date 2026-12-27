@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,22 +13,22 @@ part of openapi.api;
 class GetAnalyticSegmentByKeyResponseDataRow {
   /// Returns a new [GetAnalyticSegmentByKeyResponseDataRow] instance.
   GetAnalyticSegmentByKeyResponseDataRow({
-    @required this.key,
-    @required this.label,
-    @required this.listedCount,
-    @required this.activeCount,
-    @required this.unitsSold,
-    @required this.sellThrough,
+    required this.key,
+    required this.label,
+    required this.listedCount,
+    required this.activeCount,
+    required this.unitsSold,
+    required this.sellThrough,
     this.medianDaysToSell,
-    @required this.netSalesCents,
+    required this.netSalesCents,
     this.netProfitCents,
     this.marginRate,
     this.roi,
     this.aspCents,
     this.avgDiscountFromAskRate,
     this.avgShippingCostCents,
-    @required this.share,
-    @required this.lowSample,
+    required this.share,
+    required this.lowSample,
   });
 
   String key;
@@ -43,22 +43,22 @@ class GetAnalyticSegmentByKeyResponseDataRow {
 
   GetAnalyticDashboardResponseSellThroughCohort sellThrough;
 
-  num medianDaysToSell;
+  num? medianDaysToSell;
 
   num netSalesCents;
 
-  num netProfitCents;
+  num? netProfitCents;
 
-  num marginRate;
+  num? marginRate;
 
-  num roi;
+  num? roi;
 
-  num aspCents;
+  num? aspCents;
 
-  num avgDiscountFromAskRate;
+  num? avgDiscountFromAskRate;
 
   /// Average seller shipping cost per completed sale (the label), null with no sales.
-  num avgShippingCostCents;
+  num? avgShippingCostCents;
 
   num share;
 
@@ -67,163 +67,214 @@ class GetAnalyticSegmentByKeyResponseDataRow {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticSegmentByKeyResponseDataRow &&
-     other.key == key &&
-     other.label == label &&
-     other.listedCount == listedCount &&
-     other.activeCount == activeCount &&
-     other.unitsSold == unitsSold &&
-     other.sellThrough == sellThrough &&
-     other.medianDaysToSell == medianDaysToSell &&
-     other.netSalesCents == netSalesCents &&
-     other.netProfitCents == netProfitCents &&
-     other.marginRate == marginRate &&
-     other.roi == roi &&
-     other.aspCents == aspCents &&
-     other.avgDiscountFromAskRate == avgDiscountFromAskRate &&
-     other.avgShippingCostCents == avgShippingCostCents &&
-     other.share == share &&
-     other.lowSample == lowSample;
+    other.key == key &&
+    other.label == label &&
+    other.listedCount == listedCount &&
+    other.activeCount == activeCount &&
+    other.unitsSold == unitsSold &&
+    other.sellThrough == sellThrough &&
+    other.medianDaysToSell == medianDaysToSell &&
+    other.netSalesCents == netSalesCents &&
+    other.netProfitCents == netProfitCents &&
+    other.marginRate == marginRate &&
+    other.roi == roi &&
+    other.aspCents == aspCents &&
+    other.avgDiscountFromAskRate == avgDiscountFromAskRate &&
+    other.avgShippingCostCents == avgShippingCostCents &&
+    other.share == share &&
+    other.lowSample == lowSample;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (listedCount == null ? 0 : listedCount.hashCode) +
-    (activeCount == null ? 0 : activeCount.hashCode) +
-    (unitsSold == null ? 0 : unitsSold.hashCode) +
-    (sellThrough == null ? 0 : sellThrough.hashCode) +
-    (medianDaysToSell == null ? 0 : medianDaysToSell.hashCode) +
-    (netSalesCents == null ? 0 : netSalesCents.hashCode) +
-    (netProfitCents == null ? 0 : netProfitCents.hashCode) +
-    (marginRate == null ? 0 : marginRate.hashCode) +
-    (roi == null ? 0 : roi.hashCode) +
-    (aspCents == null ? 0 : aspCents.hashCode) +
-    (avgDiscountFromAskRate == null ? 0 : avgDiscountFromAskRate.hashCode) +
-    (avgShippingCostCents == null ? 0 : avgShippingCostCents.hashCode) +
-    (share == null ? 0 : share.hashCode) +
-    (lowSample == null ? 0 : lowSample.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (label.hashCode) +
+    (listedCount.hashCode) +
+    (activeCount.hashCode) +
+    (unitsSold.hashCode) +
+    (sellThrough.hashCode) +
+    (medianDaysToSell == null ? 0 : medianDaysToSell!.hashCode) +
+    (netSalesCents.hashCode) +
+    (netProfitCents == null ? 0 : netProfitCents!.hashCode) +
+    (marginRate == null ? 0 : marginRate!.hashCode) +
+    (roi == null ? 0 : roi!.hashCode) +
+    (aspCents == null ? 0 : aspCents!.hashCode) +
+    (avgDiscountFromAskRate == null ? 0 : avgDiscountFromAskRate!.hashCode) +
+    (avgShippingCostCents == null ? 0 : avgShippingCostCents!.hashCode) +
+    (share.hashCode) +
+    (lowSample.hashCode);
 
   @override
   String toString() => 'GetAnalyticSegmentByKeyResponseDataRow[key=$key, label=$label, listedCount=$listedCount, activeCount=$activeCount, unitsSold=$unitsSold, sellThrough=$sellThrough, medianDaysToSell=$medianDaysToSell, netSalesCents=$netSalesCents, netProfitCents=$netProfitCents, marginRate=$marginRate, roi=$roi, aspCents=$aspCents, avgDiscountFromAskRate=$avgDiscountFromAskRate, avgShippingCostCents=$avgShippingCostCents, share=$share, lowSample=$lowSample]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'label'] = label;
-      json[r'listedCount'] = listedCount;
-      json[r'activeCount'] = activeCount;
-      json[r'unitsSold'] = unitsSold;
-      json[r'sellThrough'] = sellThrough;
-    if (medianDaysToSell != null) {
-      json[r'medianDaysToSell'] = medianDaysToSell;
+      json[r'key'] = this.key;
+      json[r'label'] = this.label;
+      json[r'listedCount'] = this.listedCount;
+      json[r'activeCount'] = this.activeCount;
+      json[r'unitsSold'] = this.unitsSold;
+      json[r'sellThrough'] = this.sellThrough;
+    if (this.medianDaysToSell != null) {
+      json[r'medianDaysToSell'] = this.medianDaysToSell;
+    } else {
+      json[r'medianDaysToSell'] = null;
     }
-      json[r'netSalesCents'] = netSalesCents;
-    if (netProfitCents != null) {
-      json[r'netProfitCents'] = netProfitCents;
+      json[r'netSalesCents'] = this.netSalesCents;
+    if (this.netProfitCents != null) {
+      json[r'netProfitCents'] = this.netProfitCents;
+    } else {
+      json[r'netProfitCents'] = null;
     }
-    if (marginRate != null) {
-      json[r'marginRate'] = marginRate;
+    if (this.marginRate != null) {
+      json[r'marginRate'] = this.marginRate;
+    } else {
+      json[r'marginRate'] = null;
     }
-    if (roi != null) {
-      json[r'roi'] = roi;
+    if (this.roi != null) {
+      json[r'roi'] = this.roi;
+    } else {
+      json[r'roi'] = null;
     }
-    if (aspCents != null) {
-      json[r'aspCents'] = aspCents;
+    if (this.aspCents != null) {
+      json[r'aspCents'] = this.aspCents;
+    } else {
+      json[r'aspCents'] = null;
     }
-    if (avgDiscountFromAskRate != null) {
-      json[r'avgDiscountFromAskRate'] = avgDiscountFromAskRate;
+    if (this.avgDiscountFromAskRate != null) {
+      json[r'avgDiscountFromAskRate'] = this.avgDiscountFromAskRate;
+    } else {
+      json[r'avgDiscountFromAskRate'] = null;
     }
-    if (avgShippingCostCents != null) {
-      json[r'avgShippingCostCents'] = avgShippingCostCents;
+    if (this.avgShippingCostCents != null) {
+      json[r'avgShippingCostCents'] = this.avgShippingCostCents;
+    } else {
+      json[r'avgShippingCostCents'] = null;
     }
-      json[r'share'] = share;
-      json[r'lowSample'] = lowSample;
+      json[r'share'] = this.share;
+      json[r'lowSample'] = this.lowSample;
     return json;
   }
 
   /// Returns a new [GetAnalyticSegmentByKeyResponseDataRow] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticSegmentByKeyResponseDataRow fromJson(dynamic value) {
+  static GetAnalyticSegmentByKeyResponseDataRow? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "GetAnalyticSegmentByKeyResponseDataRow[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetAnalyticSegmentByKeyResponseDataRow[key]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "GetAnalyticSegmentByKeyResponseDataRow[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "GetAnalyticSegmentByKeyResponseDataRow[label]" has a null value in JSON.');
+        assert(json.containsKey(r'listedCount'), 'Required key "GetAnalyticSegmentByKeyResponseDataRow[listedCount]" is missing from JSON.');
+        assert(json[r'listedCount'] != null, 'Required key "GetAnalyticSegmentByKeyResponseDataRow[listedCount]" has a null value in JSON.');
+        assert(json.containsKey(r'activeCount'), 'Required key "GetAnalyticSegmentByKeyResponseDataRow[activeCount]" is missing from JSON.');
+        assert(json[r'activeCount'] != null, 'Required key "GetAnalyticSegmentByKeyResponseDataRow[activeCount]" has a null value in JSON.');
+        assert(json.containsKey(r'unitsSold'), 'Required key "GetAnalyticSegmentByKeyResponseDataRow[unitsSold]" is missing from JSON.');
+        assert(json[r'unitsSold'] != null, 'Required key "GetAnalyticSegmentByKeyResponseDataRow[unitsSold]" has a null value in JSON.');
+        assert(json.containsKey(r'sellThrough'), 'Required key "GetAnalyticSegmentByKeyResponseDataRow[sellThrough]" is missing from JSON.');
+        assert(json[r'sellThrough'] != null, 'Required key "GetAnalyticSegmentByKeyResponseDataRow[sellThrough]" has a null value in JSON.');
+        assert(json.containsKey(r'netSalesCents'), 'Required key "GetAnalyticSegmentByKeyResponseDataRow[netSalesCents]" is missing from JSON.');
+        assert(json[r'netSalesCents'] != null, 'Required key "GetAnalyticSegmentByKeyResponseDataRow[netSalesCents]" has a null value in JSON.');
+        assert(json.containsKey(r'share'), 'Required key "GetAnalyticSegmentByKeyResponseDataRow[share]" is missing from JSON.');
+        assert(json[r'share'] != null, 'Required key "GetAnalyticSegmentByKeyResponseDataRow[share]" has a null value in JSON.');
+        assert(json.containsKey(r'lowSample'), 'Required key "GetAnalyticSegmentByKeyResponseDataRow[lowSample]" is missing from JSON.');
+        assert(json[r'lowSample'] != null, 'Required key "GetAnalyticSegmentByKeyResponseDataRow[lowSample]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAnalyticSegmentByKeyResponseDataRow(
-        key: mapValueOfType<String>(json, r'key'),
-        label: mapValueOfType<String>(json, r'label'),
-        listedCount: json[r'listedCount'] == null
-          ? null
-          : num.parse(json[r'listedCount'].toString()),
-        activeCount: json[r'activeCount'] == null
-          ? null
-          : num.parse(json[r'activeCount'].toString()),
-        unitsSold: json[r'unitsSold'] == null
-          ? null
-          : num.parse(json[r'unitsSold'].toString()),
-        sellThrough: GetAnalyticDashboardResponseSellThroughCohort.fromJson(json[r'sellThrough']),
+        key: mapValueOfType<String>(json, r'key')!,
+        label: mapValueOfType<String>(json, r'label')!,
+        listedCount: num.parse('${json[r'listedCount']}'),
+        activeCount: num.parse('${json[r'activeCount']}'),
+        unitsSold: num.parse('${json[r'unitsSold']}'),
+        sellThrough: GetAnalyticDashboardResponseSellThroughCohort.fromJson(json[r'sellThrough'])!,
         medianDaysToSell: json[r'medianDaysToSell'] == null
-          ? null
-          : num.parse(json[r'medianDaysToSell'].toString()),
-        netSalesCents: json[r'netSalesCents'] == null
-          ? null
-          : num.parse(json[r'netSalesCents'].toString()),
+            ? null
+            : num.parse('${json[r'medianDaysToSell']}'),
+        netSalesCents: num.parse('${json[r'netSalesCents']}'),
         netProfitCents: json[r'netProfitCents'] == null
-          ? null
-          : num.parse(json[r'netProfitCents'].toString()),
+            ? null
+            : num.parse('${json[r'netProfitCents']}'),
         marginRate: json[r'marginRate'] == null
-          ? null
-          : num.parse(json[r'marginRate'].toString()),
+            ? null
+            : num.parse('${json[r'marginRate']}'),
         roi: json[r'roi'] == null
-          ? null
-          : num.parse(json[r'roi'].toString()),
+            ? null
+            : num.parse('${json[r'roi']}'),
         aspCents: json[r'aspCents'] == null
-          ? null
-          : num.parse(json[r'aspCents'].toString()),
+            ? null
+            : num.parse('${json[r'aspCents']}'),
         avgDiscountFromAskRate: json[r'avgDiscountFromAskRate'] == null
-          ? null
-          : num.parse(json[r'avgDiscountFromAskRate'].toString()),
+            ? null
+            : num.parse('${json[r'avgDiscountFromAskRate']}'),
         avgShippingCostCents: json[r'avgShippingCostCents'] == null
-          ? null
-          : num.parse(json[r'avgShippingCostCents'].toString()),
-        share: json[r'share'] == null
-          ? null
-          : num.parse(json[r'share'].toString()),
-        lowSample: mapValueOfType<bool>(json, r'lowSample'),
+            ? null
+            : num.parse('${json[r'avgShippingCostCents']}'),
+        share: num.parse('${json[r'share']}'),
+        lowSample: mapValueOfType<bool>(json, r'lowSample')!,
       );
     }
     return null;
   }
 
-  static List<GetAnalyticSegmentByKeyResponseDataRow> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticSegmentByKeyResponseDataRow.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticSegmentByKeyResponseDataRow>[];
+  static List<GetAnalyticSegmentByKeyResponseDataRow> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticSegmentByKeyResponseDataRow>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticSegmentByKeyResponseDataRow.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticSegmentByKeyResponseDataRow> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticSegmentByKeyResponseDataRow>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticSegmentByKeyResponseDataRow.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticSegmentByKeyResponseDataRow.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticSegmentByKeyResponseDataRow-objects as value to a dart map
-  static Map<String, List<GetAnalyticSegmentByKeyResponseDataRow>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticSegmentByKeyResponseDataRow>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticSegmentByKeyResponseDataRow>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticSegmentByKeyResponseDataRow.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticSegmentByKeyResponseDataRow.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'label',
+    'listedCount',
+    'activeCount',
+    'unitsSold',
+    'sellThrough',
+    'netSalesCents',
+    'share',
+    'lowSample',
+  };
 }
 

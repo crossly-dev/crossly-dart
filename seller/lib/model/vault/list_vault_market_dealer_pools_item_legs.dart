@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class ListVaultMarketDealerPoolsItemLegs {
   /// Returns a new [ListVaultMarketDealerPoolsItemLegs] instance.
   ListVaultMarketDealerPoolsItemLegs({
-    @required this.orderId,
-    @required this.side,
-    @required this.level,
-    @required this.priceCents,
-    @required this.createdAt,
+    required this.orderId,
+    required this.side,
+    required this.level,
+    required this.priceCents,
+    required this.createdAt,
   });
 
   String orderId;
@@ -32,85 +32,116 @@ class ListVaultMarketDealerPoolsItemLegs {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketDealerPoolsItemLegs &&
-     other.orderId == orderId &&
-     other.side == side &&
-     other.level == level &&
-     other.priceCents == priceCents &&
-     other.createdAt == createdAt;
+    other.orderId == orderId &&
+    other.side == side &&
+    other.level == level &&
+    other.priceCents == priceCents &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (orderId == null ? 0 : orderId.hashCode) +
-    (side == null ? 0 : side.hashCode) +
-    (level == null ? 0 : level.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (orderId.hashCode) +
+    (side.hashCode) +
+    (level.hashCode) +
+    (priceCents.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'ListVaultMarketDealerPoolsItemLegs[orderId=$orderId, side=$side, level=$level, priceCents=$priceCents, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'orderId'] = orderId;
-      json[r'side'] = side;
-      json[r'level'] = level;
-      json[r'priceCents'] = priceCents;
-      json[r'createdAt'] = createdAt;
+      json[r'orderId'] = this.orderId;
+      json[r'side'] = this.side;
+      json[r'level'] = this.level;
+      json[r'priceCents'] = this.priceCents;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [ListVaultMarketDealerPoolsItemLegs] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketDealerPoolsItemLegs fromJson(dynamic value) {
+  static ListVaultMarketDealerPoolsItemLegs? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'orderId'), 'Required key "ListVaultMarketDealerPoolsItemLegs[orderId]" is missing from JSON.');
+        assert(json[r'orderId'] != null, 'Required key "ListVaultMarketDealerPoolsItemLegs[orderId]" has a null value in JSON.');
+        assert(json.containsKey(r'side'), 'Required key "ListVaultMarketDealerPoolsItemLegs[side]" is missing from JSON.');
+        assert(json[r'side'] != null, 'Required key "ListVaultMarketDealerPoolsItemLegs[side]" has a null value in JSON.');
+        assert(json.containsKey(r'level'), 'Required key "ListVaultMarketDealerPoolsItemLegs[level]" is missing from JSON.');
+        assert(json[r'level'] != null, 'Required key "ListVaultMarketDealerPoolsItemLegs[level]" has a null value in JSON.');
+        assert(json.containsKey(r'priceCents'), 'Required key "ListVaultMarketDealerPoolsItemLegs[priceCents]" is missing from JSON.');
+        assert(json[r'priceCents'] != null, 'Required key "ListVaultMarketDealerPoolsItemLegs[priceCents]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListVaultMarketDealerPoolsItemLegs[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListVaultMarketDealerPoolsItemLegs[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketDealerPoolsItemLegs(
-        orderId: mapValueOfType<String>(json, r'orderId'),
-        side: mapValueOfType<String>(json, r'side'),
-        level: json[r'level'] == null
-          ? null
-          : num.parse(json[r'level'].toString()),
-        priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        orderId: mapValueOfType<String>(json, r'orderId')!,
+        side: mapValueOfType<String>(json, r'side')!,
+        level: num.parse('${json[r'level']}'),
+        priceCents: num.parse('${json[r'priceCents']}'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketDealerPoolsItemLegs> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketDealerPoolsItemLegs.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketDealerPoolsItemLegs>[];
+  static List<ListVaultMarketDealerPoolsItemLegs> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketDealerPoolsItemLegs>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketDealerPoolsItemLegs.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketDealerPoolsItemLegs> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketDealerPoolsItemLegs>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketDealerPoolsItemLegs.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketDealerPoolsItemLegs.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketDealerPoolsItemLegs-objects as value to a dart map
-  static Map<String, List<ListVaultMarketDealerPoolsItemLegs>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketDealerPoolsItemLegs>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketDealerPoolsItemLegs>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketDealerPoolsItemLegs.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketDealerPoolsItemLegs.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'orderId',
+    'side',
+    'level',
+    'priceCents',
+    'createdAt',
+  };
 }
 

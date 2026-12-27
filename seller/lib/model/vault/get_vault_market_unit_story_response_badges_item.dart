@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,44 +11,46 @@
 part of openapi.api;
 
 
-class GetVaultMarketUnitStoryResponseBadgesItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketUnitStoryResponseBadgesItem._(this.value);
+enum GetVaultMarketUnitStoryResponseBadgesItem {
+  graded._(r'graded'),
+  pledged._(r'pledged'),
+  lentToHall._(r'lent_to_hall'),
+  onLoan._(r'on_loan'),
+  tokenOut._(r'token_out'),
+  receiptVerified._(r'receipt_verified'),
+  leftVault._(r'left_vault'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketUnitStoryResponseBadgesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const graded = GetVaultMarketUnitStoryResponseBadgesItem._(r'graded');
-  static const pledged = GetVaultMarketUnitStoryResponseBadgesItem._(r'pledged');
-  static const lentToHall = GetVaultMarketUnitStoryResponseBadgesItem._(r'lent_to_hall');
-  static const onLoan = GetVaultMarketUnitStoryResponseBadgesItem._(r'on_loan');
-  static const tokenOut = GetVaultMarketUnitStoryResponseBadgesItem._(r'token_out');
-  static const receiptVerified = GetVaultMarketUnitStoryResponseBadgesItem._(r'receipt_verified');
-  static const leftVault = GetVaultMarketUnitStoryResponseBadgesItem._(r'left_vault');
+  /// Returns the instance of [GetVaultMarketUnitStoryResponseBadgesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketUnitStoryResponseBadgesItem? fromJson(dynamic value) => GetVaultMarketUnitStoryResponseBadgesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketUnitStoryResponseBadgesItem].
-  static const values = <GetVaultMarketUnitStoryResponseBadgesItem>[
-    graded,
-    pledged,
-    lentToHall,
-    onLoan,
-    tokenOut,
-    receiptVerified,
-    leftVault,
-  ];
-
-  static GetVaultMarketUnitStoryResponseBadgesItem fromJson(dynamic value) =>
-    GetVaultMarketUnitStoryResponseBadgesItemTypeTransformer().decode(value);
-
-  static List<GetVaultMarketUnitStoryResponseBadgesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketUnitStoryResponseBadgesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketUnitStoryResponseBadgesItem>[];
+  /// Returns a [List] containing instances of [GetVaultMarketUnitStoryResponseBadgesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketUnitStoryResponseBadgesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketUnitStoryResponseBadgesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketUnitStoryResponseBadgesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketUnitStoryResponseBadgesItem] to String,
@@ -58,9 +60,11 @@ class GetVaultMarketUnitStoryResponseBadgesItemTypeTransformer {
 
   const GetVaultMarketUnitStoryResponseBadgesItemTypeTransformer._();
 
-  String encode(GetVaultMarketUnitStoryResponseBadgesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetVaultMarketUnitStoryResponseBadgesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketUnitStoryResponseBadgesItem.
+  /// Returns the instance of [GetVaultMarketUnitStoryResponseBadgesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -68,9 +72,12 @@ class GetVaultMarketUnitStoryResponseBadgesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketUnitStoryResponseBadgesItem decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketUnitStoryResponseBadgesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketUnitStoryResponseBadgesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'graded': return GetVaultMarketUnitStoryResponseBadgesItem.graded;
         case r'pledged': return GetVaultMarketUnitStoryResponseBadgesItem.pledged;
         case r'lent_to_hall': return GetVaultMarketUnitStoryResponseBadgesItem.lentToHall;
@@ -79,7 +86,7 @@ class GetVaultMarketUnitStoryResponseBadgesItemTypeTransformer {
         case r'receipt_verified': return GetVaultMarketUnitStoryResponseBadgesItem.receiptVerified;
         case r'left_vault': return GetVaultMarketUnitStoryResponseBadgesItem.leftVault;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -87,7 +94,7 @@ class GetVaultMarketUnitStoryResponseBadgesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketUnitStoryResponseBadgesItemTypeTransformer] instance.
-  static GetVaultMarketUnitStoryResponseBadgesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketUnitStoryResponseBadgesItemTypeTransformer? _instance;
 }
 

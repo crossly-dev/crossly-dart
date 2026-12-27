@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateWeb3StakingStakeResponseData {
   /// Returns a new [CreateWeb3StakingStakeResponseData] instance.
   CreateWeb3StakingStakeResponseData({
-    @required this.tierSlug,
-    @required this.stakedBaseUnits,
+    required this.tierSlug,
+    required this.stakedBaseUnits,
   });
 
   String tierSlug;
@@ -23,69 +23,95 @@ class CreateWeb3StakingStakeResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWeb3StakingStakeResponseData &&
-     other.tierSlug == tierSlug &&
-     other.stakedBaseUnits == stakedBaseUnits;
+    other.tierSlug == tierSlug &&
+    other.stakedBaseUnits == stakedBaseUnits;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (tierSlug == null ? 0 : tierSlug.hashCode) +
-    (stakedBaseUnits == null ? 0 : stakedBaseUnits.hashCode);
+    // ignore: unnecessary_parenthesis
+    (tierSlug.hashCode) +
+    (stakedBaseUnits.hashCode);
 
   @override
   String toString() => 'CreateWeb3StakingStakeResponseData[tierSlug=$tierSlug, stakedBaseUnits=$stakedBaseUnits]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'tierSlug'] = tierSlug;
-      json[r'stakedBaseUnits'] = stakedBaseUnits;
+      json[r'tierSlug'] = this.tierSlug;
+      json[r'stakedBaseUnits'] = this.stakedBaseUnits;
     return json;
   }
 
   /// Returns a new [CreateWeb3StakingStakeResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWeb3StakingStakeResponseData fromJson(dynamic value) {
+  static CreateWeb3StakingStakeResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'tierSlug'), 'Required key "CreateWeb3StakingStakeResponseData[tierSlug]" is missing from JSON.');
+        assert(json[r'tierSlug'] != null, 'Required key "CreateWeb3StakingStakeResponseData[tierSlug]" has a null value in JSON.');
+        assert(json.containsKey(r'stakedBaseUnits'), 'Required key "CreateWeb3StakingStakeResponseData[stakedBaseUnits]" is missing from JSON.');
+        assert(json[r'stakedBaseUnits'] != null, 'Required key "CreateWeb3StakingStakeResponseData[stakedBaseUnits]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWeb3StakingStakeResponseData(
-        tierSlug: mapValueOfType<String>(json, r'tierSlug'),
-        stakedBaseUnits: mapValueOfType<String>(json, r'stakedBaseUnits'),
+        tierSlug: mapValueOfType<String>(json, r'tierSlug')!,
+        stakedBaseUnits: mapValueOfType<String>(json, r'stakedBaseUnits')!,
       );
     }
     return null;
   }
 
-  static List<CreateWeb3StakingStakeResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWeb3StakingStakeResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWeb3StakingStakeResponseData>[];
+  static List<CreateWeb3StakingStakeResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWeb3StakingStakeResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWeb3StakingStakeResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWeb3StakingStakeResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateWeb3StakingStakeResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWeb3StakingStakeResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWeb3StakingStakeResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWeb3StakingStakeResponseData-objects as value to a dart map
-  static Map<String, List<CreateWeb3StakingStakeResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWeb3StakingStakeResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWeb3StakingStakeResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWeb3StakingStakeResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWeb3StakingStakeResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'tierSlug',
+    'stakedBaseUnits',
+  };
 }
 

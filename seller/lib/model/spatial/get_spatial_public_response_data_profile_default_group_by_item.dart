@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,66 +11,57 @@
 part of openapi.api;
 
 
-class GetSpatialPublicResponseDataProfileDefaultGroupByItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetSpatialPublicResponseDataProfileDefaultGroupByItem._(this.value);
+enum GetSpatialPublicResponseDataProfileDefaultGroupByItem {
+  condition._(r'condition'),
+  age._(r'age'),
+  status._(r'status'),
+  valueOption._(r'value'),
+  brand._(r'brand'),
+  label._(r'label'),
+  title._(r'title'),
+  size._(r'size'),
+  set._(r'set'),
+  year._(r'year'),
+  grade._(r'grade'),
+  game._(r'game'),
+  team._(r'team'),
+  franchise._(r'franchise'),
+  era._(r'era'),
+  genre._(r'genre'),
+  colour._(r'colour'),
+  exhibitor._(r'exhibitor'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSpatialPublicResponseDataProfileDefaultGroupByItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const brand = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'brand');
-  static const label = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'label');
-  static const status = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'status');
-  static const age = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'age');
-  static const condition = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'condition');
-  static const size = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'size');
-  static const title = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'title');
-  static const valueOption = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'value');
-  static const set = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'set');
-  static const year = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'year');
-  static const team = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'team');
-  static const grade = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'grade');
-  static const game = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'game');
-  static const franchise = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'franchise');
-  static const era = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'era');
-  static const genre = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'genre');
-  static const colour = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'colour');
-  static const exhibitor = GetSpatialPublicResponseDataProfileDefaultGroupByItem._(r'exhibitor');
+  /// Returns the instance of [GetSpatialPublicResponseDataProfileDefaultGroupByItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSpatialPublicResponseDataProfileDefaultGroupByItem? fromJson(dynamic value) => GetSpatialPublicResponseDataProfileDefaultGroupByItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSpatialPublicResponseDataProfileDefaultGroupByItem].
-  static const values = <GetSpatialPublicResponseDataProfileDefaultGroupByItem>[
-    brand,
-    label,
-    status,
-    age,
-    condition,
-    size,
-    title,
-    valueOption,
-    set,
-    year,
-    team,
-    grade,
-    game,
-    franchise,
-    era,
-    genre,
-    colour,
-    exhibitor,
-  ];
-
-  static GetSpatialPublicResponseDataProfileDefaultGroupByItem fromJson(dynamic value) =>
-    GetSpatialPublicResponseDataProfileDefaultGroupByItemTypeTransformer().decode(value);
-
-  static List<GetSpatialPublicResponseDataProfileDefaultGroupByItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialPublicResponseDataProfileDefaultGroupByItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialPublicResponseDataProfileDefaultGroupByItem>[];
+  /// Returns a [List] containing instances of [GetSpatialPublicResponseDataProfileDefaultGroupByItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSpatialPublicResponseDataProfileDefaultGroupByItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialPublicResponseDataProfileDefaultGroupByItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialPublicResponseDataProfileDefaultGroupByItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSpatialPublicResponseDataProfileDefaultGroupByItem] to String,
@@ -80,9 +71,11 @@ class GetSpatialPublicResponseDataProfileDefaultGroupByItemTypeTransformer {
 
   const GetSpatialPublicResponseDataProfileDefaultGroupByItemTypeTransformer._();
 
-  String encode(GetSpatialPublicResponseDataProfileDefaultGroupByItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetSpatialPublicResponseDataProfileDefaultGroupByItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSpatialPublicResponseDataProfileDefaultGroupByItem.
+  /// Returns the instance of [GetSpatialPublicResponseDataProfileDefaultGroupByItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -90,29 +83,32 @@ class GetSpatialPublicResponseDataProfileDefaultGroupByItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSpatialPublicResponseDataProfileDefaultGroupByItem decode(dynamic data, {bool allowNull}) {
+  GetSpatialPublicResponseDataProfileDefaultGroupByItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSpatialPublicResponseDataProfileDefaultGroupByItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'condition': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.condition;
+        case r'age': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.age;
+        case r'status': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.status;
+        case r'value': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.valueOption;
         case r'brand': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.brand;
         case r'label': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.label;
-        case r'status': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.status;
-        case r'age': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.age;
-        case r'condition': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.condition;
-        case r'size': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.size;
         case r'title': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.title;
-        case r'value': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.valueOption;
+        case r'size': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.size;
         case r'set': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.set;
         case r'year': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.year;
-        case r'team': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.team;
         case r'grade': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.grade;
         case r'game': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.game;
+        case r'team': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.team;
         case r'franchise': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.franchise;
         case r'era': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.era;
         case r'genre': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.genre;
         case r'colour': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.colour;
         case r'exhibitor': return GetSpatialPublicResponseDataProfileDefaultGroupByItem.exhibitor;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -120,7 +116,7 @@ class GetSpatialPublicResponseDataProfileDefaultGroupByItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSpatialPublicResponseDataProfileDefaultGroupByItemTypeTransformer] instance.
-  static GetSpatialPublicResponseDataProfileDefaultGroupByItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSpatialPublicResponseDataProfileDefaultGroupByItemTypeTransformer? _instance;
 }
 

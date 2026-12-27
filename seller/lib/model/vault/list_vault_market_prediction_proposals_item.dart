@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,34 +13,34 @@ part of openapi.api;
 class ListVaultMarketPredictionProposalsItem {
   /// Returns a new [ListVaultMarketPredictionProposalsItem] instance.
   ListVaultMarketPredictionProposalsItem({
-    @required this.earns,
+    required this.earns,
     this.userId,
     this.reviewedBy,
-    @required this.id,
-    @required this.underlyingKind,
-    @required this.underlyingRef,
+    required this.id,
+    required this.underlyingKind,
+    required this.underlyingRef,
     this.underlyingName,
-    @required this.shape,
+    required this.shape,
     this.strike,
     this.strikeLow,
     this.strikeHigh,
-    @required this.expiryDay,
+    required this.expiryDay,
     this.note,
     this.referenceValue,
     this.problems = const [],
-    @required this.status,
+    required this.status,
     this.decisionNote,
     this.reviewedAt,
     this.marketId,
     this.seriesId,
-    @required this.createdAt,
+    required this.createdAt,
   });
 
   String earns;
 
-  String userId;
+  String? userId;
 
-  String reviewedBy;
+  String? reviewedBy;
 
   String id;
 
@@ -48,243 +48,321 @@ class ListVaultMarketPredictionProposalsItem {
 
   String underlyingRef;
 
-  String underlyingName;
+  String? underlyingName;
 
   ListVaultMarketPredictionProposalsItemShapeEnum shape;
 
-  num strike;
+  num? strike;
 
-  num strikeLow;
+  num? strikeLow;
 
-  num strikeHigh;
+  num? strikeHigh;
 
   String expiryDay;
 
-  String note;
+  String? note;
 
-  num referenceValue;
+  num? referenceValue;
 
   List<String> problems;
 
   ListVaultMarketPredictionProposalsItemStatusEnum status;
 
-  String decisionNote;
+  String? decisionNote;
 
-  String reviewedAt;
+  String? reviewedAt;
 
-  String marketId;
+  String? marketId;
 
-  String seriesId;
+  String? seriesId;
 
   String createdAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketPredictionProposalsItem &&
-     other.earns == earns &&
-     other.userId == userId &&
-     other.reviewedBy == reviewedBy &&
-     other.id == id &&
-     other.underlyingKind == underlyingKind &&
-     other.underlyingRef == underlyingRef &&
-     other.underlyingName == underlyingName &&
-     other.shape == shape &&
-     other.strike == strike &&
-     other.strikeLow == strikeLow &&
-     other.strikeHigh == strikeHigh &&
-     other.expiryDay == expiryDay &&
-     other.note == note &&
-     other.referenceValue == referenceValue &&
-     other.problems == problems &&
-     other.status == status &&
-     other.decisionNote == decisionNote &&
-     other.reviewedAt == reviewedAt &&
-     other.marketId == marketId &&
-     other.seriesId == seriesId &&
-     other.createdAt == createdAt;
+    other.earns == earns &&
+    other.userId == userId &&
+    other.reviewedBy == reviewedBy &&
+    other.id == id &&
+    other.underlyingKind == underlyingKind &&
+    other.underlyingRef == underlyingRef &&
+    other.underlyingName == underlyingName &&
+    other.shape == shape &&
+    other.strike == strike &&
+    other.strikeLow == strikeLow &&
+    other.strikeHigh == strikeHigh &&
+    other.expiryDay == expiryDay &&
+    other.note == note &&
+    other.referenceValue == referenceValue &&
+    _deepEquality.equals(other.problems, problems) &&
+    other.status == status &&
+    other.decisionNote == decisionNote &&
+    other.reviewedAt == reviewedAt &&
+    other.marketId == marketId &&
+    other.seriesId == seriesId &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (earns == null ? 0 : earns.hashCode) +
-    (userId == null ? 0 : userId.hashCode) +
-    (reviewedBy == null ? 0 : reviewedBy.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (underlyingKind == null ? 0 : underlyingKind.hashCode) +
-    (underlyingRef == null ? 0 : underlyingRef.hashCode) +
-    (underlyingName == null ? 0 : underlyingName.hashCode) +
-    (shape == null ? 0 : shape.hashCode) +
-    (strike == null ? 0 : strike.hashCode) +
-    (strikeLow == null ? 0 : strikeLow.hashCode) +
-    (strikeHigh == null ? 0 : strikeHigh.hashCode) +
-    (expiryDay == null ? 0 : expiryDay.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (referenceValue == null ? 0 : referenceValue.hashCode) +
-    (problems == null ? 0 : problems.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (decisionNote == null ? 0 : decisionNote.hashCode) +
-    (reviewedAt == null ? 0 : reviewedAt.hashCode) +
-    (marketId == null ? 0 : marketId.hashCode) +
-    (seriesId == null ? 0 : seriesId.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (earns.hashCode) +
+    (userId == null ? 0 : userId!.hashCode) +
+    (reviewedBy == null ? 0 : reviewedBy!.hashCode) +
+    (id.hashCode) +
+    (underlyingKind.hashCode) +
+    (underlyingRef.hashCode) +
+    (underlyingName == null ? 0 : underlyingName!.hashCode) +
+    (shape.hashCode) +
+    (strike == null ? 0 : strike!.hashCode) +
+    (strikeLow == null ? 0 : strikeLow!.hashCode) +
+    (strikeHigh == null ? 0 : strikeHigh!.hashCode) +
+    (expiryDay.hashCode) +
+    (note == null ? 0 : note!.hashCode) +
+    (referenceValue == null ? 0 : referenceValue!.hashCode) +
+    (problems.hashCode) +
+    (status.hashCode) +
+    (decisionNote == null ? 0 : decisionNote!.hashCode) +
+    (reviewedAt == null ? 0 : reviewedAt!.hashCode) +
+    (marketId == null ? 0 : marketId!.hashCode) +
+    (seriesId == null ? 0 : seriesId!.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'ListVaultMarketPredictionProposalsItem[earns=$earns, userId=$userId, reviewedBy=$reviewedBy, id=$id, underlyingKind=$underlyingKind, underlyingRef=$underlyingRef, underlyingName=$underlyingName, shape=$shape, strike=$strike, strikeLow=$strikeLow, strikeHigh=$strikeHigh, expiryDay=$expiryDay, note=$note, referenceValue=$referenceValue, problems=$problems, status=$status, decisionNote=$decisionNote, reviewedAt=$reviewedAt, marketId=$marketId, seriesId=$seriesId, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'earns'] = earns;
-    if (userId != null) {
-      json[r'userId'] = userId;
+      json[r'earns'] = this.earns;
+    if (this.userId != null) {
+      json[r'userId'] = this.userId;
+    } else {
+      json[r'userId'] = null;
     }
-    if (reviewedBy != null) {
-      json[r'reviewedBy'] = reviewedBy;
+    if (this.reviewedBy != null) {
+      json[r'reviewedBy'] = this.reviewedBy;
+    } else {
+      json[r'reviewedBy'] = null;
     }
-      json[r'id'] = id;
-      json[r'underlyingKind'] = underlyingKind;
-      json[r'underlyingRef'] = underlyingRef;
-    if (underlyingName != null) {
-      json[r'underlyingName'] = underlyingName;
+      json[r'id'] = this.id;
+      json[r'underlyingKind'] = this.underlyingKind;
+      json[r'underlyingRef'] = this.underlyingRef;
+    if (this.underlyingName != null) {
+      json[r'underlyingName'] = this.underlyingName;
+    } else {
+      json[r'underlyingName'] = null;
     }
-      json[r'shape'] = shape;
-    if (strike != null) {
-      json[r'strike'] = strike;
+      json[r'shape'] = this.shape;
+    if (this.strike != null) {
+      json[r'strike'] = this.strike;
+    } else {
+      json[r'strike'] = null;
     }
-    if (strikeLow != null) {
-      json[r'strikeLow'] = strikeLow;
+    if (this.strikeLow != null) {
+      json[r'strikeLow'] = this.strikeLow;
+    } else {
+      json[r'strikeLow'] = null;
     }
-    if (strikeHigh != null) {
-      json[r'strikeHigh'] = strikeHigh;
+    if (this.strikeHigh != null) {
+      json[r'strikeHigh'] = this.strikeHigh;
+    } else {
+      json[r'strikeHigh'] = null;
     }
-      json[r'expiryDay'] = expiryDay;
-    if (note != null) {
-      json[r'note'] = note;
+      json[r'expiryDay'] = this.expiryDay;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
-    if (referenceValue != null) {
-      json[r'referenceValue'] = referenceValue;
+    if (this.referenceValue != null) {
+      json[r'referenceValue'] = this.referenceValue;
+    } else {
+      json[r'referenceValue'] = null;
     }
-      json[r'problems'] = problems;
-      json[r'status'] = status;
-    if (decisionNote != null) {
-      json[r'decisionNote'] = decisionNote;
+      json[r'problems'] = this.problems;
+      json[r'status'] = this.status;
+    if (this.decisionNote != null) {
+      json[r'decisionNote'] = this.decisionNote;
+    } else {
+      json[r'decisionNote'] = null;
     }
-    if (reviewedAt != null) {
-      json[r'reviewedAt'] = reviewedAt;
+    if (this.reviewedAt != null) {
+      json[r'reviewedAt'] = this.reviewedAt;
+    } else {
+      json[r'reviewedAt'] = null;
     }
-    if (marketId != null) {
-      json[r'marketId'] = marketId;
+    if (this.marketId != null) {
+      json[r'marketId'] = this.marketId;
+    } else {
+      json[r'marketId'] = null;
     }
-    if (seriesId != null) {
-      json[r'seriesId'] = seriesId;
+    if (this.seriesId != null) {
+      json[r'seriesId'] = this.seriesId;
+    } else {
+      json[r'seriesId'] = null;
     }
-      json[r'createdAt'] = createdAt;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [ListVaultMarketPredictionProposalsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketPredictionProposalsItem fromJson(dynamic value) {
+  static ListVaultMarketPredictionProposalsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'earns'), 'Required key "ListVaultMarketPredictionProposalsItem[earns]" is missing from JSON.');
+        assert(json[r'earns'] != null, 'Required key "ListVaultMarketPredictionProposalsItem[earns]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListVaultMarketPredictionProposalsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListVaultMarketPredictionProposalsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'underlyingKind'), 'Required key "ListVaultMarketPredictionProposalsItem[underlyingKind]" is missing from JSON.');
+        assert(json[r'underlyingKind'] != null, 'Required key "ListVaultMarketPredictionProposalsItem[underlyingKind]" has a null value in JSON.');
+        assert(json.containsKey(r'underlyingRef'), 'Required key "ListVaultMarketPredictionProposalsItem[underlyingRef]" is missing from JSON.');
+        assert(json[r'underlyingRef'] != null, 'Required key "ListVaultMarketPredictionProposalsItem[underlyingRef]" has a null value in JSON.');
+        assert(json.containsKey(r'shape'), 'Required key "ListVaultMarketPredictionProposalsItem[shape]" is missing from JSON.');
+        assert(json[r'shape'] != null, 'Required key "ListVaultMarketPredictionProposalsItem[shape]" has a null value in JSON.');
+        assert(json.containsKey(r'expiryDay'), 'Required key "ListVaultMarketPredictionProposalsItem[expiryDay]" is missing from JSON.');
+        assert(json[r'expiryDay'] != null, 'Required key "ListVaultMarketPredictionProposalsItem[expiryDay]" has a null value in JSON.');
+        assert(json.containsKey(r'problems'), 'Required key "ListVaultMarketPredictionProposalsItem[problems]" is missing from JSON.');
+        assert(json[r'problems'] != null, 'Required key "ListVaultMarketPredictionProposalsItem[problems]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListVaultMarketPredictionProposalsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListVaultMarketPredictionProposalsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListVaultMarketPredictionProposalsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListVaultMarketPredictionProposalsItem[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketPredictionProposalsItem(
-        earns: mapValueOfType<String>(json, r'earns'),
+        earns: mapValueOfType<String>(json, r'earns')!,
         userId: mapValueOfType<String>(json, r'userId'),
         reviewedBy: mapValueOfType<String>(json, r'reviewedBy'),
-        id: mapValueOfType<String>(json, r'id'),
-        underlyingKind: ListVaultMarketPredictionProposalsItemUnderlyingKindEnum.fromJson(json[r'underlyingKind']),
-        underlyingRef: mapValueOfType<String>(json, r'underlyingRef'),
+        id: mapValueOfType<String>(json, r'id')!,
+        underlyingKind: ListVaultMarketPredictionProposalsItemUnderlyingKindEnum.fromJson(json[r'underlyingKind'])!,
+        underlyingRef: mapValueOfType<String>(json, r'underlyingRef')!,
         underlyingName: mapValueOfType<String>(json, r'underlyingName'),
-        shape: ListVaultMarketPredictionProposalsItemShapeEnum.fromJson(json[r'shape']),
+        shape: ListVaultMarketPredictionProposalsItemShapeEnum.fromJson(json[r'shape'])!,
         strike: json[r'strike'] == null
-          ? null
-          : num.parse(json[r'strike'].toString()),
+            ? null
+            : num.parse('${json[r'strike']}'),
         strikeLow: json[r'strikeLow'] == null
-          ? null
-          : num.parse(json[r'strikeLow'].toString()),
+            ? null
+            : num.parse('${json[r'strikeLow']}'),
         strikeHigh: json[r'strikeHigh'] == null
-          ? null
-          : num.parse(json[r'strikeHigh'].toString()),
-        expiryDay: mapValueOfType<String>(json, r'expiryDay'),
+            ? null
+            : num.parse('${json[r'strikeHigh']}'),
+        expiryDay: mapValueOfType<String>(json, r'expiryDay')!,
         note: mapValueOfType<String>(json, r'note'),
         referenceValue: json[r'referenceValue'] == null
-          ? null
-          : num.parse(json[r'referenceValue'].toString()),
-        problems: json[r'problems'] is List
-          ? (json[r'problems'] as List).cast<String>()
-          : null,
-        status: ListVaultMarketPredictionProposalsItemStatusEnum.fromJson(json[r'status']),
+            ? null
+            : num.parse('${json[r'referenceValue']}'),
+        problems: json[r'problems'] is Iterable
+            ? (json[r'problems'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        status: ListVaultMarketPredictionProposalsItemStatusEnum.fromJson(json[r'status'])!,
         decisionNote: mapValueOfType<String>(json, r'decisionNote'),
         reviewedAt: mapValueOfType<String>(json, r'reviewedAt'),
         marketId: mapValueOfType<String>(json, r'marketId'),
         seriesId: mapValueOfType<String>(json, r'seriesId'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketPredictionProposalsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketPredictionProposalsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketPredictionProposalsItem>[];
+  static List<ListVaultMarketPredictionProposalsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketPredictionProposalsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketPredictionProposalsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketPredictionProposalsItem> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketPredictionProposalsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketPredictionProposalsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketPredictionProposalsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketPredictionProposalsItem-objects as value to a dart map
-  static Map<String, List<ListVaultMarketPredictionProposalsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketPredictionProposalsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketPredictionProposalsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketPredictionProposalsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketPredictionProposalsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'earns',
+    'id',
+    'underlyingKind',
+    'underlyingRef',
+    'shape',
+    'expiryDay',
+    'problems',
+    'status',
+    'createdAt',
+  };
 }
 
 
-class ListVaultMarketPredictionProposalsItemUnderlyingKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketPredictionProposalsItemUnderlyingKindEnum._(this.value);
+enum ListVaultMarketPredictionProposalsItemUnderlyingKindEnum {
+  index_._(r'index'),
+  bookKey._(r'book_key'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketPredictionProposalsItemUnderlyingKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const index = ListVaultMarketPredictionProposalsItemUnderlyingKindEnum._(r'index');
-  static const bookKey = ListVaultMarketPredictionProposalsItemUnderlyingKindEnum._(r'book_key');
+  /// Returns the instance of [ListVaultMarketPredictionProposalsItemUnderlyingKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketPredictionProposalsItemUnderlyingKindEnum? fromJson(dynamic value) => ListVaultMarketPredictionProposalsItemUnderlyingKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketPredictionProposalsItemUnderlyingKindEnum].
-  static const values = <ListVaultMarketPredictionProposalsItemUnderlyingKindEnum>[
-    index,
-    bookKey,
-  ];
-
-  static ListVaultMarketPredictionProposalsItemUnderlyingKindEnum fromJson(dynamic value) =>
-    ListVaultMarketPredictionProposalsItemUnderlyingKindEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketPredictionProposalsItemUnderlyingKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketPredictionProposalsItemUnderlyingKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketPredictionProposalsItemUnderlyingKindEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketPredictionProposalsItemUnderlyingKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketPredictionProposalsItemUnderlyingKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketPredictionProposalsItemUnderlyingKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketPredictionProposalsItemUnderlyingKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketPredictionProposalsItemUnderlyingKindEnum] to String,
@@ -294,9 +372,10 @@ class ListVaultMarketPredictionProposalsItemUnderlyingKindEnumTypeTransformer {
 
   const ListVaultMarketPredictionProposalsItemUnderlyingKindEnumTypeTransformer._();
 
-  String encode(ListVaultMarketPredictionProposalsItemUnderlyingKindEnum data) => data.value;
+  String encode(ListVaultMarketPredictionProposalsItemUnderlyingKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketPredictionProposalsItemUnderlyingKindEnum.
+  /// Returns the instance of [ListVaultMarketPredictionProposalsItemUnderlyingKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -304,13 +383,16 @@ class ListVaultMarketPredictionProposalsItemUnderlyingKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketPredictionProposalsItemUnderlyingKindEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketPredictionProposalsItemUnderlyingKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketPredictionProposalsItemUnderlyingKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'index': return ListVaultMarketPredictionProposalsItemUnderlyingKindEnum.index;
+      switch (data) {
+        case r'index': return ListVaultMarketPredictionProposalsItemUnderlyingKindEnum.index_;
         case r'book_key': return ListVaultMarketPredictionProposalsItemUnderlyingKindEnum.bookKey;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -318,48 +400,51 @@ class ListVaultMarketPredictionProposalsItemUnderlyingKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketPredictionProposalsItemUnderlyingKindEnumTypeTransformer] instance.
-  static ListVaultMarketPredictionProposalsItemUnderlyingKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketPredictionProposalsItemUnderlyingKindEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketPredictionProposalsItemShapeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketPredictionProposalsItemShapeEnum._(this.value);
+enum ListVaultMarketPredictionProposalsItemShapeEnum {
+  range._(r'range'),
+  bucket._(r'bucket'),
+  closeAbove._(r'close_above'),
+  closeBelow._(r'close_below'),
+  touch._(r'touch'),
+  outperform._(r'outperform'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketPredictionProposalsItemShapeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const range = ListVaultMarketPredictionProposalsItemShapeEnum._(r'range');
-  static const bucket = ListVaultMarketPredictionProposalsItemShapeEnum._(r'bucket');
-  static const closeAbove = ListVaultMarketPredictionProposalsItemShapeEnum._(r'close_above');
-  static const closeBelow = ListVaultMarketPredictionProposalsItemShapeEnum._(r'close_below');
-  static const touch = ListVaultMarketPredictionProposalsItemShapeEnum._(r'touch');
-  static const outperform = ListVaultMarketPredictionProposalsItemShapeEnum._(r'outperform');
+  /// Returns the instance of [ListVaultMarketPredictionProposalsItemShapeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketPredictionProposalsItemShapeEnum? fromJson(dynamic value) => ListVaultMarketPredictionProposalsItemShapeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketPredictionProposalsItemShapeEnum].
-  static const values = <ListVaultMarketPredictionProposalsItemShapeEnum>[
-    range,
-    bucket,
-    closeAbove,
-    closeBelow,
-    touch,
-    outperform,
-  ];
-
-  static ListVaultMarketPredictionProposalsItemShapeEnum fromJson(dynamic value) =>
-    ListVaultMarketPredictionProposalsItemShapeEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketPredictionProposalsItemShapeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketPredictionProposalsItemShapeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketPredictionProposalsItemShapeEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketPredictionProposalsItemShapeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketPredictionProposalsItemShapeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketPredictionProposalsItemShapeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketPredictionProposalsItemShapeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketPredictionProposalsItemShapeEnum] to String,
@@ -369,9 +454,10 @@ class ListVaultMarketPredictionProposalsItemShapeEnumTypeTransformer {
 
   const ListVaultMarketPredictionProposalsItemShapeEnumTypeTransformer._();
 
-  String encode(ListVaultMarketPredictionProposalsItemShapeEnum data) => data.value;
+  String encode(ListVaultMarketPredictionProposalsItemShapeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketPredictionProposalsItemShapeEnum.
+  /// Returns the instance of [ListVaultMarketPredictionProposalsItemShapeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -379,9 +465,12 @@ class ListVaultMarketPredictionProposalsItemShapeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketPredictionProposalsItemShapeEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketPredictionProposalsItemShapeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketPredictionProposalsItemShapeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'range': return ListVaultMarketPredictionProposalsItemShapeEnum.range;
         case r'bucket': return ListVaultMarketPredictionProposalsItemShapeEnum.bucket;
         case r'close_above': return ListVaultMarketPredictionProposalsItemShapeEnum.closeAbove;
@@ -389,7 +478,7 @@ class ListVaultMarketPredictionProposalsItemShapeEnumTypeTransformer {
         case r'touch': return ListVaultMarketPredictionProposalsItemShapeEnum.touch;
         case r'outperform': return ListVaultMarketPredictionProposalsItemShapeEnum.outperform;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -397,46 +486,50 @@ class ListVaultMarketPredictionProposalsItemShapeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketPredictionProposalsItemShapeEnumTypeTransformer] instance.
-  static ListVaultMarketPredictionProposalsItemShapeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketPredictionProposalsItemShapeEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketPredictionProposalsItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketPredictionProposalsItemStatusEnum._(this.value);
+enum ListVaultMarketPredictionProposalsItemStatusEnum {
+  pending._(r'pending'),
+  approved._(r'approved'),
+  rejected._(r'rejected'),
+  listed._(r'listed'),
+  withdrawn._(r'withdrawn'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketPredictionProposalsItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const pending = ListVaultMarketPredictionProposalsItemStatusEnum._(r'pending');
-  static const listed = ListVaultMarketPredictionProposalsItemStatusEnum._(r'listed');
-  static const rejected = ListVaultMarketPredictionProposalsItemStatusEnum._(r'rejected');
-  static const approved = ListVaultMarketPredictionProposalsItemStatusEnum._(r'approved');
-  static const withdrawn = ListVaultMarketPredictionProposalsItemStatusEnum._(r'withdrawn');
+  /// Returns the instance of [ListVaultMarketPredictionProposalsItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketPredictionProposalsItemStatusEnum? fromJson(dynamic value) => ListVaultMarketPredictionProposalsItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketPredictionProposalsItemStatusEnum].
-  static const values = <ListVaultMarketPredictionProposalsItemStatusEnum>[
-    pending,
-    listed,
-    rejected,
-    approved,
-    withdrawn,
-  ];
-
-  static ListVaultMarketPredictionProposalsItemStatusEnum fromJson(dynamic value) =>
-    ListVaultMarketPredictionProposalsItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketPredictionProposalsItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketPredictionProposalsItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketPredictionProposalsItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketPredictionProposalsItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketPredictionProposalsItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketPredictionProposalsItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketPredictionProposalsItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketPredictionProposalsItemStatusEnum] to String,
@@ -446,9 +539,10 @@ class ListVaultMarketPredictionProposalsItemStatusEnumTypeTransformer {
 
   const ListVaultMarketPredictionProposalsItemStatusEnumTypeTransformer._();
 
-  String encode(ListVaultMarketPredictionProposalsItemStatusEnum data) => data.value;
+  String encode(ListVaultMarketPredictionProposalsItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketPredictionProposalsItemStatusEnum.
+  /// Returns the instance of [ListVaultMarketPredictionProposalsItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -456,16 +550,19 @@ class ListVaultMarketPredictionProposalsItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketPredictionProposalsItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketPredictionProposalsItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketPredictionProposalsItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'pending': return ListVaultMarketPredictionProposalsItemStatusEnum.pending;
-        case r'listed': return ListVaultMarketPredictionProposalsItemStatusEnum.listed;
-        case r'rejected': return ListVaultMarketPredictionProposalsItemStatusEnum.rejected;
         case r'approved': return ListVaultMarketPredictionProposalsItemStatusEnum.approved;
+        case r'rejected': return ListVaultMarketPredictionProposalsItemStatusEnum.rejected;
+        case r'listed': return ListVaultMarketPredictionProposalsItemStatusEnum.listed;
         case r'withdrawn': return ListVaultMarketPredictionProposalsItemStatusEnum.withdrawn;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -473,8 +570,8 @@ class ListVaultMarketPredictionProposalsItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketPredictionProposalsItemStatusEnumTypeTransformer] instance.
-  static ListVaultMarketPredictionProposalsItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketPredictionProposalsItemStatusEnumTypeTransformer? _instance;
 }
 
 

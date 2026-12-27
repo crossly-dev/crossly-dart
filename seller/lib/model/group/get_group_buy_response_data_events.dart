@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetGroupBuyResponseDataEvents {
   /// Returns a new [GetGroupBuyResponseDataEvents] instance.
   GetGroupBuyResponseDataEvents({
-    @required this.id,
-    @required this.kind,
+    required this.id,
+    required this.kind,
     this.data = const {},
-    @required this.createdAt,
+    required this.createdAt,
   });
 
   String id;
@@ -29,77 +29,109 @@ class GetGroupBuyResponseDataEvents {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetGroupBuyResponseDataEvents &&
-     other.id == id &&
-     other.kind == kind &&
-     other.data == data &&
-     other.createdAt == createdAt;
+    other.id == id &&
+    other.kind == kind &&
+    _deepEquality.equals(other.data, data) &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (data == null ? 0 : data.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (kind.hashCode) +
+    (data.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'GetGroupBuyResponseDataEvents[id=$id, kind=$kind, data=$data, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'kind'] = kind;
-      json[r'data'] = data;
-      json[r'createdAt'] = createdAt;
+      json[r'id'] = this.id;
+      json[r'kind'] = this.kind;
+      json[r'data'] = this.data;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [GetGroupBuyResponseDataEvents] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetGroupBuyResponseDataEvents fromJson(dynamic value) {
+  static GetGroupBuyResponseDataEvents? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetGroupBuyResponseDataEvents[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetGroupBuyResponseDataEvents[id]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "GetGroupBuyResponseDataEvents[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetGroupBuyResponseDataEvents[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'data'), 'Required key "GetGroupBuyResponseDataEvents[data]" is missing from JSON.');
+        assert(json[r'data'] != null, 'Required key "GetGroupBuyResponseDataEvents[data]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "GetGroupBuyResponseDataEvents[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "GetGroupBuyResponseDataEvents[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetGroupBuyResponseDataEvents(
-        id: mapValueOfType<String>(json, r'id'),
-        kind: mapValueOfType<String>(json, r'kind'),
-        data: mapValueOfType<Map<String, Object>>(json, r'data'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        id: mapValueOfType<String>(json, r'id')!,
+        kind: mapValueOfType<String>(json, r'kind')!,
+        data: mapCastOfType<String, Object>(json, r'data')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<GetGroupBuyResponseDataEvents> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetGroupBuyResponseDataEvents.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetGroupBuyResponseDataEvents>[];
+  static List<GetGroupBuyResponseDataEvents> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetGroupBuyResponseDataEvents>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetGroupBuyResponseDataEvents.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetGroupBuyResponseDataEvents> mapFromJson(dynamic json) {
     final map = <String, GetGroupBuyResponseDataEvents>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetGroupBuyResponseDataEvents.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetGroupBuyResponseDataEvents.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetGroupBuyResponseDataEvents-objects as value to a dart map
-  static Map<String, List<GetGroupBuyResponseDataEvents>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetGroupBuyResponseDataEvents>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetGroupBuyResponseDataEvents>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetGroupBuyResponseDataEvents.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetGroupBuyResponseDataEvents.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'kind',
+    'data',
+    'createdAt',
+  };
 }
 

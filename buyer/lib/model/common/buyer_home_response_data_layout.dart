@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class BuyerHomeResponseDataLayout {
   /// Returns a new [BuyerHomeResponseDataLayout] instance.
   BuyerHomeResponseDataLayout({
-    @required this.kind,
-    @required this.model,
+    required this.kind,
+    required this.model,
     this.ref,
     this.position = const [],
-    @required this.rotationY,
+    required this.rotationY,
     this.slot,
     this.set_,
     this.tint,
@@ -28,7 +28,7 @@ class BuyerHomeResponseDataLayout {
 
   String model;
 
-  BuyerHomeResponseDataLayoutRef ref;
+  BuyerHomeResponseDataLayoutRef? ref;
 
   List<num> position;
 
@@ -36,64 +36,74 @@ class BuyerHomeResponseDataLayout {
   num rotationY;
 
   /// Shelf displays: which slot on the shelf.
-  num slot;
+  num? slot;
 
   /// A set wall: which set it shows, \"category/brand/model\" (HOME_SET_KEY). Absent: the owner's most complete.
-  String set_;
+  String? set_;
 
   /// A furniture piece's colour (HOME_TINTS key): its fabric and finish take it. Absent: as made.
-  BuyerHomeResponseDataLayoutTintEnum tint;
+  BuyerHomeResponseDataLayoutTintEnum? tint;
 
-  BuyerHomeResponseDataLayoutItem item;
+  BuyerHomeResponseDataLayoutItem? item;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is BuyerHomeResponseDataLayout &&
-     other.kind == kind &&
-     other.model == model &&
-     other.ref == ref &&
-     other.position == position &&
-     other.rotationY == rotationY &&
-     other.slot == slot &&
-     other.set_ == set_ &&
-     other.tint == tint &&
-     other.item == item;
+    other.kind == kind &&
+    other.model == model &&
+    other.ref == ref &&
+    _deepEquality.equals(other.position, position) &&
+    other.rotationY == rotationY &&
+    other.slot == slot &&
+    other.set_ == set_ &&
+    other.tint == tint &&
+    other.item == item;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (model == null ? 0 : model.hashCode) +
-    (ref == null ? 0 : ref.hashCode) +
-    (position == null ? 0 : position.hashCode) +
-    (rotationY == null ? 0 : rotationY.hashCode) +
-    (slot == null ? 0 : slot.hashCode) +
-    (set_ == null ? 0 : set_.hashCode) +
-    (tint == null ? 0 : tint.hashCode) +
-    (item == null ? 0 : item.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (model.hashCode) +
+    (ref == null ? 0 : ref!.hashCode) +
+    (position.hashCode) +
+    (rotationY.hashCode) +
+    (slot == null ? 0 : slot!.hashCode) +
+    (set_ == null ? 0 : set_!.hashCode) +
+    (tint == null ? 0 : tint!.hashCode) +
+    (item == null ? 0 : item!.hashCode);
 
   @override
   String toString() => 'BuyerHomeResponseDataLayout[kind=$kind, model=$model, ref=$ref, position=$position, rotationY=$rotationY, slot=$slot, set_=$set_, tint=$tint, item=$item]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'model'] = model;
-    if (ref != null) {
-      json[r'ref'] = ref;
+      json[r'kind'] = this.kind;
+      json[r'model'] = this.model;
+    if (this.ref != null) {
+      json[r'ref'] = this.ref;
+    } else {
+      json[r'ref'] = null;
     }
-      json[r'position'] = position;
-      json[r'rotationY'] = rotationY;
-    if (slot != null) {
-      json[r'slot'] = slot;
+      json[r'position'] = this.position;
+      json[r'rotationY'] = this.rotationY;
+    if (this.slot != null) {
+      json[r'slot'] = this.slot;
+    } else {
+      json[r'slot'] = null;
     }
-    if (set_ != null) {
-      json[r'set'] = set_;
+    if (this.set_ != null) {
+      json[r'set'] = this.set_;
+    } else {
+      json[r'set'] = null;
     }
-    if (tint != null) {
-      json[r'tint'] = tint;
+    if (this.tint != null) {
+      json[r'tint'] = this.tint;
+    } else {
+      json[r'tint'] = null;
     }
-    if (item != null) {
-      json[r'item'] = item;
+    if (this.item != null) {
+      json[r'item'] = this.item;
+    } else {
+      json[r'item'] = null;
     }
     return json;
   }
@@ -101,22 +111,36 @@ class BuyerHomeResponseDataLayout {
   /// Returns a new [BuyerHomeResponseDataLayout] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static BuyerHomeResponseDataLayout fromJson(dynamic value) {
+  static BuyerHomeResponseDataLayout? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "BuyerHomeResponseDataLayout[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "BuyerHomeResponseDataLayout[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'model'), 'Required key "BuyerHomeResponseDataLayout[model]" is missing from JSON.');
+        assert(json[r'model'] != null, 'Required key "BuyerHomeResponseDataLayout[model]" has a null value in JSON.');
+        assert(json.containsKey(r'position'), 'Required key "BuyerHomeResponseDataLayout[position]" is missing from JSON.');
+        assert(json[r'position'] != null, 'Required key "BuyerHomeResponseDataLayout[position]" has a null value in JSON.');
+        assert(json.containsKey(r'rotationY'), 'Required key "BuyerHomeResponseDataLayout[rotationY]" is missing from JSON.');
+        assert(json[r'rotationY'] != null, 'Required key "BuyerHomeResponseDataLayout[rotationY]" has a null value in JSON.');
+        return true;
+      }());
+
       return BuyerHomeResponseDataLayout(
-        kind: BuyerHomeResponseDataLayoutKindEnum.fromJson(json[r'kind']),
-        model: mapValueOfType<String>(json, r'model'),
+        kind: BuyerHomeResponseDataLayoutKindEnum.fromJson(json[r'kind'])!,
+        model: mapValueOfType<String>(json, r'model')!,
         ref: BuyerHomeResponseDataLayoutRef.fromJson(json[r'ref']),
-        position: json[r'position'] is List
-          ? (json[r'position'] as List).cast<num>()
-          : null,
-        rotationY: json[r'rotationY'] == null
-          ? null
-          : num.parse(json[r'rotationY'].toString()),
+        position: json[r'position'] is Iterable
+            ? (json[r'position'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
+        rotationY: num.parse('${json[r'rotationY']}'),
         slot: json[r'slot'] == null
-          ? null
-          : num.parse(json[r'slot'].toString()),
+            ? null
+            : num.parse('${json[r'slot']}'),
         set_: mapValueOfType<String>(json, r'set'),
         tint: BuyerHomeResponseDataLayoutTintEnum.fromJson(json[r'tint']),
         item: BuyerHomeResponseDataLayoutItem.fromJson(json[r'item']),
@@ -125,68 +149,91 @@ class BuyerHomeResponseDataLayout {
     return null;
   }
 
-  static List<BuyerHomeResponseDataLayout> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(BuyerHomeResponseDataLayout.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <BuyerHomeResponseDataLayout>[];
+  static List<BuyerHomeResponseDataLayout> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <BuyerHomeResponseDataLayout>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = BuyerHomeResponseDataLayout.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, BuyerHomeResponseDataLayout> mapFromJson(dynamic json) {
     final map = <String, BuyerHomeResponseDataLayout>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = BuyerHomeResponseDataLayout.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = BuyerHomeResponseDataLayout.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of BuyerHomeResponseDataLayout-objects as value to a dart map
-  static Map<String, List<BuyerHomeResponseDataLayout>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<BuyerHomeResponseDataLayout>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<BuyerHomeResponseDataLayout>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = BuyerHomeResponseDataLayout.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = BuyerHomeResponseDataLayout.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'model',
+    'position',
+    'rotationY',
+  };
 }
 
 
-class BuyerHomeResponseDataLayoutKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const BuyerHomeResponseDataLayoutKindEnum._(this.value);
+enum BuyerHomeResponseDataLayoutKindEnum {
+  display._(r'display'),
+  prop._(r'prop'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const BuyerHomeResponseDataLayoutKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const display = BuyerHomeResponseDataLayoutKindEnum._(r'display');
-  static const prop = BuyerHomeResponseDataLayoutKindEnum._(r'prop');
+  /// Returns the instance of [BuyerHomeResponseDataLayoutKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static BuyerHomeResponseDataLayoutKindEnum? fromJson(dynamic value) => BuyerHomeResponseDataLayoutKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][BuyerHomeResponseDataLayoutKindEnum].
-  static const values = <BuyerHomeResponseDataLayoutKindEnum>[
-    display,
-    prop,
-  ];
-
-  static BuyerHomeResponseDataLayoutKindEnum fromJson(dynamic value) =>
-    BuyerHomeResponseDataLayoutKindEnumTypeTransformer().decode(value);
-
-  static List<BuyerHomeResponseDataLayoutKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(BuyerHomeResponseDataLayoutKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <BuyerHomeResponseDataLayoutKindEnum>[];
+  /// Returns a [List] containing instances of [BuyerHomeResponseDataLayoutKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<BuyerHomeResponseDataLayoutKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <BuyerHomeResponseDataLayoutKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = BuyerHomeResponseDataLayoutKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [BuyerHomeResponseDataLayoutKindEnum] to String,
@@ -196,9 +243,10 @@ class BuyerHomeResponseDataLayoutKindEnumTypeTransformer {
 
   const BuyerHomeResponseDataLayoutKindEnumTypeTransformer._();
 
-  String encode(BuyerHomeResponseDataLayoutKindEnum data) => data.value;
+  String encode(BuyerHomeResponseDataLayoutKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a BuyerHomeResponseDataLayoutKindEnum.
+  /// Returns the instance of [BuyerHomeResponseDataLayoutKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -206,13 +254,16 @@ class BuyerHomeResponseDataLayoutKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  BuyerHomeResponseDataLayoutKindEnum decode(dynamic data, {bool allowNull}) {
+  BuyerHomeResponseDataLayoutKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is BuyerHomeResponseDataLayoutKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'display': return BuyerHomeResponseDataLayoutKindEnum.display;
         case r'prop': return BuyerHomeResponseDataLayoutKindEnum.prop;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -220,52 +271,53 @@ class BuyerHomeResponseDataLayoutKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [BuyerHomeResponseDataLayoutKindEnumTypeTransformer] instance.
-  static BuyerHomeResponseDataLayoutKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static BuyerHomeResponseDataLayoutKindEnumTypeTransformer? _instance;
 }
 
 
 /// A furniture piece's colour (HOME_TINTS key): its fabric and finish take it. Absent: as made.
-class BuyerHomeResponseDataLayoutTintEnum {
-  /// Instantiate a new enum with the provided [value].
-  const BuyerHomeResponseDataLayoutTintEnum._(this.value);
+enum BuyerHomeResponseDataLayoutTintEnum {
+  oat._(r'oat'),
+  sage._(r'sage'),
+  forest._(r'forest'),
+  navy._(r'navy'),
+  clay._(r'clay'),
+  mustard._(r'mustard'),
+  blush._(r'blush'),
+  charcoal._(r'charcoal'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const BuyerHomeResponseDataLayoutTintEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const oat = BuyerHomeResponseDataLayoutTintEnum._(r'oat');
-  static const sage = BuyerHomeResponseDataLayoutTintEnum._(r'sage');
-  static const forest = BuyerHomeResponseDataLayoutTintEnum._(r'forest');
-  static const navy = BuyerHomeResponseDataLayoutTintEnum._(r'navy');
-  static const clay = BuyerHomeResponseDataLayoutTintEnum._(r'clay');
-  static const mustard = BuyerHomeResponseDataLayoutTintEnum._(r'mustard');
-  static const blush = BuyerHomeResponseDataLayoutTintEnum._(r'blush');
-  static const charcoal = BuyerHomeResponseDataLayoutTintEnum._(r'charcoal');
+  /// Returns the instance of [BuyerHomeResponseDataLayoutTintEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static BuyerHomeResponseDataLayoutTintEnum? fromJson(dynamic value) => BuyerHomeResponseDataLayoutTintEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][BuyerHomeResponseDataLayoutTintEnum].
-  static const values = <BuyerHomeResponseDataLayoutTintEnum>[
-    oat,
-    sage,
-    forest,
-    navy,
-    clay,
-    mustard,
-    blush,
-    charcoal,
-  ];
-
-  static BuyerHomeResponseDataLayoutTintEnum fromJson(dynamic value) =>
-    BuyerHomeResponseDataLayoutTintEnumTypeTransformer().decode(value);
-
-  static List<BuyerHomeResponseDataLayoutTintEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(BuyerHomeResponseDataLayoutTintEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <BuyerHomeResponseDataLayoutTintEnum>[];
+  /// Returns a [List] containing instances of [BuyerHomeResponseDataLayoutTintEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<BuyerHomeResponseDataLayoutTintEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <BuyerHomeResponseDataLayoutTintEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = BuyerHomeResponseDataLayoutTintEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [BuyerHomeResponseDataLayoutTintEnum] to String,
@@ -275,9 +327,10 @@ class BuyerHomeResponseDataLayoutTintEnumTypeTransformer {
 
   const BuyerHomeResponseDataLayoutTintEnumTypeTransformer._();
 
-  String encode(BuyerHomeResponseDataLayoutTintEnum data) => data.value;
+  String encode(BuyerHomeResponseDataLayoutTintEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a BuyerHomeResponseDataLayoutTintEnum.
+  /// Returns the instance of [BuyerHomeResponseDataLayoutTintEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -285,9 +338,12 @@ class BuyerHomeResponseDataLayoutTintEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  BuyerHomeResponseDataLayoutTintEnum decode(dynamic data, {bool allowNull}) {
+  BuyerHomeResponseDataLayoutTintEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is BuyerHomeResponseDataLayoutTintEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'oat': return BuyerHomeResponseDataLayoutTintEnum.oat;
         case r'sage': return BuyerHomeResponseDataLayoutTintEnum.sage;
         case r'forest': return BuyerHomeResponseDataLayoutTintEnum.forest;
@@ -297,7 +353,7 @@ class BuyerHomeResponseDataLayoutTintEnumTypeTransformer {
         case r'blush': return BuyerHomeResponseDataLayoutTintEnum.blush;
         case r'charcoal': return BuyerHomeResponseDataLayoutTintEnum.charcoal;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -305,8 +361,8 @@ class BuyerHomeResponseDataLayoutTintEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [BuyerHomeResponseDataLayoutTintEnumTypeTransformer] instance.
-  static BuyerHomeResponseDataLayoutTintEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static BuyerHomeResponseDataLayoutTintEnumTypeTransformer? _instance;
 }
 
 

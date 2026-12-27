@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -16,24 +16,32 @@ class CreateCreatorExperienceKeyResponseN201 {
     this.data,
   });
 
-  CreateCreatorExperienceKeyResponseN201Data data;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateCreatorExperienceKeyResponseN201Data? data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCreatorExperienceKeyResponseN201 &&
-     other.data == data;
+    other.data == data;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (data == null ? 0 : data.hashCode);
+    // ignore: unnecessary_parenthesis
+    (data == null ? 0 : data!.hashCode);
 
   @override
   String toString() => 'CreateCreatorExperienceKeyResponseN201[data=$data]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (data != null) {
-      json[r'data'] = data;
+    if (this.data != null) {
+      json[r'data'] = this.data;
+    } else {
+      json[r'data'] = null;
     }
     return json;
   }
@@ -41,9 +49,17 @@ class CreateCreatorExperienceKeyResponseN201 {
   /// Returns a new [CreateCreatorExperienceKeyResponseN201] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateCreatorExperienceKeyResponseN201 fromJson(dynamic value) {
+  static CreateCreatorExperienceKeyResponseN201? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateCreatorExperienceKeyResponseN201(
         data: CreateCreatorExperienceKeyResponseN201Data.fromJson(json[r'data']),
       );
@@ -51,36 +67,48 @@ class CreateCreatorExperienceKeyResponseN201 {
     return null;
   }
 
-  static List<CreateCreatorExperienceKeyResponseN201> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCreatorExperienceKeyResponseN201.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCreatorExperienceKeyResponseN201>[];
+  static List<CreateCreatorExperienceKeyResponseN201> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCreatorExperienceKeyResponseN201>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCreatorExperienceKeyResponseN201.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateCreatorExperienceKeyResponseN201> mapFromJson(dynamic json) {
     final map = <String, CreateCreatorExperienceKeyResponseN201>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateCreatorExperienceKeyResponseN201.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateCreatorExperienceKeyResponseN201.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateCreatorExperienceKeyResponseN201-objects as value to a dart map
-  static Map<String, List<CreateCreatorExperienceKeyResponseN201>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateCreatorExperienceKeyResponseN201>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateCreatorExperienceKeyResponseN201>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateCreatorExperienceKeyResponseN201.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateCreatorExperienceKeyResponseN201.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

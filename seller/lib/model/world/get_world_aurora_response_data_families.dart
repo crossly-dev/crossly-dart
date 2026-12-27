@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetWorldAuroraResponseDataFamilies {
   /// Returns a new [GetWorldAuroraResponseDataFamilies] instance.
   GetWorldAuroraResponseDataFamilies({
-    @required this.key,
-    @required this.label,
-    @required this.colour,
-    @required this.count,
+    required this.key,
+    required this.label,
+    required this.colour,
+    required this.count,
   });
 
   GetWorldAuroraResponseDataFamiliesKeyEnum key;
@@ -29,123 +29,154 @@ class GetWorldAuroraResponseDataFamilies {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldAuroraResponseDataFamilies &&
-     other.key == key &&
-     other.label == label &&
-     other.colour == colour &&
-     other.count == count;
+    other.key == key &&
+    other.label == label &&
+    other.colour == colour &&
+    other.count == count;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (colour == null ? 0 : colour.hashCode) +
-    (count == null ? 0 : count.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (label.hashCode) +
+    (colour.hashCode) +
+    (count.hashCode);
 
   @override
   String toString() => 'GetWorldAuroraResponseDataFamilies[key=$key, label=$label, colour=$colour, count=$count]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'label'] = label;
-      json[r'colour'] = colour;
-      json[r'count'] = count;
+      json[r'key'] = this.key;
+      json[r'label'] = this.label;
+      json[r'colour'] = this.colour;
+      json[r'count'] = this.count;
     return json;
   }
 
   /// Returns a new [GetWorldAuroraResponseDataFamilies] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldAuroraResponseDataFamilies fromJson(dynamic value) {
+  static GetWorldAuroraResponseDataFamilies? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "GetWorldAuroraResponseDataFamilies[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetWorldAuroraResponseDataFamilies[key]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "GetWorldAuroraResponseDataFamilies[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "GetWorldAuroraResponseDataFamilies[label]" has a null value in JSON.');
+        assert(json.containsKey(r'colour'), 'Required key "GetWorldAuroraResponseDataFamilies[colour]" is missing from JSON.');
+        assert(json[r'colour'] != null, 'Required key "GetWorldAuroraResponseDataFamilies[colour]" has a null value in JSON.');
+        assert(json.containsKey(r'count'), 'Required key "GetWorldAuroraResponseDataFamilies[count]" is missing from JSON.');
+        assert(json[r'count'] != null, 'Required key "GetWorldAuroraResponseDataFamilies[count]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldAuroraResponseDataFamilies(
-        key: GetWorldAuroraResponseDataFamiliesKeyEnum.fromJson(json[r'key']),
-        label: mapValueOfType<String>(json, r'label'),
-        colour: mapValueOfType<String>(json, r'colour'),
-        count: json[r'count'] == null
-          ? null
-          : num.parse(json[r'count'].toString()),
+        key: GetWorldAuroraResponseDataFamiliesKeyEnum.fromJson(json[r'key'])!,
+        label: mapValueOfType<String>(json, r'label')!,
+        colour: mapValueOfType<String>(json, r'colour')!,
+        count: num.parse('${json[r'count']}'),
       );
     }
     return null;
   }
 
-  static List<GetWorldAuroraResponseDataFamilies> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAuroraResponseDataFamilies.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAuroraResponseDataFamilies>[];
+  static List<GetWorldAuroraResponseDataFamilies> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAuroraResponseDataFamilies>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAuroraResponseDataFamilies.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldAuroraResponseDataFamilies> mapFromJson(dynamic json) {
     final map = <String, GetWorldAuroraResponseDataFamilies>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldAuroraResponseDataFamilies.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldAuroraResponseDataFamilies.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldAuroraResponseDataFamilies-objects as value to a dart map
-  static Map<String, List<GetWorldAuroraResponseDataFamilies>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldAuroraResponseDataFamilies>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldAuroraResponseDataFamilies>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldAuroraResponseDataFamilies.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldAuroraResponseDataFamilies.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'label',
+    'colour',
+    'count',
+  };
 }
 
 
-class GetWorldAuroraResponseDataFamiliesKeyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldAuroraResponseDataFamiliesKeyEnum._(this.value);
+enum GetWorldAuroraResponseDataFamiliesKeyEnum {
+  other._(r'other'),
+  media._(r'media'),
+  cards._(r'cards'),
+  coins._(r'coins'),
+  jewellery._(r'jewellery'),
+  electronics._(r'electronics'),
+  fashion._(r'fashion'),
+  toys._(r'toys'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldAuroraResponseDataFamiliesKeyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const other = GetWorldAuroraResponseDataFamiliesKeyEnum._(r'other');
-  static const media = GetWorldAuroraResponseDataFamiliesKeyEnum._(r'media');
-  static const cards = GetWorldAuroraResponseDataFamiliesKeyEnum._(r'cards');
-  static const coins = GetWorldAuroraResponseDataFamiliesKeyEnum._(r'coins');
-  static const jewellery = GetWorldAuroraResponseDataFamiliesKeyEnum._(r'jewellery');
-  static const electronics = GetWorldAuroraResponseDataFamiliesKeyEnum._(r'electronics');
-  static const fashion = GetWorldAuroraResponseDataFamiliesKeyEnum._(r'fashion');
-  static const toys = GetWorldAuroraResponseDataFamiliesKeyEnum._(r'toys');
+  /// Returns the instance of [GetWorldAuroraResponseDataFamiliesKeyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldAuroraResponseDataFamiliesKeyEnum? fromJson(dynamic value) => GetWorldAuroraResponseDataFamiliesKeyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldAuroraResponseDataFamiliesKeyEnum].
-  static const values = <GetWorldAuroraResponseDataFamiliesKeyEnum>[
-    other,
-    media,
-    cards,
-    coins,
-    jewellery,
-    electronics,
-    fashion,
-    toys,
-  ];
-
-  static GetWorldAuroraResponseDataFamiliesKeyEnum fromJson(dynamic value) =>
-    GetWorldAuroraResponseDataFamiliesKeyEnumTypeTransformer().decode(value);
-
-  static List<GetWorldAuroraResponseDataFamiliesKeyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAuroraResponseDataFamiliesKeyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAuroraResponseDataFamiliesKeyEnum>[];
+  /// Returns a [List] containing instances of [GetWorldAuroraResponseDataFamiliesKeyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldAuroraResponseDataFamiliesKeyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAuroraResponseDataFamiliesKeyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAuroraResponseDataFamiliesKeyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldAuroraResponseDataFamiliesKeyEnum] to String,
@@ -155,9 +186,10 @@ class GetWorldAuroraResponseDataFamiliesKeyEnumTypeTransformer {
 
   const GetWorldAuroraResponseDataFamiliesKeyEnumTypeTransformer._();
 
-  String encode(GetWorldAuroraResponseDataFamiliesKeyEnum data) => data.value;
+  String encode(GetWorldAuroraResponseDataFamiliesKeyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldAuroraResponseDataFamiliesKeyEnum.
+  /// Returns the instance of [GetWorldAuroraResponseDataFamiliesKeyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -165,9 +197,12 @@ class GetWorldAuroraResponseDataFamiliesKeyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldAuroraResponseDataFamiliesKeyEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldAuroraResponseDataFamiliesKeyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldAuroraResponseDataFamiliesKeyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'other': return GetWorldAuroraResponseDataFamiliesKeyEnum.other;
         case r'media': return GetWorldAuroraResponseDataFamiliesKeyEnum.media;
         case r'cards': return GetWorldAuroraResponseDataFamiliesKeyEnum.cards;
@@ -177,7 +212,7 @@ class GetWorldAuroraResponseDataFamiliesKeyEnumTypeTransformer {
         case r'fashion': return GetWorldAuroraResponseDataFamiliesKeyEnum.fashion;
         case r'toys': return GetWorldAuroraResponseDataFamiliesKeyEnum.toys;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -185,8 +220,8 @@ class GetWorldAuroraResponseDataFamiliesKeyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldAuroraResponseDataFamiliesKeyEnumTypeTransformer] instance.
-  static GetWorldAuroraResponseDataFamiliesKeyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldAuroraResponseDataFamiliesKeyEnumTypeTransformer? _instance;
 }
 
 

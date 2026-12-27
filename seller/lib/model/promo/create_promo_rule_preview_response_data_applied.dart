@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class CreatePromoRulePreviewResponseDataApplied {
   /// Returns a new [CreatePromoRulePreviewResponseDataApplied] instance.
   CreatePromoRulePreviewResponseDataApplied({
-    @required this.ruleId,
-    @required this.name,
-    @required this.kind,
-    @required this.cents,
-    @required this.text,
+    required this.ruleId,
+    required this.name,
+    required this.kind,
+    required this.cents,
+    required this.text,
     this.short,
   });
 
@@ -33,39 +33,41 @@ class CreatePromoRulePreviewResponseDataApplied {
   /// A sentence a buyer or seller can read: what it gave, or what is missing.
   String text;
 
-  CreatePromoRulePreviewResponseDataAppliedShort short;
+  CreatePromoRulePreviewResponseDataAppliedShort? short;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreatePromoRulePreviewResponseDataApplied &&
-     other.ruleId == ruleId &&
-     other.name == name &&
-     other.kind == kind &&
-     other.cents == cents &&
-     other.text == text &&
-     other.short == short;
+    other.ruleId == ruleId &&
+    other.name == name &&
+    other.kind == kind &&
+    other.cents == cents &&
+    other.text == text &&
+    other.short == short;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (ruleId == null ? 0 : ruleId.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (cents == null ? 0 : cents.hashCode) +
-    (text == null ? 0 : text.hashCode) +
-    (short == null ? 0 : short.hashCode);
+    // ignore: unnecessary_parenthesis
+    (ruleId.hashCode) +
+    (name.hashCode) +
+    (kind.hashCode) +
+    (cents.hashCode) +
+    (text.hashCode) +
+    (short == null ? 0 : short!.hashCode);
 
   @override
   String toString() => 'CreatePromoRulePreviewResponseDataApplied[ruleId=$ruleId, name=$name, kind=$kind, cents=$cents, text=$text, short=$short]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'ruleId'] = ruleId;
-      json[r'name'] = name;
-      json[r'kind'] = kind;
-      json[r'cents'] = cents;
-      json[r'text'] = text;
-    if (short != null) {
-      json[r'short'] = short;
+      json[r'ruleId'] = this.ruleId;
+      json[r'name'] = this.name;
+      json[r'kind'] = this.kind;
+      json[r'cents'] = this.cents;
+      json[r'text'] = this.text;
+    if (this.short != null) {
+      json[r'short'] = this.short;
+    } else {
+      json[r'short'] = null;
     }
     return json;
   }
@@ -73,91 +75,128 @@ class CreatePromoRulePreviewResponseDataApplied {
   /// Returns a new [CreatePromoRulePreviewResponseDataApplied] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreatePromoRulePreviewResponseDataApplied fromJson(dynamic value) {
+  static CreatePromoRulePreviewResponseDataApplied? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'ruleId'), 'Required key "CreatePromoRulePreviewResponseDataApplied[ruleId]" is missing from JSON.');
+        assert(json[r'ruleId'] != null, 'Required key "CreatePromoRulePreviewResponseDataApplied[ruleId]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "CreatePromoRulePreviewResponseDataApplied[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreatePromoRulePreviewResponseDataApplied[name]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "CreatePromoRulePreviewResponseDataApplied[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreatePromoRulePreviewResponseDataApplied[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'cents'), 'Required key "CreatePromoRulePreviewResponseDataApplied[cents]" is missing from JSON.');
+        assert(json[r'cents'] != null, 'Required key "CreatePromoRulePreviewResponseDataApplied[cents]" has a null value in JSON.');
+        assert(json.containsKey(r'text'), 'Required key "CreatePromoRulePreviewResponseDataApplied[text]" is missing from JSON.');
+        assert(json[r'text'] != null, 'Required key "CreatePromoRulePreviewResponseDataApplied[text]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreatePromoRulePreviewResponseDataApplied(
-        ruleId: mapValueOfType<String>(json, r'ruleId'),
-        name: mapValueOfType<String>(json, r'name'),
-        kind: CreatePromoRulePreviewResponseDataAppliedKindEnum.fromJson(json[r'kind']),
-        cents: json[r'cents'] == null
-          ? null
-          : num.parse(json[r'cents'].toString()),
-        text: mapValueOfType<String>(json, r'text'),
+        ruleId: mapValueOfType<String>(json, r'ruleId')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        kind: CreatePromoRulePreviewResponseDataAppliedKindEnum.fromJson(json[r'kind'])!,
+        cents: num.parse('${json[r'cents']}'),
+        text: mapValueOfType<String>(json, r'text')!,
         short: CreatePromoRulePreviewResponseDataAppliedShort.fromJson(json[r'short']),
       );
     }
     return null;
   }
 
-  static List<CreatePromoRulePreviewResponseDataApplied> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePromoRulePreviewResponseDataApplied.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePromoRulePreviewResponseDataApplied>[];
+  static List<CreatePromoRulePreviewResponseDataApplied> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePromoRulePreviewResponseDataApplied>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePromoRulePreviewResponseDataApplied.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreatePromoRulePreviewResponseDataApplied> mapFromJson(dynamic json) {
     final map = <String, CreatePromoRulePreviewResponseDataApplied>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreatePromoRulePreviewResponseDataApplied.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreatePromoRulePreviewResponseDataApplied.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreatePromoRulePreviewResponseDataApplied-objects as value to a dart map
-  static Map<String, List<CreatePromoRulePreviewResponseDataApplied>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreatePromoRulePreviewResponseDataApplied>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreatePromoRulePreviewResponseDataApplied>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreatePromoRulePreviewResponseDataApplied.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreatePromoRulePreviewResponseDataApplied.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'ruleId',
+    'name',
+    'kind',
+    'cents',
+    'text',
+  };
 }
 
 
-class CreatePromoRulePreviewResponseDataAppliedKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreatePromoRulePreviewResponseDataAppliedKindEnum._(this.value);
+enum CreatePromoRulePreviewResponseDataAppliedKindEnum {
+  tieredBundle._(r'tiered_bundle'),
+  bogo._(r'bogo'),
+  freeGift._(r'free_gift'),
+  spendThreshold._(r'spend_threshold'),
+  freeShippingThreshold._(r'free_shipping_threshold'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreatePromoRulePreviewResponseDataAppliedKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const tieredBundle = CreatePromoRulePreviewResponseDataAppliedKindEnum._(r'tiered_bundle');
-  static const bogo = CreatePromoRulePreviewResponseDataAppliedKindEnum._(r'bogo');
-  static const freeGift = CreatePromoRulePreviewResponseDataAppliedKindEnum._(r'free_gift');
-  static const spendThreshold = CreatePromoRulePreviewResponseDataAppliedKindEnum._(r'spend_threshold');
-  static const freeShippingThreshold = CreatePromoRulePreviewResponseDataAppliedKindEnum._(r'free_shipping_threshold');
+  /// Returns the instance of [CreatePromoRulePreviewResponseDataAppliedKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreatePromoRulePreviewResponseDataAppliedKindEnum? fromJson(dynamic value) => CreatePromoRulePreviewResponseDataAppliedKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreatePromoRulePreviewResponseDataAppliedKindEnum].
-  static const values = <CreatePromoRulePreviewResponseDataAppliedKindEnum>[
-    tieredBundle,
-    bogo,
-    freeGift,
-    spendThreshold,
-    freeShippingThreshold,
-  ];
-
-  static CreatePromoRulePreviewResponseDataAppliedKindEnum fromJson(dynamic value) =>
-    CreatePromoRulePreviewResponseDataAppliedKindEnumTypeTransformer().decode(value);
-
-  static List<CreatePromoRulePreviewResponseDataAppliedKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePromoRulePreviewResponseDataAppliedKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePromoRulePreviewResponseDataAppliedKindEnum>[];
+  /// Returns a [List] containing instances of [CreatePromoRulePreviewResponseDataAppliedKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreatePromoRulePreviewResponseDataAppliedKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePromoRulePreviewResponseDataAppliedKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePromoRulePreviewResponseDataAppliedKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreatePromoRulePreviewResponseDataAppliedKindEnum] to String,
@@ -167,9 +206,10 @@ class CreatePromoRulePreviewResponseDataAppliedKindEnumTypeTransformer {
 
   const CreatePromoRulePreviewResponseDataAppliedKindEnumTypeTransformer._();
 
-  String encode(CreatePromoRulePreviewResponseDataAppliedKindEnum data) => data.value;
+  String encode(CreatePromoRulePreviewResponseDataAppliedKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreatePromoRulePreviewResponseDataAppliedKindEnum.
+  /// Returns the instance of [CreatePromoRulePreviewResponseDataAppliedKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -177,16 +217,19 @@ class CreatePromoRulePreviewResponseDataAppliedKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreatePromoRulePreviewResponseDataAppliedKindEnum decode(dynamic data, {bool allowNull}) {
+  CreatePromoRulePreviewResponseDataAppliedKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreatePromoRulePreviewResponseDataAppliedKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'tiered_bundle': return CreatePromoRulePreviewResponseDataAppliedKindEnum.tieredBundle;
         case r'bogo': return CreatePromoRulePreviewResponseDataAppliedKindEnum.bogo;
         case r'free_gift': return CreatePromoRulePreviewResponseDataAppliedKindEnum.freeGift;
         case r'spend_threshold': return CreatePromoRulePreviewResponseDataAppliedKindEnum.spendThreshold;
         case r'free_shipping_threshold': return CreatePromoRulePreviewResponseDataAppliedKindEnum.freeShippingThreshold;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -194,8 +237,8 @@ class CreatePromoRulePreviewResponseDataAppliedKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreatePromoRulePreviewResponseDataAppliedKindEnumTypeTransformer] instance.
-  static CreatePromoRulePreviewResponseDataAppliedKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreatePromoRulePreviewResponseDataAppliedKindEnumTypeTransformer? _instance;
 }
 
 

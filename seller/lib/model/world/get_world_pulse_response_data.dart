@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -15,8 +15,8 @@ class GetWorldPulseResponseData {
   GetWorldPulseResponseData({
     this.busyShops = const [],
     this.milestones = const [],
-    @required this.cares,
-    @required this.updatedAt,
+    required this.cares,
+    required this.updatedAt,
   });
 
   /// Public shop slugs with a sale today, most recent first.
@@ -31,81 +31,113 @@ class GetWorldPulseResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldPulseResponseData &&
-     other.busyShops == busyShops &&
-     other.milestones == milestones &&
-     other.cares == cares &&
-     other.updatedAt == updatedAt;
+    _deepEquality.equals(other.busyShops, busyShops) &&
+    _deepEquality.equals(other.milestones, milestones) &&
+    other.cares == cares &&
+    other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (busyShops == null ? 0 : busyShops.hashCode) +
-    (milestones == null ? 0 : milestones.hashCode) +
-    (cares == null ? 0 : cares.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (busyShops.hashCode) +
+    (milestones.hashCode) +
+    (cares.hashCode) +
+    (updatedAt.hashCode);
 
   @override
   String toString() => 'GetWorldPulseResponseData[busyShops=$busyShops, milestones=$milestones, cares=$cares, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'busyShops'] = busyShops;
-      json[r'milestones'] = milestones;
-      json[r'cares'] = cares;
-      json[r'updatedAt'] = updatedAt;
+      json[r'busyShops'] = this.busyShops;
+      json[r'milestones'] = this.milestones;
+      json[r'cares'] = this.cares;
+      json[r'updatedAt'] = this.updatedAt;
     return json;
   }
 
   /// Returns a new [GetWorldPulseResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldPulseResponseData fromJson(dynamic value) {
+  static GetWorldPulseResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'busyShops'), 'Required key "GetWorldPulseResponseData[busyShops]" is missing from JSON.');
+        assert(json[r'busyShops'] != null, 'Required key "GetWorldPulseResponseData[busyShops]" has a null value in JSON.');
+        assert(json.containsKey(r'milestones'), 'Required key "GetWorldPulseResponseData[milestones]" is missing from JSON.');
+        assert(json[r'milestones'] != null, 'Required key "GetWorldPulseResponseData[milestones]" has a null value in JSON.');
+        assert(json.containsKey(r'cares'), 'Required key "GetWorldPulseResponseData[cares]" is missing from JSON.');
+        assert(json[r'cares'] != null, 'Required key "GetWorldPulseResponseData[cares]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "GetWorldPulseResponseData[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "GetWorldPulseResponseData[updatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldPulseResponseData(
-        busyShops: json[r'busyShops'] is List
-          ? (json[r'busyShops'] as List).cast<String>()
-          : null,
-        milestones: json[r'milestones'] is List
-          ? (json[r'milestones'] as List).cast<String>()
-          : null,
-        cares: GetWorldPulseResponseDataCares.fromJson(json[r'cares']),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        busyShops: json[r'busyShops'] is Iterable
+            ? (json[r'busyShops'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        milestones: json[r'milestones'] is Iterable
+            ? (json[r'milestones'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        cares: GetWorldPulseResponseDataCares.fromJson(json[r'cares'])!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
       );
     }
     return null;
   }
 
-  static List<GetWorldPulseResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPulseResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPulseResponseData>[];
+  static List<GetWorldPulseResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPulseResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPulseResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldPulseResponseData> mapFromJson(dynamic json) {
     final map = <String, GetWorldPulseResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldPulseResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldPulseResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldPulseResponseData-objects as value to a dart map
-  static Map<String, List<GetWorldPulseResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldPulseResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldPulseResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldPulseResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldPulseResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'busyShops',
+    'milestones',
+    'cares',
+    'updatedAt',
+  };
 }
 

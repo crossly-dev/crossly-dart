@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetVariationGroupPublishPlanResponsePlans {
   /// Returns a new [GetVariationGroupPublishPlanResponsePlans] instance.
   GetVariationGroupPublishPlanResponsePlans({
-    @required this.platform,
-    @required this.mode,
-    @required this.listingsProduced,
-    @required this.explanation,
+    required this.platform,
+    required this.mode,
+    required this.listingsProduced,
+    required this.explanation,
   });
 
   String platform;
@@ -31,111 +31,148 @@ class GetVariationGroupPublishPlanResponsePlans {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVariationGroupPublishPlanResponsePlans &&
-     other.platform == platform &&
-     other.mode == mode &&
-     other.listingsProduced == listingsProduced &&
-     other.explanation == explanation;
+    other.platform == platform &&
+    other.mode == mode &&
+    other.listingsProduced == listingsProduced &&
+    other.explanation == explanation;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platform == null ? 0 : platform.hashCode) +
-    (mode == null ? 0 : mode.hashCode) +
-    (listingsProduced == null ? 0 : listingsProduced.hashCode) +
-    (explanation == null ? 0 : explanation.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platform.hashCode) +
+    (mode.hashCode) +
+    (listingsProduced.hashCode) +
+    (explanation.hashCode);
 
   @override
   String toString() => 'GetVariationGroupPublishPlanResponsePlans[platform=$platform, mode=$mode, listingsProduced=$listingsProduced, explanation=$explanation]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platform'] = platform;
-      json[r'mode'] = mode;
-      json[r'listingsProduced'] = listingsProduced;
-      json[r'explanation'] = explanation;
+      json[r'platform'] = this.platform;
+      json[r'mode'] = this.mode;
+      json[r'listingsProduced'] = this.listingsProduced;
+      json[r'explanation'] = this.explanation;
     return json;
   }
 
   /// Returns a new [GetVariationGroupPublishPlanResponsePlans] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVariationGroupPublishPlanResponsePlans fromJson(dynamic value) {
+  static GetVariationGroupPublishPlanResponsePlans? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platform'), 'Required key "GetVariationGroupPublishPlanResponsePlans[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "GetVariationGroupPublishPlanResponsePlans[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'mode'), 'Required key "GetVariationGroupPublishPlanResponsePlans[mode]" is missing from JSON.');
+        assert(json[r'mode'] != null, 'Required key "GetVariationGroupPublishPlanResponsePlans[mode]" has a null value in JSON.');
+        assert(json.containsKey(r'listingsProduced'), 'Required key "GetVariationGroupPublishPlanResponsePlans[listingsProduced]" is missing from JSON.');
+        assert(json[r'listingsProduced'] != null, 'Required key "GetVariationGroupPublishPlanResponsePlans[listingsProduced]" has a null value in JSON.');
+        assert(json.containsKey(r'explanation'), 'Required key "GetVariationGroupPublishPlanResponsePlans[explanation]" is missing from JSON.');
+        assert(json[r'explanation'] != null, 'Required key "GetVariationGroupPublishPlanResponsePlans[explanation]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVariationGroupPublishPlanResponsePlans(
-        platform: mapValueOfType<String>(json, r'platform'),
-        mode: GetVariationGroupPublishPlanResponsePlansModeEnum.fromJson(json[r'mode']),
-        listingsProduced: json[r'listingsProduced'] == null
-          ? null
-          : num.parse(json[r'listingsProduced'].toString()),
-        explanation: mapValueOfType<String>(json, r'explanation'),
+        platform: mapValueOfType<String>(json, r'platform')!,
+        mode: GetVariationGroupPublishPlanResponsePlansModeEnum.fromJson(json[r'mode'])!,
+        listingsProduced: num.parse('${json[r'listingsProduced']}'),
+        explanation: mapValueOfType<String>(json, r'explanation')!,
       );
     }
     return null;
   }
 
-  static List<GetVariationGroupPublishPlanResponsePlans> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVariationGroupPublishPlanResponsePlans.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVariationGroupPublishPlanResponsePlans>[];
+  static List<GetVariationGroupPublishPlanResponsePlans> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVariationGroupPublishPlanResponsePlans>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVariationGroupPublishPlanResponsePlans.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVariationGroupPublishPlanResponsePlans> mapFromJson(dynamic json) {
     final map = <String, GetVariationGroupPublishPlanResponsePlans>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVariationGroupPublishPlanResponsePlans.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVariationGroupPublishPlanResponsePlans.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVariationGroupPublishPlanResponsePlans-objects as value to a dart map
-  static Map<String, List<GetVariationGroupPublishPlanResponsePlans>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVariationGroupPublishPlanResponsePlans>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVariationGroupPublishPlanResponsePlans>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVariationGroupPublishPlanResponsePlans.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVariationGroupPublishPlanResponsePlans.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platform',
+    'mode',
+    'listingsProduced',
+    'explanation',
+  };
 }
 
 
-class GetVariationGroupPublishPlanResponsePlansModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVariationGroupPublishPlanResponsePlansModeEnum._(this.value);
+enum GetVariationGroupPublishPlanResponsePlansModeEnum {
+  separate._(r'separate'),
+  grouped._(r'grouped'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVariationGroupPublishPlanResponsePlansModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const separate = GetVariationGroupPublishPlanResponsePlansModeEnum._(r'separate');
-  static const grouped = GetVariationGroupPublishPlanResponsePlansModeEnum._(r'grouped');
+  /// Returns the instance of [GetVariationGroupPublishPlanResponsePlansModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVariationGroupPublishPlanResponsePlansModeEnum? fromJson(dynamic value) => GetVariationGroupPublishPlanResponsePlansModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVariationGroupPublishPlanResponsePlansModeEnum].
-  static const values = <GetVariationGroupPublishPlanResponsePlansModeEnum>[
-    separate,
-    grouped,
-  ];
-
-  static GetVariationGroupPublishPlanResponsePlansModeEnum fromJson(dynamic value) =>
-    GetVariationGroupPublishPlanResponsePlansModeEnumTypeTransformer().decode(value);
-
-  static List<GetVariationGroupPublishPlanResponsePlansModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVariationGroupPublishPlanResponsePlansModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVariationGroupPublishPlanResponsePlansModeEnum>[];
+  /// Returns a [List] containing instances of [GetVariationGroupPublishPlanResponsePlansModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVariationGroupPublishPlanResponsePlansModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVariationGroupPublishPlanResponsePlansModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVariationGroupPublishPlanResponsePlansModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVariationGroupPublishPlanResponsePlansModeEnum] to String,
@@ -145,9 +182,10 @@ class GetVariationGroupPublishPlanResponsePlansModeEnumTypeTransformer {
 
   const GetVariationGroupPublishPlanResponsePlansModeEnumTypeTransformer._();
 
-  String encode(GetVariationGroupPublishPlanResponsePlansModeEnum data) => data.value;
+  String encode(GetVariationGroupPublishPlanResponsePlansModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVariationGroupPublishPlanResponsePlansModeEnum.
+  /// Returns the instance of [GetVariationGroupPublishPlanResponsePlansModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -155,13 +193,16 @@ class GetVariationGroupPublishPlanResponsePlansModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVariationGroupPublishPlanResponsePlansModeEnum decode(dynamic data, {bool allowNull}) {
+  GetVariationGroupPublishPlanResponsePlansModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVariationGroupPublishPlanResponsePlansModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'separate': return GetVariationGroupPublishPlanResponsePlansModeEnum.separate;
         case r'grouped': return GetVariationGroupPublishPlanResponsePlansModeEnum.grouped;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -169,8 +210,8 @@ class GetVariationGroupPublishPlanResponsePlansModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVariationGroupPublishPlanResponsePlansModeEnumTypeTransformer] instance.
-  static GetVariationGroupPublishPlanResponsePlansModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVariationGroupPublishPlanResponsePlansModeEnumTypeTransformer? _instance;
 }
 
 

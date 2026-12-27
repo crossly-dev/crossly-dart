@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetEventPolicyResponseDataMatrix {
   /// Returns a new [GetEventPolicyResponseDataMatrix] instance.
   GetEventPolicyResponseDataMatrix({
-    @required this.event,
-    @required this.ownership,
+    required this.event,
+    required this.ownership,
     this.allowed = const [],
-    @required this.effective,
+    required this.effective,
   });
 
   GetEventPolicyResponseDataMatrixEventEnum event;
@@ -29,127 +29,157 @@ class GetEventPolicyResponseDataMatrix {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetEventPolicyResponseDataMatrix &&
-     other.event == event &&
-     other.ownership == ownership &&
-     other.allowed == allowed &&
-     other.effective == effective;
+    other.event == event &&
+    other.ownership == ownership &&
+    _deepEquality.equals(other.allowed, allowed) &&
+    other.effective == effective;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (event == null ? 0 : event.hashCode) +
-    (ownership == null ? 0 : ownership.hashCode) +
-    (allowed == null ? 0 : allowed.hashCode) +
-    (effective == null ? 0 : effective.hashCode);
+    // ignore: unnecessary_parenthesis
+    (event.hashCode) +
+    (ownership.hashCode) +
+    (allowed.hashCode) +
+    (effective.hashCode);
 
   @override
   String toString() => 'GetEventPolicyResponseDataMatrix[event=$event, ownership=$ownership, allowed=$allowed, effective=$effective]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'event'] = event;
-      json[r'ownership'] = ownership;
-      json[r'allowed'] = allowed;
-      json[r'effective'] = effective;
+      json[r'event'] = this.event;
+      json[r'ownership'] = this.ownership;
+      json[r'allowed'] = this.allowed;
+      json[r'effective'] = this.effective;
     return json;
   }
 
   /// Returns a new [GetEventPolicyResponseDataMatrix] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetEventPolicyResponseDataMatrix fromJson(dynamic value) {
+  static GetEventPolicyResponseDataMatrix? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'event'), 'Required key "GetEventPolicyResponseDataMatrix[event]" is missing from JSON.');
+        assert(json[r'event'] != null, 'Required key "GetEventPolicyResponseDataMatrix[event]" has a null value in JSON.');
+        assert(json.containsKey(r'ownership'), 'Required key "GetEventPolicyResponseDataMatrix[ownership]" is missing from JSON.');
+        assert(json[r'ownership'] != null, 'Required key "GetEventPolicyResponseDataMatrix[ownership]" has a null value in JSON.');
+        assert(json.containsKey(r'allowed'), 'Required key "GetEventPolicyResponseDataMatrix[allowed]" is missing from JSON.');
+        assert(json[r'allowed'] != null, 'Required key "GetEventPolicyResponseDataMatrix[allowed]" has a null value in JSON.');
+        assert(json.containsKey(r'effective'), 'Required key "GetEventPolicyResponseDataMatrix[effective]" is missing from JSON.');
+        assert(json[r'effective'] != null, 'Required key "GetEventPolicyResponseDataMatrix[effective]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetEventPolicyResponseDataMatrix(
-        event: GetEventPolicyResponseDataMatrixEventEnum.fromJson(json[r'event']),
-        ownership: GetEventPolicyResponseDataMatrixOwnershipEnum.fromJson(json[r'ownership']),
+        event: GetEventPolicyResponseDataMatrixEventEnum.fromJson(json[r'event'])!,
+        ownership: GetEventPolicyResponseDataMatrixOwnershipEnum.fromJson(json[r'ownership'])!,
         allowed: GetEventPolicyResponseDataMatrixAllowedItem.listFromJson(json[r'allowed']),
-        effective: GetEventPolicyResponseDataMatrixEffective.fromJson(json[r'effective']),
+        effective: GetEventPolicyResponseDataMatrixEffective.fromJson(json[r'effective'])!,
       );
     }
     return null;
   }
 
-  static List<GetEventPolicyResponseDataMatrix> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetEventPolicyResponseDataMatrix.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetEventPolicyResponseDataMatrix>[];
+  static List<GetEventPolicyResponseDataMatrix> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetEventPolicyResponseDataMatrix>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetEventPolicyResponseDataMatrix.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetEventPolicyResponseDataMatrix> mapFromJson(dynamic json) {
     final map = <String, GetEventPolicyResponseDataMatrix>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetEventPolicyResponseDataMatrix.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetEventPolicyResponseDataMatrix.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetEventPolicyResponseDataMatrix-objects as value to a dart map
-  static Map<String, List<GetEventPolicyResponseDataMatrix>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetEventPolicyResponseDataMatrix>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetEventPolicyResponseDataMatrix>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetEventPolicyResponseDataMatrix.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetEventPolicyResponseDataMatrix.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'event',
+    'ownership',
+    'allowed',
+    'effective',
+  };
 }
 
 
-class GetEventPolicyResponseDataMatrixEventEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetEventPolicyResponseDataMatrixEventEnum._(this.value);
+enum GetEventPolicyResponseDataMatrixEventEnum {
+  message._(r'message'),
+  sale._(r'sale'),
+  refunded._(r'refunded'),
+  offer._(r'offer'),
+  orderCancelled._(r'order_cancelled'),
+  returnOpened._(r'return_opened'),
+  labelReady._(r'label_ready'),
+  shipped._(r'shipped'),
+  delivered._(r'delivered'),
+  payoutSent._(r'payout_sent'),
+  listingEnded._(r'listing_ended'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetEventPolicyResponseDataMatrixEventEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sale = GetEventPolicyResponseDataMatrixEventEnum._(r'sale');
-  static const message = GetEventPolicyResponseDataMatrixEventEnum._(r'message');
-  static const refunded = GetEventPolicyResponseDataMatrixEventEnum._(r'refunded');
-  static const offer = GetEventPolicyResponseDataMatrixEventEnum._(r'offer');
-  static const orderCancelled = GetEventPolicyResponseDataMatrixEventEnum._(r'order_cancelled');
-  static const returnOpened = GetEventPolicyResponseDataMatrixEventEnum._(r'return_opened');
-  static const labelReady = GetEventPolicyResponseDataMatrixEventEnum._(r'label_ready');
-  static const shipped = GetEventPolicyResponseDataMatrixEventEnum._(r'shipped');
-  static const delivered = GetEventPolicyResponseDataMatrixEventEnum._(r'delivered');
-  static const payoutSent = GetEventPolicyResponseDataMatrixEventEnum._(r'payout_sent');
-  static const listingEnded = GetEventPolicyResponseDataMatrixEventEnum._(r'listing_ended');
+  /// Returns the instance of [GetEventPolicyResponseDataMatrixEventEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetEventPolicyResponseDataMatrixEventEnum? fromJson(dynamic value) => GetEventPolicyResponseDataMatrixEventEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetEventPolicyResponseDataMatrixEventEnum].
-  static const values = <GetEventPolicyResponseDataMatrixEventEnum>[
-    sale,
-    message,
-    refunded,
-    offer,
-    orderCancelled,
-    returnOpened,
-    labelReady,
-    shipped,
-    delivered,
-    payoutSent,
-    listingEnded,
-  ];
-
-  static GetEventPolicyResponseDataMatrixEventEnum fromJson(dynamic value) =>
-    GetEventPolicyResponseDataMatrixEventEnumTypeTransformer().decode(value);
-
-  static List<GetEventPolicyResponseDataMatrixEventEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetEventPolicyResponseDataMatrixEventEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetEventPolicyResponseDataMatrixEventEnum>[];
+  /// Returns a [List] containing instances of [GetEventPolicyResponseDataMatrixEventEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetEventPolicyResponseDataMatrixEventEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetEventPolicyResponseDataMatrixEventEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetEventPolicyResponseDataMatrixEventEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetEventPolicyResponseDataMatrixEventEnum] to String,
@@ -159,9 +189,10 @@ class GetEventPolicyResponseDataMatrixEventEnumTypeTransformer {
 
   const GetEventPolicyResponseDataMatrixEventEnumTypeTransformer._();
 
-  String encode(GetEventPolicyResponseDataMatrixEventEnum data) => data.value;
+  String encode(GetEventPolicyResponseDataMatrixEventEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetEventPolicyResponseDataMatrixEventEnum.
+  /// Returns the instance of [GetEventPolicyResponseDataMatrixEventEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -169,11 +200,14 @@ class GetEventPolicyResponseDataMatrixEventEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetEventPolicyResponseDataMatrixEventEnum decode(dynamic data, {bool allowNull}) {
+  GetEventPolicyResponseDataMatrixEventEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetEventPolicyResponseDataMatrixEventEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'sale': return GetEventPolicyResponseDataMatrixEventEnum.sale;
+      switch (data) {
         case r'message': return GetEventPolicyResponseDataMatrixEventEnum.message;
+        case r'sale': return GetEventPolicyResponseDataMatrixEventEnum.sale;
         case r'refunded': return GetEventPolicyResponseDataMatrixEventEnum.refunded;
         case r'offer': return GetEventPolicyResponseDataMatrixEventEnum.offer;
         case r'order_cancelled': return GetEventPolicyResponseDataMatrixEventEnum.orderCancelled;
@@ -184,7 +218,7 @@ class GetEventPolicyResponseDataMatrixEventEnumTypeTransformer {
         case r'payout_sent': return GetEventPolicyResponseDataMatrixEventEnum.payoutSent;
         case r'listing_ended': return GetEventPolicyResponseDataMatrixEventEnum.listingEnded;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -192,46 +226,50 @@ class GetEventPolicyResponseDataMatrixEventEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetEventPolicyResponseDataMatrixEventEnumTypeTransformer] instance.
-  static GetEventPolicyResponseDataMatrixEventEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetEventPolicyResponseDataMatrixEventEnumTypeTransformer? _instance;
 }
 
 
 
-class GetEventPolicyResponseDataMatrixOwnershipEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetEventPolicyResponseDataMatrixOwnershipEnum._(this.value);
+enum GetEventPolicyResponseDataMatrixOwnershipEnum {
+  imported._(r'imported'),
+  crossly._(r'crossly'),
+  otherTool._(r'other_tool'),
+  appManaged._(r'app_managed'),
+  untracked._(r'untracked'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetEventPolicyResponseDataMatrixOwnershipEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const crossly = GetEventPolicyResponseDataMatrixOwnershipEnum._(r'crossly');
-  static const imported = GetEventPolicyResponseDataMatrixOwnershipEnum._(r'imported');
-  static const otherTool = GetEventPolicyResponseDataMatrixOwnershipEnum._(r'other_tool');
-  static const appManaged = GetEventPolicyResponseDataMatrixOwnershipEnum._(r'app_managed');
-  static const untracked = GetEventPolicyResponseDataMatrixOwnershipEnum._(r'untracked');
+  /// Returns the instance of [GetEventPolicyResponseDataMatrixOwnershipEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetEventPolicyResponseDataMatrixOwnershipEnum? fromJson(dynamic value) => GetEventPolicyResponseDataMatrixOwnershipEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetEventPolicyResponseDataMatrixOwnershipEnum].
-  static const values = <GetEventPolicyResponseDataMatrixOwnershipEnum>[
-    crossly,
-    imported,
-    otherTool,
-    appManaged,
-    untracked,
-  ];
-
-  static GetEventPolicyResponseDataMatrixOwnershipEnum fromJson(dynamic value) =>
-    GetEventPolicyResponseDataMatrixOwnershipEnumTypeTransformer().decode(value);
-
-  static List<GetEventPolicyResponseDataMatrixOwnershipEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetEventPolicyResponseDataMatrixOwnershipEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetEventPolicyResponseDataMatrixOwnershipEnum>[];
+  /// Returns a [List] containing instances of [GetEventPolicyResponseDataMatrixOwnershipEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetEventPolicyResponseDataMatrixOwnershipEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetEventPolicyResponseDataMatrixOwnershipEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetEventPolicyResponseDataMatrixOwnershipEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetEventPolicyResponseDataMatrixOwnershipEnum] to String,
@@ -241,9 +279,10 @@ class GetEventPolicyResponseDataMatrixOwnershipEnumTypeTransformer {
 
   const GetEventPolicyResponseDataMatrixOwnershipEnumTypeTransformer._();
 
-  String encode(GetEventPolicyResponseDataMatrixOwnershipEnum data) => data.value;
+  String encode(GetEventPolicyResponseDataMatrixOwnershipEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetEventPolicyResponseDataMatrixOwnershipEnum.
+  /// Returns the instance of [GetEventPolicyResponseDataMatrixOwnershipEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -251,16 +290,19 @@ class GetEventPolicyResponseDataMatrixOwnershipEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetEventPolicyResponseDataMatrixOwnershipEnum decode(dynamic data, {bool allowNull}) {
+  GetEventPolicyResponseDataMatrixOwnershipEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetEventPolicyResponseDataMatrixOwnershipEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'crossly': return GetEventPolicyResponseDataMatrixOwnershipEnum.crossly;
+      switch (data) {
         case r'imported': return GetEventPolicyResponseDataMatrixOwnershipEnum.imported;
+        case r'crossly': return GetEventPolicyResponseDataMatrixOwnershipEnum.crossly;
         case r'other_tool': return GetEventPolicyResponseDataMatrixOwnershipEnum.otherTool;
         case r'app_managed': return GetEventPolicyResponseDataMatrixOwnershipEnum.appManaged;
         case r'untracked': return GetEventPolicyResponseDataMatrixOwnershipEnum.untracked;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -268,8 +310,8 @@ class GetEventPolicyResponseDataMatrixOwnershipEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetEventPolicyResponseDataMatrixOwnershipEnumTypeTransformer] instance.
-  static GetEventPolicyResponseDataMatrixOwnershipEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetEventPolicyResponseDataMatrixOwnershipEnumTypeTransformer? _instance;
 }
 
 

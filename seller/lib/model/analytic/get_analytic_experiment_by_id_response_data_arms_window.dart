@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,31 +17,35 @@ class GetAnalyticExperimentByIdResponseDataArmsWindow {
     this.end,
   });
 
-  String start;
+  String? start;
 
-  String end;
+  String? end;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticExperimentByIdResponseDataArmsWindow &&
-     other.start == start &&
-     other.end == end;
+    other.start == start &&
+    other.end == end;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (start == null ? 0 : start.hashCode) +
-    (end == null ? 0 : end.hashCode);
+    // ignore: unnecessary_parenthesis
+    (start == null ? 0 : start!.hashCode) +
+    (end == null ? 0 : end!.hashCode);
 
   @override
   String toString() => 'GetAnalyticExperimentByIdResponseDataArmsWindow[start=$start, end=$end]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (start != null) {
-      json[r'start'] = start;
+    if (this.start != null) {
+      json[r'start'] = this.start;
+    } else {
+      json[r'start'] = null;
     }
-    if (end != null) {
-      json[r'end'] = end;
+    if (this.end != null) {
+      json[r'end'] = this.end;
+    } else {
+      json[r'end'] = null;
     }
     return json;
   }
@@ -49,9 +53,17 @@ class GetAnalyticExperimentByIdResponseDataArmsWindow {
   /// Returns a new [GetAnalyticExperimentByIdResponseDataArmsWindow] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticExperimentByIdResponseDataArmsWindow fromJson(dynamic value) {
+  static GetAnalyticExperimentByIdResponseDataArmsWindow? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetAnalyticExperimentByIdResponseDataArmsWindow(
         start: mapValueOfType<String>(json, r'start'),
         end: mapValueOfType<String>(json, r'end'),
@@ -60,36 +72,48 @@ class GetAnalyticExperimentByIdResponseDataArmsWindow {
     return null;
   }
 
-  static List<GetAnalyticExperimentByIdResponseDataArmsWindow> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticExperimentByIdResponseDataArmsWindow.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticExperimentByIdResponseDataArmsWindow>[];
+  static List<GetAnalyticExperimentByIdResponseDataArmsWindow> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticExperimentByIdResponseDataArmsWindow>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticExperimentByIdResponseDataArmsWindow.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticExperimentByIdResponseDataArmsWindow> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticExperimentByIdResponseDataArmsWindow>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticExperimentByIdResponseDataArmsWindow.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticExperimentByIdResponseDataArmsWindow.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticExperimentByIdResponseDataArmsWindow-objects as value to a dart map
-  static Map<String, List<GetAnalyticExperimentByIdResponseDataArmsWindow>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticExperimentByIdResponseDataArmsWindow>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticExperimentByIdResponseDataArmsWindow>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticExperimentByIdResponseDataArmsWindow.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticExperimentByIdResponseDataArmsWindow.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

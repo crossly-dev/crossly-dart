@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class WorldsStudioApi {
-  WorldsStudioApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  WorldsStudioApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,24 +25,18 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [CreateWorldExperienceAssetMeshRequest] createWorldExperienceAssetMeshRequest:
-  Future<Response> createWorldExperienceAssetMeshWithHttpInfo(String experienceId, { CreateWorldExperienceAssetMeshRequest createWorldExperienceAssetMeshRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-
+  Future<Response> createWorldExperienceAssetMeshWithHttpInfo(String experienceId, { CreateWorldExperienceAssetMeshRequest? createWorldExperienceAssetMeshRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/assets/meshes'
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorldExperienceAssetMeshRequest;
+    Object? postBody = createWorldExperienceAssetMeshRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -53,8 +47,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -65,19 +59,19 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [CreateWorldExperienceAssetMeshRequest] createWorldExperienceAssetMeshRequest:
-  Future<CreateWorldExperienceAssetMeshResponse> createWorldExperienceAssetMesh(String experienceId, { CreateWorldExperienceAssetMeshRequest createWorldExperienceAssetMeshRequest, }) async {
-    final response = await createWorldExperienceAssetMeshWithHttpInfo(experienceId,  createWorldExperienceAssetMeshRequest: createWorldExperienceAssetMeshRequest, );
+  Future<CreateWorldExperienceAssetMeshResponse?> createWorldExperienceAssetMesh(String experienceId, { CreateWorldExperienceAssetMeshRequest? createWorldExperienceAssetMeshRequest, Future<void>? abortTrigger, }) async {
+    final response = await createWorldExperienceAssetMeshWithHttpInfo(experienceId, createWorldExperienceAssetMeshRequest: createWorldExperienceAssetMeshRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldExperienceAssetMeshResponse',) as CreateWorldExperienceAssetMeshResponse;
     
     }
-    return Future<CreateWorldExperienceAssetMeshResponse>.value();
+    return null;
   }
 
   /// Check a .glb (base64) for import without storing it: the budget report per device, plain-English errors with a fix list, whether a phone LOD will be made, mesh bounds and hull points.
@@ -89,24 +83,18 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [CreateWorldExperienceAssetMeshCheckRequest] createWorldExperienceAssetMeshCheckRequest:
-  Future<Response> createWorldExperienceAssetMeshCheckWithHttpInfo(String experienceId, { CreateWorldExperienceAssetMeshCheckRequest createWorldExperienceAssetMeshCheckRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-
+  Future<Response> createWorldExperienceAssetMeshCheckWithHttpInfo(String experienceId, { CreateWorldExperienceAssetMeshCheckRequest? createWorldExperienceAssetMeshCheckRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/assets/meshes/check'
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorldExperienceAssetMeshCheckRequest;
+    Object? postBody = createWorldExperienceAssetMeshCheckRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -117,8 +105,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -129,19 +117,19 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [CreateWorldExperienceAssetMeshCheckRequest] createWorldExperienceAssetMeshCheckRequest:
-  Future<CreateWorldExperienceAssetMeshCheckResponse> createWorldExperienceAssetMeshCheck(String experienceId, { CreateWorldExperienceAssetMeshCheckRequest createWorldExperienceAssetMeshCheckRequest, }) async {
-    final response = await createWorldExperienceAssetMeshCheckWithHttpInfo(experienceId,  createWorldExperienceAssetMeshCheckRequest: createWorldExperienceAssetMeshCheckRequest, );
+  Future<CreateWorldExperienceAssetMeshCheckResponse?> createWorldExperienceAssetMeshCheck(String experienceId, { CreateWorldExperienceAssetMeshCheckRequest? createWorldExperienceAssetMeshCheckRequest, Future<void>? abortTrigger, }) async {
+    final response = await createWorldExperienceAssetMeshCheckWithHttpInfo(experienceId, createWorldExperienceAssetMeshCheckRequest: createWorldExperienceAssetMeshCheckRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldExperienceAssetMeshCheckResponse',) as CreateWorldExperienceAssetMeshCheckResponse;
     
     }
-    return Future<CreateWorldExperienceAssetMeshCheckResponse>.value();
+    return null;
   }
 
   /// Ask the Studio Assistant (mode explain | edit | build): returns an explanation and a proposed change set (scripts, inserts, edits) checked against your role and linted. Nothing is applied.
@@ -155,28 +143,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [CreateWorldExperiencePlaceAssistantRequest] createWorldExperiencePlaceAssistantRequest:
-  Future<Response> createWorldExperiencePlaceAssistantWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceAssistantRequest createWorldExperiencePlaceAssistantRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> createWorldExperiencePlaceAssistantWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceAssistantRequest? createWorldExperiencePlaceAssistantRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/assistant'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorldExperiencePlaceAssistantRequest;
+    Object? postBody = createWorldExperiencePlaceAssistantRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -187,8 +166,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -201,19 +180,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [CreateWorldExperiencePlaceAssistantRequest] createWorldExperiencePlaceAssistantRequest:
-  Future<CreateWorldExperiencePlaceAssistantResponse> createWorldExperiencePlaceAssistant(String experienceId, String placeId, { CreateWorldExperiencePlaceAssistantRequest createWorldExperiencePlaceAssistantRequest, }) async {
-    final response = await createWorldExperiencePlaceAssistantWithHttpInfo(experienceId, placeId,  createWorldExperiencePlaceAssistantRequest: createWorldExperiencePlaceAssistantRequest, );
+  Future<CreateWorldExperiencePlaceAssistantResponse?> createWorldExperiencePlaceAssistant(String experienceId, String placeId, { CreateWorldExperiencePlaceAssistantRequest? createWorldExperiencePlaceAssistantRequest, Future<void>? abortTrigger, }) async {
+    final response = await createWorldExperiencePlaceAssistantWithHttpInfo(experienceId, placeId, createWorldExperiencePlaceAssistantRequest: createWorldExperiencePlaceAssistantRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldExperiencePlaceAssistantResponse',) as CreateWorldExperiencePlaceAssistantResponse;
     
     }
-    return Future<CreateWorldExperiencePlaceAssistantResponse>.value();
+    return null;
   }
 
   /// Apply accepted Assistant changes to the place as one co-editing batch (activity via assistant, revertible). Re-checked against the place as it is now.
@@ -227,28 +206,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [CreateWorldExperiencePlaceAssistantApplyRequest] createWorldExperiencePlaceAssistantApplyRequest:
-  Future<Response> createWorldExperiencePlaceAssistantApplyWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceAssistantApplyRequest createWorldExperiencePlaceAssistantApplyRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> createWorldExperiencePlaceAssistantApplyWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceAssistantApplyRequest? createWorldExperiencePlaceAssistantApplyRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/assistant/apply'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorldExperiencePlaceAssistantApplyRequest;
+    Object? postBody = createWorldExperiencePlaceAssistantApplyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -259,8 +229,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -273,19 +243,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [CreateWorldExperiencePlaceAssistantApplyRequest] createWorldExperiencePlaceAssistantApplyRequest:
-  Future<CreateWorldExperiencePlaceAssistantApplyResponse> createWorldExperiencePlaceAssistantApply(String experienceId, String placeId, { CreateWorldExperiencePlaceAssistantApplyRequest createWorldExperiencePlaceAssistantApplyRequest, }) async {
-    final response = await createWorldExperiencePlaceAssistantApplyWithHttpInfo(experienceId, placeId,  createWorldExperiencePlaceAssistantApplyRequest: createWorldExperiencePlaceAssistantApplyRequest, );
+  Future<CreateWorldExperiencePlaceAssistantApplyResponse?> createWorldExperiencePlaceAssistantApply(String experienceId, String placeId, { CreateWorldExperiencePlaceAssistantApplyRequest? createWorldExperiencePlaceAssistantApplyRequest, Future<void>? abortTrigger, }) async {
+    final response = await createWorldExperiencePlaceAssistantApplyWithHttpInfo(experienceId, placeId, createWorldExperiencePlaceAssistantApplyRequest: createWorldExperiencePlaceAssistantApplyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldExperiencePlaceAssistantApplyResponse',) as CreateWorldExperiencePlaceAssistantApplyResponse;
     
     }
-    return Future<CreateWorldExperiencePlaceAssistantApplyResponse>.value();
+    return null;
   }
 
   /// Apply set / insert / move / delete steps by path as ONE batch through Team Create (live in every open Studio, one revertible activity entry). All-or-nothing: any bad step refuses the batch with every problem listed.
@@ -299,28 +269,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [CreateWorldExperiencePlaceStudioEditRequest] createWorldExperiencePlaceStudioEditRequest:
-  Future<Response> createWorldExperiencePlaceStudioEditWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioEditRequest createWorldExperiencePlaceStudioEditRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> createWorldExperiencePlaceStudioEditWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioEditRequest? createWorldExperiencePlaceStudioEditRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/edits'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorldExperiencePlaceStudioEditRequest;
+    Object? postBody = createWorldExperiencePlaceStudioEditRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -331,8 +292,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -345,19 +306,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [CreateWorldExperiencePlaceStudioEditRequest] createWorldExperiencePlaceStudioEditRequest:
-  Future<CreateWorldExperiencePlaceStudioEditResponse> createWorldExperiencePlaceStudioEdit(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioEditRequest createWorldExperiencePlaceStudioEditRequest, }) async {
-    final response = await createWorldExperiencePlaceStudioEditWithHttpInfo(experienceId, placeId,  createWorldExperiencePlaceStudioEditRequest: createWorldExperiencePlaceStudioEditRequest, );
+  Future<CreateWorldExperiencePlaceStudioEditResponse?> createWorldExperiencePlaceStudioEdit(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioEditRequest? createWorldExperiencePlaceStudioEditRequest, Future<void>? abortTrigger, }) async {
+    final response = await createWorldExperiencePlaceStudioEditWithHttpInfo(experienceId, placeId, createWorldExperiencePlaceStudioEditRequest: createWorldExperiencePlaceStudioEditRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldExperiencePlaceStudioEditResponse',) as CreateWorldExperiencePlaceStudioEditResponse;
     
     }
-    return Future<CreateWorldExperiencePlaceStudioEditResponse>.value();
+    return null;
   }
 
   /// Insert a Toolbox asset under a path (default Workspace; ServerScripts for scripts). Paid assets need the experience owner's licence.
@@ -371,28 +332,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [CreateWorldExperiencePlaceStudioInsertAssetRequest] createWorldExperiencePlaceStudioInsertAssetRequest:
-  Future<Response> createWorldExperiencePlaceStudioInsertAssetWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioInsertAssetRequest createWorldExperiencePlaceStudioInsertAssetRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> createWorldExperiencePlaceStudioInsertAssetWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioInsertAssetRequest? createWorldExperiencePlaceStudioInsertAssetRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/insert-asset'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorldExperiencePlaceStudioInsertAssetRequest;
+    Object? postBody = createWorldExperiencePlaceStudioInsertAssetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -403,8 +355,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -417,19 +369,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [CreateWorldExperiencePlaceStudioInsertAssetRequest] createWorldExperiencePlaceStudioInsertAssetRequest:
-  Future<CreateWorldExperiencePlaceStudioInsertAssetResponse> createWorldExperiencePlaceStudioInsertAsset(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioInsertAssetRequest createWorldExperiencePlaceStudioInsertAssetRequest, }) async {
-    final response = await createWorldExperiencePlaceStudioInsertAssetWithHttpInfo(experienceId, placeId,  createWorldExperiencePlaceStudioInsertAssetRequest: createWorldExperiencePlaceStudioInsertAssetRequest, );
+  Future<CreateWorldExperiencePlaceStudioInsertAssetResponse?> createWorldExperiencePlaceStudioInsertAsset(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioInsertAssetRequest? createWorldExperiencePlaceStudioInsertAssetRequest, Future<void>? abortTrigger, }) async {
+    final response = await createWorldExperiencePlaceStudioInsertAssetWithHttpInfo(experienceId, placeId, createWorldExperiencePlaceStudioInsertAssetRequest: createWorldExperiencePlaceStudioInsertAssetRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldExperiencePlaceStudioInsertAssetResponse',) as CreateWorldExperiencePlaceStudioInsertAssetResponse;
     
     }
-    return Future<CreateWorldExperiencePlaceStudioInsertAssetResponse>.value();
+    return null;
   }
 
   /// Cloud test: flush the session, freeze a private test version and start a fleet server for it. 201 ready (ticket) or 202 starting; outputCursor reads only this test's Output.
@@ -441,28 +393,19 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> createWorldExperiencePlaceStudioPlaytestWithHttpInfo(String experienceId, String placeId,) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> createWorldExperiencePlaceStudioPlaytestWithHttpInfo(String experienceId, String placeId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/playtest'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -473,8 +416,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -485,19 +428,19 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<CreateWorldExperiencePlaceStudioPlaytestResponse> createWorldExperiencePlaceStudioPlaytest(String experienceId, String placeId,) async {
-    final response = await createWorldExperiencePlaceStudioPlaytestWithHttpInfo(experienceId, placeId,);
+  Future<CreateWorldExperiencePlaceStudioPlaytestResponse?> createWorldExperiencePlaceStudioPlaytest(String experienceId, String placeId, { Future<void>? abortTrigger, }) async {
+    final response = await createWorldExperiencePlaceStudioPlaytestWithHttpInfo(experienceId, placeId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldExperiencePlaceStudioPlaytestResponse',) as CreateWorldExperiencePlaceStudioPlaytestResponse;
     
     }
-    return Future<CreateWorldExperiencePlaceStudioPlaytestResponse>.value();
+    return null;
   }
 
   /// Stop this place's cloud-test servers now.
@@ -509,28 +452,19 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> createWorldExperiencePlaceStudioPlaytestStopWithHttpInfo(String experienceId, String placeId,) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> createWorldExperiencePlaceStudioPlaytestStopWithHttpInfo(String experienceId, String placeId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/playtest/stop'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -541,8 +475,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -553,19 +487,19 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<CreateWorldExperiencePlaceStudioPlaytestStopResponse> createWorldExperiencePlaceStudioPlaytestStop(String experienceId, String placeId,) async {
-    final response = await createWorldExperiencePlaceStudioPlaytestStopWithHttpInfo(experienceId, placeId,);
+  Future<CreateWorldExperiencePlaceStudioPlaytestStopResponse?> createWorldExperiencePlaceStudioPlaytestStop(String experienceId, String placeId, { Future<void>? abortTrigger, }) async {
+    final response = await createWorldExperiencePlaceStudioPlaytestStopWithHttpInfo(experienceId, placeId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldExperiencePlaceStudioPlaytestStopResponse',) as CreateWorldExperiencePlaceStudioPlaytestStopResponse;
     
     }
-    return Future<CreateWorldExperiencePlaceStudioPlaytestStopResponse>.value();
+    return null;
   }
 
   /// Prepare a publish from the live session: checks, details, rating answers, access. Never submits and never acknowledges the money review — the person does (or submit_worlds_publish).
@@ -579,28 +513,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [CreateWorldExperiencePlaceStudioPublishRequest] createWorldExperiencePlaceStudioPublishRequest:
-  Future<Response> createWorldExperiencePlaceStudioPublishWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioPublishRequest createWorldExperiencePlaceStudioPublishRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> createWorldExperiencePlaceStudioPublishWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioPublishRequest? createWorldExperiencePlaceStudioPublishRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/publish'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorldExperiencePlaceStudioPublishRequest;
+    Object? postBody = createWorldExperiencePlaceStudioPublishRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -611,8 +536,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -625,19 +550,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [CreateWorldExperiencePlaceStudioPublishRequest] createWorldExperiencePlaceStudioPublishRequest:
-  Future<CreateWorldExperiencePlaceStudioPublishResponse> createWorldExperiencePlaceStudioPublish(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioPublishRequest createWorldExperiencePlaceStudioPublishRequest, }) async {
-    final response = await createWorldExperiencePlaceStudioPublishWithHttpInfo(experienceId, placeId,  createWorldExperiencePlaceStudioPublishRequest: createWorldExperiencePlaceStudioPublishRequest, );
+  Future<CreateWorldExperiencePlaceStudioPublishResponse?> createWorldExperiencePlaceStudioPublish(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioPublishRequest? createWorldExperiencePlaceStudioPublishRequest, Future<void>? abortTrigger, }) async {
+    final response = await createWorldExperiencePlaceStudioPublishWithHttpInfo(experienceId, placeId, createWorldExperiencePlaceStudioPublishRequest: createWorldExperiencePlaceStudioPublishRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldExperiencePlaceStudioPublishResponse',) as CreateWorldExperiencePlaceStudioPublishResponse;
     
     }
-    return Future<CreateWorldExperiencePlaceStudioPublishResponse>.value();
+    return null;
   }
 
   /// Commit your draft with a three-way merge onto the script as it is now (collaborators' edits kept). 409 merge_conflict carries merged text with conflict blocks and theirs.
@@ -651,28 +576,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [CreateWorldExperiencePlaceStudioScriptCommitRequest] createWorldExperiencePlaceStudioScriptCommitRequest:
-  Future<Response> createWorldExperiencePlaceStudioScriptCommitWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioScriptCommitRequest createWorldExperiencePlaceStudioScriptCommitRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> createWorldExperiencePlaceStudioScriptCommitWithHttpInfo(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioScriptCommitRequest? createWorldExperiencePlaceStudioScriptCommitRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/script/commit'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody = createWorldExperiencePlaceStudioScriptCommitRequest;
+    Object? postBody = createWorldExperiencePlaceStudioScriptCommitRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -683,8 +599,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -697,19 +613,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [CreateWorldExperiencePlaceStudioScriptCommitRequest] createWorldExperiencePlaceStudioScriptCommitRequest:
-  Future<CreateWorldExperiencePlaceStudioScriptCommitResponse> createWorldExperiencePlaceStudioScriptCommit(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioScriptCommitRequest createWorldExperiencePlaceStudioScriptCommitRequest, }) async {
-    final response = await createWorldExperiencePlaceStudioScriptCommitWithHttpInfo(experienceId, placeId,  createWorldExperiencePlaceStudioScriptCommitRequest: createWorldExperiencePlaceStudioScriptCommitRequest, );
+  Future<CreateWorldExperiencePlaceStudioScriptCommitResponse?> createWorldExperiencePlaceStudioScriptCommit(String experienceId, String placeId, { CreateWorldExperiencePlaceStudioScriptCommitRequest? createWorldExperiencePlaceStudioScriptCommitRequest, Future<void>? abortTrigger, }) async {
+    final response = await createWorldExperiencePlaceStudioScriptCommitWithHttpInfo(experienceId, placeId, createWorldExperiencePlaceStudioScriptCommitRequest: createWorldExperiencePlaceStudioScriptCommitRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateWorldExperiencePlaceStudioScriptCommitResponse',) as CreateWorldExperiencePlaceStudioScriptCommitResponse;
     
     }
-    return Future<CreateWorldExperiencePlaceStudioScriptCommitResponse>.value();
+    return null;
   }
 
   /// Discard your draft of a script.
@@ -723,33 +639,21 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [String] nodePath (required):
-  Future<Response> deleteWorldExperiencePlaceStudioScriptWithHttpInfo(String experienceId, String placeId, String nodePath,) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-    if (nodePath == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: nodePath');
-    }
-
+  Future<Response> deleteWorldExperiencePlaceStudioScriptWithHttpInfo(String experienceId, String placeId, String nodePath, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/script'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'nodePath', nodePath));
+      queryParams.addAll(_queryParams('', 'nodePath', nodePath));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -760,8 +664,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -774,36 +678,35 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [String] nodePath (required):
-  Future<DeleteWorldExperiencePlaceCollabScriptResponse> deleteWorldExperiencePlaceStudioScript(String experienceId, String placeId, String nodePath,) async {
-    final response = await deleteWorldExperiencePlaceStudioScriptWithHttpInfo(experienceId, placeId, nodePath,);
+  Future<DeleteWorldExperiencePlaceCollabScriptResponse?> deleteWorldExperiencePlaceStudioScript(String experienceId, String placeId, String nodePath, { Future<void>? abortTrigger, }) async {
+    final response = await deleteWorldExperiencePlaceStudioScriptWithHttpInfo(experienceId, placeId, nodePath, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteWorldExperiencePlaceCollabScriptResponse',) as DeleteWorldExperiencePlaceCollabScriptResponse;
     
     }
-    return Future<DeleteWorldExperiencePlaceCollabScriptResponse>.value();
+    return null;
   }
 
   /// Studio Assistant status: whether Crossly's model key is configured, whether you have your own AI key, and your plan allowance (asks left today, budget left this month).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getWorldAssistantStatusWithHttpInfo() async {
+  Future<Response> getWorldAssistantStatusWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/assistant/status';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -814,25 +717,25 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Studio Assistant status: whether Crossly's model key is configured, whether you have your own AI key, and your plan allowance (asks left today, budget left this month).
-  Future<GetWorldAssistantStatusResponse> getWorldAssistantStatus() async {
-    final response = await getWorldAssistantStatusWithHttpInfo();
+  Future<GetWorldAssistantStatusResponse?> getWorldAssistantStatus({ Future<void>? abortTrigger, }) async {
+    final response = await getWorldAssistantStatusWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldAssistantStatusResponse',) as GetWorldAssistantStatusResponse;
     
     }
-    return Future<GetWorldAssistantStatusResponse>.value();
+    return null;
   }
 
   /// Find instances by name (contains), exact class and/or tag.
@@ -852,41 +755,32 @@ class WorldsStudioApi {
   /// * [String] tag:
   ///
   /// * [num] limit:
-  Future<Response> getWorldExperiencePlaceStudioFindWithHttpInfo(String experienceId, String placeId, { String name, String class_, String tag, num limit, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> getWorldExperiencePlaceStudioFindWithHttpInfo(String experienceId, String placeId, { String? name, String? class_, String? tag, num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/find'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (name != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'name', name));
+      queryParams.addAll(_queryParams('', 'name', name));
     }
     if (class_ != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'class', class_));
+      queryParams.addAll(_queryParams('', 'class', class_));
     }
     if (tag != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tag', tag));
+      queryParams.addAll(_queryParams('', 'tag', tag));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -897,8 +791,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -917,19 +811,19 @@ class WorldsStudioApi {
   /// * [String] tag:
   ///
   /// * [num] limit:
-  Future<GetWorldExperiencePlaceStudioFindResponse> getWorldExperiencePlaceStudioFind(String experienceId, String placeId, { String name, String class_, String tag, num limit, }) async {
-    final response = await getWorldExperiencePlaceStudioFindWithHttpInfo(experienceId, placeId,  name: name, class_: class_, tag: tag, limit: limit, );
+  Future<GetWorldExperiencePlaceStudioFindResponse?> getWorldExperiencePlaceStudioFind(String experienceId, String placeId, { String? name, String? class_, String? tag, num? limit, Future<void>? abortTrigger, }) async {
+    final response = await getWorldExperiencePlaceStudioFindWithHttpInfo(experienceId, placeId, name: name, class_: class_, tag: tag, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldExperiencePlaceStudioFindResponse',) as GetWorldExperiencePlaceStudioFindResponse;
     
     }
-    return Future<GetWorldExperiencePlaceStudioFindResponse>.value();
+    return null;
   }
 
   /// One instance by path (or session id): class, properties, attributes, tags, children. Script source is read with …/studio/script.
@@ -945,35 +839,26 @@ class WorldsStudioApi {
   /// * [String] nodePath:
   ///
   /// * [String] id:
-  Future<Response> getWorldExperiencePlaceStudioInstanceWithHttpInfo(String experienceId, String placeId, { String nodePath, String id, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> getWorldExperiencePlaceStudioInstanceWithHttpInfo(String experienceId, String placeId, { String? nodePath, String? id, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/instance'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (nodePath != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'nodePath', nodePath));
+      queryParams.addAll(_queryParams('', 'nodePath', nodePath));
     }
     if (id != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'id', id));
+      queryParams.addAll(_queryParams('', 'id', id));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -984,8 +869,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1000,19 +885,19 @@ class WorldsStudioApi {
   /// * [String] nodePath:
   ///
   /// * [String] id:
-  Future<GetWorldExperiencePlaceStudioInstanceResponse> getWorldExperiencePlaceStudioInstance(String experienceId, String placeId, { String nodePath, String id, }) async {
-    final response = await getWorldExperiencePlaceStudioInstanceWithHttpInfo(experienceId, placeId,  nodePath: nodePath, id: id, );
+  Future<GetWorldExperiencePlaceStudioInstanceResponse?> getWorldExperiencePlaceStudioInstance(String experienceId, String placeId, { String? nodePath, String? id, Future<void>? abortTrigger, }) async {
+    final response = await getWorldExperiencePlaceStudioInstanceWithHttpInfo(experienceId, placeId, nodePath: nodePath, id: id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldExperiencePlaceStudioInstanceResponse',) as GetWorldExperiencePlaceStudioInstanceResponse;
     
     }
-    return Future<GetWorldExperiencePlaceStudioInstanceResponse>.value();
+    return null;
   }
 
   /// Server Output (print, warnings, errors) after a cursor: every line of cloud tests, errors of live servers (scope=all). Kept 24 hours.
@@ -1034,44 +919,35 @@ class WorldsStudioApi {
   /// * [String] scope:
   ///
   /// * [num] limit:
-  Future<Response> getWorldExperiencePlaceStudioOutputWithHttpInfo(String experienceId, String placeId, { num since, String serverId, String level, String scope, num limit, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> getWorldExperiencePlaceStudioOutputWithHttpInfo(String experienceId, String placeId, { num? since, String? serverId, String? level, String? scope, num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/output'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (since != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'since', since));
+      queryParams.addAll(_queryParams('', 'since', since));
     }
     if (serverId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'serverId', serverId));
+      queryParams.addAll(_queryParams('', 'serverId', serverId));
     }
     if (level != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'level', level));
+      queryParams.addAll(_queryParams('', 'level', level));
     }
     if (scope != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'scope', scope));
+      queryParams.addAll(_queryParams('', 'scope', scope));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1082,8 +958,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1104,19 +980,19 @@ class WorldsStudioApi {
   /// * [String] scope:
   ///
   /// * [num] limit:
-  Future<GetWorldExperiencePlaceStudioOutputResponse> getWorldExperiencePlaceStudioOutput(String experienceId, String placeId, { num since, String serverId, String level, String scope, num limit, }) async {
-    final response = await getWorldExperiencePlaceStudioOutputWithHttpInfo(experienceId, placeId,  since: since, serverId: serverId, level: level, scope: scope, limit: limit, );
+  Future<GetWorldExperiencePlaceStudioOutputResponse?> getWorldExperiencePlaceStudioOutput(String experienceId, String placeId, { num? since, String? serverId, String? level, String? scope, num? limit, Future<void>? abortTrigger, }) async {
+    final response = await getWorldExperiencePlaceStudioOutputWithHttpInfo(experienceId, placeId, since: since, serverId: serverId, level: level, scope: scope, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldExperiencePlaceStudioOutputResponse',) as GetWorldExperiencePlaceStudioOutputResponse;
     
     }
-    return Future<GetWorldExperiencePlaceStudioOutputResponse>.value();
+    return null;
   }
 
   /// The publish checks on the place as the live session holds it: script lint, budgets per device, settings, shop listings, Toolbox licences. publishable = no errors.
@@ -1128,28 +1004,19 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<Response> getWorldExperiencePlaceStudioProblemWithHttpInfo(String experienceId, String placeId,) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> getWorldExperiencePlaceStudioProblemWithHttpInfo(String experienceId, String placeId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/problems'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1160,8 +1027,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1172,19 +1039,19 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [String] placeId (required):
-  Future<GetWorldExperiencePlaceStudioProblemResponse> getWorldExperiencePlaceStudioProblem(String experienceId, String placeId,) async {
-    final response = await getWorldExperiencePlaceStudioProblemWithHttpInfo(experienceId, placeId,);
+  Future<GetWorldExperiencePlaceStudioProblemResponse?> getWorldExperiencePlaceStudioProblem(String experienceId, String placeId, { Future<void>? abortTrigger, }) async {
+    final response = await getWorldExperiencePlaceStudioProblemWithHttpInfo(experienceId, placeId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldExperiencePlaceStudioProblemResponse',) as GetWorldExperiencePlaceStudioProblemResponse;
     
     }
-    return Future<GetWorldExperiencePlaceStudioProblemResponse>.value();
+    return null;
   }
 
   /// A script's current source, your draft of it (if any, with whether someone committed since) and the lint of each.
@@ -1198,33 +1065,21 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [String] nodePath (required):
-  Future<Response> getWorldExperiencePlaceStudioScriptWithHttpInfo(String experienceId, String placeId, String nodePath,) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-    if (nodePath == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: nodePath');
-    }
-
+  Future<Response> getWorldExperiencePlaceStudioScriptWithHttpInfo(String experienceId, String placeId, String nodePath, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/script'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'nodePath', nodePath));
+      queryParams.addAll(_queryParams('', 'nodePath', nodePath));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1235,8 +1090,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1249,19 +1104,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [String] nodePath (required):
-  Future<GetWorldExperiencePlaceStudioScriptResponse> getWorldExperiencePlaceStudioScript(String experienceId, String placeId, String nodePath,) async {
-    final response = await getWorldExperiencePlaceStudioScriptWithHttpInfo(experienceId, placeId, nodePath,);
+  Future<GetWorldExperiencePlaceStudioScriptResponse?> getWorldExperiencePlaceStudioScript(String experienceId, String placeId, String nodePath, { Future<void>? abortTrigger, }) async {
+    final response = await getWorldExperiencePlaceStudioScriptWithHttpInfo(experienceId, placeId, nodePath, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldExperiencePlaceStudioScriptResponse',) as GetWorldExperiencePlaceStudioScriptResponse;
     
     }
-    return Future<GetWorldExperiencePlaceStudioScriptResponse>.value();
+    return null;
   }
 
   /// A plan (top) or front drawing of the parts under a path as SVG, with bounds, spawns and unanchored parts that will fall.
@@ -1279,38 +1134,29 @@ class WorldsStudioApi {
   /// * [String] view:
   ///
   /// * [bool] labels:
-  Future<Response> getWorldExperiencePlaceStudioSnapshotWithHttpInfo(String experienceId, String placeId, { String nodePath, String view, bool labels, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> getWorldExperiencePlaceStudioSnapshotWithHttpInfo(String experienceId, String placeId, { String? nodePath, String? view, bool? labels, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/snapshot'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (nodePath != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'nodePath', nodePath));
+      queryParams.addAll(_queryParams('', 'nodePath', nodePath));
     }
     if (view != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'view', view));
+      queryParams.addAll(_queryParams('', 'view', view));
     }
     if (labels != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'labels', labels));
+      queryParams.addAll(_queryParams('', 'labels', labels));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1321,8 +1167,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1339,19 +1185,19 @@ class WorldsStudioApi {
   /// * [String] view:
   ///
   /// * [bool] labels:
-  Future<GetWorldExperiencePlaceStudioSnapshotResponse> getWorldExperiencePlaceStudioSnapshot(String experienceId, String placeId, { String nodePath, String view, bool labels, }) async {
-    final response = await getWorldExperiencePlaceStudioSnapshotWithHttpInfo(experienceId, placeId,  nodePath: nodePath, view: view, labels: labels, );
+  Future<GetWorldExperiencePlaceStudioSnapshotResponse?> getWorldExperiencePlaceStudioSnapshot(String experienceId, String placeId, { String? nodePath, String? view, bool? labels, Future<void>? abortTrigger, }) async {
+    final response = await getWorldExperiencePlaceStudioSnapshotWithHttpInfo(experienceId, placeId, nodePath: nodePath, view: view, labels: labels, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldExperiencePlaceStudioSnapshotResponse',) as GetWorldExperiencePlaceStudioSnapshotResponse;
     
     }
-    return Future<GetWorldExperiencePlaceStudioSnapshotResponse>.value();
+    return null;
   }
 
   /// The live instance tree (what every open Studio shows) by dotted path, depth levels down (default 3, max 12).
@@ -1367,35 +1213,26 @@ class WorldsStudioApi {
   /// * [String] nodePath:
   ///
   /// * [num] depth:
-  Future<Response> getWorldExperiencePlaceStudioTreeWithHttpInfo(String experienceId, String placeId, { String nodePath, num depth, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> getWorldExperiencePlaceStudioTreeWithHttpInfo(String experienceId, String placeId, { String? nodePath, num? depth, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/tree'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (nodePath != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'nodePath', nodePath));
+      queryParams.addAll(_queryParams('', 'nodePath', nodePath));
     }
     if (depth != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'depth', depth));
+      queryParams.addAll(_queryParams('', 'depth', depth));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1406,8 +1243,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1422,19 +1259,19 @@ class WorldsStudioApi {
   /// * [String] nodePath:
   ///
   /// * [num] depth:
-  Future<GetWorldExperiencePlaceStudioTreeResponse> getWorldExperiencePlaceStudioTree(String experienceId, String placeId, { String nodePath, num depth, }) async {
-    final response = await getWorldExperiencePlaceStudioTreeWithHttpInfo(experienceId, placeId,  nodePath: nodePath, depth: depth, );
+  Future<GetWorldExperiencePlaceStudioTreeResponse?> getWorldExperiencePlaceStudioTree(String experienceId, String placeId, { String? nodePath, num? depth, Future<void>? abortTrigger, }) async {
+    final response = await getWorldExperiencePlaceStudioTreeWithHttpInfo(experienceId, placeId, nodePath: nodePath, depth: depth, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldExperiencePlaceStudioTreeResponse',) as GetWorldExperiencePlaceStudioTreeResponse;
     
     }
-    return Future<GetWorldExperiencePlaceStudioTreeResponse>.value();
+    return null;
   }
 
   /// The engine's class table: insertable classes, services, and for ?name= one class with every property, its type, default and the exact JSON a place (and a studio edit) takes.
@@ -1444,24 +1281,21 @@ class WorldsStudioApi {
   /// Parameters:
   ///
   /// * [String] name:
-  Future<Response> getWorldStudioClassWithHttpInfo({ String name, }) async {
-    // Verify required params are set.
-
+  Future<Response> getWorldStudioClassWithHttpInfo({ String? name, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/studio/classes';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (name != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'name', name));
+      queryParams.addAll(_queryParams('', 'name', name));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1472,8 +1306,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1482,19 +1316,19 @@ class WorldsStudioApi {
   /// Parameters:
   ///
   /// * [String] name:
-  Future<GetWorldStudioClassResponse> getWorldStudioClass({ String name, }) async {
-    final response = await getWorldStudioClassWithHttpInfo( name: name, );
+  Future<GetWorldStudioClassResponse?> getWorldStudioClass({ String? name, Future<void>? abortTrigger, }) async {
+    final response = await getWorldStudioClassWithHttpInfo(name: name, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetWorldStudioClassResponse',) as GetWorldStudioClassResponse;
     
     }
-    return Future<GetWorldStudioClassResponse>.value();
+    return null;
   }
 
   /// Meshes imported into this experience, newest first: paths, phone LOD, bounds, hull size, budget report, moderation (pending until a reviewed publish uses them) and a URL you can load now.
@@ -1506,28 +1340,22 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [num] limit:
-  Future<Response> listWorldExperienceAssetsWithHttpInfo(String experienceId, { num limit, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-
+  Future<Response> listWorldExperienceAssetsWithHttpInfo(String experienceId, { num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/assets'
       .replaceAll('{experienceId}', experienceId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1538,8 +1366,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1550,19 +1378,19 @@ class WorldsStudioApi {
   /// * [String] experienceId (required):
   ///
   /// * [num] limit:
-  Future<ListWorldExperienceAssetsResponse> listWorldExperienceAssets(String experienceId, { num limit, }) async {
-    final response = await listWorldExperienceAssetsWithHttpInfo(experienceId,  limit: limit, );
+  Future<ListWorldExperienceAssetsResponse?> listWorldExperienceAssets(String experienceId, { num? limit, Future<void>? abortTrigger, }) async {
+    final response = await listWorldExperienceAssetsWithHttpInfo(experienceId, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListWorldExperienceAssetsResponse',) as ListWorldExperienceAssetsResponse;
     
     }
-    return Future<ListWorldExperienceAssetsResponse>.value();
+    return null;
   }
 
   /// Save your draft of a script (the place does not change until you commit). Returns lint and the diff from the current source.
@@ -1576,28 +1404,19 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [UpdateWorldExperiencePlaceStudioScriptRequest] updateWorldExperiencePlaceStudioScriptRequest:
-  Future<Response> updateWorldExperiencePlaceStudioScriptWithHttpInfo(String experienceId, String placeId, { UpdateWorldExperiencePlaceStudioScriptRequest updateWorldExperiencePlaceStudioScriptRequest, }) async {
-    // Verify required params are set.
-    if (experienceId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: experienceId');
-    }
-    if (placeId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: placeId');
-    }
-
+  Future<Response> updateWorldExperiencePlaceStudioScriptWithHttpInfo(String experienceId, String placeId, { UpdateWorldExperiencePlaceStudioScriptRequest? updateWorldExperiencePlaceStudioScriptRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/worlds/experiences/{experienceId}/places/{placeId}/studio/script'
       .replaceAll('{experienceId}', experienceId)
       .replaceAll('{placeId}', placeId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateWorldExperiencePlaceStudioScriptRequest;
+    Object? postBody = updateWorldExperiencePlaceStudioScriptRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1608,8 +1427,8 @@ class WorldsStudioApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1622,18 +1441,18 @@ class WorldsStudioApi {
   /// * [String] placeId (required):
   ///
   /// * [UpdateWorldExperiencePlaceStudioScriptRequest] updateWorldExperiencePlaceStudioScriptRequest:
-  Future<UpdateWorldExperiencePlaceStudioScriptResponse> updateWorldExperiencePlaceStudioScript(String experienceId, String placeId, { UpdateWorldExperiencePlaceStudioScriptRequest updateWorldExperiencePlaceStudioScriptRequest, }) async {
-    final response = await updateWorldExperiencePlaceStudioScriptWithHttpInfo(experienceId, placeId,  updateWorldExperiencePlaceStudioScriptRequest: updateWorldExperiencePlaceStudioScriptRequest, );
+  Future<UpdateWorldExperiencePlaceStudioScriptResponse?> updateWorldExperiencePlaceStudioScript(String experienceId, String placeId, { UpdateWorldExperiencePlaceStudioScriptRequest? updateWorldExperiencePlaceStudioScriptRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateWorldExperiencePlaceStudioScriptWithHttpInfo(experienceId, placeId, updateWorldExperiencePlaceStudioScriptRequest: updateWorldExperiencePlaceStudioScriptRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateWorldExperiencePlaceStudioScriptResponse',) as UpdateWorldExperiencePlaceStudioScriptResponse;
     
     }
-    return Future<UpdateWorldExperiencePlaceStudioScriptResponse>.value();
+    return null;
   }
 }

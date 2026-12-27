@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -16,58 +16,66 @@ class ListConnectionHealthItemForecast {
     this.expiresAt,
     this.source_,
     this.daysLeft,
-    @required this.expiringSoon,
+    required this.expiringSoon,
     this.lifetimeDays,
   });
 
   /// ISO; null = nothing known ends this connection on a date.
-  String expiresAt;
+  String? expiresAt;
 
-  ListConnectionHealthItemForecastSource_Enum source_;
+  ListConnectionHealthItemForecastSource_Enum? source_;
 
   /// Whole days left, rounded up (0 = today or already past); null with no expiry.
-  num daysLeft;
+  num? daysLeft;
 
   /// Alive and inside EXPIRING_SOON_DAYS. A dead connection is never \"expiring\": it already ended.
   bool expiringSoon;
 
   /// The platform's typical lifetime, when it has one (CONNECTION_LIFETIMES).
-  num lifetimeDays;
+  num? lifetimeDays;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListConnectionHealthItemForecast &&
-     other.expiresAt == expiresAt &&
-     other.source_ == source_ &&
-     other.daysLeft == daysLeft &&
-     other.expiringSoon == expiringSoon &&
-     other.lifetimeDays == lifetimeDays;
+    other.expiresAt == expiresAt &&
+    other.source_ == source_ &&
+    other.daysLeft == daysLeft &&
+    other.expiringSoon == expiringSoon &&
+    other.lifetimeDays == lifetimeDays;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (daysLeft == null ? 0 : daysLeft.hashCode) +
-    (expiringSoon == null ? 0 : expiringSoon.hashCode) +
-    (lifetimeDays == null ? 0 : lifetimeDays.hashCode);
+    // ignore: unnecessary_parenthesis
+    (expiresAt == null ? 0 : expiresAt!.hashCode) +
+    (source_ == null ? 0 : source_!.hashCode) +
+    (daysLeft == null ? 0 : daysLeft!.hashCode) +
+    (expiringSoon.hashCode) +
+    (lifetimeDays == null ? 0 : lifetimeDays!.hashCode);
 
   @override
   String toString() => 'ListConnectionHealthItemForecast[expiresAt=$expiresAt, source_=$source_, daysLeft=$daysLeft, expiringSoon=$expiringSoon, lifetimeDays=$lifetimeDays]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (expiresAt != null) {
-      json[r'expiresAt'] = expiresAt;
+    if (this.expiresAt != null) {
+      json[r'expiresAt'] = this.expiresAt;
+    } else {
+      json[r'expiresAt'] = null;
     }
-    if (source_ != null) {
-      json[r'source'] = source_;
+    if (this.source_ != null) {
+      json[r'source'] = this.source_;
+    } else {
+      json[r'source'] = null;
     }
-    if (daysLeft != null) {
-      json[r'daysLeft'] = daysLeft;
+    if (this.daysLeft != null) {
+      json[r'daysLeft'] = this.daysLeft;
+    } else {
+      json[r'daysLeft'] = null;
     }
-      json[r'expiringSoon'] = expiringSoon;
-    if (lifetimeDays != null) {
-      json[r'lifetimeDays'] = lifetimeDays;
+      json[r'expiringSoon'] = this.expiringSoon;
+    if (this.lifetimeDays != null) {
+      json[r'lifetimeDays'] = this.lifetimeDays;
+    } else {
+      json[r'lifetimeDays'] = null;
     }
     return json;
   }
@@ -75,86 +83,116 @@ class ListConnectionHealthItemForecast {
   /// Returns a new [ListConnectionHealthItemForecast] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListConnectionHealthItemForecast fromJson(dynamic value) {
+  static ListConnectionHealthItemForecast? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'expiringSoon'), 'Required key "ListConnectionHealthItemForecast[expiringSoon]" is missing from JSON.');
+        assert(json[r'expiringSoon'] != null, 'Required key "ListConnectionHealthItemForecast[expiringSoon]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListConnectionHealthItemForecast(
         expiresAt: mapValueOfType<String>(json, r'expiresAt'),
         source_: ListConnectionHealthItemForecastSource_Enum.fromJson(json[r'source']),
         daysLeft: json[r'daysLeft'] == null
-          ? null
-          : num.parse(json[r'daysLeft'].toString()),
-        expiringSoon: mapValueOfType<bool>(json, r'expiringSoon'),
+            ? null
+            : num.parse('${json[r'daysLeft']}'),
+        expiringSoon: mapValueOfType<bool>(json, r'expiringSoon')!,
         lifetimeDays: json[r'lifetimeDays'] == null
-          ? null
-          : num.parse(json[r'lifetimeDays'].toString()),
+            ? null
+            : num.parse('${json[r'lifetimeDays']}'),
       );
     }
     return null;
   }
 
-  static List<ListConnectionHealthItemForecast> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListConnectionHealthItemForecast.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListConnectionHealthItemForecast>[];
+  static List<ListConnectionHealthItemForecast> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListConnectionHealthItemForecast>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListConnectionHealthItemForecast.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListConnectionHealthItemForecast> mapFromJson(dynamic json) {
     final map = <String, ListConnectionHealthItemForecast>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListConnectionHealthItemForecast.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListConnectionHealthItemForecast.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListConnectionHealthItemForecast-objects as value to a dart map
-  static Map<String, List<ListConnectionHealthItemForecast>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListConnectionHealthItemForecast>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListConnectionHealthItemForecast>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListConnectionHealthItemForecast.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListConnectionHealthItemForecast.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'expiringSoon',
+  };
 }
 
 
-class ListConnectionHealthItemForecastSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const ListConnectionHealthItemForecastSource_Enum._(this.value);
+enum ListConnectionHealthItemForecastSource_Enum {
+  token._(r'token'),
+  typical._(r'typical'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListConnectionHealthItemForecastSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const token = ListConnectionHealthItemForecastSource_Enum._(r'token');
-  static const typical = ListConnectionHealthItemForecastSource_Enum._(r'typical');
+  /// Returns the instance of [ListConnectionHealthItemForecastSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListConnectionHealthItemForecastSource_Enum? fromJson(dynamic value) => ListConnectionHealthItemForecastSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListConnectionHealthItemForecastSource_Enum].
-  static const values = <ListConnectionHealthItemForecastSource_Enum>[
-    token,
-    typical,
-  ];
-
-  static ListConnectionHealthItemForecastSource_Enum fromJson(dynamic value) =>
-    ListConnectionHealthItemForecastSource_EnumTypeTransformer().decode(value);
-
-  static List<ListConnectionHealthItemForecastSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListConnectionHealthItemForecastSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListConnectionHealthItemForecastSource_Enum>[];
+  /// Returns a [List] containing instances of [ListConnectionHealthItemForecastSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListConnectionHealthItemForecastSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListConnectionHealthItemForecastSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListConnectionHealthItemForecastSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListConnectionHealthItemForecastSource_Enum] to String,
@@ -164,9 +202,10 @@ class ListConnectionHealthItemForecastSource_EnumTypeTransformer {
 
   const ListConnectionHealthItemForecastSource_EnumTypeTransformer._();
 
-  String encode(ListConnectionHealthItemForecastSource_Enum data) => data.value;
+  String encode(ListConnectionHealthItemForecastSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListConnectionHealthItemForecastSource_Enum.
+  /// Returns the instance of [ListConnectionHealthItemForecastSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -174,13 +213,16 @@ class ListConnectionHealthItemForecastSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListConnectionHealthItemForecastSource_Enum decode(dynamic data, {bool allowNull}) {
+  ListConnectionHealthItemForecastSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListConnectionHealthItemForecastSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'token': return ListConnectionHealthItemForecastSource_Enum.token;
         case r'typical': return ListConnectionHealthItemForecastSource_Enum.typical;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -188,8 +230,8 @@ class ListConnectionHealthItemForecastSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListConnectionHealthItemForecastSource_EnumTypeTransformer] instance.
-  static ListConnectionHealthItemForecastSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListConnectionHealthItemForecastSource_EnumTypeTransformer? _instance;
 }
 
 

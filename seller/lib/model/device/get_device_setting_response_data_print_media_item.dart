@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,42 +11,45 @@
 part of openapi.api;
 
 
-class GetDeviceSettingResponseDataPrintMediaItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetDeviceSettingResponseDataPrintMediaItem._(this.value);
+enum GetDeviceSettingResponseDataPrintMediaItem {
+  n4x6._(r'4x6'),
+  letter._(r'letter'),
+  a4._(r'a4'),
+  n2x2._(r'2x2'),
+  n1x1._(r'1x1'),
+  n2x3Period5._(r'2x3.5'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetDeviceSettingResponseDataPrintMediaItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const n4x6 = GetDeviceSettingResponseDataPrintMediaItem._(r'4x6');
-  static const letter = GetDeviceSettingResponseDataPrintMediaItem._(r'letter');
-  static const a4 = GetDeviceSettingResponseDataPrintMediaItem._(r'a4');
-  static const n2x2 = GetDeviceSettingResponseDataPrintMediaItem._(r'2x2');
-  static const n1x1 = GetDeviceSettingResponseDataPrintMediaItem._(r'1x1');
-  static const n2x3Period5 = GetDeviceSettingResponseDataPrintMediaItem._(r'2x3.5');
+  /// Returns the instance of [GetDeviceSettingResponseDataPrintMediaItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetDeviceSettingResponseDataPrintMediaItem? fromJson(dynamic value) => GetDeviceSettingResponseDataPrintMediaItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetDeviceSettingResponseDataPrintMediaItem].
-  static const values = <GetDeviceSettingResponseDataPrintMediaItem>[
-    n4x6,
-    letter,
-    a4,
-    n2x2,
-    n1x1,
-    n2x3Period5,
-  ];
-
-  static GetDeviceSettingResponseDataPrintMediaItem fromJson(dynamic value) =>
-    GetDeviceSettingResponseDataPrintMediaItemTypeTransformer().decode(value);
-
-  static List<GetDeviceSettingResponseDataPrintMediaItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDeviceSettingResponseDataPrintMediaItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDeviceSettingResponseDataPrintMediaItem>[];
+  /// Returns a [List] containing instances of [GetDeviceSettingResponseDataPrintMediaItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetDeviceSettingResponseDataPrintMediaItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDeviceSettingResponseDataPrintMediaItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDeviceSettingResponseDataPrintMediaItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetDeviceSettingResponseDataPrintMediaItem] to String,
@@ -56,9 +59,11 @@ class GetDeviceSettingResponseDataPrintMediaItemTypeTransformer {
 
   const GetDeviceSettingResponseDataPrintMediaItemTypeTransformer._();
 
-  String encode(GetDeviceSettingResponseDataPrintMediaItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetDeviceSettingResponseDataPrintMediaItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetDeviceSettingResponseDataPrintMediaItem.
+  /// Returns the instance of [GetDeviceSettingResponseDataPrintMediaItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -66,9 +71,12 @@ class GetDeviceSettingResponseDataPrintMediaItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetDeviceSettingResponseDataPrintMediaItem decode(dynamic data, {bool allowNull}) {
+  GetDeviceSettingResponseDataPrintMediaItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetDeviceSettingResponseDataPrintMediaItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'4x6': return GetDeviceSettingResponseDataPrintMediaItem.n4x6;
         case r'letter': return GetDeviceSettingResponseDataPrintMediaItem.letter;
         case r'a4': return GetDeviceSettingResponseDataPrintMediaItem.a4;
@@ -76,7 +84,7 @@ class GetDeviceSettingResponseDataPrintMediaItemTypeTransformer {
         case r'1x1': return GetDeviceSettingResponseDataPrintMediaItem.n1x1;
         case r'2x3.5': return GetDeviceSettingResponseDataPrintMediaItem.n2x3Period5;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -84,7 +92,7 @@ class GetDeviceSettingResponseDataPrintMediaItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetDeviceSettingResponseDataPrintMediaItemTypeTransformer] instance.
-  static GetDeviceSettingResponseDataPrintMediaItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetDeviceSettingResponseDataPrintMediaItemTypeTransformer? _instance;
 }
 

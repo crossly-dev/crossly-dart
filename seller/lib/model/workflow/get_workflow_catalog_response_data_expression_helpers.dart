@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetWorkflowCatalogResponseDataExpressionHelpers {
   /// Returns a new [GetWorkflowCatalogResponseDataExpressionHelpers] instance.
   GetWorkflowCatalogResponseDataExpressionHelpers({
-    @required this.name,
-    @required this.signature,
-    @required this.description,
-    @required this.example,
+    required this.name,
+    required this.signature,
+    required this.description,
+    required this.example,
   });
 
   String name;
@@ -29,77 +29,109 @@ class GetWorkflowCatalogResponseDataExpressionHelpers {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorkflowCatalogResponseDataExpressionHelpers &&
-     other.name == name &&
-     other.signature == signature &&
-     other.description == description &&
-     other.example == example;
+    other.name == name &&
+    other.signature == signature &&
+    other.description == description &&
+    other.example == example;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (signature == null ? 0 : signature.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (example == null ? 0 : example.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name.hashCode) +
+    (signature.hashCode) +
+    (description.hashCode) +
+    (example.hashCode);
 
   @override
   String toString() => 'GetWorkflowCatalogResponseDataExpressionHelpers[name=$name, signature=$signature, description=$description, example=$example]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'name'] = name;
-      json[r'signature'] = signature;
-      json[r'description'] = description;
-      json[r'example'] = example;
+      json[r'name'] = this.name;
+      json[r'signature'] = this.signature;
+      json[r'description'] = this.description;
+      json[r'example'] = this.example;
     return json;
   }
 
   /// Returns a new [GetWorkflowCatalogResponseDataExpressionHelpers] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorkflowCatalogResponseDataExpressionHelpers fromJson(dynamic value) {
+  static GetWorkflowCatalogResponseDataExpressionHelpers? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'name'), 'Required key "GetWorkflowCatalogResponseDataExpressionHelpers[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetWorkflowCatalogResponseDataExpressionHelpers[name]" has a null value in JSON.');
+        assert(json.containsKey(r'signature'), 'Required key "GetWorkflowCatalogResponseDataExpressionHelpers[signature]" is missing from JSON.');
+        assert(json[r'signature'] != null, 'Required key "GetWorkflowCatalogResponseDataExpressionHelpers[signature]" has a null value in JSON.');
+        assert(json.containsKey(r'description'), 'Required key "GetWorkflowCatalogResponseDataExpressionHelpers[description]" is missing from JSON.');
+        assert(json[r'description'] != null, 'Required key "GetWorkflowCatalogResponseDataExpressionHelpers[description]" has a null value in JSON.');
+        assert(json.containsKey(r'example'), 'Required key "GetWorkflowCatalogResponseDataExpressionHelpers[example]" is missing from JSON.');
+        assert(json[r'example'] != null, 'Required key "GetWorkflowCatalogResponseDataExpressionHelpers[example]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorkflowCatalogResponseDataExpressionHelpers(
-        name: mapValueOfType<String>(json, r'name'),
-        signature: mapValueOfType<String>(json, r'signature'),
-        description: mapValueOfType<String>(json, r'description'),
-        example: mapValueOfType<String>(json, r'example'),
+        name: mapValueOfType<String>(json, r'name')!,
+        signature: mapValueOfType<String>(json, r'signature')!,
+        description: mapValueOfType<String>(json, r'description')!,
+        example: mapValueOfType<String>(json, r'example')!,
       );
     }
     return null;
   }
 
-  static List<GetWorkflowCatalogResponseDataExpressionHelpers> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorkflowCatalogResponseDataExpressionHelpers.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorkflowCatalogResponseDataExpressionHelpers>[];
+  static List<GetWorkflowCatalogResponseDataExpressionHelpers> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorkflowCatalogResponseDataExpressionHelpers>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorkflowCatalogResponseDataExpressionHelpers.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorkflowCatalogResponseDataExpressionHelpers> mapFromJson(dynamic json) {
     final map = <String, GetWorkflowCatalogResponseDataExpressionHelpers>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorkflowCatalogResponseDataExpressionHelpers.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorkflowCatalogResponseDataExpressionHelpers.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorkflowCatalogResponseDataExpressionHelpers-objects as value to a dart map
-  static Map<String, List<GetWorkflowCatalogResponseDataExpressionHelpers>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorkflowCatalogResponseDataExpressionHelpers>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorkflowCatalogResponseDataExpressionHelpers>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorkflowCatalogResponseDataExpressionHelpers.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorkflowCatalogResponseDataExpressionHelpers.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'name',
+    'signature',
+    'description',
+    'example',
+  };
 }
 

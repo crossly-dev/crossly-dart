@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class ListCreatorItemModelsItemReportMeshes {
   /// Returns a new [ListCreatorItemModelsItemReportMeshes] instance.
   ListCreatorItemModelsItemReportMeshes({
-    @required this.name,
-    @required this.triangles,
+    required this.name,
+    required this.triangles,
   });
 
   String name;
@@ -23,71 +23,95 @@ class ListCreatorItemModelsItemReportMeshes {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListCreatorItemModelsItemReportMeshes &&
-     other.name == name &&
-     other.triangles == triangles;
+    other.name == name &&
+    other.triangles == triangles;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (triangles == null ? 0 : triangles.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name.hashCode) +
+    (triangles.hashCode);
 
   @override
   String toString() => 'ListCreatorItemModelsItemReportMeshes[name=$name, triangles=$triangles]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'name'] = name;
-      json[r'triangles'] = triangles;
+      json[r'name'] = this.name;
+      json[r'triangles'] = this.triangles;
     return json;
   }
 
   /// Returns a new [ListCreatorItemModelsItemReportMeshes] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListCreatorItemModelsItemReportMeshes fromJson(dynamic value) {
+  static ListCreatorItemModelsItemReportMeshes? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'name'), 'Required key "ListCreatorItemModelsItemReportMeshes[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListCreatorItemModelsItemReportMeshes[name]" has a null value in JSON.');
+        assert(json.containsKey(r'triangles'), 'Required key "ListCreatorItemModelsItemReportMeshes[triangles]" is missing from JSON.');
+        assert(json[r'triangles'] != null, 'Required key "ListCreatorItemModelsItemReportMeshes[triangles]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListCreatorItemModelsItemReportMeshes(
-        name: mapValueOfType<String>(json, r'name'),
-        triangles: json[r'triangles'] == null
-          ? null
-          : num.parse(json[r'triangles'].toString()),
+        name: mapValueOfType<String>(json, r'name')!,
+        triangles: num.parse('${json[r'triangles']}'),
       );
     }
     return null;
   }
 
-  static List<ListCreatorItemModelsItemReportMeshes> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorItemModelsItemReportMeshes.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorItemModelsItemReportMeshes>[];
+  static List<ListCreatorItemModelsItemReportMeshes> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorItemModelsItemReportMeshes>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorItemModelsItemReportMeshes.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListCreatorItemModelsItemReportMeshes> mapFromJson(dynamic json) {
     final map = <String, ListCreatorItemModelsItemReportMeshes>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListCreatorItemModelsItemReportMeshes.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListCreatorItemModelsItemReportMeshes.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListCreatorItemModelsItemReportMeshes-objects as value to a dart map
-  static Map<String, List<ListCreatorItemModelsItemReportMeshes>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListCreatorItemModelsItemReportMeshes>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListCreatorItemModelsItemReportMeshes>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListCreatorItemModelsItemReportMeshes.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListCreatorItemModelsItemReportMeshes.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'name',
+    'triangles',
+  };
 }
 

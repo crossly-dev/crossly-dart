@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class AdsApi {
-  AdsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  AdsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,23 +25,17 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [CreateAdOffsiteCampaignRequest] createAdOffsiteCampaignRequest (required):
-  Future<Response> createAdOffsiteCampaignWithHttpInfo(CreateAdOffsiteCampaignRequest createAdOffsiteCampaignRequest,) async {
-    // Verify required params are set.
-    if (createAdOffsiteCampaignRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createAdOffsiteCampaignRequest');
-    }
-
+  Future<Response> createAdOffsiteCampaignWithHttpInfo(CreateAdOffsiteCampaignRequest createAdOffsiteCampaignRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ads/offsite/campaigns';
 
     // ignore: prefer_final_locals
-    Object postBody = createAdOffsiteCampaignRequest;
+    Object? postBody = createAdOffsiteCampaignRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -52,8 +46,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -64,19 +58,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [CreateAdOffsiteCampaignRequest] createAdOffsiteCampaignRequest (required):
-  Future<CreateAdOffsiteCampaignResponse> createAdOffsiteCampaign(CreateAdOffsiteCampaignRequest createAdOffsiteCampaignRequest,) async {
-    final response = await createAdOffsiteCampaignWithHttpInfo(createAdOffsiteCampaignRequest,);
+  Future<CreateAdOffsiteCampaignResponse?> createAdOffsiteCampaign(CreateAdOffsiteCampaignRequest createAdOffsiteCampaignRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createAdOffsiteCampaignWithHttpInfo(createAdOffsiteCampaignRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAdOffsiteCampaignResponse',) as CreateAdOffsiteCampaignResponse;
     
     }
-    return Future<CreateAdOffsiteCampaignResponse>.value();
+    return null;
   }
 
   /// Clear an auto-pause and resume offsite spend.
@@ -84,18 +78,17 @@ class AdsApi {
   /// Returns 409 when you are not actually paused. The pause reason is worth reading first — resuming without changing anything will usually just trip the floor again over the next window.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createAdOffsiteResumeWithHttpInfo() async {
+  Future<Response> createAdOffsiteResumeWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ads/offsite/resume';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -106,27 +99,27 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Clear an auto-pause and resume offsite spend.
   ///
   /// Returns 409 when you are not actually paused. The pause reason is worth reading first — resuming without changing anything will usually just trip the floor again over the next window.
-  Future<CreateAdOffsiteResumeResponse> createAdOffsiteResume() async {
-    final response = await createAdOffsiteResumeWithHttpInfo();
+  Future<CreateAdOffsiteResumeResponse?> createAdOffsiteResume({ Future<void>? abortTrigger, }) async {
+    final response = await createAdOffsiteResumeWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateAdOffsiteResumeResponse',) as CreateAdOffsiteResumeResponse;
     
     }
-    return Future<CreateAdOffsiteResumeResponse>.value();
+    return null;
   }
 
   /// Add listings to a campaign by master listing id: each listing's live row on `platform` joins campaignId (a Crossly campaign uuid, or the marketplace's campaign id). A listing not live there is its own failed result.
@@ -136,23 +129,17 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [CreateListingAdBulkAddRequest] createListingAdBulkAddRequest (required):
-  Future<Response> createListingAdBulkAddWithHttpInfo(CreateListingAdBulkAddRequest createListingAdBulkAddRequest,) async {
-    // Verify required params are set.
-    if (createListingAdBulkAddRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingAdBulkAddRequest');
-    }
-
+  Future<Response> createListingAdBulkAddWithHttpInfo(CreateListingAdBulkAddRequest createListingAdBulkAddRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listing-ads/bulk-add';
 
     // ignore: prefer_final_locals
-    Object postBody = createListingAdBulkAddRequest;
+    Object? postBody = createListingAdBulkAddRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -163,8 +150,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -173,19 +160,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [CreateListingAdBulkAddRequest] createListingAdBulkAddRequest (required):
-  Future<CreateListingAdBulkAddResponse> createListingAdBulkAdd(CreateListingAdBulkAddRequest createListingAdBulkAddRequest,) async {
-    final response = await createListingAdBulkAddWithHttpInfo(createListingAdBulkAddRequest,);
+  Future<CreateListingAdBulkAddResponse?> createListingAdBulkAdd(CreateListingAdBulkAddRequest createListingAdBulkAddRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createListingAdBulkAddWithHttpInfo(createListingAdBulkAddRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingAdBulkAddResponse',) as CreateListingAdBulkAddResponse;
     
     }
-    return Future<CreateListingAdBulkAddResponse>.value();
+    return null;
   }
 
   /// Create a campaign on the marketplace: program (promoted_listing_rate = eBay General, a % of the sale; cpc_campaign = eBay Priority, a daily budget), name, ratePct or dailyBudgetCents, startsAt/endsAt, and the program fields. Idempotency-Key supported.
@@ -197,27 +184,18 @@ class AdsApi {
   /// * [String] platform (required):
   ///
   /// * [CreateListingAdCampaignRequest] createListingAdCampaignRequest (required):
-  Future<Response> createListingAdCampaignWithHttpInfo(String platform, CreateListingAdCampaignRequest createListingAdCampaignRequest,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (createListingAdCampaignRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingAdCampaignRequest');
-    }
-
+  Future<Response> createListingAdCampaignWithHttpInfo(String platform, CreateListingAdCampaignRequest createListingAdCampaignRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listing-ads/{platform}/campaigns'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody = createListingAdCampaignRequest;
+    Object? postBody = createListingAdCampaignRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -228,8 +206,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -240,19 +218,19 @@ class AdsApi {
   /// * [String] platform (required):
   ///
   /// * [CreateListingAdCampaignRequest] createListingAdCampaignRequest (required):
-  Future<CreateListingAdCampaignResponse> createListingAdCampaign(String platform, CreateListingAdCampaignRequest createListingAdCampaignRequest,) async {
-    final response = await createListingAdCampaignWithHttpInfo(platform, createListingAdCampaignRequest,);
+  Future<CreateListingAdCampaignResponse?> createListingAdCampaign(String platform, CreateListingAdCampaignRequest createListingAdCampaignRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createListingAdCampaignWithHttpInfo(platform, createListingAdCampaignRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingAdCampaignResponse',) as CreateListingAdCampaignResponse;
     
     }
-    return Future<CreateListingAdCampaignResponse>.value();
+    return null;
   }
 
   /// Promote listings in a marketplace campaign. platformListingIds are Crossly platform-listing ids on that marketplace; ratePct sets the ad rate (eBay General). One result per listing.
@@ -266,31 +244,19 @@ class AdsApi {
   /// * [String] campaignId (required):
   ///
   /// * [CreateListingAdCampaignListingRequest] createListingAdCampaignListingRequest (required):
-  Future<Response> createListingAdCampaignListingWithHttpInfo(String platform, String campaignId, CreateListingAdCampaignListingRequest createListingAdCampaignListingRequest,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (campaignId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: campaignId');
-    }
-    if (createListingAdCampaignListingRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingAdCampaignListingRequest');
-    }
-
+  Future<Response> createListingAdCampaignListingWithHttpInfo(String platform, String campaignId, CreateListingAdCampaignListingRequest createListingAdCampaignListingRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listing-ads/{platform}/campaigns/{campaignId}/listings'
       .replaceAll('{platform}', platform)
       .replaceAll('{campaignId}', campaignId);
 
     // ignore: prefer_final_locals
-    Object postBody = createListingAdCampaignListingRequest;
+    Object? postBody = createListingAdCampaignListingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -301,8 +267,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -315,19 +281,19 @@ class AdsApi {
   /// * [String] campaignId (required):
   ///
   /// * [CreateListingAdCampaignListingRequest] createListingAdCampaignListingRequest (required):
-  Future<CreateListingAdCampaignListingResponse> createListingAdCampaignListing(String platform, String campaignId, CreateListingAdCampaignListingRequest createListingAdCampaignListingRequest,) async {
-    final response = await createListingAdCampaignListingWithHttpInfo(platform, campaignId, createListingAdCampaignListingRequest,);
+  Future<CreateListingAdCampaignListingResponse?> createListingAdCampaignListing(String platform, String campaignId, CreateListingAdCampaignListingRequest createListingAdCampaignListingRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createListingAdCampaignListingWithHttpInfo(platform, campaignId, createListingAdCampaignListingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingAdCampaignListingResponse',) as CreateListingAdCampaignListingResponse;
     
     }
-    return Future<CreateListingAdCampaignListingResponse>.value();
+    return null;
   }
 
   /// Stop promoting listings in a marketplace campaign. One result per listing.
@@ -341,31 +307,19 @@ class AdsApi {
   /// * [String] campaignId (required):
   ///
   /// * [CreateSponsoredAdBoostRemoveRequest] createSponsoredAdBoostRemoveRequest (required):
-  Future<Response> createListingAdCampaignListingRemoveWithHttpInfo(String platform, String campaignId, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (campaignId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: campaignId');
-    }
-    if (createSponsoredAdBoostRemoveRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSponsoredAdBoostRemoveRequest');
-    }
-
+  Future<Response> createListingAdCampaignListingRemoveWithHttpInfo(String platform, String campaignId, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listing-ads/{platform}/campaigns/{campaignId}/listings/remove'
       .replaceAll('{platform}', platform)
       .replaceAll('{campaignId}', campaignId);
 
     // ignore: prefer_final_locals
-    Object postBody = createSponsoredAdBoostRemoveRequest;
+    Object? postBody = createSponsoredAdBoostRemoveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -376,8 +330,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -390,19 +344,19 @@ class AdsApi {
   /// * [String] campaignId (required):
   ///
   /// * [CreateSponsoredAdBoostRemoveRequest] createSponsoredAdBoostRemoveRequest (required):
-  Future<CreateListingAdCampaignListingResponse> createListingAdCampaignListingRemove(String platform, String campaignId, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest,) async {
-    final response = await createListingAdCampaignListingRemoveWithHttpInfo(platform, campaignId, createSponsoredAdBoostRemoveRequest,);
+  Future<CreateListingAdCampaignListingResponse?> createListingAdCampaignListingRemove(String platform, String campaignId, CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createListingAdCampaignListingRemoveWithHttpInfo(platform, campaignId, createSponsoredAdBoostRemoveRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingAdCampaignListingResponse',) as CreateListingAdCampaignListingResponse;
     
     }
-    return Future<CreateListingAdCampaignListingResponse>.value();
+    return null;
   }
 
   /// Add and remove listings in a marketplace campaign as one reviewed change: add / remove (Crossly platform-listing ids), ratePct, marginGuard (default on: skip a listing whose price minus the ad fee falls below its break-even floor), lowerRateToMargin, dryRun. Returns the plan (create / edit / remove / unchanged / skip) and, unless dryRun, one outcome per change.
@@ -416,31 +370,19 @@ class AdsApi {
   /// * [String] campaignId (required):
   ///
   /// * [CreateMarketplaceAdCampaignEnrolRequest] createMarketplaceAdCampaignEnrolRequest (required):
-  Future<Response> createMarketplaceAdCampaignEnrolWithHttpInfo(String platform, String campaignId, CreateMarketplaceAdCampaignEnrolRequest createMarketplaceAdCampaignEnrolRequest,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (campaignId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: campaignId');
-    }
-    if (createMarketplaceAdCampaignEnrolRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMarketplaceAdCampaignEnrolRequest');
-    }
-
+  Future<Response> createMarketplaceAdCampaignEnrolWithHttpInfo(String platform, String campaignId, CreateMarketplaceAdCampaignEnrolRequest createMarketplaceAdCampaignEnrolRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/marketplace-ads/{platform}/campaigns/{campaignId}/enrol'
       .replaceAll('{platform}', platform)
       .replaceAll('{campaignId}', campaignId);
 
     // ignore: prefer_final_locals
-    Object postBody = createMarketplaceAdCampaignEnrolRequest;
+    Object? postBody = createMarketplaceAdCampaignEnrolRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -451,8 +393,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -465,19 +407,19 @@ class AdsApi {
   /// * [String] campaignId (required):
   ///
   /// * [CreateMarketplaceAdCampaignEnrolRequest] createMarketplaceAdCampaignEnrolRequest (required):
-  Future<CreateMarketplaceAdCampaignEnrolResponse> createMarketplaceAdCampaignEnrol(String platform, String campaignId, CreateMarketplaceAdCampaignEnrolRequest createMarketplaceAdCampaignEnrolRequest,) async {
-    final response = await createMarketplaceAdCampaignEnrolWithHttpInfo(platform, campaignId, createMarketplaceAdCampaignEnrolRequest,);
+  Future<CreateMarketplaceAdCampaignEnrolResponse?> createMarketplaceAdCampaignEnrol(String platform, String campaignId, CreateMarketplaceAdCampaignEnrolRequest createMarketplaceAdCampaignEnrolRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createMarketplaceAdCampaignEnrolWithHttpInfo(platform, campaignId, createMarketplaceAdCampaignEnrolRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMarketplaceAdCampaignEnrolResponse',) as CreateMarketplaceAdCampaignEnrolResponse;
     
     }
-    return Future<CreateMarketplaceAdCampaignEnrolResponse>.value();
+    return null;
   }
 
   /// Create an auto-enrol rule: platform, campaignId, filters (minDaysListed, category, priceMinCents, priceMaxCents, labels), ratePct, maxRateByMargin. It runs daily: matching live listings join the campaign behind the margin guard, and ones it enrolled that stop matching leave. Idempotency-Key supported.
@@ -487,23 +429,17 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [CreateMarketplaceAdRuleRequest] createMarketplaceAdRuleRequest (required):
-  Future<Response> createMarketplaceAdRuleWithHttpInfo(CreateMarketplaceAdRuleRequest createMarketplaceAdRuleRequest,) async {
-    // Verify required params are set.
-    if (createMarketplaceAdRuleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMarketplaceAdRuleRequest');
-    }
-
+  Future<Response> createMarketplaceAdRuleWithHttpInfo(CreateMarketplaceAdRuleRequest createMarketplaceAdRuleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/marketplace-ads/rules';
 
     // ignore: prefer_final_locals
-    Object postBody = createMarketplaceAdRuleRequest;
+    Object? postBody = createMarketplaceAdRuleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -514,8 +450,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -524,19 +460,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [CreateMarketplaceAdRuleRequest] createMarketplaceAdRuleRequest (required):
-  Future<MarketplaceAdRuleResponse> createMarketplaceAdRule(CreateMarketplaceAdRuleRequest createMarketplaceAdRuleRequest,) async {
-    final response = await createMarketplaceAdRuleWithHttpInfo(createMarketplaceAdRuleRequest,);
+  Future<MarketplaceAdRuleResponse?> createMarketplaceAdRule(CreateMarketplaceAdRuleRequest createMarketplaceAdRuleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createMarketplaceAdRuleWithHttpInfo(createMarketplaceAdRuleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'MarketplaceAdRuleResponse',) as MarketplaceAdRuleResponse;
     
     }
-    return Future<MarketplaceAdRuleResponse>.value();
+    return null;
   }
 
   /// Run an auto-enrol rule now. dryRun=true returns the plan (create / remove / skip with the reason) and changes nothing.
@@ -548,24 +484,18 @@ class AdsApi {
   /// * [String] id (required):
   ///
   /// * [CreateMarketplaceAdRuleRunRequest] createMarketplaceAdRuleRunRequest:
-  Future<Response> createMarketplaceAdRuleRunWithHttpInfo(String id, { CreateMarketplaceAdRuleRunRequest createMarketplaceAdRuleRunRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createMarketplaceAdRuleRunWithHttpInfo(String id, { CreateMarketplaceAdRuleRunRequest? createMarketplaceAdRuleRunRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/marketplace-ads/rules/{id}/run'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createMarketplaceAdRuleRunRequest;
+    Object? postBody = createMarketplaceAdRuleRunRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -576,8 +506,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -588,19 +518,19 @@ class AdsApi {
   /// * [String] id (required):
   ///
   /// * [CreateMarketplaceAdRuleRunRequest] createMarketplaceAdRuleRunRequest:
-  Future<CreateMarketplaceAdRuleRunResponse> createMarketplaceAdRuleRun(String id, { CreateMarketplaceAdRuleRunRequest createMarketplaceAdRuleRunRequest, }) async {
-    final response = await createMarketplaceAdRuleRunWithHttpInfo(id,  createMarketplaceAdRuleRunRequest: createMarketplaceAdRuleRunRequest, );
+  Future<CreateMarketplaceAdRuleRunResponse?> createMarketplaceAdRuleRun(String id, { CreateMarketplaceAdRuleRunRequest? createMarketplaceAdRuleRunRequest, Future<void>? abortTrigger, }) async {
+    final response = await createMarketplaceAdRuleRunWithHttpInfo(id, createMarketplaceAdRuleRunRequest: createMarketplaceAdRuleRunRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMarketplaceAdRuleRunResponse',) as CreateMarketplaceAdRuleRunResponse;
     
     }
-    return Future<CreateMarketplaceAdRuleRunResponse>.value();
+    return null;
   }
 
   /// A Stripe Checkout link that adds amountCents ($5–$10,000) to the ad balance when the seller pays it. Nothing is charged until they do. Use an Idempotency-Key to get the same link back on a retry.
@@ -610,23 +540,17 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [CreateSponsoredAdBillingTopupLinkRequest] createSponsoredAdBillingTopupLinkRequest (required):
-  Future<Response> createSponsoredAdBillingTopupLinkWithHttpInfo(CreateSponsoredAdBillingTopupLinkRequest createSponsoredAdBillingTopupLinkRequest,) async {
-    // Verify required params are set.
-    if (createSponsoredAdBillingTopupLinkRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSponsoredAdBillingTopupLinkRequest');
-    }
-
+  Future<Response> createSponsoredAdBillingTopupLinkWithHttpInfo(CreateSponsoredAdBillingTopupLinkRequest createSponsoredAdBillingTopupLinkRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/billing/topup-link';
 
     // ignore: prefer_final_locals
-    Object postBody = createSponsoredAdBillingTopupLinkRequest;
+    Object? postBody = createSponsoredAdBillingTopupLinkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -637,8 +561,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -647,19 +571,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [CreateSponsoredAdBillingTopupLinkRequest] createSponsoredAdBillingTopupLinkRequest (required):
-  Future<CreateSponsoredAdBillingTopupLinkResponse> createSponsoredAdBillingTopupLink(CreateSponsoredAdBillingTopupLinkRequest createSponsoredAdBillingTopupLinkRequest,) async {
-    final response = await createSponsoredAdBillingTopupLinkWithHttpInfo(createSponsoredAdBillingTopupLinkRequest,);
+  Future<CreateSponsoredAdBillingTopupLinkResponse?> createSponsoredAdBillingTopupLink(CreateSponsoredAdBillingTopupLinkRequest createSponsoredAdBillingTopupLinkRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createSponsoredAdBillingTopupLinkWithHttpInfo(createSponsoredAdBillingTopupLinkRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSponsoredAdBillingTopupLinkResponse',) as CreateSponsoredAdBillingTopupLinkResponse;
     
     }
-    return Future<CreateSponsoredAdBillingTopupLinkResponse>.value();
+    return null;
   }
 
   /// Stop boosting listings in bulk.
@@ -669,23 +593,17 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [CreateSponsoredAdBoostRemoveRequest] createSponsoredAdBoostRemoveRequest (required):
-  Future<Response> createSponsoredAdBoostRemoveWithHttpInfo(CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest,) async {
-    // Verify required params are set.
-    if (createSponsoredAdBoostRemoveRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSponsoredAdBoostRemoveRequest');
-    }
-
+  Future<Response> createSponsoredAdBoostRemoveWithHttpInfo(CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/boosts/remove';
 
     // ignore: prefer_final_locals
-    Object postBody = createSponsoredAdBoostRemoveRequest;
+    Object? postBody = createSponsoredAdBoostRemoveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -696,8 +614,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -706,19 +624,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [CreateSponsoredAdBoostRemoveRequest] createSponsoredAdBoostRemoveRequest (required):
-  Future<CreateSponsoredAdBoostRemoveResponse> createSponsoredAdBoostRemove(CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest,) async {
-    final response = await createSponsoredAdBoostRemoveWithHttpInfo(createSponsoredAdBoostRemoveRequest,);
+  Future<CreateSponsoredAdBoostRemoveResponse?> createSponsoredAdBoostRemove(CreateSponsoredAdBoostRemoveRequest createSponsoredAdBoostRemoveRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createSponsoredAdBoostRemoveWithHttpInfo(createSponsoredAdBoostRemoveRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSponsoredAdBoostRemoveResponse',) as CreateSponsoredAdBoostRemoveResponse;
     
     }
-    return Future<CreateSponsoredAdBoostRemoveResponse>.value();
+    return null;
   }
 
   /// Create a Sponsored Listings campaign: name, dailyBudgetCents (≥100), optional totalBudgetCents, defaultBidCents (5–10000; the max bid under bidStrategy \"auto\"), placements (search, browse, product_page, home_rail, storefront, worlds_surface), goal (sales | visits), optional targetCategories / targetRegions (ISO countries) / targetDevices (mobile, desktop, app), optional startsAt/endsAt, listings [{platformListingId, bidCents?, boostBps? (100–2000, pay-on-sale Boost; null clears)}], keywords [{keyword, matchType broad|phrase|exact, negative?, bidCents?}], worldTargets [{kind showroom|convention, id, bidCents?, status?}] (your showroom or a convention you host, promoted in the Crossly World directory; at least one listing or world target), status active|draft. A catalog boost: targetType \"wholesale_catalog\" + targetCatalogId (your catalog), no listings, keywords or world targets; it ranks Sponsored in the wholesale directory. bidStrategy defaults to your account default. Clicks are charged from your ad funds (ad balance and/or CBX, ad credit first); with none it waits as out_of_budget.
@@ -728,23 +646,17 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [CreateSponsoredAdCampaignRequest] createSponsoredAdCampaignRequest (required):
-  Future<Response> createSponsoredAdCampaignWithHttpInfo(CreateSponsoredAdCampaignRequest createSponsoredAdCampaignRequest,) async {
-    // Verify required params are set.
-    if (createSponsoredAdCampaignRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSponsoredAdCampaignRequest');
-    }
-
+  Future<Response> createSponsoredAdCampaignWithHttpInfo(CreateSponsoredAdCampaignRequest createSponsoredAdCampaignRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/campaigns';
 
     // ignore: prefer_final_locals
-    Object postBody = createSponsoredAdCampaignRequest;
+    Object? postBody = createSponsoredAdCampaignRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -755,8 +667,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -765,19 +677,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [CreateSponsoredAdCampaignRequest] createSponsoredAdCampaignRequest (required):
-  Future<SponsoredAdCampaignResponse> createSponsoredAdCampaign(CreateSponsoredAdCampaignRequest createSponsoredAdCampaignRequest,) async {
-    final response = await createSponsoredAdCampaignWithHttpInfo(createSponsoredAdCampaignRequest,);
+  Future<SponsoredAdCampaignResponse?> createSponsoredAdCampaign(CreateSponsoredAdCampaignRequest createSponsoredAdCampaignRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createSponsoredAdCampaignWithHttpInfo(createSponsoredAdCampaignRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SponsoredAdCampaignResponse',) as SponsoredAdCampaignResponse;
     
     }
-    return Future<SponsoredAdCampaignResponse>.value();
+    return null;
   }
 
   /// Copy a campaign (settings, listings, keywords) as a new draft.
@@ -787,24 +699,18 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSponsoredAdCampaignDuplicateWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createSponsoredAdCampaignDuplicateWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/campaigns/{id}/duplicate'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -815,8 +721,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -825,19 +731,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<SponsoredAdCampaignResponse> createSponsoredAdCampaignDuplicate(String id,) async {
-    final response = await createSponsoredAdCampaignDuplicateWithHttpInfo(id,);
+  Future<SponsoredAdCampaignResponse?> createSponsoredAdCampaignDuplicate(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createSponsoredAdCampaignDuplicateWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SponsoredAdCampaignResponse',) as SponsoredAdCampaignResponse;
     
     }
-    return Future<SponsoredAdCampaignResponse>.value();
+    return null;
   }
 
   /// Set a campaign active (launch/resume), paused, or ended (final). Resuming with no ad funds to pay for clicks leaves it out_of_budget until you top up.
@@ -847,24 +753,18 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createSponsoredAdCampaignStatusWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createSponsoredAdCampaignStatusWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/campaigns/{id}/status'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -875,8 +775,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -885,19 +785,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<SponsoredAdCampaignResponse> createSponsoredAdCampaignStatus(String id,) async {
-    final response = await createSponsoredAdCampaignStatusWithHttpInfo(id,);
+  Future<SponsoredAdCampaignResponse?> createSponsoredAdCampaignStatus(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createSponsoredAdCampaignStatusWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SponsoredAdCampaignResponse',) as SponsoredAdCampaignResponse;
     
     }
-    return Future<SponsoredAdCampaignResponse>.value();
+    return null;
   }
 
   /// Delete an auto-enrol rule. Listings it enrolled stay in the campaign.
@@ -907,24 +807,18 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteMarketplaceAdRuleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteMarketplaceAdRuleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/marketplace-ads/rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -935,8 +829,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -945,19 +839,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteStoryResponse> deleteMarketplaceAdRule(String id,) async {
-    final response = await deleteMarketplaceAdRuleWithHttpInfo(id,);
+  Future<DeleteStoryResponse?> deleteMarketplaceAdRule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteMarketplaceAdRuleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteStoryResponse',) as DeleteStoryResponse;
     
     }
-    return Future<DeleteStoryResponse>.value();
+    return null;
   }
 
   /// Your offsite-ads opt-in and its terms.
@@ -965,18 +859,17 @@ class AdsApi {
   /// Offsite ads spend your CBX advertising budget on external networks — Google, Meta and similar — at our discretion. Your item gets promoted, and the traffic lands on Crossly. OFF unless you turn it on, and there is no path that enables it on your behalf. Media is passed through AT COST with a separate, disclosed management fee, so you can always see how much of your budget reached the auction. `minReturnBps` is a STOP, not a guarantee: below it, offsite spend auto-pauses and the rest of your budget reverts to on-platform placement. Nobody can honestly promise ad performance; what we can promise is that it stops.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAdOffsiteWithHttpInfo() async {
+  Future<Response> getAdOffsiteWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ads/offsite';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -987,27 +880,27 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your offsite-ads opt-in and its terms.
   ///
   /// Offsite ads spend your CBX advertising budget on external networks — Google, Meta and similar — at our discretion. Your item gets promoted, and the traffic lands on Crossly. OFF unless you turn it on, and there is no path that enables it on your behalf. Media is passed through AT COST with a separate, disclosed management fee, so you can always see how much of your budget reached the auction. `minReturnBps` is a STOP, not a guarantee: below it, offsite spend auto-pauses and the rest of your budget reverts to on-platform placement. Nobody can honestly promise ad performance; what we can promise is that it stops.
-  Future<GetAdOffsiteResponse> getAdOffsite() async {
-    final response = await getAdOffsiteWithHttpInfo();
+  Future<GetAdOffsiteResponse?> getAdOffsite({ Future<void>? abortTrigger, }) async {
+    final response = await getAdOffsiteWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAdOffsiteResponse',) as GetAdOffsiteResponse;
     
     }
-    return Future<GetAdOffsiteResponse>.value();
+    return null;
   }
 
   /// Whether an item can run offsite, and why not.
@@ -1021,29 +914,20 @@ class AdsApi {
   /// * [String] network (required):
   ///
   /// * [String] category (required):
-  Future<Response> getAdOffsiteEligibilityWithHttpInfo(String network, String category,) async {
-    // Verify required params are set.
-    if (network == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: network');
-    }
-    if (category == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: category');
-    }
-
+  Future<Response> getAdOffsiteEligibilityWithHttpInfo(String network, String category, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ads/offsite/eligibility';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'network', network));
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'network', network));
+      queryParams.addAll(_queryParams('', 'category', category));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1054,8 +938,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1068,19 +952,19 @@ class AdsApi {
   /// * [String] network (required):
   ///
   /// * [String] category (required):
-  Future<GetAdOffsiteEligibilityResponse> getAdOffsiteEligibility(String network, String category,) async {
-    final response = await getAdOffsiteEligibilityWithHttpInfo(network, category,);
+  Future<GetAdOffsiteEligibilityResponse?> getAdOffsiteEligibility(String network, String category, { Future<void>? abortTrigger, }) async {
+    final response = await getAdOffsiteEligibilityWithHttpInfo(network, category, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAdOffsiteEligibilityResponse',) as GetAdOffsiteEligibilityResponse;
     
     }
-    return Future<GetAdOffsiteEligibilityResponse>.value();
+    return null;
   }
 
   /// What your offsite budget bought — including the misses.
@@ -1088,18 +972,17 @@ class AdsApi {
   /// Spend, impressions and clicks are reported whether or not anything converted. A report showing only conversions is a report nobody can audit, and this is a feature where you handed over discretion over your money. `mediaCostCents` versus `managementFeeCents` answers \"how much of my budget reached the auction\" — the two are recorded separately so the answer survives. `spilloverConversions` is sales your ads produced on OTHER sellers' items. Reported so you can see whether offsite traffic is reaching buyers who want your item — a high spillover rate is the signal to turn it off. `returnBps` is attributed revenue as bps of spend; compare it with your `minReturnBps` floor.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAdOffsiteReportWithHttpInfo() async {
+  Future<Response> getAdOffsiteReportWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ads/offsite/report';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1110,27 +993,27 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// What your offsite budget bought — including the misses.
   ///
   /// Spend, impressions and clicks are reported whether or not anything converted. A report showing only conversions is a report nobody can audit, and this is a feature where you handed over discretion over your money. `mediaCostCents` versus `managementFeeCents` answers \"how much of my budget reached the auction\" — the two are recorded separately so the answer survives. `spilloverConversions` is sales your ads produced on OTHER sellers' items. Reported so you can see whether offsite traffic is reaching buyers who want your item — a high spillover rate is the signal to turn it off. `returnBps` is attributed revenue as bps of spend; compare it with your `minReturnBps` floor.
-  Future<GetAdOffsiteReportResponse> getAdOffsiteReport() async {
-    final response = await getAdOffsiteReportWithHttpInfo();
+  Future<GetAdOffsiteReportResponse?> getAdOffsiteReport({ Future<void>? abortTrigger, }) async {
+    final response = await getAdOffsiteReportWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAdOffsiteReportResponse',) as GetAdOffsiteReportResponse;
     
     }
-    return Future<GetAdOffsiteReportResponse>.value();
+    return null;
   }
 
   /// Every promotion of one listing: its Crossly campaigns and Boost, and each marketplace ad with status, campaign, rate and last sync.
@@ -1140,24 +1023,18 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] listingId (required):
-  Future<Response> getListingAdListingWithHttpInfo(String listingId,) async {
-    // Verify required params are set.
-    if (listingId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: listingId');
-    }
-
+  Future<Response> getListingAdListingWithHttpInfo(String listingId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listing-ads/listings/{listingId}'
       .replaceAll('{listingId}', listingId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1168,8 +1045,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1178,19 +1055,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] listingId (required):
-  Future<GetListingAdListingResponse> getListingAdListing(String listingId,) async {
-    final response = await getListingAdListingWithHttpInfo(listingId,);
+  Future<GetListingAdListingResponse?> getListingAdListing(String listingId, { Future<void>? abortTrigger, }) async {
+    final response = await getListingAdListingWithHttpInfo(listingId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetListingAdListingResponse',) as GetListingAdListingResponse;
     
     }
-    return Future<GetListingAdListingResponse>.value();
+    return null;
   }
 
   /// One marketplace campaign with its listings enrolled, sales while promoted and estimated ad fees (30 days).
@@ -1202,28 +1079,19 @@ class AdsApi {
   /// * [String] platform (required):
   ///
   /// * [String] campaignId (required):
-  Future<Response> getMarketplaceAdCampaignWithHttpInfo(String platform, String campaignId,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (campaignId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: campaignId');
-    }
-
+  Future<Response> getMarketplaceAdCampaignWithHttpInfo(String platform, String campaignId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/marketplace-ads/{platform}/campaigns/{campaignId}'
       .replaceAll('{platform}', platform)
       .replaceAll('{campaignId}', campaignId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1234,8 +1102,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1246,19 +1114,19 @@ class AdsApi {
   /// * [String] platform (required):
   ///
   /// * [String] campaignId (required):
-  Future<GetMarketplaceAdCampaignResponse> getMarketplaceAdCampaign(String platform, String campaignId,) async {
-    final response = await getMarketplaceAdCampaignWithHttpInfo(platform, campaignId,);
+  Future<GetMarketplaceAdCampaignResponse?> getMarketplaceAdCampaign(String platform, String campaignId, { Future<void>? abortTrigger, }) async {
+    final response = await getMarketplaceAdCampaignWithHttpInfo(platform, campaignId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetMarketplaceAdCampaignResponse',) as GetMarketplaceAdCampaignResponse;
     
     }
-    return Future<GetMarketplaceAdCampaignResponse>.value();
+    return null;
   }
 
   /// One auto-enrol rule.
@@ -1268,24 +1136,18 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getMarketplaceAdRuleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getMarketplaceAdRuleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/marketplace-ads/rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1296,8 +1158,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1306,19 +1168,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<MarketplaceAdRuleResponse> getMarketplaceAdRule(String id,) async {
-    final response = await getMarketplaceAdRuleWithHttpInfo(id,);
+  Future<MarketplaceAdRuleResponse?> getMarketplaceAdRule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getMarketplaceAdRuleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'MarketplaceAdRuleResponse',) as MarketplaceAdRuleResponse;
     
     }
-    return Future<MarketplaceAdRuleResponse>.value();
+    return null;
   }
 
   /// What pays for your ads: headroom across the billing rails (ad balance and/or CBX), unbilled click spend, settlement charges, daily spend, Boost fees and CBX ad-credit grants; funds is the full funds summary (same as /v1/sponsored-ads/funds). refresh=true re-reads the balance.
@@ -1328,24 +1190,21 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [bool] refresh:
-  Future<Response> getSponsoredAdBillingWithHttpInfo({ bool refresh, }) async {
-    // Verify required params are set.
-
+  Future<Response> getSponsoredAdBillingWithHttpInfo({ bool? refresh, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/billing';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (refresh != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'refresh', refresh));
+      queryParams.addAll(_queryParams('', 'refresh', refresh));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1356,8 +1215,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1366,19 +1225,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [bool] refresh:
-  Future<GetSponsoredAdBillingResponse> getSponsoredAdBilling({ bool refresh, }) async {
-    final response = await getSponsoredAdBillingWithHttpInfo( refresh: refresh, );
+  Future<GetSponsoredAdBillingResponse?> getSponsoredAdBilling({ bool? refresh, Future<void>? abortTrigger, }) async {
+    final response = await getSponsoredAdBillingWithHttpInfo(refresh: refresh, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSponsoredAdBillingResponse',) as GetSponsoredAdBillingResponse;
     
     }
-    return Future<GetSponsoredAdBillingResponse>.value();
+    return null;
   }
 
   /// One month's ads statement: opening and closing ad balance, top-ups, click spend by campaign, how clicks were paid, credits, refunds and Boost fees.
@@ -1388,24 +1247,18 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] month (required):
-  Future<Response> getSponsoredAdBillingStatementWithHttpInfo(String month,) async {
-    // Verify required params are set.
-    if (month == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: month');
-    }
-
+  Future<Response> getSponsoredAdBillingStatementWithHttpInfo(String month, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/billing/statements/{month}'
       .replaceAll('{month}', month);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1416,8 +1269,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1426,19 +1279,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] month (required):
-  Future<GetSponsoredAdBillingStatementResponse> getSponsoredAdBillingStatement(String month,) async {
-    final response = await getSponsoredAdBillingStatementWithHttpInfo(month,);
+  Future<GetSponsoredAdBillingStatementResponse?> getSponsoredAdBillingStatement(String month, { Future<void>? abortTrigger, }) async {
+    final response = await getSponsoredAdBillingStatementWithHttpInfo(month, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSponsoredAdBillingStatementResponse',) as GetSponsoredAdBillingStatementResponse;
     
     }
-    return Future<GetSponsoredAdBillingStatementResponse>.value();
+    return null;
   }
 
   /// One month's ads statement as a PDF.
@@ -1448,24 +1301,18 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] month (required):
-  Future<Response> getSponsoredAdBillingStatementPdfWithHttpInfo(String month,) async {
-    // Verify required params are set.
-    if (month == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: month');
-    }
-
+  Future<Response> getSponsoredAdBillingStatementPdfWithHttpInfo(String month, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/billing/statements/{month}/pdf'
       .replaceAll('{month}', month);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1476,8 +1323,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1486,19 +1333,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] month (required):
-  Future<MultipartFile> getSponsoredAdBillingStatementPdf(String month,) async {
-    final response = await getSponsoredAdBillingStatementPdfWithHttpInfo(month,);
+  Future<MultipartFile?> getSponsoredAdBillingStatementPdf(String month, { Future<void>? abortTrigger, }) async {
+    final response = await getSponsoredAdBillingStatementPdfWithHttpInfo(month, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'MultipartFile',) as MultipartFile;
     
     }
-    return Future<MultipartFile>.value();
+    return null;
   }
 
   /// One ad balance top-up's receipt as a PDF (each top-up in the billing history carries its id and receipt number).
@@ -1508,24 +1355,18 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getSponsoredAdBillingTopupReceiptWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getSponsoredAdBillingTopupReceiptWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/billing/topups/{id}/receipt'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1536,8 +1377,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1546,19 +1387,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<MultipartFile> getSponsoredAdBillingTopupReceipt(String id,) async {
-    final response = await getSponsoredAdBillingTopupReceiptWithHttpInfo(id,);
+  Future<MultipartFile?> getSponsoredAdBillingTopupReceipt(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getSponsoredAdBillingTopupReceiptWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'MultipartFile',) as MultipartFile;
     
     }
-    return Future<MultipartFile>.value();
+    return null;
   }
 
   /// One campaign: settings, its listings (bid, suggested bid, live, per-listing stats) and keywords. A catalog boost (targetType wholesale_catalog) has `catalogs`: per boosted catalog impressions, clicks, spend, attributed trade orders and revenue, CTR and ROAS.
@@ -1572,31 +1413,25 @@ class AdsApi {
   /// * [String] from:
   ///
   /// * [String] to:
-  Future<Response> getSponsoredAdCampaignWithHttpInfo(String id, { String from, String to, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getSponsoredAdCampaignWithHttpInfo(String id, { String? from, String? to, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/campaigns/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1607,8 +1442,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1621,19 +1456,19 @@ class AdsApi {
   /// * [String] from:
   ///
   /// * [String] to:
-  Future<SponsoredAdCampaignResponse> getSponsoredAdCampaign(String id, { String from, String to, }) async {
-    final response = await getSponsoredAdCampaignWithHttpInfo(id,  from: from, to: to, );
+  Future<SponsoredAdCampaignResponse?> getSponsoredAdCampaign(String id, { String? from, String? to, Future<void>? abortTrigger, }) async {
+    final response = await getSponsoredAdCampaignWithHttpInfo(id, from: from, to: to, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SponsoredAdCampaignResponse',) as SponsoredAdCampaignResponse;
     
     }
-    return Future<SponsoredAdCampaignResponse>.value();
+    return null;
   }
 
   /// What can pay for clicks now: the billing rails in effect (ad balance and/or CBX), the ad balance and ad credit, CBX headroom, unbilled clicks, available cents, auto top-up, the saved payment method and the refundable balance. refresh=true re-reads CBX.
@@ -1643,24 +1478,21 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [bool] refresh:
-  Future<Response> getSponsoredAdFundWithHttpInfo({ bool refresh, }) async {
-    // Verify required params are set.
-
+  Future<Response> getSponsoredAdFundWithHttpInfo({ bool? refresh, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/funds';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (refresh != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'refresh', refresh));
+      queryParams.addAll(_queryParams('', 'refresh', refresh));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1671,8 +1503,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1681,19 +1513,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [bool] refresh:
-  Future<GetSponsoredAdFundResponse> getSponsoredAdFund({ bool refresh, }) async {
-    final response = await getSponsoredAdFundWithHttpInfo( refresh: refresh, );
+  Future<GetSponsoredAdFundResponse?> getSponsoredAdFund({ bool? refresh, Future<void>? abortTrigger, }) async {
+    final response = await getSponsoredAdFundWithHttpInfo(refresh: refresh, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSponsoredAdFundResponse',) as GetSponsoredAdFundResponse;
     
     }
-    return Future<GetSponsoredAdFundResponse>.value();
+    return null;
   }
 
   /// Sponsored report for a range: totals (spend, impressions, clicks, CTR, average CPC, attributed orders and revenue, ROAS), a zero-filled daily series, per-campaign rows (targetType listings | wholesale_catalog) and `catalogs`, one row per boosted catalog. Listing orders are Crossly purchases of the advertised listing within 7 days of a click by the same buyer; catalog orders are trade orders with that seller within 7 days of a catalog click by the same buyer. Catalog impressions count once per viewer per day.
@@ -1705,27 +1537,24 @@ class AdsApi {
   /// * [String] from:
   ///
   /// * [String] to:
-  Future<Response> getSponsoredAdReportWithHttpInfo({ String from, String to, }) async {
-    // Verify required params are set.
-
+  Future<Response> getSponsoredAdReportWithHttpInfo({ String? from, String? to, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/report';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1736,8 +1565,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1748,36 +1577,35 @@ class AdsApi {
   /// * [String] from:
   ///
   /// * [String] to:
-  Future<GetSponsoredAdReportResponse> getSponsoredAdReport({ String from, String to, }) async {
-    final response = await getSponsoredAdReportWithHttpInfo( from: from, to: to, );
+  Future<GetSponsoredAdReportResponse?> getSponsoredAdReport({ String? from, String? to, Future<void>? abortTrigger, }) async {
+    final response = await getSponsoredAdReportWithHttpInfo(from: from, to: to, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSponsoredAdReportResponse',) as GetSponsoredAdReportResponse;
     
     }
-    return Future<GetSponsoredAdReportResponse>.value();
+    return null;
   }
 
   /// Ads quick settings: adsPaused, accountDailyCapCents and spentTodayCents, defaultBidStrategy, autoTopup.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getSponsoredAdSettingWithHttpInfo() async {
+  Future<Response> getSponsoredAdSettingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/settings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1788,25 +1616,25 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Ads quick settings: adsPaused, accountDailyCapCents and spentTodayCents, defaultBidStrategy, autoTopup.
-  Future<SponsoredAdResponse> getSponsoredAdSetting() async {
-    final response = await getSponsoredAdSettingWithHttpInfo();
+  Future<SponsoredAdResponse?> getSponsoredAdSetting({ Future<void>? abortTrigger, }) async {
+    final response = await getSponsoredAdSettingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SponsoredAdResponse',) as SponsoredAdResponse;
     
     }
-    return Future<SponsoredAdResponse>.value();
+    return null;
   }
 
   /// Your ad campaigns on one marketplace (cached up to 15 minutes; refresh=true asks the marketplace now).
@@ -1818,28 +1646,22 @@ class AdsApi {
   /// * [String] platform (required):
   ///
   /// * [String] refresh:
-  Future<Response> listListingAdCampaignsWithHttpInfo(String platform, { String refresh, }) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> listListingAdCampaignsWithHttpInfo(String platform, { String? refresh, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listing-ads/{platform}/campaigns'
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (refresh != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'refresh', refresh));
+      queryParams.addAll(_queryParams('', 'refresh', refresh));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1850,8 +1672,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1862,36 +1684,35 @@ class AdsApi {
   /// * [String] platform (required):
   ///
   /// * [String] refresh:
-  Future<ListListingAdCampaignsResponse> listListingAdCampaigns(String platform, { String refresh, }) async {
-    final response = await listListingAdCampaignsWithHttpInfo(platform,  refresh: refresh, );
+  Future<ListListingAdCampaignsResponse?> listListingAdCampaigns(String platform, { String? refresh, Future<void>? abortTrigger, }) async {
+    final response = await listListingAdCampaignsWithHttpInfo(platform, refresh: refresh, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListListingAdCampaignsResponse',) as ListListingAdCampaignsResponse;
     
     }
-    return Future<ListListingAdCampaignsResponse>.value();
+    return null;
   }
 
   /// The ads registry: each marketplace that sells promotion, its programs (kind, scope, campaign and listing fields), which verbs are wired / need a capture / are unsupported, and whether you are connected there.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listListingAdPlatformsWithHttpInfo() async {
+  Future<Response> listListingAdPlatformsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listing-ads/platforms';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1902,25 +1723,25 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The ads registry: each marketplace that sells promotion, its programs (kind, scope, campaign and listing fields), which verbs are wired / need a capture / are unsupported, and whether you are connected there.
-  Future<ListListingAdPlatformsResponse> listListingAdPlatforms() async {
-    final response = await listListingAdPlatformsWithHttpInfo();
+  Future<ListListingAdPlatformsResponse?> listListingAdPlatforms({ Future<void>? abortTrigger, }) async {
+    final response = await listListingAdPlatformsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListListingAdPlatformsResponse',) as ListListingAdPlatformsResponse;
     
     }
-    return Future<ListListingAdPlatformsResponse>.value();
+    return null;
   }
 
   /// Your live listings on that marketplace that are not in this campaign (otherCampaignId when they sit in another).
@@ -1938,38 +1759,29 @@ class AdsApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<Response> listMarketplaceAdCampaignCandidatesWithHttpInfo(String platform, String campaignId, { String q, num page, num pageSize, }) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (campaignId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: campaignId');
-    }
-
+  Future<Response> listMarketplaceAdCampaignCandidatesWithHttpInfo(String platform, String campaignId, { String? q, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/marketplace-ads/{platform}/campaigns/{campaignId}/candidates'
       .replaceAll('{platform}', platform)
       .replaceAll('{campaignId}', campaignId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (pageSize != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+      queryParams.addAll(_queryParams('', 'pageSize', pageSize));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1980,8 +1792,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1998,19 +1810,19 @@ class AdsApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<ListMarketplaceAdCampaignCandidatesResponse> listMarketplaceAdCampaignCandidates(String platform, String campaignId, { String q, num page, num pageSize, }) async {
-    final response = await listMarketplaceAdCampaignCandidatesWithHttpInfo(platform, campaignId,  q: q, page: page, pageSize: pageSize, );
+  Future<ListMarketplaceAdCampaignCandidatesResponse?> listMarketplaceAdCampaignCandidates(String platform, String campaignId, { String? q, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
+    final response = await listMarketplaceAdCampaignCandidatesWithHttpInfo(platform, campaignId, q: q, page: page, pageSize: pageSize, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMarketplaceAdCampaignCandidatesResponse',) as ListMarketplaceAdCampaignCandidatesResponse;
     
     }
-    return Future<ListMarketplaceAdCampaignCandidatesResponse>.value();
+    return null;
   }
 
   /// A marketplace campaign's enrolled listings: price, ad status, rate, the rule that enrolled it. Filters q, status; paged.
@@ -2030,41 +1842,32 @@ class AdsApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<Response> listMarketplaceAdCampaignListingsWithHttpInfo(String platform, String campaignId, { String q, String status, num page, num pageSize, }) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (campaignId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: campaignId');
-    }
-
+  Future<Response> listMarketplaceAdCampaignListingsWithHttpInfo(String platform, String campaignId, { String? q, String? status, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/marketplace-ads/{platform}/campaigns/{campaignId}/listings'
       .replaceAll('{platform}', platform)
       .replaceAll('{campaignId}', campaignId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (pageSize != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+      queryParams.addAll(_queryParams('', 'pageSize', pageSize));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2075,8 +1878,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2095,36 +1898,35 @@ class AdsApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<ListMarketplaceAdCampaignListingsResponse> listMarketplaceAdCampaignListings(String platform, String campaignId, { String q, String status, num page, num pageSize, }) async {
-    final response = await listMarketplaceAdCampaignListingsWithHttpInfo(platform, campaignId,  q: q, status: status, page: page, pageSize: pageSize, );
+  Future<ListMarketplaceAdCampaignListingsResponse?> listMarketplaceAdCampaignListings(String platform, String campaignId, { String? q, String? status, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
+    final response = await listMarketplaceAdCampaignListingsWithHttpInfo(platform, campaignId, q: q, status: status, page: page, pageSize: pageSize, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMarketplaceAdCampaignListingsResponse',) as ListMarketplaceAdCampaignListingsResponse;
     
     }
-    return Future<ListMarketplaceAdCampaignListingsResponse>.value();
+    return null;
   }
 
   /// The store's auto-enrol rules for marketplace campaigns, with each one's last run.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listMarketplaceAdRulesWithHttpInfo() async {
+  Future<Response> listMarketplaceAdRulesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/marketplace-ads/rules';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2135,25 +1937,25 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store's auto-enrol rules for marketplace campaigns, with each one's last run.
-  Future<ListMarketplaceAdRulesResponse> listMarketplaceAdRules() async {
-    final response = await listMarketplaceAdRulesWithHttpInfo();
+  Future<ListMarketplaceAdRulesResponse?> listMarketplaceAdRules({ Future<void>? abortTrigger, }) async {
+    final response = await listMarketplaceAdRulesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMarketplaceAdRulesResponse',) as ListMarketplaceAdRulesResponse;
     
     }
-    return Future<ListMarketplaceAdRulesResponse>.value();
+    return null;
   }
 
   /// Every marketplace ad campaign in one list: platform, name, program, status, ad rate or budget, listings enrolled, sales while promoted and estimated ad fees over `days`. A marketplace Crossly cannot manage yet is one row with its state (not_connected, needs_capture, not_supported, error). Filters q, platform, status; sort platform | name | sales | listings; paged.
@@ -2178,45 +1980,42 @@ class AdsApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<Response> listMarketplaceAdsWithHttpInfo({ String q, String platform, String status, String sort, num days, String refresh, num page, num pageSize, }) async {
-    // Verify required params are set.
-
+  Future<Response> listMarketplaceAdsWithHttpInfo({ String? q, String? platform, String? status, String? sort, num? days, String? refresh, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/marketplace-ads';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (platform != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+      queryParams.addAll(_queryParams('', 'platform', platform));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (sort != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+      queryParams.addAll(_queryParams('', 'sort', sort));
     }
     if (days != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'days', days));
+      queryParams.addAll(_queryParams('', 'days', days));
     }
     if (refresh != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'refresh', refresh));
+      queryParams.addAll(_queryParams('', 'refresh', refresh));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (pageSize != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+      queryParams.addAll(_queryParams('', 'pageSize', pageSize));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2227,8 +2026,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2252,19 +2051,19 @@ class AdsApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<ListMarketplaceAdsResponse> listMarketplaceAds({ String q, String platform, String status, String sort, num days, String refresh, num page, num pageSize, }) async {
-    final response = await listMarketplaceAdsWithHttpInfo( q: q, platform: platform, status: status, sort: sort, days: days, refresh: refresh, page: page, pageSize: pageSize, );
+  Future<ListMarketplaceAdsResponse?> listMarketplaceAds({ String? q, String? platform, String? status, String? sort, num? days, String? refresh, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
+    final response = await listMarketplaceAdsWithHttpInfo(q: q, platform: platform, status: status, sort: sort, days: days, refresh: refresh, page: page, pageSize: pageSize, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMarketplaceAdsResponse',) as ListMarketplaceAdsResponse;
     
     }
-    return Future<ListMarketplaceAdsResponse>.value();
+    return null;
   }
 
   /// Billing history newest first: top-ups (status, receipt number), click charges (how each was paid: ad balance, credit, CBX, written off), credits, refunds and Boost fees. kind filters; before (ISO time) pages; limit ≤ 100.
@@ -2278,30 +2077,27 @@ class AdsApi {
   /// * [String] before:
   ///
   /// * [num] limit:
-  Future<Response> listSponsoredAdBillingHistoryWithHttpInfo({ String kind, String before, num limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listSponsoredAdBillingHistoryWithHttpInfo({ String? kind, String? before, num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/billing/history';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (kind != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'kind', kind));
+      queryParams.addAll(_queryParams('', 'kind', kind));
     }
     if (before != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'before', before));
+      queryParams.addAll(_queryParams('', 'before', before));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2312,8 +2108,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2326,36 +2122,35 @@ class AdsApi {
   /// * [String] before:
   ///
   /// * [num] limit:
-  Future<ListSponsoredAdBillingHistoryResponse> listSponsoredAdBillingHistory({ String kind, String before, num limit, }) async {
-    final response = await listSponsoredAdBillingHistoryWithHttpInfo( kind: kind, before: before, limit: limit, );
+  Future<ListSponsoredAdBillingHistoryResponse?> listSponsoredAdBillingHistory({ String? kind, String? before, num? limit, Future<void>? abortTrigger, }) async {
+    final response = await listSponsoredAdBillingHistoryWithHttpInfo(kind: kind, before: before, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSponsoredAdBillingHistoryResponse',) as ListSponsoredAdBillingHistoryResponse;
     
     }
-    return Future<ListSponsoredAdBillingHistoryResponse>.value();
+    return null;
   }
 
   /// Months (YYYY-MM) with any ad billing activity, newest first.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSponsoredAdBillingStatementsWithHttpInfo() async {
+  Future<Response> listSponsoredAdBillingStatementsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/billing/statements';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2366,42 +2161,41 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Months (YYYY-MM) with any ad billing activity, newest first.
-  Future<ListSponsoredAdBillingStatementsResponse> listSponsoredAdBillingStatements() async {
-    final response = await listSponsoredAdBillingStatementsWithHttpInfo();
+  Future<ListSponsoredAdBillingStatementsResponse?> listSponsoredAdBillingStatements({ Future<void>? abortTrigger, }) async {
+    final response = await listSponsoredAdBillingStatementsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSponsoredAdBillingStatementsResponse',) as ListSponsoredAdBillingStatementsResponse;
     
     }
-    return Future<ListSponsoredAdBillingStatementsResponse>.value();
+    return null;
   }
 
   /// Boosted (pay-on-sale) listings: the rate, sales and fees taken so far. A boost lifts organic ranking by up to 10% and costs its rate only when the listing sells on Crossly.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSponsoredAdBoostsWithHttpInfo() async {
+  Future<Response> listSponsoredAdBoostsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/boosts';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2412,25 +2206,25 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Boosted (pay-on-sale) listings: the rate, sales and fees taken so far. A boost lifts organic ranking by up to 10% and costs its rate only when the listing sells on Crossly.
-  Future<ListSponsoredAdBoostsResponse> listSponsoredAdBoosts() async {
-    final response = await listSponsoredAdBoostsWithHttpInfo();
+  Future<ListSponsoredAdBoostsResponse?> listSponsoredAdBoosts({ Future<void>? abortTrigger, }) async {
+    final response = await listSponsoredAdBoostsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSponsoredAdBoostsResponse',) as ListSponsoredAdBoostsResponse;
     
     }
-    return Future<ListSponsoredAdBoostsResponse>.value();
+    return null;
   }
 
   /// Your Sponsored Listings campaigns with status, pacing (spent today, daily cap reached), budgets, bids, placements and stats for the range (from/to, YYYY-MM-DD; default last 30 days).
@@ -2442,27 +2236,24 @@ class AdsApi {
   /// * [String] from:
   ///
   /// * [String] to:
-  Future<Response> listSponsoredAdCampaignsWithHttpInfo({ String from, String to, }) async {
-    // Verify required params are set.
-
+  Future<Response> listSponsoredAdCampaignsWithHttpInfo({ String? from, String? to, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/campaigns';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2473,8 +2264,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2485,19 +2276,19 @@ class AdsApi {
   /// * [String] from:
   ///
   /// * [String] to:
-  Future<ListSponsoredAdCampaignsResponse> listSponsoredAdCampaigns({ String from, String to, }) async {
-    final response = await listSponsoredAdCampaignsWithHttpInfo( from: from, to: to, );
+  Future<ListSponsoredAdCampaignsResponse?> listSponsoredAdCampaigns({ String? from, String? to, Future<void>? abortTrigger, }) async {
+    final response = await listSponsoredAdCampaignsWithHttpInfo(from: from, to: to, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSponsoredAdCampaignsResponse',) as ListSponsoredAdCampaignsResponse;
     
     }
-    return Future<ListSponsoredAdCampaignsResponse>.value();
+    return null;
   }
 
   /// Per-listing ad performance across campaigns for a range, plus suggestions: live listings with views but few sales that are not sponsored yet, with a suggested bid.
@@ -2509,27 +2300,24 @@ class AdsApi {
   /// * [String] from:
   ///
   /// * [String] to:
-  Future<Response> listSponsoredAdListingsWithHttpInfo({ String from, String to, }) async {
-    // Verify required params are set.
-
+  Future<Response> listSponsoredAdListingsWithHttpInfo({ String? from, String? to, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/listings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -2540,8 +2328,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2552,19 +2340,19 @@ class AdsApi {
   /// * [String] from:
   ///
   /// * [String] to:
-  Future<ListSponsoredAdListingsResponse> listSponsoredAdListings({ String from, String to, }) async {
-    final response = await listSponsoredAdListingsWithHttpInfo( from: from, to: to, );
+  Future<ListSponsoredAdListingsResponse?> listSponsoredAdListings({ String? from, String? to, Future<void>? abortTrigger, }) async {
+    final response = await listSponsoredAdListingsWithHttpInfo(from: from, to: to, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSponsoredAdListingsResponse',) as ListSponsoredAdListingsResponse;
     
     }
-    return Future<ListSponsoredAdListingsResponse>.value();
+    return null;
   }
 
   /// Turn offsite ads on or off. Yours alone to set.
@@ -2576,23 +2364,17 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [UpdateAdOffsiteRequest] updateAdOffsiteRequest (required):
-  Future<Response> updateAdOffsiteWithHttpInfo(UpdateAdOffsiteRequest updateAdOffsiteRequest,) async {
-    // Verify required params are set.
-    if (updateAdOffsiteRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateAdOffsiteRequest');
-    }
-
+  Future<Response> updateAdOffsiteWithHttpInfo(UpdateAdOffsiteRequest updateAdOffsiteRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/ads/offsite';
 
     // ignore: prefer_final_locals
-    Object postBody = updateAdOffsiteRequest;
+    Object? postBody = updateAdOffsiteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2603,8 +2385,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2615,19 +2397,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [UpdateAdOffsiteRequest] updateAdOffsiteRequest (required):
-  Future<UpdateAdOffsiteResponse> updateAdOffsite(UpdateAdOffsiteRequest updateAdOffsiteRequest,) async {
-    final response = await updateAdOffsiteWithHttpInfo(updateAdOffsiteRequest,);
+  Future<UpdateAdOffsiteResponse?> updateAdOffsite(UpdateAdOffsiteRequest updateAdOffsiteRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateAdOffsiteWithHttpInfo(updateAdOffsiteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateAdOffsiteResponse',) as UpdateAdOffsiteResponse;
     
     }
-    return Future<UpdateAdOffsiteResponse>.value();
+    return null;
   }
 
   /// Change a marketplace campaign: name, dailyBudgetCents, endsAt (null clears), status paused | running | ended.
@@ -2641,31 +2423,19 @@ class AdsApi {
   /// * [String] campaignId (required):
   ///
   /// * [UpdateListingAdCampaignRequest] updateListingAdCampaignRequest (required):
-  Future<Response> updateListingAdCampaignWithHttpInfo(String platform, String campaignId, UpdateListingAdCampaignRequest updateListingAdCampaignRequest,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (campaignId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: campaignId');
-    }
-    if (updateListingAdCampaignRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateListingAdCampaignRequest');
-    }
-
+  Future<Response> updateListingAdCampaignWithHttpInfo(String platform, String campaignId, UpdateListingAdCampaignRequest updateListingAdCampaignRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listing-ads/{platform}/campaigns/{campaignId}'
       .replaceAll('{platform}', platform)
       .replaceAll('{campaignId}', campaignId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateListingAdCampaignRequest;
+    Object? postBody = updateListingAdCampaignRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2676,8 +2446,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2690,19 +2460,19 @@ class AdsApi {
   /// * [String] campaignId (required):
   ///
   /// * [UpdateListingAdCampaignRequest] updateListingAdCampaignRequest (required):
-  Future<CreateListingAdCampaignResponse> updateListingAdCampaign(String platform, String campaignId, UpdateListingAdCampaignRequest updateListingAdCampaignRequest,) async {
-    final response = await updateListingAdCampaignWithHttpInfo(platform, campaignId, updateListingAdCampaignRequest,);
+  Future<CreateListingAdCampaignResponse?> updateListingAdCampaign(String platform, String campaignId, UpdateListingAdCampaignRequest updateListingAdCampaignRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateListingAdCampaignWithHttpInfo(platform, campaignId, updateListingAdCampaignRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingAdCampaignResponse',) as CreateListingAdCampaignResponse;
     
     }
-    return Future<CreateListingAdCampaignResponse>.value();
+    return null;
   }
 
   /// Change one promoted listing's ad rate (percent of the sale) in the campaign it is in.
@@ -2716,31 +2486,19 @@ class AdsApi {
   /// * [String] platformListingId (required):
   ///
   /// * [UpdateListingAdListingRateRequest] updateListingAdListingRateRequest (required):
-  Future<Response> updateListingAdListingRateWithHttpInfo(String platform, String platformListingId, UpdateListingAdListingRateRequest updateListingAdListingRateRequest,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (platformListingId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platformListingId');
-    }
-    if (updateListingAdListingRateRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateListingAdListingRateRequest');
-    }
-
+  Future<Response> updateListingAdListingRateWithHttpInfo(String platform, String platformListingId, UpdateListingAdListingRateRequest updateListingAdListingRateRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listing-ads/{platform}/listings/{platformListingId}/rate'
       .replaceAll('{platform}', platform)
       .replaceAll('{platformListingId}', platformListingId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateListingAdListingRateRequest;
+    Object? postBody = updateListingAdListingRateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2751,8 +2509,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2765,19 +2523,19 @@ class AdsApi {
   /// * [String] platformListingId (required):
   ///
   /// * [UpdateListingAdListingRateRequest] updateListingAdListingRateRequest (required):
-  Future<UpdateListingAdListingRateResponse> updateListingAdListingRate(String platform, String platformListingId, UpdateListingAdListingRateRequest updateListingAdListingRateRequest,) async {
-    final response = await updateListingAdListingRateWithHttpInfo(platform, platformListingId, updateListingAdListingRateRequest,);
+  Future<UpdateListingAdListingRateResponse?> updateListingAdListingRate(String platform, String platformListingId, UpdateListingAdListingRateRequest updateListingAdListingRateRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateListingAdListingRateWithHttpInfo(platform, platformListingId, updateListingAdListingRateRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateListingAdListingRateResponse',) as UpdateListingAdListingRateResponse;
     
     }
-    return Future<UpdateListingAdListingRateResponse>.value();
+    return null;
   }
 
   /// Change an auto-enrol rule: name, campaignId, filters, ratePct, maxRateByMargin, enabled.
@@ -2789,27 +2547,18 @@ class AdsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateMarketplaceAdRuleRequest] updateMarketplaceAdRuleRequest (required):
-  Future<Response> updateMarketplaceAdRuleWithHttpInfo(String id, UpdateMarketplaceAdRuleRequest updateMarketplaceAdRuleRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateMarketplaceAdRuleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateMarketplaceAdRuleRequest');
-    }
-
+  Future<Response> updateMarketplaceAdRuleWithHttpInfo(String id, UpdateMarketplaceAdRuleRequest updateMarketplaceAdRuleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/marketplace-ads/rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateMarketplaceAdRuleRequest;
+    Object? postBody = updateMarketplaceAdRuleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2820,8 +2569,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2832,19 +2581,19 @@ class AdsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateMarketplaceAdRuleRequest] updateMarketplaceAdRuleRequest (required):
-  Future<MarketplaceAdRuleResponse> updateMarketplaceAdRule(String id, UpdateMarketplaceAdRuleRequest updateMarketplaceAdRuleRequest,) async {
-    final response = await updateMarketplaceAdRuleWithHttpInfo(id, updateMarketplaceAdRuleRequest,);
+  Future<MarketplaceAdRuleResponse?> updateMarketplaceAdRule(String id, UpdateMarketplaceAdRuleRequest updateMarketplaceAdRuleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateMarketplaceAdRuleWithHttpInfo(id, updateMarketplaceAdRuleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'MarketplaceAdRuleResponse',) as MarketplaceAdRuleResponse;
     
     }
-    return Future<MarketplaceAdRuleResponse>.value();
+    return null;
   }
 
   /// Auto top-up: enabled, thresholdCents (top up when the ad balance drops below it), amountCents (how much). Needs a saved payment method (the first top-up saves it).
@@ -2854,23 +2603,17 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [UpdateSponsoredAdBillingAutoTopupRequest] updateSponsoredAdBillingAutoTopupRequest (required):
-  Future<Response> updateSponsoredAdBillingAutoTopupWithHttpInfo(UpdateSponsoredAdBillingAutoTopupRequest updateSponsoredAdBillingAutoTopupRequest,) async {
-    // Verify required params are set.
-    if (updateSponsoredAdBillingAutoTopupRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateSponsoredAdBillingAutoTopupRequest');
-    }
-
+  Future<Response> updateSponsoredAdBillingAutoTopupWithHttpInfo(UpdateSponsoredAdBillingAutoTopupRequest updateSponsoredAdBillingAutoTopupRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/billing/auto-topup';
 
     // ignore: prefer_final_locals
-    Object postBody = updateSponsoredAdBillingAutoTopupRequest;
+    Object? postBody = updateSponsoredAdBillingAutoTopupRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2881,8 +2624,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2891,19 +2634,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [UpdateSponsoredAdBillingAutoTopupRequest] updateSponsoredAdBillingAutoTopupRequest (required):
-  Future<SponsoredAdResponse> updateSponsoredAdBillingAutoTopup(UpdateSponsoredAdBillingAutoTopupRequest updateSponsoredAdBillingAutoTopupRequest,) async {
-    final response = await updateSponsoredAdBillingAutoTopupWithHttpInfo(updateSponsoredAdBillingAutoTopupRequest,);
+  Future<SponsoredAdResponse?> updateSponsoredAdBillingAutoTopup(UpdateSponsoredAdBillingAutoTopupRequest updateSponsoredAdBillingAutoTopupRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateSponsoredAdBillingAutoTopupWithHttpInfo(updateSponsoredAdBillingAutoTopupRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SponsoredAdResponse',) as SponsoredAdResponse;
     
     }
-    return Future<SponsoredAdResponse>.value();
+    return null;
   }
 
   /// Boost listings in bulk (platformListingIds, upliftBps 100–2000 = 1–20%), or change their rate. Your own live Crossly listings only.
@@ -2913,23 +2656,17 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [UpdateSponsoredAdBoostRequest] updateSponsoredAdBoostRequest (required):
-  Future<Response> updateSponsoredAdBoostWithHttpInfo(UpdateSponsoredAdBoostRequest updateSponsoredAdBoostRequest,) async {
-    // Verify required params are set.
-    if (updateSponsoredAdBoostRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateSponsoredAdBoostRequest');
-    }
-
+  Future<Response> updateSponsoredAdBoostWithHttpInfo(UpdateSponsoredAdBoostRequest updateSponsoredAdBoostRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/boosts';
 
     // ignore: prefer_final_locals
-    Object postBody = updateSponsoredAdBoostRequest;
+    Object? postBody = updateSponsoredAdBoostRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -2940,8 +2677,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -2950,19 +2687,19 @@ class AdsApi {
   /// Parameters:
   ///
   /// * [UpdateSponsoredAdBoostRequest] updateSponsoredAdBoostRequest (required):
-  Future<UpdateSponsoredAdBoostResponse> updateSponsoredAdBoost(UpdateSponsoredAdBoostRequest updateSponsoredAdBoostRequest,) async {
-    final response = await updateSponsoredAdBoostWithHttpInfo(updateSponsoredAdBoostRequest,);
+  Future<UpdateSponsoredAdBoostResponse?> updateSponsoredAdBoost(UpdateSponsoredAdBoostRequest updateSponsoredAdBoostRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateSponsoredAdBoostWithHttpInfo(updateSponsoredAdBoostRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateSponsoredAdBoostResponse',) as UpdateSponsoredAdBoostResponse;
     
     }
-    return Future<UpdateSponsoredAdBoostResponse>.value();
+    return null;
   }
 
   /// Edit a campaign. Any of the create fields; listings and keywords, when given, replace the current set. Raising the total budget resumes a campaign stopped by it.
@@ -2974,27 +2711,18 @@ class AdsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateSponsoredAdCampaignRequest] updateSponsoredAdCampaignRequest (required):
-  Future<Response> updateSponsoredAdCampaignWithHttpInfo(String id, UpdateSponsoredAdCampaignRequest updateSponsoredAdCampaignRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateSponsoredAdCampaignRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateSponsoredAdCampaignRequest');
-    }
-
+  Future<Response> updateSponsoredAdCampaignWithHttpInfo(String id, UpdateSponsoredAdCampaignRequest updateSponsoredAdCampaignRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/campaigns/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateSponsoredAdCampaignRequest;
+    Object? postBody = updateSponsoredAdCampaignRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -3005,8 +2733,8 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -3017,36 +2745,35 @@ class AdsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateSponsoredAdCampaignRequest] updateSponsoredAdCampaignRequest (required):
-  Future<SponsoredAdCampaignResponse> updateSponsoredAdCampaign(String id, UpdateSponsoredAdCampaignRequest updateSponsoredAdCampaignRequest,) async {
-    final response = await updateSponsoredAdCampaignWithHttpInfo(id, updateSponsoredAdCampaignRequest,);
+  Future<SponsoredAdCampaignResponse?> updateSponsoredAdCampaign(String id, UpdateSponsoredAdCampaignRequest updateSponsoredAdCampaignRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateSponsoredAdCampaignWithHttpInfo(id, updateSponsoredAdCampaignRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SponsoredAdCampaignResponse',) as SponsoredAdCampaignResponse;
     
     }
-    return Future<SponsoredAdCampaignResponse>.value();
+    return null;
   }
 
   /// Change ads quick settings: adsPaused (pause / resume every ad), accountDailyCapCents (null = no cap), defaultBidStrategy (auto | manual) for new campaigns, autoTopup {enabled, thresholdCents?, amountCents?}, railPreference (cash_first | cbx_first, both rails live only).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> updateSponsoredAdSettingWithHttpInfo() async {
+  Future<Response> updateSponsoredAdSettingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sponsored-ads/settings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -3057,24 +2784,24 @@ class AdsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Change ads quick settings: adsPaused (pause / resume every ad), accountDailyCapCents (null = no cap), defaultBidStrategy (auto | manual) for new campaigns, autoTopup {enabled, thresholdCents?, amountCents?}, railPreference (cash_first | cbx_first, both rails live only).
-  Future<SponsoredAdResponse> updateSponsoredAdSetting() async {
-    final response = await updateSponsoredAdSettingWithHttpInfo();
+  Future<SponsoredAdResponse?> updateSponsoredAdSetting({ Future<void>? abortTrigger, }) async {
+    final response = await updateSponsoredAdSettingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'SponsoredAdResponse',) as SponsoredAdResponse;
     
     }
-    return Future<SponsoredAdResponse>.value();
+    return null;
   }
 }

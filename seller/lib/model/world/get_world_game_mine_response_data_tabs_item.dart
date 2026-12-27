@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,60 +11,54 @@
 part of openapi.api;
 
 
-class GetWorldGameMineResponseDataTabsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldGameMineResponseDataTabsItem._(this.value);
+enum GetWorldGameMineResponseDataTabsItem {
+  settings._(r'settings'),
+  overview._(r'overview'),
+  details._(r'details'),
+  badges._(r'badges'),
+  rewards._(r'rewards'),
+  access._(r'access'),
+  places._(r'places'),
+  localization._(r'localization'),
+  versions._(r'versions'),
+  assets._(r'assets'),
+  safety._(r'safety'),
+  collaborators._(r'collaborators'),
+  monetize._(r'monetize'),
+  liveOps._(r'live-ops'),
+  servers._(r'servers'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldGameMineResponseDataTabsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const settings = GetWorldGameMineResponseDataTabsItem._(r'settings');
-  static const overview = GetWorldGameMineResponseDataTabsItem._(r'overview');
-  static const details = GetWorldGameMineResponseDataTabsItem._(r'details');
-  static const badges = GetWorldGameMineResponseDataTabsItem._(r'badges');
-  static const rewards = GetWorldGameMineResponseDataTabsItem._(r'rewards');
-  static const access = GetWorldGameMineResponseDataTabsItem._(r'access');
-  static const places = GetWorldGameMineResponseDataTabsItem._(r'places');
-  static const localization = GetWorldGameMineResponseDataTabsItem._(r'localization');
-  static const versions = GetWorldGameMineResponseDataTabsItem._(r'versions');
-  static const assets = GetWorldGameMineResponseDataTabsItem._(r'assets');
-  static const safety = GetWorldGameMineResponseDataTabsItem._(r'safety');
-  static const collaborators = GetWorldGameMineResponseDataTabsItem._(r'collaborators');
-  static const monetize = GetWorldGameMineResponseDataTabsItem._(r'monetize');
-  static const liveOps = GetWorldGameMineResponseDataTabsItem._(r'live-ops');
-  static const servers = GetWorldGameMineResponseDataTabsItem._(r'servers');
+  /// Returns the instance of [GetWorldGameMineResponseDataTabsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldGameMineResponseDataTabsItem? fromJson(dynamic value) => GetWorldGameMineResponseDataTabsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldGameMineResponseDataTabsItem].
-  static const values = <GetWorldGameMineResponseDataTabsItem>[
-    settings,
-    overview,
-    details,
-    badges,
-    rewards,
-    access,
-    places,
-    localization,
-    versions,
-    assets,
-    safety,
-    collaborators,
-    monetize,
-    liveOps,
-    servers,
-  ];
-
-  static GetWorldGameMineResponseDataTabsItem fromJson(dynamic value) =>
-    GetWorldGameMineResponseDataTabsItemTypeTransformer().decode(value);
-
-  static List<GetWorldGameMineResponseDataTabsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameMineResponseDataTabsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameMineResponseDataTabsItem>[];
+  /// Returns a [List] containing instances of [GetWorldGameMineResponseDataTabsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldGameMineResponseDataTabsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameMineResponseDataTabsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameMineResponseDataTabsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldGameMineResponseDataTabsItem] to String,
@@ -74,9 +68,11 @@ class GetWorldGameMineResponseDataTabsItemTypeTransformer {
 
   const GetWorldGameMineResponseDataTabsItemTypeTransformer._();
 
-  String encode(GetWorldGameMineResponseDataTabsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetWorldGameMineResponseDataTabsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldGameMineResponseDataTabsItem.
+  /// Returns the instance of [GetWorldGameMineResponseDataTabsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -84,9 +80,12 @@ class GetWorldGameMineResponseDataTabsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldGameMineResponseDataTabsItem decode(dynamic data, {bool allowNull}) {
+  GetWorldGameMineResponseDataTabsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldGameMineResponseDataTabsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'settings': return GetWorldGameMineResponseDataTabsItem.settings;
         case r'overview': return GetWorldGameMineResponseDataTabsItem.overview;
         case r'details': return GetWorldGameMineResponseDataTabsItem.details;
@@ -103,7 +102,7 @@ class GetWorldGameMineResponseDataTabsItemTypeTransformer {
         case r'live-ops': return GetWorldGameMineResponseDataTabsItem.liveOps;
         case r'servers': return GetWorldGameMineResponseDataTabsItem.servers;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -111,7 +110,7 @@ class GetWorldGameMineResponseDataTabsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldGameMineResponseDataTabsItemTypeTransformer] instance.
-  static GetWorldGameMineResponseDataTabsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldGameMineResponseDataTabsItemTypeTransformer? _instance;
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateBuyerListingSplitResponseDataShares {
   /// Returns a new [CreateBuyerListingSplitResponseDataShares] instance.
   CreateBuyerListingSplitResponseDataShares({
-    @required this.token,
-    @required this.shareCents,
-    @required this.position,
+    required this.token,
+    required this.shareCents,
+    required this.position,
   });
 
   String token;
@@ -26,77 +26,102 @@ class CreateBuyerListingSplitResponseDataShares {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerListingSplitResponseDataShares &&
-     other.token == token &&
-     other.shareCents == shareCents &&
-     other.position == position;
+    other.token == token &&
+    other.shareCents == shareCents &&
+    other.position == position;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (token == null ? 0 : token.hashCode) +
-    (shareCents == null ? 0 : shareCents.hashCode) +
-    (position == null ? 0 : position.hashCode);
+    // ignore: unnecessary_parenthesis
+    (token.hashCode) +
+    (shareCents.hashCode) +
+    (position.hashCode);
 
   @override
   String toString() => 'CreateBuyerListingSplitResponseDataShares[token=$token, shareCents=$shareCents, position=$position]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'token'] = token;
-      json[r'shareCents'] = shareCents;
-      json[r'position'] = position;
+      json[r'token'] = this.token;
+      json[r'shareCents'] = this.shareCents;
+      json[r'position'] = this.position;
     return json;
   }
 
   /// Returns a new [CreateBuyerListingSplitResponseDataShares] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerListingSplitResponseDataShares fromJson(dynamic value) {
+  static CreateBuyerListingSplitResponseDataShares? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'token'), 'Required key "CreateBuyerListingSplitResponseDataShares[token]" is missing from JSON.');
+        assert(json[r'token'] != null, 'Required key "CreateBuyerListingSplitResponseDataShares[token]" has a null value in JSON.');
+        assert(json.containsKey(r'shareCents'), 'Required key "CreateBuyerListingSplitResponseDataShares[shareCents]" is missing from JSON.');
+        assert(json[r'shareCents'] != null, 'Required key "CreateBuyerListingSplitResponseDataShares[shareCents]" has a null value in JSON.');
+        assert(json.containsKey(r'position'), 'Required key "CreateBuyerListingSplitResponseDataShares[position]" is missing from JSON.');
+        assert(json[r'position'] != null, 'Required key "CreateBuyerListingSplitResponseDataShares[position]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateBuyerListingSplitResponseDataShares(
-        token: mapValueOfType<String>(json, r'token'),
-        shareCents: json[r'shareCents'] == null
-          ? null
-          : num.parse(json[r'shareCents'].toString()),
-        position: json[r'position'] == null
-          ? null
-          : num.parse(json[r'position'].toString()),
+        token: mapValueOfType<String>(json, r'token')!,
+        shareCents: num.parse('${json[r'shareCents']}'),
+        position: num.parse('${json[r'position']}'),
       );
     }
     return null;
   }
 
-  static List<CreateBuyerListingSplitResponseDataShares> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerListingSplitResponseDataShares.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerListingSplitResponseDataShares>[];
+  static List<CreateBuyerListingSplitResponseDataShares> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerListingSplitResponseDataShares>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerListingSplitResponseDataShares.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerListingSplitResponseDataShares> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerListingSplitResponseDataShares>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerListingSplitResponseDataShares.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerListingSplitResponseDataShares.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerListingSplitResponseDataShares-objects as value to a dart map
-  static Map<String, List<CreateBuyerListingSplitResponseDataShares>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerListingSplitResponseDataShares>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerListingSplitResponseDataShares>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerListingSplitResponseDataShares.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerListingSplitResponseDataShares.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'token',
+    'shareCents',
+    'position',
+  };
 }
 

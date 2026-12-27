@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,29 +13,29 @@ part of openapi.api;
 class CreateVaultMarketDcmLinkResponse {
   /// Returns a new [CreateVaultMarketDcmLinkResponse] instance.
   CreateVaultMarketDcmLinkResponse({
-    @required this.linked,
-    this.accountRef,
-    this.linkedAt,
+    required this.linked,
+    required this.accountRef,
+    required this.linkedAt,
     this.hedgesReportedAt,
     this.positions = const [],
     this.dcm,
-    @required this.open,
+    required this.open,
     this.missing = const [],
-    @required this.readOnly,
-    @required this.account,
+    required this.readOnly,
+    required this.account,
   });
 
   bool linked;
 
-  Object accountRef;
+  Object? accountRef;
 
-  Object linkedAt;
+  Object? linkedAt;
 
-  Object hedgesReportedAt;
+  Object? hedgesReportedAt;
 
   List<CreateVaultMarketDcmLinkResponseOneOfPositions> positions;
 
-  String dcm;
+  String? dcm;
 
   bool open;
 
@@ -47,107 +47,161 @@ class CreateVaultMarketDcmLinkResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketDcmLinkResponse &&
-     other.linked == linked &&
-     other.accountRef == accountRef &&
-     other.linkedAt == linkedAt &&
-     other.hedgesReportedAt == hedgesReportedAt &&
-     other.positions == positions &&
-     other.dcm == dcm &&
-     other.open == open &&
-     other.missing == missing &&
-     other.readOnly == readOnly &&
-     other.account == account;
+    other.linked == linked &&
+    other.accountRef == accountRef &&
+    other.linkedAt == linkedAt &&
+    other.hedgesReportedAt == hedgesReportedAt &&
+    _deepEquality.equals(other.positions, positions) &&
+    other.dcm == dcm &&
+    other.open == open &&
+    _deepEquality.equals(other.missing, missing) &&
+    other.readOnly == readOnly &&
+    other.account == account;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (linked == null ? 0 : linked.hashCode) +
-    (accountRef == null ? 0 : accountRef.hashCode) +
-    (linkedAt == null ? 0 : linkedAt.hashCode) +
-    (hedgesReportedAt == null ? 0 : hedgesReportedAt.hashCode) +
-    (positions == null ? 0 : positions.hashCode) +
-    (dcm == null ? 0 : dcm.hashCode) +
-    (open == null ? 0 : open.hashCode) +
-    (missing == null ? 0 : missing.hashCode) +
-    (readOnly == null ? 0 : readOnly.hashCode) +
-    (account == null ? 0 : account.hashCode);
+    // ignore: unnecessary_parenthesis
+    (linked.hashCode) +
+    (accountRef == null ? 0 : accountRef!.hashCode) +
+    (linkedAt == null ? 0 : linkedAt!.hashCode) +
+    (hedgesReportedAt == null ? 0 : hedgesReportedAt!.hashCode) +
+    (positions.hashCode) +
+    (dcm == null ? 0 : dcm!.hashCode) +
+    (open.hashCode) +
+    (missing.hashCode) +
+    (readOnly.hashCode) +
+    (account.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketDcmLinkResponse[linked=$linked, accountRef=$accountRef, linkedAt=$linkedAt, hedgesReportedAt=$hedgesReportedAt, positions=$positions, dcm=$dcm, open=$open, missing=$missing, readOnly=$readOnly, account=$account]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'linked'] = linked;
-      json[r'accountRef'] = accountRef == null ? null : accountRef;
-      json[r'linkedAt'] = linkedAt == null ? null : linkedAt;
-    if (hedgesReportedAt != null) {
-      json[r'hedgesReportedAt'] = hedgesReportedAt;
+      json[r'linked'] = this.linked;
+    if (this.accountRef != null) {
+      json[r'accountRef'] = this.accountRef;
+    } else {
+      json[r'accountRef'] = null;
     }
-      json[r'positions'] = positions;
-    if (dcm != null) {
-      json[r'dcm'] = dcm;
+    if (this.linkedAt != null) {
+      json[r'linkedAt'] = this.linkedAt;
+    } else {
+      json[r'linkedAt'] = null;
     }
-      json[r'open'] = open;
-      json[r'missing'] = missing;
-      json[r'readOnly'] = readOnly;
-      json[r'account'] = account;
+    if (this.hedgesReportedAt != null) {
+      json[r'hedgesReportedAt'] = this.hedgesReportedAt;
+    } else {
+      json[r'hedgesReportedAt'] = null;
+    }
+      json[r'positions'] = this.positions;
+    if (this.dcm != null) {
+      json[r'dcm'] = this.dcm;
+    } else {
+      json[r'dcm'] = null;
+    }
+      json[r'open'] = this.open;
+      json[r'missing'] = this.missing;
+      json[r'readOnly'] = this.readOnly;
+      json[r'account'] = this.account;
     return json;
   }
 
   /// Returns a new [CreateVaultMarketDcmLinkResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketDcmLinkResponse fromJson(dynamic value) {
+  static CreateVaultMarketDcmLinkResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'linked'), 'Required key "CreateVaultMarketDcmLinkResponse[linked]" is missing from JSON.');
+        assert(json[r'linked'] != null, 'Required key "CreateVaultMarketDcmLinkResponse[linked]" has a null value in JSON.');
+        assert(json.containsKey(r'accountRef'), 'Required key "CreateVaultMarketDcmLinkResponse[accountRef]" is missing from JSON.');
+        assert(json.containsKey(r'linkedAt'), 'Required key "CreateVaultMarketDcmLinkResponse[linkedAt]" is missing from JSON.');
+        assert(json.containsKey(r'positions'), 'Required key "CreateVaultMarketDcmLinkResponse[positions]" is missing from JSON.');
+        assert(json[r'positions'] != null, 'Required key "CreateVaultMarketDcmLinkResponse[positions]" has a null value in JSON.');
+        assert(json.containsKey(r'open'), 'Required key "CreateVaultMarketDcmLinkResponse[open]" is missing from JSON.');
+        assert(json[r'open'] != null, 'Required key "CreateVaultMarketDcmLinkResponse[open]" has a null value in JSON.');
+        assert(json.containsKey(r'missing'), 'Required key "CreateVaultMarketDcmLinkResponse[missing]" is missing from JSON.');
+        assert(json[r'missing'] != null, 'Required key "CreateVaultMarketDcmLinkResponse[missing]" has a null value in JSON.');
+        assert(json.containsKey(r'readOnly'), 'Required key "CreateVaultMarketDcmLinkResponse[readOnly]" is missing from JSON.');
+        assert(json[r'readOnly'] != null, 'Required key "CreateVaultMarketDcmLinkResponse[readOnly]" has a null value in JSON.');
+        assert(json.containsKey(r'account'), 'Required key "CreateVaultMarketDcmLinkResponse[account]" is missing from JSON.');
+        assert(json[r'account'] != null, 'Required key "CreateVaultMarketDcmLinkResponse[account]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketDcmLinkResponse(
-        linked: mapValueOfType<bool>(json, r'linked'),
+        linked: mapValueOfType<bool>(json, r'linked')!,
         accountRef: mapValueOfType<Object>(json, r'accountRef'),
         linkedAt: mapValueOfType<Object>(json, r'linkedAt'),
         hedgesReportedAt: mapValueOfType<Object>(json, r'hedgesReportedAt'),
         positions: CreateVaultMarketDcmLinkResponseOneOfPositions.listFromJson(json[r'positions']),
         dcm: mapValueOfType<String>(json, r'dcm'),
-        open: mapValueOfType<bool>(json, r'open'),
-        missing: json[r'missing'] is List
-          ? (json[r'missing'] as List).cast<String>()
-          : null,
-        readOnly: mapValueOfType<String>(json, r'readOnly'),
-        account: CreateVaultMarketDcmLinkResponseOneOfAccount.fromJson(json[r'account']),
+        open: mapValueOfType<bool>(json, r'open')!,
+        missing: json[r'missing'] is Iterable
+            ? (json[r'missing'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        readOnly: mapValueOfType<String>(json, r'readOnly')!,
+        account: CreateVaultMarketDcmLinkResponseOneOfAccount.fromJson(json[r'account'])!,
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketDcmLinkResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketDcmLinkResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketDcmLinkResponse>[];
+  static List<CreateVaultMarketDcmLinkResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketDcmLinkResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketDcmLinkResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketDcmLinkResponse> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketDcmLinkResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketDcmLinkResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketDcmLinkResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketDcmLinkResponse-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketDcmLinkResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketDcmLinkResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketDcmLinkResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketDcmLinkResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketDcmLinkResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'linked',
+    'accountRef',
+    'linkedAt',
+    'positions',
+    'open',
+    'missing',
+    'readOnly',
+    'account',
+  };
 }
 

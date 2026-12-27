@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,95 +13,129 @@ part of openapi.api;
 class CreateFundingRepayResponseData {
   /// Returns a new [CreateFundingRepayResponseData] instance.
   CreateFundingRepayResponseData({
-    @required this.repayment,
+    required this.repayment,
     this.clientSecret,
-    @required this.paymentIntentId,
-    this.checkoutUrl,
+    required this.paymentIntentId,
+    required this.checkoutUrl,
   });
 
   ListFundingRepaymentsItem repayment;
 
-  String clientSecret;
+  String? clientSecret;
 
   String paymentIntentId;
 
-  Object checkoutUrl;
+  Object? checkoutUrl;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateFundingRepayResponseData &&
-     other.repayment == repayment &&
-     other.clientSecret == clientSecret &&
-     other.paymentIntentId == paymentIntentId &&
-     other.checkoutUrl == checkoutUrl;
+    other.repayment == repayment &&
+    other.clientSecret == clientSecret &&
+    other.paymentIntentId == paymentIntentId &&
+    other.checkoutUrl == checkoutUrl;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (repayment == null ? 0 : repayment.hashCode) +
-    (clientSecret == null ? 0 : clientSecret.hashCode) +
-    (paymentIntentId == null ? 0 : paymentIntentId.hashCode) +
-    (checkoutUrl == null ? 0 : checkoutUrl.hashCode);
+    // ignore: unnecessary_parenthesis
+    (repayment.hashCode) +
+    (clientSecret == null ? 0 : clientSecret!.hashCode) +
+    (paymentIntentId.hashCode) +
+    (checkoutUrl == null ? 0 : checkoutUrl!.hashCode);
 
   @override
   String toString() => 'CreateFundingRepayResponseData[repayment=$repayment, clientSecret=$clientSecret, paymentIntentId=$paymentIntentId, checkoutUrl=$checkoutUrl]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'repayment'] = repayment;
-    if (clientSecret != null) {
-      json[r'clientSecret'] = clientSecret;
+      json[r'repayment'] = this.repayment;
+    if (this.clientSecret != null) {
+      json[r'clientSecret'] = this.clientSecret;
+    } else {
+      json[r'clientSecret'] = null;
     }
-      json[r'paymentIntentId'] = paymentIntentId;
-      json[r'checkoutUrl'] = checkoutUrl == null ? null : checkoutUrl;
+      json[r'paymentIntentId'] = this.paymentIntentId;
+    if (this.checkoutUrl != null) {
+      json[r'checkoutUrl'] = this.checkoutUrl;
+    } else {
+      json[r'checkoutUrl'] = null;
+    }
     return json;
   }
 
   /// Returns a new [CreateFundingRepayResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateFundingRepayResponseData fromJson(dynamic value) {
+  static CreateFundingRepayResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'repayment'), 'Required key "CreateFundingRepayResponseData[repayment]" is missing from JSON.');
+        assert(json[r'repayment'] != null, 'Required key "CreateFundingRepayResponseData[repayment]" has a null value in JSON.');
+        assert(json.containsKey(r'paymentIntentId'), 'Required key "CreateFundingRepayResponseData[paymentIntentId]" is missing from JSON.');
+        assert(json[r'paymentIntentId'] != null, 'Required key "CreateFundingRepayResponseData[paymentIntentId]" has a null value in JSON.');
+        assert(json.containsKey(r'checkoutUrl'), 'Required key "CreateFundingRepayResponseData[checkoutUrl]" is missing from JSON.');
+        return true;
+      }());
+
       return CreateFundingRepayResponseData(
-        repayment: ListFundingRepaymentsItem.fromJson(json[r'repayment']),
+        repayment: ListFundingRepaymentsItem.fromJson(json[r'repayment'])!,
         clientSecret: mapValueOfType<String>(json, r'clientSecret'),
-        paymentIntentId: mapValueOfType<String>(json, r'paymentIntentId'),
+        paymentIntentId: mapValueOfType<String>(json, r'paymentIntentId')!,
         checkoutUrl: mapValueOfType<Object>(json, r'checkoutUrl'),
       );
     }
     return null;
   }
 
-  static List<CreateFundingRepayResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateFundingRepayResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateFundingRepayResponseData>[];
+  static List<CreateFundingRepayResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateFundingRepayResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateFundingRepayResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateFundingRepayResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateFundingRepayResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateFundingRepayResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateFundingRepayResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateFundingRepayResponseData-objects as value to a dart map
-  static Map<String, List<CreateFundingRepayResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateFundingRepayResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateFundingRepayResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateFundingRepayResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateFundingRepayResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'repayment',
+    'paymentIntentId',
+    'checkoutUrl',
+  };
 }
 

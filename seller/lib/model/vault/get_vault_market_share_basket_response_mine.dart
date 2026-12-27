@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class GetVaultMarketShareBasketResponseMine {
   /// Returns a new [GetVaultMarketShareBasketResponseMine] instance.
   GetVaultMarketShareBasketResponseMine({
-    @required this.valueCents,
+    required this.valueCents,
     this.members = const [],
   });
 
@@ -23,71 +23,95 @@ class GetVaultMarketShareBasketResponseMine {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketShareBasketResponseMine &&
-     other.valueCents == valueCents &&
-     other.members == members;
+    other.valueCents == valueCents &&
+    _deepEquality.equals(other.members, members);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (valueCents == null ? 0 : valueCents.hashCode) +
-    (members == null ? 0 : members.hashCode);
+    // ignore: unnecessary_parenthesis
+    (valueCents.hashCode) +
+    (members.hashCode);
 
   @override
   String toString() => 'GetVaultMarketShareBasketResponseMine[valueCents=$valueCents, members=$members]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'valueCents'] = valueCents;
-      json[r'members'] = members;
+      json[r'valueCents'] = this.valueCents;
+      json[r'members'] = this.members;
     return json;
   }
 
   /// Returns a new [GetVaultMarketShareBasketResponseMine] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketShareBasketResponseMine fromJson(dynamic value) {
+  static GetVaultMarketShareBasketResponseMine? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'valueCents'), 'Required key "GetVaultMarketShareBasketResponseMine[valueCents]" is missing from JSON.');
+        assert(json[r'valueCents'] != null, 'Required key "GetVaultMarketShareBasketResponseMine[valueCents]" has a null value in JSON.');
+        assert(json.containsKey(r'members'), 'Required key "GetVaultMarketShareBasketResponseMine[members]" is missing from JSON.');
+        assert(json[r'members'] != null, 'Required key "GetVaultMarketShareBasketResponseMine[members]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketShareBasketResponseMine(
-        valueCents: json[r'valueCents'] == null
-          ? null
-          : num.parse(json[r'valueCents'].toString()),
+        valueCents: num.parse('${json[r'valueCents']}'),
         members: GetVaultMarketShareBasketResponseMineMembers.listFromJson(json[r'members']),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketShareBasketResponseMine> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketShareBasketResponseMine.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketShareBasketResponseMine>[];
+  static List<GetVaultMarketShareBasketResponseMine> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketShareBasketResponseMine>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketShareBasketResponseMine.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketShareBasketResponseMine> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketShareBasketResponseMine>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketShareBasketResponseMine.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketShareBasketResponseMine.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketShareBasketResponseMine-objects as value to a dart map
-  static Map<String, List<GetVaultMarketShareBasketResponseMine>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketShareBasketResponseMine>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketShareBasketResponseMine>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketShareBasketResponseMine.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketShareBasketResponseMine.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'valueCents',
+    'members',
+  };
 }
 

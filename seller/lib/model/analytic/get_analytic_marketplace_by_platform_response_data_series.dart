@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetAnalyticMarketplaceByPlatformResponseDataSeries {
   /// Returns a new [GetAnalyticMarketplaceByPlatformResponseDataSeries] instance.
   GetAnalyticMarketplaceByPlatformResponseDataSeries({
-    @required this.date,
-    @required this.netSalesCents,
-    @required this.netProfitCents,
-    @required this.unitsSold,
-    @required this.feesCents,
+    required this.date,
+    required this.netSalesCents,
+    required this.netProfitCents,
+    required this.unitsSold,
+    required this.feesCents,
   });
 
   String date;
@@ -32,89 +32,116 @@ class GetAnalyticMarketplaceByPlatformResponseDataSeries {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticMarketplaceByPlatformResponseDataSeries &&
-     other.date == date &&
-     other.netSalesCents == netSalesCents &&
-     other.netProfitCents == netProfitCents &&
-     other.unitsSold == unitsSold &&
-     other.feesCents == feesCents;
+    other.date == date &&
+    other.netSalesCents == netSalesCents &&
+    other.netProfitCents == netProfitCents &&
+    other.unitsSold == unitsSold &&
+    other.feesCents == feesCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (date == null ? 0 : date.hashCode) +
-    (netSalesCents == null ? 0 : netSalesCents.hashCode) +
-    (netProfitCents == null ? 0 : netProfitCents.hashCode) +
-    (unitsSold == null ? 0 : unitsSold.hashCode) +
-    (feesCents == null ? 0 : feesCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (date.hashCode) +
+    (netSalesCents.hashCode) +
+    (netProfitCents.hashCode) +
+    (unitsSold.hashCode) +
+    (feesCents.hashCode);
 
   @override
   String toString() => 'GetAnalyticMarketplaceByPlatformResponseDataSeries[date=$date, netSalesCents=$netSalesCents, netProfitCents=$netProfitCents, unitsSold=$unitsSold, feesCents=$feesCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'date'] = date;
-      json[r'netSalesCents'] = netSalesCents;
-      json[r'netProfitCents'] = netProfitCents;
-      json[r'unitsSold'] = unitsSold;
-      json[r'feesCents'] = feesCents;
+      json[r'date'] = this.date;
+      json[r'netSalesCents'] = this.netSalesCents;
+      json[r'netProfitCents'] = this.netProfitCents;
+      json[r'unitsSold'] = this.unitsSold;
+      json[r'feesCents'] = this.feesCents;
     return json;
   }
 
   /// Returns a new [GetAnalyticMarketplaceByPlatformResponseDataSeries] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticMarketplaceByPlatformResponseDataSeries fromJson(dynamic value) {
+  static GetAnalyticMarketplaceByPlatformResponseDataSeries? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'date'), 'Required key "GetAnalyticMarketplaceByPlatformResponseDataSeries[date]" is missing from JSON.');
+        assert(json[r'date'] != null, 'Required key "GetAnalyticMarketplaceByPlatformResponseDataSeries[date]" has a null value in JSON.');
+        assert(json.containsKey(r'netSalesCents'), 'Required key "GetAnalyticMarketplaceByPlatformResponseDataSeries[netSalesCents]" is missing from JSON.');
+        assert(json[r'netSalesCents'] != null, 'Required key "GetAnalyticMarketplaceByPlatformResponseDataSeries[netSalesCents]" has a null value in JSON.');
+        assert(json.containsKey(r'netProfitCents'), 'Required key "GetAnalyticMarketplaceByPlatformResponseDataSeries[netProfitCents]" is missing from JSON.');
+        assert(json[r'netProfitCents'] != null, 'Required key "GetAnalyticMarketplaceByPlatformResponseDataSeries[netProfitCents]" has a null value in JSON.');
+        assert(json.containsKey(r'unitsSold'), 'Required key "GetAnalyticMarketplaceByPlatformResponseDataSeries[unitsSold]" is missing from JSON.');
+        assert(json[r'unitsSold'] != null, 'Required key "GetAnalyticMarketplaceByPlatformResponseDataSeries[unitsSold]" has a null value in JSON.');
+        assert(json.containsKey(r'feesCents'), 'Required key "GetAnalyticMarketplaceByPlatformResponseDataSeries[feesCents]" is missing from JSON.');
+        assert(json[r'feesCents'] != null, 'Required key "GetAnalyticMarketplaceByPlatformResponseDataSeries[feesCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAnalyticMarketplaceByPlatformResponseDataSeries(
-        date: mapValueOfType<String>(json, r'date'),
-        netSalesCents: json[r'netSalesCents'] == null
-          ? null
-          : num.parse(json[r'netSalesCents'].toString()),
-        netProfitCents: json[r'netProfitCents'] == null
-          ? null
-          : num.parse(json[r'netProfitCents'].toString()),
-        unitsSold: json[r'unitsSold'] == null
-          ? null
-          : num.parse(json[r'unitsSold'].toString()),
-        feesCents: json[r'feesCents'] == null
-          ? null
-          : num.parse(json[r'feesCents'].toString()),
+        date: mapValueOfType<String>(json, r'date')!,
+        netSalesCents: num.parse('${json[r'netSalesCents']}'),
+        netProfitCents: num.parse('${json[r'netProfitCents']}'),
+        unitsSold: num.parse('${json[r'unitsSold']}'),
+        feesCents: num.parse('${json[r'feesCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetAnalyticMarketplaceByPlatformResponseDataSeries> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticMarketplaceByPlatformResponseDataSeries.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticMarketplaceByPlatformResponseDataSeries>[];
+  static List<GetAnalyticMarketplaceByPlatformResponseDataSeries> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticMarketplaceByPlatformResponseDataSeries>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticMarketplaceByPlatformResponseDataSeries.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticMarketplaceByPlatformResponseDataSeries> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticMarketplaceByPlatformResponseDataSeries>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticMarketplaceByPlatformResponseDataSeries.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticMarketplaceByPlatformResponseDataSeries.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticMarketplaceByPlatformResponseDataSeries-objects as value to a dart map
-  static Map<String, List<GetAnalyticMarketplaceByPlatformResponseDataSeries>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticMarketplaceByPlatformResponseDataSeries>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticMarketplaceByPlatformResponseDataSeries>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticMarketplaceByPlatformResponseDataSeries.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticMarketplaceByPlatformResponseDataSeries.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'date',
+    'netSalesCents',
+    'netProfitCents',
+    'unitsSold',
+    'feesCents',
+  };
 }
 

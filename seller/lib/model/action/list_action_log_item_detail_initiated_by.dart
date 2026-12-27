@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class ListActionLogItemDetailInitiatedBy {
   /// Returns a new [ListActionLogItemDetailInitiatedBy] instance.
   ListActionLogItemDetailInitiatedBy({
-    @required this.kind,
+    required this.kind,
     this.id,
     this.name,
   });
@@ -21,35 +21,39 @@ class ListActionLogItemDetailInitiatedBy {
   ListActionLogItemDetailInitiatedByKindEnum kind;
 
   /// person: user id; rule: automation rule id; sale: sale id; bulk: bulk job id; app: OAuth app id.
-  String id;
+  String? id;
 
   /// Display name: the person's name, the rule's name (\"Weekly drop\"), the app's name.
-  String name;
+  String? name;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListActionLogItemDetailInitiatedBy &&
-     other.kind == kind &&
-     other.id == id &&
-     other.name == name;
+    other.kind == kind &&
+    other.id == id &&
+    other.name == name;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (id == null ? 0 : id!.hashCode) +
+    (name == null ? 0 : name!.hashCode);
 
   @override
   String toString() => 'ListActionLogItemDetailInitiatedBy[kind=$kind, id=$id, name=$name]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-    if (id != null) {
-      json[r'id'] = id;
+      json[r'kind'] = this.kind;
+    if (this.id != null) {
+      json[r'id'] = this.id;
+    } else {
+      json[r'id'] = null;
     }
-    if (name != null) {
-      json[r'name'] = name;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
     return json;
   }
@@ -57,11 +61,21 @@ class ListActionLogItemDetailInitiatedBy {
   /// Returns a new [ListActionLogItemDetailInitiatedBy] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListActionLogItemDetailInitiatedBy fromJson(dynamic value) {
+  static ListActionLogItemDetailInitiatedBy? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "ListActionLogItemDetailInitiatedBy[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "ListActionLogItemDetailInitiatedBy[kind]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListActionLogItemDetailInitiatedBy(
-        kind: ListActionLogItemDetailInitiatedByKindEnum.fromJson(json[r'kind']),
+        kind: ListActionLogItemDetailInitiatedByKindEnum.fromJson(json[r'kind'])!,
         id: mapValueOfType<String>(json, r'id'),
         name: mapValueOfType<String>(json, r'name'),
       );
@@ -69,78 +83,93 @@ class ListActionLogItemDetailInitiatedBy {
     return null;
   }
 
-  static List<ListActionLogItemDetailInitiatedBy> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListActionLogItemDetailInitiatedBy.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListActionLogItemDetailInitiatedBy>[];
+  static List<ListActionLogItemDetailInitiatedBy> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListActionLogItemDetailInitiatedBy>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListActionLogItemDetailInitiatedBy.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListActionLogItemDetailInitiatedBy> mapFromJson(dynamic json) {
     final map = <String, ListActionLogItemDetailInitiatedBy>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListActionLogItemDetailInitiatedBy.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListActionLogItemDetailInitiatedBy.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListActionLogItemDetailInitiatedBy-objects as value to a dart map
-  static Map<String, List<ListActionLogItemDetailInitiatedBy>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListActionLogItemDetailInitiatedBy>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListActionLogItemDetailInitiatedBy>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListActionLogItemDetailInitiatedBy.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListActionLogItemDetailInitiatedBy.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+  };
 }
 
 
-class ListActionLogItemDetailInitiatedByKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListActionLogItemDetailInitiatedByKindEnum._(this.value);
+enum ListActionLogItemDetailInitiatedByKindEnum {
+  app._(r'app'),
+  person._(r'person'),
+  rule._(r'rule'),
+  sale._(r'sale'),
+  bulk._(r'bulk'),
+  schedule._(r'schedule'),
+  system._(r'system'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListActionLogItemDetailInitiatedByKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const app = ListActionLogItemDetailInitiatedByKindEnum._(r'app');
-  static const person = ListActionLogItemDetailInitiatedByKindEnum._(r'person');
-  static const rule = ListActionLogItemDetailInitiatedByKindEnum._(r'rule');
-  static const sale = ListActionLogItemDetailInitiatedByKindEnum._(r'sale');
-  static const bulk = ListActionLogItemDetailInitiatedByKindEnum._(r'bulk');
-  static const schedule = ListActionLogItemDetailInitiatedByKindEnum._(r'schedule');
-  static const system = ListActionLogItemDetailInitiatedByKindEnum._(r'system');
+  /// Returns the instance of [ListActionLogItemDetailInitiatedByKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListActionLogItemDetailInitiatedByKindEnum? fromJson(dynamic value) => ListActionLogItemDetailInitiatedByKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListActionLogItemDetailInitiatedByKindEnum].
-  static const values = <ListActionLogItemDetailInitiatedByKindEnum>[
-    app,
-    person,
-    rule,
-    sale,
-    bulk,
-    schedule,
-    system,
-  ];
-
-  static ListActionLogItemDetailInitiatedByKindEnum fromJson(dynamic value) =>
-    ListActionLogItemDetailInitiatedByKindEnumTypeTransformer().decode(value);
-
-  static List<ListActionLogItemDetailInitiatedByKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListActionLogItemDetailInitiatedByKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListActionLogItemDetailInitiatedByKindEnum>[];
+  /// Returns a [List] containing instances of [ListActionLogItemDetailInitiatedByKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListActionLogItemDetailInitiatedByKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListActionLogItemDetailInitiatedByKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListActionLogItemDetailInitiatedByKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListActionLogItemDetailInitiatedByKindEnum] to String,
@@ -150,9 +179,10 @@ class ListActionLogItemDetailInitiatedByKindEnumTypeTransformer {
 
   const ListActionLogItemDetailInitiatedByKindEnumTypeTransformer._();
 
-  String encode(ListActionLogItemDetailInitiatedByKindEnum data) => data.value;
+  String encode(ListActionLogItemDetailInitiatedByKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListActionLogItemDetailInitiatedByKindEnum.
+  /// Returns the instance of [ListActionLogItemDetailInitiatedByKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -160,9 +190,12 @@ class ListActionLogItemDetailInitiatedByKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListActionLogItemDetailInitiatedByKindEnum decode(dynamic data, {bool allowNull}) {
+  ListActionLogItemDetailInitiatedByKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListActionLogItemDetailInitiatedByKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'app': return ListActionLogItemDetailInitiatedByKindEnum.app;
         case r'person': return ListActionLogItemDetailInitiatedByKindEnum.person;
         case r'rule': return ListActionLogItemDetailInitiatedByKindEnum.rule;
@@ -171,7 +204,7 @@ class ListActionLogItemDetailInitiatedByKindEnumTypeTransformer {
         case r'schedule': return ListActionLogItemDetailInitiatedByKindEnum.schedule;
         case r'system': return ListActionLogItemDetailInitiatedByKindEnum.system;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -179,8 +212,8 @@ class ListActionLogItemDetailInitiatedByKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListActionLogItemDetailInitiatedByKindEnumTypeTransformer] instance.
-  static ListActionLogItemDetailInitiatedByKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListActionLogItemDetailInitiatedByKindEnumTypeTransformer? _instance;
 }
 
 

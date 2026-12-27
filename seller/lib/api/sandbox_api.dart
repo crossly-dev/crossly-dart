@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,25 +12,24 @@ part of openapi.api;
 
 
 class SandboxApi {
-  SandboxApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  SandboxApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
   /// Restore the sandbox seller to its seed. Your grant and webhook subscriptions are kept.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createSandboxResetWithHttpInfo() async {
+  Future<Response> createSandboxResetWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/reset';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -41,25 +40,25 @@ class SandboxApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Restore the sandbox seller to its seed. Your grant and webhook subscriptions are kept.
-  Future<CreateSandboxResetResponse> createSandboxReset() async {
-    final response = await createSandboxResetWithHttpInfo();
+  Future<CreateSandboxResetResponse?> createSandboxReset({ Future<void>? abortTrigger, }) async {
+    final response = await createSandboxResetWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSandboxResetResponse',) as CreateSandboxResetResponse;
     
     }
-    return Future<CreateSandboxResetResponse>.value();
+    return null;
   }
 
   /// Change stock (set, increase or decrease); the new quantity is pushed to every channel.
@@ -69,23 +68,17 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateInventoryRequest] createSandboxSimulateInventoryRequest (required):
-  Future<Response> createSandboxSimulateInventoryWithHttpInfo(CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest,) async {
-    // Verify required params are set.
-    if (createSandboxSimulateInventoryRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateInventoryRequest');
-    }
-
+  Future<Response> createSandboxSimulateInventoryWithHttpInfo(CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/inventory';
 
     // ignore: prefer_final_locals
-    Object postBody = createSandboxSimulateInventoryRequest;
+    Object? postBody = createSandboxSimulateInventoryRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -96,8 +89,8 @@ class SandboxApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -106,19 +99,19 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateInventoryRequest] createSandboxSimulateInventoryRequest (required):
-  Future<CreateInboxConversationBulkResponse> createSandboxSimulateInventory(CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest,) async {
-    final response = await createSandboxSimulateInventoryWithHttpInfo(createSandboxSimulateInventoryRequest,);
+  Future<CreateInboxConversationBulkResponse?> createSandboxSimulateInventory(CreateSandboxSimulateInventoryRequest createSandboxSimulateInventoryRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createSandboxSimulateInventoryWithHttpInfo(createSandboxSimulateInventoryRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateInboxConversationBulkResponse',) as CreateInboxConversationBulkResponse;
     
     }
-    return Future<CreateInboxConversationBulkResponse>.value();
+    return null;
   }
 
   /// A listing sells out on a marketplace with no order (stock moves, other channels delist).
@@ -128,23 +121,17 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateListingSoldOutRequest] createSandboxSimulateListingSoldOutRequest (required):
-  Future<Response> createSandboxSimulateListingSoldOutWithHttpInfo(CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest,) async {
-    // Verify required params are set.
-    if (createSandboxSimulateListingSoldOutRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateListingSoldOutRequest');
-    }
-
+  Future<Response> createSandboxSimulateListingSoldOutWithHttpInfo(CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/listing.sold_out';
 
     // ignore: prefer_final_locals
-    Object postBody = createSandboxSimulateListingSoldOutRequest;
+    Object? postBody = createSandboxSimulateListingSoldOutRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -155,8 +142,8 @@ class SandboxApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -165,19 +152,19 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateListingSoldOutRequest] createSandboxSimulateListingSoldOutRequest (required):
-  Future<CreateSandboxSimulateListingSoldOutResponse> createSandboxSimulateListingSoldOut(CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest,) async {
-    final response = await createSandboxSimulateListingSoldOutWithHttpInfo(createSandboxSimulateListingSoldOutRequest,);
+  Future<CreateSandboxSimulateListingSoldOutResponse?> createSandboxSimulateListingSoldOut(CreateSandboxSimulateListingSoldOutRequest createSandboxSimulateListingSoldOutRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createSandboxSimulateListingSoldOutWithHttpInfo(createSandboxSimulateListingSoldOutRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSandboxSimulateListingSoldOutResponse',) as CreateSandboxSimulateListingSoldOutResponse;
     
     }
-    return Future<CreateSandboxSimulateListingSoldOutResponse>.value();
+    return null;
   }
 
   /// Simulate a sale through the real sale pipeline (order.created, sale.detected, stock and cross-channel updates).
@@ -187,23 +174,17 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateOrderRequest] createSandboxSimulateOrderRequest (required):
-  Future<Response> createSandboxSimulateOrderWithHttpInfo(CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest,) async {
-    // Verify required params are set.
-    if (createSandboxSimulateOrderRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateOrderRequest');
-    }
-
+  Future<Response> createSandboxSimulateOrderWithHttpInfo(CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/order';
 
     // ignore: prefer_final_locals
-    Object postBody = createSandboxSimulateOrderRequest;
+    Object? postBody = createSandboxSimulateOrderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -214,8 +195,8 @@ class SandboxApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -224,19 +205,19 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateOrderRequest] createSandboxSimulateOrderRequest (required):
-  Future<CreateSandboxSimulateOrderResponse> createSandboxSimulateOrder(CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest,) async {
-    final response = await createSandboxSimulateOrderWithHttpInfo(createSandboxSimulateOrderRequest,);
+  Future<CreateSandboxSimulateOrderResponse?> createSandboxSimulateOrder(CreateSandboxSimulateOrderRequest createSandboxSimulateOrderRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createSandboxSimulateOrderWithHttpInfo(createSandboxSimulateOrderRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSandboxSimulateOrderResponse',) as CreateSandboxSimulateOrderResponse;
     
     }
-    return Future<CreateSandboxSimulateOrderResponse>.value();
+    return null;
   }
 
   /// The buyer address of an order simulated with address \"delayed\" arrives now (order.address_available).
@@ -246,23 +227,17 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateOrderAddressRequest] createSandboxSimulateOrderAddressRequest (required):
-  Future<Response> createSandboxSimulateOrderAddressWithHttpInfo(CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest,) async {
-    // Verify required params are set.
-    if (createSandboxSimulateOrderAddressRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateOrderAddressRequest');
-    }
-
+  Future<Response> createSandboxSimulateOrderAddressWithHttpInfo(CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/order.address';
 
     // ignore: prefer_final_locals
-    Object postBody = createSandboxSimulateOrderAddressRequest;
+    Object? postBody = createSandboxSimulateOrderAddressRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -273,8 +248,8 @@ class SandboxApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -283,19 +258,19 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateOrderAddressRequest] createSandboxSimulateOrderAddressRequest (required):
-  Future<CreateSandboxSimulateOrderAddressResponse> createSandboxSimulateOrderAddress(CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest,) async {
-    final response = await createSandboxSimulateOrderAddressWithHttpInfo(createSandboxSimulateOrderAddressRequest,);
+  Future<CreateSandboxSimulateOrderAddressResponse?> createSandboxSimulateOrderAddress(CreateSandboxSimulateOrderAddressRequest createSandboxSimulateOrderAddressRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createSandboxSimulateOrderAddressWithHttpInfo(createSandboxSimulateOrderAddressRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSandboxSimulateOrderAddressResponse',) as CreateSandboxSimulateOrderAddressResponse;
     
     }
-    return Future<CreateSandboxSimulateOrderAddressResponse>.value();
+    return null;
   }
 
   /// The buyer or the marketplace cancels an order (order.cancelled).
@@ -305,23 +280,17 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateOrderCancelledRequest] createSandboxSimulateOrderCancelledRequest (required):
-  Future<Response> createSandboxSimulateOrderCancelledWithHttpInfo(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest,) async {
-    // Verify required params are set.
-    if (createSandboxSimulateOrderCancelledRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateOrderCancelledRequest');
-    }
-
+  Future<Response> createSandboxSimulateOrderCancelledWithHttpInfo(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/order.cancelled';
 
     // ignore: prefer_final_locals
-    Object postBody = createSandboxSimulateOrderCancelledRequest;
+    Object? postBody = createSandboxSimulateOrderCancelledRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -332,8 +301,8 @@ class SandboxApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -342,19 +311,19 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateOrderCancelledRequest] createSandboxSimulateOrderCancelledRequest (required):
-  Future<CreateSandboxSimulateOrderCancelledResponse> createSandboxSimulateOrderCancelled(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest,) async {
-    final response = await createSandboxSimulateOrderCancelledWithHttpInfo(createSandboxSimulateOrderCancelledRequest,);
+  Future<CreateSandboxSimulateOrderCancelledResponse?> createSandboxSimulateOrderCancelled(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createSandboxSimulateOrderCancelledWithHttpInfo(createSandboxSimulateOrderCancelledRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSandboxSimulateOrderCancelledResponse',) as CreateSandboxSimulateOrderCancelledResponse;
     
     }
-    return Future<CreateSandboxSimulateOrderCancelledResponse>.value();
+    return null;
   }
 
   /// The carrier delivers a shipped order (order.delivered).
@@ -364,23 +333,17 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateOrderCancelledRequest] createSandboxSimulateOrderCancelledRequest (required):
-  Future<Response> createSandboxSimulateOrderDeliveredWithHttpInfo(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest,) async {
-    // Verify required params are set.
-    if (createSandboxSimulateOrderCancelledRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateOrderCancelledRequest');
-    }
-
+  Future<Response> createSandboxSimulateOrderDeliveredWithHttpInfo(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/order.delivered';
 
     // ignore: prefer_final_locals
-    Object postBody = createSandboxSimulateOrderCancelledRequest;
+    Object? postBody = createSandboxSimulateOrderCancelledRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -391,8 +354,8 @@ class SandboxApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -401,19 +364,19 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateOrderCancelledRequest] createSandboxSimulateOrderCancelledRequest (required):
-  Future<CreateSandboxSimulateOrderDeliveredResponse> createSandboxSimulateOrderDelivered(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest,) async {
-    final response = await createSandboxSimulateOrderDeliveredWithHttpInfo(createSandboxSimulateOrderCancelledRequest,);
+  Future<CreateSandboxSimulateOrderDeliveredResponse?> createSandboxSimulateOrderDelivered(CreateSandboxSimulateOrderCancelledRequest createSandboxSimulateOrderCancelledRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createSandboxSimulateOrderDeliveredWithHttpInfo(createSandboxSimulateOrderCancelledRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSandboxSimulateOrderDeliveredResponse',) as CreateSandboxSimulateOrderDeliveredResponse;
     
     }
-    return Future<CreateSandboxSimulateOrderDeliveredResponse>.value();
+    return null;
   }
 
   /// Refund an order in full or in part (refund.issued).
@@ -423,23 +386,17 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateRefundRequest] createSandboxSimulateRefundRequest (required):
-  Future<Response> createSandboxSimulateRefundWithHttpInfo(CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest,) async {
-    // Verify required params are set.
-    if (createSandboxSimulateRefundRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSandboxSimulateRefundRequest');
-    }
-
+  Future<Response> createSandboxSimulateRefundWithHttpInfo(CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/simulate/refund';
 
     // ignore: prefer_final_locals
-    Object postBody = createSandboxSimulateRefundRequest;
+    Object? postBody = createSandboxSimulateRefundRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -450,8 +407,8 @@ class SandboxApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -460,36 +417,35 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [CreateSandboxSimulateRefundRequest] createSandboxSimulateRefundRequest (required):
-  Future<CreateSandboxSimulateRefundResponse> createSandboxSimulateRefund(CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest,) async {
-    final response = await createSandboxSimulateRefundWithHttpInfo(createSandboxSimulateRefundRequest,);
+  Future<CreateSandboxSimulateRefundResponse?> createSandboxSimulateRefund(CreateSandboxSimulateRefundRequest createSandboxSimulateRefundRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createSandboxSimulateRefundWithHttpInfo(createSandboxSimulateRefundRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSandboxSimulateRefundResponse',) as CreateSandboxSimulateRefundResponse;
     
     }
-    return Future<CreateSandboxSimulateRefundResponse>.value();
+    return null;
   }
 
   /// The sandbox seller this token acts on, its simulated channels and the failure modes.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getSandboxWithHttpInfo() async {
+  Future<Response> getSandboxWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -500,25 +456,25 @@ class SandboxApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The sandbox seller this token acts on, its simulated channels and the failure modes.
-  Future<GetSandboxResponse> getSandbox() async {
-    final response = await getSandboxWithHttpInfo();
+  Future<GetSandboxResponse?> getSandbox({ Future<void>? abortTrigger, }) async {
+    final response = await getSandboxWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetSandboxResponse',) as GetSandboxResponse;
     
     }
-    return Future<GetSandboxResponse>.value();
+    return null;
   }
 
   /// The simulated marketplaces' call log: verb, channel, outcome, latency.
@@ -528,24 +484,21 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [num] limit:
-  Future<Response> listSandboxEventsWithHttpInfo({ num limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listSandboxEventsWithHttpInfo({ num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sandbox/events';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -556,8 +509,8 @@ class SandboxApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -566,18 +519,18 @@ class SandboxApi {
   /// Parameters:
   ///
   /// * [num] limit:
-  Future<ListSandboxEventsResponse> listSandboxEvents({ num limit, }) async {
-    final response = await listSandboxEventsWithHttpInfo( limit: limit, );
+  Future<ListSandboxEventsResponse?> listSandboxEvents({ num? limit, Future<void>? abortTrigger, }) async {
+    final response = await listSandboxEventsWithHttpInfo(limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSandboxEventsResponse',) as ListSandboxEventsResponse;
     
     }
-    return Future<ListSandboxEventsResponse>.value();
+    return null;
   }
 }

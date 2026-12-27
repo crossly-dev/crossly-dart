@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateLookbookRequest {
   /// Returns a new [CreateLookbookRequest] instance.
   CreateLookbookRequest({
-    @required this.title,
+    required this.title,
     this.description,
     this.templateId,
     this.isPublished,
@@ -21,41 +21,59 @@ class CreateLookbookRequest {
 
   String title;
 
-  String description;
+  String? description;
 
-  String templateId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? templateId;
 
-  bool isPublished;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? isPublished;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateLookbookRequest &&
-     other.title == title &&
-     other.description == description &&
-     other.templateId == templateId &&
-     other.isPublished == isPublished;
+    other.title == title &&
+    other.description == description &&
+    other.templateId == templateId &&
+    other.isPublished == isPublished;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (title == null ? 0 : title.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (templateId == null ? 0 : templateId.hashCode) +
-    (isPublished == null ? 0 : isPublished.hashCode);
+    // ignore: unnecessary_parenthesis
+    (title.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (templateId == null ? 0 : templateId!.hashCode) +
+    (isPublished == null ? 0 : isPublished!.hashCode);
 
   @override
   String toString() => 'CreateLookbookRequest[title=$title, description=$description, templateId=$templateId, isPublished=$isPublished]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'title'] = title;
-    if (description != null) {
-      json[r'description'] = description;
+      json[r'title'] = this.title;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (templateId != null) {
-      json[r'templateId'] = templateId;
+    if (this.templateId != null) {
+      json[r'templateId'] = this.templateId;
+    } else {
+      json[r'templateId'] = null;
     }
-    if (isPublished != null) {
-      json[r'isPublished'] = isPublished;
+    if (this.isPublished != null) {
+      json[r'isPublished'] = this.isPublished;
+    } else {
+      json[r'isPublished'] = null;
     }
     return json;
   }
@@ -63,11 +81,21 @@ class CreateLookbookRequest {
   /// Returns a new [CreateLookbookRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateLookbookRequest fromJson(dynamic value) {
+  static CreateLookbookRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'title'), 'Required key "CreateLookbookRequest[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "CreateLookbookRequest[title]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateLookbookRequest(
-        title: mapValueOfType<String>(json, r'title'),
+        title: mapValueOfType<String>(json, r'title')!,
         description: mapValueOfType<String>(json, r'description'),
         templateId: mapValueOfType<String>(json, r'templateId'),
         isPublished: mapValueOfType<bool>(json, r'isPublished'),
@@ -76,36 +104,49 @@ class CreateLookbookRequest {
     return null;
   }
 
-  static List<CreateLookbookRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateLookbookRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateLookbookRequest>[];
+  static List<CreateLookbookRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateLookbookRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateLookbookRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateLookbookRequest> mapFromJson(dynamic json) {
     final map = <String, CreateLookbookRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateLookbookRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateLookbookRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateLookbookRequest-objects as value to a dart map
-  static Map<String, List<CreateLookbookRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateLookbookRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateLookbookRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateLookbookRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateLookbookRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'title',
+  };
 }
 

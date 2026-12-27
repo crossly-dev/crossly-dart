@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class SkuPresetsApi {
-  SkuPresetsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  SkuPresetsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class SkuPresetsApi {
   /// Parameters:
   ///
   /// * [CreateSkuPresetRequest] createSkuPresetRequest (required):
-  Future<Response> createSkuPresetWithHttpInfo(CreateSkuPresetRequest createSkuPresetRequest,) async {
-    // Verify required params are set.
-    if (createSkuPresetRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSkuPresetRequest');
-    }
-
+  Future<Response> createSkuPresetWithHttpInfo(CreateSkuPresetRequest createSkuPresetRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sku-presets';
 
     // ignore: prefer_final_locals
-    Object postBody = createSkuPresetRequest;
+    Object? postBody = createSkuPresetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class SkuPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class SkuPresetsApi {
   /// Parameters:
   ///
   /// * [CreateSkuPresetRequest] createSkuPresetRequest (required):
-  Future<ListSkuPresetsItem> createSkuPreset(CreateSkuPresetRequest createSkuPresetRequest,) async {
-    final response = await createSkuPresetWithHttpInfo(createSkuPresetRequest,);
+  Future<ListSkuPresetsItem?> createSkuPreset(CreateSkuPresetRequest createSkuPresetRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createSkuPresetWithHttpInfo(createSkuPresetRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSkuPresetsItem',) as ListSkuPresetsItem;
     
     }
-    return Future<ListSkuPresetsItem>.value();
+    return null;
   }
 
   /// Generate a SKU from a saved preset (presetId) or an unsaved template, for the given listing fields (or a sample listing when fields is omitted). Nothing is written.
@@ -82,23 +76,17 @@ class SkuPresetsApi {
   /// Parameters:
   ///
   /// * [CreateSkuPresetPreviewRequest] createSkuPresetPreviewRequest (required):
-  Future<Response> createSkuPresetPreviewWithHttpInfo(CreateSkuPresetPreviewRequest createSkuPresetPreviewRequest,) async {
-    // Verify required params are set.
-    if (createSkuPresetPreviewRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createSkuPresetPreviewRequest');
-    }
-
+  Future<Response> createSkuPresetPreviewWithHttpInfo(CreateSkuPresetPreviewRequest createSkuPresetPreviewRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sku-presets/preview';
 
     // ignore: prefer_final_locals
-    Object postBody = createSkuPresetPreviewRequest;
+    Object? postBody = createSkuPresetPreviewRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -109,8 +97,8 @@ class SkuPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -119,19 +107,19 @@ class SkuPresetsApi {
   /// Parameters:
   ///
   /// * [CreateSkuPresetPreviewRequest] createSkuPresetPreviewRequest (required):
-  Future<CreateSkuPresetPreviewResponse> createSkuPresetPreview(CreateSkuPresetPreviewRequest createSkuPresetPreviewRequest,) async {
-    final response = await createSkuPresetPreviewWithHttpInfo(createSkuPresetPreviewRequest,);
+  Future<CreateSkuPresetPreviewResponse?> createSkuPresetPreview(CreateSkuPresetPreviewRequest createSkuPresetPreviewRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createSkuPresetPreviewWithHttpInfo(createSkuPresetPreviewRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateSkuPresetPreviewResponse',) as CreateSkuPresetPreviewResponse;
     
     }
-    return Future<CreateSkuPresetPreviewResponse>.value();
+    return null;
   }
 
   /// Delete a SKU preset of the store.
@@ -141,24 +129,18 @@ class SkuPresetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteSkuPresetWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteSkuPresetWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sku-presets/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -169,8 +151,8 @@ class SkuPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -179,19 +161,19 @@ class SkuPresetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteSkuPresetResponse> deleteSkuPreset(String id,) async {
-    final response = await deleteSkuPresetWithHttpInfo(id,);
+  Future<DeleteSkuPresetResponse?> deleteSkuPreset(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteSkuPresetWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteSkuPresetResponse',) as DeleteSkuPresetResponse;
     
     }
-    return Future<DeleteSkuPresetResponse>.value();
+    return null;
   }
 
   /// Get one SKU preset of the store.
@@ -201,24 +183,18 @@ class SkuPresetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getSkuPresetWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getSkuPresetWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sku-presets/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -229,8 +205,8 @@ class SkuPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -239,36 +215,35 @@ class SkuPresetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListSkuPresetsItem> getSkuPreset(String id,) async {
-    final response = await getSkuPresetWithHttpInfo(id,);
+  Future<ListSkuPresetsItem?> getSkuPreset(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getSkuPresetWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSkuPresetsItem',) as ListSkuPresetsItem;
     
     }
-    return Future<ListSkuPresetsItem>.value();
+    return null;
   }
 
   /// List the store's SKU presets, which one is the default, and the template new listings auto-fill their SKU from (meta.autoFill).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listSkuPresetsWithHttpInfo() async {
+  Future<Response> listSkuPresetsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sku-presets';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -279,25 +254,25 @@ class SkuPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List the store's SKU presets, which one is the default, and the template new listings auto-fill their SKU from (meta.autoFill).
-  Future<ListSkuPresetsResponse> listSkuPresets() async {
-    final response = await listSkuPresetsWithHttpInfo();
+  Future<ListSkuPresetsResponse?> listSkuPresets({ Future<void>? abortTrigger, }) async {
+    final response = await listSkuPresetsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSkuPresetsResponse',) as ListSkuPresetsResponse;
     
     }
-    return Future<ListSkuPresetsResponse>.value();
+    return null;
   }
 
   /// Rename a SKU preset, change its template, or make it the store's default.
@@ -309,27 +284,18 @@ class SkuPresetsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateSkuPresetRequest] updateSkuPresetRequest (required):
-  Future<Response> updateSkuPresetWithHttpInfo(String id, UpdateSkuPresetRequest updateSkuPresetRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateSkuPresetRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateSkuPresetRequest');
-    }
-
+  Future<Response> updateSkuPresetWithHttpInfo(String id, UpdateSkuPresetRequest updateSkuPresetRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sku-presets/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateSkuPresetRequest;
+    Object? postBody = updateSkuPresetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -340,8 +306,8 @@ class SkuPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -352,19 +318,19 @@ class SkuPresetsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateSkuPresetRequest] updateSkuPresetRequest (required):
-  Future<ListSkuPresetsItem> updateSkuPreset(String id, UpdateSkuPresetRequest updateSkuPresetRequest,) async {
-    final response = await updateSkuPresetWithHttpInfo(id, updateSkuPresetRequest,);
+  Future<ListSkuPresetsItem?> updateSkuPreset(String id, UpdateSkuPresetRequest updateSkuPresetRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateSkuPresetWithHttpInfo(id, updateSkuPresetRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListSkuPresetsItem',) as ListSkuPresetsItem;
     
     }
-    return Future<ListSkuPresetsItem>.value();
+    return null;
   }
 
   /// Choose the store's default SKU preset, which auto-fills the SKU of new listings created without one. presetId null clears it (manual SKUs).
@@ -374,23 +340,17 @@ class SkuPresetsApi {
   /// Parameters:
   ///
   /// * [UpdateSkuPresetDefaultRequest] updateSkuPresetDefaultRequest (required):
-  Future<Response> updateSkuPresetDefaultWithHttpInfo(UpdateSkuPresetDefaultRequest updateSkuPresetDefaultRequest,) async {
-    // Verify required params are set.
-    if (updateSkuPresetDefaultRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateSkuPresetDefaultRequest');
-    }
-
+  Future<Response> updateSkuPresetDefaultWithHttpInfo(UpdateSkuPresetDefaultRequest updateSkuPresetDefaultRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/sku-presets/default';
 
     // ignore: prefer_final_locals
-    Object postBody = updateSkuPresetDefaultRequest;
+    Object? postBody = updateSkuPresetDefaultRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -401,8 +361,8 @@ class SkuPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -411,18 +371,18 @@ class SkuPresetsApi {
   /// Parameters:
   ///
   /// * [UpdateSkuPresetDefaultRequest] updateSkuPresetDefaultRequest (required):
-  Future<UpdateSkuPresetDefaultResponse> updateSkuPresetDefault(UpdateSkuPresetDefaultRequest updateSkuPresetDefaultRequest,) async {
-    final response = await updateSkuPresetDefaultWithHttpInfo(updateSkuPresetDefaultRequest,);
+  Future<UpdateSkuPresetDefaultResponse?> updateSkuPresetDefault(UpdateSkuPresetDefaultRequest updateSkuPresetDefaultRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateSkuPresetDefaultWithHttpInfo(updateSkuPresetDefaultRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateSkuPresetDefaultResponse',) as UpdateSkuPresetDefaultResponse;
     
     }
-    return Future<UpdateSkuPresetDefaultResponse>.value();
+    return null;
   }
 }

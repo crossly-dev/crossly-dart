@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,8 +14,8 @@ class CreateVaultMarketOptionComboRequest {
   /// Returns a new [CreateVaultMarketOptionComboRequest] instance.
   CreateVaultMarketOptionComboRequest({
     this.legs = const [],
-    @required this.quantity,
-    @required this.limitNetCents,
+    required this.quantity,
+    required this.limitNetCents,
     this.strategy,
     this.tif,
     this.expiresAt,
@@ -30,68 +30,86 @@ class CreateVaultMarketOptionComboRequest {
 
   num limitNetCents;
 
-  CreateVaultMarketOptionComboRequestStrategyEnum strategy;
+  CreateVaultMarketOptionComboRequestStrategyEnum? strategy;
 
-  CreateVaultMarketOptionComboRequestTifEnum tif;
+  CreateVaultMarketOptionComboRequestTifEnum? tif;
 
-  String expiresAt;
+  String? expiresAt;
 
-  bool postOnly;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? postOnly;
 
-  String clientOrderId;
+  String? clientOrderId;
 
-  String subaccountId;
+  String? subaccountId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketOptionComboRequest &&
-     other.legs == legs &&
-     other.quantity == quantity &&
-     other.limitNetCents == limitNetCents &&
-     other.strategy == strategy &&
-     other.tif == tif &&
-     other.expiresAt == expiresAt &&
-     other.postOnly == postOnly &&
-     other.clientOrderId == clientOrderId &&
-     other.subaccountId == subaccountId;
+    _deepEquality.equals(other.legs, legs) &&
+    other.quantity == quantity &&
+    other.limitNetCents == limitNetCents &&
+    other.strategy == strategy &&
+    other.tif == tif &&
+    other.expiresAt == expiresAt &&
+    other.postOnly == postOnly &&
+    other.clientOrderId == clientOrderId &&
+    other.subaccountId == subaccountId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (legs == null ? 0 : legs.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (limitNetCents == null ? 0 : limitNetCents.hashCode) +
-    (strategy == null ? 0 : strategy.hashCode) +
-    (tif == null ? 0 : tif.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (postOnly == null ? 0 : postOnly.hashCode) +
-    (clientOrderId == null ? 0 : clientOrderId.hashCode) +
-    (subaccountId == null ? 0 : subaccountId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (legs.hashCode) +
+    (quantity.hashCode) +
+    (limitNetCents.hashCode) +
+    (strategy == null ? 0 : strategy!.hashCode) +
+    (tif == null ? 0 : tif!.hashCode) +
+    (expiresAt == null ? 0 : expiresAt!.hashCode) +
+    (postOnly == null ? 0 : postOnly!.hashCode) +
+    (clientOrderId == null ? 0 : clientOrderId!.hashCode) +
+    (subaccountId == null ? 0 : subaccountId!.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketOptionComboRequest[legs=$legs, quantity=$quantity, limitNetCents=$limitNetCents, strategy=$strategy, tif=$tif, expiresAt=$expiresAt, postOnly=$postOnly, clientOrderId=$clientOrderId, subaccountId=$subaccountId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'legs'] = legs;
-      json[r'quantity'] = quantity;
-      json[r'limitNetCents'] = limitNetCents;
-    if (strategy != null) {
-      json[r'strategy'] = strategy;
+      json[r'legs'] = this.legs;
+      json[r'quantity'] = this.quantity;
+      json[r'limitNetCents'] = this.limitNetCents;
+    if (this.strategy != null) {
+      json[r'strategy'] = this.strategy;
+    } else {
+      json[r'strategy'] = null;
     }
-    if (tif != null) {
-      json[r'tif'] = tif;
+    if (this.tif != null) {
+      json[r'tif'] = this.tif;
+    } else {
+      json[r'tif'] = null;
     }
-    if (expiresAt != null) {
-      json[r'expiresAt'] = expiresAt;
+    if (this.expiresAt != null) {
+      json[r'expiresAt'] = this.expiresAt;
+    } else {
+      json[r'expiresAt'] = null;
     }
-    if (postOnly != null) {
-      json[r'postOnly'] = postOnly;
+    if (this.postOnly != null) {
+      json[r'postOnly'] = this.postOnly;
+    } else {
+      json[r'postOnly'] = null;
     }
-    if (clientOrderId != null) {
-      json[r'clientOrderId'] = clientOrderId;
+    if (this.clientOrderId != null) {
+      json[r'clientOrderId'] = this.clientOrderId;
+    } else {
+      json[r'clientOrderId'] = null;
     }
-    if (subaccountId != null) {
-      json[r'subaccountId'] = subaccountId;
+    if (this.subaccountId != null) {
+      json[r'subaccountId'] = this.subaccountId;
+    } else {
+      json[r'subaccountId'] = null;
     }
     return json;
   }
@@ -99,17 +117,27 @@ class CreateVaultMarketOptionComboRequest {
   /// Returns a new [CreateVaultMarketOptionComboRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketOptionComboRequest fromJson(dynamic value) {
+  static CreateVaultMarketOptionComboRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'legs'), 'Required key "CreateVaultMarketOptionComboRequest[legs]" is missing from JSON.');
+        assert(json[r'legs'] != null, 'Required key "CreateVaultMarketOptionComboRequest[legs]" has a null value in JSON.');
+        assert(json.containsKey(r'quantity'), 'Required key "CreateVaultMarketOptionComboRequest[quantity]" is missing from JSON.');
+        assert(json[r'quantity'] != null, 'Required key "CreateVaultMarketOptionComboRequest[quantity]" has a null value in JSON.');
+        assert(json.containsKey(r'limitNetCents'), 'Required key "CreateVaultMarketOptionComboRequest[limitNetCents]" is missing from JSON.');
+        assert(json[r'limitNetCents'] != null, 'Required key "CreateVaultMarketOptionComboRequest[limitNetCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketOptionComboRequest(
         legs: CreateVaultMarketOptionComboRequestLegs.listFromJson(json[r'legs']),
-        quantity: json[r'quantity'] == null
-          ? null
-          : num.parse(json[r'quantity'].toString()),
-        limitNetCents: json[r'limitNetCents'] == null
-          ? null
-          : num.parse(json[r'limitNetCents'].toString()),
+        quantity: num.parse('${json[r'quantity']}'),
+        limitNetCents: num.parse('${json[r'limitNetCents']}'),
         strategy: CreateVaultMarketOptionComboRequestStrategyEnum.fromJson(json[r'strategy']),
         tif: CreateVaultMarketOptionComboRequestTifEnum.fromJson(json[r'tif']),
         expiresAt: mapValueOfType<String>(json, r'expiresAt'),
@@ -121,84 +149,98 @@ class CreateVaultMarketOptionComboRequest {
     return null;
   }
 
-  static List<CreateVaultMarketOptionComboRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketOptionComboRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketOptionComboRequest>[];
+  static List<CreateVaultMarketOptionComboRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketOptionComboRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketOptionComboRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketOptionComboRequest> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketOptionComboRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketOptionComboRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketOptionComboRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketOptionComboRequest-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketOptionComboRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketOptionComboRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketOptionComboRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketOptionComboRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketOptionComboRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'legs',
+    'quantity',
+    'limitNetCents',
+  };
 }
 
 
-class CreateVaultMarketOptionComboRequestStrategyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketOptionComboRequestStrategyEnum._(this.value);
+enum CreateVaultMarketOptionComboRequestStrategyEnum {
+  custom._(r'custom'),
+  vertical._(r'vertical'),
+  calendar._(r'calendar'),
+  diagonal._(r'diagonal'),
+  straddle._(r'straddle'),
+  strangle._(r'strangle'),
+  butterfly._(r'butterfly'),
+  ironCondor._(r'iron_condor'),
+  collar._(r'collar'),
+  roll._(r'roll'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketOptionComboRequestStrategyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const custom = CreateVaultMarketOptionComboRequestStrategyEnum._(r'custom');
-  static const vertical = CreateVaultMarketOptionComboRequestStrategyEnum._(r'vertical');
-  static const calendar = CreateVaultMarketOptionComboRequestStrategyEnum._(r'calendar');
-  static const diagonal = CreateVaultMarketOptionComboRequestStrategyEnum._(r'diagonal');
-  static const straddle = CreateVaultMarketOptionComboRequestStrategyEnum._(r'straddle');
-  static const strangle = CreateVaultMarketOptionComboRequestStrategyEnum._(r'strangle');
-  static const butterfly = CreateVaultMarketOptionComboRequestStrategyEnum._(r'butterfly');
-  static const ironCondor = CreateVaultMarketOptionComboRequestStrategyEnum._(r'iron_condor');
-  static const collar = CreateVaultMarketOptionComboRequestStrategyEnum._(r'collar');
-  static const roll = CreateVaultMarketOptionComboRequestStrategyEnum._(r'roll');
+  /// Returns the instance of [CreateVaultMarketOptionComboRequestStrategyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketOptionComboRequestStrategyEnum? fromJson(dynamic value) => CreateVaultMarketOptionComboRequestStrategyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketOptionComboRequestStrategyEnum].
-  static const values = <CreateVaultMarketOptionComboRequestStrategyEnum>[
-    custom,
-    vertical,
-    calendar,
-    diagonal,
-    straddle,
-    strangle,
-    butterfly,
-    ironCondor,
-    collar,
-    roll,
-  ];
-
-  static CreateVaultMarketOptionComboRequestStrategyEnum fromJson(dynamic value) =>
-    CreateVaultMarketOptionComboRequestStrategyEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketOptionComboRequestStrategyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketOptionComboRequestStrategyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketOptionComboRequestStrategyEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketOptionComboRequestStrategyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketOptionComboRequestStrategyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketOptionComboRequestStrategyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketOptionComboRequestStrategyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketOptionComboRequestStrategyEnum] to String,
@@ -208,9 +250,10 @@ class CreateVaultMarketOptionComboRequestStrategyEnumTypeTransformer {
 
   const CreateVaultMarketOptionComboRequestStrategyEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketOptionComboRequestStrategyEnum data) => data.value;
+  String encode(CreateVaultMarketOptionComboRequestStrategyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketOptionComboRequestStrategyEnum.
+  /// Returns the instance of [CreateVaultMarketOptionComboRequestStrategyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -218,9 +261,12 @@ class CreateVaultMarketOptionComboRequestStrategyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketOptionComboRequestStrategyEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketOptionComboRequestStrategyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketOptionComboRequestStrategyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'custom': return CreateVaultMarketOptionComboRequestStrategyEnum.custom;
         case r'vertical': return CreateVaultMarketOptionComboRequestStrategyEnum.vertical;
         case r'calendar': return CreateVaultMarketOptionComboRequestStrategyEnum.calendar;
@@ -232,7 +278,7 @@ class CreateVaultMarketOptionComboRequestStrategyEnumTypeTransformer {
         case r'collar': return CreateVaultMarketOptionComboRequestStrategyEnum.collar;
         case r'roll': return CreateVaultMarketOptionComboRequestStrategyEnum.roll;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -240,42 +286,48 @@ class CreateVaultMarketOptionComboRequestStrategyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketOptionComboRequestStrategyEnumTypeTransformer] instance.
-  static CreateVaultMarketOptionComboRequestStrategyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketOptionComboRequestStrategyEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketOptionComboRequestTifEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketOptionComboRequestTifEnum._(this.value);
+enum CreateVaultMarketOptionComboRequestTifEnum {
+  gtc._(r'gtc'),
+  gtd._(r'gtd'),
+  ioc._(r'ioc'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketOptionComboRequestTifEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const gtc = CreateVaultMarketOptionComboRequestTifEnum._(r'gtc');
-  static const gtd = CreateVaultMarketOptionComboRequestTifEnum._(r'gtd');
-  static const ioc = CreateVaultMarketOptionComboRequestTifEnum._(r'ioc');
+  /// Returns the instance of [CreateVaultMarketOptionComboRequestTifEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketOptionComboRequestTifEnum? fromJson(dynamic value) => CreateVaultMarketOptionComboRequestTifEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketOptionComboRequestTifEnum].
-  static const values = <CreateVaultMarketOptionComboRequestTifEnum>[
-    gtc,
-    gtd,
-    ioc,
-  ];
-
-  static CreateVaultMarketOptionComboRequestTifEnum fromJson(dynamic value) =>
-    CreateVaultMarketOptionComboRequestTifEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketOptionComboRequestTifEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketOptionComboRequestTifEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketOptionComboRequestTifEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketOptionComboRequestTifEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketOptionComboRequestTifEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketOptionComboRequestTifEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketOptionComboRequestTifEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketOptionComboRequestTifEnum] to String,
@@ -285,9 +337,10 @@ class CreateVaultMarketOptionComboRequestTifEnumTypeTransformer {
 
   const CreateVaultMarketOptionComboRequestTifEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketOptionComboRequestTifEnum data) => data.value;
+  String encode(CreateVaultMarketOptionComboRequestTifEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketOptionComboRequestTifEnum.
+  /// Returns the instance of [CreateVaultMarketOptionComboRequestTifEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -295,14 +348,17 @@ class CreateVaultMarketOptionComboRequestTifEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketOptionComboRequestTifEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketOptionComboRequestTifEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketOptionComboRequestTifEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'gtc': return CreateVaultMarketOptionComboRequestTifEnum.gtc;
         case r'gtd': return CreateVaultMarketOptionComboRequestTifEnum.gtd;
         case r'ioc': return CreateVaultMarketOptionComboRequestTifEnum.ioc;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -310,8 +366,8 @@ class CreateVaultMarketOptionComboRequestTifEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketOptionComboRequestTifEnumTypeTransformer] instance.
-  static CreateVaultMarketOptionComboRequestTifEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketOptionComboRequestTifEnumTypeTransformer? _instance;
 }
 
 

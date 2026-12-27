@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetWorldWishResponseData {
   /// Returns a new [GetWorldWishResponseData] instance.
   GetWorldWishResponseData({
-    @required this.day,
-    @required this.today,
+    required this.day,
+    required this.today,
     this.mine,
   });
 
@@ -23,30 +23,32 @@ class GetWorldWishResponseData {
   /// Wishes made today, everyone's.
   num today;
 
-  GetWorldWishResponseDataMine mine;
+  GetWorldWishResponseDataMine? mine;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldWishResponseData &&
-     other.day == day &&
-     other.today == today &&
-     other.mine == mine;
+    other.day == day &&
+    other.today == today &&
+    other.mine == mine;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (day == null ? 0 : day.hashCode) +
-    (today == null ? 0 : today.hashCode) +
-    (mine == null ? 0 : mine.hashCode);
+    // ignore: unnecessary_parenthesis
+    (day.hashCode) +
+    (today.hashCode) +
+    (mine == null ? 0 : mine!.hashCode);
 
   @override
   String toString() => 'GetWorldWishResponseData[day=$day, today=$today, mine=$mine]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'day'] = day;
-      json[r'today'] = today;
-    if (mine != null) {
-      json[r'mine'] = mine;
+      json[r'day'] = this.day;
+      json[r'today'] = this.today;
+    if (this.mine != null) {
+      json[r'mine'] = this.mine;
+    } else {
+      json[r'mine'] = null;
     }
     return json;
   }
@@ -54,50 +56,74 @@ class GetWorldWishResponseData {
   /// Returns a new [GetWorldWishResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldWishResponseData fromJson(dynamic value) {
+  static GetWorldWishResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'day'), 'Required key "GetWorldWishResponseData[day]" is missing from JSON.');
+        assert(json[r'day'] != null, 'Required key "GetWorldWishResponseData[day]" has a null value in JSON.');
+        assert(json.containsKey(r'today'), 'Required key "GetWorldWishResponseData[today]" is missing from JSON.');
+        assert(json[r'today'] != null, 'Required key "GetWorldWishResponseData[today]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldWishResponseData(
-        day: mapValueOfType<String>(json, r'day'),
-        today: json[r'today'] == null
-          ? null
-          : num.parse(json[r'today'].toString()),
+        day: mapValueOfType<String>(json, r'day')!,
+        today: num.parse('${json[r'today']}'),
         mine: GetWorldWishResponseDataMine.fromJson(json[r'mine']),
       );
     }
     return null;
   }
 
-  static List<GetWorldWishResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldWishResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldWishResponseData>[];
+  static List<GetWorldWishResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldWishResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldWishResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldWishResponseData> mapFromJson(dynamic json) {
     final map = <String, GetWorldWishResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldWishResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldWishResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldWishResponseData-objects as value to a dart map
-  static Map<String, List<GetWorldWishResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldWishResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldWishResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldWishResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldWishResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'day',
+    'today',
+  };
 }
 

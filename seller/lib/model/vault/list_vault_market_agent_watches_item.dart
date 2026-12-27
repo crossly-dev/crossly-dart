@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,26 +13,26 @@ part of openapi.api;
 class ListVaultMarketAgentWatchesItem {
   /// Returns a new [ListVaultMarketAgentWatchesItem] instance.
   ListVaultMarketAgentWatchesItem({
-    @required this.id,
-    @required this.bookKey,
+    required this.id,
+    required this.bookKey,
     this.label,
-    @required this.metric,
-    @required this.direction,
-    @required this.thresholdCents,
+    required this.metric,
+    required this.direction,
+    required this.thresholdCents,
     this.lastCents,
-    @required this.status,
+    required this.status,
     this.firedAt,
     this.firedCents,
     this.sessionId,
-    @required this.createdAt,
-    @required this.expiresAt,
+    required this.createdAt,
+    required this.expiresAt,
   });
 
   String id;
 
   String bookKey;
 
-  String label;
+  String? label;
 
   ListVaultMarketAgentWatchesItemMetricEnum metric;
 
@@ -40,15 +40,15 @@ class ListVaultMarketAgentWatchesItem {
 
   num thresholdCents;
 
-  num lastCents;
+  num? lastCents;
 
   ListVaultMarketAgentWatchesItemStatusEnum status;
 
-  String firedAt;
+  String? firedAt;
 
-  num firedCents;
+  num? firedCents;
 
-  String sessionId;
+  String? sessionId;
 
   String createdAt;
 
@@ -56,165 +56,222 @@ class ListVaultMarketAgentWatchesItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketAgentWatchesItem &&
-     other.id == id &&
-     other.bookKey == bookKey &&
-     other.label == label &&
-     other.metric == metric &&
-     other.direction == direction &&
-     other.thresholdCents == thresholdCents &&
-     other.lastCents == lastCents &&
-     other.status == status &&
-     other.firedAt == firedAt &&
-     other.firedCents == firedCents &&
-     other.sessionId == sessionId &&
-     other.createdAt == createdAt &&
-     other.expiresAt == expiresAt;
+    other.id == id &&
+    other.bookKey == bookKey &&
+    other.label == label &&
+    other.metric == metric &&
+    other.direction == direction &&
+    other.thresholdCents == thresholdCents &&
+    other.lastCents == lastCents &&
+    other.status == status &&
+    other.firedAt == firedAt &&
+    other.firedCents == firedCents &&
+    other.sessionId == sessionId &&
+    other.createdAt == createdAt &&
+    other.expiresAt == expiresAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (metric == null ? 0 : metric.hashCode) +
-    (direction == null ? 0 : direction.hashCode) +
-    (thresholdCents == null ? 0 : thresholdCents.hashCode) +
-    (lastCents == null ? 0 : lastCents.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (firedAt == null ? 0 : firedAt.hashCode) +
-    (firedCents == null ? 0 : firedCents.hashCode) +
-    (sessionId == null ? 0 : sessionId.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (bookKey.hashCode) +
+    (label == null ? 0 : label!.hashCode) +
+    (metric.hashCode) +
+    (direction.hashCode) +
+    (thresholdCents.hashCode) +
+    (lastCents == null ? 0 : lastCents!.hashCode) +
+    (status.hashCode) +
+    (firedAt == null ? 0 : firedAt!.hashCode) +
+    (firedCents == null ? 0 : firedCents!.hashCode) +
+    (sessionId == null ? 0 : sessionId!.hashCode) +
+    (createdAt.hashCode) +
+    (expiresAt.hashCode);
 
   @override
   String toString() => 'ListVaultMarketAgentWatchesItem[id=$id, bookKey=$bookKey, label=$label, metric=$metric, direction=$direction, thresholdCents=$thresholdCents, lastCents=$lastCents, status=$status, firedAt=$firedAt, firedCents=$firedCents, sessionId=$sessionId, createdAt=$createdAt, expiresAt=$expiresAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'bookKey'] = bookKey;
-    if (label != null) {
-      json[r'label'] = label;
+      json[r'id'] = this.id;
+      json[r'bookKey'] = this.bookKey;
+    if (this.label != null) {
+      json[r'label'] = this.label;
+    } else {
+      json[r'label'] = null;
     }
-      json[r'metric'] = metric;
-      json[r'direction'] = direction;
-      json[r'thresholdCents'] = thresholdCents;
-    if (lastCents != null) {
-      json[r'lastCents'] = lastCents;
+      json[r'metric'] = this.metric;
+      json[r'direction'] = this.direction;
+      json[r'thresholdCents'] = this.thresholdCents;
+    if (this.lastCents != null) {
+      json[r'lastCents'] = this.lastCents;
+    } else {
+      json[r'lastCents'] = null;
     }
-      json[r'status'] = status;
-    if (firedAt != null) {
-      json[r'firedAt'] = firedAt;
+      json[r'status'] = this.status;
+    if (this.firedAt != null) {
+      json[r'firedAt'] = this.firedAt;
+    } else {
+      json[r'firedAt'] = null;
     }
-    if (firedCents != null) {
-      json[r'firedCents'] = firedCents;
+    if (this.firedCents != null) {
+      json[r'firedCents'] = this.firedCents;
+    } else {
+      json[r'firedCents'] = null;
     }
-    if (sessionId != null) {
-      json[r'sessionId'] = sessionId;
+    if (this.sessionId != null) {
+      json[r'sessionId'] = this.sessionId;
+    } else {
+      json[r'sessionId'] = null;
     }
-      json[r'createdAt'] = createdAt;
-      json[r'expiresAt'] = expiresAt;
+      json[r'createdAt'] = this.createdAt;
+      json[r'expiresAt'] = this.expiresAt;
     return json;
   }
 
   /// Returns a new [ListVaultMarketAgentWatchesItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketAgentWatchesItem fromJson(dynamic value) {
+  static ListVaultMarketAgentWatchesItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListVaultMarketAgentWatchesItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListVaultMarketAgentWatchesItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'bookKey'), 'Required key "ListVaultMarketAgentWatchesItem[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "ListVaultMarketAgentWatchesItem[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'metric'), 'Required key "ListVaultMarketAgentWatchesItem[metric]" is missing from JSON.');
+        assert(json[r'metric'] != null, 'Required key "ListVaultMarketAgentWatchesItem[metric]" has a null value in JSON.');
+        assert(json.containsKey(r'direction'), 'Required key "ListVaultMarketAgentWatchesItem[direction]" is missing from JSON.');
+        assert(json[r'direction'] != null, 'Required key "ListVaultMarketAgentWatchesItem[direction]" has a null value in JSON.');
+        assert(json.containsKey(r'thresholdCents'), 'Required key "ListVaultMarketAgentWatchesItem[thresholdCents]" is missing from JSON.');
+        assert(json[r'thresholdCents'] != null, 'Required key "ListVaultMarketAgentWatchesItem[thresholdCents]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListVaultMarketAgentWatchesItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListVaultMarketAgentWatchesItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListVaultMarketAgentWatchesItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListVaultMarketAgentWatchesItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'expiresAt'), 'Required key "ListVaultMarketAgentWatchesItem[expiresAt]" is missing from JSON.');
+        assert(json[r'expiresAt'] != null, 'Required key "ListVaultMarketAgentWatchesItem[expiresAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketAgentWatchesItem(
-        id: mapValueOfType<String>(json, r'id'),
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
+        id: mapValueOfType<String>(json, r'id')!,
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
         label: mapValueOfType<String>(json, r'label'),
-        metric: ListVaultMarketAgentWatchesItemMetricEnum.fromJson(json[r'metric']),
-        direction: ListVaultMarketAgentWatchesItemDirectionEnum.fromJson(json[r'direction']),
-        thresholdCents: json[r'thresholdCents'] == null
-          ? null
-          : num.parse(json[r'thresholdCents'].toString()),
+        metric: ListVaultMarketAgentWatchesItemMetricEnum.fromJson(json[r'metric'])!,
+        direction: ListVaultMarketAgentWatchesItemDirectionEnum.fromJson(json[r'direction'])!,
+        thresholdCents: num.parse('${json[r'thresholdCents']}'),
         lastCents: json[r'lastCents'] == null
-          ? null
-          : num.parse(json[r'lastCents'].toString()),
-        status: ListVaultMarketAgentWatchesItemStatusEnum.fromJson(json[r'status']),
+            ? null
+            : num.parse('${json[r'lastCents']}'),
+        status: ListVaultMarketAgentWatchesItemStatusEnum.fromJson(json[r'status'])!,
         firedAt: mapValueOfType<String>(json, r'firedAt'),
         firedCents: json[r'firedCents'] == null
-          ? null
-          : num.parse(json[r'firedCents'].toString()),
+            ? null
+            : num.parse('${json[r'firedCents']}'),
         sessionId: mapValueOfType<String>(json, r'sessionId'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        expiresAt: mapValueOfType<String>(json, r'expiresAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        expiresAt: mapValueOfType<String>(json, r'expiresAt')!,
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketAgentWatchesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketAgentWatchesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketAgentWatchesItem>[];
+  static List<ListVaultMarketAgentWatchesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketAgentWatchesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketAgentWatchesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketAgentWatchesItem> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketAgentWatchesItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketAgentWatchesItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketAgentWatchesItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketAgentWatchesItem-objects as value to a dart map
-  static Map<String, List<ListVaultMarketAgentWatchesItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketAgentWatchesItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketAgentWatchesItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketAgentWatchesItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketAgentWatchesItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'bookKey',
+    'metric',
+    'direction',
+    'thresholdCents',
+    'status',
+    'createdAt',
+    'expiresAt',
+  };
 }
 
 
-class ListVaultMarketAgentWatchesItemMetricEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketAgentWatchesItemMetricEnum._(this.value);
+enum ListVaultMarketAgentWatchesItemMetricEnum {
+  ask._(r'ask'),
+  last._(r'last'),
+  mark._(r'mark'),
+  bid._(r'bid'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketAgentWatchesItemMetricEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ask = ListVaultMarketAgentWatchesItemMetricEnum._(r'ask');
-  static const last = ListVaultMarketAgentWatchesItemMetricEnum._(r'last');
-  static const mark = ListVaultMarketAgentWatchesItemMetricEnum._(r'mark');
-  static const bid = ListVaultMarketAgentWatchesItemMetricEnum._(r'bid');
+  /// Returns the instance of [ListVaultMarketAgentWatchesItemMetricEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketAgentWatchesItemMetricEnum? fromJson(dynamic value) => ListVaultMarketAgentWatchesItemMetricEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketAgentWatchesItemMetricEnum].
-  static const values = <ListVaultMarketAgentWatchesItemMetricEnum>[
-    ask,
-    last,
-    mark,
-    bid,
-  ];
-
-  static ListVaultMarketAgentWatchesItemMetricEnum fromJson(dynamic value) =>
-    ListVaultMarketAgentWatchesItemMetricEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketAgentWatchesItemMetricEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketAgentWatchesItemMetricEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketAgentWatchesItemMetricEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketAgentWatchesItemMetricEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketAgentWatchesItemMetricEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketAgentWatchesItemMetricEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketAgentWatchesItemMetricEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketAgentWatchesItemMetricEnum] to String,
@@ -224,9 +281,10 @@ class ListVaultMarketAgentWatchesItemMetricEnumTypeTransformer {
 
   const ListVaultMarketAgentWatchesItemMetricEnumTypeTransformer._();
 
-  String encode(ListVaultMarketAgentWatchesItemMetricEnum data) => data.value;
+  String encode(ListVaultMarketAgentWatchesItemMetricEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketAgentWatchesItemMetricEnum.
+  /// Returns the instance of [ListVaultMarketAgentWatchesItemMetricEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -234,15 +292,18 @@ class ListVaultMarketAgentWatchesItemMetricEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketAgentWatchesItemMetricEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketAgentWatchesItemMetricEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketAgentWatchesItemMetricEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ask': return ListVaultMarketAgentWatchesItemMetricEnum.ask;
         case r'last': return ListVaultMarketAgentWatchesItemMetricEnum.last;
         case r'mark': return ListVaultMarketAgentWatchesItemMetricEnum.mark;
         case r'bid': return ListVaultMarketAgentWatchesItemMetricEnum.bid;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -250,40 +311,47 @@ class ListVaultMarketAgentWatchesItemMetricEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketAgentWatchesItemMetricEnumTypeTransformer] instance.
-  static ListVaultMarketAgentWatchesItemMetricEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketAgentWatchesItemMetricEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketAgentWatchesItemDirectionEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketAgentWatchesItemDirectionEnum._(this.value);
+enum ListVaultMarketAgentWatchesItemDirectionEnum {
+  above._(r'above'),
+  below._(r'below'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketAgentWatchesItemDirectionEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const above = ListVaultMarketAgentWatchesItemDirectionEnum._(r'above');
-  static const below = ListVaultMarketAgentWatchesItemDirectionEnum._(r'below');
+  /// Returns the instance of [ListVaultMarketAgentWatchesItemDirectionEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketAgentWatchesItemDirectionEnum? fromJson(dynamic value) => ListVaultMarketAgentWatchesItemDirectionEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketAgentWatchesItemDirectionEnum].
-  static const values = <ListVaultMarketAgentWatchesItemDirectionEnum>[
-    above,
-    below,
-  ];
-
-  static ListVaultMarketAgentWatchesItemDirectionEnum fromJson(dynamic value) =>
-    ListVaultMarketAgentWatchesItemDirectionEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketAgentWatchesItemDirectionEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketAgentWatchesItemDirectionEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketAgentWatchesItemDirectionEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketAgentWatchesItemDirectionEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketAgentWatchesItemDirectionEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketAgentWatchesItemDirectionEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketAgentWatchesItemDirectionEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketAgentWatchesItemDirectionEnum] to String,
@@ -293,9 +361,10 @@ class ListVaultMarketAgentWatchesItemDirectionEnumTypeTransformer {
 
   const ListVaultMarketAgentWatchesItemDirectionEnumTypeTransformer._();
 
-  String encode(ListVaultMarketAgentWatchesItemDirectionEnum data) => data.value;
+  String encode(ListVaultMarketAgentWatchesItemDirectionEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketAgentWatchesItemDirectionEnum.
+  /// Returns the instance of [ListVaultMarketAgentWatchesItemDirectionEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -303,13 +372,16 @@ class ListVaultMarketAgentWatchesItemDirectionEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketAgentWatchesItemDirectionEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketAgentWatchesItemDirectionEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketAgentWatchesItemDirectionEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'above': return ListVaultMarketAgentWatchesItemDirectionEnum.above;
         case r'below': return ListVaultMarketAgentWatchesItemDirectionEnum.below;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -317,44 +389,49 @@ class ListVaultMarketAgentWatchesItemDirectionEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketAgentWatchesItemDirectionEnumTypeTransformer] instance.
-  static ListVaultMarketAgentWatchesItemDirectionEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketAgentWatchesItemDirectionEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketAgentWatchesItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketAgentWatchesItemStatusEnum._(this.value);
+enum ListVaultMarketAgentWatchesItemStatusEnum {
+  expired._(r'expired'),
+  live._(r'live'),
+  cancelled._(r'cancelled'),
+  fired._(r'fired'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketAgentWatchesItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const expired = ListVaultMarketAgentWatchesItemStatusEnum._(r'expired');
-  static const live = ListVaultMarketAgentWatchesItemStatusEnum._(r'live');
-  static const cancelled = ListVaultMarketAgentWatchesItemStatusEnum._(r'cancelled');
-  static const fired = ListVaultMarketAgentWatchesItemStatusEnum._(r'fired');
+  /// Returns the instance of [ListVaultMarketAgentWatchesItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketAgentWatchesItemStatusEnum? fromJson(dynamic value) => ListVaultMarketAgentWatchesItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketAgentWatchesItemStatusEnum].
-  static const values = <ListVaultMarketAgentWatchesItemStatusEnum>[
-    expired,
-    live,
-    cancelled,
-    fired,
-  ];
-
-  static ListVaultMarketAgentWatchesItemStatusEnum fromJson(dynamic value) =>
-    ListVaultMarketAgentWatchesItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketAgentWatchesItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketAgentWatchesItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketAgentWatchesItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketAgentWatchesItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketAgentWatchesItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketAgentWatchesItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketAgentWatchesItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketAgentWatchesItemStatusEnum] to String,
@@ -364,9 +441,10 @@ class ListVaultMarketAgentWatchesItemStatusEnumTypeTransformer {
 
   const ListVaultMarketAgentWatchesItemStatusEnumTypeTransformer._();
 
-  String encode(ListVaultMarketAgentWatchesItemStatusEnum data) => data.value;
+  String encode(ListVaultMarketAgentWatchesItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketAgentWatchesItemStatusEnum.
+  /// Returns the instance of [ListVaultMarketAgentWatchesItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -374,15 +452,18 @@ class ListVaultMarketAgentWatchesItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketAgentWatchesItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketAgentWatchesItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketAgentWatchesItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'expired': return ListVaultMarketAgentWatchesItemStatusEnum.expired;
         case r'live': return ListVaultMarketAgentWatchesItemStatusEnum.live;
         case r'cancelled': return ListVaultMarketAgentWatchesItemStatusEnum.cancelled;
         case r'fired': return ListVaultMarketAgentWatchesItemStatusEnum.fired;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -390,8 +471,8 @@ class ListVaultMarketAgentWatchesItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketAgentWatchesItemStatusEnumTypeTransformer] instance.
-  static ListVaultMarketAgentWatchesItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketAgentWatchesItemStatusEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,58 +11,53 @@
 part of openapi.api;
 
 
-class CreateMeTemplateRenderResponseMissingTokensItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateMeTemplateRenderResponseMissingTokensItem._(this.value);
+enum CreateMeTemplateRenderResponseMissingTokensItem {
+  condition._(r'condition'),
+  date._(r'date'),
+  brand._(r'brand'),
+  category._(r'category'),
+  month._(r'month'),
+  price._(r'price'),
+  size._(r'size'),
+  year._(r'year'),
+  sku._(r'sku'),
+  material._(r'material'),
+  style._(r'style'),
+  color._(r'color'),
+  model._(r'model'),
+  itemName._(r'item_name'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateMeTemplateRenderResponseMissingTokensItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const date = CreateMeTemplateRenderResponseMissingTokensItem._(r'date');
-  static const brand = CreateMeTemplateRenderResponseMissingTokensItem._(r'brand');
-  static const category = CreateMeTemplateRenderResponseMissingTokensItem._(r'category');
-  static const month = CreateMeTemplateRenderResponseMissingTokensItem._(r'month');
-  static const sku = CreateMeTemplateRenderResponseMissingTokensItem._(r'sku');
-  static const condition = CreateMeTemplateRenderResponseMissingTokensItem._(r'condition');
-  static const size = CreateMeTemplateRenderResponseMissingTokensItem._(r'size');
-  static const material = CreateMeTemplateRenderResponseMissingTokensItem._(r'material');
-  static const style = CreateMeTemplateRenderResponseMissingTokensItem._(r'style');
-  static const color = CreateMeTemplateRenderResponseMissingTokensItem._(r'color');
-  static const price = CreateMeTemplateRenderResponseMissingTokensItem._(r'price');
-  static const year = CreateMeTemplateRenderResponseMissingTokensItem._(r'year');
-  static const model = CreateMeTemplateRenderResponseMissingTokensItem._(r'model');
-  static const itemName = CreateMeTemplateRenderResponseMissingTokensItem._(r'item_name');
+  /// Returns the instance of [CreateMeTemplateRenderResponseMissingTokensItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateMeTemplateRenderResponseMissingTokensItem? fromJson(dynamic value) => CreateMeTemplateRenderResponseMissingTokensItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateMeTemplateRenderResponseMissingTokensItem].
-  static const values = <CreateMeTemplateRenderResponseMissingTokensItem>[
-    date,
-    brand,
-    category,
-    month,
-    sku,
-    condition,
-    size,
-    material,
-    style,
-    color,
-    price,
-    year,
-    model,
-    itemName,
-  ];
-
-  static CreateMeTemplateRenderResponseMissingTokensItem fromJson(dynamic value) =>
-    CreateMeTemplateRenderResponseMissingTokensItemTypeTransformer().decode(value);
-
-  static List<CreateMeTemplateRenderResponseMissingTokensItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateMeTemplateRenderResponseMissingTokensItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateMeTemplateRenderResponseMissingTokensItem>[];
+  /// Returns a [List] containing instances of [CreateMeTemplateRenderResponseMissingTokensItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateMeTemplateRenderResponseMissingTokensItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateMeTemplateRenderResponseMissingTokensItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateMeTemplateRenderResponseMissingTokensItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateMeTemplateRenderResponseMissingTokensItem] to String,
@@ -72,9 +67,11 @@ class CreateMeTemplateRenderResponseMissingTokensItemTypeTransformer {
 
   const CreateMeTemplateRenderResponseMissingTokensItemTypeTransformer._();
 
-  String encode(CreateMeTemplateRenderResponseMissingTokensItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateMeTemplateRenderResponseMissingTokensItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateMeTemplateRenderResponseMissingTokensItem.
+  /// Returns the instance of [CreateMeTemplateRenderResponseMissingTokensItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -82,25 +79,28 @@ class CreateMeTemplateRenderResponseMissingTokensItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateMeTemplateRenderResponseMissingTokensItem decode(dynamic data, {bool allowNull}) {
+  CreateMeTemplateRenderResponseMissingTokensItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateMeTemplateRenderResponseMissingTokensItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'condition': return CreateMeTemplateRenderResponseMissingTokensItem.condition;
         case r'date': return CreateMeTemplateRenderResponseMissingTokensItem.date;
         case r'brand': return CreateMeTemplateRenderResponseMissingTokensItem.brand;
         case r'category': return CreateMeTemplateRenderResponseMissingTokensItem.category;
         case r'month': return CreateMeTemplateRenderResponseMissingTokensItem.month;
-        case r'sku': return CreateMeTemplateRenderResponseMissingTokensItem.sku;
-        case r'condition': return CreateMeTemplateRenderResponseMissingTokensItem.condition;
+        case r'price': return CreateMeTemplateRenderResponseMissingTokensItem.price;
         case r'size': return CreateMeTemplateRenderResponseMissingTokensItem.size;
+        case r'year': return CreateMeTemplateRenderResponseMissingTokensItem.year;
+        case r'sku': return CreateMeTemplateRenderResponseMissingTokensItem.sku;
         case r'material': return CreateMeTemplateRenderResponseMissingTokensItem.material;
         case r'style': return CreateMeTemplateRenderResponseMissingTokensItem.style;
         case r'color': return CreateMeTemplateRenderResponseMissingTokensItem.color;
-        case r'price': return CreateMeTemplateRenderResponseMissingTokensItem.price;
-        case r'year': return CreateMeTemplateRenderResponseMissingTokensItem.year;
         case r'model': return CreateMeTemplateRenderResponseMissingTokensItem.model;
         case r'item_name': return CreateMeTemplateRenderResponseMissingTokensItem.itemName;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -108,7 +108,7 @@ class CreateMeTemplateRenderResponseMissingTokensItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateMeTemplateRenderResponseMissingTokensItemTypeTransformer] instance.
-  static CreateMeTemplateRenderResponseMissingTokensItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateMeTemplateRenderResponseMissingTokensItemTypeTransformer? _instance;
 }
 

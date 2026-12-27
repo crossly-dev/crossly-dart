@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,14 +13,14 @@ part of openapi.api;
 class ListVaultMarketEstimatesAccuracyItem {
   /// Returns a new [ListVaultMarketEstimatesAccuracyItem] instance.
   ListVaultMarketEstimatesAccuracyItem({
-    @required this.method,
-    @required this.categorySlug,
-    @required this.liquidityBucket,
-    @required this.n,
+    required this.method,
+    required this.categorySlug,
+    required this.liquidityBucket,
+    required this.n,
     this.fsd,
     this.bias,
-    @required this.shown,
-    @required this.computedAt,
+    required this.shown,
+    required this.computedAt,
   });
 
   String method;
@@ -31,9 +31,9 @@ class ListVaultMarketEstimatesAccuracyItem {
 
   num n;
 
-  num fsd;
+  num? fsd;
 
-  num bias;
+  num? bias;
 
   bool shown;
 
@@ -41,103 +41,143 @@ class ListVaultMarketEstimatesAccuracyItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketEstimatesAccuracyItem &&
-     other.method == method &&
-     other.categorySlug == categorySlug &&
-     other.liquidityBucket == liquidityBucket &&
-     other.n == n &&
-     other.fsd == fsd &&
-     other.bias == bias &&
-     other.shown == shown &&
-     other.computedAt == computedAt;
+    other.method == method &&
+    other.categorySlug == categorySlug &&
+    other.liquidityBucket == liquidityBucket &&
+    other.n == n &&
+    other.fsd == fsd &&
+    other.bias == bias &&
+    other.shown == shown &&
+    other.computedAt == computedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (method == null ? 0 : method.hashCode) +
-    (categorySlug == null ? 0 : categorySlug.hashCode) +
-    (liquidityBucket == null ? 0 : liquidityBucket.hashCode) +
-    (n == null ? 0 : n.hashCode) +
-    (fsd == null ? 0 : fsd.hashCode) +
-    (bias == null ? 0 : bias.hashCode) +
-    (shown == null ? 0 : shown.hashCode) +
-    (computedAt == null ? 0 : computedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (method.hashCode) +
+    (categorySlug.hashCode) +
+    (liquidityBucket.hashCode) +
+    (n.hashCode) +
+    (fsd == null ? 0 : fsd!.hashCode) +
+    (bias == null ? 0 : bias!.hashCode) +
+    (shown.hashCode) +
+    (computedAt.hashCode);
 
   @override
   String toString() => 'ListVaultMarketEstimatesAccuracyItem[method=$method, categorySlug=$categorySlug, liquidityBucket=$liquidityBucket, n=$n, fsd=$fsd, bias=$bias, shown=$shown, computedAt=$computedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'method'] = method;
-      json[r'categorySlug'] = categorySlug;
-      json[r'liquidityBucket'] = liquidityBucket;
-      json[r'n'] = n;
-    if (fsd != null) {
-      json[r'fsd'] = fsd;
+      json[r'method'] = this.method;
+      json[r'categorySlug'] = this.categorySlug;
+      json[r'liquidityBucket'] = this.liquidityBucket;
+      json[r'n'] = this.n;
+    if (this.fsd != null) {
+      json[r'fsd'] = this.fsd;
+    } else {
+      json[r'fsd'] = null;
     }
-    if (bias != null) {
-      json[r'bias'] = bias;
+    if (this.bias != null) {
+      json[r'bias'] = this.bias;
+    } else {
+      json[r'bias'] = null;
     }
-      json[r'shown'] = shown;
-      json[r'computedAt'] = computedAt;
+      json[r'shown'] = this.shown;
+      json[r'computedAt'] = this.computedAt;
     return json;
   }
 
   /// Returns a new [ListVaultMarketEstimatesAccuracyItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketEstimatesAccuracyItem fromJson(dynamic value) {
+  static ListVaultMarketEstimatesAccuracyItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'method'), 'Required key "ListVaultMarketEstimatesAccuracyItem[method]" is missing from JSON.');
+        assert(json[r'method'] != null, 'Required key "ListVaultMarketEstimatesAccuracyItem[method]" has a null value in JSON.');
+        assert(json.containsKey(r'categorySlug'), 'Required key "ListVaultMarketEstimatesAccuracyItem[categorySlug]" is missing from JSON.');
+        assert(json[r'categorySlug'] != null, 'Required key "ListVaultMarketEstimatesAccuracyItem[categorySlug]" has a null value in JSON.');
+        assert(json.containsKey(r'liquidityBucket'), 'Required key "ListVaultMarketEstimatesAccuracyItem[liquidityBucket]" is missing from JSON.');
+        assert(json[r'liquidityBucket'] != null, 'Required key "ListVaultMarketEstimatesAccuracyItem[liquidityBucket]" has a null value in JSON.');
+        assert(json.containsKey(r'n'), 'Required key "ListVaultMarketEstimatesAccuracyItem[n]" is missing from JSON.');
+        assert(json[r'n'] != null, 'Required key "ListVaultMarketEstimatesAccuracyItem[n]" has a null value in JSON.');
+        assert(json.containsKey(r'shown'), 'Required key "ListVaultMarketEstimatesAccuracyItem[shown]" is missing from JSON.');
+        assert(json[r'shown'] != null, 'Required key "ListVaultMarketEstimatesAccuracyItem[shown]" has a null value in JSON.');
+        assert(json.containsKey(r'computedAt'), 'Required key "ListVaultMarketEstimatesAccuracyItem[computedAt]" is missing from JSON.');
+        assert(json[r'computedAt'] != null, 'Required key "ListVaultMarketEstimatesAccuracyItem[computedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketEstimatesAccuracyItem(
-        method: mapValueOfType<String>(json, r'method'),
-        categorySlug: mapValueOfType<String>(json, r'categorySlug'),
-        liquidityBucket: mapValueOfType<String>(json, r'liquidityBucket'),
-        n: json[r'n'] == null
-          ? null
-          : num.parse(json[r'n'].toString()),
+        method: mapValueOfType<String>(json, r'method')!,
+        categorySlug: mapValueOfType<String>(json, r'categorySlug')!,
+        liquidityBucket: mapValueOfType<String>(json, r'liquidityBucket')!,
+        n: num.parse('${json[r'n']}'),
         fsd: json[r'fsd'] == null
-          ? null
-          : num.parse(json[r'fsd'].toString()),
+            ? null
+            : num.parse('${json[r'fsd']}'),
         bias: json[r'bias'] == null
-          ? null
-          : num.parse(json[r'bias'].toString()),
-        shown: mapValueOfType<bool>(json, r'shown'),
-        computedAt: mapValueOfType<String>(json, r'computedAt'),
+            ? null
+            : num.parse('${json[r'bias']}'),
+        shown: mapValueOfType<bool>(json, r'shown')!,
+        computedAt: mapValueOfType<String>(json, r'computedAt')!,
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketEstimatesAccuracyItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketEstimatesAccuracyItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketEstimatesAccuracyItem>[];
+  static List<ListVaultMarketEstimatesAccuracyItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketEstimatesAccuracyItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketEstimatesAccuracyItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketEstimatesAccuracyItem> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketEstimatesAccuracyItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketEstimatesAccuracyItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketEstimatesAccuracyItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketEstimatesAccuracyItem-objects as value to a dart map
-  static Map<String, List<ListVaultMarketEstimatesAccuracyItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketEstimatesAccuracyItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketEstimatesAccuracyItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketEstimatesAccuracyItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketEstimatesAccuracyItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'method',
+    'categorySlug',
+    'liquidityBucket',
+    'n',
+    'shown',
+    'computedAt',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateWholesaleDropReleaseResponseData {
   /// Returns a new [CreateWholesaleDropReleaseResponseData] instance.
   CreateWholesaleDropReleaseResponseData({
-    @required this.invoiced,
-    @required this.balanceCents,
+    required this.invoiced,
+    required this.balanceCents,
     this.invoiceIds = const [],
   });
 
@@ -26,79 +26,104 @@ class CreateWholesaleDropReleaseResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWholesaleDropReleaseResponseData &&
-     other.invoiced == invoiced &&
-     other.balanceCents == balanceCents &&
-     other.invoiceIds == invoiceIds;
+    other.invoiced == invoiced &&
+    other.balanceCents == balanceCents &&
+    _deepEquality.equals(other.invoiceIds, invoiceIds);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (invoiced == null ? 0 : invoiced.hashCode) +
-    (balanceCents == null ? 0 : balanceCents.hashCode) +
-    (invoiceIds == null ? 0 : invoiceIds.hashCode);
+    // ignore: unnecessary_parenthesis
+    (invoiced.hashCode) +
+    (balanceCents.hashCode) +
+    (invoiceIds.hashCode);
 
   @override
   String toString() => 'CreateWholesaleDropReleaseResponseData[invoiced=$invoiced, balanceCents=$balanceCents, invoiceIds=$invoiceIds]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'invoiced'] = invoiced;
-      json[r'balanceCents'] = balanceCents;
-      json[r'invoiceIds'] = invoiceIds;
+      json[r'invoiced'] = this.invoiced;
+      json[r'balanceCents'] = this.balanceCents;
+      json[r'invoiceIds'] = this.invoiceIds;
     return json;
   }
 
   /// Returns a new [CreateWholesaleDropReleaseResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWholesaleDropReleaseResponseData fromJson(dynamic value) {
+  static CreateWholesaleDropReleaseResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'invoiced'), 'Required key "CreateWholesaleDropReleaseResponseData[invoiced]" is missing from JSON.');
+        assert(json[r'invoiced'] != null, 'Required key "CreateWholesaleDropReleaseResponseData[invoiced]" has a null value in JSON.');
+        assert(json.containsKey(r'balanceCents'), 'Required key "CreateWholesaleDropReleaseResponseData[balanceCents]" is missing from JSON.');
+        assert(json[r'balanceCents'] != null, 'Required key "CreateWholesaleDropReleaseResponseData[balanceCents]" has a null value in JSON.');
+        assert(json.containsKey(r'invoiceIds'), 'Required key "CreateWholesaleDropReleaseResponseData[invoiceIds]" is missing from JSON.');
+        assert(json[r'invoiceIds'] != null, 'Required key "CreateWholesaleDropReleaseResponseData[invoiceIds]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWholesaleDropReleaseResponseData(
-        invoiced: json[r'invoiced'] == null
-          ? null
-          : num.parse(json[r'invoiced'].toString()),
-        balanceCents: json[r'balanceCents'] == null
-          ? null
-          : num.parse(json[r'balanceCents'].toString()),
-        invoiceIds: json[r'invoiceIds'] is List
-          ? (json[r'invoiceIds'] as List).cast<String>()
-          : null,
+        invoiced: num.parse('${json[r'invoiced']}'),
+        balanceCents: num.parse('${json[r'balanceCents']}'),
+        invoiceIds: json[r'invoiceIds'] is Iterable
+            ? (json[r'invoiceIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<CreateWholesaleDropReleaseResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWholesaleDropReleaseResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWholesaleDropReleaseResponseData>[];
+  static List<CreateWholesaleDropReleaseResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWholesaleDropReleaseResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWholesaleDropReleaseResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWholesaleDropReleaseResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateWholesaleDropReleaseResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWholesaleDropReleaseResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWholesaleDropReleaseResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWholesaleDropReleaseResponseData-objects as value to a dart map
-  static Map<String, List<CreateWholesaleDropReleaseResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWholesaleDropReleaseResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWholesaleDropReleaseResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWholesaleDropReleaseResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWholesaleDropReleaseResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'invoiced',
+    'balanceCents',
+    'invoiceIds',
+  };
 }
 

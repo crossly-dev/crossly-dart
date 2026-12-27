@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -19,27 +19,29 @@ class CreateMeTemplateApplyBulkRequest {
 
   List<String> ids;
 
-  CreateMeTemplateApplyBulkRequestModeEnum mode;
+  CreateMeTemplateApplyBulkRequestModeEnum? mode;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateMeTemplateApplyBulkRequest &&
-     other.ids == ids &&
-     other.mode == mode;
+    _deepEquality.equals(other.ids, ids) &&
+    other.mode == mode;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (ids == null ? 0 : ids.hashCode) +
-    (mode == null ? 0 : mode.hashCode);
+    // ignore: unnecessary_parenthesis
+    (ids.hashCode) +
+    (mode == null ? 0 : mode!.hashCode);
 
   @override
   String toString() => 'CreateMeTemplateApplyBulkRequest[ids=$ids, mode=$mode]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'ids'] = ids;
-    if (mode != null) {
-      json[r'mode'] = mode;
+      json[r'ids'] = this.ids;
+    if (this.mode != null) {
+      json[r'mode'] = this.mode;
+    } else {
+      json[r'mode'] = null;
     }
     return json;
   }
@@ -47,81 +49,111 @@ class CreateMeTemplateApplyBulkRequest {
   /// Returns a new [CreateMeTemplateApplyBulkRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateMeTemplateApplyBulkRequest fromJson(dynamic value) {
+  static CreateMeTemplateApplyBulkRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'ids'), 'Required key "CreateMeTemplateApplyBulkRequest[ids]" is missing from JSON.');
+        assert(json[r'ids'] != null, 'Required key "CreateMeTemplateApplyBulkRequest[ids]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateMeTemplateApplyBulkRequest(
-        ids: json[r'ids'] is List
-          ? (json[r'ids'] as List).cast<String>()
-          : null,
+        ids: json[r'ids'] is Iterable
+            ? (json[r'ids'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         mode: CreateMeTemplateApplyBulkRequestModeEnum.fromJson(json[r'mode']),
       );
     }
     return null;
   }
 
-  static List<CreateMeTemplateApplyBulkRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateMeTemplateApplyBulkRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateMeTemplateApplyBulkRequest>[];
+  static List<CreateMeTemplateApplyBulkRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateMeTemplateApplyBulkRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateMeTemplateApplyBulkRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateMeTemplateApplyBulkRequest> mapFromJson(dynamic json) {
     final map = <String, CreateMeTemplateApplyBulkRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateMeTemplateApplyBulkRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateMeTemplateApplyBulkRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateMeTemplateApplyBulkRequest-objects as value to a dart map
-  static Map<String, List<CreateMeTemplateApplyBulkRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateMeTemplateApplyBulkRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateMeTemplateApplyBulkRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateMeTemplateApplyBulkRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateMeTemplateApplyBulkRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'ids',
+  };
 }
 
 
-class CreateMeTemplateApplyBulkRequestModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateMeTemplateApplyBulkRequestModeEnum._(this.value);
+enum CreateMeTemplateApplyBulkRequestModeEnum {
+  overwrite._(r'overwrite'),
+  fillEmpty._(r'fill_empty'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateMeTemplateApplyBulkRequestModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const overwrite = CreateMeTemplateApplyBulkRequestModeEnum._(r'overwrite');
-  static const fillEmpty = CreateMeTemplateApplyBulkRequestModeEnum._(r'fill_empty');
+  /// Returns the instance of [CreateMeTemplateApplyBulkRequestModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateMeTemplateApplyBulkRequestModeEnum? fromJson(dynamic value) => CreateMeTemplateApplyBulkRequestModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateMeTemplateApplyBulkRequestModeEnum].
-  static const values = <CreateMeTemplateApplyBulkRequestModeEnum>[
-    overwrite,
-    fillEmpty,
-  ];
-
-  static CreateMeTemplateApplyBulkRequestModeEnum fromJson(dynamic value) =>
-    CreateMeTemplateApplyBulkRequestModeEnumTypeTransformer().decode(value);
-
-  static List<CreateMeTemplateApplyBulkRequestModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateMeTemplateApplyBulkRequestModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateMeTemplateApplyBulkRequestModeEnum>[];
+  /// Returns a [List] containing instances of [CreateMeTemplateApplyBulkRequestModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateMeTemplateApplyBulkRequestModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateMeTemplateApplyBulkRequestModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateMeTemplateApplyBulkRequestModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateMeTemplateApplyBulkRequestModeEnum] to String,
@@ -131,9 +163,10 @@ class CreateMeTemplateApplyBulkRequestModeEnumTypeTransformer {
 
   const CreateMeTemplateApplyBulkRequestModeEnumTypeTransformer._();
 
-  String encode(CreateMeTemplateApplyBulkRequestModeEnum data) => data.value;
+  String encode(CreateMeTemplateApplyBulkRequestModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateMeTemplateApplyBulkRequestModeEnum.
+  /// Returns the instance of [CreateMeTemplateApplyBulkRequestModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -141,13 +174,16 @@ class CreateMeTemplateApplyBulkRequestModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateMeTemplateApplyBulkRequestModeEnum decode(dynamic data, {bool allowNull}) {
+  CreateMeTemplateApplyBulkRequestModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateMeTemplateApplyBulkRequestModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'overwrite': return CreateMeTemplateApplyBulkRequestModeEnum.overwrite;
         case r'fill_empty': return CreateMeTemplateApplyBulkRequestModeEnum.fillEmpty;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -155,8 +191,8 @@ class CreateMeTemplateApplyBulkRequestModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateMeTemplateApplyBulkRequestModeEnumTypeTransformer] instance.
-  static CreateMeTemplateApplyBulkRequestModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateMeTemplateApplyBulkRequestModeEnumTypeTransformer? _instance;
 }
 
 

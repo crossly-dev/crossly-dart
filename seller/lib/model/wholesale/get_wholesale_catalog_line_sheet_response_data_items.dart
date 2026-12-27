@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,23 +13,23 @@ part of openapi.api;
 class GetWholesaleCatalogLineSheetResponseDataItems {
   /// Returns a new [GetWholesaleCatalogLineSheetResponseDataItems] instance.
   GetWholesaleCatalogLineSheetResponseDataItems({
-    @required this.platformListingId,
-    @required this.position,
-    @required this.slug,
+    required this.platformListingId,
+    required this.position,
+    required this.slug,
     this.title,
     this.imageUrl,
     this.sku,
     this.priceCents,
     this.quantityAvailable,
-    @required this.status,
-    @required this.source_,
-    @required this.vaultUnits,
+    required this.status,
+    required this.source_,
+    required this.vaultUnits,
     this.wholesalePriceCents,
     this.minOrderQuantity,
     this.casePack,
     this.tiers = const [],
-    @required this.own,
-    @required this.terms,
+    required this.own,
+    required this.terms,
   });
 
   String platformListingId;
@@ -38,15 +38,15 @@ class GetWholesaleCatalogLineSheetResponseDataItems {
 
   String slug;
 
-  String title;
+  String? title;
 
-  String imageUrl;
+  String? imageUrl;
 
-  String sku;
+  String? sku;
 
-  num priceCents;
+  num? priceCents;
 
-  num quantityAvailable;
+  num? quantityAvailable;
 
   String status;
 
@@ -56,11 +56,11 @@ class GetWholesaleCatalogLineSheetResponseDataItems {
   /// Units the vault can ship for it now.
   num vaultUnits;
 
-  num wholesalePriceCents;
+  num? wholesalePriceCents;
 
-  num minOrderQuantity;
+  num? minOrderQuantity;
 
-  num casePack;
+  num? casePack;
 
   List<Map<String, Object>> tiers;
 
@@ -70,191 +70,257 @@ class GetWholesaleCatalogLineSheetResponseDataItems {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWholesaleCatalogLineSheetResponseDataItems &&
-     other.platformListingId == platformListingId &&
-     other.position == position &&
-     other.slug == slug &&
-     other.title == title &&
-     other.imageUrl == imageUrl &&
-     other.sku == sku &&
-     other.priceCents == priceCents &&
-     other.quantityAvailable == quantityAvailable &&
-     other.status == status &&
-     other.source_ == source_ &&
-     other.vaultUnits == vaultUnits &&
-     other.wholesalePriceCents == wholesalePriceCents &&
-     other.minOrderQuantity == minOrderQuantity &&
-     other.casePack == casePack &&
-     other.tiers == tiers &&
-     other.own == own &&
-     other.terms == terms;
+    other.platformListingId == platformListingId &&
+    other.position == position &&
+    other.slug == slug &&
+    other.title == title &&
+    other.imageUrl == imageUrl &&
+    other.sku == sku &&
+    other.priceCents == priceCents &&
+    other.quantityAvailable == quantityAvailable &&
+    other.status == status &&
+    other.source_ == source_ &&
+    other.vaultUnits == vaultUnits &&
+    other.wholesalePriceCents == wholesalePriceCents &&
+    other.minOrderQuantity == minOrderQuantity &&
+    other.casePack == casePack &&
+    _deepEquality.equals(other.tiers, tiers) &&
+    other.own == own &&
+    other.terms == terms;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (position == null ? 0 : position.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (sku == null ? 0 : sku.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (quantityAvailable == null ? 0 : quantityAvailable.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (vaultUnits == null ? 0 : vaultUnits.hashCode) +
-    (wholesalePriceCents == null ? 0 : wholesalePriceCents.hashCode) +
-    (minOrderQuantity == null ? 0 : minOrderQuantity.hashCode) +
-    (casePack == null ? 0 : casePack.hashCode) +
-    (tiers == null ? 0 : tiers.hashCode) +
-    (own == null ? 0 : own.hashCode) +
-    (terms == null ? 0 : terms.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platformListingId.hashCode) +
+    (position.hashCode) +
+    (slug.hashCode) +
+    (title == null ? 0 : title!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (sku == null ? 0 : sku!.hashCode) +
+    (priceCents == null ? 0 : priceCents!.hashCode) +
+    (quantityAvailable == null ? 0 : quantityAvailable!.hashCode) +
+    (status.hashCode) +
+    (source_.hashCode) +
+    (vaultUnits.hashCode) +
+    (wholesalePriceCents == null ? 0 : wholesalePriceCents!.hashCode) +
+    (minOrderQuantity == null ? 0 : minOrderQuantity!.hashCode) +
+    (casePack == null ? 0 : casePack!.hashCode) +
+    (tiers.hashCode) +
+    (own.hashCode) +
+    (terms.hashCode);
 
   @override
   String toString() => 'GetWholesaleCatalogLineSheetResponseDataItems[platformListingId=$platformListingId, position=$position, slug=$slug, title=$title, imageUrl=$imageUrl, sku=$sku, priceCents=$priceCents, quantityAvailable=$quantityAvailable, status=$status, source_=$source_, vaultUnits=$vaultUnits, wholesalePriceCents=$wholesalePriceCents, minOrderQuantity=$minOrderQuantity, casePack=$casePack, tiers=$tiers, own=$own, terms=$terms]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platformListingId'] = platformListingId;
-      json[r'position'] = position;
-      json[r'slug'] = slug;
-    if (title != null) {
-      json[r'title'] = title;
+      json[r'platformListingId'] = this.platformListingId;
+      json[r'position'] = this.position;
+      json[r'slug'] = this.slug;
+    if (this.title != null) {
+      json[r'title'] = this.title;
+    } else {
+      json[r'title'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-    if (sku != null) {
-      json[r'sku'] = sku;
+    if (this.sku != null) {
+      json[r'sku'] = this.sku;
+    } else {
+      json[r'sku'] = null;
     }
-    if (priceCents != null) {
-      json[r'priceCents'] = priceCents;
+    if (this.priceCents != null) {
+      json[r'priceCents'] = this.priceCents;
+    } else {
+      json[r'priceCents'] = null;
     }
-    if (quantityAvailable != null) {
-      json[r'quantityAvailable'] = quantityAvailable;
+    if (this.quantityAvailable != null) {
+      json[r'quantityAvailable'] = this.quantityAvailable;
+    } else {
+      json[r'quantityAvailable'] = null;
     }
-      json[r'status'] = status;
-      json[r'source'] = source_;
-      json[r'vaultUnits'] = vaultUnits;
-    if (wholesalePriceCents != null) {
-      json[r'wholesalePriceCents'] = wholesalePriceCents;
+      json[r'status'] = this.status;
+      json[r'source'] = this.source_;
+      json[r'vaultUnits'] = this.vaultUnits;
+    if (this.wholesalePriceCents != null) {
+      json[r'wholesalePriceCents'] = this.wholesalePriceCents;
+    } else {
+      json[r'wholesalePriceCents'] = null;
     }
-    if (minOrderQuantity != null) {
-      json[r'minOrderQuantity'] = minOrderQuantity;
+    if (this.minOrderQuantity != null) {
+      json[r'minOrderQuantity'] = this.minOrderQuantity;
+    } else {
+      json[r'minOrderQuantity'] = null;
     }
-    if (casePack != null) {
-      json[r'casePack'] = casePack;
+    if (this.casePack != null) {
+      json[r'casePack'] = this.casePack;
+    } else {
+      json[r'casePack'] = null;
     }
-      json[r'tiers'] = tiers;
-      json[r'own'] = own;
-      json[r'terms'] = terms;
+      json[r'tiers'] = this.tiers;
+      json[r'own'] = this.own;
+      json[r'terms'] = this.terms;
     return json;
   }
 
   /// Returns a new [GetWholesaleCatalogLineSheetResponseDataItems] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWholesaleCatalogLineSheetResponseDataItems fromJson(dynamic value) {
+  static GetWholesaleCatalogLineSheetResponseDataItems? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platformListingId'), 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[platformListingId]" is missing from JSON.');
+        assert(json[r'platformListingId'] != null, 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[platformListingId]" has a null value in JSON.');
+        assert(json.containsKey(r'position'), 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[position]" is missing from JSON.');
+        assert(json[r'position'] != null, 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[position]" has a null value in JSON.');
+        assert(json.containsKey(r'slug'), 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[status]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[source]" has a null value in JSON.');
+        assert(json.containsKey(r'vaultUnits'), 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[vaultUnits]" is missing from JSON.');
+        assert(json[r'vaultUnits'] != null, 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[vaultUnits]" has a null value in JSON.');
+        assert(json.containsKey(r'tiers'), 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[tiers]" is missing from JSON.');
+        assert(json[r'tiers'] != null, 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[tiers]" has a null value in JSON.');
+        assert(json.containsKey(r'own'), 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[own]" is missing from JSON.');
+        assert(json[r'own'] != null, 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[own]" has a null value in JSON.');
+        assert(json.containsKey(r'terms'), 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[terms]" is missing from JSON.');
+        assert(json[r'terms'] != null, 'Required key "GetWholesaleCatalogLineSheetResponseDataItems[terms]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWholesaleCatalogLineSheetResponseDataItems(
-        platformListingId: mapValueOfType<String>(json, r'platformListingId'),
-        position: json[r'position'] == null
-          ? null
-          : num.parse(json[r'position'].toString()),
-        slug: mapValueOfType<String>(json, r'slug'),
+        platformListingId: mapValueOfType<String>(json, r'platformListingId')!,
+        position: num.parse('${json[r'position']}'),
+        slug: mapValueOfType<String>(json, r'slug')!,
         title: mapValueOfType<String>(json, r'title'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
         sku: mapValueOfType<String>(json, r'sku'),
         priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
+            ? null
+            : num.parse('${json[r'priceCents']}'),
         quantityAvailable: json[r'quantityAvailable'] == null
-          ? null
-          : num.parse(json[r'quantityAvailable'].toString()),
-        status: mapValueOfType<String>(json, r'status'),
-        source_: GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum.fromJson(json[r'source']),
-        vaultUnits: json[r'vaultUnits'] == null
-          ? null
-          : num.parse(json[r'vaultUnits'].toString()),
+            ? null
+            : num.parse('${json[r'quantityAvailable']}'),
+        status: mapValueOfType<String>(json, r'status')!,
+        source_: GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum.fromJson(json[r'source'])!,
+        vaultUnits: num.parse('${json[r'vaultUnits']}'),
         wholesalePriceCents: json[r'wholesalePriceCents'] == null
-          ? null
-          : num.parse(json[r'wholesalePriceCents'].toString()),
+            ? null
+            : num.parse('${json[r'wholesalePriceCents']}'),
         minOrderQuantity: json[r'minOrderQuantity'] == null
-          ? null
-          : num.parse(json[r'minOrderQuantity'].toString()),
+            ? null
+            : num.parse('${json[r'minOrderQuantity']}'),
         casePack: json[r'casePack'] == null
-          ? null
-          : num.parse(json[r'casePack'].toString()),
-        tiers: json[r'tiers'] is List ? (json[r'tiers'] as List).cast<Map<String, Object>>() : const [],
-        own: ListWholesaleCatalogItemsItemOwn.fromJson(json[r'own']),
-        terms: GetWholesaleCatalogLineSheetResponseDataItemsTerms.fromJson(json[r'terms']),
+            ? null
+            : num.parse('${json[r'casePack']}'),
+        tiers: json[r'tiers'] is List ? (json[r'tiers'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
+        own: ListWholesaleCatalogItemsItemOwn.fromJson(json[r'own'])!,
+        terms: GetWholesaleCatalogLineSheetResponseDataItemsTerms.fromJson(json[r'terms'])!,
       );
     }
     return null;
   }
 
-  static List<GetWholesaleCatalogLineSheetResponseDataItems> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWholesaleCatalogLineSheetResponseDataItems.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWholesaleCatalogLineSheetResponseDataItems>[];
+  static List<GetWholesaleCatalogLineSheetResponseDataItems> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWholesaleCatalogLineSheetResponseDataItems>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWholesaleCatalogLineSheetResponseDataItems.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWholesaleCatalogLineSheetResponseDataItems> mapFromJson(dynamic json) {
     final map = <String, GetWholesaleCatalogLineSheetResponseDataItems>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWholesaleCatalogLineSheetResponseDataItems.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWholesaleCatalogLineSheetResponseDataItems.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWholesaleCatalogLineSheetResponseDataItems-objects as value to a dart map
-  static Map<String, List<GetWholesaleCatalogLineSheetResponseDataItems>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWholesaleCatalogLineSheetResponseDataItems>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWholesaleCatalogLineSheetResponseDataItems>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWholesaleCatalogLineSheetResponseDataItems.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWholesaleCatalogLineSheetResponseDataItems.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platformListingId',
+    'position',
+    'slug',
+    'status',
+    'source',
+    'vaultUnits',
+    'tiers',
+    'own',
+    'terms',
+  };
 }
 
 /// Where the catalog sells it from: the listing's stock, or its units in the vault (§V7).
-class GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum._(this.value);
+enum GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum {
+  vault._(r'vault'),
+  listing._(r'listing'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const vault = GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum._(r'vault');
-  static const listing = GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum._(r'listing');
+  /// Returns the instance of [GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum? fromJson(dynamic value) => GetWholesaleCatalogLineSheetResponseDataItemsSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum].
-  static const values = <GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum>[
-    vault,
-    listing,
-  ];
-
-  static GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum fromJson(dynamic value) =>
-    GetWholesaleCatalogLineSheetResponseDataItemsSource_EnumTypeTransformer().decode(value);
-
-  static List<GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum>[];
+  /// Returns a [List] containing instances of [GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum] to String,
@@ -264,9 +330,10 @@ class GetWholesaleCatalogLineSheetResponseDataItemsSource_EnumTypeTransformer {
 
   const GetWholesaleCatalogLineSheetResponseDataItemsSource_EnumTypeTransformer._();
 
-  String encode(GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum data) => data.value;
+  String encode(GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum.
+  /// Returns the instance of [GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -274,13 +341,16 @@ class GetWholesaleCatalogLineSheetResponseDataItemsSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum decode(dynamic data, {bool allowNull}) {
+  GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'vault': return GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum.vault;
         case r'listing': return GetWholesaleCatalogLineSheetResponseDataItemsSource_Enum.listing;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -288,8 +358,8 @@ class GetWholesaleCatalogLineSheetResponseDataItemsSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWholesaleCatalogLineSheetResponseDataItemsSource_EnumTypeTransformer] instance.
-  static GetWholesaleCatalogLineSheetResponseDataItemsSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWholesaleCatalogLineSheetResponseDataItemsSource_EnumTypeTransformer? _instance;
 }
 
 

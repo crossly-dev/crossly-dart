@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,16 +13,16 @@ part of openapi.api;
 class ListStorefrontStoryArchiveItem {
   /// Returns a new [ListStorefrontStoryArchiveItem] instance.
   ListStorefrontStoryArchiveItem({
-    @required this.id,
-    @required this.mediaUrl,
-    @required this.mediaKind,
+    required this.id,
+    required this.mediaUrl,
+    required this.mediaKind,
     this.caption,
-    @required this.fit,
-    @required this.mediaTransform,
+    required this.fit,
+    required this.mediaTransform,
     this.taggedListingIds = const [],
-    @required this.postedAt,
-    @required this.expiresAt,
-    @required this.active,
+    required this.postedAt,
+    required this.expiresAt,
+    required this.active,
   });
 
   String id;
@@ -31,7 +31,7 @@ class ListStorefrontStoryArchiveItem {
 
   ListStorefrontStoryArchiveItemMediaKindEnum mediaKind;
 
-  String caption;
+  String? caption;
 
   ListStorefrontStoryArchiveItemFitEnum fit;
 
@@ -48,137 +48,193 @@ class ListStorefrontStoryArchiveItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListStorefrontStoryArchiveItem &&
-     other.id == id &&
-     other.mediaUrl == mediaUrl &&
-     other.mediaKind == mediaKind &&
-     other.caption == caption &&
-     other.fit == fit &&
-     other.mediaTransform == mediaTransform &&
-     other.taggedListingIds == taggedListingIds &&
-     other.postedAt == postedAt &&
-     other.expiresAt == expiresAt &&
-     other.active == active;
+    other.id == id &&
+    other.mediaUrl == mediaUrl &&
+    other.mediaKind == mediaKind &&
+    other.caption == caption &&
+    other.fit == fit &&
+    other.mediaTransform == mediaTransform &&
+    _deepEquality.equals(other.taggedListingIds, taggedListingIds) &&
+    other.postedAt == postedAt &&
+    other.expiresAt == expiresAt &&
+    other.active == active;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (mediaUrl == null ? 0 : mediaUrl.hashCode) +
-    (mediaKind == null ? 0 : mediaKind.hashCode) +
-    (caption == null ? 0 : caption.hashCode) +
-    (fit == null ? 0 : fit.hashCode) +
-    (mediaTransform == null ? 0 : mediaTransform.hashCode) +
-    (taggedListingIds == null ? 0 : taggedListingIds.hashCode) +
-    (postedAt == null ? 0 : postedAt.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (active == null ? 0 : active.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (mediaUrl.hashCode) +
+    (mediaKind.hashCode) +
+    (caption == null ? 0 : caption!.hashCode) +
+    (fit.hashCode) +
+    (mediaTransform.hashCode) +
+    (taggedListingIds.hashCode) +
+    (postedAt.hashCode) +
+    (expiresAt.hashCode) +
+    (active.hashCode);
 
   @override
   String toString() => 'ListStorefrontStoryArchiveItem[id=$id, mediaUrl=$mediaUrl, mediaKind=$mediaKind, caption=$caption, fit=$fit, mediaTransform=$mediaTransform, taggedListingIds=$taggedListingIds, postedAt=$postedAt, expiresAt=$expiresAt, active=$active]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'mediaUrl'] = mediaUrl;
-      json[r'mediaKind'] = mediaKind;
-    if (caption != null) {
-      json[r'caption'] = caption;
+      json[r'id'] = this.id;
+      json[r'mediaUrl'] = this.mediaUrl;
+      json[r'mediaKind'] = this.mediaKind;
+    if (this.caption != null) {
+      json[r'caption'] = this.caption;
+    } else {
+      json[r'caption'] = null;
     }
-      json[r'fit'] = fit;
-      json[r'mediaTransform'] = mediaTransform;
-      json[r'taggedListingIds'] = taggedListingIds;
-      json[r'postedAt'] = postedAt;
-      json[r'expiresAt'] = expiresAt;
-      json[r'active'] = active;
+      json[r'fit'] = this.fit;
+      json[r'mediaTransform'] = this.mediaTransform;
+      json[r'taggedListingIds'] = this.taggedListingIds;
+      json[r'postedAt'] = this.postedAt;
+      json[r'expiresAt'] = this.expiresAt;
+      json[r'active'] = this.active;
     return json;
   }
 
   /// Returns a new [ListStorefrontStoryArchiveItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListStorefrontStoryArchiveItem fromJson(dynamic value) {
+  static ListStorefrontStoryArchiveItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListStorefrontStoryArchiveItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListStorefrontStoryArchiveItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'mediaUrl'), 'Required key "ListStorefrontStoryArchiveItem[mediaUrl]" is missing from JSON.');
+        assert(json[r'mediaUrl'] != null, 'Required key "ListStorefrontStoryArchiveItem[mediaUrl]" has a null value in JSON.');
+        assert(json.containsKey(r'mediaKind'), 'Required key "ListStorefrontStoryArchiveItem[mediaKind]" is missing from JSON.');
+        assert(json[r'mediaKind'] != null, 'Required key "ListStorefrontStoryArchiveItem[mediaKind]" has a null value in JSON.');
+        assert(json.containsKey(r'fit'), 'Required key "ListStorefrontStoryArchiveItem[fit]" is missing from JSON.');
+        assert(json[r'fit'] != null, 'Required key "ListStorefrontStoryArchiveItem[fit]" has a null value in JSON.');
+        assert(json.containsKey(r'mediaTransform'), 'Required key "ListStorefrontStoryArchiveItem[mediaTransform]" is missing from JSON.');
+        assert(json[r'mediaTransform'] != null, 'Required key "ListStorefrontStoryArchiveItem[mediaTransform]" has a null value in JSON.');
+        assert(json.containsKey(r'taggedListingIds'), 'Required key "ListStorefrontStoryArchiveItem[taggedListingIds]" is missing from JSON.');
+        assert(json[r'taggedListingIds'] != null, 'Required key "ListStorefrontStoryArchiveItem[taggedListingIds]" has a null value in JSON.');
+        assert(json.containsKey(r'postedAt'), 'Required key "ListStorefrontStoryArchiveItem[postedAt]" is missing from JSON.');
+        assert(json[r'postedAt'] != null, 'Required key "ListStorefrontStoryArchiveItem[postedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'expiresAt'), 'Required key "ListStorefrontStoryArchiveItem[expiresAt]" is missing from JSON.');
+        assert(json[r'expiresAt'] != null, 'Required key "ListStorefrontStoryArchiveItem[expiresAt]" has a null value in JSON.');
+        assert(json.containsKey(r'active'), 'Required key "ListStorefrontStoryArchiveItem[active]" is missing from JSON.');
+        assert(json[r'active'] != null, 'Required key "ListStorefrontStoryArchiveItem[active]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListStorefrontStoryArchiveItem(
-        id: mapValueOfType<String>(json, r'id'),
-        mediaUrl: mapValueOfType<String>(json, r'mediaUrl'),
-        mediaKind: ListStorefrontStoryArchiveItemMediaKindEnum.fromJson(json[r'mediaKind']),
+        id: mapValueOfType<String>(json, r'id')!,
+        mediaUrl: mapValueOfType<String>(json, r'mediaUrl')!,
+        mediaKind: ListStorefrontStoryArchiveItemMediaKindEnum.fromJson(json[r'mediaKind'])!,
         caption: mapValueOfType<String>(json, r'caption'),
-        fit: ListStorefrontStoryArchiveItemFitEnum.fromJson(json[r'fit']),
-        mediaTransform: ListStorefrontHighlightsItemItemsMediaTransform.fromJson(json[r'mediaTransform']),
-        taggedListingIds: json[r'taggedListingIds'] is List
-          ? (json[r'taggedListingIds'] as List).cast<String>()
-          : null,
-        postedAt: mapValueOfType<String>(json, r'postedAt'),
-        expiresAt: mapValueOfType<String>(json, r'expiresAt'),
-        active: mapValueOfType<bool>(json, r'active'),
+        fit: ListStorefrontStoryArchiveItemFitEnum.fromJson(json[r'fit'])!,
+        mediaTransform: ListStorefrontHighlightsItemItemsMediaTransform.fromJson(json[r'mediaTransform'])!,
+        taggedListingIds: json[r'taggedListingIds'] is Iterable
+            ? (json[r'taggedListingIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        postedAt: mapValueOfType<String>(json, r'postedAt')!,
+        expiresAt: mapValueOfType<String>(json, r'expiresAt')!,
+        active: mapValueOfType<bool>(json, r'active')!,
       );
     }
     return null;
   }
 
-  static List<ListStorefrontStoryArchiveItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStorefrontStoryArchiveItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStorefrontStoryArchiveItem>[];
+  static List<ListStorefrontStoryArchiveItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStorefrontStoryArchiveItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStorefrontStoryArchiveItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListStorefrontStoryArchiveItem> mapFromJson(dynamic json) {
     final map = <String, ListStorefrontStoryArchiveItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListStorefrontStoryArchiveItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListStorefrontStoryArchiveItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListStorefrontStoryArchiveItem-objects as value to a dart map
-  static Map<String, List<ListStorefrontStoryArchiveItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListStorefrontStoryArchiveItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListStorefrontStoryArchiveItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListStorefrontStoryArchiveItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListStorefrontStoryArchiveItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'mediaUrl',
+    'mediaKind',
+    'fit',
+    'mediaTransform',
+    'taggedListingIds',
+    'postedAt',
+    'expiresAt',
+    'active',
+  };
 }
 
 
-class ListStorefrontStoryArchiveItemMediaKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListStorefrontStoryArchiveItemMediaKindEnum._(this.value);
+enum ListStorefrontStoryArchiveItemMediaKindEnum {
+  image._(r'image'),
+  video._(r'video'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListStorefrontStoryArchiveItemMediaKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const image = ListStorefrontStoryArchiveItemMediaKindEnum._(r'image');
-  static const video = ListStorefrontStoryArchiveItemMediaKindEnum._(r'video');
+  /// Returns the instance of [ListStorefrontStoryArchiveItemMediaKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListStorefrontStoryArchiveItemMediaKindEnum? fromJson(dynamic value) => ListStorefrontStoryArchiveItemMediaKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListStorefrontStoryArchiveItemMediaKindEnum].
-  static const values = <ListStorefrontStoryArchiveItemMediaKindEnum>[
-    image,
-    video,
-  ];
-
-  static ListStorefrontStoryArchiveItemMediaKindEnum fromJson(dynamic value) =>
-    ListStorefrontStoryArchiveItemMediaKindEnumTypeTransformer().decode(value);
-
-  static List<ListStorefrontStoryArchiveItemMediaKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStorefrontStoryArchiveItemMediaKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStorefrontStoryArchiveItemMediaKindEnum>[];
+  /// Returns a [List] containing instances of [ListStorefrontStoryArchiveItemMediaKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListStorefrontStoryArchiveItemMediaKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStorefrontStoryArchiveItemMediaKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStorefrontStoryArchiveItemMediaKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListStorefrontStoryArchiveItemMediaKindEnum] to String,
@@ -188,9 +244,10 @@ class ListStorefrontStoryArchiveItemMediaKindEnumTypeTransformer {
 
   const ListStorefrontStoryArchiveItemMediaKindEnumTypeTransformer._();
 
-  String encode(ListStorefrontStoryArchiveItemMediaKindEnum data) => data.value;
+  String encode(ListStorefrontStoryArchiveItemMediaKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListStorefrontStoryArchiveItemMediaKindEnum.
+  /// Returns the instance of [ListStorefrontStoryArchiveItemMediaKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -198,13 +255,16 @@ class ListStorefrontStoryArchiveItemMediaKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListStorefrontStoryArchiveItemMediaKindEnum decode(dynamic data, {bool allowNull}) {
+  ListStorefrontStoryArchiveItemMediaKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListStorefrontStoryArchiveItemMediaKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'image': return ListStorefrontStoryArchiveItemMediaKindEnum.image;
         case r'video': return ListStorefrontStoryArchiveItemMediaKindEnum.video;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -212,40 +272,47 @@ class ListStorefrontStoryArchiveItemMediaKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListStorefrontStoryArchiveItemMediaKindEnumTypeTransformer] instance.
-  static ListStorefrontStoryArchiveItemMediaKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListStorefrontStoryArchiveItemMediaKindEnumTypeTransformer? _instance;
 }
 
 
 
-class ListStorefrontStoryArchiveItemFitEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListStorefrontStoryArchiveItemFitEnum._(this.value);
+enum ListStorefrontStoryArchiveItemFitEnum {
+  cover._(r'cover'),
+  contain._(r'contain'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListStorefrontStoryArchiveItemFitEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cover = ListStorefrontStoryArchiveItemFitEnum._(r'cover');
-  static const contain = ListStorefrontStoryArchiveItemFitEnum._(r'contain');
+  /// Returns the instance of [ListStorefrontStoryArchiveItemFitEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListStorefrontStoryArchiveItemFitEnum? fromJson(dynamic value) => ListStorefrontStoryArchiveItemFitEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListStorefrontStoryArchiveItemFitEnum].
-  static const values = <ListStorefrontStoryArchiveItemFitEnum>[
-    cover,
-    contain,
-  ];
-
-  static ListStorefrontStoryArchiveItemFitEnum fromJson(dynamic value) =>
-    ListStorefrontStoryArchiveItemFitEnumTypeTransformer().decode(value);
-
-  static List<ListStorefrontStoryArchiveItemFitEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStorefrontStoryArchiveItemFitEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStorefrontStoryArchiveItemFitEnum>[];
+  /// Returns a [List] containing instances of [ListStorefrontStoryArchiveItemFitEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListStorefrontStoryArchiveItemFitEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStorefrontStoryArchiveItemFitEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStorefrontStoryArchiveItemFitEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListStorefrontStoryArchiveItemFitEnum] to String,
@@ -255,9 +322,10 @@ class ListStorefrontStoryArchiveItemFitEnumTypeTransformer {
 
   const ListStorefrontStoryArchiveItemFitEnumTypeTransformer._();
 
-  String encode(ListStorefrontStoryArchiveItemFitEnum data) => data.value;
+  String encode(ListStorefrontStoryArchiveItemFitEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListStorefrontStoryArchiveItemFitEnum.
+  /// Returns the instance of [ListStorefrontStoryArchiveItemFitEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -265,13 +333,16 @@ class ListStorefrontStoryArchiveItemFitEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListStorefrontStoryArchiveItemFitEnum decode(dynamic data, {bool allowNull}) {
+  ListStorefrontStoryArchiveItemFitEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListStorefrontStoryArchiveItemFitEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cover': return ListStorefrontStoryArchiveItemFitEnum.cover;
         case r'contain': return ListStorefrontStoryArchiveItemFitEnum.contain;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -279,8 +350,8 @@ class ListStorefrontStoryArchiveItemFitEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListStorefrontStoryArchiveItemFitEnumTypeTransformer] instance.
-  static ListStorefrontStoryArchiveItemFitEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListStorefrontStoryArchiveItemFitEnumTypeTransformer? _instance;
 }
 
 

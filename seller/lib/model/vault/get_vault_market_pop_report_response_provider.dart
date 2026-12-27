@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class GetVaultMarketPopReportResponseProvider {
   /// Returns a new [GetVaultMarketPopReportResponseProvider] instance.
   GetVaultMarketPopReportResponseProvider({
-    @required this.connected,
+    required this.connected,
   });
 
   bool connected;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketPopReportResponseProvider &&
-     other.connected == connected;
+    other.connected == connected;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (connected == null ? 0 : connected.hashCode);
+    // ignore: unnecessary_parenthesis
+    (connected.hashCode);
 
   @override
   String toString() => 'GetVaultMarketPopReportResponseProvider[connected=$connected]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'connected'] = connected;
+      json[r'connected'] = this.connected;
     return json;
   }
 
   /// Returns a new [GetVaultMarketPopReportResponseProvider] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketPopReportResponseProvider fromJson(dynamic value) {
+  static GetVaultMarketPopReportResponseProvider? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'connected'), 'Required key "GetVaultMarketPopReportResponseProvider[connected]" is missing from JSON.');
+        assert(json[r'connected'] != null, 'Required key "GetVaultMarketPopReportResponseProvider[connected]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketPopReportResponseProvider(
-        connected: mapValueOfType<bool>(json, r'connected'),
+        connected: mapValueOfType<bool>(json, r'connected')!,
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketPopReportResponseProvider> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPopReportResponseProvider.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPopReportResponseProvider>[];
+  static List<GetVaultMarketPopReportResponseProvider> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPopReportResponseProvider>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPopReportResponseProvider.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketPopReportResponseProvider> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketPopReportResponseProvider>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketPopReportResponseProvider.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketPopReportResponseProvider.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketPopReportResponseProvider-objects as value to a dart map
-  static Map<String, List<GetVaultMarketPopReportResponseProvider>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketPopReportResponseProvider>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketPopReportResponseProvider>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketPopReportResponseProvider.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketPopReportResponseProvider.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'connected',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetCreatorCreationResponseDataSoldInStores {
   /// Returns a new [GetCreatorCreationResponseDataSoldInStores] instance.
   GetCreatorCreationResponseDataSoldInStores({
-    @required this.id,
-    @required this.name,
-    @required this.href,
+    required this.id,
+    required this.name,
+    required this.href,
   });
 
   String id;
@@ -26,73 +26,102 @@ class GetCreatorCreationResponseDataSoldInStores {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCreatorCreationResponseDataSoldInStores &&
-     other.id == id &&
-     other.name == name &&
-     other.href == href;
+    other.id == id &&
+    other.name == name &&
+    other.href == href;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (href == null ? 0 : href.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (name.hashCode) +
+    (href.hashCode);
 
   @override
   String toString() => 'GetCreatorCreationResponseDataSoldInStores[id=$id, name=$name, href=$href]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'name'] = name;
-      json[r'href'] = href;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+      json[r'href'] = this.href;
     return json;
   }
 
   /// Returns a new [GetCreatorCreationResponseDataSoldInStores] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetCreatorCreationResponseDataSoldInStores fromJson(dynamic value) {
+  static GetCreatorCreationResponseDataSoldInStores? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetCreatorCreationResponseDataSoldInStores[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetCreatorCreationResponseDataSoldInStores[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetCreatorCreationResponseDataSoldInStores[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetCreatorCreationResponseDataSoldInStores[name]" has a null value in JSON.');
+        assert(json.containsKey(r'href'), 'Required key "GetCreatorCreationResponseDataSoldInStores[href]" is missing from JSON.');
+        assert(json[r'href'] != null, 'Required key "GetCreatorCreationResponseDataSoldInStores[href]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetCreatorCreationResponseDataSoldInStores(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
-        href: mapValueOfType<String>(json, r'href'),
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        href: mapValueOfType<String>(json, r'href')!,
       );
     }
     return null;
   }
 
-  static List<GetCreatorCreationResponseDataSoldInStores> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCreatorCreationResponseDataSoldInStores.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCreatorCreationResponseDataSoldInStores>[];
+  static List<GetCreatorCreationResponseDataSoldInStores> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCreatorCreationResponseDataSoldInStores>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCreatorCreationResponseDataSoldInStores.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetCreatorCreationResponseDataSoldInStores> mapFromJson(dynamic json) {
     final map = <String, GetCreatorCreationResponseDataSoldInStores>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetCreatorCreationResponseDataSoldInStores.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetCreatorCreationResponseDataSoldInStores.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetCreatorCreationResponseDataSoldInStores-objects as value to a dart map
-  static Map<String, List<GetCreatorCreationResponseDataSoldInStores>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetCreatorCreationResponseDataSoldInStores>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetCreatorCreationResponseDataSoldInStores>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetCreatorCreationResponseDataSoldInStores.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetCreatorCreationResponseDataSoldInStores.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'name',
+    'href',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateWorldExperiencePlaceCollabScriptCommitResponseData {
   /// Returns a new [CreateWorldExperiencePlaceCollabScriptCommitResponseData] instance.
   CreateWorldExperiencePlaceCollabScriptCommitResponseData({
-    @required this.seq,
-    @required this.source_,
+    required this.seq,
+    required this.source_,
   });
 
   num seq;
@@ -23,71 +23,95 @@ class CreateWorldExperiencePlaceCollabScriptCommitResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldExperiencePlaceCollabScriptCommitResponseData &&
-     other.seq == seq &&
-     other.source_ == source_;
+    other.seq == seq &&
+    other.source_ == source_;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (seq == null ? 0 : seq.hashCode) +
-    (source_ == null ? 0 : source_.hashCode);
+    // ignore: unnecessary_parenthesis
+    (seq.hashCode) +
+    (source_.hashCode);
 
   @override
   String toString() => 'CreateWorldExperiencePlaceCollabScriptCommitResponseData[seq=$seq, source_=$source_]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'seq'] = seq;
-      json[r'source'] = source_;
+      json[r'seq'] = this.seq;
+      json[r'source'] = this.source_;
     return json;
   }
 
   /// Returns a new [CreateWorldExperiencePlaceCollabScriptCommitResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldExperiencePlaceCollabScriptCommitResponseData fromJson(dynamic value) {
+  static CreateWorldExperiencePlaceCollabScriptCommitResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'seq'), 'Required key "CreateWorldExperiencePlaceCollabScriptCommitResponseData[seq]" is missing from JSON.');
+        assert(json[r'seq'] != null, 'Required key "CreateWorldExperiencePlaceCollabScriptCommitResponseData[seq]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "CreateWorldExperiencePlaceCollabScriptCommitResponseData[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "CreateWorldExperiencePlaceCollabScriptCommitResponseData[source]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldExperiencePlaceCollabScriptCommitResponseData(
-        seq: json[r'seq'] == null
-          ? null
-          : num.parse(json[r'seq'].toString()),
-        source_: mapValueOfType<String>(json, r'source'),
+        seq: num.parse('${json[r'seq']}'),
+        source_: mapValueOfType<String>(json, r'source')!,
       );
     }
     return null;
   }
 
-  static List<CreateWorldExperiencePlaceCollabScriptCommitResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperiencePlaceCollabScriptCommitResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperiencePlaceCollabScriptCommitResponseData>[];
+  static List<CreateWorldExperiencePlaceCollabScriptCommitResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperiencePlaceCollabScriptCommitResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperiencePlaceCollabScriptCommitResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldExperiencePlaceCollabScriptCommitResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateWorldExperiencePlaceCollabScriptCommitResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldExperiencePlaceCollabScriptCommitResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldExperiencePlaceCollabScriptCommitResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldExperiencePlaceCollabScriptCommitResponseData-objects as value to a dart map
-  static Map<String, List<CreateWorldExperiencePlaceCollabScriptCommitResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldExperiencePlaceCollabScriptCommitResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldExperiencePlaceCollabScriptCommitResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldExperiencePlaceCollabScriptCommitResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldExperiencePlaceCollabScriptCommitResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'seq',
+    'source',
+  };
 }
 

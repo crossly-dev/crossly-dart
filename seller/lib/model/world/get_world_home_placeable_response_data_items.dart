@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetWorldHomePlaceableResponseDataItems {
   /// Returns a new [GetWorldHomePlaceableResponseDataItems] instance.
   GetWorldHomePlaceableResponseDataItems({
-    @required this.ref,
-    @required this.title,
+    required this.ref,
+    required this.title,
     this.imageUrl,
     this.grade,
-    @required this.listed,
+    required this.listed,
     this.model,
     this.crossly,
     this.space,
@@ -29,77 +29,91 @@ class GetWorldHomePlaceableResponseDataItems {
 
   String title;
 
-  String imageUrl;
+  String? imageUrl;
 
-  String grade;
+  String? grade;
 
   bool listed;
 
-  String model;
+  String? model;
 
-  bool crossly;
+  bool? crossly;
 
-  String space;
+  String? space;
 
-  String market;
+  String? market;
 
-  String object;
+  String? object;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldHomePlaceableResponseDataItems &&
-     other.ref == ref &&
-     other.title == title &&
-     other.imageUrl == imageUrl &&
-     other.grade == grade &&
-     other.listed == listed &&
-     other.model == model &&
-     other.crossly == crossly &&
-     other.space == space &&
-     other.market == market &&
-     other.object == object;
+    other.ref == ref &&
+    other.title == title &&
+    other.imageUrl == imageUrl &&
+    other.grade == grade &&
+    other.listed == listed &&
+    other.model == model &&
+    other.crossly == crossly &&
+    other.space == space &&
+    other.market == market &&
+    other.object == object;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (ref == null ? 0 : ref.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (grade == null ? 0 : grade.hashCode) +
-    (listed == null ? 0 : listed.hashCode) +
-    (model == null ? 0 : model.hashCode) +
-    (crossly == null ? 0 : crossly.hashCode) +
-    (space == null ? 0 : space.hashCode) +
-    (market == null ? 0 : market.hashCode) +
-    (object == null ? 0 : object.hashCode);
+    // ignore: unnecessary_parenthesis
+    (ref.hashCode) +
+    (title.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (grade == null ? 0 : grade!.hashCode) +
+    (listed.hashCode) +
+    (model == null ? 0 : model!.hashCode) +
+    (crossly == null ? 0 : crossly!.hashCode) +
+    (space == null ? 0 : space!.hashCode) +
+    (market == null ? 0 : market!.hashCode) +
+    (object == null ? 0 : object!.hashCode);
 
   @override
   String toString() => 'GetWorldHomePlaceableResponseDataItems[ref=$ref, title=$title, imageUrl=$imageUrl, grade=$grade, listed=$listed, model=$model, crossly=$crossly, space=$space, market=$market, object=$object]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'ref'] = ref;
-      json[r'title'] = title;
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+      json[r'ref'] = this.ref;
+      json[r'title'] = this.title;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-    if (grade != null) {
-      json[r'grade'] = grade;
+    if (this.grade != null) {
+      json[r'grade'] = this.grade;
+    } else {
+      json[r'grade'] = null;
     }
-      json[r'listed'] = listed;
-    if (model != null) {
-      json[r'model'] = model;
+      json[r'listed'] = this.listed;
+    if (this.model != null) {
+      json[r'model'] = this.model;
+    } else {
+      json[r'model'] = null;
     }
-    if (crossly != null) {
-      json[r'crossly'] = crossly;
+    if (this.crossly != null) {
+      json[r'crossly'] = this.crossly;
+    } else {
+      json[r'crossly'] = null;
     }
-    if (space != null) {
-      json[r'space'] = space;
+    if (this.space != null) {
+      json[r'space'] = this.space;
+    } else {
+      json[r'space'] = null;
     }
-    if (market != null) {
-      json[r'market'] = market;
+    if (this.market != null) {
+      json[r'market'] = this.market;
+    } else {
+      json[r'market'] = null;
     }
-    if (object != null) {
-      json[r'object'] = object;
+    if (this.object != null) {
+      json[r'object'] = this.object;
+    } else {
+      json[r'object'] = null;
     }
     return json;
   }
@@ -107,15 +121,29 @@ class GetWorldHomePlaceableResponseDataItems {
   /// Returns a new [GetWorldHomePlaceableResponseDataItems] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldHomePlaceableResponseDataItems fromJson(dynamic value) {
+  static GetWorldHomePlaceableResponseDataItems? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'ref'), 'Required key "GetWorldHomePlaceableResponseDataItems[ref]" is missing from JSON.');
+        assert(json[r'ref'] != null, 'Required key "GetWorldHomePlaceableResponseDataItems[ref]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "GetWorldHomePlaceableResponseDataItems[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "GetWorldHomePlaceableResponseDataItems[title]" has a null value in JSON.');
+        assert(json.containsKey(r'listed'), 'Required key "GetWorldHomePlaceableResponseDataItems[listed]" is missing from JSON.');
+        assert(json[r'listed'] != null, 'Required key "GetWorldHomePlaceableResponseDataItems[listed]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldHomePlaceableResponseDataItems(
-        ref: GetWorldHomePlaceableResponseDataItemsRef.fromJson(json[r'ref']),
-        title: mapValueOfType<String>(json, r'title'),
+        ref: GetWorldHomePlaceableResponseDataItemsRef.fromJson(json[r'ref'])!,
+        title: mapValueOfType<String>(json, r'title')!,
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
         grade: mapValueOfType<String>(json, r'grade'),
-        listed: mapValueOfType<bool>(json, r'listed'),
+        listed: mapValueOfType<bool>(json, r'listed')!,
         model: mapValueOfType<String>(json, r'model'),
         crossly: mapValueOfType<bool>(json, r'crossly'),
         space: mapValueOfType<String>(json, r'space'),
@@ -126,36 +154,51 @@ class GetWorldHomePlaceableResponseDataItems {
     return null;
   }
 
-  static List<GetWorldHomePlaceableResponseDataItems> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldHomePlaceableResponseDataItems.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldHomePlaceableResponseDataItems>[];
+  static List<GetWorldHomePlaceableResponseDataItems> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldHomePlaceableResponseDataItems>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldHomePlaceableResponseDataItems.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldHomePlaceableResponseDataItems> mapFromJson(dynamic json) {
     final map = <String, GetWorldHomePlaceableResponseDataItems>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldHomePlaceableResponseDataItems.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldHomePlaceableResponseDataItems.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldHomePlaceableResponseDataItems-objects as value to a dart map
-  static Map<String, List<GetWorldHomePlaceableResponseDataItems>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldHomePlaceableResponseDataItems>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldHomePlaceableResponseDataItems>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldHomePlaceableResponseDataItems.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldHomePlaceableResponseDataItems.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'ref',
+    'title',
+    'listed',
+  };
 }
 

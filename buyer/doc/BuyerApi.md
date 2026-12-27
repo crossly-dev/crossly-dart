@@ -10,6 +10,7 @@ All URIs are relative to *https://crossly.net/api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createBuyerActivity**](BuyerApi.md#createbuyeractivity) | **POST** /v1/buyer/activity | Report an item your user is looking at, and get our answer.
+[**createBuyerAppointmentCancel**](BuyerApi.md#createbuyerappointmentcancel) | **POST** /v1/buyer/appointments/{id}/cancel | Cancel one of your upcoming appointments.
 [**createBuyerAuctionBid**](BuyerApi.md#createbuyerauctionbid) | **POST** /v1/buyer/auctions/{slug}/bids | Place a bid, optionally with a proxy maximum. A WINNING BID IS CHARGED AUTOMATICALLY.
 [**createBuyerAuctionPay**](BuyerApi.md#createbuyerauctionpay) | **POST** /v1/buyer/auctions/{slug}/pay | Pay for an auction you won whose automatic charge did not go through.
 [**createBuyerAuctionRetract**](BuyerApi.md#createbuyerauctionretract) | **POST** /v1/buyer/auctions/{slug}/retract | Retract your bids under eBay’s rules — a typo, a changed listing, or an unreachable seller.
@@ -36,7 +37,7 @@ Method | HTTP request | Description
 [**createBuyerCompanyMember**](BuyerApi.md#createbuyercompanymember) | **POST** /v1/buyer/company/members | Invite a teammate by email (owner): role owner | buyer | accounts_payable | viewer, approvalLimitCents for a buyer (orders above it need an approval).
 [**createBuyerConversationInvite**](BuyerApi.md#createbuyerconversationinvite) | **POST** /v1/buyer/conversations/{id}/invite | Invite a friend into a chat with a seller: a single-use link (7 days) that makes whoever opens it a guest who can read and post. Only the thread’s buyer can invite; at most 5 guests.
 [**createBuyerConversationJoin**](BuyerApi.md#createbuyerconversationjoin) | **POST** /v1/buyer/conversations/join/{token} | Join a chat you were invited into, as a guest.
-[**createBuyerEventRsvp**](BuyerApi.md#createbuyereventrsvp) | **POST** /v1/buyer/events/{slug}/rsvp | RSVP to an event: going (counts against its capacity) or interested.
+[**createBuyerEventRsvp**](BuyerApi.md#createbuyereventrsvp) | **POST** /v1/buyer/events/{slug}/rsvp | RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
 [**createBuyerFeedback**](BuyerApi.md#createbuyerfeedback) | **POST** /v1/buyer/feedback | Leave feedback on up to 25 orders at once, with optional detailed seller ratings.
 [**createBuyerFitRef**](BuyerApi.md#createbuyerfitref) | **POST** /v1/buyer/fit/refs | Save a reference garment (flat measurements, inches) to compare listings against.
 [**createBuyerFollowingSellerSeen**](BuyerApi.md#createbuyerfollowingsellerseen) | **POST** /v1/buyer/following/sellers/seen | Clear the \"new listings\" count on a followed seller, or on all of them.
@@ -117,7 +118,7 @@ Method | HTTP request | Description
 [**deleteBuyerCompanyMember**](BuyerApi.md#deletebuyercompanymember) | **DELETE** /v1/buyer/company/members/{id} | Remove a member or cancel an invite (owner), or leave the company (your own member id).
 [**deleteBuyerConversationGuest**](BuyerApi.md#deletebuyerconversationguest) | **DELETE** /v1/buyer/conversations/{id}/guests/{userId} | Remove a guest (the thread’s buyer), or leave (a guest, with your own user id).
 [**deleteBuyerCreationReview**](BuyerApi.md#deletebuyercreationreview) | **DELETE** /v1/buyer/creations/{format}/{id}/review | Remove your review of a creation (its vote leaves the rating with it).
-[**deleteBuyerEventRsvp**](BuyerApi.md#deletebuyereventrsvp) | **DELETE** /v1/buyer/events/{slug}/rsvp | Take back your RSVP.
+[**deleteBuyerEventRsvp**](BuyerApi.md#deletebuyereventrsvp) | **DELETE** /v1/buyer/events/{slug}/rsvp | Take back your RSVP: for one date (?occurrence=), or every date still ahead.
 [**deleteBuyerFitRef**](BuyerApi.md#deletebuyerfitref) | **DELETE** /v1/buyer/fit/refs/{id} | Delete a reference garment.
 [**deleteBuyerHomeGuestbook**](BuyerApi.md#deletebuyerhomeguestbook) | **DELETE** /v1/buyer/home/guestbook/{id} | Hide a line from your home’s guestbook.
 [**deleteBuyerMarketBid**](BuyerApi.md#deletebuyermarketbid) | **DELETE** /v1/buyer/market/bids/{id} | Cancel a resting market bid.
@@ -135,6 +136,7 @@ Method | HTTP request | Description
 [**deleteBuyerWishlist**](BuyerApi.md#deletebuyerwishlist) | **DELETE** /v1/buyer/wishlists/{id} | Delete a wishlist and everything on it.
 [**deleteBuyerWishlistItem**](BuyerApi.md#deletebuyerwishlistitem) | **DELETE** /v1/buyer/wishlists/{id}/items/{slug} | Take a listing off a wishlist.
 [**deleteBuyerWishlistMember**](BuyerApi.md#deletebuyerwishlistmember) | **DELETE** /v1/buyer/wishlists/{id}/members/{userId} | Remove a co-editor (the owner), or leave a list shared with you (your own user id).
+[**getBuyerAppointment**](BuyerApi.md#getbuyerappointment) | **GET** /v1/buyer/appointments | Your appointments with stores: upcoming (soonest first) and past (latest first).
 [**getBuyerAuctionMe**](BuyerApi.md#getbuyerauctionme) | **GET** /v1/buyer/auctions/{slug}/me | Where you stand in one auction — your max, leading, won, must you pay.
 [**getBuyerBadge**](BuyerApi.md#getbuyerbadge) | **GET** /v1/buyer/badges | The counts behind the account badge — unread messages, offers waiting, orders to review.
 [**getBuyerBoard**](BuyerApi.md#getbuyerboard) | **GET** /v1/buyer/boards/{id} | One of your boards with its layout: each item’s x, y and width as fractions of the board, and stacking order.
@@ -372,6 +374,55 @@ Name | Type | Description  | Notes
 ### Return type
 
 **CreateBuyerActivityResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createBuyerAppointmentCancel**
+> BuyerResponse createBuyerAppointmentCancel(id, createBuyerAppointmentCancelRequest)
+
+Cancel one of your upcoming appointments.
+
+### Example
+```dart
+import 'package:crossly_buyer/api.dart';
+// TODO Configure HTTP Bearer authorization: BuyerOAuth
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = BuyerApi();
+final id = id_example; // String | 
+final createBuyerAppointmentCancelRequest = CreateBuyerAppointmentCancelRequest(); // CreateBuyerAppointmentCancelRequest | 
+
+try {
+    final result = api_instance.createBuyerAppointmentCancel(id, createBuyerAppointmentCancelRequest);
+    print(result);
+} catch (e) {
+    print('Exception when calling BuyerApi->createBuyerAppointmentCancel: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **String**|  | 
+ **createBuyerAppointmentCancelRequest** | **CreateBuyerAppointmentCancelRequest**|  | [optional] 
+
+### Return type
+
+**BuyerResponse**
 
 ### Authorization
 
@@ -1637,7 +1688,7 @@ Name | Type | Description  | Notes
 # **createBuyerEventRsvp**
 > CreateBuyerEventRsvpResponse createBuyerEventRsvp(slug, createBuyerEventRsvpRequest)
 
-RSVP to an event: going (counts against its capacity) or interested.
+RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
 
 ### Example
 ```dart
@@ -5481,9 +5532,9 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **deleteBuyerEventRsvp**
-> BuyerResponse deleteBuyerEventRsvp(slug)
+> BuyerResponse deleteBuyerEventRsvp(slug, occurrence)
 
-Take back your RSVP.
+Take back your RSVP: for one date (?occurrence=), or every date still ahead.
 
 ### Example
 ```dart
@@ -5497,9 +5548,10 @@ import 'package:crossly_buyer/api.dart';
 
 final api_instance = BuyerApi();
 final slug = slug_example; // String | 
+final occurrence = occurrence_example; // String | 
 
 try {
-    final result = api_instance.deleteBuyerEventRsvp(slug);
+    final result = api_instance.deleteBuyerEventRsvp(slug, occurrence);
     print(result);
 } catch (e) {
     print('Exception when calling BuyerApi->deleteBuyerEventRsvp: $e\n');
@@ -5511,6 +5563,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **slug** | **String**|  | 
+ **occurrence** | **String**|  | [optional] 
 
 ### Return type
 
@@ -6319,6 +6372,49 @@ Name | Type | Description  | Notes
 ### Return type
 
 **BuyerResponse**
+
+### Authorization
+
+[BuyerOAuth](../README.md#BuyerOAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getBuyerAppointment**
+> GetBuyerAppointmentResponse getBuyerAppointment()
+
+Your appointments with stores: upcoming (soonest first) and past (latest first).
+
+### Example
+```dart
+import 'package:crossly_buyer/api.dart';
+// TODO Configure HTTP Bearer authorization: BuyerOAuth
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('BuyerOAuth').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = BuyerApi();
+
+try {
+    final result = api_instance.getBuyerAppointment();
+    print(result);
+} catch (e) {
+    print('Exception when calling BuyerApi->getBuyerAppointment: $e\n');
+}
+```
+
+### Parameters
+This endpoint does not need any parameter.
+
+### Return type
+
+**GetBuyerAppointmentResponse**
 
 ### Authorization
 

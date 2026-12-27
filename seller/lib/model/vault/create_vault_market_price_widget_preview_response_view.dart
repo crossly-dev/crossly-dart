@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,29 +14,29 @@ class CreateVaultMarketPriceWidgetPreviewResponseView {
   /// Returns a new [CreateVaultMarketPriceWidgetPreviewResponseView] instance.
   CreateVaultMarketPriceWidgetPreviewResponseView({
     this.id,
-    @required this.kind,
-    @required this.title,
+    required this.kind,
+    required this.title,
     this.subtitle,
     this.imageUrl,
     this.value,
-    @required this.valueText,
+    required this.valueText,
     this.changeBps,
     this.changeText,
     this.points = const [],
-    @required this.quality,
-    @required this.n,
-    @required this.nText,
+    required this.quality,
+    required this.n,
+    required this.nText,
     this.asOf,
-    @required this.insufficient,
-    @required this.href,
-    @required this.source_,
+    required this.insufficient,
+    required this.href,
+    required this.source_,
     this.disclosure,
-    @required this.range,
-    @required this.layout,
-    @required this.theme,
+    required this.range,
+    required this.layout,
+    required this.theme,
   });
 
-  String id;
+  String? id;
 
   CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum kind;
 
@@ -44,20 +44,20 @@ class CreateVaultMarketPriceWidgetPreviewResponseView {
   String title;
 
   /// The variant and grade (a market), or the index kind.
-  String subtitle;
+  String? subtitle;
 
-  String imageUrl;
+  String? imageUrl;
 
   /// The mark in cents (a market) or the level (an index); null when too thin to show.
-  num value;
+  num? value;
 
   /// \"$1,234.00\", \"1,042.17\", or \"No market yet\" / \"Insufficient data\".
   String valueText;
 
   /// The move over the range, from the first to the last point; null with fewer than two.
-  num changeBps;
+  num? changeBps;
 
-  String changeText;
+  String? changeText;
 
   /// Daily values for the sparkline (cents or level), oldest first.
   List<num> points;
@@ -69,7 +69,7 @@ class CreateVaultMarketPriceWidgetPreviewResponseView {
   /// \"12 trades (30 d)\" or \"18 markets\".
   String nText;
 
-  String asOf;
+  String? asOf;
 
   bool insufficient;
 
@@ -79,7 +79,7 @@ class CreateVaultMarketPriceWidgetPreviewResponseView {
   String source_;
 
   /// Shown whenever the link carries a creator's code.
-  String disclosure;
+  String? disclosure;
 
   CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum range;
 
@@ -89,201 +89,281 @@ class CreateVaultMarketPriceWidgetPreviewResponseView {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketPriceWidgetPreviewResponseView &&
-     other.id == id &&
-     other.kind == kind &&
-     other.title == title &&
-     other.subtitle == subtitle &&
-     other.imageUrl == imageUrl &&
-     other.value == value &&
-     other.valueText == valueText &&
-     other.changeBps == changeBps &&
-     other.changeText == changeText &&
-     other.points == points &&
-     other.quality == quality &&
-     other.n == n &&
-     other.nText == nText &&
-     other.asOf == asOf &&
-     other.insufficient == insufficient &&
-     other.href == href &&
-     other.source_ == source_ &&
-     other.disclosure == disclosure &&
-     other.range == range &&
-     other.layout == layout &&
-     other.theme == theme;
+    other.id == id &&
+    other.kind == kind &&
+    other.title == title &&
+    other.subtitle == subtitle &&
+    other.imageUrl == imageUrl &&
+    other.value == value &&
+    other.valueText == valueText &&
+    other.changeBps == changeBps &&
+    other.changeText == changeText &&
+    _deepEquality.equals(other.points, points) &&
+    other.quality == quality &&
+    other.n == n &&
+    other.nText == nText &&
+    other.asOf == asOf &&
+    other.insufficient == insufficient &&
+    other.href == href &&
+    other.source_ == source_ &&
+    other.disclosure == disclosure &&
+    other.range == range &&
+    other.layout == layout &&
+    other.theme == theme;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (subtitle == null ? 0 : subtitle.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (value == null ? 0 : value.hashCode) +
-    (valueText == null ? 0 : valueText.hashCode) +
-    (changeBps == null ? 0 : changeBps.hashCode) +
-    (changeText == null ? 0 : changeText.hashCode) +
-    (points == null ? 0 : points.hashCode) +
-    (quality == null ? 0 : quality.hashCode) +
-    (n == null ? 0 : n.hashCode) +
-    (nText == null ? 0 : nText.hashCode) +
-    (asOf == null ? 0 : asOf.hashCode) +
-    (insufficient == null ? 0 : insufficient.hashCode) +
-    (href == null ? 0 : href.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (disclosure == null ? 0 : disclosure.hashCode) +
-    (range == null ? 0 : range.hashCode) +
-    (layout == null ? 0 : layout.hashCode) +
-    (theme == null ? 0 : theme.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id == null ? 0 : id!.hashCode) +
+    (kind.hashCode) +
+    (title.hashCode) +
+    (subtitle == null ? 0 : subtitle!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (value == null ? 0 : value!.hashCode) +
+    (valueText.hashCode) +
+    (changeBps == null ? 0 : changeBps!.hashCode) +
+    (changeText == null ? 0 : changeText!.hashCode) +
+    (points.hashCode) +
+    (quality.hashCode) +
+    (n.hashCode) +
+    (nText.hashCode) +
+    (asOf == null ? 0 : asOf!.hashCode) +
+    (insufficient.hashCode) +
+    (href.hashCode) +
+    (source_.hashCode) +
+    (disclosure == null ? 0 : disclosure!.hashCode) +
+    (range.hashCode) +
+    (layout.hashCode) +
+    (theme.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketPriceWidgetPreviewResponseView[id=$id, kind=$kind, title=$title, subtitle=$subtitle, imageUrl=$imageUrl, value=$value, valueText=$valueText, changeBps=$changeBps, changeText=$changeText, points=$points, quality=$quality, n=$n, nText=$nText, asOf=$asOf, insufficient=$insufficient, href=$href, source_=$source_, disclosure=$disclosure, range=$range, layout=$layout, theme=$theme]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (id != null) {
-      json[r'id'] = id;
+    if (this.id != null) {
+      json[r'id'] = this.id;
+    } else {
+      json[r'id'] = null;
     }
-      json[r'kind'] = kind;
-      json[r'title'] = title;
-    if (subtitle != null) {
-      json[r'subtitle'] = subtitle;
+      json[r'kind'] = this.kind;
+      json[r'title'] = this.title;
+    if (this.subtitle != null) {
+      json[r'subtitle'] = this.subtitle;
+    } else {
+      json[r'subtitle'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-    if (value != null) {
-      json[r'value'] = value;
+    if (this.value != null) {
+      json[r'value'] = this.value;
+    } else {
+      json[r'value'] = null;
     }
-      json[r'valueText'] = valueText;
-    if (changeBps != null) {
-      json[r'changeBps'] = changeBps;
+      json[r'valueText'] = this.valueText;
+    if (this.changeBps != null) {
+      json[r'changeBps'] = this.changeBps;
+    } else {
+      json[r'changeBps'] = null;
     }
-    if (changeText != null) {
-      json[r'changeText'] = changeText;
+    if (this.changeText != null) {
+      json[r'changeText'] = this.changeText;
+    } else {
+      json[r'changeText'] = null;
     }
-      json[r'points'] = points;
-      json[r'quality'] = quality;
-      json[r'n'] = n;
-      json[r'nText'] = nText;
-    if (asOf != null) {
-      json[r'asOf'] = asOf;
+      json[r'points'] = this.points;
+      json[r'quality'] = this.quality;
+      json[r'n'] = this.n;
+      json[r'nText'] = this.nText;
+    if (this.asOf != null) {
+      json[r'asOf'] = this.asOf;
+    } else {
+      json[r'asOf'] = null;
     }
-      json[r'insufficient'] = insufficient;
-      json[r'href'] = href;
-      json[r'source'] = source_;
-    if (disclosure != null) {
-      json[r'disclosure'] = disclosure;
+      json[r'insufficient'] = this.insufficient;
+      json[r'href'] = this.href;
+      json[r'source'] = this.source_;
+    if (this.disclosure != null) {
+      json[r'disclosure'] = this.disclosure;
+    } else {
+      json[r'disclosure'] = null;
     }
-      json[r'range'] = range;
-      json[r'layout'] = layout;
-      json[r'theme'] = theme;
+      json[r'range'] = this.range;
+      json[r'layout'] = this.layout;
+      json[r'theme'] = this.theme;
     return json;
   }
 
   /// Returns a new [CreateVaultMarketPriceWidgetPreviewResponseView] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketPriceWidgetPreviewResponseView fromJson(dynamic value) {
+  static CreateVaultMarketPriceWidgetPreviewResponseView? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[title]" has a null value in JSON.');
+        assert(json.containsKey(r'valueText'), 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[valueText]" is missing from JSON.');
+        assert(json[r'valueText'] != null, 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[valueText]" has a null value in JSON.');
+        assert(json.containsKey(r'points'), 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[points]" is missing from JSON.');
+        assert(json[r'points'] != null, 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[points]" has a null value in JSON.');
+        assert(json.containsKey(r'quality'), 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[quality]" is missing from JSON.');
+        assert(json[r'quality'] != null, 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[quality]" has a null value in JSON.');
+        assert(json.containsKey(r'n'), 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[n]" is missing from JSON.');
+        assert(json[r'n'] != null, 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[n]" has a null value in JSON.');
+        assert(json.containsKey(r'nText'), 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[nText]" is missing from JSON.');
+        assert(json[r'nText'] != null, 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[nText]" has a null value in JSON.');
+        assert(json.containsKey(r'insufficient'), 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[insufficient]" is missing from JSON.');
+        assert(json[r'insufficient'] != null, 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[insufficient]" has a null value in JSON.');
+        assert(json.containsKey(r'href'), 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[href]" is missing from JSON.');
+        assert(json[r'href'] != null, 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[href]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[source]" has a null value in JSON.');
+        assert(json.containsKey(r'range'), 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[range]" is missing from JSON.');
+        assert(json[r'range'] != null, 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[range]" has a null value in JSON.');
+        assert(json.containsKey(r'layout'), 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[layout]" is missing from JSON.');
+        assert(json[r'layout'] != null, 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[layout]" has a null value in JSON.');
+        assert(json.containsKey(r'theme'), 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[theme]" is missing from JSON.');
+        assert(json[r'theme'] != null, 'Required key "CreateVaultMarketPriceWidgetPreviewResponseView[theme]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketPriceWidgetPreviewResponseView(
         id: mapValueOfType<String>(json, r'id'),
-        kind: CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum.fromJson(json[r'kind']),
-        title: mapValueOfType<String>(json, r'title'),
+        kind: CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum.fromJson(json[r'kind'])!,
+        title: mapValueOfType<String>(json, r'title')!,
         subtitle: mapValueOfType<String>(json, r'subtitle'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
         value: json[r'value'] == null
-          ? null
-          : num.parse(json[r'value'].toString()),
-        valueText: mapValueOfType<String>(json, r'valueText'),
+            ? null
+            : num.parse('${json[r'value']}'),
+        valueText: mapValueOfType<String>(json, r'valueText')!,
         changeBps: json[r'changeBps'] == null
-          ? null
-          : num.parse(json[r'changeBps'].toString()),
+            ? null
+            : num.parse('${json[r'changeBps']}'),
         changeText: mapValueOfType<String>(json, r'changeText'),
-        points: json[r'points'] is List
-          ? (json[r'points'] as List).cast<num>()
-          : null,
-        quality: CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum.fromJson(json[r'quality']),
-        n: json[r'n'] == null
-          ? null
-          : num.parse(json[r'n'].toString()),
-        nText: mapValueOfType<String>(json, r'nText'),
+        points: json[r'points'] is Iterable
+            ? (json[r'points'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
+        quality: CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum.fromJson(json[r'quality'])!,
+        n: num.parse('${json[r'n']}'),
+        nText: mapValueOfType<String>(json, r'nText')!,
         asOf: mapValueOfType<String>(json, r'asOf'),
-        insufficient: mapValueOfType<bool>(json, r'insufficient'),
-        href: mapValueOfType<String>(json, r'href'),
-        source_: mapValueOfType<String>(json, r'source'),
+        insufficient: mapValueOfType<bool>(json, r'insufficient')!,
+        href: mapValueOfType<String>(json, r'href')!,
+        source_: mapValueOfType<String>(json, r'source')!,
         disclosure: mapValueOfType<String>(json, r'disclosure'),
-        range: CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum.fromJson(json[r'range']),
-        layout: CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum.fromJson(json[r'layout']),
-        theme: CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum.fromJson(json[r'theme']),
+        range: CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum.fromJson(json[r'range'])!,
+        layout: CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum.fromJson(json[r'layout'])!,
+        theme: CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum.fromJson(json[r'theme'])!,
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketPriceWidgetPreviewResponseView> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPriceWidgetPreviewResponseView.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPriceWidgetPreviewResponseView>[];
+  static List<CreateVaultMarketPriceWidgetPreviewResponseView> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPriceWidgetPreviewResponseView>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPriceWidgetPreviewResponseView.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketPriceWidgetPreviewResponseView> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketPriceWidgetPreviewResponseView>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketPriceWidgetPreviewResponseView.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketPriceWidgetPreviewResponseView.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketPriceWidgetPreviewResponseView-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketPriceWidgetPreviewResponseView>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketPriceWidgetPreviewResponseView>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketPriceWidgetPreviewResponseView>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketPriceWidgetPreviewResponseView.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketPriceWidgetPreviewResponseView.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'title',
+    'valueText',
+    'points',
+    'quality',
+    'n',
+    'nText',
+    'insufficient',
+    'href',
+    'source',
+    'range',
+    'layout',
+    'theme',
+  };
 }
 
 
-class CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum._(this.value);
+enum CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum {
+  index_._(r'index'),
+  mark._(r'mark'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const index = CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum._(r'index');
-  static const mark = CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum._(r'mark');
+  /// Returns the instance of [CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum? fromJson(dynamic value) => CreateVaultMarketPriceWidgetPreviewResponseViewKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum].
-  static const values = <CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum>[
-    index,
-    mark,
-  ];
-
-  static CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum fromJson(dynamic value) =>
-    CreateVaultMarketPriceWidgetPreviewResponseViewKindEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum] to String,
@@ -293,9 +373,10 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewKindEnumTypeTransformer {
 
   const CreateVaultMarketPriceWidgetPreviewResponseViewKindEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum data) => data.value;
+  String encode(CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum.
+  /// Returns the instance of [CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -303,13 +384,16 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'index': return CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum.index;
+      switch (data) {
+        case r'index': return CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum.index_;
         case r'mark': return CreateVaultMarketPriceWidgetPreviewResponseViewKindEnum.mark;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -317,44 +401,49 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketPriceWidgetPreviewResponseViewKindEnumTypeTransformer] instance.
-  static CreateVaultMarketPriceWidgetPreviewResponseViewKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketPriceWidgetPreviewResponseViewKindEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum._(this.value);
+enum CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum {
+  none._(r'none'),
+  C._(r'C'),
+  A._(r'A'),
+  B._(r'B'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum._(r'none');
-  static const C = CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum._(r'C');
-  static const A = CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum._(r'A');
-  static const B = CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum._(r'B');
+  /// Returns the instance of [CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum? fromJson(dynamic value) => CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum].
-  static const values = <CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum>[
-    none,
-    C,
-    A,
-    B,
-  ];
-
-  static CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum fromJson(dynamic value) =>
-    CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum] to String,
@@ -364,9 +453,10 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnumTypeTransformer 
 
   const CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum data) => data.value;
+  String encode(CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum.
+  /// Returns the instance of [CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -374,15 +464,18 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnumTypeTransformer 
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum.none;
         case r'C': return CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum.C;
         case r'A': return CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum.A;
         case r'B': return CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnum.B;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -390,46 +483,50 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnumTypeTransformer 
     return null;
   }
 
-  /// Singleton [CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnumTypeTransformer] instance.
-  static CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketPriceWidgetPreviewResponseViewQualityEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum._(this.value);
+enum CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum {
+  n1y._(r'1y'),
+  n1m._(r'1m'),
+  n3m._(r'3m'),
+  n6m._(r'6m'),
+  n5y._(r'5y'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const n1y = CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum._(r'1y');
-  static const n1m = CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum._(r'1m');
-  static const n3m = CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum._(r'3m');
-  static const n6m = CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum._(r'6m');
-  static const n5y = CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum._(r'5y');
+  /// Returns the instance of [CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum? fromJson(dynamic value) => CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum].
-  static const values = <CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum>[
-    n1y,
-    n1m,
-    n3m,
-    n6m,
-    n5y,
-  ];
-
-  static CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum fromJson(dynamic value) =>
-    CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum] to String,
@@ -439,9 +536,10 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnumTypeTransformer {
 
   const CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum data) => data.value;
+  String encode(CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum.
+  /// Returns the instance of [CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -449,16 +547,19 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'1y': return CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum.n1y;
         case r'1m': return CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum.n1m;
         case r'3m': return CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum.n3m;
         case r'6m': return CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum.n6m;
         case r'5y': return CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnum.n5y;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -466,40 +567,47 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnumTypeTransformer] instance.
-  static CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketPriceWidgetPreviewResponseViewRangeEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum._(this.value);
+enum CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum {
+  chart._(r'chart'),
+  compact._(r'compact'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const chart = CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum._(r'chart');
-  static const compact = CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum._(r'compact');
+  /// Returns the instance of [CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum? fromJson(dynamic value) => CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum].
-  static const values = <CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum>[
-    chart,
-    compact,
-  ];
-
-  static CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum fromJson(dynamic value) =>
-    CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum] to String,
@@ -509,9 +617,10 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnumTypeTransformer {
 
   const CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum data) => data.value;
+  String encode(CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum.
+  /// Returns the instance of [CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -519,13 +628,16 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'chart': return CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum.chart;
         case r'compact': return CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnum.compact;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -533,42 +645,48 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnumTypeTransformer] instance.
-  static CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketPriceWidgetPreviewResponseViewLayoutEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum._(this.value);
+enum CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum {
+  auto._(r'auto'),
+  light._(r'light'),
+  dark._(r'dark'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const auto = CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum._(r'auto');
-  static const light = CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum._(r'light');
-  static const dark = CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum._(r'dark');
+  /// Returns the instance of [CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum? fromJson(dynamic value) => CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum].
-  static const values = <CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum>[
-    auto,
-    light,
-    dark,
-  ];
-
-  static CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum fromJson(dynamic value) =>
-    CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum] to String,
@@ -578,9 +696,10 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnumTypeTransformer {
 
   const CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum data) => data.value;
+  String encode(CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum.
+  /// Returns the instance of [CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -588,14 +707,17 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'auto': return CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum.auto;
         case r'light': return CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum.light;
         case r'dark': return CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnum.dark;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -603,8 +725,8 @@ class CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnumTypeTransformer] instance.
-  static CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketPriceWidgetPreviewResponseViewThemeEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,17 +13,17 @@ part of openapi.api;
 class ListCbxWalletPaymentReviewItem {
   /// Returns a new [ListCbxWalletPaymentReviewItem] instance.
   ListCbxWalletPaymentReviewItem({
-    @required this.id,
-    @required this.externalId,
-    @required this.payerAddress,
-    @required this.baseUnits,
-    @required this.valueCents,
+    required this.id,
+    required this.externalId,
+    required this.payerAddress,
+    required this.baseUnits,
+    required this.valueCents,
     this.riskLevel,
     this.riskExposures = const [],
     this.screeningProvider,
     this.releaseReason,
-    @required this.txSig,
-    @required this.confirmedAt,
+    required this.txSig,
+    required this.confirmedAt,
   });
 
   String id;
@@ -36,13 +36,13 @@ class ListCbxWalletPaymentReviewItem {
 
   num valueCents;
 
-  String riskLevel;
+  String? riskLevel;
 
   List<String> riskExposures;
 
-  String screeningProvider;
+  String? screeningProvider;
 
-  String releaseReason;
+  String? releaseReason;
 
   String txSig;
 
@@ -50,115 +50,163 @@ class ListCbxWalletPaymentReviewItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListCbxWalletPaymentReviewItem &&
-     other.id == id &&
-     other.externalId == externalId &&
-     other.payerAddress == payerAddress &&
-     other.baseUnits == baseUnits &&
-     other.valueCents == valueCents &&
-     other.riskLevel == riskLevel &&
-     other.riskExposures == riskExposures &&
-     other.screeningProvider == screeningProvider &&
-     other.releaseReason == releaseReason &&
-     other.txSig == txSig &&
-     other.confirmedAt == confirmedAt;
+    other.id == id &&
+    other.externalId == externalId &&
+    other.payerAddress == payerAddress &&
+    other.baseUnits == baseUnits &&
+    other.valueCents == valueCents &&
+    other.riskLevel == riskLevel &&
+    _deepEquality.equals(other.riskExposures, riskExposures) &&
+    other.screeningProvider == screeningProvider &&
+    other.releaseReason == releaseReason &&
+    other.txSig == txSig &&
+    other.confirmedAt == confirmedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (externalId == null ? 0 : externalId.hashCode) +
-    (payerAddress == null ? 0 : payerAddress.hashCode) +
-    (baseUnits == null ? 0 : baseUnits.hashCode) +
-    (valueCents == null ? 0 : valueCents.hashCode) +
-    (riskLevel == null ? 0 : riskLevel.hashCode) +
-    (riskExposures == null ? 0 : riskExposures.hashCode) +
-    (screeningProvider == null ? 0 : screeningProvider.hashCode) +
-    (releaseReason == null ? 0 : releaseReason.hashCode) +
-    (txSig == null ? 0 : txSig.hashCode) +
-    (confirmedAt == null ? 0 : confirmedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (externalId.hashCode) +
+    (payerAddress.hashCode) +
+    (baseUnits.hashCode) +
+    (valueCents.hashCode) +
+    (riskLevel == null ? 0 : riskLevel!.hashCode) +
+    (riskExposures.hashCode) +
+    (screeningProvider == null ? 0 : screeningProvider!.hashCode) +
+    (releaseReason == null ? 0 : releaseReason!.hashCode) +
+    (txSig.hashCode) +
+    (confirmedAt.hashCode);
 
   @override
   String toString() => 'ListCbxWalletPaymentReviewItem[id=$id, externalId=$externalId, payerAddress=$payerAddress, baseUnits=$baseUnits, valueCents=$valueCents, riskLevel=$riskLevel, riskExposures=$riskExposures, screeningProvider=$screeningProvider, releaseReason=$releaseReason, txSig=$txSig, confirmedAt=$confirmedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'externalId'] = externalId;
-      json[r'payerAddress'] = payerAddress;
-      json[r'baseUnits'] = baseUnits;
-      json[r'valueCents'] = valueCents;
-    if (riskLevel != null) {
-      json[r'riskLevel'] = riskLevel;
+      json[r'id'] = this.id;
+      json[r'externalId'] = this.externalId;
+      json[r'payerAddress'] = this.payerAddress;
+      json[r'baseUnits'] = this.baseUnits;
+      json[r'valueCents'] = this.valueCents;
+    if (this.riskLevel != null) {
+      json[r'riskLevel'] = this.riskLevel;
+    } else {
+      json[r'riskLevel'] = null;
     }
-      json[r'riskExposures'] = riskExposures;
-    if (screeningProvider != null) {
-      json[r'screeningProvider'] = screeningProvider;
+      json[r'riskExposures'] = this.riskExposures;
+    if (this.screeningProvider != null) {
+      json[r'screeningProvider'] = this.screeningProvider;
+    } else {
+      json[r'screeningProvider'] = null;
     }
-    if (releaseReason != null) {
-      json[r'releaseReason'] = releaseReason;
+    if (this.releaseReason != null) {
+      json[r'releaseReason'] = this.releaseReason;
+    } else {
+      json[r'releaseReason'] = null;
     }
-      json[r'txSig'] = txSig;
-      json[r'confirmedAt'] = confirmedAt;
+      json[r'txSig'] = this.txSig;
+      json[r'confirmedAt'] = this.confirmedAt;
     return json;
   }
 
   /// Returns a new [ListCbxWalletPaymentReviewItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListCbxWalletPaymentReviewItem fromJson(dynamic value) {
+  static ListCbxWalletPaymentReviewItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListCbxWalletPaymentReviewItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListCbxWalletPaymentReviewItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'externalId'), 'Required key "ListCbxWalletPaymentReviewItem[externalId]" is missing from JSON.');
+        assert(json[r'externalId'] != null, 'Required key "ListCbxWalletPaymentReviewItem[externalId]" has a null value in JSON.');
+        assert(json.containsKey(r'payerAddress'), 'Required key "ListCbxWalletPaymentReviewItem[payerAddress]" is missing from JSON.');
+        assert(json[r'payerAddress'] != null, 'Required key "ListCbxWalletPaymentReviewItem[payerAddress]" has a null value in JSON.');
+        assert(json.containsKey(r'baseUnits'), 'Required key "ListCbxWalletPaymentReviewItem[baseUnits]" is missing from JSON.');
+        assert(json[r'baseUnits'] != null, 'Required key "ListCbxWalletPaymentReviewItem[baseUnits]" has a null value in JSON.');
+        assert(json.containsKey(r'valueCents'), 'Required key "ListCbxWalletPaymentReviewItem[valueCents]" is missing from JSON.');
+        assert(json[r'valueCents'] != null, 'Required key "ListCbxWalletPaymentReviewItem[valueCents]" has a null value in JSON.');
+        assert(json.containsKey(r'riskExposures'), 'Required key "ListCbxWalletPaymentReviewItem[riskExposures]" is missing from JSON.');
+        assert(json[r'riskExposures'] != null, 'Required key "ListCbxWalletPaymentReviewItem[riskExposures]" has a null value in JSON.');
+        assert(json.containsKey(r'txSig'), 'Required key "ListCbxWalletPaymentReviewItem[txSig]" is missing from JSON.');
+        assert(json[r'txSig'] != null, 'Required key "ListCbxWalletPaymentReviewItem[txSig]" has a null value in JSON.');
+        assert(json.containsKey(r'confirmedAt'), 'Required key "ListCbxWalletPaymentReviewItem[confirmedAt]" is missing from JSON.');
+        assert(json[r'confirmedAt'] != null, 'Required key "ListCbxWalletPaymentReviewItem[confirmedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListCbxWalletPaymentReviewItem(
-        id: mapValueOfType<String>(json, r'id'),
-        externalId: mapValueOfType<String>(json, r'externalId'),
-        payerAddress: mapValueOfType<String>(json, r'payerAddress'),
-        baseUnits: mapValueOfType<String>(json, r'baseUnits'),
-        valueCents: json[r'valueCents'] == null
-          ? null
-          : num.parse(json[r'valueCents'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        externalId: mapValueOfType<String>(json, r'externalId')!,
+        payerAddress: mapValueOfType<String>(json, r'payerAddress')!,
+        baseUnits: mapValueOfType<String>(json, r'baseUnits')!,
+        valueCents: num.parse('${json[r'valueCents']}'),
         riskLevel: mapValueOfType<String>(json, r'riskLevel'),
-        riskExposures: json[r'riskExposures'] is List
-          ? (json[r'riskExposures'] as List).cast<String>()
-          : null,
+        riskExposures: json[r'riskExposures'] is Iterable
+            ? (json[r'riskExposures'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         screeningProvider: mapValueOfType<String>(json, r'screeningProvider'),
         releaseReason: mapValueOfType<String>(json, r'releaseReason'),
-        txSig: mapValueOfType<String>(json, r'txSig'),
-        confirmedAt: mapValueOfType<String>(json, r'confirmedAt'),
+        txSig: mapValueOfType<String>(json, r'txSig')!,
+        confirmedAt: mapValueOfType<String>(json, r'confirmedAt')!,
       );
     }
     return null;
   }
 
-  static List<ListCbxWalletPaymentReviewItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCbxWalletPaymentReviewItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCbxWalletPaymentReviewItem>[];
+  static List<ListCbxWalletPaymentReviewItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCbxWalletPaymentReviewItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCbxWalletPaymentReviewItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListCbxWalletPaymentReviewItem> mapFromJson(dynamic json) {
     final map = <String, ListCbxWalletPaymentReviewItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListCbxWalletPaymentReviewItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListCbxWalletPaymentReviewItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListCbxWalletPaymentReviewItem-objects as value to a dart map
-  static Map<String, List<ListCbxWalletPaymentReviewItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListCbxWalletPaymentReviewItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListCbxWalletPaymentReviewItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListCbxWalletPaymentReviewItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListCbxWalletPaymentReviewItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'externalId',
+    'payerAddress',
+    'baseUnits',
+    'valueCents',
+    'riskExposures',
+    'txSig',
+    'confirmedAt',
+  };
 }
 

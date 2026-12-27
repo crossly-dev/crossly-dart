@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -23,73 +23,99 @@ class CreateWeb3TransactionResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWeb3TransactionResponse &&
-     other.filled == filled &&
-     other.cancelled == cancelled;
+    _deepEquality.equals(other.filled, filled) &&
+    _deepEquality.equals(other.cancelled, cancelled);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (filled == null ? 0 : filled.hashCode) +
-    (cancelled == null ? 0 : cancelled.hashCode);
+    // ignore: unnecessary_parenthesis
+    (filled.hashCode) +
+    (cancelled.hashCode);
 
   @override
   String toString() => 'CreateWeb3TransactionResponse[filled=$filled, cancelled=$cancelled]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'filled'] = filled;
-      json[r'cancelled'] = cancelled;
+      json[r'filled'] = this.filled;
+      json[r'cancelled'] = this.cancelled;
     return json;
   }
 
   /// Returns a new [CreateWeb3TransactionResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWeb3TransactionResponse fromJson(dynamic value) {
+  static CreateWeb3TransactionResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'filled'), 'Required key "CreateWeb3TransactionResponse[filled]" is missing from JSON.');
+        assert(json[r'filled'] != null, 'Required key "CreateWeb3TransactionResponse[filled]" has a null value in JSON.');
+        assert(json.containsKey(r'cancelled'), 'Required key "CreateWeb3TransactionResponse[cancelled]" is missing from JSON.');
+        assert(json[r'cancelled'] != null, 'Required key "CreateWeb3TransactionResponse[cancelled]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWeb3TransactionResponse(
-        filled: json[r'filled'] is List
-          ? (json[r'filled'] as List).cast<String>()
-          : null,
-        cancelled: json[r'cancelled'] is List
-          ? (json[r'cancelled'] as List).cast<String>()
-          : null,
+        filled: json[r'filled'] is Iterable
+            ? (json[r'filled'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        cancelled: json[r'cancelled'] is Iterable
+            ? (json[r'cancelled'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<CreateWeb3TransactionResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWeb3TransactionResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWeb3TransactionResponse>[];
+  static List<CreateWeb3TransactionResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWeb3TransactionResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWeb3TransactionResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWeb3TransactionResponse> mapFromJson(dynamic json) {
     final map = <String, CreateWeb3TransactionResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWeb3TransactionResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWeb3TransactionResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWeb3TransactionResponse-objects as value to a dart map
-  static Map<String, List<CreateWeb3TransactionResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWeb3TransactionResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWeb3TransactionResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWeb3TransactionResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWeb3TransactionResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'filled',
+    'cancelled',
+  };
 }
 

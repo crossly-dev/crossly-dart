@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class ListStockxCatalogVariantsItem {
   /// Returns a new [ListStockxCatalogVariantsItem] instance.
   ListStockxCatalogVariantsItem({
-    @required this.variantId,
-    @required this.size,
+    required this.variantId,
+    required this.size,
     this.gtins = const [],
   });
 
@@ -27,75 +27,104 @@ class ListStockxCatalogVariantsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListStockxCatalogVariantsItem &&
-     other.variantId == variantId &&
-     other.size == size &&
-     other.gtins == gtins;
+    other.variantId == variantId &&
+    other.size == size &&
+    _deepEquality.equals(other.gtins, gtins);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (variantId == null ? 0 : variantId.hashCode) +
-    (size == null ? 0 : size.hashCode) +
-    (gtins == null ? 0 : gtins.hashCode);
+    // ignore: unnecessary_parenthesis
+    (variantId.hashCode) +
+    (size.hashCode) +
+    (gtins.hashCode);
 
   @override
   String toString() => 'ListStockxCatalogVariantsItem[variantId=$variantId, size=$size, gtins=$gtins]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'variantId'] = variantId;
-      json[r'size'] = size;
-      json[r'gtins'] = gtins;
+      json[r'variantId'] = this.variantId;
+      json[r'size'] = this.size;
+      json[r'gtins'] = this.gtins;
     return json;
   }
 
   /// Returns a new [ListStockxCatalogVariantsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListStockxCatalogVariantsItem fromJson(dynamic value) {
+  static ListStockxCatalogVariantsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'variantId'), 'Required key "ListStockxCatalogVariantsItem[variantId]" is missing from JSON.');
+        assert(json[r'variantId'] != null, 'Required key "ListStockxCatalogVariantsItem[variantId]" has a null value in JSON.');
+        assert(json.containsKey(r'size'), 'Required key "ListStockxCatalogVariantsItem[size]" is missing from JSON.');
+        assert(json[r'size'] != null, 'Required key "ListStockxCatalogVariantsItem[size]" has a null value in JSON.');
+        assert(json.containsKey(r'gtins'), 'Required key "ListStockxCatalogVariantsItem[gtins]" is missing from JSON.');
+        assert(json[r'gtins'] != null, 'Required key "ListStockxCatalogVariantsItem[gtins]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListStockxCatalogVariantsItem(
-        variantId: mapValueOfType<String>(json, r'variantId'),
-        size: mapValueOfType<String>(json, r'size'),
-        gtins: json[r'gtins'] is List
-          ? (json[r'gtins'] as List).cast<String>()
-          : null,
+        variantId: mapValueOfType<String>(json, r'variantId')!,
+        size: mapValueOfType<String>(json, r'size')!,
+        gtins: json[r'gtins'] is Iterable
+            ? (json[r'gtins'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<ListStockxCatalogVariantsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStockxCatalogVariantsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStockxCatalogVariantsItem>[];
+  static List<ListStockxCatalogVariantsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStockxCatalogVariantsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStockxCatalogVariantsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListStockxCatalogVariantsItem> mapFromJson(dynamic json) {
     final map = <String, ListStockxCatalogVariantsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListStockxCatalogVariantsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListStockxCatalogVariantsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListStockxCatalogVariantsItem-objects as value to a dart map
-  static Map<String, List<ListStockxCatalogVariantsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListStockxCatalogVariantsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListStockxCatalogVariantsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListStockxCatalogVariantsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListStockxCatalogVariantsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'variantId',
+    'size',
+    'gtins',
+  };
 }
 

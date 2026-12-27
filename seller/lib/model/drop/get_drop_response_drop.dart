@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,22 +13,22 @@ part of openapi.api;
 class GetDropResponseDrop {
   /// Returns a new [GetDropResponseDrop] instance.
   GetDropResponseDrop({
-    @required this.id,
-    @required this.title,
-    @required this.status,
-    @required this.units,
-    @required this.eligibility,
-    @required this.opensLineAt,
-    @required this.releaseAt,
+    required this.id,
+    required this.title,
+    required this.status,
+    required this.units,
+    required this.eligibility,
+    required this.opensLineAt,
+    required this.releaseAt,
     this.seedHash,
     this.seed,
-    @required this.drawVersion,
-    @required this.entries,
-    this.entryIds,
-    this.order,
-    @required this.truncated,
-    @required this.claimed,
-    @required this.seller,
+    required this.drawVersion,
+    required this.entries,
+    this.entryIds = const [],
+    this.order = const [],
+    required this.truncated,
+    required this.claimed,
+    required this.seller,
     this.listings = const [],
     this.street,
   });
@@ -48,19 +48,19 @@ class GetDropResponseDrop {
   String releaseAt;
 
   /// sha256(seed), hex; null until the line opens.
-  String seedHash;
+  String? seedHash;
 
   /// Revealed at release.
-  String seed;
+  String? seed;
 
   String drawVersion;
 
   num entries;
 
   /// Sorted entry ids and the draw order, after release (capped; `truncated` says so).
-  List<String> entryIds;
+  List<String>? entryIds;
 
-  List<String> order;
+  List<String>? order;
 
   bool truncated;
 
@@ -70,83 +70,93 @@ class GetDropResponseDrop {
 
   List<ListDropMineItemListings> listings;
 
-  ListDropMineItemStreet street;
+  ListDropMineItemStreet? street;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetDropResponseDrop &&
-     other.id == id &&
-     other.title == title &&
-     other.status == status &&
-     other.units == units &&
-     other.eligibility == eligibility &&
-     other.opensLineAt == opensLineAt &&
-     other.releaseAt == releaseAt &&
-     other.seedHash == seedHash &&
-     other.seed == seed &&
-     other.drawVersion == drawVersion &&
-     other.entries == entries &&
-     other.entryIds == entryIds &&
-     other.order == order &&
-     other.truncated == truncated &&
-     other.claimed == claimed &&
-     other.seller == seller &&
-     other.listings == listings &&
-     other.street == street;
+    other.id == id &&
+    other.title == title &&
+    other.status == status &&
+    other.units == units &&
+    other.eligibility == eligibility &&
+    other.opensLineAt == opensLineAt &&
+    other.releaseAt == releaseAt &&
+    other.seedHash == seedHash &&
+    other.seed == seed &&
+    other.drawVersion == drawVersion &&
+    other.entries == entries &&
+    _deepEquality.equals(other.entryIds, entryIds) &&
+    _deepEquality.equals(other.order, order) &&
+    other.truncated == truncated &&
+    other.claimed == claimed &&
+    other.seller == seller &&
+    _deepEquality.equals(other.listings, listings) &&
+    other.street == street;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (units == null ? 0 : units.hashCode) +
-    (eligibility == null ? 0 : eligibility.hashCode) +
-    (opensLineAt == null ? 0 : opensLineAt.hashCode) +
-    (releaseAt == null ? 0 : releaseAt.hashCode) +
-    (seedHash == null ? 0 : seedHash.hashCode) +
-    (seed == null ? 0 : seed.hashCode) +
-    (drawVersion == null ? 0 : drawVersion.hashCode) +
-    (entries == null ? 0 : entries.hashCode) +
-    (entryIds == null ? 0 : entryIds.hashCode) +
-    (order == null ? 0 : order.hashCode) +
-    (truncated == null ? 0 : truncated.hashCode) +
-    (claimed == null ? 0 : claimed.hashCode) +
-    (seller == null ? 0 : seller.hashCode) +
-    (listings == null ? 0 : listings.hashCode) +
-    (street == null ? 0 : street.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (title.hashCode) +
+    (status.hashCode) +
+    (units.hashCode) +
+    (eligibility.hashCode) +
+    (opensLineAt.hashCode) +
+    (releaseAt.hashCode) +
+    (seedHash == null ? 0 : seedHash!.hashCode) +
+    (seed == null ? 0 : seed!.hashCode) +
+    (drawVersion.hashCode) +
+    (entries.hashCode) +
+    (entryIds == null ? 0 : entryIds!.hashCode) +
+    (order == null ? 0 : order!.hashCode) +
+    (truncated.hashCode) +
+    (claimed.hashCode) +
+    (seller.hashCode) +
+    (listings.hashCode) +
+    (street == null ? 0 : street!.hashCode);
 
   @override
   String toString() => 'GetDropResponseDrop[id=$id, title=$title, status=$status, units=$units, eligibility=$eligibility, opensLineAt=$opensLineAt, releaseAt=$releaseAt, seedHash=$seedHash, seed=$seed, drawVersion=$drawVersion, entries=$entries, entryIds=$entryIds, order=$order, truncated=$truncated, claimed=$claimed, seller=$seller, listings=$listings, street=$street]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'title'] = title;
-      json[r'status'] = status;
-      json[r'units'] = units;
-      json[r'eligibility'] = eligibility;
-      json[r'opensLineAt'] = opensLineAt;
-      json[r'releaseAt'] = releaseAt;
-    if (seedHash != null) {
-      json[r'seedHash'] = seedHash;
+      json[r'id'] = this.id;
+      json[r'title'] = this.title;
+      json[r'status'] = this.status;
+      json[r'units'] = this.units;
+      json[r'eligibility'] = this.eligibility;
+      json[r'opensLineAt'] = this.opensLineAt;
+      json[r'releaseAt'] = this.releaseAt;
+    if (this.seedHash != null) {
+      json[r'seedHash'] = this.seedHash;
+    } else {
+      json[r'seedHash'] = null;
     }
-    if (seed != null) {
-      json[r'seed'] = seed;
+    if (this.seed != null) {
+      json[r'seed'] = this.seed;
+    } else {
+      json[r'seed'] = null;
     }
-      json[r'drawVersion'] = drawVersion;
-      json[r'entries'] = entries;
-    if (entryIds != null) {
-      json[r'entryIds'] = entryIds;
+      json[r'drawVersion'] = this.drawVersion;
+      json[r'entries'] = this.entries;
+    if (this.entryIds != null) {
+      json[r'entryIds'] = this.entryIds;
+    } else {
+      json[r'entryIds'] = null;
     }
-    if (order != null) {
-      json[r'order'] = order;
+    if (this.order != null) {
+      json[r'order'] = this.order;
+    } else {
+      json[r'order'] = null;
     }
-      json[r'truncated'] = truncated;
-      json[r'claimed'] = claimed;
-      json[r'seller'] = seller;
-      json[r'listings'] = listings;
-    if (street != null) {
-      json[r'street'] = street;
+      json[r'truncated'] = this.truncated;
+      json[r'claimed'] = this.claimed;
+      json[r'seller'] = this.seller;
+      json[r'listings'] = this.listings;
+    if (this.street != null) {
+      json[r'street'] = this.street;
+    } else {
+      json[r'street'] = null;
     }
     return json;
   }
@@ -154,36 +164,64 @@ class GetDropResponseDrop {
   /// Returns a new [GetDropResponseDrop] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetDropResponseDrop fromJson(dynamic value) {
+  static GetDropResponseDrop? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetDropResponseDrop[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetDropResponseDrop[id]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "GetDropResponseDrop[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "GetDropResponseDrop[title]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetDropResponseDrop[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetDropResponseDrop[status]" has a null value in JSON.');
+        assert(json.containsKey(r'units'), 'Required key "GetDropResponseDrop[units]" is missing from JSON.');
+        assert(json[r'units'] != null, 'Required key "GetDropResponseDrop[units]" has a null value in JSON.');
+        assert(json.containsKey(r'eligibility'), 'Required key "GetDropResponseDrop[eligibility]" is missing from JSON.');
+        assert(json[r'eligibility'] != null, 'Required key "GetDropResponseDrop[eligibility]" has a null value in JSON.');
+        assert(json.containsKey(r'opensLineAt'), 'Required key "GetDropResponseDrop[opensLineAt]" is missing from JSON.');
+        assert(json[r'opensLineAt'] != null, 'Required key "GetDropResponseDrop[opensLineAt]" has a null value in JSON.');
+        assert(json.containsKey(r'releaseAt'), 'Required key "GetDropResponseDrop[releaseAt]" is missing from JSON.');
+        assert(json[r'releaseAt'] != null, 'Required key "GetDropResponseDrop[releaseAt]" has a null value in JSON.');
+        assert(json.containsKey(r'drawVersion'), 'Required key "GetDropResponseDrop[drawVersion]" is missing from JSON.');
+        assert(json[r'drawVersion'] != null, 'Required key "GetDropResponseDrop[drawVersion]" has a null value in JSON.');
+        assert(json.containsKey(r'entries'), 'Required key "GetDropResponseDrop[entries]" is missing from JSON.');
+        assert(json[r'entries'] != null, 'Required key "GetDropResponseDrop[entries]" has a null value in JSON.');
+        assert(json.containsKey(r'truncated'), 'Required key "GetDropResponseDrop[truncated]" is missing from JSON.');
+        assert(json[r'truncated'] != null, 'Required key "GetDropResponseDrop[truncated]" has a null value in JSON.');
+        assert(json.containsKey(r'claimed'), 'Required key "GetDropResponseDrop[claimed]" is missing from JSON.');
+        assert(json[r'claimed'] != null, 'Required key "GetDropResponseDrop[claimed]" has a null value in JSON.');
+        assert(json.containsKey(r'seller'), 'Required key "GetDropResponseDrop[seller]" is missing from JSON.');
+        assert(json[r'seller'] != null, 'Required key "GetDropResponseDrop[seller]" has a null value in JSON.');
+        assert(json.containsKey(r'listings'), 'Required key "GetDropResponseDrop[listings]" is missing from JSON.');
+        assert(json[r'listings'] != null, 'Required key "GetDropResponseDrop[listings]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetDropResponseDrop(
-        id: mapValueOfType<String>(json, r'id'),
-        title: mapValueOfType<String>(json, r'title'),
-        status: GetDropResponseDropStatusEnum.fromJson(json[r'status']),
-        units: json[r'units'] == null
-          ? null
-          : num.parse(json[r'units'].toString()),
-        eligibility: GetDropResponseDropEligibilityEnum.fromJson(json[r'eligibility']),
-        opensLineAt: mapValueOfType<String>(json, r'opensLineAt'),
-        releaseAt: mapValueOfType<String>(json, r'releaseAt'),
+        id: mapValueOfType<String>(json, r'id')!,
+        title: mapValueOfType<String>(json, r'title')!,
+        status: GetDropResponseDropStatusEnum.fromJson(json[r'status'])!,
+        units: num.parse('${json[r'units']}'),
+        eligibility: GetDropResponseDropEligibilityEnum.fromJson(json[r'eligibility'])!,
+        opensLineAt: mapValueOfType<String>(json, r'opensLineAt')!,
+        releaseAt: mapValueOfType<String>(json, r'releaseAt')!,
         seedHash: mapValueOfType<String>(json, r'seedHash'),
         seed: mapValueOfType<String>(json, r'seed'),
-        drawVersion: mapValueOfType<String>(json, r'drawVersion'),
-        entries: json[r'entries'] == null
-          ? null
-          : num.parse(json[r'entries'].toString()),
-        entryIds: json[r'entryIds'] is List
-          ? (json[r'entryIds'] as List).cast<String>()
-          : null,
-        order: json[r'order'] is List
-          ? (json[r'order'] as List).cast<String>()
-          : null,
-        truncated: mapValueOfType<bool>(json, r'truncated'),
-        claimed: json[r'claimed'] == null
-          ? null
-          : num.parse(json[r'claimed'].toString()),
-        seller: ListDropMineItemSeller.fromJson(json[r'seller']),
+        drawVersion: mapValueOfType<String>(json, r'drawVersion')!,
+        entries: num.parse('${json[r'entries']}'),
+        entryIds: json[r'entryIds'] is Iterable
+            ? (json[r'entryIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        order: json[r'order'] is Iterable
+            ? (json[r'order'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        truncated: mapValueOfType<bool>(json, r'truncated')!,
+        claimed: num.parse('${json[r'claimed']}'),
+        seller: ListDropMineItemSeller.fromJson(json[r'seller'])!,
         listings: ListDropMineItemListings.listFromJson(json[r'listings']),
         street: ListDropMineItemStreet.fromJson(json[r'street']),
       );
@@ -191,74 +229,103 @@ class GetDropResponseDrop {
     return null;
   }
 
-  static List<GetDropResponseDrop> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDropResponseDrop.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDropResponseDrop>[];
+  static List<GetDropResponseDrop> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDropResponseDrop>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDropResponseDrop.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetDropResponseDrop> mapFromJson(dynamic json) {
     final map = <String, GetDropResponseDrop>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetDropResponseDrop.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetDropResponseDrop.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetDropResponseDrop-objects as value to a dart map
-  static Map<String, List<GetDropResponseDrop>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetDropResponseDrop>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetDropResponseDrop>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetDropResponseDrop.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetDropResponseDrop.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'title',
+    'status',
+    'units',
+    'eligibility',
+    'opensLineAt',
+    'releaseAt',
+    'drawVersion',
+    'entries',
+    'truncated',
+    'claimed',
+    'seller',
+    'listings',
+  };
 }
 
 
-class GetDropResponseDropStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetDropResponseDropStatusEnum._(this.value);
+enum GetDropResponseDropStatusEnum {
+  cancelled._(r'cancelled'),
+  scheduled._(r'scheduled'),
+  closed._(r'closed'),
+  lineOpen._(r'line_open'),
+  released._(r'released'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetDropResponseDropStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cancelled = GetDropResponseDropStatusEnum._(r'cancelled');
-  static const scheduled = GetDropResponseDropStatusEnum._(r'scheduled');
-  static const closed = GetDropResponseDropStatusEnum._(r'closed');
-  static const lineOpen = GetDropResponseDropStatusEnum._(r'line_open');
-  static const released = GetDropResponseDropStatusEnum._(r'released');
+  /// Returns the instance of [GetDropResponseDropStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetDropResponseDropStatusEnum? fromJson(dynamic value) => GetDropResponseDropStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetDropResponseDropStatusEnum].
-  static const values = <GetDropResponseDropStatusEnum>[
-    cancelled,
-    scheduled,
-    closed,
-    lineOpen,
-    released,
-  ];
-
-  static GetDropResponseDropStatusEnum fromJson(dynamic value) =>
-    GetDropResponseDropStatusEnumTypeTransformer().decode(value);
-
-  static List<GetDropResponseDropStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDropResponseDropStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDropResponseDropStatusEnum>[];
+  /// Returns a [List] containing instances of [GetDropResponseDropStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetDropResponseDropStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDropResponseDropStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDropResponseDropStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetDropResponseDropStatusEnum] to String,
@@ -268,9 +335,10 @@ class GetDropResponseDropStatusEnumTypeTransformer {
 
   const GetDropResponseDropStatusEnumTypeTransformer._();
 
-  String encode(GetDropResponseDropStatusEnum data) => data.value;
+  String encode(GetDropResponseDropStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetDropResponseDropStatusEnum.
+  /// Returns the instance of [GetDropResponseDropStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -278,16 +346,19 @@ class GetDropResponseDropStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetDropResponseDropStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetDropResponseDropStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetDropResponseDropStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cancelled': return GetDropResponseDropStatusEnum.cancelled;
         case r'scheduled': return GetDropResponseDropStatusEnum.scheduled;
         case r'closed': return GetDropResponseDropStatusEnum.closed;
         case r'line_open': return GetDropResponseDropStatusEnum.lineOpen;
         case r'released': return GetDropResponseDropStatusEnum.released;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -295,40 +366,47 @@ class GetDropResponseDropStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetDropResponseDropStatusEnumTypeTransformer] instance.
-  static GetDropResponseDropStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetDropResponseDropStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class GetDropResponseDropEligibilityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetDropResponseDropEligibilityEnum._(this.value);
+enum GetDropResponseDropEligibilityEnum {
+  verified._(r'verified'),
+  signedIn._(r'signed_in'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetDropResponseDropEligibilityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const verified = GetDropResponseDropEligibilityEnum._(r'verified');
-  static const signedIn = GetDropResponseDropEligibilityEnum._(r'signed_in');
+  /// Returns the instance of [GetDropResponseDropEligibilityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetDropResponseDropEligibilityEnum? fromJson(dynamic value) => GetDropResponseDropEligibilityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetDropResponseDropEligibilityEnum].
-  static const values = <GetDropResponseDropEligibilityEnum>[
-    verified,
-    signedIn,
-  ];
-
-  static GetDropResponseDropEligibilityEnum fromJson(dynamic value) =>
-    GetDropResponseDropEligibilityEnumTypeTransformer().decode(value);
-
-  static List<GetDropResponseDropEligibilityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDropResponseDropEligibilityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDropResponseDropEligibilityEnum>[];
+  /// Returns a [List] containing instances of [GetDropResponseDropEligibilityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetDropResponseDropEligibilityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDropResponseDropEligibilityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDropResponseDropEligibilityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetDropResponseDropEligibilityEnum] to String,
@@ -338,9 +416,10 @@ class GetDropResponseDropEligibilityEnumTypeTransformer {
 
   const GetDropResponseDropEligibilityEnumTypeTransformer._();
 
-  String encode(GetDropResponseDropEligibilityEnum data) => data.value;
+  String encode(GetDropResponseDropEligibilityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetDropResponseDropEligibilityEnum.
+  /// Returns the instance of [GetDropResponseDropEligibilityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -348,13 +427,16 @@ class GetDropResponseDropEligibilityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetDropResponseDropEligibilityEnum decode(dynamic data, {bool allowNull}) {
+  GetDropResponseDropEligibilityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetDropResponseDropEligibilityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'verified': return GetDropResponseDropEligibilityEnum.verified;
         case r'signed_in': return GetDropResponseDropEligibilityEnum.signedIn;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -362,8 +444,8 @@ class GetDropResponseDropEligibilityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetDropResponseDropEligibilityEnumTypeTransformer] instance.
-  static GetDropResponseDropEligibilityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetDropResponseDropEligibilityEnumTypeTransformer? _instance;
 }
 
 

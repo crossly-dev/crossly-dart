@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class DeleteSkuPresetResponse {
   /// Returns a new [DeleteSkuPresetResponse] instance.
   DeleteSkuPresetResponse({
-    @required this.id,
-    @required this.deleted,
+    required this.id,
+    required this.deleted,
   });
 
   String id;
@@ -23,69 +23,95 @@ class DeleteSkuPresetResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is DeleteSkuPresetResponse &&
-     other.id == id &&
-     other.deleted == deleted;
+    other.id == id &&
+    other.deleted == deleted;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (deleted == null ? 0 : deleted.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (deleted.hashCode);
 
   @override
   String toString() => 'DeleteSkuPresetResponse[id=$id, deleted=$deleted]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'deleted'] = deleted;
+      json[r'id'] = this.id;
+      json[r'deleted'] = this.deleted;
     return json;
   }
 
   /// Returns a new [DeleteSkuPresetResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static DeleteSkuPresetResponse fromJson(dynamic value) {
+  static DeleteSkuPresetResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "DeleteSkuPresetResponse[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "DeleteSkuPresetResponse[id]" has a null value in JSON.');
+        assert(json.containsKey(r'deleted'), 'Required key "DeleteSkuPresetResponse[deleted]" is missing from JSON.');
+        assert(json[r'deleted'] != null, 'Required key "DeleteSkuPresetResponse[deleted]" has a null value in JSON.');
+        return true;
+      }());
+
       return DeleteSkuPresetResponse(
-        id: mapValueOfType<String>(json, r'id'),
-        deleted: mapValueOfType<bool>(json, r'deleted'),
+        id: mapValueOfType<String>(json, r'id')!,
+        deleted: mapValueOfType<bool>(json, r'deleted')!,
       );
     }
     return null;
   }
 
-  static List<DeleteSkuPresetResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(DeleteSkuPresetResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <DeleteSkuPresetResponse>[];
+  static List<DeleteSkuPresetResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <DeleteSkuPresetResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = DeleteSkuPresetResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, DeleteSkuPresetResponse> mapFromJson(dynamic json) {
     final map = <String, DeleteSkuPresetResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = DeleteSkuPresetResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = DeleteSkuPresetResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of DeleteSkuPresetResponse-objects as value to a dart map
-  static Map<String, List<DeleteSkuPresetResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<DeleteSkuPresetResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<DeleteSkuPresetResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = DeleteSkuPresetResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = DeleteSkuPresetResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'deleted',
+  };
 }
 

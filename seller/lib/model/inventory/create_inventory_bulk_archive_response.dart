@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateInventoryBulkArchiveResponse {
   /// Returns a new [CreateInventoryBulkArchiveResponse] instance.
   CreateInventoryBulkArchiveResponse({
-    @required this.success,
-    @required this.archived,
-    @required this.bulkJobId,
+    required this.success,
+    required this.archived,
+    required this.bulkJobId,
   });
 
   bool success;
@@ -26,75 +26,102 @@ class CreateInventoryBulkArchiveResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateInventoryBulkArchiveResponse &&
-     other.success == success &&
-     other.archived == archived &&
-     other.bulkJobId == bulkJobId;
+    other.success == success &&
+    other.archived == archived &&
+    other.bulkJobId == bulkJobId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (success == null ? 0 : success.hashCode) +
-    (archived == null ? 0 : archived.hashCode) +
-    (bulkJobId == null ? 0 : bulkJobId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (success.hashCode) +
+    (archived.hashCode) +
+    (bulkJobId.hashCode);
 
   @override
   String toString() => 'CreateInventoryBulkArchiveResponse[success=$success, archived=$archived, bulkJobId=$bulkJobId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'success'] = success;
-      json[r'archived'] = archived;
-      json[r'bulkJobId'] = bulkJobId;
+      json[r'success'] = this.success;
+      json[r'archived'] = this.archived;
+      json[r'bulkJobId'] = this.bulkJobId;
     return json;
   }
 
   /// Returns a new [CreateInventoryBulkArchiveResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateInventoryBulkArchiveResponse fromJson(dynamic value) {
+  static CreateInventoryBulkArchiveResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'success'), 'Required key "CreateInventoryBulkArchiveResponse[success]" is missing from JSON.');
+        assert(json[r'success'] != null, 'Required key "CreateInventoryBulkArchiveResponse[success]" has a null value in JSON.');
+        assert(json.containsKey(r'archived'), 'Required key "CreateInventoryBulkArchiveResponse[archived]" is missing from JSON.');
+        assert(json[r'archived'] != null, 'Required key "CreateInventoryBulkArchiveResponse[archived]" has a null value in JSON.');
+        assert(json.containsKey(r'bulkJobId'), 'Required key "CreateInventoryBulkArchiveResponse[bulkJobId]" is missing from JSON.');
+        assert(json[r'bulkJobId'] != null, 'Required key "CreateInventoryBulkArchiveResponse[bulkJobId]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateInventoryBulkArchiveResponse(
-        success: mapValueOfType<bool>(json, r'success'),
-        archived: json[r'archived'] == null
-          ? null
-          : num.parse(json[r'archived'].toString()),
-        bulkJobId: mapValueOfType<String>(json, r'bulkJobId'),
+        success: mapValueOfType<bool>(json, r'success')!,
+        archived: num.parse('${json[r'archived']}'),
+        bulkJobId: mapValueOfType<String>(json, r'bulkJobId')!,
       );
     }
     return null;
   }
 
-  static List<CreateInventoryBulkArchiveResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateInventoryBulkArchiveResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateInventoryBulkArchiveResponse>[];
+  static List<CreateInventoryBulkArchiveResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateInventoryBulkArchiveResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateInventoryBulkArchiveResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateInventoryBulkArchiveResponse> mapFromJson(dynamic json) {
     final map = <String, CreateInventoryBulkArchiveResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateInventoryBulkArchiveResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateInventoryBulkArchiveResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateInventoryBulkArchiveResponse-objects as value to a dart map
-  static Map<String, List<CreateInventoryBulkArchiveResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateInventoryBulkArchiveResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateInventoryBulkArchiveResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateInventoryBulkArchiveResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateInventoryBulkArchiveResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'success',
+    'archived',
+    'bulkJobId',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class ListCustomersItem {
   /// Returns a new [ListCustomersItem] instance.
   ListCustomersItem({
-    @required this.normalizedHandle,
+    required this.normalizedHandle,
     this.platforms = const [],
-    @required this.totalOrders,
-    @required this.totalSpent,
+    required this.totalOrders,
+    required this.totalSpent,
     this.avatarUrl,
     this.displayName,
     this.bestRating,
@@ -30,50 +30,56 @@ class ListCustomersItem {
 
   num totalSpent;
 
-  String avatarUrl;
+  String? avatarUrl;
 
-  String displayName;
+  String? displayName;
 
-  GetCustomerResolveResponseBestRating bestRating;
+  GetCustomerResolveResponseBestRating? bestRating;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListCustomersItem &&
-     other.normalizedHandle == normalizedHandle &&
-     other.platforms == platforms &&
-     other.totalOrders == totalOrders &&
-     other.totalSpent == totalSpent &&
-     other.avatarUrl == avatarUrl &&
-     other.displayName == displayName &&
-     other.bestRating == bestRating;
+    other.normalizedHandle == normalizedHandle &&
+    _deepEquality.equals(other.platforms, platforms) &&
+    other.totalOrders == totalOrders &&
+    other.totalSpent == totalSpent &&
+    other.avatarUrl == avatarUrl &&
+    other.displayName == displayName &&
+    other.bestRating == bestRating;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (normalizedHandle == null ? 0 : normalizedHandle.hashCode) +
-    (platforms == null ? 0 : platforms.hashCode) +
-    (totalOrders == null ? 0 : totalOrders.hashCode) +
-    (totalSpent == null ? 0 : totalSpent.hashCode) +
-    (avatarUrl == null ? 0 : avatarUrl.hashCode) +
-    (displayName == null ? 0 : displayName.hashCode) +
-    (bestRating == null ? 0 : bestRating.hashCode);
+    // ignore: unnecessary_parenthesis
+    (normalizedHandle.hashCode) +
+    (platforms.hashCode) +
+    (totalOrders.hashCode) +
+    (totalSpent.hashCode) +
+    (avatarUrl == null ? 0 : avatarUrl!.hashCode) +
+    (displayName == null ? 0 : displayName!.hashCode) +
+    (bestRating == null ? 0 : bestRating!.hashCode);
 
   @override
   String toString() => 'ListCustomersItem[normalizedHandle=$normalizedHandle, platforms=$platforms, totalOrders=$totalOrders, totalSpent=$totalSpent, avatarUrl=$avatarUrl, displayName=$displayName, bestRating=$bestRating]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'normalizedHandle'] = normalizedHandle;
-      json[r'platforms'] = platforms;
-      json[r'totalOrders'] = totalOrders;
-      json[r'totalSpent'] = totalSpent;
-    if (avatarUrl != null) {
-      json[r'avatarUrl'] = avatarUrl;
+      json[r'normalizedHandle'] = this.normalizedHandle;
+      json[r'platforms'] = this.platforms;
+      json[r'totalOrders'] = this.totalOrders;
+      json[r'totalSpent'] = this.totalSpent;
+    if (this.avatarUrl != null) {
+      json[r'avatarUrl'] = this.avatarUrl;
+    } else {
+      json[r'avatarUrl'] = null;
     }
-    if (displayName != null) {
-      json[r'displayName'] = displayName;
+    if (this.displayName != null) {
+      json[r'displayName'] = this.displayName;
+    } else {
+      json[r'displayName'] = null;
     }
-    if (bestRating != null) {
-      json[r'bestRating'] = bestRating;
+    if (this.bestRating != null) {
+      json[r'bestRating'] = this.bestRating;
+    } else {
+      json[r'bestRating'] = null;
     }
     return json;
   }
@@ -81,20 +87,32 @@ class ListCustomersItem {
   /// Returns a new [ListCustomersItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListCustomersItem fromJson(dynamic value) {
+  static ListCustomersItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'normalizedHandle'), 'Required key "ListCustomersItem[normalizedHandle]" is missing from JSON.');
+        assert(json[r'normalizedHandle'] != null, 'Required key "ListCustomersItem[normalizedHandle]" has a null value in JSON.');
+        assert(json.containsKey(r'platforms'), 'Required key "ListCustomersItem[platforms]" is missing from JSON.');
+        assert(json[r'platforms'] != null, 'Required key "ListCustomersItem[platforms]" has a null value in JSON.');
+        assert(json.containsKey(r'totalOrders'), 'Required key "ListCustomersItem[totalOrders]" is missing from JSON.');
+        assert(json[r'totalOrders'] != null, 'Required key "ListCustomersItem[totalOrders]" has a null value in JSON.');
+        assert(json.containsKey(r'totalSpent'), 'Required key "ListCustomersItem[totalSpent]" is missing from JSON.');
+        assert(json[r'totalSpent'] != null, 'Required key "ListCustomersItem[totalSpent]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListCustomersItem(
-        normalizedHandle: mapValueOfType<String>(json, r'normalizedHandle'),
-        platforms: json[r'platforms'] is List
-          ? (json[r'platforms'] as List).cast<String>()
-          : null,
-        totalOrders: json[r'totalOrders'] == null
-          ? null
-          : num.parse(json[r'totalOrders'].toString()),
-        totalSpent: json[r'totalSpent'] == null
-          ? null
-          : num.parse(json[r'totalSpent'].toString()),
+        normalizedHandle: mapValueOfType<String>(json, r'normalizedHandle')!,
+        platforms: json[r'platforms'] is Iterable
+            ? (json[r'platforms'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        totalOrders: num.parse('${json[r'totalOrders']}'),
+        totalSpent: num.parse('${json[r'totalSpent']}'),
         avatarUrl: mapValueOfType<String>(json, r'avatarUrl'),
         displayName: mapValueOfType<String>(json, r'displayName'),
         bestRating: GetCustomerResolveResponseBestRating.fromJson(json[r'bestRating']),
@@ -103,36 +121,52 @@ class ListCustomersItem {
     return null;
   }
 
-  static List<ListCustomersItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCustomersItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCustomersItem>[];
+  static List<ListCustomersItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCustomersItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCustomersItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListCustomersItem> mapFromJson(dynamic json) {
     final map = <String, ListCustomersItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListCustomersItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListCustomersItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListCustomersItem-objects as value to a dart map
-  static Map<String, List<ListCustomersItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListCustomersItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListCustomersItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListCustomersItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListCustomersItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'normalizedHandle',
+    'platforms',
+    'totalOrders',
+    'totalSpent',
+  };
 }
 

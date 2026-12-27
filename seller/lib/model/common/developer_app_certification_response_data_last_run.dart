@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class DeveloperAppCertificationResponseDataLastRun {
   /// Returns a new [DeveloperAppCertificationResponseDataLastRun] instance.
   DeveloperAppCertificationResponseDataLastRun({
-    @required this.id,
-    @required this.phase,
+    required this.id,
+    required this.phase,
     this.finishedAt,
   });
 
@@ -22,30 +22,32 @@ class DeveloperAppCertificationResponseDataLastRun {
 
   String phase;
 
-  String finishedAt;
+  String? finishedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is DeveloperAppCertificationResponseDataLastRun &&
-     other.id == id &&
-     other.phase == phase &&
-     other.finishedAt == finishedAt;
+    other.id == id &&
+    other.phase == phase &&
+    other.finishedAt == finishedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (phase == null ? 0 : phase.hashCode) +
-    (finishedAt == null ? 0 : finishedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (phase.hashCode) +
+    (finishedAt == null ? 0 : finishedAt!.hashCode);
 
   @override
   String toString() => 'DeveloperAppCertificationResponseDataLastRun[id=$id, phase=$phase, finishedAt=$finishedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'phase'] = phase;
-    if (finishedAt != null) {
-      json[r'finishedAt'] = finishedAt;
+      json[r'id'] = this.id;
+      json[r'phase'] = this.phase;
+    if (this.finishedAt != null) {
+      json[r'finishedAt'] = this.finishedAt;
+    } else {
+      json[r'finishedAt'] = null;
     }
     return json;
   }
@@ -53,48 +55,74 @@ class DeveloperAppCertificationResponseDataLastRun {
   /// Returns a new [DeveloperAppCertificationResponseDataLastRun] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static DeveloperAppCertificationResponseDataLastRun fromJson(dynamic value) {
+  static DeveloperAppCertificationResponseDataLastRun? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "DeveloperAppCertificationResponseDataLastRun[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "DeveloperAppCertificationResponseDataLastRun[id]" has a null value in JSON.');
+        assert(json.containsKey(r'phase'), 'Required key "DeveloperAppCertificationResponseDataLastRun[phase]" is missing from JSON.');
+        assert(json[r'phase'] != null, 'Required key "DeveloperAppCertificationResponseDataLastRun[phase]" has a null value in JSON.');
+        return true;
+      }());
+
       return DeveloperAppCertificationResponseDataLastRun(
-        id: mapValueOfType<String>(json, r'id'),
-        phase: mapValueOfType<String>(json, r'phase'),
+        id: mapValueOfType<String>(json, r'id')!,
+        phase: mapValueOfType<String>(json, r'phase')!,
         finishedAt: mapValueOfType<String>(json, r'finishedAt'),
       );
     }
     return null;
   }
 
-  static List<DeveloperAppCertificationResponseDataLastRun> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(DeveloperAppCertificationResponseDataLastRun.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <DeveloperAppCertificationResponseDataLastRun>[];
+  static List<DeveloperAppCertificationResponseDataLastRun> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <DeveloperAppCertificationResponseDataLastRun>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = DeveloperAppCertificationResponseDataLastRun.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, DeveloperAppCertificationResponseDataLastRun> mapFromJson(dynamic json) {
     final map = <String, DeveloperAppCertificationResponseDataLastRun>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = DeveloperAppCertificationResponseDataLastRun.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = DeveloperAppCertificationResponseDataLastRun.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of DeveloperAppCertificationResponseDataLastRun-objects as value to a dart map
-  static Map<String, List<DeveloperAppCertificationResponseDataLastRun>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<DeveloperAppCertificationResponseDataLastRun>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<DeveloperAppCertificationResponseDataLastRun>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = DeveloperAppCertificationResponseDataLastRun.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = DeveloperAppCertificationResponseDataLastRun.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'phase',
+  };
 }
 

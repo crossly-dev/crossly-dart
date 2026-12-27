@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class GetCreatorEarningReconcileResponseRails {
   /// Returns a new [GetCreatorEarningReconcileResponseRails] instance.
   GetCreatorEarningReconcileResponseRails({
-    @required this.rail,
-    @required this.unit,
-    @required this.available,
-    @required this.paid,
-    @required this.reversed,
-    @required this.net,
-    @required this.count,
+    required this.rail,
+    required this.unit,
+    required this.available,
+    required this.paid,
+    required this.reversed,
+    required this.net,
+    required this.count,
   });
 
   GetCreatorEarningReconcileResponseRailsRailEnum rail;
@@ -38,125 +38,170 @@ class GetCreatorEarningReconcileResponseRails {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCreatorEarningReconcileResponseRails &&
-     other.rail == rail &&
-     other.unit == unit &&
-     other.available == available &&
-     other.paid == paid &&
-     other.reversed == reversed &&
-     other.net == net &&
-     other.count == count;
+    other.rail == rail &&
+    other.unit == unit &&
+    other.available == available &&
+    other.paid == paid &&
+    other.reversed == reversed &&
+    other.net == net &&
+    other.count == count;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (rail == null ? 0 : rail.hashCode) +
-    (unit == null ? 0 : unit.hashCode) +
-    (available == null ? 0 : available.hashCode) +
-    (paid == null ? 0 : paid.hashCode) +
-    (reversed == null ? 0 : reversed.hashCode) +
-    (net == null ? 0 : net.hashCode) +
-    (count == null ? 0 : count.hashCode);
+    // ignore: unnecessary_parenthesis
+    (rail.hashCode) +
+    (unit.hashCode) +
+    (available.hashCode) +
+    (paid.hashCode) +
+    (reversed.hashCode) +
+    (net.hashCode) +
+    (count.hashCode);
 
   @override
   String toString() => 'GetCreatorEarningReconcileResponseRails[rail=$rail, unit=$unit, available=$available, paid=$paid, reversed=$reversed, net=$net, count=$count]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'rail'] = rail;
-      json[r'unit'] = unit;
-      json[r'available'] = available;
-      json[r'paid'] = paid;
-      json[r'reversed'] = reversed;
-      json[r'net'] = net;
-      json[r'count'] = count;
+      json[r'rail'] = this.rail;
+      json[r'unit'] = this.unit;
+      json[r'available'] = this.available;
+      json[r'paid'] = this.paid;
+      json[r'reversed'] = this.reversed;
+      json[r'net'] = this.net;
+      json[r'count'] = this.count;
     return json;
   }
 
   /// Returns a new [GetCreatorEarningReconcileResponseRails] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetCreatorEarningReconcileResponseRails fromJson(dynamic value) {
+  static GetCreatorEarningReconcileResponseRails? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'rail'), 'Required key "GetCreatorEarningReconcileResponseRails[rail]" is missing from JSON.');
+        assert(json[r'rail'] != null, 'Required key "GetCreatorEarningReconcileResponseRails[rail]" has a null value in JSON.');
+        assert(json.containsKey(r'unit'), 'Required key "GetCreatorEarningReconcileResponseRails[unit]" is missing from JSON.');
+        assert(json[r'unit'] != null, 'Required key "GetCreatorEarningReconcileResponseRails[unit]" has a null value in JSON.');
+        assert(json.containsKey(r'available'), 'Required key "GetCreatorEarningReconcileResponseRails[available]" is missing from JSON.');
+        assert(json[r'available'] != null, 'Required key "GetCreatorEarningReconcileResponseRails[available]" has a null value in JSON.');
+        assert(json.containsKey(r'paid'), 'Required key "GetCreatorEarningReconcileResponseRails[paid]" is missing from JSON.');
+        assert(json[r'paid'] != null, 'Required key "GetCreatorEarningReconcileResponseRails[paid]" has a null value in JSON.');
+        assert(json.containsKey(r'reversed'), 'Required key "GetCreatorEarningReconcileResponseRails[reversed]" is missing from JSON.');
+        assert(json[r'reversed'] != null, 'Required key "GetCreatorEarningReconcileResponseRails[reversed]" has a null value in JSON.');
+        assert(json.containsKey(r'net'), 'Required key "GetCreatorEarningReconcileResponseRails[net]" is missing from JSON.');
+        assert(json[r'net'] != null, 'Required key "GetCreatorEarningReconcileResponseRails[net]" has a null value in JSON.');
+        assert(json.containsKey(r'count'), 'Required key "GetCreatorEarningReconcileResponseRails[count]" is missing from JSON.');
+        assert(json[r'count'] != null, 'Required key "GetCreatorEarningReconcileResponseRails[count]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetCreatorEarningReconcileResponseRails(
-        rail: GetCreatorEarningReconcileResponseRailsRailEnum.fromJson(json[r'rail']),
-        unit: GetCreatorEarningReconcileResponseRailsUnitEnum.fromJson(json[r'unit']),
-        available: mapValueOfType<String>(json, r'available'),
-        paid: mapValueOfType<String>(json, r'paid'),
-        reversed: mapValueOfType<String>(json, r'reversed'),
-        net: mapValueOfType<String>(json, r'net'),
-        count: json[r'count'] == null
-          ? null
-          : num.parse(json[r'count'].toString()),
+        rail: GetCreatorEarningReconcileResponseRailsRailEnum.fromJson(json[r'rail'])!,
+        unit: GetCreatorEarningReconcileResponseRailsUnitEnum.fromJson(json[r'unit'])!,
+        available: mapValueOfType<String>(json, r'available')!,
+        paid: mapValueOfType<String>(json, r'paid')!,
+        reversed: mapValueOfType<String>(json, r'reversed')!,
+        net: mapValueOfType<String>(json, r'net')!,
+        count: num.parse('${json[r'count']}'),
       );
     }
     return null;
   }
 
-  static List<GetCreatorEarningReconcileResponseRails> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCreatorEarningReconcileResponseRails.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCreatorEarningReconcileResponseRails>[];
+  static List<GetCreatorEarningReconcileResponseRails> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCreatorEarningReconcileResponseRails>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCreatorEarningReconcileResponseRails.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetCreatorEarningReconcileResponseRails> mapFromJson(dynamic json) {
     final map = <String, GetCreatorEarningReconcileResponseRails>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetCreatorEarningReconcileResponseRails.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetCreatorEarningReconcileResponseRails.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetCreatorEarningReconcileResponseRails-objects as value to a dart map
-  static Map<String, List<GetCreatorEarningReconcileResponseRails>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetCreatorEarningReconcileResponseRails>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetCreatorEarningReconcileResponseRails>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetCreatorEarningReconcileResponseRails.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetCreatorEarningReconcileResponseRails.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'rail',
+    'unit',
+    'available',
+    'paid',
+    'reversed',
+    'net',
+    'count',
+  };
 }
 
 
-class GetCreatorEarningReconcileResponseRailsRailEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetCreatorEarningReconcileResponseRailsRailEnum._(this.value);
+enum GetCreatorEarningReconcileResponseRailsRailEnum {
+  cash._(r'cash'),
+  cosm._(r'cosm'),
+  cbx._(r'cbx'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetCreatorEarningReconcileResponseRailsRailEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cash = GetCreatorEarningReconcileResponseRailsRailEnum._(r'cash');
-  static const cosm = GetCreatorEarningReconcileResponseRailsRailEnum._(r'cosm');
-  static const cbx = GetCreatorEarningReconcileResponseRailsRailEnum._(r'cbx');
+  /// Returns the instance of [GetCreatorEarningReconcileResponseRailsRailEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetCreatorEarningReconcileResponseRailsRailEnum? fromJson(dynamic value) => GetCreatorEarningReconcileResponseRailsRailEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetCreatorEarningReconcileResponseRailsRailEnum].
-  static const values = <GetCreatorEarningReconcileResponseRailsRailEnum>[
-    cash,
-    cosm,
-    cbx,
-  ];
-
-  static GetCreatorEarningReconcileResponseRailsRailEnum fromJson(dynamic value) =>
-    GetCreatorEarningReconcileResponseRailsRailEnumTypeTransformer().decode(value);
-
-  static List<GetCreatorEarningReconcileResponseRailsRailEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCreatorEarningReconcileResponseRailsRailEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCreatorEarningReconcileResponseRailsRailEnum>[];
+  /// Returns a [List] containing instances of [GetCreatorEarningReconcileResponseRailsRailEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetCreatorEarningReconcileResponseRailsRailEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCreatorEarningReconcileResponseRailsRailEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCreatorEarningReconcileResponseRailsRailEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetCreatorEarningReconcileResponseRailsRailEnum] to String,
@@ -166,9 +211,10 @@ class GetCreatorEarningReconcileResponseRailsRailEnumTypeTransformer {
 
   const GetCreatorEarningReconcileResponseRailsRailEnumTypeTransformer._();
 
-  String encode(GetCreatorEarningReconcileResponseRailsRailEnum data) => data.value;
+  String encode(GetCreatorEarningReconcileResponseRailsRailEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetCreatorEarningReconcileResponseRailsRailEnum.
+  /// Returns the instance of [GetCreatorEarningReconcileResponseRailsRailEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -176,14 +222,17 @@ class GetCreatorEarningReconcileResponseRailsRailEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetCreatorEarningReconcileResponseRailsRailEnum decode(dynamic data, {bool allowNull}) {
+  GetCreatorEarningReconcileResponseRailsRailEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetCreatorEarningReconcileResponseRailsRailEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cash': return GetCreatorEarningReconcileResponseRailsRailEnum.cash;
         case r'cosm': return GetCreatorEarningReconcileResponseRailsRailEnum.cosm;
         case r'cbx': return GetCreatorEarningReconcileResponseRailsRailEnum.cbx;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -191,42 +240,48 @@ class GetCreatorEarningReconcileResponseRailsRailEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetCreatorEarningReconcileResponseRailsRailEnumTypeTransformer] instance.
-  static GetCreatorEarningReconcileResponseRailsRailEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetCreatorEarningReconcileResponseRailsRailEnumTypeTransformer? _instance;
 }
 
 
 
-class GetCreatorEarningReconcileResponseRailsUnitEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetCreatorEarningReconcileResponseRailsUnitEnum._(this.value);
+enum GetCreatorEarningReconcileResponseRailsUnitEnum {
+  cbxBaseUnits._(r'cbx_base_units'),
+  usdCents._(r'usd_cents'),
+  cosmBaseUnits._(r'cosm_base_units'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetCreatorEarningReconcileResponseRailsUnitEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cbxBaseUnits = GetCreatorEarningReconcileResponseRailsUnitEnum._(r'cbx_base_units');
-  static const usdCents = GetCreatorEarningReconcileResponseRailsUnitEnum._(r'usd_cents');
-  static const cosmBaseUnits = GetCreatorEarningReconcileResponseRailsUnitEnum._(r'cosm_base_units');
+  /// Returns the instance of [GetCreatorEarningReconcileResponseRailsUnitEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetCreatorEarningReconcileResponseRailsUnitEnum? fromJson(dynamic value) => GetCreatorEarningReconcileResponseRailsUnitEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetCreatorEarningReconcileResponseRailsUnitEnum].
-  static const values = <GetCreatorEarningReconcileResponseRailsUnitEnum>[
-    cbxBaseUnits,
-    usdCents,
-    cosmBaseUnits,
-  ];
-
-  static GetCreatorEarningReconcileResponseRailsUnitEnum fromJson(dynamic value) =>
-    GetCreatorEarningReconcileResponseRailsUnitEnumTypeTransformer().decode(value);
-
-  static List<GetCreatorEarningReconcileResponseRailsUnitEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCreatorEarningReconcileResponseRailsUnitEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCreatorEarningReconcileResponseRailsUnitEnum>[];
+  /// Returns a [List] containing instances of [GetCreatorEarningReconcileResponseRailsUnitEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetCreatorEarningReconcileResponseRailsUnitEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCreatorEarningReconcileResponseRailsUnitEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCreatorEarningReconcileResponseRailsUnitEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetCreatorEarningReconcileResponseRailsUnitEnum] to String,
@@ -236,9 +291,10 @@ class GetCreatorEarningReconcileResponseRailsUnitEnumTypeTransformer {
 
   const GetCreatorEarningReconcileResponseRailsUnitEnumTypeTransformer._();
 
-  String encode(GetCreatorEarningReconcileResponseRailsUnitEnum data) => data.value;
+  String encode(GetCreatorEarningReconcileResponseRailsUnitEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetCreatorEarningReconcileResponseRailsUnitEnum.
+  /// Returns the instance of [GetCreatorEarningReconcileResponseRailsUnitEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -246,14 +302,17 @@ class GetCreatorEarningReconcileResponseRailsUnitEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetCreatorEarningReconcileResponseRailsUnitEnum decode(dynamic data, {bool allowNull}) {
+  GetCreatorEarningReconcileResponseRailsUnitEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetCreatorEarningReconcileResponseRailsUnitEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cbx_base_units': return GetCreatorEarningReconcileResponseRailsUnitEnum.cbxBaseUnits;
         case r'usd_cents': return GetCreatorEarningReconcileResponseRailsUnitEnum.usdCents;
         case r'cosm_base_units': return GetCreatorEarningReconcileResponseRailsUnitEnum.cosmBaseUnits;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -261,8 +320,8 @@ class GetCreatorEarningReconcileResponseRailsUnitEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetCreatorEarningReconcileResponseRailsUnitEnumTypeTransformer] instance.
-  static GetCreatorEarningReconcileResponseRailsUnitEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetCreatorEarningReconcileResponseRailsUnitEnumTypeTransformer? _instance;
 }
 
 

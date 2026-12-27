@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,14 +13,14 @@ part of openapi.api;
 class GetBookTaxProfileResponseData {
   /// Returns a new [GetBookTaxProfileResponseData] instance.
   GetBookTaxProfileResponseData({
-    @required this.exists,
-    @required this.timezone,
+    required this.exists,
+    required this.timezone,
     this.filingStatus,
     this.state,
-    @required this.setAsideRateBps,
+    required this.setAsideRateBps,
     this.federalRateBps,
     this.stateRateBps,
-    @required this.accountingMethod,
+    required this.accountingMethod,
     this.businessName,
     this.ein,
     this.address,
@@ -31,89 +31,105 @@ class GetBookTaxProfileResponseData {
 
   String timezone;
 
-  String filingStatus;
+  String? filingStatus;
 
-  String state;
+  String? state;
 
   num setAsideRateBps;
 
-  num federalRateBps;
+  num? federalRateBps;
 
-  num stateRateBps;
+  num? stateRateBps;
 
   String accountingMethod;
 
-  String businessName;
+  String? businessName;
 
-  String ein;
+  String? ein;
 
-  String address;
+  String? address;
 
-  String updatedAt;
+  String? updatedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBookTaxProfileResponseData &&
-     other.exists == exists &&
-     other.timezone == timezone &&
-     other.filingStatus == filingStatus &&
-     other.state == state &&
-     other.setAsideRateBps == setAsideRateBps &&
-     other.federalRateBps == federalRateBps &&
-     other.stateRateBps == stateRateBps &&
-     other.accountingMethod == accountingMethod &&
-     other.businessName == businessName &&
-     other.ein == ein &&
-     other.address == address &&
-     other.updatedAt == updatedAt;
+    other.exists == exists &&
+    other.timezone == timezone &&
+    other.filingStatus == filingStatus &&
+    other.state == state &&
+    other.setAsideRateBps == setAsideRateBps &&
+    other.federalRateBps == federalRateBps &&
+    other.stateRateBps == stateRateBps &&
+    other.accountingMethod == accountingMethod &&
+    other.businessName == businessName &&
+    other.ein == ein &&
+    other.address == address &&
+    other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (exists == null ? 0 : exists.hashCode) +
-    (timezone == null ? 0 : timezone.hashCode) +
-    (filingStatus == null ? 0 : filingStatus.hashCode) +
-    (state == null ? 0 : state.hashCode) +
-    (setAsideRateBps == null ? 0 : setAsideRateBps.hashCode) +
-    (federalRateBps == null ? 0 : federalRateBps.hashCode) +
-    (stateRateBps == null ? 0 : stateRateBps.hashCode) +
-    (accountingMethod == null ? 0 : accountingMethod.hashCode) +
-    (businessName == null ? 0 : businessName.hashCode) +
-    (ein == null ? 0 : ein.hashCode) +
-    (address == null ? 0 : address.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (exists.hashCode) +
+    (timezone.hashCode) +
+    (filingStatus == null ? 0 : filingStatus!.hashCode) +
+    (state == null ? 0 : state!.hashCode) +
+    (setAsideRateBps.hashCode) +
+    (federalRateBps == null ? 0 : federalRateBps!.hashCode) +
+    (stateRateBps == null ? 0 : stateRateBps!.hashCode) +
+    (accountingMethod.hashCode) +
+    (businessName == null ? 0 : businessName!.hashCode) +
+    (ein == null ? 0 : ein!.hashCode) +
+    (address == null ? 0 : address!.hashCode) +
+    (updatedAt == null ? 0 : updatedAt!.hashCode);
 
   @override
   String toString() => 'GetBookTaxProfileResponseData[exists=$exists, timezone=$timezone, filingStatus=$filingStatus, state=$state, setAsideRateBps=$setAsideRateBps, federalRateBps=$federalRateBps, stateRateBps=$stateRateBps, accountingMethod=$accountingMethod, businessName=$businessName, ein=$ein, address=$address, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'exists'] = exists;
-      json[r'timezone'] = timezone;
-    if (filingStatus != null) {
-      json[r'filingStatus'] = filingStatus;
+      json[r'exists'] = this.exists;
+      json[r'timezone'] = this.timezone;
+    if (this.filingStatus != null) {
+      json[r'filingStatus'] = this.filingStatus;
+    } else {
+      json[r'filingStatus'] = null;
     }
-    if (state != null) {
-      json[r'state'] = state;
+    if (this.state != null) {
+      json[r'state'] = this.state;
+    } else {
+      json[r'state'] = null;
     }
-      json[r'setAsideRateBps'] = setAsideRateBps;
-    if (federalRateBps != null) {
-      json[r'federalRateBps'] = federalRateBps;
+      json[r'setAsideRateBps'] = this.setAsideRateBps;
+    if (this.federalRateBps != null) {
+      json[r'federalRateBps'] = this.federalRateBps;
+    } else {
+      json[r'federalRateBps'] = null;
     }
-    if (stateRateBps != null) {
-      json[r'stateRateBps'] = stateRateBps;
+    if (this.stateRateBps != null) {
+      json[r'stateRateBps'] = this.stateRateBps;
+    } else {
+      json[r'stateRateBps'] = null;
     }
-      json[r'accountingMethod'] = accountingMethod;
-    if (businessName != null) {
-      json[r'businessName'] = businessName;
+      json[r'accountingMethod'] = this.accountingMethod;
+    if (this.businessName != null) {
+      json[r'businessName'] = this.businessName;
+    } else {
+      json[r'businessName'] = null;
     }
-    if (ein != null) {
-      json[r'ein'] = ein;
+    if (this.ein != null) {
+      json[r'ein'] = this.ein;
+    } else {
+      json[r'ein'] = null;
     }
-    if (address != null) {
-      json[r'address'] = address;
+    if (this.address != null) {
+      json[r'address'] = this.address;
+    } else {
+      json[r'address'] = null;
     }
-    if (updatedAt != null) {
-      json[r'updatedAt'] = updatedAt;
+    if (this.updatedAt != null) {
+      json[r'updatedAt'] = this.updatedAt;
+    } else {
+      json[r'updatedAt'] = null;
     }
     return json;
   }
@@ -121,24 +137,38 @@ class GetBookTaxProfileResponseData {
   /// Returns a new [GetBookTaxProfileResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBookTaxProfileResponseData fromJson(dynamic value) {
+  static GetBookTaxProfileResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'exists'), 'Required key "GetBookTaxProfileResponseData[exists]" is missing from JSON.');
+        assert(json[r'exists'] != null, 'Required key "GetBookTaxProfileResponseData[exists]" has a null value in JSON.');
+        assert(json.containsKey(r'timezone'), 'Required key "GetBookTaxProfileResponseData[timezone]" is missing from JSON.');
+        assert(json[r'timezone'] != null, 'Required key "GetBookTaxProfileResponseData[timezone]" has a null value in JSON.');
+        assert(json.containsKey(r'setAsideRateBps'), 'Required key "GetBookTaxProfileResponseData[setAsideRateBps]" is missing from JSON.');
+        assert(json[r'setAsideRateBps'] != null, 'Required key "GetBookTaxProfileResponseData[setAsideRateBps]" has a null value in JSON.');
+        assert(json.containsKey(r'accountingMethod'), 'Required key "GetBookTaxProfileResponseData[accountingMethod]" is missing from JSON.');
+        assert(json[r'accountingMethod'] != null, 'Required key "GetBookTaxProfileResponseData[accountingMethod]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBookTaxProfileResponseData(
-        exists: mapValueOfType<bool>(json, r'exists'),
-        timezone: mapValueOfType<String>(json, r'timezone'),
+        exists: mapValueOfType<bool>(json, r'exists')!,
+        timezone: mapValueOfType<String>(json, r'timezone')!,
         filingStatus: mapValueOfType<String>(json, r'filingStatus'),
         state: mapValueOfType<String>(json, r'state'),
-        setAsideRateBps: json[r'setAsideRateBps'] == null
-          ? null
-          : num.parse(json[r'setAsideRateBps'].toString()),
+        setAsideRateBps: num.parse('${json[r'setAsideRateBps']}'),
         federalRateBps: json[r'federalRateBps'] == null
-          ? null
-          : num.parse(json[r'federalRateBps'].toString()),
+            ? null
+            : num.parse('${json[r'federalRateBps']}'),
         stateRateBps: json[r'stateRateBps'] == null
-          ? null
-          : num.parse(json[r'stateRateBps'].toString()),
-        accountingMethod: mapValueOfType<String>(json, r'accountingMethod'),
+            ? null
+            : num.parse('${json[r'stateRateBps']}'),
+        accountingMethod: mapValueOfType<String>(json, r'accountingMethod')!,
         businessName: mapValueOfType<String>(json, r'businessName'),
         ein: mapValueOfType<String>(json, r'ein'),
         address: mapValueOfType<String>(json, r'address'),
@@ -148,36 +178,52 @@ class GetBookTaxProfileResponseData {
     return null;
   }
 
-  static List<GetBookTaxProfileResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBookTaxProfileResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBookTaxProfileResponseData>[];
+  static List<GetBookTaxProfileResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBookTaxProfileResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBookTaxProfileResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBookTaxProfileResponseData> mapFromJson(dynamic json) {
     final map = <String, GetBookTaxProfileResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBookTaxProfileResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBookTaxProfileResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBookTaxProfileResponseData-objects as value to a dart map
-  static Map<String, List<GetBookTaxProfileResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBookTaxProfileResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBookTaxProfileResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBookTaxProfileResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBookTaxProfileResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'exists',
+    'timezone',
+    'setAsideRateBps',
+    'accountingMethod',
+  };
 }
 

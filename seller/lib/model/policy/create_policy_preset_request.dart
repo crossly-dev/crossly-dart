@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreatePolicyPresetRequest {
   /// Returns a new [CreatePolicyPresetRequest] instance.
   CreatePolicyPresetRequest({
-    @required this.kind,
-    @required this.name,
+    required this.kind,
+    required this.name,
     this.policy = const {},
     this.isDefault,
   });
@@ -26,35 +26,41 @@ class CreatePolicyPresetRequest {
   /// Absent or {} = a copy of the current default of this kind (else a starter policy).
   Map<String, Object> policy;
 
-  bool isDefault;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? isDefault;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreatePolicyPresetRequest &&
-     other.kind == kind &&
-     other.name == name &&
-     other.policy == policy &&
-     other.isDefault == isDefault;
+    other.kind == kind &&
+    other.name == name &&
+    _deepEquality.equals(other.policy, policy) &&
+    other.isDefault == isDefault;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (policy == null ? 0 : policy.hashCode) +
-    (isDefault == null ? 0 : isDefault.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (name.hashCode) +
+    (policy.hashCode) +
+    (isDefault == null ? 0 : isDefault!.hashCode);
 
   @override
   String toString() => 'CreatePolicyPresetRequest[kind=$kind, name=$name, policy=$policy, isDefault=$isDefault]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'name'] = name;
-    if (policy != null) {
-      json[r'policy'] = policy;
-    }
-    if (isDefault != null) {
-      json[r'isDefault'] = isDefault;
+      json[r'kind'] = this.kind;
+      json[r'name'] = this.name;
+      json[r'policy'] = this.policy;
+    if (this.isDefault != null) {
+      json[r'isDefault'] = this.isDefault;
+    } else {
+      json[r'isDefault'] = null;
     }
     return json;
   }
@@ -62,85 +68,116 @@ class CreatePolicyPresetRequest {
   /// Returns a new [CreatePolicyPresetRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreatePolicyPresetRequest fromJson(dynamic value) {
+  static CreatePolicyPresetRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "CreatePolicyPresetRequest[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreatePolicyPresetRequest[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "CreatePolicyPresetRequest[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreatePolicyPresetRequest[name]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreatePolicyPresetRequest(
-        kind: CreatePolicyPresetRequestKindEnum.fromJson(json[r'kind']),
-        name: mapValueOfType<String>(json, r'name'),
-        policy: mapValueOfType<Map<String, Object>>(json, r'policy'),
+        kind: CreatePolicyPresetRequestKindEnum.fromJson(json[r'kind'])!,
+        name: mapValueOfType<String>(json, r'name')!,
+        policy: mapCastOfType<String, Object>(json, r'policy') ?? const {},
         isDefault: mapValueOfType<bool>(json, r'isDefault'),
       );
     }
     return null;
   }
 
-  static List<CreatePolicyPresetRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePolicyPresetRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePolicyPresetRequest>[];
+  static List<CreatePolicyPresetRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePolicyPresetRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePolicyPresetRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreatePolicyPresetRequest> mapFromJson(dynamic json) {
     final map = <String, CreatePolicyPresetRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreatePolicyPresetRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreatePolicyPresetRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreatePolicyPresetRequest-objects as value to a dart map
-  static Map<String, List<CreatePolicyPresetRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreatePolicyPresetRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreatePolicyPresetRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreatePolicyPresetRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreatePolicyPresetRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'name',
+  };
 }
 
 
-class CreatePolicyPresetRequestKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreatePolicyPresetRequestKindEnum._(this.value);
+enum CreatePolicyPresetRequestKindEnum {
+  shipping._(r'shipping'),
+  return_._(r'return'),
+  payment._(r'payment'),
+  pricing._(r'pricing'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreatePolicyPresetRequestKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const shipping = CreatePolicyPresetRequestKindEnum._(r'shipping');
-  static const pricing = CreatePolicyPresetRequestKindEnum._(r'pricing');
-  static const return_ = CreatePolicyPresetRequestKindEnum._(r'return');
-  static const payment = CreatePolicyPresetRequestKindEnum._(r'payment');
+  /// Returns the instance of [CreatePolicyPresetRequestKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreatePolicyPresetRequestKindEnum? fromJson(dynamic value) => CreatePolicyPresetRequestKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreatePolicyPresetRequestKindEnum].
-  static const values = <CreatePolicyPresetRequestKindEnum>[
-    shipping,
-    pricing,
-    return_,
-    payment,
-  ];
-
-  static CreatePolicyPresetRequestKindEnum fromJson(dynamic value) =>
-    CreatePolicyPresetRequestKindEnumTypeTransformer().decode(value);
-
-  static List<CreatePolicyPresetRequestKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePolicyPresetRequestKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePolicyPresetRequestKindEnum>[];
+  /// Returns a [List] containing instances of [CreatePolicyPresetRequestKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreatePolicyPresetRequestKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePolicyPresetRequestKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePolicyPresetRequestKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreatePolicyPresetRequestKindEnum] to String,
@@ -150,9 +187,10 @@ class CreatePolicyPresetRequestKindEnumTypeTransformer {
 
   const CreatePolicyPresetRequestKindEnumTypeTransformer._();
 
-  String encode(CreatePolicyPresetRequestKindEnum data) => data.value;
+  String encode(CreatePolicyPresetRequestKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreatePolicyPresetRequestKindEnum.
+  /// Returns the instance of [CreatePolicyPresetRequestKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -160,15 +198,18 @@ class CreatePolicyPresetRequestKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreatePolicyPresetRequestKindEnum decode(dynamic data, {bool allowNull}) {
+  CreatePolicyPresetRequestKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreatePolicyPresetRequestKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'shipping': return CreatePolicyPresetRequestKindEnum.shipping;
-        case r'pricing': return CreatePolicyPresetRequestKindEnum.pricing;
         case r'return': return CreatePolicyPresetRequestKindEnum.return_;
         case r'payment': return CreatePolicyPresetRequestKindEnum.payment;
+        case r'pricing': return CreatePolicyPresetRequestKindEnum.pricing;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -176,8 +217,8 @@ class CreatePolicyPresetRequestKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreatePolicyPresetRequestKindEnumTypeTransformer] instance.
-  static CreatePolicyPresetRequestKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreatePolicyPresetRequestKindEnumTypeTransformer? _instance;
 }
 
 

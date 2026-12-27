@@ -10177,7 +10177,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createVaultMarketShareRoomHide**
-> CreateVaultMarketShareRoomHideResponse createVaultMarketShareRoomHide(id, reasonRequest)
+> CreateVaultMarketShareRoomHideResponse createVaultMarketShareRoomHide(id, reasonRequest2)
 
 Take down one of your own holder-room posts (`reason`).
 
@@ -10193,10 +10193,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = VaultMarketsApi();
 final id = id_example; // String | 
-final reasonRequest = ReasonRequest(); // ReasonRequest | 
+final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
 
 try {
-    final result = api_instance.createVaultMarketShareRoomHide(id, reasonRequest);
+    final result = api_instance.createVaultMarketShareRoomHide(id, reasonRequest2);
     print(result);
 } catch (e) {
     print('Exception when calling VaultMarketsApi->createVaultMarketShareRoomHide: $e\n');
@@ -10208,7 +10208,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **String**|  | 
- **reasonRequest** | **ReasonRequest**|  | 
+ **reasonRequest2** | **ReasonRequest2**|  | 
 
 ### Return type
 

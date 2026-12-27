@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,50 +11,49 @@
 part of openapi.api;
 
 
-class GetWorldPolicyMeResponseDataMatureStepsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldPolicyMeResponseDataMatureStepsItem._(this.value);
+enum GetWorldPolicyMeResponseDataMatureStepsItem {
+  region._(r'region'),
+  restricted._(r'restricted'),
+  optIn._(r'opt_in'),
+  signIn._(r'sign_in'),
+  addBirthMonth._(r'add_birth_month'),
+  tooYoung._(r'too_young'),
+  verifyId._(r'verify_id'),
+  verifyIdAge._(r'verify_id_age'),
+  idTooYoung._(r'id_too_young'),
+  parental._(r'parental'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldPolicyMeResponseDataMatureStepsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const region = GetWorldPolicyMeResponseDataMatureStepsItem._(r'region');
-  static const restricted = GetWorldPolicyMeResponseDataMatureStepsItem._(r'restricted');
-  static const optIn = GetWorldPolicyMeResponseDataMatureStepsItem._(r'opt_in');
-  static const signIn = GetWorldPolicyMeResponseDataMatureStepsItem._(r'sign_in');
-  static const addBirthMonth = GetWorldPolicyMeResponseDataMatureStepsItem._(r'add_birth_month');
-  static const tooYoung = GetWorldPolicyMeResponseDataMatureStepsItem._(r'too_young');
-  static const verifyId = GetWorldPolicyMeResponseDataMatureStepsItem._(r'verify_id');
-  static const verifyIdAge = GetWorldPolicyMeResponseDataMatureStepsItem._(r'verify_id_age');
-  static const idTooYoung = GetWorldPolicyMeResponseDataMatureStepsItem._(r'id_too_young');
-  static const parental = GetWorldPolicyMeResponseDataMatureStepsItem._(r'parental');
+  /// Returns the instance of [GetWorldPolicyMeResponseDataMatureStepsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldPolicyMeResponseDataMatureStepsItem? fromJson(dynamic value) => GetWorldPolicyMeResponseDataMatureStepsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldPolicyMeResponseDataMatureStepsItem].
-  static const values = <GetWorldPolicyMeResponseDataMatureStepsItem>[
-    region,
-    restricted,
-    optIn,
-    signIn,
-    addBirthMonth,
-    tooYoung,
-    verifyId,
-    verifyIdAge,
-    idTooYoung,
-    parental,
-  ];
-
-  static GetWorldPolicyMeResponseDataMatureStepsItem fromJson(dynamic value) =>
-    GetWorldPolicyMeResponseDataMatureStepsItemTypeTransformer().decode(value);
-
-  static List<GetWorldPolicyMeResponseDataMatureStepsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPolicyMeResponseDataMatureStepsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPolicyMeResponseDataMatureStepsItem>[];
+  /// Returns a [List] containing instances of [GetWorldPolicyMeResponseDataMatureStepsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldPolicyMeResponseDataMatureStepsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPolicyMeResponseDataMatureStepsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPolicyMeResponseDataMatureStepsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldPolicyMeResponseDataMatureStepsItem] to String,
@@ -64,9 +63,11 @@ class GetWorldPolicyMeResponseDataMatureStepsItemTypeTransformer {
 
   const GetWorldPolicyMeResponseDataMatureStepsItemTypeTransformer._();
 
-  String encode(GetWorldPolicyMeResponseDataMatureStepsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetWorldPolicyMeResponseDataMatureStepsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldPolicyMeResponseDataMatureStepsItem.
+  /// Returns the instance of [GetWorldPolicyMeResponseDataMatureStepsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -74,9 +75,12 @@ class GetWorldPolicyMeResponseDataMatureStepsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldPolicyMeResponseDataMatureStepsItem decode(dynamic data, {bool allowNull}) {
+  GetWorldPolicyMeResponseDataMatureStepsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldPolicyMeResponseDataMatureStepsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'region': return GetWorldPolicyMeResponseDataMatureStepsItem.region;
         case r'restricted': return GetWorldPolicyMeResponseDataMatureStepsItem.restricted;
         case r'opt_in': return GetWorldPolicyMeResponseDataMatureStepsItem.optIn;
@@ -88,7 +92,7 @@ class GetWorldPolicyMeResponseDataMatureStepsItemTypeTransformer {
         case r'id_too_young': return GetWorldPolicyMeResponseDataMatureStepsItem.idTooYoung;
         case r'parental': return GetWorldPolicyMeResponseDataMatureStepsItem.parental;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -96,7 +100,7 @@ class GetWorldPolicyMeResponseDataMatureStepsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldPolicyMeResponseDataMatureStepsItemTypeTransformer] instance.
-  static GetWorldPolicyMeResponseDataMatureStepsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldPolicyMeResponseDataMatureStepsItemTypeTransformer? _instance;
 }
 

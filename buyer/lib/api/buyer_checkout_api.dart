@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class BuyerCheckoutApi {
-  BuyerCheckoutApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  BuyerCheckoutApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,23 +25,17 @@ class BuyerCheckoutApi {
   /// Parameters:
   ///
   /// * [CreateBuyerCheckoutRequest] createBuyerCheckoutRequest (required):
-  Future<Response> createBuyerCheckoutWithHttpInfo(CreateBuyerCheckoutRequest createBuyerCheckoutRequest,) async {
-    // Verify required params are set.
-    if (createBuyerCheckoutRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createBuyerCheckoutRequest');
-    }
-
+  Future<Response> createBuyerCheckoutWithHttpInfo(CreateBuyerCheckoutRequest createBuyerCheckoutRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/checkout';
 
     // ignore: prefer_final_locals
-    Object postBody = createBuyerCheckoutRequest;
+    Object? postBody = createBuyerCheckoutRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>['application/json'];
 
 
@@ -52,8 +46,8 @@ class BuyerCheckoutApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -64,19 +58,19 @@ class BuyerCheckoutApi {
   /// Parameters:
   ///
   /// * [CreateBuyerCheckoutRequest] createBuyerCheckoutRequest (required):
-  Future<CreateBuyerCheckoutResponse> createBuyerCheckout(CreateBuyerCheckoutRequest createBuyerCheckoutRequest,) async {
-    final response = await createBuyerCheckoutWithHttpInfo(createBuyerCheckoutRequest,);
+  Future<CreateBuyerCheckoutResponse?> createBuyerCheckout(CreateBuyerCheckoutRequest createBuyerCheckoutRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createBuyerCheckoutWithHttpInfo(createBuyerCheckoutRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateBuyerCheckoutResponse',) as CreateBuyerCheckoutResponse;
     
     }
-    return Future<CreateBuyerCheckoutResponse>.value();
+    return null;
   }
 
   /// What this key is allowed to spend.
@@ -84,18 +78,17 @@ class BuyerCheckoutApi {
   /// Reports the controls for the key making the call — not for your account. Every key has its own switch and its own limits.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getBuyerCheckoutControlWithHttpInfo() async {
+  Future<Response> getBuyerCheckoutControlWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/checkout/controls';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>[];
 
 
@@ -106,27 +99,27 @@ class BuyerCheckoutApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// What this key is allowed to spend.
   ///
   /// Reports the controls for the key making the call — not for your account. Every key has its own switch and its own limits.
-  Future<GetBuyerCheckoutControlResponse> getBuyerCheckoutControl() async {
-    final response = await getBuyerCheckoutControlWithHttpInfo();
+  Future<GetBuyerCheckoutControlResponse?> getBuyerCheckoutControl({ Future<void>? abortTrigger, }) async {
+    final response = await getBuyerCheckoutControlWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerCheckoutControlResponse',) as GetBuyerCheckoutControlResponse;
     
     }
-    return Future<GetBuyerCheckoutControlResponse>.value();
+    return null;
   }
 
   /// Switch this key on for spending, and set its limits.
@@ -138,23 +131,17 @@ class BuyerCheckoutApi {
   /// Parameters:
   ///
   /// * [UpdateBuyerCheckoutControlRequest] updateBuyerCheckoutControlRequest (required):
-  Future<Response> updateBuyerCheckoutControlWithHttpInfo(UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest,) async {
-    // Verify required params are set.
-    if (updateBuyerCheckoutControlRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateBuyerCheckoutControlRequest');
-    }
-
+  Future<Response> updateBuyerCheckoutControlWithHttpInfo(UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/buyer/checkout/controls';
 
     // ignore: prefer_final_locals
-    Object postBody = updateBuyerCheckoutControlRequest;
+    Object? postBody = updateBuyerCheckoutControlRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['BuyerOAuth'];
     const contentTypes = <String>['application/json'];
 
 
@@ -165,8 +152,8 @@ class BuyerCheckoutApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -177,18 +164,18 @@ class BuyerCheckoutApi {
   /// Parameters:
   ///
   /// * [UpdateBuyerCheckoutControlRequest] updateBuyerCheckoutControlRequest (required):
-  Future<GetBuyerCheckoutControlResponse> updateBuyerCheckoutControl(UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest,) async {
-    final response = await updateBuyerCheckoutControlWithHttpInfo(updateBuyerCheckoutControlRequest,);
+  Future<GetBuyerCheckoutControlResponse?> updateBuyerCheckoutControl(UpdateBuyerCheckoutControlRequest updateBuyerCheckoutControlRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateBuyerCheckoutControlWithHttpInfo(updateBuyerCheckoutControlRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetBuyerCheckoutControlResponse',) as GetBuyerCheckoutControlResponse;
     
     }
-    return Future<GetBuyerCheckoutControlResponse>.value();
+    return null;
   }
 }

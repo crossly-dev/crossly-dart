@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetWorldStreetFundResponseDataNext {
   /// Returns a new [GetWorldStreetFundResponseDataNext] instance.
   GetWorldStreetFundResponseDataNext({
-    @required this.key,
-    @required this.label,
-    @required this.needCents,
+    required this.key,
+    required this.label,
+    required this.needCents,
   });
 
   GetWorldStreetFundResponseDataNextKeyEnum key;
@@ -26,111 +26,143 @@ class GetWorldStreetFundResponseDataNext {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldStreetFundResponseDataNext &&
-     other.key == key &&
-     other.label == label &&
-     other.needCents == needCents;
+    other.key == key &&
+    other.label == label &&
+    other.needCents == needCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (needCents == null ? 0 : needCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (label.hashCode) +
+    (needCents.hashCode);
 
   @override
   String toString() => 'GetWorldStreetFundResponseDataNext[key=$key, label=$label, needCents=$needCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'label'] = label;
-      json[r'needCents'] = needCents;
+      json[r'key'] = this.key;
+      json[r'label'] = this.label;
+      json[r'needCents'] = this.needCents;
     return json;
   }
 
   /// Returns a new [GetWorldStreetFundResponseDataNext] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldStreetFundResponseDataNext fromJson(dynamic value) {
+  static GetWorldStreetFundResponseDataNext? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "GetWorldStreetFundResponseDataNext[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetWorldStreetFundResponseDataNext[key]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "GetWorldStreetFundResponseDataNext[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "GetWorldStreetFundResponseDataNext[label]" has a null value in JSON.');
+        assert(json.containsKey(r'needCents'), 'Required key "GetWorldStreetFundResponseDataNext[needCents]" is missing from JSON.');
+        assert(json[r'needCents'] != null, 'Required key "GetWorldStreetFundResponseDataNext[needCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldStreetFundResponseDataNext(
-        key: GetWorldStreetFundResponseDataNextKeyEnum.fromJson(json[r'key']),
-        label: mapValueOfType<String>(json, r'label'),
-        needCents: json[r'needCents'] == null
-          ? null
-          : num.parse(json[r'needCents'].toString()),
+        key: GetWorldStreetFundResponseDataNextKeyEnum.fromJson(json[r'key'])!,
+        label: mapValueOfType<String>(json, r'label')!,
+        needCents: num.parse('${json[r'needCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetWorldStreetFundResponseDataNext> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldStreetFundResponseDataNext.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldStreetFundResponseDataNext>[];
+  static List<GetWorldStreetFundResponseDataNext> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldStreetFundResponseDataNext>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldStreetFundResponseDataNext.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldStreetFundResponseDataNext> mapFromJson(dynamic json) {
     final map = <String, GetWorldStreetFundResponseDataNext>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldStreetFundResponseDataNext.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldStreetFundResponseDataNext.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldStreetFundResponseDataNext-objects as value to a dart map
-  static Map<String, List<GetWorldStreetFundResponseDataNext>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldStreetFundResponseDataNext>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldStreetFundResponseDataNext>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldStreetFundResponseDataNext.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldStreetFundResponseDataNext.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'label',
+    'needCents',
+  };
 }
 
 
-class GetWorldStreetFundResponseDataNextKeyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldStreetFundResponseDataNextKeyEnum._(this.value);
+enum GetWorldStreetFundResponseDataNextKeyEnum {
+  bunting._(r'bunting'),
+  lanterns._(r'lanterns'),
+  partyArch._(r'party-arch'),
+  festivalLights._(r'festival-lights'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldStreetFundResponseDataNextKeyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const bunting = GetWorldStreetFundResponseDataNextKeyEnum._(r'bunting');
-  static const lanterns = GetWorldStreetFundResponseDataNextKeyEnum._(r'lanterns');
-  static const partyArch = GetWorldStreetFundResponseDataNextKeyEnum._(r'party-arch');
-  static const festivalLights = GetWorldStreetFundResponseDataNextKeyEnum._(r'festival-lights');
+  /// Returns the instance of [GetWorldStreetFundResponseDataNextKeyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldStreetFundResponseDataNextKeyEnum? fromJson(dynamic value) => GetWorldStreetFundResponseDataNextKeyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldStreetFundResponseDataNextKeyEnum].
-  static const values = <GetWorldStreetFundResponseDataNextKeyEnum>[
-    bunting,
-    lanterns,
-    partyArch,
-    festivalLights,
-  ];
-
-  static GetWorldStreetFundResponseDataNextKeyEnum fromJson(dynamic value) =>
-    GetWorldStreetFundResponseDataNextKeyEnumTypeTransformer().decode(value);
-
-  static List<GetWorldStreetFundResponseDataNextKeyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldStreetFundResponseDataNextKeyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldStreetFundResponseDataNextKeyEnum>[];
+  /// Returns a [List] containing instances of [GetWorldStreetFundResponseDataNextKeyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldStreetFundResponseDataNextKeyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldStreetFundResponseDataNextKeyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldStreetFundResponseDataNextKeyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldStreetFundResponseDataNextKeyEnum] to String,
@@ -140,9 +172,10 @@ class GetWorldStreetFundResponseDataNextKeyEnumTypeTransformer {
 
   const GetWorldStreetFundResponseDataNextKeyEnumTypeTransformer._();
 
-  String encode(GetWorldStreetFundResponseDataNextKeyEnum data) => data.value;
+  String encode(GetWorldStreetFundResponseDataNextKeyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldStreetFundResponseDataNextKeyEnum.
+  /// Returns the instance of [GetWorldStreetFundResponseDataNextKeyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -150,15 +183,18 @@ class GetWorldStreetFundResponseDataNextKeyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldStreetFundResponseDataNextKeyEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldStreetFundResponseDataNextKeyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldStreetFundResponseDataNextKeyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'bunting': return GetWorldStreetFundResponseDataNextKeyEnum.bunting;
         case r'lanterns': return GetWorldStreetFundResponseDataNextKeyEnum.lanterns;
         case r'party-arch': return GetWorldStreetFundResponseDataNextKeyEnum.partyArch;
         case r'festival-lights': return GetWorldStreetFundResponseDataNextKeyEnum.festivalLights;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -166,8 +202,8 @@ class GetWorldStreetFundResponseDataNextKeyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldStreetFundResponseDataNextKeyEnumTypeTransformer] instance.
-  static GetWorldStreetFundResponseDataNextKeyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldStreetFundResponseDataNextKeyEnumTypeTransformer? _instance;
 }
 
 

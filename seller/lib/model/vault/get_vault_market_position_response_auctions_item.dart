@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,121 +13,141 @@ part of openapi.api;
 class GetVaultMarketPositionResponseAuctionsItem {
   /// Returns a new [GetVaultMarketPositionResponseAuctionsItem] instance.
   GetVaultMarketPositionResponseAuctionsItem({
-    @required this.id,
-    @required this.status,
-    @required this.kind,
-    @required this.endsAt,
-    @required this.reason,
-    @required this.startedAt,
-    this.priceCents,
+    required this.status,
+    required this.id,
+    required this.kind,
+    required this.startedAt,
+    required this.endsAt,
+    required this.reason,
+    required this.priceCents,
     this.checkedAt,
     this.tradeId,
     this.bidId,
     this.askId,
     this.vaultItemId,
-    @required this.positionId,
-    this.markCents,
+    required this.positionId,
+    required this.markCents,
     this.settledAt,
   });
 
-  String id;
-
   String status;
 
+  String id;
+
   GetVaultMarketPositionResponseAuctionsItemKindEnum kind;
+
+  DateTime startedAt;
 
   DateTime endsAt;
 
   String reason;
 
-  DateTime startedAt;
+  Object? priceCents;
 
-  Object priceCents;
+  DateTime? checkedAt;
 
-  DateTime checkedAt;
+  String? tradeId;
 
-  String tradeId;
+  String? bidId;
 
-  String bidId;
+  String? askId;
 
-  String askId;
-
-  String vaultItemId;
+  String? vaultItemId;
 
   String positionId;
 
-  Object markCents;
+  Object? markCents;
 
-  DateTime settledAt;
+  DateTime? settledAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketPositionResponseAuctionsItem &&
-     other.id == id &&
-     other.status == status &&
-     other.kind == kind &&
-     other.endsAt == endsAt &&
-     other.reason == reason &&
-     other.startedAt == startedAt &&
-     other.priceCents == priceCents &&
-     other.checkedAt == checkedAt &&
-     other.tradeId == tradeId &&
-     other.bidId == bidId &&
-     other.askId == askId &&
-     other.vaultItemId == vaultItemId &&
-     other.positionId == positionId &&
-     other.markCents == markCents &&
-     other.settledAt == settledAt;
+    other.status == status &&
+    other.id == id &&
+    other.kind == kind &&
+    other.startedAt == startedAt &&
+    other.endsAt == endsAt &&
+    other.reason == reason &&
+    other.priceCents == priceCents &&
+    other.checkedAt == checkedAt &&
+    other.tradeId == tradeId &&
+    other.bidId == bidId &&
+    other.askId == askId &&
+    other.vaultItemId == vaultItemId &&
+    other.positionId == positionId &&
+    other.markCents == markCents &&
+    other.settledAt == settledAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (endsAt == null ? 0 : endsAt.hashCode) +
-    (reason == null ? 0 : reason.hashCode) +
-    (startedAt == null ? 0 : startedAt.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (checkedAt == null ? 0 : checkedAt.hashCode) +
-    (tradeId == null ? 0 : tradeId.hashCode) +
-    (bidId == null ? 0 : bidId.hashCode) +
-    (askId == null ? 0 : askId.hashCode) +
-    (vaultItemId == null ? 0 : vaultItemId.hashCode) +
-    (positionId == null ? 0 : positionId.hashCode) +
-    (markCents == null ? 0 : markCents.hashCode) +
-    (settledAt == null ? 0 : settledAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status.hashCode) +
+    (id.hashCode) +
+    (kind.hashCode) +
+    (startedAt.hashCode) +
+    (endsAt.hashCode) +
+    (reason.hashCode) +
+    (priceCents == null ? 0 : priceCents!.hashCode) +
+    (checkedAt == null ? 0 : checkedAt!.hashCode) +
+    (tradeId == null ? 0 : tradeId!.hashCode) +
+    (bidId == null ? 0 : bidId!.hashCode) +
+    (askId == null ? 0 : askId!.hashCode) +
+    (vaultItemId == null ? 0 : vaultItemId!.hashCode) +
+    (positionId.hashCode) +
+    (markCents == null ? 0 : markCents!.hashCode) +
+    (settledAt == null ? 0 : settledAt!.hashCode);
 
   @override
-  String toString() => 'GetVaultMarketPositionResponseAuctionsItem[id=$id, status=$status, kind=$kind, endsAt=$endsAt, reason=$reason, startedAt=$startedAt, priceCents=$priceCents, checkedAt=$checkedAt, tradeId=$tradeId, bidId=$bidId, askId=$askId, vaultItemId=$vaultItemId, positionId=$positionId, markCents=$markCents, settledAt=$settledAt]';
+  String toString() => 'GetVaultMarketPositionResponseAuctionsItem[status=$status, id=$id, kind=$kind, startedAt=$startedAt, endsAt=$endsAt, reason=$reason, priceCents=$priceCents, checkedAt=$checkedAt, tradeId=$tradeId, bidId=$bidId, askId=$askId, vaultItemId=$vaultItemId, positionId=$positionId, markCents=$markCents, settledAt=$settledAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'status'] = status;
-      json[r'kind'] = kind;
-      json[r'endsAt'] = endsAt.toUtc().toIso8601String();
-      json[r'reason'] = reason;
-      json[r'startedAt'] = startedAt.toUtc().toIso8601String();
-      json[r'priceCents'] = priceCents == null ? null : priceCents;
-    if (checkedAt != null) {
-      json[r'checkedAt'] = checkedAt.toUtc().toIso8601String();
+      json[r'status'] = this.status;
+      json[r'id'] = this.id;
+      json[r'kind'] = this.kind;
+      json[r'startedAt'] = this.startedAt.toUtc().toIso8601String();
+      json[r'endsAt'] = this.endsAt.toUtc().toIso8601String();
+      json[r'reason'] = this.reason;
+    if (this.priceCents != null) {
+      json[r'priceCents'] = this.priceCents;
+    } else {
+      json[r'priceCents'] = null;
     }
-    if (tradeId != null) {
-      json[r'tradeId'] = tradeId;
+    if (this.checkedAt != null) {
+      json[r'checkedAt'] = this.checkedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'checkedAt'] = null;
     }
-    if (bidId != null) {
-      json[r'bidId'] = bidId;
+    if (this.tradeId != null) {
+      json[r'tradeId'] = this.tradeId;
+    } else {
+      json[r'tradeId'] = null;
     }
-    if (askId != null) {
-      json[r'askId'] = askId;
+    if (this.bidId != null) {
+      json[r'bidId'] = this.bidId;
+    } else {
+      json[r'bidId'] = null;
     }
-    if (vaultItemId != null) {
-      json[r'vaultItemId'] = vaultItemId;
+    if (this.askId != null) {
+      json[r'askId'] = this.askId;
+    } else {
+      json[r'askId'] = null;
     }
-      json[r'positionId'] = positionId;
-      json[r'markCents'] = markCents == null ? null : markCents;
-    if (settledAt != null) {
-      json[r'settledAt'] = settledAt.toUtc().toIso8601String();
+    if (this.vaultItemId != null) {
+      json[r'vaultItemId'] = this.vaultItemId;
+    } else {
+      json[r'vaultItemId'] = null;
+    }
+      json[r'positionId'] = this.positionId;
+    if (this.markCents != null) {
+      json[r'markCents'] = this.markCents;
+    } else {
+      json[r'markCents'] = null;
+    }
+    if (this.settledAt != null) {
+      json[r'settledAt'] = this.settledAt!.toUtc().toIso8601String();
+    } else {
+      json[r'settledAt'] = null;
     }
     return json;
   }
@@ -135,92 +155,144 @@ class GetVaultMarketPositionResponseAuctionsItem {
   /// Returns a new [GetVaultMarketPositionResponseAuctionsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketPositionResponseAuctionsItem fromJson(dynamic value) {
+  static GetVaultMarketPositionResponseAuctionsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "GetVaultMarketPositionResponseAuctionsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetVaultMarketPositionResponseAuctionsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "GetVaultMarketPositionResponseAuctionsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetVaultMarketPositionResponseAuctionsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "GetVaultMarketPositionResponseAuctionsItem[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetVaultMarketPositionResponseAuctionsItem[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'startedAt'), 'Required key "GetVaultMarketPositionResponseAuctionsItem[startedAt]" is missing from JSON.');
+        assert(json[r'startedAt'] != null, 'Required key "GetVaultMarketPositionResponseAuctionsItem[startedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'endsAt'), 'Required key "GetVaultMarketPositionResponseAuctionsItem[endsAt]" is missing from JSON.');
+        assert(json[r'endsAt'] != null, 'Required key "GetVaultMarketPositionResponseAuctionsItem[endsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'reason'), 'Required key "GetVaultMarketPositionResponseAuctionsItem[reason]" is missing from JSON.');
+        assert(json[r'reason'] != null, 'Required key "GetVaultMarketPositionResponseAuctionsItem[reason]" has a null value in JSON.');
+        assert(json.containsKey(r'priceCents'), 'Required key "GetVaultMarketPositionResponseAuctionsItem[priceCents]" is missing from JSON.');
+        assert(json.containsKey(r'positionId'), 'Required key "GetVaultMarketPositionResponseAuctionsItem[positionId]" is missing from JSON.');
+        assert(json[r'positionId'] != null, 'Required key "GetVaultMarketPositionResponseAuctionsItem[positionId]" has a null value in JSON.');
+        assert(json.containsKey(r'markCents'), 'Required key "GetVaultMarketPositionResponseAuctionsItem[markCents]" is missing from JSON.');
+        return true;
+      }());
+
       return GetVaultMarketPositionResponseAuctionsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        status: mapValueOfType<String>(json, r'status'),
-        kind: GetVaultMarketPositionResponseAuctionsItemKindEnum.fromJson(json[r'kind']),
-        endsAt: mapDateTime(json, r'endsAt', ''),
-        reason: mapValueOfType<String>(json, r'reason'),
-        startedAt: mapDateTime(json, r'startedAt', ''),
+        status: mapValueOfType<String>(json, r'status')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        kind: GetVaultMarketPositionResponseAuctionsItemKindEnum.fromJson(json[r'kind'])!,
+        startedAt: mapDateTime(json, r'startedAt', r'')!,
+        endsAt: mapDateTime(json, r'endsAt', r'')!,
+        reason: mapValueOfType<String>(json, r'reason')!,
         priceCents: mapValueOfType<Object>(json, r'priceCents'),
-        checkedAt: mapDateTime(json, r'checkedAt', ''),
+        checkedAt: mapDateTime(json, r'checkedAt', r''),
         tradeId: mapValueOfType<String>(json, r'tradeId'),
         bidId: mapValueOfType<String>(json, r'bidId'),
         askId: mapValueOfType<String>(json, r'askId'),
         vaultItemId: mapValueOfType<String>(json, r'vaultItemId'),
-        positionId: mapValueOfType<String>(json, r'positionId'),
+        positionId: mapValueOfType<String>(json, r'positionId')!,
         markCents: mapValueOfType<Object>(json, r'markCents'),
-        settledAt: mapDateTime(json, r'settledAt', ''),
+        settledAt: mapDateTime(json, r'settledAt', r''),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketPositionResponseAuctionsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPositionResponseAuctionsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPositionResponseAuctionsItem>[];
+  static List<GetVaultMarketPositionResponseAuctionsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPositionResponseAuctionsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPositionResponseAuctionsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketPositionResponseAuctionsItem> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketPositionResponseAuctionsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketPositionResponseAuctionsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketPositionResponseAuctionsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketPositionResponseAuctionsItem-objects as value to a dart map
-  static Map<String, List<GetVaultMarketPositionResponseAuctionsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketPositionResponseAuctionsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketPositionResponseAuctionsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketPositionResponseAuctionsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketPositionResponseAuctionsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'id',
+    'kind',
+    'startedAt',
+    'endsAt',
+    'reason',
+    'priceCents',
+    'positionId',
+    'markCents',
+  };
 }
 
 
-class GetVaultMarketPositionResponseAuctionsItemKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketPositionResponseAuctionsItemKindEnum._(this.value);
+enum GetVaultMarketPositionResponseAuctionsItemKindEnum {
+  buyIn._(r'buy_in'),
+  sellOff._(r'sell_off'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketPositionResponseAuctionsItemKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const buyIn = GetVaultMarketPositionResponseAuctionsItemKindEnum._(r'buy_in');
-  static const sellOff = GetVaultMarketPositionResponseAuctionsItemKindEnum._(r'sell_off');
+  /// Returns the instance of [GetVaultMarketPositionResponseAuctionsItemKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketPositionResponseAuctionsItemKindEnum? fromJson(dynamic value) => GetVaultMarketPositionResponseAuctionsItemKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketPositionResponseAuctionsItemKindEnum].
-  static const values = <GetVaultMarketPositionResponseAuctionsItemKindEnum>[
-    buyIn,
-    sellOff,
-  ];
-
-  static GetVaultMarketPositionResponseAuctionsItemKindEnum fromJson(dynamic value) =>
-    GetVaultMarketPositionResponseAuctionsItemKindEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketPositionResponseAuctionsItemKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPositionResponseAuctionsItemKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPositionResponseAuctionsItemKindEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketPositionResponseAuctionsItemKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketPositionResponseAuctionsItemKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPositionResponseAuctionsItemKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPositionResponseAuctionsItemKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketPositionResponseAuctionsItemKindEnum] to String,
@@ -230,9 +302,10 @@ class GetVaultMarketPositionResponseAuctionsItemKindEnumTypeTransformer {
 
   const GetVaultMarketPositionResponseAuctionsItemKindEnumTypeTransformer._();
 
-  String encode(GetVaultMarketPositionResponseAuctionsItemKindEnum data) => data.value;
+  String encode(GetVaultMarketPositionResponseAuctionsItemKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketPositionResponseAuctionsItemKindEnum.
+  /// Returns the instance of [GetVaultMarketPositionResponseAuctionsItemKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -240,13 +313,16 @@ class GetVaultMarketPositionResponseAuctionsItemKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketPositionResponseAuctionsItemKindEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketPositionResponseAuctionsItemKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketPositionResponseAuctionsItemKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'buy_in': return GetVaultMarketPositionResponseAuctionsItemKindEnum.buyIn;
         case r'sell_off': return GetVaultMarketPositionResponseAuctionsItemKindEnum.sellOff;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -254,8 +330,8 @@ class GetVaultMarketPositionResponseAuctionsItemKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketPositionResponseAuctionsItemKindEnumTypeTransformer] instance.
-  static GetVaultMarketPositionResponseAuctionsItemKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketPositionResponseAuctionsItemKindEnumTypeTransformer? _instance;
 }
 
 

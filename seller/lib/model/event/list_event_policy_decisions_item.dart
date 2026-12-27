@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,39 +13,39 @@ part of openapi.api;
 class ListEventPolicyDecisionsItem {
   /// Returns a new [ListEventPolicyDecisionsItem] instance.
   ListEventPolicyDecisionsItem({
-    @required this.id,
-    @required this.source_,
+    required this.id,
+    required this.source_,
     this.sourceRef,
-    @required this.platform,
+    required this.platform,
     this.externalId,
     this.platformListingId,
     this.listingId,
-    @required this.event,
-    @required this.ownership,
-    @required this.action,
-    @required this.requestedAction,
-    @required this.scope,
+    required this.event,
+    required this.ownership,
+    required this.action,
+    required this.requestedAction,
+    required this.scope,
     this.ruleId,
-    @required this.outcome,
+    required this.outcome,
     this.detail = const {},
     this.title,
-    @required this.canConfirm,
-    @required this.createdAt,
+    required this.canConfirm,
+    required this.createdAt,
   });
 
   String id;
 
   ListEventPolicyDecisionsItemSource_Enum source_;
 
-  String sourceRef;
+  String? sourceRef;
 
   String platform;
 
-  String externalId;
+  String? externalId;
 
-  String platformListingId;
+  String? platformListingId;
 
-  String listingId;
+  String? listingId;
 
   ListEventPolicyDecisionsItemEventEnum event;
 
@@ -57,14 +57,14 @@ class ListEventPolicyDecisionsItem {
 
   ListEventPolicyDecisionsItemScopeEnum scope;
 
-  String ruleId;
+  String? ruleId;
 
   ListEventPolicyDecisionsItemOutcomeEnum outcome;
 
   Map<String, Object> detail;
 
   /// The item's name for the feed: its listing's title, else the title the event carried (detail.title), else null.
-  String title;
+  String? title;
 
   /// A non-email 'review' decision the seller can still confirm (POST /api/event-policies/decisions/:id/confirm).
   bool canConfirm;
@@ -73,183 +73,255 @@ class ListEventPolicyDecisionsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListEventPolicyDecisionsItem &&
-     other.id == id &&
-     other.source_ == source_ &&
-     other.sourceRef == sourceRef &&
-     other.platform == platform &&
-     other.externalId == externalId &&
-     other.platformListingId == platformListingId &&
-     other.listingId == listingId &&
-     other.event == event &&
-     other.ownership == ownership &&
-     other.action == action &&
-     other.requestedAction == requestedAction &&
-     other.scope == scope &&
-     other.ruleId == ruleId &&
-     other.outcome == outcome &&
-     other.detail == detail &&
-     other.title == title &&
-     other.canConfirm == canConfirm &&
-     other.createdAt == createdAt;
+    other.id == id &&
+    other.source_ == source_ &&
+    other.sourceRef == sourceRef &&
+    other.platform == platform &&
+    other.externalId == externalId &&
+    other.platformListingId == platformListingId &&
+    other.listingId == listingId &&
+    other.event == event &&
+    other.ownership == ownership &&
+    other.action == action &&
+    other.requestedAction == requestedAction &&
+    other.scope == scope &&
+    other.ruleId == ruleId &&
+    other.outcome == outcome &&
+    _deepEquality.equals(other.detail, detail) &&
+    other.title == title &&
+    other.canConfirm == canConfirm &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (sourceRef == null ? 0 : sourceRef.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (externalId == null ? 0 : externalId.hashCode) +
-    (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (listingId == null ? 0 : listingId.hashCode) +
-    (event == null ? 0 : event.hashCode) +
-    (ownership == null ? 0 : ownership.hashCode) +
-    (action == null ? 0 : action.hashCode) +
-    (requestedAction == null ? 0 : requestedAction.hashCode) +
-    (scope == null ? 0 : scope.hashCode) +
-    (ruleId == null ? 0 : ruleId.hashCode) +
-    (outcome == null ? 0 : outcome.hashCode) +
-    (detail == null ? 0 : detail.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (canConfirm == null ? 0 : canConfirm.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (source_.hashCode) +
+    (sourceRef == null ? 0 : sourceRef!.hashCode) +
+    (platform.hashCode) +
+    (externalId == null ? 0 : externalId!.hashCode) +
+    (platformListingId == null ? 0 : platformListingId!.hashCode) +
+    (listingId == null ? 0 : listingId!.hashCode) +
+    (event.hashCode) +
+    (ownership.hashCode) +
+    (action.hashCode) +
+    (requestedAction.hashCode) +
+    (scope.hashCode) +
+    (ruleId == null ? 0 : ruleId!.hashCode) +
+    (outcome.hashCode) +
+    (detail.hashCode) +
+    (title == null ? 0 : title!.hashCode) +
+    (canConfirm.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'ListEventPolicyDecisionsItem[id=$id, source_=$source_, sourceRef=$sourceRef, platform=$platform, externalId=$externalId, platformListingId=$platformListingId, listingId=$listingId, event=$event, ownership=$ownership, action=$action, requestedAction=$requestedAction, scope=$scope, ruleId=$ruleId, outcome=$outcome, detail=$detail, title=$title, canConfirm=$canConfirm, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'source'] = source_;
-    if (sourceRef != null) {
-      json[r'sourceRef'] = sourceRef;
+      json[r'id'] = this.id;
+      json[r'source'] = this.source_;
+    if (this.sourceRef != null) {
+      json[r'sourceRef'] = this.sourceRef;
+    } else {
+      json[r'sourceRef'] = null;
     }
-      json[r'platform'] = platform;
-    if (externalId != null) {
-      json[r'externalId'] = externalId;
+      json[r'platform'] = this.platform;
+    if (this.externalId != null) {
+      json[r'externalId'] = this.externalId;
+    } else {
+      json[r'externalId'] = null;
     }
-    if (platformListingId != null) {
-      json[r'platformListingId'] = platformListingId;
+    if (this.platformListingId != null) {
+      json[r'platformListingId'] = this.platformListingId;
+    } else {
+      json[r'platformListingId'] = null;
     }
-    if (listingId != null) {
-      json[r'listingId'] = listingId;
+    if (this.listingId != null) {
+      json[r'listingId'] = this.listingId;
+    } else {
+      json[r'listingId'] = null;
     }
-      json[r'event'] = event;
-      json[r'ownership'] = ownership;
-      json[r'action'] = action;
-      json[r'requestedAction'] = requestedAction;
-      json[r'scope'] = scope;
-    if (ruleId != null) {
-      json[r'ruleId'] = ruleId;
+      json[r'event'] = this.event;
+      json[r'ownership'] = this.ownership;
+      json[r'action'] = this.action;
+      json[r'requestedAction'] = this.requestedAction;
+      json[r'scope'] = this.scope;
+    if (this.ruleId != null) {
+      json[r'ruleId'] = this.ruleId;
+    } else {
+      json[r'ruleId'] = null;
     }
-      json[r'outcome'] = outcome;
-      json[r'detail'] = detail;
-    if (title != null) {
-      json[r'title'] = title;
+      json[r'outcome'] = this.outcome;
+      json[r'detail'] = this.detail;
+    if (this.title != null) {
+      json[r'title'] = this.title;
+    } else {
+      json[r'title'] = null;
     }
-      json[r'canConfirm'] = canConfirm;
-      json[r'createdAt'] = createdAt;
+      json[r'canConfirm'] = this.canConfirm;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [ListEventPolicyDecisionsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListEventPolicyDecisionsItem fromJson(dynamic value) {
+  static ListEventPolicyDecisionsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListEventPolicyDecisionsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListEventPolicyDecisionsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "ListEventPolicyDecisionsItem[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "ListEventPolicyDecisionsItem[source]" has a null value in JSON.');
+        assert(json.containsKey(r'platform'), 'Required key "ListEventPolicyDecisionsItem[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "ListEventPolicyDecisionsItem[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'event'), 'Required key "ListEventPolicyDecisionsItem[event]" is missing from JSON.');
+        assert(json[r'event'] != null, 'Required key "ListEventPolicyDecisionsItem[event]" has a null value in JSON.');
+        assert(json.containsKey(r'ownership'), 'Required key "ListEventPolicyDecisionsItem[ownership]" is missing from JSON.');
+        assert(json[r'ownership'] != null, 'Required key "ListEventPolicyDecisionsItem[ownership]" has a null value in JSON.');
+        assert(json.containsKey(r'action'), 'Required key "ListEventPolicyDecisionsItem[action]" is missing from JSON.');
+        assert(json[r'action'] != null, 'Required key "ListEventPolicyDecisionsItem[action]" has a null value in JSON.');
+        assert(json.containsKey(r'requestedAction'), 'Required key "ListEventPolicyDecisionsItem[requestedAction]" is missing from JSON.');
+        assert(json[r'requestedAction'] != null, 'Required key "ListEventPolicyDecisionsItem[requestedAction]" has a null value in JSON.');
+        assert(json.containsKey(r'scope'), 'Required key "ListEventPolicyDecisionsItem[scope]" is missing from JSON.');
+        assert(json[r'scope'] != null, 'Required key "ListEventPolicyDecisionsItem[scope]" has a null value in JSON.');
+        assert(json.containsKey(r'outcome'), 'Required key "ListEventPolicyDecisionsItem[outcome]" is missing from JSON.');
+        assert(json[r'outcome'] != null, 'Required key "ListEventPolicyDecisionsItem[outcome]" has a null value in JSON.');
+        assert(json.containsKey(r'detail'), 'Required key "ListEventPolicyDecisionsItem[detail]" is missing from JSON.');
+        assert(json[r'detail'] != null, 'Required key "ListEventPolicyDecisionsItem[detail]" has a null value in JSON.');
+        assert(json.containsKey(r'canConfirm'), 'Required key "ListEventPolicyDecisionsItem[canConfirm]" is missing from JSON.');
+        assert(json[r'canConfirm'] != null, 'Required key "ListEventPolicyDecisionsItem[canConfirm]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListEventPolicyDecisionsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListEventPolicyDecisionsItem[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListEventPolicyDecisionsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        source_: ListEventPolicyDecisionsItemSource_Enum.fromJson(json[r'source']),
+        id: mapValueOfType<String>(json, r'id')!,
+        source_: ListEventPolicyDecisionsItemSource_Enum.fromJson(json[r'source'])!,
         sourceRef: mapValueOfType<String>(json, r'sourceRef'),
-        platform: mapValueOfType<String>(json, r'platform'),
+        platform: mapValueOfType<String>(json, r'platform')!,
         externalId: mapValueOfType<String>(json, r'externalId'),
         platformListingId: mapValueOfType<String>(json, r'platformListingId'),
         listingId: mapValueOfType<String>(json, r'listingId'),
-        event: ListEventPolicyDecisionsItemEventEnum.fromJson(json[r'event']),
-        ownership: ListEventPolicyDecisionsItemOwnershipEnum.fromJson(json[r'ownership']),
-        action: ListEventPolicyDecisionsItemActionEnum.fromJson(json[r'action']),
-        requestedAction: ListEventPolicyDecisionsItemRequestedActionEnum.fromJson(json[r'requestedAction']),
-        scope: ListEventPolicyDecisionsItemScopeEnum.fromJson(json[r'scope']),
+        event: ListEventPolicyDecisionsItemEventEnum.fromJson(json[r'event'])!,
+        ownership: ListEventPolicyDecisionsItemOwnershipEnum.fromJson(json[r'ownership'])!,
+        action: ListEventPolicyDecisionsItemActionEnum.fromJson(json[r'action'])!,
+        requestedAction: ListEventPolicyDecisionsItemRequestedActionEnum.fromJson(json[r'requestedAction'])!,
+        scope: ListEventPolicyDecisionsItemScopeEnum.fromJson(json[r'scope'])!,
         ruleId: mapValueOfType<String>(json, r'ruleId'),
-        outcome: ListEventPolicyDecisionsItemOutcomeEnum.fromJson(json[r'outcome']),
-        detail: mapValueOfType<Map<String, Object>>(json, r'detail'),
+        outcome: ListEventPolicyDecisionsItemOutcomeEnum.fromJson(json[r'outcome'])!,
+        detail: mapCastOfType<String, Object>(json, r'detail')!,
         title: mapValueOfType<String>(json, r'title'),
-        canConfirm: mapValueOfType<bool>(json, r'canConfirm'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        canConfirm: mapValueOfType<bool>(json, r'canConfirm')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<ListEventPolicyDecisionsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListEventPolicyDecisionsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListEventPolicyDecisionsItem>[];
+  static List<ListEventPolicyDecisionsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListEventPolicyDecisionsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListEventPolicyDecisionsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListEventPolicyDecisionsItem> mapFromJson(dynamic json) {
     final map = <String, ListEventPolicyDecisionsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListEventPolicyDecisionsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListEventPolicyDecisionsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListEventPolicyDecisionsItem-objects as value to a dart map
-  static Map<String, List<ListEventPolicyDecisionsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListEventPolicyDecisionsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListEventPolicyDecisionsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListEventPolicyDecisionsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListEventPolicyDecisionsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'source',
+    'platform',
+    'event',
+    'ownership',
+    'action',
+    'requestedAction',
+    'scope',
+    'outcome',
+    'detail',
+    'canConfirm',
+    'createdAt',
+  };
 }
 
 
-class ListEventPolicyDecisionsItemSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const ListEventPolicyDecisionsItemSource_Enum._(this.value);
+enum ListEventPolicyDecisionsItemSource_Enum {
+  email._(r'email'),
+  manual._(r'manual'),
+  webhook._(r'webhook'),
+  poller._(r'poller'),
+  appRelay._(r'app_relay'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListEventPolicyDecisionsItemSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const email = ListEventPolicyDecisionsItemSource_Enum._(r'email');
-  static const manual = ListEventPolicyDecisionsItemSource_Enum._(r'manual');
-  static const webhook = ListEventPolicyDecisionsItemSource_Enum._(r'webhook');
-  static const poller = ListEventPolicyDecisionsItemSource_Enum._(r'poller');
-  static const appRelay = ListEventPolicyDecisionsItemSource_Enum._(r'app_relay');
+  /// Returns the instance of [ListEventPolicyDecisionsItemSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListEventPolicyDecisionsItemSource_Enum? fromJson(dynamic value) => ListEventPolicyDecisionsItemSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListEventPolicyDecisionsItemSource_Enum].
-  static const values = <ListEventPolicyDecisionsItemSource_Enum>[
-    email,
-    manual,
-    webhook,
-    poller,
-    appRelay,
-  ];
-
-  static ListEventPolicyDecisionsItemSource_Enum fromJson(dynamic value) =>
-    ListEventPolicyDecisionsItemSource_EnumTypeTransformer().decode(value);
-
-  static List<ListEventPolicyDecisionsItemSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListEventPolicyDecisionsItemSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListEventPolicyDecisionsItemSource_Enum>[];
+  /// Returns a [List] containing instances of [ListEventPolicyDecisionsItemSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListEventPolicyDecisionsItemSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListEventPolicyDecisionsItemSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListEventPolicyDecisionsItemSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListEventPolicyDecisionsItemSource_Enum] to String,
@@ -259,9 +331,10 @@ class ListEventPolicyDecisionsItemSource_EnumTypeTransformer {
 
   const ListEventPolicyDecisionsItemSource_EnumTypeTransformer._();
 
-  String encode(ListEventPolicyDecisionsItemSource_Enum data) => data.value;
+  String encode(ListEventPolicyDecisionsItemSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListEventPolicyDecisionsItemSource_Enum.
+  /// Returns the instance of [ListEventPolicyDecisionsItemSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -269,16 +342,19 @@ class ListEventPolicyDecisionsItemSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListEventPolicyDecisionsItemSource_Enum decode(dynamic data, {bool allowNull}) {
+  ListEventPolicyDecisionsItemSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListEventPolicyDecisionsItemSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'email': return ListEventPolicyDecisionsItemSource_Enum.email;
         case r'manual': return ListEventPolicyDecisionsItemSource_Enum.manual;
         case r'webhook': return ListEventPolicyDecisionsItemSource_Enum.webhook;
         case r'poller': return ListEventPolicyDecisionsItemSource_Enum.poller;
         case r'app_relay': return ListEventPolicyDecisionsItemSource_Enum.appRelay;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -286,58 +362,56 @@ class ListEventPolicyDecisionsItemSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListEventPolicyDecisionsItemSource_EnumTypeTransformer] instance.
-  static ListEventPolicyDecisionsItemSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListEventPolicyDecisionsItemSource_EnumTypeTransformer? _instance;
 }
 
 
 
-class ListEventPolicyDecisionsItemEventEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListEventPolicyDecisionsItemEventEnum._(this.value);
+enum ListEventPolicyDecisionsItemEventEnum {
+  message._(r'message'),
+  sale._(r'sale'),
+  refunded._(r'refunded'),
+  offer._(r'offer'),
+  orderCancelled._(r'order_cancelled'),
+  returnOpened._(r'return_opened'),
+  labelReady._(r'label_ready'),
+  shipped._(r'shipped'),
+  delivered._(r'delivered'),
+  payoutSent._(r'payout_sent'),
+  listingEnded._(r'listing_ended'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListEventPolicyDecisionsItemEventEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sale = ListEventPolicyDecisionsItemEventEnum._(r'sale');
-  static const message = ListEventPolicyDecisionsItemEventEnum._(r'message');
-  static const refunded = ListEventPolicyDecisionsItemEventEnum._(r'refunded');
-  static const offer = ListEventPolicyDecisionsItemEventEnum._(r'offer');
-  static const orderCancelled = ListEventPolicyDecisionsItemEventEnum._(r'order_cancelled');
-  static const returnOpened = ListEventPolicyDecisionsItemEventEnum._(r'return_opened');
-  static const labelReady = ListEventPolicyDecisionsItemEventEnum._(r'label_ready');
-  static const shipped = ListEventPolicyDecisionsItemEventEnum._(r'shipped');
-  static const delivered = ListEventPolicyDecisionsItemEventEnum._(r'delivered');
-  static const payoutSent = ListEventPolicyDecisionsItemEventEnum._(r'payout_sent');
-  static const listingEnded = ListEventPolicyDecisionsItemEventEnum._(r'listing_ended');
+  /// Returns the instance of [ListEventPolicyDecisionsItemEventEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListEventPolicyDecisionsItemEventEnum? fromJson(dynamic value) => ListEventPolicyDecisionsItemEventEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListEventPolicyDecisionsItemEventEnum].
-  static const values = <ListEventPolicyDecisionsItemEventEnum>[
-    sale,
-    message,
-    refunded,
-    offer,
-    orderCancelled,
-    returnOpened,
-    labelReady,
-    shipped,
-    delivered,
-    payoutSent,
-    listingEnded,
-  ];
-
-  static ListEventPolicyDecisionsItemEventEnum fromJson(dynamic value) =>
-    ListEventPolicyDecisionsItemEventEnumTypeTransformer().decode(value);
-
-  static List<ListEventPolicyDecisionsItemEventEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListEventPolicyDecisionsItemEventEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListEventPolicyDecisionsItemEventEnum>[];
+  /// Returns a [List] containing instances of [ListEventPolicyDecisionsItemEventEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListEventPolicyDecisionsItemEventEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListEventPolicyDecisionsItemEventEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListEventPolicyDecisionsItemEventEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListEventPolicyDecisionsItemEventEnum] to String,
@@ -347,9 +421,10 @@ class ListEventPolicyDecisionsItemEventEnumTypeTransformer {
 
   const ListEventPolicyDecisionsItemEventEnumTypeTransformer._();
 
-  String encode(ListEventPolicyDecisionsItemEventEnum data) => data.value;
+  String encode(ListEventPolicyDecisionsItemEventEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListEventPolicyDecisionsItemEventEnum.
+  /// Returns the instance of [ListEventPolicyDecisionsItemEventEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -357,11 +432,14 @@ class ListEventPolicyDecisionsItemEventEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListEventPolicyDecisionsItemEventEnum decode(dynamic data, {bool allowNull}) {
+  ListEventPolicyDecisionsItemEventEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListEventPolicyDecisionsItemEventEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'sale': return ListEventPolicyDecisionsItemEventEnum.sale;
+      switch (data) {
         case r'message': return ListEventPolicyDecisionsItemEventEnum.message;
+        case r'sale': return ListEventPolicyDecisionsItemEventEnum.sale;
         case r'refunded': return ListEventPolicyDecisionsItemEventEnum.refunded;
         case r'offer': return ListEventPolicyDecisionsItemEventEnum.offer;
         case r'order_cancelled': return ListEventPolicyDecisionsItemEventEnum.orderCancelled;
@@ -372,7 +450,7 @@ class ListEventPolicyDecisionsItemEventEnumTypeTransformer {
         case r'payout_sent': return ListEventPolicyDecisionsItemEventEnum.payoutSent;
         case r'listing_ended': return ListEventPolicyDecisionsItemEventEnum.listingEnded;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -380,46 +458,50 @@ class ListEventPolicyDecisionsItemEventEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListEventPolicyDecisionsItemEventEnumTypeTransformer] instance.
-  static ListEventPolicyDecisionsItemEventEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListEventPolicyDecisionsItemEventEnumTypeTransformer? _instance;
 }
 
 
 
-class ListEventPolicyDecisionsItemOwnershipEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListEventPolicyDecisionsItemOwnershipEnum._(this.value);
+enum ListEventPolicyDecisionsItemOwnershipEnum {
+  imported._(r'imported'),
+  crossly._(r'crossly'),
+  otherTool._(r'other_tool'),
+  appManaged._(r'app_managed'),
+  untracked._(r'untracked'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListEventPolicyDecisionsItemOwnershipEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const crossly = ListEventPolicyDecisionsItemOwnershipEnum._(r'crossly');
-  static const imported = ListEventPolicyDecisionsItemOwnershipEnum._(r'imported');
-  static const otherTool = ListEventPolicyDecisionsItemOwnershipEnum._(r'other_tool');
-  static const appManaged = ListEventPolicyDecisionsItemOwnershipEnum._(r'app_managed');
-  static const untracked = ListEventPolicyDecisionsItemOwnershipEnum._(r'untracked');
+  /// Returns the instance of [ListEventPolicyDecisionsItemOwnershipEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListEventPolicyDecisionsItemOwnershipEnum? fromJson(dynamic value) => ListEventPolicyDecisionsItemOwnershipEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListEventPolicyDecisionsItemOwnershipEnum].
-  static const values = <ListEventPolicyDecisionsItemOwnershipEnum>[
-    crossly,
-    imported,
-    otherTool,
-    appManaged,
-    untracked,
-  ];
-
-  static ListEventPolicyDecisionsItemOwnershipEnum fromJson(dynamic value) =>
-    ListEventPolicyDecisionsItemOwnershipEnumTypeTransformer().decode(value);
-
-  static List<ListEventPolicyDecisionsItemOwnershipEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListEventPolicyDecisionsItemOwnershipEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListEventPolicyDecisionsItemOwnershipEnum>[];
+  /// Returns a [List] containing instances of [ListEventPolicyDecisionsItemOwnershipEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListEventPolicyDecisionsItemOwnershipEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListEventPolicyDecisionsItemOwnershipEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListEventPolicyDecisionsItemOwnershipEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListEventPolicyDecisionsItemOwnershipEnum] to String,
@@ -429,9 +511,10 @@ class ListEventPolicyDecisionsItemOwnershipEnumTypeTransformer {
 
   const ListEventPolicyDecisionsItemOwnershipEnumTypeTransformer._();
 
-  String encode(ListEventPolicyDecisionsItemOwnershipEnum data) => data.value;
+  String encode(ListEventPolicyDecisionsItemOwnershipEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListEventPolicyDecisionsItemOwnershipEnum.
+  /// Returns the instance of [ListEventPolicyDecisionsItemOwnershipEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -439,16 +522,19 @@ class ListEventPolicyDecisionsItemOwnershipEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListEventPolicyDecisionsItemOwnershipEnum decode(dynamic data, {bool allowNull}) {
+  ListEventPolicyDecisionsItemOwnershipEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListEventPolicyDecisionsItemOwnershipEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'crossly': return ListEventPolicyDecisionsItemOwnershipEnum.crossly;
+      switch (data) {
         case r'imported': return ListEventPolicyDecisionsItemOwnershipEnum.imported;
+        case r'crossly': return ListEventPolicyDecisionsItemOwnershipEnum.crossly;
         case r'other_tool': return ListEventPolicyDecisionsItemOwnershipEnum.otherTool;
         case r'app_managed': return ListEventPolicyDecisionsItemOwnershipEnum.appManaged;
         case r'untracked': return ListEventPolicyDecisionsItemOwnershipEnum.untracked;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -456,58 +542,56 @@ class ListEventPolicyDecisionsItemOwnershipEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListEventPolicyDecisionsItemOwnershipEnumTypeTransformer] instance.
-  static ListEventPolicyDecisionsItemOwnershipEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListEventPolicyDecisionsItemOwnershipEnumTypeTransformer? _instance;
 }
 
 
 
-class ListEventPolicyDecisionsItemActionEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListEventPolicyDecisionsItemActionEnum._(this.value);
+enum ListEventPolicyDecisionsItemActionEnum {
+  ignore._(r'ignore'),
+  record._(r'record'),
+  notify._(r'notify'),
+  review._(r'review'),
+  markEnded._(r'mark_ended'),
+  import_._(r'import'),
+  recordAndDelist._(r'record_and_delist'),
+  importAndRecord._(r'import_and_record'),
+  markEndedAndDelist._(r'mark_ended_and_delist'),
+  apply._(r'apply'),
+  applyAndRestock._(r'apply_and_restock'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListEventPolicyDecisionsItemActionEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const record = ListEventPolicyDecisionsItemActionEnum._(r'record');
-  static const ignore = ListEventPolicyDecisionsItemActionEnum._(r'ignore');
-  static const notify = ListEventPolicyDecisionsItemActionEnum._(r'notify');
-  static const review = ListEventPolicyDecisionsItemActionEnum._(r'review');
-  static const markEnded = ListEventPolicyDecisionsItemActionEnum._(r'mark_ended');
-  static const import_ = ListEventPolicyDecisionsItemActionEnum._(r'import');
-  static const recordAndDelist = ListEventPolicyDecisionsItemActionEnum._(r'record_and_delist');
-  static const importAndRecord = ListEventPolicyDecisionsItemActionEnum._(r'import_and_record');
-  static const markEndedAndDelist = ListEventPolicyDecisionsItemActionEnum._(r'mark_ended_and_delist');
-  static const apply = ListEventPolicyDecisionsItemActionEnum._(r'apply');
-  static const applyAndRestock = ListEventPolicyDecisionsItemActionEnum._(r'apply_and_restock');
+  /// Returns the instance of [ListEventPolicyDecisionsItemActionEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListEventPolicyDecisionsItemActionEnum? fromJson(dynamic value) => ListEventPolicyDecisionsItemActionEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListEventPolicyDecisionsItemActionEnum].
-  static const values = <ListEventPolicyDecisionsItemActionEnum>[
-    record,
-    ignore,
-    notify,
-    review,
-    markEnded,
-    import_,
-    recordAndDelist,
-    importAndRecord,
-    markEndedAndDelist,
-    apply,
-    applyAndRestock,
-  ];
-
-  static ListEventPolicyDecisionsItemActionEnum fromJson(dynamic value) =>
-    ListEventPolicyDecisionsItemActionEnumTypeTransformer().decode(value);
-
-  static List<ListEventPolicyDecisionsItemActionEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListEventPolicyDecisionsItemActionEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListEventPolicyDecisionsItemActionEnum>[];
+  /// Returns a [List] containing instances of [ListEventPolicyDecisionsItemActionEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListEventPolicyDecisionsItemActionEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListEventPolicyDecisionsItemActionEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListEventPolicyDecisionsItemActionEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListEventPolicyDecisionsItemActionEnum] to String,
@@ -517,9 +601,10 @@ class ListEventPolicyDecisionsItemActionEnumTypeTransformer {
 
   const ListEventPolicyDecisionsItemActionEnumTypeTransformer._();
 
-  String encode(ListEventPolicyDecisionsItemActionEnum data) => data.value;
+  String encode(ListEventPolicyDecisionsItemActionEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListEventPolicyDecisionsItemActionEnum.
+  /// Returns the instance of [ListEventPolicyDecisionsItemActionEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -527,11 +612,14 @@ class ListEventPolicyDecisionsItemActionEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListEventPolicyDecisionsItemActionEnum decode(dynamic data, {bool allowNull}) {
+  ListEventPolicyDecisionsItemActionEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListEventPolicyDecisionsItemActionEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'record': return ListEventPolicyDecisionsItemActionEnum.record;
+      switch (data) {
         case r'ignore': return ListEventPolicyDecisionsItemActionEnum.ignore;
+        case r'record': return ListEventPolicyDecisionsItemActionEnum.record;
         case r'notify': return ListEventPolicyDecisionsItemActionEnum.notify;
         case r'review': return ListEventPolicyDecisionsItemActionEnum.review;
         case r'mark_ended': return ListEventPolicyDecisionsItemActionEnum.markEnded;
@@ -542,7 +630,7 @@ class ListEventPolicyDecisionsItemActionEnumTypeTransformer {
         case r'apply': return ListEventPolicyDecisionsItemActionEnum.apply;
         case r'apply_and_restock': return ListEventPolicyDecisionsItemActionEnum.applyAndRestock;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -550,58 +638,56 @@ class ListEventPolicyDecisionsItemActionEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListEventPolicyDecisionsItemActionEnumTypeTransformer] instance.
-  static ListEventPolicyDecisionsItemActionEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListEventPolicyDecisionsItemActionEnumTypeTransformer? _instance;
 }
 
 
 
-class ListEventPolicyDecisionsItemRequestedActionEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListEventPolicyDecisionsItemRequestedActionEnum._(this.value);
+enum ListEventPolicyDecisionsItemRequestedActionEnum {
+  ignore._(r'ignore'),
+  record._(r'record'),
+  notify._(r'notify'),
+  review._(r'review'),
+  markEnded._(r'mark_ended'),
+  import_._(r'import'),
+  recordAndDelist._(r'record_and_delist'),
+  importAndRecord._(r'import_and_record'),
+  markEndedAndDelist._(r'mark_ended_and_delist'),
+  apply._(r'apply'),
+  applyAndRestock._(r'apply_and_restock'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListEventPolicyDecisionsItemRequestedActionEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const record = ListEventPolicyDecisionsItemRequestedActionEnum._(r'record');
-  static const ignore = ListEventPolicyDecisionsItemRequestedActionEnum._(r'ignore');
-  static const notify = ListEventPolicyDecisionsItemRequestedActionEnum._(r'notify');
-  static const review = ListEventPolicyDecisionsItemRequestedActionEnum._(r'review');
-  static const markEnded = ListEventPolicyDecisionsItemRequestedActionEnum._(r'mark_ended');
-  static const import_ = ListEventPolicyDecisionsItemRequestedActionEnum._(r'import');
-  static const recordAndDelist = ListEventPolicyDecisionsItemRequestedActionEnum._(r'record_and_delist');
-  static const importAndRecord = ListEventPolicyDecisionsItemRequestedActionEnum._(r'import_and_record');
-  static const markEndedAndDelist = ListEventPolicyDecisionsItemRequestedActionEnum._(r'mark_ended_and_delist');
-  static const apply = ListEventPolicyDecisionsItemRequestedActionEnum._(r'apply');
-  static const applyAndRestock = ListEventPolicyDecisionsItemRequestedActionEnum._(r'apply_and_restock');
+  /// Returns the instance of [ListEventPolicyDecisionsItemRequestedActionEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListEventPolicyDecisionsItemRequestedActionEnum? fromJson(dynamic value) => ListEventPolicyDecisionsItemRequestedActionEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListEventPolicyDecisionsItemRequestedActionEnum].
-  static const values = <ListEventPolicyDecisionsItemRequestedActionEnum>[
-    record,
-    ignore,
-    notify,
-    review,
-    markEnded,
-    import_,
-    recordAndDelist,
-    importAndRecord,
-    markEndedAndDelist,
-    apply,
-    applyAndRestock,
-  ];
-
-  static ListEventPolicyDecisionsItemRequestedActionEnum fromJson(dynamic value) =>
-    ListEventPolicyDecisionsItemRequestedActionEnumTypeTransformer().decode(value);
-
-  static List<ListEventPolicyDecisionsItemRequestedActionEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListEventPolicyDecisionsItemRequestedActionEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListEventPolicyDecisionsItemRequestedActionEnum>[];
+  /// Returns a [List] containing instances of [ListEventPolicyDecisionsItemRequestedActionEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListEventPolicyDecisionsItemRequestedActionEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListEventPolicyDecisionsItemRequestedActionEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListEventPolicyDecisionsItemRequestedActionEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListEventPolicyDecisionsItemRequestedActionEnum] to String,
@@ -611,9 +697,10 @@ class ListEventPolicyDecisionsItemRequestedActionEnumTypeTransformer {
 
   const ListEventPolicyDecisionsItemRequestedActionEnumTypeTransformer._();
 
-  String encode(ListEventPolicyDecisionsItemRequestedActionEnum data) => data.value;
+  String encode(ListEventPolicyDecisionsItemRequestedActionEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListEventPolicyDecisionsItemRequestedActionEnum.
+  /// Returns the instance of [ListEventPolicyDecisionsItemRequestedActionEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -621,11 +708,14 @@ class ListEventPolicyDecisionsItemRequestedActionEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListEventPolicyDecisionsItemRequestedActionEnum decode(dynamic data, {bool allowNull}) {
+  ListEventPolicyDecisionsItemRequestedActionEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListEventPolicyDecisionsItemRequestedActionEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'record': return ListEventPolicyDecisionsItemRequestedActionEnum.record;
+      switch (data) {
         case r'ignore': return ListEventPolicyDecisionsItemRequestedActionEnum.ignore;
+        case r'record': return ListEventPolicyDecisionsItemRequestedActionEnum.record;
         case r'notify': return ListEventPolicyDecisionsItemRequestedActionEnum.notify;
         case r'review': return ListEventPolicyDecisionsItemRequestedActionEnum.review;
         case r'mark_ended': return ListEventPolicyDecisionsItemRequestedActionEnum.markEnded;
@@ -636,7 +726,7 @@ class ListEventPolicyDecisionsItemRequestedActionEnumTypeTransformer {
         case r'apply': return ListEventPolicyDecisionsItemRequestedActionEnum.apply;
         case r'apply_and_restock': return ListEventPolicyDecisionsItemRequestedActionEnum.applyAndRestock;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -644,44 +734,49 @@ class ListEventPolicyDecisionsItemRequestedActionEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListEventPolicyDecisionsItemRequestedActionEnumTypeTransformer] instance.
-  static ListEventPolicyDecisionsItemRequestedActionEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListEventPolicyDecisionsItemRequestedActionEnumTypeTransformer? _instance;
 }
 
 
 
-class ListEventPolicyDecisionsItemScopeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListEventPolicyDecisionsItemScopeEnum._(this.value);
+enum ListEventPolicyDecisionsItemScopeEnum {
+  default_._(r'default'),
+  platform._(r'platform'),
+  app._(r'app'),
+  global._(r'global'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListEventPolicyDecisionsItemScopeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const default_ = ListEventPolicyDecisionsItemScopeEnum._(r'default');
-  static const app = ListEventPolicyDecisionsItemScopeEnum._(r'app');
-  static const platform = ListEventPolicyDecisionsItemScopeEnum._(r'platform');
-  static const global = ListEventPolicyDecisionsItemScopeEnum._(r'global');
+  /// Returns the instance of [ListEventPolicyDecisionsItemScopeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListEventPolicyDecisionsItemScopeEnum? fromJson(dynamic value) => ListEventPolicyDecisionsItemScopeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListEventPolicyDecisionsItemScopeEnum].
-  static const values = <ListEventPolicyDecisionsItemScopeEnum>[
-    default_,
-    app,
-    platform,
-    global,
-  ];
-
-  static ListEventPolicyDecisionsItemScopeEnum fromJson(dynamic value) =>
-    ListEventPolicyDecisionsItemScopeEnumTypeTransformer().decode(value);
-
-  static List<ListEventPolicyDecisionsItemScopeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListEventPolicyDecisionsItemScopeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListEventPolicyDecisionsItemScopeEnum>[];
+  /// Returns a [List] containing instances of [ListEventPolicyDecisionsItemScopeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListEventPolicyDecisionsItemScopeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListEventPolicyDecisionsItemScopeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListEventPolicyDecisionsItemScopeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListEventPolicyDecisionsItemScopeEnum] to String,
@@ -691,9 +786,10 @@ class ListEventPolicyDecisionsItemScopeEnumTypeTransformer {
 
   const ListEventPolicyDecisionsItemScopeEnumTypeTransformer._();
 
-  String encode(ListEventPolicyDecisionsItemScopeEnum data) => data.value;
+  String encode(ListEventPolicyDecisionsItemScopeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListEventPolicyDecisionsItemScopeEnum.
+  /// Returns the instance of [ListEventPolicyDecisionsItemScopeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -701,15 +797,18 @@ class ListEventPolicyDecisionsItemScopeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListEventPolicyDecisionsItemScopeEnum decode(dynamic data, {bool allowNull}) {
+  ListEventPolicyDecisionsItemScopeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListEventPolicyDecisionsItemScopeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'default': return ListEventPolicyDecisionsItemScopeEnum.default_;
-        case r'app': return ListEventPolicyDecisionsItemScopeEnum.app;
         case r'platform': return ListEventPolicyDecisionsItemScopeEnum.platform;
+        case r'app': return ListEventPolicyDecisionsItemScopeEnum.app;
         case r'global': return ListEventPolicyDecisionsItemScopeEnum.global;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -717,44 +816,49 @@ class ListEventPolicyDecisionsItemScopeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListEventPolicyDecisionsItemScopeEnumTypeTransformer] instance.
-  static ListEventPolicyDecisionsItemScopeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListEventPolicyDecisionsItemScopeEnumTypeTransformer? _instance;
 }
 
 
 
-class ListEventPolicyDecisionsItemOutcomeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListEventPolicyDecisionsItemOutcomeEnum._(this.value);
+enum ListEventPolicyDecisionsItemOutcomeEnum {
+  skipped._(r'skipped'),
+  failed._(r'failed'),
+  done._(r'done'),
+  review._(r'review'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListEventPolicyDecisionsItemOutcomeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const skipped = ListEventPolicyDecisionsItemOutcomeEnum._(r'skipped');
-  static const failed = ListEventPolicyDecisionsItemOutcomeEnum._(r'failed');
-  static const done = ListEventPolicyDecisionsItemOutcomeEnum._(r'done');
-  static const review = ListEventPolicyDecisionsItemOutcomeEnum._(r'review');
+  /// Returns the instance of [ListEventPolicyDecisionsItemOutcomeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListEventPolicyDecisionsItemOutcomeEnum? fromJson(dynamic value) => ListEventPolicyDecisionsItemOutcomeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListEventPolicyDecisionsItemOutcomeEnum].
-  static const values = <ListEventPolicyDecisionsItemOutcomeEnum>[
-    skipped,
-    failed,
-    done,
-    review,
-  ];
-
-  static ListEventPolicyDecisionsItemOutcomeEnum fromJson(dynamic value) =>
-    ListEventPolicyDecisionsItemOutcomeEnumTypeTransformer().decode(value);
-
-  static List<ListEventPolicyDecisionsItemOutcomeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListEventPolicyDecisionsItemOutcomeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListEventPolicyDecisionsItemOutcomeEnum>[];
+  /// Returns a [List] containing instances of [ListEventPolicyDecisionsItemOutcomeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListEventPolicyDecisionsItemOutcomeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListEventPolicyDecisionsItemOutcomeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListEventPolicyDecisionsItemOutcomeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListEventPolicyDecisionsItemOutcomeEnum] to String,
@@ -764,9 +868,10 @@ class ListEventPolicyDecisionsItemOutcomeEnumTypeTransformer {
 
   const ListEventPolicyDecisionsItemOutcomeEnumTypeTransformer._();
 
-  String encode(ListEventPolicyDecisionsItemOutcomeEnum data) => data.value;
+  String encode(ListEventPolicyDecisionsItemOutcomeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListEventPolicyDecisionsItemOutcomeEnum.
+  /// Returns the instance of [ListEventPolicyDecisionsItemOutcomeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -774,15 +879,18 @@ class ListEventPolicyDecisionsItemOutcomeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListEventPolicyDecisionsItemOutcomeEnum decode(dynamic data, {bool allowNull}) {
+  ListEventPolicyDecisionsItemOutcomeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListEventPolicyDecisionsItemOutcomeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'skipped': return ListEventPolicyDecisionsItemOutcomeEnum.skipped;
         case r'failed': return ListEventPolicyDecisionsItemOutcomeEnum.failed;
         case r'done': return ListEventPolicyDecisionsItemOutcomeEnum.done;
         case r'review': return ListEventPolicyDecisionsItemOutcomeEnum.review;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -790,8 +898,8 @@ class ListEventPolicyDecisionsItemOutcomeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListEventPolicyDecisionsItemOutcomeEnumTypeTransformer] instance.
-  static ListEventPolicyDecisionsItemOutcomeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListEventPolicyDecisionsItemOutcomeEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class FundingPoolResponseDataHistory {
   /// Returns a new [FundingPoolResponseDataHistory] instance.
   FundingPoolResponseDataHistory({
-    @required this.id,
-    @required this.kind,
-    @required this.deltaBaseUnits,
+    required this.id,
+    required this.kind,
+    required this.deltaBaseUnits,
     this.memo,
-    @required this.createdAt,
+    required this.createdAt,
   });
 
   String id;
@@ -26,135 +26,169 @@ class FundingPoolResponseDataHistory {
 
   String deltaBaseUnits;
 
-  String memo;
+  String? memo;
 
   String createdAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is FundingPoolResponseDataHistory &&
-     other.id == id &&
-     other.kind == kind &&
-     other.deltaBaseUnits == deltaBaseUnits &&
-     other.memo == memo &&
-     other.createdAt == createdAt;
+    other.id == id &&
+    other.kind == kind &&
+    other.deltaBaseUnits == deltaBaseUnits &&
+    other.memo == memo &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (deltaBaseUnits == null ? 0 : deltaBaseUnits.hashCode) +
-    (memo == null ? 0 : memo.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (kind.hashCode) +
+    (deltaBaseUnits.hashCode) +
+    (memo == null ? 0 : memo!.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'FundingPoolResponseDataHistory[id=$id, kind=$kind, deltaBaseUnits=$deltaBaseUnits, memo=$memo, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'kind'] = kind;
-      json[r'deltaBaseUnits'] = deltaBaseUnits;
-    if (memo != null) {
-      json[r'memo'] = memo;
+      json[r'id'] = this.id;
+      json[r'kind'] = this.kind;
+      json[r'deltaBaseUnits'] = this.deltaBaseUnits;
+    if (this.memo != null) {
+      json[r'memo'] = this.memo;
+    } else {
+      json[r'memo'] = null;
     }
-      json[r'createdAt'] = createdAt;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [FundingPoolResponseDataHistory] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static FundingPoolResponseDataHistory fromJson(dynamic value) {
+  static FundingPoolResponseDataHistory? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "FundingPoolResponseDataHistory[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "FundingPoolResponseDataHistory[id]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "FundingPoolResponseDataHistory[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "FundingPoolResponseDataHistory[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'deltaBaseUnits'), 'Required key "FundingPoolResponseDataHistory[deltaBaseUnits]" is missing from JSON.');
+        assert(json[r'deltaBaseUnits'] != null, 'Required key "FundingPoolResponseDataHistory[deltaBaseUnits]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "FundingPoolResponseDataHistory[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "FundingPoolResponseDataHistory[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return FundingPoolResponseDataHistory(
-        id: mapValueOfType<String>(json, r'id'),
-        kind: FundingPoolResponseDataHistoryKindEnum.fromJson(json[r'kind']),
-        deltaBaseUnits: mapValueOfType<String>(json, r'deltaBaseUnits'),
+        id: mapValueOfType<String>(json, r'id')!,
+        kind: FundingPoolResponseDataHistoryKindEnum.fromJson(json[r'kind'])!,
+        deltaBaseUnits: mapValueOfType<String>(json, r'deltaBaseUnits')!,
         memo: mapValueOfType<String>(json, r'memo'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<FundingPoolResponseDataHistory> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(FundingPoolResponseDataHistory.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <FundingPoolResponseDataHistory>[];
+  static List<FundingPoolResponseDataHistory> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <FundingPoolResponseDataHistory>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = FundingPoolResponseDataHistory.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, FundingPoolResponseDataHistory> mapFromJson(dynamic json) {
     final map = <String, FundingPoolResponseDataHistory>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = FundingPoolResponseDataHistory.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = FundingPoolResponseDataHistory.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of FundingPoolResponseDataHistory-objects as value to a dart map
-  static Map<String, List<FundingPoolResponseDataHistory>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<FundingPoolResponseDataHistory>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<FundingPoolResponseDataHistory>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = FundingPoolResponseDataHistory.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = FundingPoolResponseDataHistory.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'kind',
+    'deltaBaseUnits',
+    'createdAt',
+  };
 }
 
 
-class FundingPoolResponseDataHistoryKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const FundingPoolResponseDataHistoryKindEnum._(this.value);
+enum FundingPoolResponseDataHistoryKindEnum {
+  treasuryAllocation._(r'treasury_allocation'),
+  daoAllocation._(r'dao_allocation'),
+  allocationRelease._(r'allocation_release'),
+  drawOut._(r'draw_out'),
+  stakerDeposit._(r'staker_deposit'),
+  stakerWithdrawal._(r'staker_withdrawal'),
+  repaymentIn._(r'repayment_in'),
+  interestIn._(r'interest_in'),
+  defaultLoss._(r'default_loss'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const FundingPoolResponseDataHistoryKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const treasuryAllocation = FundingPoolResponseDataHistoryKindEnum._(r'treasury_allocation');
-  static const daoAllocation = FundingPoolResponseDataHistoryKindEnum._(r'dao_allocation');
-  static const allocationRelease = FundingPoolResponseDataHistoryKindEnum._(r'allocation_release');
-  static const drawOut = FundingPoolResponseDataHistoryKindEnum._(r'draw_out');
-  static const stakerDeposit = FundingPoolResponseDataHistoryKindEnum._(r'staker_deposit');
-  static const stakerWithdrawal = FundingPoolResponseDataHistoryKindEnum._(r'staker_withdrawal');
-  static const repaymentIn = FundingPoolResponseDataHistoryKindEnum._(r'repayment_in');
-  static const interestIn = FundingPoolResponseDataHistoryKindEnum._(r'interest_in');
-  static const defaultLoss = FundingPoolResponseDataHistoryKindEnum._(r'default_loss');
+  /// Returns the instance of [FundingPoolResponseDataHistoryKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static FundingPoolResponseDataHistoryKindEnum? fromJson(dynamic value) => FundingPoolResponseDataHistoryKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][FundingPoolResponseDataHistoryKindEnum].
-  static const values = <FundingPoolResponseDataHistoryKindEnum>[
-    treasuryAllocation,
-    daoAllocation,
-    allocationRelease,
-    drawOut,
-    stakerDeposit,
-    stakerWithdrawal,
-    repaymentIn,
-    interestIn,
-    defaultLoss,
-  ];
-
-  static FundingPoolResponseDataHistoryKindEnum fromJson(dynamic value) =>
-    FundingPoolResponseDataHistoryKindEnumTypeTransformer().decode(value);
-
-  static List<FundingPoolResponseDataHistoryKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(FundingPoolResponseDataHistoryKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <FundingPoolResponseDataHistoryKindEnum>[];
+  /// Returns a [List] containing instances of [FundingPoolResponseDataHistoryKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<FundingPoolResponseDataHistoryKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <FundingPoolResponseDataHistoryKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = FundingPoolResponseDataHistoryKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [FundingPoolResponseDataHistoryKindEnum] to String,
@@ -164,9 +198,10 @@ class FundingPoolResponseDataHistoryKindEnumTypeTransformer {
 
   const FundingPoolResponseDataHistoryKindEnumTypeTransformer._();
 
-  String encode(FundingPoolResponseDataHistoryKindEnum data) => data.value;
+  String encode(FundingPoolResponseDataHistoryKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a FundingPoolResponseDataHistoryKindEnum.
+  /// Returns the instance of [FundingPoolResponseDataHistoryKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -174,9 +209,12 @@ class FundingPoolResponseDataHistoryKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  FundingPoolResponseDataHistoryKindEnum decode(dynamic data, {bool allowNull}) {
+  FundingPoolResponseDataHistoryKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is FundingPoolResponseDataHistoryKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'treasury_allocation': return FundingPoolResponseDataHistoryKindEnum.treasuryAllocation;
         case r'dao_allocation': return FundingPoolResponseDataHistoryKindEnum.daoAllocation;
         case r'allocation_release': return FundingPoolResponseDataHistoryKindEnum.allocationRelease;
@@ -187,7 +225,7 @@ class FundingPoolResponseDataHistoryKindEnumTypeTransformer {
         case r'interest_in': return FundingPoolResponseDataHistoryKindEnum.interestIn;
         case r'default_loss': return FundingPoolResponseDataHistoryKindEnum.defaultLoss;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -195,8 +233,8 @@ class FundingPoolResponseDataHistoryKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [FundingPoolResponseDataHistoryKindEnumTypeTransformer] instance.
-  static FundingPoolResponseDataHistoryKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static FundingPoolResponseDataHistoryKindEnumTypeTransformer? _instance;
 }
 
 

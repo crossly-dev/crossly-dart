@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,143 +13,175 @@ part of openapi.api;
 class GetSpatialEmployeeConfigResponseDataConfigRules {
   /// Returns a new [GetSpatialEmployeeConfigResponseDataConfigRules] instance.
   GetSpatialEmployeeConfigResponseDataConfigRules({
-    @required this.when,
+    required this.when_,
     this.afterSeconds,
     this.do_ = const {},
   });
 
-  GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum when;
+  GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum when_;
 
   /// Seconds of dwell before `lingered` counts. Ignored for other triggers.
-  num afterSeconds;
+  num? afterSeconds;
 
   Map<String, Object> do_;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetSpatialEmployeeConfigResponseDataConfigRules &&
-     other.when == when &&
-     other.afterSeconds == afterSeconds &&
-     other.do_ == do_;
+    other.when_ == when_ &&
+    other.afterSeconds == afterSeconds &&
+    _deepEquality.equals(other.do_, do_);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (when == null ? 0 : when.hashCode) +
-    (afterSeconds == null ? 0 : afterSeconds.hashCode) +
-    (do_ == null ? 0 : do_.hashCode);
+    // ignore: unnecessary_parenthesis
+    (when_.hashCode) +
+    (afterSeconds == null ? 0 : afterSeconds!.hashCode) +
+    (do_.hashCode);
 
   @override
-  String toString() => 'GetSpatialEmployeeConfigResponseDataConfigRules[when=$when, afterSeconds=$afterSeconds, do_=$do_]';
+  String toString() => 'GetSpatialEmployeeConfigResponseDataConfigRules[when_=$when_, afterSeconds=$afterSeconds, do_=$do_]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'when'] = when;
-    if (afterSeconds != null) {
-      json[r'afterSeconds'] = afterSeconds;
+      json[r'when'] = this.when_;
+    if (this.afterSeconds != null) {
+      json[r'afterSeconds'] = this.afterSeconds;
+    } else {
+      json[r'afterSeconds'] = null;
     }
-      json[r'do'] = do_;
+      json[r'do'] = this.do_;
     return json;
   }
 
   /// Returns a new [GetSpatialEmployeeConfigResponseDataConfigRules] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetSpatialEmployeeConfigResponseDataConfigRules fromJson(dynamic value) {
+  static GetSpatialEmployeeConfigResponseDataConfigRules? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'when'), 'Required key "GetSpatialEmployeeConfigResponseDataConfigRules[when]" is missing from JSON.');
+        assert(json[r'when'] != null, 'Required key "GetSpatialEmployeeConfigResponseDataConfigRules[when]" has a null value in JSON.');
+        assert(json.containsKey(r'do'), 'Required key "GetSpatialEmployeeConfigResponseDataConfigRules[do]" is missing from JSON.');
+        assert(json[r'do'] != null, 'Required key "GetSpatialEmployeeConfigResponseDataConfigRules[do]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetSpatialEmployeeConfigResponseDataConfigRules(
-        when: GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum.fromJson(json[r'when']),
+        when_: GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum.fromJson(json[r'when'])!,
         afterSeconds: json[r'afterSeconds'] == null
-          ? null
-          : num.parse(json[r'afterSeconds'].toString()),
-        do_: mapValueOfType<Map<String, Object>>(json, r'do'),
+            ? null
+            : num.parse('${json[r'afterSeconds']}'),
+        do_: mapCastOfType<String, Object>(json, r'do')!,
       );
     }
     return null;
   }
 
-  static List<GetSpatialEmployeeConfigResponseDataConfigRules> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialEmployeeConfigResponseDataConfigRules.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialEmployeeConfigResponseDataConfigRules>[];
+  static List<GetSpatialEmployeeConfigResponseDataConfigRules> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialEmployeeConfigResponseDataConfigRules>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialEmployeeConfigResponseDataConfigRules.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetSpatialEmployeeConfigResponseDataConfigRules> mapFromJson(dynamic json) {
     final map = <String, GetSpatialEmployeeConfigResponseDataConfigRules>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetSpatialEmployeeConfigResponseDataConfigRules.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetSpatialEmployeeConfigResponseDataConfigRules.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetSpatialEmployeeConfigResponseDataConfigRules-objects as value to a dart map
-  static Map<String, List<GetSpatialEmployeeConfigResponseDataConfigRules>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetSpatialEmployeeConfigResponseDataConfigRules>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetSpatialEmployeeConfigResponseDataConfigRules>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetSpatialEmployeeConfigResponseDataConfigRules.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetSpatialEmployeeConfigResponseDataConfigRules.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'when',
+    'do',
+  };
 }
 
 
-class GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum._(this.value);
+enum GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum {
+  entered._(r'entered'),
+  asked._(r'asked'),
+  lingered._(r'lingered'),
+  inspected._(r'inspected'),
+  addedToCart._(r'added_to_cart'),
+  leavingWithCart._(r'leaving_with_cart'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const entered = GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum._(r'entered');
-  static const asked = GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum._(r'asked');
-  static const lingered = GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum._(r'lingered');
-  static const inspected = GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum._(r'inspected');
-  static const addedToCart = GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum._(r'added_to_cart');
-  static const leavingWithCart = GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum._(r'leaving_with_cart');
+  /// Returns the instance of [GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum? fromJson(dynamic value) => GetSpatialEmployeeConfigResponseDataConfigRulesWhen_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum].
-  static const values = <GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum>[
-    entered,
-    asked,
-    lingered,
-    inspected,
-    addedToCart,
-    leavingWithCart,
-  ];
-
-  static GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum fromJson(dynamic value) =>
-    GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnumTypeTransformer().decode(value);
-
-  static List<GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum>[];
+  /// Returns a [List] containing instances of [GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
-/// Transformation class that can [encode] an instance of [GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum] to String,
-/// and [decode] dynamic data back to [GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum].
-class GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnumTypeTransformer {
-  factory GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnumTypeTransformer() => _instance ??= const GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnumTypeTransformer._();
+/// Transformation class that can [encode] an instance of [GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum] to String,
+/// and [decode] dynamic data back to [GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum].
+class GetSpatialEmployeeConfigResponseDataConfigRulesWhen_EnumTypeTransformer {
+  factory GetSpatialEmployeeConfigResponseDataConfigRulesWhen_EnumTypeTransformer() => _instance ??= const GetSpatialEmployeeConfigResponseDataConfigRulesWhen_EnumTypeTransformer._();
 
-  const GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnumTypeTransformer._();
+  const GetSpatialEmployeeConfigResponseDataConfigRulesWhen_EnumTypeTransformer._();
 
-  String encode(GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum data) => data.value;
+  String encode(GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum.
+  /// Returns the instance of [GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -157,17 +189,20 @@ class GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum decode(dynamic data, {bool allowNull}) {
+  GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'entered': return GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum.entered;
-        case r'asked': return GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum.asked;
-        case r'lingered': return GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum.lingered;
-        case r'inspected': return GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum.inspected;
-        case r'added_to_cart': return GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum.addedToCart;
-        case r'leaving_with_cart': return GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnum.leavingWithCart;
+      switch (data) {
+        case r'entered': return GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum.entered;
+        case r'asked': return GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum.asked;
+        case r'lingered': return GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum.lingered;
+        case r'inspected': return GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum.inspected;
+        case r'added_to_cart': return GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum.addedToCart;
+        case r'leaving_with_cart': return GetSpatialEmployeeConfigResponseDataConfigRulesWhen_Enum.leavingWithCart;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -175,8 +210,8 @@ class GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnumTypeTransformer] instance.
-  static GetSpatialEmployeeConfigResponseDataConfigRulesWhenEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSpatialEmployeeConfigResponseDataConfigRulesWhen_EnumTypeTransformer? _instance;
 }
 
 

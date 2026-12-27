@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -21,43 +21,49 @@ class GetOrderPlatformLabelOptionResponse {
 
   List<GetOrderPlatformLabelOptionResponseOneOfTiers> tiers;
 
-  bool emailConnected;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? emailConnected;
 
   List<GetOrderPlatformLabelOptionResponseOneOf1Services> services;
 
-  bool customsRequired;
+  bool? customsRequired;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetOrderPlatformLabelOptionResponse &&
-     other.tiers == tiers &&
-     other.emailConnected == emailConnected &&
-     other.services == services &&
-     other.customsRequired == customsRequired;
+    _deepEquality.equals(other.tiers, tiers) &&
+    other.emailConnected == emailConnected &&
+    _deepEquality.equals(other.services, services) &&
+    other.customsRequired == customsRequired;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (tiers == null ? 0 : tiers.hashCode) +
-    (emailConnected == null ? 0 : emailConnected.hashCode) +
-    (services == null ? 0 : services.hashCode) +
-    (customsRequired == null ? 0 : customsRequired.hashCode);
+    // ignore: unnecessary_parenthesis
+    (tiers.hashCode) +
+    (emailConnected == null ? 0 : emailConnected!.hashCode) +
+    (services.hashCode) +
+    (customsRequired == null ? 0 : customsRequired!.hashCode);
 
   @override
   String toString() => 'GetOrderPlatformLabelOptionResponse[tiers=$tiers, emailConnected=$emailConnected, services=$services, customsRequired=$customsRequired]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (tiers != null) {
-      json[r'tiers'] = tiers;
+      json[r'tiers'] = this.tiers;
+    if (this.emailConnected != null) {
+      json[r'emailConnected'] = this.emailConnected;
+    } else {
+      json[r'emailConnected'] = null;
     }
-    if (emailConnected != null) {
-      json[r'emailConnected'] = emailConnected;
-    }
-    if (services != null) {
-      json[r'services'] = services;
-    }
-    if (customsRequired != null) {
-      json[r'customsRequired'] = customsRequired;
+      json[r'services'] = this.services;
+    if (this.customsRequired != null) {
+      json[r'customsRequired'] = this.customsRequired;
+    } else {
+      json[r'customsRequired'] = null;
     }
     return json;
   }
@@ -65,9 +71,17 @@ class GetOrderPlatformLabelOptionResponse {
   /// Returns a new [GetOrderPlatformLabelOptionResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetOrderPlatformLabelOptionResponse fromJson(dynamic value) {
+  static GetOrderPlatformLabelOptionResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetOrderPlatformLabelOptionResponse(
         tiers: GetOrderPlatformLabelOptionResponseOneOfTiers.listFromJson(json[r'tiers']),
         emailConnected: mapValueOfType<bool>(json, r'emailConnected'),
@@ -78,36 +92,48 @@ class GetOrderPlatformLabelOptionResponse {
     return null;
   }
 
-  static List<GetOrderPlatformLabelOptionResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetOrderPlatformLabelOptionResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetOrderPlatformLabelOptionResponse>[];
+  static List<GetOrderPlatformLabelOptionResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetOrderPlatformLabelOptionResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetOrderPlatformLabelOptionResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetOrderPlatformLabelOptionResponse> mapFromJson(dynamic json) {
     final map = <String, GetOrderPlatformLabelOptionResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetOrderPlatformLabelOptionResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetOrderPlatformLabelOptionResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetOrderPlatformLabelOptionResponse-objects as value to a dart map
-  static Map<String, List<GetOrderPlatformLabelOptionResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetOrderPlatformLabelOptionResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetOrderPlatformLabelOptionResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetOrderPlatformLabelOptionResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetOrderPlatformLabelOptionResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

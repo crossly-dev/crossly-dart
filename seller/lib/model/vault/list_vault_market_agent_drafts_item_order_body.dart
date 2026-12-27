@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class ListVaultMarketAgentDraftsItemOrderBody {
   /// Returns a new [ListVaultMarketAgentDraftsItemOrderBody] instance.
   ListVaultMarketAgentDraftsItemOrderBody({
-    @required this.bookKey,
-    @required this.side,
-    @required this.type,
-    @required this.tif,
-    @required this.quantity,
-    @required this.limitCents,
+    required this.bookKey,
+    required this.side,
+    required this.type,
+    required this.tif,
+    required this.quantity,
+    required this.limitCents,
     this.funding,
     this.stripePaymentMethodId,
-    @required this.clientOrderId,
+    required this.clientOrderId,
   });
 
   String bookKey;
@@ -36,145 +36,193 @@ class ListVaultMarketAgentDraftsItemOrderBody {
 
   num limitCents;
 
-  ListVaultMarketAgentDraftsItemOrderBodyFundingEnum funding;
+  ListVaultMarketAgentDraftsItemOrderBodyFundingEnum? funding;
 
-  String stripePaymentMethodId;
+  String? stripePaymentMethodId;
 
   String clientOrderId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketAgentDraftsItemOrderBody &&
-     other.bookKey == bookKey &&
-     other.side == side &&
-     other.type == type &&
-     other.tif == tif &&
-     other.quantity == quantity &&
-     other.limitCents == limitCents &&
-     other.funding == funding &&
-     other.stripePaymentMethodId == stripePaymentMethodId &&
-     other.clientOrderId == clientOrderId;
+    other.bookKey == bookKey &&
+    other.side == side &&
+    other.type == type &&
+    other.tif == tif &&
+    other.quantity == quantity &&
+    other.limitCents == limitCents &&
+    other.funding == funding &&
+    other.stripePaymentMethodId == stripePaymentMethodId &&
+    other.clientOrderId == clientOrderId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (side == null ? 0 : side.hashCode) +
-    (type == null ? 0 : type.hashCode) +
-    (tif == null ? 0 : tif.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (limitCents == null ? 0 : limitCents.hashCode) +
-    (funding == null ? 0 : funding.hashCode) +
-    (stripePaymentMethodId == null ? 0 : stripePaymentMethodId.hashCode) +
-    (clientOrderId == null ? 0 : clientOrderId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (bookKey.hashCode) +
+    (side.hashCode) +
+    (type.hashCode) +
+    (tif.hashCode) +
+    (quantity.hashCode) +
+    (limitCents.hashCode) +
+    (funding == null ? 0 : funding!.hashCode) +
+    (stripePaymentMethodId == null ? 0 : stripePaymentMethodId!.hashCode) +
+    (clientOrderId.hashCode);
 
   @override
   String toString() => 'ListVaultMarketAgentDraftsItemOrderBody[bookKey=$bookKey, side=$side, type=$type, tif=$tif, quantity=$quantity, limitCents=$limitCents, funding=$funding, stripePaymentMethodId=$stripePaymentMethodId, clientOrderId=$clientOrderId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'bookKey'] = bookKey;
-      json[r'side'] = side;
-      json[r'type'] = type;
-      json[r'tif'] = tif;
-      json[r'quantity'] = quantity;
-      json[r'limitCents'] = limitCents;
-    if (funding != null) {
-      json[r'funding'] = funding;
+      json[r'bookKey'] = this.bookKey;
+      json[r'side'] = this.side;
+      json[r'type'] = this.type;
+      json[r'tif'] = this.tif;
+      json[r'quantity'] = this.quantity;
+      json[r'limitCents'] = this.limitCents;
+    if (this.funding != null) {
+      json[r'funding'] = this.funding;
+    } else {
+      json[r'funding'] = null;
     }
-    if (stripePaymentMethodId != null) {
-      json[r'stripePaymentMethodId'] = stripePaymentMethodId;
+    if (this.stripePaymentMethodId != null) {
+      json[r'stripePaymentMethodId'] = this.stripePaymentMethodId;
+    } else {
+      json[r'stripePaymentMethodId'] = null;
     }
-      json[r'clientOrderId'] = clientOrderId;
+      json[r'clientOrderId'] = this.clientOrderId;
     return json;
   }
 
   /// Returns a new [ListVaultMarketAgentDraftsItemOrderBody] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketAgentDraftsItemOrderBody fromJson(dynamic value) {
+  static ListVaultMarketAgentDraftsItemOrderBody? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'bookKey'), 'Required key "ListVaultMarketAgentDraftsItemOrderBody[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "ListVaultMarketAgentDraftsItemOrderBody[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'side'), 'Required key "ListVaultMarketAgentDraftsItemOrderBody[side]" is missing from JSON.');
+        assert(json[r'side'] != null, 'Required key "ListVaultMarketAgentDraftsItemOrderBody[side]" has a null value in JSON.');
+        assert(json.containsKey(r'type'), 'Required key "ListVaultMarketAgentDraftsItemOrderBody[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "ListVaultMarketAgentDraftsItemOrderBody[type]" has a null value in JSON.');
+        assert(json.containsKey(r'tif'), 'Required key "ListVaultMarketAgentDraftsItemOrderBody[tif]" is missing from JSON.');
+        assert(json[r'tif'] != null, 'Required key "ListVaultMarketAgentDraftsItemOrderBody[tif]" has a null value in JSON.');
+        assert(json.containsKey(r'quantity'), 'Required key "ListVaultMarketAgentDraftsItemOrderBody[quantity]" is missing from JSON.');
+        assert(json[r'quantity'] != null, 'Required key "ListVaultMarketAgentDraftsItemOrderBody[quantity]" has a null value in JSON.');
+        assert(json.containsKey(r'limitCents'), 'Required key "ListVaultMarketAgentDraftsItemOrderBody[limitCents]" is missing from JSON.');
+        assert(json[r'limitCents'] != null, 'Required key "ListVaultMarketAgentDraftsItemOrderBody[limitCents]" has a null value in JSON.');
+        assert(json.containsKey(r'clientOrderId'), 'Required key "ListVaultMarketAgentDraftsItemOrderBody[clientOrderId]" is missing from JSON.');
+        assert(json[r'clientOrderId'] != null, 'Required key "ListVaultMarketAgentDraftsItemOrderBody[clientOrderId]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketAgentDraftsItemOrderBody(
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
-        side: ListVaultMarketAgentDraftsItemOrderBodySideEnum.fromJson(json[r'side']),
-        type: mapValueOfType<String>(json, r'type'),
-        tif: mapValueOfType<String>(json, r'tif'),
-        quantity: json[r'quantity'] == null
-          ? null
-          : num.parse(json[r'quantity'].toString()),
-        limitCents: json[r'limitCents'] == null
-          ? null
-          : num.parse(json[r'limitCents'].toString()),
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
+        side: ListVaultMarketAgentDraftsItemOrderBodySideEnum.fromJson(json[r'side'])!,
+        type: mapValueOfType<String>(json, r'type')!,
+        tif: mapValueOfType<String>(json, r'tif')!,
+        quantity: num.parse('${json[r'quantity']}'),
+        limitCents: num.parse('${json[r'limitCents']}'),
         funding: ListVaultMarketAgentDraftsItemOrderBodyFundingEnum.fromJson(json[r'funding']),
         stripePaymentMethodId: mapValueOfType<String>(json, r'stripePaymentMethodId'),
-        clientOrderId: mapValueOfType<String>(json, r'clientOrderId'),
+        clientOrderId: mapValueOfType<String>(json, r'clientOrderId')!,
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketAgentDraftsItemOrderBody> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketAgentDraftsItemOrderBody.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketAgentDraftsItemOrderBody>[];
+  static List<ListVaultMarketAgentDraftsItemOrderBody> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketAgentDraftsItemOrderBody>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketAgentDraftsItemOrderBody.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketAgentDraftsItemOrderBody> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketAgentDraftsItemOrderBody>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketAgentDraftsItemOrderBody.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketAgentDraftsItemOrderBody.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketAgentDraftsItemOrderBody-objects as value to a dart map
-  static Map<String, List<ListVaultMarketAgentDraftsItemOrderBody>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketAgentDraftsItemOrderBody>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketAgentDraftsItemOrderBody>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketAgentDraftsItemOrderBody.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketAgentDraftsItemOrderBody.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'bookKey',
+    'side',
+    'type',
+    'tif',
+    'quantity',
+    'limitCents',
+    'clientOrderId',
+  };
 }
 
 
-class ListVaultMarketAgentDraftsItemOrderBodySideEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketAgentDraftsItemOrderBodySideEnum._(this.value);
+enum ListVaultMarketAgentDraftsItemOrderBodySideEnum {
+  buy._(r'buy'),
+  sell._(r'sell'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketAgentDraftsItemOrderBodySideEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const buy = ListVaultMarketAgentDraftsItemOrderBodySideEnum._(r'buy');
-  static const sell = ListVaultMarketAgentDraftsItemOrderBodySideEnum._(r'sell');
+  /// Returns the instance of [ListVaultMarketAgentDraftsItemOrderBodySideEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketAgentDraftsItemOrderBodySideEnum? fromJson(dynamic value) => ListVaultMarketAgentDraftsItemOrderBodySideEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketAgentDraftsItemOrderBodySideEnum].
-  static const values = <ListVaultMarketAgentDraftsItemOrderBodySideEnum>[
-    buy,
-    sell,
-  ];
-
-  static ListVaultMarketAgentDraftsItemOrderBodySideEnum fromJson(dynamic value) =>
-    ListVaultMarketAgentDraftsItemOrderBodySideEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketAgentDraftsItemOrderBodySideEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketAgentDraftsItemOrderBodySideEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketAgentDraftsItemOrderBodySideEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketAgentDraftsItemOrderBodySideEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketAgentDraftsItemOrderBodySideEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketAgentDraftsItemOrderBodySideEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketAgentDraftsItemOrderBodySideEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketAgentDraftsItemOrderBodySideEnum] to String,
@@ -184,9 +232,10 @@ class ListVaultMarketAgentDraftsItemOrderBodySideEnumTypeTransformer {
 
   const ListVaultMarketAgentDraftsItemOrderBodySideEnumTypeTransformer._();
 
-  String encode(ListVaultMarketAgentDraftsItemOrderBodySideEnum data) => data.value;
+  String encode(ListVaultMarketAgentDraftsItemOrderBodySideEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketAgentDraftsItemOrderBodySideEnum.
+  /// Returns the instance of [ListVaultMarketAgentDraftsItemOrderBodySideEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -194,13 +243,16 @@ class ListVaultMarketAgentDraftsItemOrderBodySideEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketAgentDraftsItemOrderBodySideEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketAgentDraftsItemOrderBodySideEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketAgentDraftsItemOrderBodySideEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'buy': return ListVaultMarketAgentDraftsItemOrderBodySideEnum.buy;
         case r'sell': return ListVaultMarketAgentDraftsItemOrderBodySideEnum.sell;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -208,40 +260,47 @@ class ListVaultMarketAgentDraftsItemOrderBodySideEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketAgentDraftsItemOrderBodySideEnumTypeTransformer] instance.
-  static ListVaultMarketAgentDraftsItemOrderBodySideEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketAgentDraftsItemOrderBodySideEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketAgentDraftsItemOrderBodyFundingEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketAgentDraftsItemOrderBodyFundingEnum._(this.value);
+enum ListVaultMarketAgentDraftsItemOrderBodyFundingEnum {
+  card._(r'card'),
+  custodian._(r'custodian'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketAgentDraftsItemOrderBodyFundingEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const card = ListVaultMarketAgentDraftsItemOrderBodyFundingEnum._(r'card');
-  static const custodian = ListVaultMarketAgentDraftsItemOrderBodyFundingEnum._(r'custodian');
+  /// Returns the instance of [ListVaultMarketAgentDraftsItemOrderBodyFundingEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketAgentDraftsItemOrderBodyFundingEnum? fromJson(dynamic value) => ListVaultMarketAgentDraftsItemOrderBodyFundingEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketAgentDraftsItemOrderBodyFundingEnum].
-  static const values = <ListVaultMarketAgentDraftsItemOrderBodyFundingEnum>[
-    card,
-    custodian,
-  ];
-
-  static ListVaultMarketAgentDraftsItemOrderBodyFundingEnum fromJson(dynamic value) =>
-    ListVaultMarketAgentDraftsItemOrderBodyFundingEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketAgentDraftsItemOrderBodyFundingEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketAgentDraftsItemOrderBodyFundingEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketAgentDraftsItemOrderBodyFundingEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketAgentDraftsItemOrderBodyFundingEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketAgentDraftsItemOrderBodyFundingEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketAgentDraftsItemOrderBodyFundingEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketAgentDraftsItemOrderBodyFundingEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketAgentDraftsItemOrderBodyFundingEnum] to String,
@@ -251,9 +310,10 @@ class ListVaultMarketAgentDraftsItemOrderBodyFundingEnumTypeTransformer {
 
   const ListVaultMarketAgentDraftsItemOrderBodyFundingEnumTypeTransformer._();
 
-  String encode(ListVaultMarketAgentDraftsItemOrderBodyFundingEnum data) => data.value;
+  String encode(ListVaultMarketAgentDraftsItemOrderBodyFundingEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketAgentDraftsItemOrderBodyFundingEnum.
+  /// Returns the instance of [ListVaultMarketAgentDraftsItemOrderBodyFundingEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -261,13 +321,16 @@ class ListVaultMarketAgentDraftsItemOrderBodyFundingEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketAgentDraftsItemOrderBodyFundingEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketAgentDraftsItemOrderBodyFundingEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketAgentDraftsItemOrderBodyFundingEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'card': return ListVaultMarketAgentDraftsItemOrderBodyFundingEnum.card;
         case r'custodian': return ListVaultMarketAgentDraftsItemOrderBodyFundingEnum.custodian;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -275,8 +338,8 @@ class ListVaultMarketAgentDraftsItemOrderBodyFundingEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketAgentDraftsItemOrderBodyFundingEnumTypeTransformer] instance.
-  static ListVaultMarketAgentDraftsItemOrderBodyFundingEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketAgentDraftsItemOrderBodyFundingEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,34 +11,41 @@
 part of openapi.api;
 
 
-class GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem._(this.value);
+enum GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem {
+  cash._(r'cash'),
+  cbx._(r'cbx'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cash = GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem._(r'cash');
-  static const cbx = GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem._(r'cbx');
+  /// Returns the instance of [GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem? fromJson(dynamic value) => GetSponsoredAdBillingResponseDataFundsRailsEffectiveItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem].
-  static const values = <GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem>[
-    cash,
-    cbx,
-  ];
-
-  static GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem fromJson(dynamic value) =>
-    GetSponsoredAdBillingResponseDataFundsRailsEffectiveItemTypeTransformer().decode(value);
-
-  static List<GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem>[];
+  /// Returns a [List] containing instances of [GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem] to String,
@@ -48,9 +55,11 @@ class GetSponsoredAdBillingResponseDataFundsRailsEffectiveItemTypeTransformer {
 
   const GetSponsoredAdBillingResponseDataFundsRailsEffectiveItemTypeTransformer._();
 
-  String encode(GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem.
+  /// Returns the instance of [GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -58,13 +67,16 @@ class GetSponsoredAdBillingResponseDataFundsRailsEffectiveItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem decode(dynamic data, {bool allowNull}) {
+  GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cash': return GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem.cash;
         case r'cbx': return GetSponsoredAdBillingResponseDataFundsRailsEffectiveItem.cbx;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -72,7 +84,7 @@ class GetSponsoredAdBillingResponseDataFundsRailsEffectiveItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSponsoredAdBillingResponseDataFundsRailsEffectiveItemTypeTransformer] instance.
-  static GetSponsoredAdBillingResponseDataFundsRailsEffectiveItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSponsoredAdBillingResponseDataFundsRailsEffectiveItemTypeTransformer? _instance;
 }
 

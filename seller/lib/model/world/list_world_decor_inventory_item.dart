@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,19 +13,19 @@ part of openapi.api;
 class ListWorldDecorInventoryItem {
   /// Returns a new [ListWorldDecorInventoryItem] instance.
   ListWorldDecorInventoryItem({
-    @required this.key,
-    @required this.value,
-    @required this.pair,
-    @required this.name,
+    required this.key,
+    required this.value,
+    required this.pair,
+    required this.name,
     this.sku,
-    @required this.surface,
-    @required this.placeable,
+    required this.surface,
+    required this.placeable,
     this.tint,
-    @required this.owned,
-    @required this.placed,
-    @required this.available,
+    required this.owned,
+    required this.placed,
+    required this.available,
     this.placements = const [],
-    @required this.granted,
+    required this.granted,
     this.copies = const [],
   });
 
@@ -38,14 +38,14 @@ class ListWorldDecorInventoryItem {
 
   String name;
 
-  String sku;
+  String? sku;
 
   ListWorldDecorInventoryItemSurfaceEnum surface;
 
   /// Placed per placement (a prop) rather than applied per space (a finish).
   bool placeable;
 
-  String tint;
+  String? tint;
 
   num owned;
 
@@ -63,167 +63,223 @@ class ListWorldDecorInventoryItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldDecorInventoryItem &&
-     other.key == key &&
-     other.value == value &&
-     other.pair == pair &&
-     other.name == name &&
-     other.sku == sku &&
-     other.surface == surface &&
-     other.placeable == placeable &&
-     other.tint == tint &&
-     other.owned == owned &&
-     other.placed == placed &&
-     other.available == available &&
-     other.placements == placements &&
-     other.granted == granted &&
-     other.copies == copies;
+    other.key == key &&
+    other.value == value &&
+    other.pair == pair &&
+    other.name == name &&
+    other.sku == sku &&
+    other.surface == surface &&
+    other.placeable == placeable &&
+    other.tint == tint &&
+    other.owned == owned &&
+    other.placed == placed &&
+    other.available == available &&
+    _deepEquality.equals(other.placements, placements) &&
+    other.granted == granted &&
+    _deepEquality.equals(other.copies, copies);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (value == null ? 0 : value.hashCode) +
-    (pair == null ? 0 : pair.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (sku == null ? 0 : sku.hashCode) +
-    (surface == null ? 0 : surface.hashCode) +
-    (placeable == null ? 0 : placeable.hashCode) +
-    (tint == null ? 0 : tint.hashCode) +
-    (owned == null ? 0 : owned.hashCode) +
-    (placed == null ? 0 : placed.hashCode) +
-    (available == null ? 0 : available.hashCode) +
-    (placements == null ? 0 : placements.hashCode) +
-    (granted == null ? 0 : granted.hashCode) +
-    (copies == null ? 0 : copies.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (value.hashCode) +
+    (pair.hashCode) +
+    (name.hashCode) +
+    (sku == null ? 0 : sku!.hashCode) +
+    (surface.hashCode) +
+    (placeable.hashCode) +
+    (tint == null ? 0 : tint!.hashCode) +
+    (owned.hashCode) +
+    (placed.hashCode) +
+    (available.hashCode) +
+    (placements.hashCode) +
+    (granted.hashCode) +
+    (copies.hashCode);
 
   @override
   String toString() => 'ListWorldDecorInventoryItem[key=$key, value=$value, pair=$pair, name=$name, sku=$sku, surface=$surface, placeable=$placeable, tint=$tint, owned=$owned, placed=$placed, available=$available, placements=$placements, granted=$granted, copies=$copies]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'value'] = value;
-      json[r'pair'] = pair;
-      json[r'name'] = name;
-    if (sku != null) {
-      json[r'sku'] = sku;
+      json[r'key'] = this.key;
+      json[r'value'] = this.value;
+      json[r'pair'] = this.pair;
+      json[r'name'] = this.name;
+    if (this.sku != null) {
+      json[r'sku'] = this.sku;
+    } else {
+      json[r'sku'] = null;
     }
-      json[r'surface'] = surface;
-      json[r'placeable'] = placeable;
-    if (tint != null) {
-      json[r'tint'] = tint;
+      json[r'surface'] = this.surface;
+      json[r'placeable'] = this.placeable;
+    if (this.tint != null) {
+      json[r'tint'] = this.tint;
+    } else {
+      json[r'tint'] = null;
     }
-      json[r'owned'] = owned;
-      json[r'placed'] = placed;
-      json[r'available'] = available;
-      json[r'placements'] = placements;
-      json[r'granted'] = granted;
-      json[r'copies'] = copies;
+      json[r'owned'] = this.owned;
+      json[r'placed'] = this.placed;
+      json[r'available'] = this.available;
+      json[r'placements'] = this.placements;
+      json[r'granted'] = this.granted;
+      json[r'copies'] = this.copies;
     return json;
   }
 
   /// Returns a new [ListWorldDecorInventoryItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldDecorInventoryItem fromJson(dynamic value) {
+  static ListWorldDecorInventoryItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "ListWorldDecorInventoryItem[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "ListWorldDecorInventoryItem[key]" has a null value in JSON.');
+        assert(json.containsKey(r'value'), 'Required key "ListWorldDecorInventoryItem[value]" is missing from JSON.');
+        assert(json[r'value'] != null, 'Required key "ListWorldDecorInventoryItem[value]" has a null value in JSON.');
+        assert(json.containsKey(r'pair'), 'Required key "ListWorldDecorInventoryItem[pair]" is missing from JSON.');
+        assert(json[r'pair'] != null, 'Required key "ListWorldDecorInventoryItem[pair]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListWorldDecorInventoryItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListWorldDecorInventoryItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'surface'), 'Required key "ListWorldDecorInventoryItem[surface]" is missing from JSON.');
+        assert(json[r'surface'] != null, 'Required key "ListWorldDecorInventoryItem[surface]" has a null value in JSON.');
+        assert(json.containsKey(r'placeable'), 'Required key "ListWorldDecorInventoryItem[placeable]" is missing from JSON.');
+        assert(json[r'placeable'] != null, 'Required key "ListWorldDecorInventoryItem[placeable]" has a null value in JSON.');
+        assert(json.containsKey(r'owned'), 'Required key "ListWorldDecorInventoryItem[owned]" is missing from JSON.');
+        assert(json[r'owned'] != null, 'Required key "ListWorldDecorInventoryItem[owned]" has a null value in JSON.');
+        assert(json.containsKey(r'placed'), 'Required key "ListWorldDecorInventoryItem[placed]" is missing from JSON.');
+        assert(json[r'placed'] != null, 'Required key "ListWorldDecorInventoryItem[placed]" has a null value in JSON.');
+        assert(json.containsKey(r'available'), 'Required key "ListWorldDecorInventoryItem[available]" is missing from JSON.');
+        assert(json[r'available'] != null, 'Required key "ListWorldDecorInventoryItem[available]" has a null value in JSON.');
+        assert(json.containsKey(r'placements'), 'Required key "ListWorldDecorInventoryItem[placements]" is missing from JSON.');
+        assert(json[r'placements'] != null, 'Required key "ListWorldDecorInventoryItem[placements]" has a null value in JSON.');
+        assert(json.containsKey(r'granted'), 'Required key "ListWorldDecorInventoryItem[granted]" is missing from JSON.');
+        assert(json[r'granted'] != null, 'Required key "ListWorldDecorInventoryItem[granted]" has a null value in JSON.');
+        assert(json.containsKey(r'copies'), 'Required key "ListWorldDecorInventoryItem[copies]" is missing from JSON.');
+        assert(json[r'copies'] != null, 'Required key "ListWorldDecorInventoryItem[copies]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorldDecorInventoryItem(
-        key: mapValueOfType<String>(json, r'key'),
-        value: mapValueOfType<String>(json, r'value'),
-        pair: mapValueOfType<String>(json, r'pair'),
-        name: mapValueOfType<String>(json, r'name'),
+        key: mapValueOfType<String>(json, r'key')!,
+        value: mapValueOfType<String>(json, r'value')!,
+        pair: mapValueOfType<String>(json, r'pair')!,
+        name: mapValueOfType<String>(json, r'name')!,
         sku: mapValueOfType<String>(json, r'sku'),
-        surface: ListWorldDecorInventoryItemSurfaceEnum.fromJson(json[r'surface']),
-        placeable: mapValueOfType<bool>(json, r'placeable'),
+        surface: ListWorldDecorInventoryItemSurfaceEnum.fromJson(json[r'surface'])!,
+        placeable: mapValueOfType<bool>(json, r'placeable')!,
         tint: mapValueOfType<String>(json, r'tint'),
-        owned: json[r'owned'] == null
-          ? null
-          : num.parse(json[r'owned'].toString()),
-        placed: json[r'placed'] == null
-          ? null
-          : num.parse(json[r'placed'].toString()),
-        available: json[r'available'] == null
-          ? null
-          : num.parse(json[r'available'].toString()),
+        owned: num.parse('${json[r'owned']}'),
+        placed: num.parse('${json[r'placed']}'),
+        available: num.parse('${json[r'available']}'),
         placements: ListWorldDecorInventoryItemPlacements.listFromJson(json[r'placements']),
-        granted: json[r'granted'] == null
-          ? null
-          : num.parse(json[r'granted'].toString()),
+        granted: num.parse('${json[r'granted']}'),
         copies: ListWorldDecorInventoryItemCopies.listFromJson(json[r'copies']),
       );
     }
     return null;
   }
 
-  static List<ListWorldDecorInventoryItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldDecorInventoryItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldDecorInventoryItem>[];
+  static List<ListWorldDecorInventoryItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldDecorInventoryItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldDecorInventoryItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldDecorInventoryItem> mapFromJson(dynamic json) {
     final map = <String, ListWorldDecorInventoryItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldDecorInventoryItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldDecorInventoryItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldDecorInventoryItem-objects as value to a dart map
-  static Map<String, List<ListWorldDecorInventoryItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldDecorInventoryItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldDecorInventoryItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldDecorInventoryItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldDecorInventoryItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'value',
+    'pair',
+    'name',
+    'surface',
+    'placeable',
+    'owned',
+    'placed',
+    'available',
+    'placements',
+    'granted',
+    'copies',
+  };
 }
 
 
-class ListWorldDecorInventoryItemSurfaceEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWorldDecorInventoryItemSurfaceEnum._(this.value);
+enum ListWorldDecorInventoryItemSurfaceEnum {
+  home._(r'home'),
+  shop._(r'shop'),
+  street._(r'street'),
+  avatar._(r'avatar'),
+  stall._(r'stall'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWorldDecorInventoryItemSurfaceEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const home = ListWorldDecorInventoryItemSurfaceEnum._(r'home');
-  static const shop = ListWorldDecorInventoryItemSurfaceEnum._(r'shop');
-  static const street = ListWorldDecorInventoryItemSurfaceEnum._(r'street');
-  static const avatar = ListWorldDecorInventoryItemSurfaceEnum._(r'avatar');
-  static const stall = ListWorldDecorInventoryItemSurfaceEnum._(r'stall');
+  /// Returns the instance of [ListWorldDecorInventoryItemSurfaceEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWorldDecorInventoryItemSurfaceEnum? fromJson(dynamic value) => ListWorldDecorInventoryItemSurfaceEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWorldDecorInventoryItemSurfaceEnum].
-  static const values = <ListWorldDecorInventoryItemSurfaceEnum>[
-    home,
-    shop,
-    street,
-    avatar,
-    stall,
-  ];
-
-  static ListWorldDecorInventoryItemSurfaceEnum fromJson(dynamic value) =>
-    ListWorldDecorInventoryItemSurfaceEnumTypeTransformer().decode(value);
-
-  static List<ListWorldDecorInventoryItemSurfaceEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldDecorInventoryItemSurfaceEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldDecorInventoryItemSurfaceEnum>[];
+  /// Returns a [List] containing instances of [ListWorldDecorInventoryItemSurfaceEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWorldDecorInventoryItemSurfaceEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldDecorInventoryItemSurfaceEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldDecorInventoryItemSurfaceEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWorldDecorInventoryItemSurfaceEnum] to String,
@@ -233,9 +289,10 @@ class ListWorldDecorInventoryItemSurfaceEnumTypeTransformer {
 
   const ListWorldDecorInventoryItemSurfaceEnumTypeTransformer._();
 
-  String encode(ListWorldDecorInventoryItemSurfaceEnum data) => data.value;
+  String encode(ListWorldDecorInventoryItemSurfaceEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWorldDecorInventoryItemSurfaceEnum.
+  /// Returns the instance of [ListWorldDecorInventoryItemSurfaceEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -243,16 +300,19 @@ class ListWorldDecorInventoryItemSurfaceEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWorldDecorInventoryItemSurfaceEnum decode(dynamic data, {bool allowNull}) {
+  ListWorldDecorInventoryItemSurfaceEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWorldDecorInventoryItemSurfaceEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'home': return ListWorldDecorInventoryItemSurfaceEnum.home;
         case r'shop': return ListWorldDecorInventoryItemSurfaceEnum.shop;
         case r'street': return ListWorldDecorInventoryItemSurfaceEnum.street;
         case r'avatar': return ListWorldDecorInventoryItemSurfaceEnum.avatar;
         case r'stall': return ListWorldDecorInventoryItemSurfaceEnum.stall;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -260,8 +320,8 @@ class ListWorldDecorInventoryItemSurfaceEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWorldDecorInventoryItemSurfaceEnumTypeTransformer] instance.
-  static ListWorldDecorInventoryItemSurfaceEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWorldDecorInventoryItemSurfaceEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateAutomationRuleImportRequestOneOfTrigger {
   /// Returns a new [CreateAutomationRuleImportRequestOneOfTrigger] instance.
   CreateAutomationRuleImportRequestOneOfTrigger({
-    @required this.type,
+    required this.type,
     this.config = const {},
   });
 
@@ -23,71 +23,92 @@ class CreateAutomationRuleImportRequestOneOfTrigger {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateAutomationRuleImportRequestOneOfTrigger &&
-     other.type == type &&
-     other.config == config;
+    other.type == type &&
+    _deepEquality.equals(other.config, config);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (type == null ? 0 : type.hashCode) +
-    (config == null ? 0 : config.hashCode);
+    // ignore: unnecessary_parenthesis
+    (type.hashCode) +
+    (config.hashCode);
 
   @override
   String toString() => 'CreateAutomationRuleImportRequestOneOfTrigger[type=$type, config=$config]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'type'] = type;
-    if (config != null) {
-      json[r'config'] = config;
-    }
+      json[r'type'] = this.type;
+      json[r'config'] = this.config;
     return json;
   }
 
   /// Returns a new [CreateAutomationRuleImportRequestOneOfTrigger] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateAutomationRuleImportRequestOneOfTrigger fromJson(dynamic value) {
+  static CreateAutomationRuleImportRequestOneOfTrigger? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'type'), 'Required key "CreateAutomationRuleImportRequestOneOfTrigger[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "CreateAutomationRuleImportRequestOneOfTrigger[type]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateAutomationRuleImportRequestOneOfTrigger(
-        type: mapValueOfType<String>(json, r'type'),
-        config: mapValueOfType<Map<String, Object>>(json, r'config'),
+        type: mapValueOfType<String>(json, r'type')!,
+        config: mapCastOfType<String, Object>(json, r'config') ?? const {},
       );
     }
     return null;
   }
 
-  static List<CreateAutomationRuleImportRequestOneOfTrigger> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateAutomationRuleImportRequestOneOfTrigger.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateAutomationRuleImportRequestOneOfTrigger>[];
+  static List<CreateAutomationRuleImportRequestOneOfTrigger> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateAutomationRuleImportRequestOneOfTrigger>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateAutomationRuleImportRequestOneOfTrigger.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateAutomationRuleImportRequestOneOfTrigger> mapFromJson(dynamic json) {
     final map = <String, CreateAutomationRuleImportRequestOneOfTrigger>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateAutomationRuleImportRequestOneOfTrigger.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateAutomationRuleImportRequestOneOfTrigger.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateAutomationRuleImportRequestOneOfTrigger-objects as value to a dart map
-  static Map<String, List<CreateAutomationRuleImportRequestOneOfTrigger>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateAutomationRuleImportRequestOneOfTrigger>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateAutomationRuleImportRequestOneOfTrigger>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateAutomationRuleImportRequestOneOfTrigger.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateAutomationRuleImportRequestOneOfTrigger.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'type',
+  };
 }
 

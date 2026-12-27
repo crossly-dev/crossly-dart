@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,47 +13,51 @@ part of openapi.api;
 class GetBuyerRentalEligibilityResponseData {
   /// Returns a new [GetBuyerRentalEligibilityResponseData] instance.
   GetBuyerRentalEligibilityResponseData({
-    @required this.identityVerified,
+    required this.identityVerified,
     this.verifiedName,
-    @required this.ok,
+    required this.ok,
     this.reason,
   });
 
   bool identityVerified;
 
-  String verifiedName;
+  String? verifiedName;
 
   bool ok;
 
-  String reason;
+  String? reason;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerRentalEligibilityResponseData &&
-     other.identityVerified == identityVerified &&
-     other.verifiedName == verifiedName &&
-     other.ok == ok &&
-     other.reason == reason;
+    other.identityVerified == identityVerified &&
+    other.verifiedName == verifiedName &&
+    other.ok == ok &&
+    other.reason == reason;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (identityVerified == null ? 0 : identityVerified.hashCode) +
-    (verifiedName == null ? 0 : verifiedName.hashCode) +
-    (ok == null ? 0 : ok.hashCode) +
-    (reason == null ? 0 : reason.hashCode);
+    // ignore: unnecessary_parenthesis
+    (identityVerified.hashCode) +
+    (verifiedName == null ? 0 : verifiedName!.hashCode) +
+    (ok.hashCode) +
+    (reason == null ? 0 : reason!.hashCode);
 
   @override
   String toString() => 'GetBuyerRentalEligibilityResponseData[identityVerified=$identityVerified, verifiedName=$verifiedName, ok=$ok, reason=$reason]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'identityVerified'] = identityVerified;
-    if (verifiedName != null) {
-      json[r'verifiedName'] = verifiedName;
+      json[r'identityVerified'] = this.identityVerified;
+    if (this.verifiedName != null) {
+      json[r'verifiedName'] = this.verifiedName;
+    } else {
+      json[r'verifiedName'] = null;
     }
-      json[r'ok'] = ok;
-    if (reason != null) {
-      json[r'reason'] = reason;
+      json[r'ok'] = this.ok;
+    if (this.reason != null) {
+      json[r'reason'] = this.reason;
+    } else {
+      json[r'reason'] = null;
     }
     return json;
   }
@@ -61,49 +65,75 @@ class GetBuyerRentalEligibilityResponseData {
   /// Returns a new [GetBuyerRentalEligibilityResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerRentalEligibilityResponseData fromJson(dynamic value) {
+  static GetBuyerRentalEligibilityResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'identityVerified'), 'Required key "GetBuyerRentalEligibilityResponseData[identityVerified]" is missing from JSON.');
+        assert(json[r'identityVerified'] != null, 'Required key "GetBuyerRentalEligibilityResponseData[identityVerified]" has a null value in JSON.');
+        assert(json.containsKey(r'ok'), 'Required key "GetBuyerRentalEligibilityResponseData[ok]" is missing from JSON.');
+        assert(json[r'ok'] != null, 'Required key "GetBuyerRentalEligibilityResponseData[ok]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerRentalEligibilityResponseData(
-        identityVerified: mapValueOfType<bool>(json, r'identityVerified'),
+        identityVerified: mapValueOfType<bool>(json, r'identityVerified')!,
         verifiedName: mapValueOfType<String>(json, r'verifiedName'),
-        ok: mapValueOfType<bool>(json, r'ok'),
+        ok: mapValueOfType<bool>(json, r'ok')!,
         reason: mapValueOfType<String>(json, r'reason'),
       );
     }
     return null;
   }
 
-  static List<GetBuyerRentalEligibilityResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerRentalEligibilityResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerRentalEligibilityResponseData>[];
+  static List<GetBuyerRentalEligibilityResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerRentalEligibilityResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerRentalEligibilityResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerRentalEligibilityResponseData> mapFromJson(dynamic json) {
     final map = <String, GetBuyerRentalEligibilityResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerRentalEligibilityResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerRentalEligibilityResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerRentalEligibilityResponseData-objects as value to a dart map
-  static Map<String, List<GetBuyerRentalEligibilityResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerRentalEligibilityResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerRentalEligibilityResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerRentalEligibilityResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerRentalEligibilityResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'identityVerified',
+    'ok',
+  };
 }
 

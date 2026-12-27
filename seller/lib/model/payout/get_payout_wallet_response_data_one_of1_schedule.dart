@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class GetPayoutWalletResponseDataOneOf1Schedule {
   /// Returns a new [GetPayoutWalletResponseDataOneOf1Schedule] instance.
   GetPayoutWalletResponseDataOneOf1Schedule({
-    @required this.interval,
+    required this.interval,
     this.delayDays,
     this.weeklyAnchor,
     this.monthlyAnchor,
@@ -22,41 +22,47 @@ class GetPayoutWalletResponseDataOneOf1Schedule {
   GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum interval;
 
   /// Days a charge waits before it becomes available (Stripe's rolling delay).
-  num delayDays;
+  num? delayDays;
 
-  GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum weeklyAnchor;
+  GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum? weeklyAnchor;
 
-  num monthlyAnchor;
+  num? monthlyAnchor;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetPayoutWalletResponseDataOneOf1Schedule &&
-     other.interval == interval &&
-     other.delayDays == delayDays &&
-     other.weeklyAnchor == weeklyAnchor &&
-     other.monthlyAnchor == monthlyAnchor;
+    other.interval == interval &&
+    other.delayDays == delayDays &&
+    other.weeklyAnchor == weeklyAnchor &&
+    other.monthlyAnchor == monthlyAnchor;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (interval == null ? 0 : interval.hashCode) +
-    (delayDays == null ? 0 : delayDays.hashCode) +
-    (weeklyAnchor == null ? 0 : weeklyAnchor.hashCode) +
-    (monthlyAnchor == null ? 0 : monthlyAnchor.hashCode);
+    // ignore: unnecessary_parenthesis
+    (interval.hashCode) +
+    (delayDays == null ? 0 : delayDays!.hashCode) +
+    (weeklyAnchor == null ? 0 : weeklyAnchor!.hashCode) +
+    (monthlyAnchor == null ? 0 : monthlyAnchor!.hashCode);
 
   @override
   String toString() => 'GetPayoutWalletResponseDataOneOf1Schedule[interval=$interval, delayDays=$delayDays, weeklyAnchor=$weeklyAnchor, monthlyAnchor=$monthlyAnchor]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'interval'] = interval;
-    if (delayDays != null) {
-      json[r'delayDays'] = delayDays;
+      json[r'interval'] = this.interval;
+    if (this.delayDays != null) {
+      json[r'delayDays'] = this.delayDays;
+    } else {
+      json[r'delayDays'] = null;
     }
-    if (weeklyAnchor != null) {
-      json[r'weeklyAnchor'] = weeklyAnchor;
+    if (this.weeklyAnchor != null) {
+      json[r'weeklyAnchor'] = this.weeklyAnchor;
+    } else {
+      json[r'weeklyAnchor'] = null;
     }
-    if (monthlyAnchor != null) {
-      json[r'monthlyAnchor'] = monthlyAnchor;
+    if (this.monthlyAnchor != null) {
+      json[r'monthlyAnchor'] = this.monthlyAnchor;
+    } else {
+      json[r'monthlyAnchor'] = null;
     }
     return json;
   }
@@ -64,89 +70,117 @@ class GetPayoutWalletResponseDataOneOf1Schedule {
   /// Returns a new [GetPayoutWalletResponseDataOneOf1Schedule] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetPayoutWalletResponseDataOneOf1Schedule fromJson(dynamic value) {
+  static GetPayoutWalletResponseDataOneOf1Schedule? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'interval'), 'Required key "GetPayoutWalletResponseDataOneOf1Schedule[interval]" is missing from JSON.');
+        assert(json[r'interval'] != null, 'Required key "GetPayoutWalletResponseDataOneOf1Schedule[interval]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetPayoutWalletResponseDataOneOf1Schedule(
-        interval: GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.fromJson(json[r'interval']),
+        interval: GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.fromJson(json[r'interval'])!,
         delayDays: json[r'delayDays'] == null
-          ? null
-          : num.parse(json[r'delayDays'].toString()),
+            ? null
+            : num.parse('${json[r'delayDays']}'),
         weeklyAnchor: GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum.fromJson(json[r'weeklyAnchor']),
         monthlyAnchor: json[r'monthlyAnchor'] == null
-          ? null
-          : num.parse(json[r'monthlyAnchor'].toString()),
+            ? null
+            : num.parse('${json[r'monthlyAnchor']}'),
       );
     }
     return null;
   }
 
-  static List<GetPayoutWalletResponseDataOneOf1Schedule> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetPayoutWalletResponseDataOneOf1Schedule.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetPayoutWalletResponseDataOneOf1Schedule>[];
+  static List<GetPayoutWalletResponseDataOneOf1Schedule> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetPayoutWalletResponseDataOneOf1Schedule>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetPayoutWalletResponseDataOneOf1Schedule.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetPayoutWalletResponseDataOneOf1Schedule> mapFromJson(dynamic json) {
     final map = <String, GetPayoutWalletResponseDataOneOf1Schedule>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetPayoutWalletResponseDataOneOf1Schedule.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetPayoutWalletResponseDataOneOf1Schedule.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetPayoutWalletResponseDataOneOf1Schedule-objects as value to a dart map
-  static Map<String, List<GetPayoutWalletResponseDataOneOf1Schedule>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetPayoutWalletResponseDataOneOf1Schedule>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetPayoutWalletResponseDataOneOf1Schedule>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetPayoutWalletResponseDataOneOf1Schedule.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetPayoutWalletResponseDataOneOf1Schedule.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'interval',
+  };
 }
 
 
-class GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum._(this.value);
+enum GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum {
+  daily._(r'daily'),
+  weekly._(r'weekly'),
+  manual._(r'manual'),
+  monthly._(r'monthly'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const daily = GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum._(r'daily');
-  static const weekly = GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum._(r'weekly');
-  static const manual = GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum._(r'manual');
-  static const monthly = GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum._(r'monthly');
+  /// Returns the instance of [GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum? fromJson(dynamic value) => GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum].
-  static const values = <GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum>[
-    daily,
-    weekly,
-    manual,
-    monthly,
-  ];
-
-  static GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum fromJson(dynamic value) =>
-    GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnumTypeTransformer().decode(value);
-
-  static List<GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum>[];
+  /// Returns a [List] containing instances of [GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum] to String,
@@ -156,9 +190,10 @@ class GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnumTypeTransformer {
 
   const GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnumTypeTransformer._();
 
-  String encode(GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum data) => data.value;
+  String encode(GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.
+  /// Returns the instance of [GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -166,15 +201,18 @@ class GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum decode(dynamic data, {bool allowNull}) {
+  GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'daily': return GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.daily;
         case r'weekly': return GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.weekly;
         case r'manual': return GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.manual;
         case r'monthly': return GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnum.monthly;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -182,50 +220,52 @@ class GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnumTypeTransformer] instance.
-  static GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetPayoutWalletResponseDataOneOf1ScheduleIntervalEnumTypeTransformer? _instance;
 }
 
 
 
-class GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum._(this.value);
+enum GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum {
+  monday._(r'monday'),
+  tuesday._(r'tuesday'),
+  wednesday._(r'wednesday'),
+  thursday._(r'thursday'),
+  friday._(r'friday'),
+  saturday._(r'saturday'),
+  sunday._(r'sunday'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const monday = GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum._(r'monday');
-  static const tuesday = GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum._(r'tuesday');
-  static const wednesday = GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum._(r'wednesday');
-  static const thursday = GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum._(r'thursday');
-  static const friday = GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum._(r'friday');
-  static const saturday = GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum._(r'saturday');
-  static const sunday = GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum._(r'sunday');
+  /// Returns the instance of [GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum? fromJson(dynamic value) => GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum].
-  static const values = <GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum>[
-    monday,
-    tuesday,
-    wednesday,
-    thursday,
-    friday,
-    saturday,
-    sunday,
-  ];
-
-  static GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum fromJson(dynamic value) =>
-    GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnumTypeTransformer().decode(value);
-
-  static List<GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum>[];
+  /// Returns a [List] containing instances of [GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum] to String,
@@ -235,9 +275,10 @@ class GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnumTypeTransformer {
 
   const GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnumTypeTransformer._();
 
-  String encode(GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum data) => data.value;
+  String encode(GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum.
+  /// Returns the instance of [GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -245,9 +286,12 @@ class GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum decode(dynamic data, {bool allowNull}) {
+  GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'monday': return GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum.monday;
         case r'tuesday': return GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum.tuesday;
         case r'wednesday': return GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum.wednesday;
@@ -256,7 +300,7 @@ class GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnumTypeTransformer {
         case r'saturday': return GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum.saturday;
         case r'sunday': return GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnum.sunday;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -264,8 +308,8 @@ class GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnumTypeTransformer] instance.
-  static GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetPayoutWalletResponseDataOneOf1ScheduleWeeklyAnchorEnumTypeTransformer? _instance;
 }
 
 

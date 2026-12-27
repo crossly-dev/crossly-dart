@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -15,16 +15,16 @@ class ListDevicesItem {
   ListDevicesItem({
     this.capabilities = const [],
     this.lastSeenAt,
-    @required this.createdAt,
-    @required this.id,
-    @required this.name,
+    required this.createdAt,
+    required this.id,
+    required this.name,
     this.os,
     this.version,
   });
 
   List<String> capabilities;
 
-  String lastSeenAt;
+  String? lastSeenAt;
 
   String createdAt;
 
@@ -32,48 +32,54 @@ class ListDevicesItem {
 
   String name;
 
-  String os;
+  String? os;
 
-  String version;
+  String? version;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListDevicesItem &&
-     other.capabilities == capabilities &&
-     other.lastSeenAt == lastSeenAt &&
-     other.createdAt == createdAt &&
-     other.id == id &&
-     other.name == name &&
-     other.os == os &&
-     other.version == version;
+    _deepEquality.equals(other.capabilities, capabilities) &&
+    other.lastSeenAt == lastSeenAt &&
+    other.createdAt == createdAt &&
+    other.id == id &&
+    other.name == name &&
+    other.os == os &&
+    other.version == version;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (capabilities == null ? 0 : capabilities.hashCode) +
-    (lastSeenAt == null ? 0 : lastSeenAt.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (os == null ? 0 : os.hashCode) +
-    (version == null ? 0 : version.hashCode);
+    // ignore: unnecessary_parenthesis
+    (capabilities.hashCode) +
+    (lastSeenAt == null ? 0 : lastSeenAt!.hashCode) +
+    (createdAt.hashCode) +
+    (id.hashCode) +
+    (name.hashCode) +
+    (os == null ? 0 : os!.hashCode) +
+    (version == null ? 0 : version!.hashCode);
 
   @override
   String toString() => 'ListDevicesItem[capabilities=$capabilities, lastSeenAt=$lastSeenAt, createdAt=$createdAt, id=$id, name=$name, os=$os, version=$version]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'capabilities'] = capabilities;
-    if (lastSeenAt != null) {
-      json[r'lastSeenAt'] = lastSeenAt;
+      json[r'capabilities'] = this.capabilities;
+    if (this.lastSeenAt != null) {
+      json[r'lastSeenAt'] = this.lastSeenAt;
+    } else {
+      json[r'lastSeenAt'] = null;
     }
-      json[r'createdAt'] = createdAt;
-      json[r'id'] = id;
-      json[r'name'] = name;
-    if (os != null) {
-      json[r'os'] = os;
+      json[r'createdAt'] = this.createdAt;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+    if (this.os != null) {
+      json[r'os'] = this.os;
+    } else {
+      json[r'os'] = null;
     }
-    if (version != null) {
-      json[r'version'] = version;
+    if (this.version != null) {
+      json[r'version'] = this.version;
+    } else {
+      json[r'version'] = null;
     }
     return json;
   }
@@ -81,17 +87,33 @@ class ListDevicesItem {
   /// Returns a new [ListDevicesItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListDevicesItem fromJson(dynamic value) {
+  static ListDevicesItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'capabilities'), 'Required key "ListDevicesItem[capabilities]" is missing from JSON.');
+        assert(json[r'capabilities'] != null, 'Required key "ListDevicesItem[capabilities]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListDevicesItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListDevicesItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListDevicesItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListDevicesItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListDevicesItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListDevicesItem[name]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListDevicesItem(
-        capabilities: json[r'capabilities'] is List
-          ? (json[r'capabilities'] as List).cast<String>()
-          : null,
+        capabilities: json[r'capabilities'] is Iterable
+            ? (json[r'capabilities'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         lastSeenAt: mapValueOfType<String>(json, r'lastSeenAt'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
         os: mapValueOfType<String>(json, r'os'),
         version: mapValueOfType<String>(json, r'version'),
       );
@@ -99,36 +121,52 @@ class ListDevicesItem {
     return null;
   }
 
-  static List<ListDevicesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDevicesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDevicesItem>[];
+  static List<ListDevicesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDevicesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDevicesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListDevicesItem> mapFromJson(dynamic json) {
     final map = <String, ListDevicesItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListDevicesItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListDevicesItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListDevicesItem-objects as value to a dart map
-  static Map<String, List<ListDevicesItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListDevicesItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListDevicesItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListDevicesItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListDevicesItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'capabilities',
+    'createdAt',
+    'id',
+    'name',
+  };
 }
 

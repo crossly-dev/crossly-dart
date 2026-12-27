@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,25 +13,25 @@ part of openapi.api;
 class ListWorldContestsItem {
   /// Returns a new [ListWorldContestsItem] instance.
   ListWorldContestsItem({
-    @required this.id,
-    @required this.createdAt,
-    @required this.status,
-    @required this.ownerUserId,
-    @required this.endsAt,
-    @required this.startsAt,
+    required this.status,
+    required this.id,
+    required this.createdAt,
+    required this.ownerUserId,
+    required this.endsAt,
+    required this.startsAt,
     this.feeCents,
     this.settledAt,
-    @required this.gamePlace,
-    @required this.gameObject,
-    @required this.entryMode,
-    @required this.scoreOrder,
+    required this.gamePlace,
+    required this.gameObject,
+    required this.entryMode,
+    required this.scoreOrder,
   });
+
+  ListWorldContestsItemStatusEnum status;
 
   String id;
 
   DateTime createdAt;
-
-  ListWorldContestsItemStatusEnum status;
 
   String ownerUserId;
 
@@ -39,9 +39,9 @@ class ListWorldContestsItem {
 
   DateTime startsAt;
 
-  num feeCents;
+  num? feeCents;
 
-  DateTime settledAt;
+  DateTime? settledAt;
 
   String gamePlace;
 
@@ -53,149 +53,209 @@ class ListWorldContestsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldContestsItem &&
-     other.id == id &&
-     other.createdAt == createdAt &&
-     other.status == status &&
-     other.ownerUserId == ownerUserId &&
-     other.endsAt == endsAt &&
-     other.startsAt == startsAt &&
-     other.feeCents == feeCents &&
-     other.settledAt == settledAt &&
-     other.gamePlace == gamePlace &&
-     other.gameObject == gameObject &&
-     other.entryMode == entryMode &&
-     other.scoreOrder == scoreOrder;
+    other.status == status &&
+    other.id == id &&
+    other.createdAt == createdAt &&
+    other.ownerUserId == ownerUserId &&
+    other.endsAt == endsAt &&
+    other.startsAt == startsAt &&
+    other.feeCents == feeCents &&
+    other.settledAt == settledAt &&
+    other.gamePlace == gamePlace &&
+    other.gameObject == gameObject &&
+    other.entryMode == entryMode &&
+    other.scoreOrder == scoreOrder;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (ownerUserId == null ? 0 : ownerUserId.hashCode) +
-    (endsAt == null ? 0 : endsAt.hashCode) +
-    (startsAt == null ? 0 : startsAt.hashCode) +
-    (feeCents == null ? 0 : feeCents.hashCode) +
-    (settledAt == null ? 0 : settledAt.hashCode) +
-    (gamePlace == null ? 0 : gamePlace.hashCode) +
-    (gameObject == null ? 0 : gameObject.hashCode) +
-    (entryMode == null ? 0 : entryMode.hashCode) +
-    (scoreOrder == null ? 0 : scoreOrder.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status.hashCode) +
+    (id.hashCode) +
+    (createdAt.hashCode) +
+    (ownerUserId.hashCode) +
+    (endsAt.hashCode) +
+    (startsAt.hashCode) +
+    (feeCents == null ? 0 : feeCents!.hashCode) +
+    (settledAt == null ? 0 : settledAt!.hashCode) +
+    (gamePlace.hashCode) +
+    (gameObject.hashCode) +
+    (entryMode.hashCode) +
+    (scoreOrder.hashCode);
 
   @override
-  String toString() => 'ListWorldContestsItem[id=$id, createdAt=$createdAt, status=$status, ownerUserId=$ownerUserId, endsAt=$endsAt, startsAt=$startsAt, feeCents=$feeCents, settledAt=$settledAt, gamePlace=$gamePlace, gameObject=$gameObject, entryMode=$entryMode, scoreOrder=$scoreOrder]';
+  String toString() => 'ListWorldContestsItem[status=$status, id=$id, createdAt=$createdAt, ownerUserId=$ownerUserId, endsAt=$endsAt, startsAt=$startsAt, feeCents=$feeCents, settledAt=$settledAt, gamePlace=$gamePlace, gameObject=$gameObject, entryMode=$entryMode, scoreOrder=$scoreOrder]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'status'] = status;
-      json[r'ownerUserId'] = ownerUserId;
-      json[r'endsAt'] = endsAt.toUtc().toIso8601String();
-      json[r'startsAt'] = startsAt.toUtc().toIso8601String();
-    if (feeCents != null) {
-      json[r'feeCents'] = feeCents;
+      json[r'status'] = this.status;
+      json[r'id'] = this.id;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+      json[r'ownerUserId'] = this.ownerUserId;
+      json[r'endsAt'] = this.endsAt.toUtc().toIso8601String();
+      json[r'startsAt'] = this.startsAt.toUtc().toIso8601String();
+    if (this.feeCents != null) {
+      json[r'feeCents'] = this.feeCents;
+    } else {
+      json[r'feeCents'] = null;
     }
-    if (settledAt != null) {
-      json[r'settledAt'] = settledAt.toUtc().toIso8601String();
+    if (this.settledAt != null) {
+      json[r'settledAt'] = this.settledAt!.toUtc().toIso8601String();
+    } else {
+      json[r'settledAt'] = null;
     }
-      json[r'gamePlace'] = gamePlace;
-      json[r'gameObject'] = gameObject;
-      json[r'entryMode'] = entryMode;
-      json[r'scoreOrder'] = scoreOrder;
+      json[r'gamePlace'] = this.gamePlace;
+      json[r'gameObject'] = this.gameObject;
+      json[r'entryMode'] = this.entryMode;
+      json[r'scoreOrder'] = this.scoreOrder;
     return json;
   }
 
   /// Returns a new [ListWorldContestsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldContestsItem fromJson(dynamic value) {
+  static ListWorldContestsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "ListWorldContestsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListWorldContestsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListWorldContestsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListWorldContestsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListWorldContestsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListWorldContestsItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'ownerUserId'), 'Required key "ListWorldContestsItem[ownerUserId]" is missing from JSON.');
+        assert(json[r'ownerUserId'] != null, 'Required key "ListWorldContestsItem[ownerUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'endsAt'), 'Required key "ListWorldContestsItem[endsAt]" is missing from JSON.');
+        assert(json[r'endsAt'] != null, 'Required key "ListWorldContestsItem[endsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'startsAt'), 'Required key "ListWorldContestsItem[startsAt]" is missing from JSON.');
+        assert(json[r'startsAt'] != null, 'Required key "ListWorldContestsItem[startsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'gamePlace'), 'Required key "ListWorldContestsItem[gamePlace]" is missing from JSON.');
+        assert(json[r'gamePlace'] != null, 'Required key "ListWorldContestsItem[gamePlace]" has a null value in JSON.');
+        assert(json.containsKey(r'gameObject'), 'Required key "ListWorldContestsItem[gameObject]" is missing from JSON.');
+        assert(json[r'gameObject'] != null, 'Required key "ListWorldContestsItem[gameObject]" has a null value in JSON.');
+        assert(json.containsKey(r'entryMode'), 'Required key "ListWorldContestsItem[entryMode]" is missing from JSON.');
+        assert(json[r'entryMode'] != null, 'Required key "ListWorldContestsItem[entryMode]" has a null value in JSON.');
+        assert(json.containsKey(r'scoreOrder'), 'Required key "ListWorldContestsItem[scoreOrder]" is missing from JSON.');
+        assert(json[r'scoreOrder'] != null, 'Required key "ListWorldContestsItem[scoreOrder]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorldContestsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        status: ListWorldContestsItemStatusEnum.fromJson(json[r'status']),
-        ownerUserId: mapValueOfType<String>(json, r'ownerUserId'),
-        endsAt: mapDateTime(json, r'endsAt', ''),
-        startsAt: mapDateTime(json, r'startsAt', ''),
+        status: ListWorldContestsItemStatusEnum.fromJson(json[r'status'])!,
+        id: mapValueOfType<String>(json, r'id')!,
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
+        ownerUserId: mapValueOfType<String>(json, r'ownerUserId')!,
+        endsAt: mapDateTime(json, r'endsAt', r'')!,
+        startsAt: mapDateTime(json, r'startsAt', r'')!,
         feeCents: json[r'feeCents'] == null
-          ? null
-          : num.parse(json[r'feeCents'].toString()),
-        settledAt: mapDateTime(json, r'settledAt', ''),
-        gamePlace: mapValueOfType<String>(json, r'gamePlace'),
-        gameObject: mapValueOfType<String>(json, r'gameObject'),
-        entryMode: ListWorldContestsItemEntryModeEnum.fromJson(json[r'entryMode']),
-        scoreOrder: ListWorldContestsItemScoreOrderEnum.fromJson(json[r'scoreOrder']),
+            ? null
+            : num.parse('${json[r'feeCents']}'),
+        settledAt: mapDateTime(json, r'settledAt', r''),
+        gamePlace: mapValueOfType<String>(json, r'gamePlace')!,
+        gameObject: mapValueOfType<String>(json, r'gameObject')!,
+        entryMode: ListWorldContestsItemEntryModeEnum.fromJson(json[r'entryMode'])!,
+        scoreOrder: ListWorldContestsItemScoreOrderEnum.fromJson(json[r'scoreOrder'])!,
       );
     }
     return null;
   }
 
-  static List<ListWorldContestsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldContestsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldContestsItem>[];
+  static List<ListWorldContestsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldContestsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldContestsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldContestsItem> mapFromJson(dynamic json) {
     final map = <String, ListWorldContestsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldContestsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldContestsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldContestsItem-objects as value to a dart map
-  static Map<String, List<ListWorldContestsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldContestsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldContestsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldContestsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldContestsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'id',
+    'createdAt',
+    'ownerUserId',
+    'endsAt',
+    'startsAt',
+    'gamePlace',
+    'gameObject',
+    'entryMode',
+    'scoreOrder',
+  };
 }
 
 
-class ListWorldContestsItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWorldContestsItemStatusEnum._(this.value);
+enum ListWorldContestsItemStatusEnum {
+  open._(r'open'),
+  cancelled._(r'cancelled'),
+  settled._(r'settled'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWorldContestsItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cancelled = ListWorldContestsItemStatusEnum._(r'cancelled');
-  static const open = ListWorldContestsItemStatusEnum._(r'open');
-  static const settled = ListWorldContestsItemStatusEnum._(r'settled');
+  /// Returns the instance of [ListWorldContestsItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWorldContestsItemStatusEnum? fromJson(dynamic value) => ListWorldContestsItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWorldContestsItemStatusEnum].
-  static const values = <ListWorldContestsItemStatusEnum>[
-    cancelled,
-    open,
-    settled,
-  ];
-
-  static ListWorldContestsItemStatusEnum fromJson(dynamic value) =>
-    ListWorldContestsItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListWorldContestsItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldContestsItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldContestsItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListWorldContestsItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWorldContestsItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldContestsItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldContestsItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWorldContestsItemStatusEnum] to String,
@@ -205,9 +265,10 @@ class ListWorldContestsItemStatusEnumTypeTransformer {
 
   const ListWorldContestsItemStatusEnumTypeTransformer._();
 
-  String encode(ListWorldContestsItemStatusEnum data) => data.value;
+  String encode(ListWorldContestsItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWorldContestsItemStatusEnum.
+  /// Returns the instance of [ListWorldContestsItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -215,14 +276,17 @@ class ListWorldContestsItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWorldContestsItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListWorldContestsItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWorldContestsItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'cancelled': return ListWorldContestsItemStatusEnum.cancelled;
+      switch (data) {
         case r'open': return ListWorldContestsItemStatusEnum.open;
+        case r'cancelled': return ListWorldContestsItemStatusEnum.cancelled;
         case r'settled': return ListWorldContestsItemStatusEnum.settled;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -230,42 +294,48 @@ class ListWorldContestsItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWorldContestsItemStatusEnumTypeTransformer] instance.
-  static ListWorldContestsItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWorldContestsItemStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class ListWorldContestsItemEntryModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWorldContestsItemEntryModeEnum._(this.value);
+enum ListWorldContestsItemEntryModeEnum {
+  free._(r'free'),
+  paid._(r'paid'),
+  sponsored._(r'sponsored'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWorldContestsItemEntryModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const free = ListWorldContestsItemEntryModeEnum._(r'free');
-  static const paid = ListWorldContestsItemEntryModeEnum._(r'paid');
-  static const sponsored = ListWorldContestsItemEntryModeEnum._(r'sponsored');
+  /// Returns the instance of [ListWorldContestsItemEntryModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWorldContestsItemEntryModeEnum? fromJson(dynamic value) => ListWorldContestsItemEntryModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWorldContestsItemEntryModeEnum].
-  static const values = <ListWorldContestsItemEntryModeEnum>[
-    free,
-    paid,
-    sponsored,
-  ];
-
-  static ListWorldContestsItemEntryModeEnum fromJson(dynamic value) =>
-    ListWorldContestsItemEntryModeEnumTypeTransformer().decode(value);
-
-  static List<ListWorldContestsItemEntryModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldContestsItemEntryModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldContestsItemEntryModeEnum>[];
+  /// Returns a [List] containing instances of [ListWorldContestsItemEntryModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWorldContestsItemEntryModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldContestsItemEntryModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldContestsItemEntryModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWorldContestsItemEntryModeEnum] to String,
@@ -275,9 +345,10 @@ class ListWorldContestsItemEntryModeEnumTypeTransformer {
 
   const ListWorldContestsItemEntryModeEnumTypeTransformer._();
 
-  String encode(ListWorldContestsItemEntryModeEnum data) => data.value;
+  String encode(ListWorldContestsItemEntryModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWorldContestsItemEntryModeEnum.
+  /// Returns the instance of [ListWorldContestsItemEntryModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -285,14 +356,17 @@ class ListWorldContestsItemEntryModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWorldContestsItemEntryModeEnum decode(dynamic data, {bool allowNull}) {
+  ListWorldContestsItemEntryModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWorldContestsItemEntryModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'free': return ListWorldContestsItemEntryModeEnum.free;
         case r'paid': return ListWorldContestsItemEntryModeEnum.paid;
         case r'sponsored': return ListWorldContestsItemEntryModeEnum.sponsored;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -300,40 +374,47 @@ class ListWorldContestsItemEntryModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWorldContestsItemEntryModeEnumTypeTransformer] instance.
-  static ListWorldContestsItemEntryModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWorldContestsItemEntryModeEnumTypeTransformer? _instance;
 }
 
 
 
-class ListWorldContestsItemScoreOrderEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWorldContestsItemScoreOrderEnum._(this.value);
+enum ListWorldContestsItemScoreOrderEnum {
+  asc._(r'asc'),
+  desc._(r'desc'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWorldContestsItemScoreOrderEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const asc = ListWorldContestsItemScoreOrderEnum._(r'asc');
-  static const desc = ListWorldContestsItemScoreOrderEnum._(r'desc');
+  /// Returns the instance of [ListWorldContestsItemScoreOrderEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWorldContestsItemScoreOrderEnum? fromJson(dynamic value) => ListWorldContestsItemScoreOrderEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWorldContestsItemScoreOrderEnum].
-  static const values = <ListWorldContestsItemScoreOrderEnum>[
-    asc,
-    desc,
-  ];
-
-  static ListWorldContestsItemScoreOrderEnum fromJson(dynamic value) =>
-    ListWorldContestsItemScoreOrderEnumTypeTransformer().decode(value);
-
-  static List<ListWorldContestsItemScoreOrderEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldContestsItemScoreOrderEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldContestsItemScoreOrderEnum>[];
+  /// Returns a [List] containing instances of [ListWorldContestsItemScoreOrderEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWorldContestsItemScoreOrderEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldContestsItemScoreOrderEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldContestsItemScoreOrderEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWorldContestsItemScoreOrderEnum] to String,
@@ -343,9 +424,10 @@ class ListWorldContestsItemScoreOrderEnumTypeTransformer {
 
   const ListWorldContestsItemScoreOrderEnumTypeTransformer._();
 
-  String encode(ListWorldContestsItemScoreOrderEnum data) => data.value;
+  String encode(ListWorldContestsItemScoreOrderEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWorldContestsItemScoreOrderEnum.
+  /// Returns the instance of [ListWorldContestsItemScoreOrderEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -353,13 +435,16 @@ class ListWorldContestsItemScoreOrderEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWorldContestsItemScoreOrderEnum decode(dynamic data, {bool allowNull}) {
+  ListWorldContestsItemScoreOrderEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWorldContestsItemScoreOrderEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'asc': return ListWorldContestsItemScoreOrderEnum.asc;
         case r'desc': return ListWorldContestsItemScoreOrderEnum.desc;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -367,8 +452,8 @@ class ListWorldContestsItemScoreOrderEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWorldContestsItemScoreOrderEnumTypeTransformer] instance.
-  static ListWorldContestsItemScoreOrderEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWorldContestsItemScoreOrderEnumTypeTransformer? _instance;
 }
 
 

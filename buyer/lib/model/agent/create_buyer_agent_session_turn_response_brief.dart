@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -15,206 +15,250 @@ class CreateBuyerAgentSessionTurnResponseBrief {
   CreateBuyerAgentSessionTurnResponseBrief({
     this.want,
     this.category,
-    this.brands,
-    this.avoidBrands,
+    this.brands = const [],
+    this.avoidBrands = const [],
     this.minPrice,
     this.maxPrice,
-    this.sizes,
-    this.colors,
-    this.conditions,
-    this.include,
-    this.exclude,
+    this.sizes = const [],
+    this.colors = const [],
+    this.conditions = const [],
+    this.include = const [],
+    this.exclude = const [],
     this.freeShipping,
-    this.anchors,
-    this.rejected,
+    this.anchors = const [],
+    this.rejected = const [],
     this.photo,
     this.gift,
-    this.parts,
+    this.parts = const [],
     this.totalMax,
     this.pending,
     this.digest,
     this.digestAt,
-    this.dropsSeen,
+    this.dropsSeen = const {},
   });
 
   /// What the item is, in a few words: \"chunky cream knit sweater\".
-  String want;
+  String? want;
 
-  String category;
+  String? category;
 
-  List<String> brands;
+  List<String>? brands;
 
-  List<String> avoidBrands;
+  List<String>? avoidBrands;
 
   /// Dollars.
-  num minPrice;
+  num? minPrice;
 
-  num maxPrice;
+  num? maxPrice;
 
-  List<String> sizes;
+  List<String>? sizes;
 
-  List<String> colors;
+  List<String>? colors;
 
   /// Allowed conditions (new | like_new | good | fair).
-  List<String> conditions;
+  List<String>? conditions;
 
   /// Words a match should have (\"waterproof\", \"leather\").
-  List<String> include;
+  List<String>? include;
 
   /// Words to stay away from (\"logo\", \"cropped\").
-  List<String> exclude;
+  List<String>? exclude;
 
-  bool freeShipping;
+  bool? freeShipping;
 
   /// Liked listings (slugs): \"more like these\".
-  List<String> anchors;
+  List<String>? anchors;
 
   /// Rejected listings (slugs): never again this session, and less like them.
-  List<String> rejected;
+  List<String>? rejected;
 
   /// The buyer sent a photo (\"find me this\"): search near it. The vector is on the session (photo_vec).
-  bool photo;
+  bool? photo;
 
-  ForOccasion gift;
+  ForOccasion? gift;
 
   /// Several things bought together (\"a jacket and boots\"): each is searched on its own (outfit.ts).
-  List<String> parts;
+  List<String>? parts;
 
   /// Dollars for ALL the parts together (\"under $200 total\").
-  num totalMax;
+  num? totalMax;
 
-  CreateBuyerAgentSessionResponseBriefPending pending;
+  CreateBuyerAgentSessionResponseBriefPending? pending;
 
   /// \"Send me new picks every day\" — sweep.ts posts new matches here once a day.
-  bool digest;
+  bool? digest;
 
   /// ISO time of the last daily picks / price-drop check (the sweep's claim).
-  String digestAt;
+  String? digestAt;
 
   /// slug -> the price (cents) a drop was last reported at, so one drop is told once.
-  Map<String, Object> dropsSeen;
+  Map<String, Object>? dropsSeen;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerAgentSessionTurnResponseBrief &&
-     other.want == want &&
-     other.category == category &&
-     other.brands == brands &&
-     other.avoidBrands == avoidBrands &&
-     other.minPrice == minPrice &&
-     other.maxPrice == maxPrice &&
-     other.sizes == sizes &&
-     other.colors == colors &&
-     other.conditions == conditions &&
-     other.include == include &&
-     other.exclude == exclude &&
-     other.freeShipping == freeShipping &&
-     other.anchors == anchors &&
-     other.rejected == rejected &&
-     other.photo == photo &&
-     other.gift == gift &&
-     other.parts == parts &&
-     other.totalMax == totalMax &&
-     other.pending == pending &&
-     other.digest == digest &&
-     other.digestAt == digestAt &&
-     other.dropsSeen == dropsSeen;
+    other.want == want &&
+    other.category == category &&
+    _deepEquality.equals(other.brands, brands) &&
+    _deepEquality.equals(other.avoidBrands, avoidBrands) &&
+    other.minPrice == minPrice &&
+    other.maxPrice == maxPrice &&
+    _deepEquality.equals(other.sizes, sizes) &&
+    _deepEquality.equals(other.colors, colors) &&
+    _deepEquality.equals(other.conditions, conditions) &&
+    _deepEquality.equals(other.include, include) &&
+    _deepEquality.equals(other.exclude, exclude) &&
+    other.freeShipping == freeShipping &&
+    _deepEquality.equals(other.anchors, anchors) &&
+    _deepEquality.equals(other.rejected, rejected) &&
+    other.photo == photo &&
+    other.gift == gift &&
+    _deepEquality.equals(other.parts, parts) &&
+    other.totalMax == totalMax &&
+    other.pending == pending &&
+    other.digest == digest &&
+    other.digestAt == digestAt &&
+    _deepEquality.equals(other.dropsSeen, dropsSeen);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (want == null ? 0 : want.hashCode) +
-    (category == null ? 0 : category.hashCode) +
-    (brands == null ? 0 : brands.hashCode) +
-    (avoidBrands == null ? 0 : avoidBrands.hashCode) +
-    (minPrice == null ? 0 : minPrice.hashCode) +
-    (maxPrice == null ? 0 : maxPrice.hashCode) +
-    (sizes == null ? 0 : sizes.hashCode) +
-    (colors == null ? 0 : colors.hashCode) +
-    (conditions == null ? 0 : conditions.hashCode) +
-    (include == null ? 0 : include.hashCode) +
-    (exclude == null ? 0 : exclude.hashCode) +
-    (freeShipping == null ? 0 : freeShipping.hashCode) +
-    (anchors == null ? 0 : anchors.hashCode) +
-    (rejected == null ? 0 : rejected.hashCode) +
-    (photo == null ? 0 : photo.hashCode) +
-    (gift == null ? 0 : gift.hashCode) +
-    (parts == null ? 0 : parts.hashCode) +
-    (totalMax == null ? 0 : totalMax.hashCode) +
-    (pending == null ? 0 : pending.hashCode) +
-    (digest == null ? 0 : digest.hashCode) +
-    (digestAt == null ? 0 : digestAt.hashCode) +
-    (dropsSeen == null ? 0 : dropsSeen.hashCode);
+    // ignore: unnecessary_parenthesis
+    (want == null ? 0 : want!.hashCode) +
+    (category == null ? 0 : category!.hashCode) +
+    (brands == null ? 0 : brands!.hashCode) +
+    (avoidBrands == null ? 0 : avoidBrands!.hashCode) +
+    (minPrice == null ? 0 : minPrice!.hashCode) +
+    (maxPrice == null ? 0 : maxPrice!.hashCode) +
+    (sizes == null ? 0 : sizes!.hashCode) +
+    (colors == null ? 0 : colors!.hashCode) +
+    (conditions == null ? 0 : conditions!.hashCode) +
+    (include == null ? 0 : include!.hashCode) +
+    (exclude == null ? 0 : exclude!.hashCode) +
+    (freeShipping == null ? 0 : freeShipping!.hashCode) +
+    (anchors == null ? 0 : anchors!.hashCode) +
+    (rejected == null ? 0 : rejected!.hashCode) +
+    (photo == null ? 0 : photo!.hashCode) +
+    (gift == null ? 0 : gift!.hashCode) +
+    (parts == null ? 0 : parts!.hashCode) +
+    (totalMax == null ? 0 : totalMax!.hashCode) +
+    (pending == null ? 0 : pending!.hashCode) +
+    (digest == null ? 0 : digest!.hashCode) +
+    (digestAt == null ? 0 : digestAt!.hashCode) +
+    (dropsSeen == null ? 0 : dropsSeen!.hashCode);
 
   @override
   String toString() => 'CreateBuyerAgentSessionTurnResponseBrief[want=$want, category=$category, brands=$brands, avoidBrands=$avoidBrands, minPrice=$minPrice, maxPrice=$maxPrice, sizes=$sizes, colors=$colors, conditions=$conditions, include=$include, exclude=$exclude, freeShipping=$freeShipping, anchors=$anchors, rejected=$rejected, photo=$photo, gift=$gift, parts=$parts, totalMax=$totalMax, pending=$pending, digest=$digest, digestAt=$digestAt, dropsSeen=$dropsSeen]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (want != null) {
-      json[r'want'] = want;
+    if (this.want != null) {
+      json[r'want'] = this.want;
+    } else {
+      json[r'want'] = null;
     }
-    if (category != null) {
-      json[r'category'] = category;
+    if (this.category != null) {
+      json[r'category'] = this.category;
+    } else {
+      json[r'category'] = null;
     }
-    if (brands != null) {
-      json[r'brands'] = brands;
+    if (this.brands != null) {
+      json[r'brands'] = this.brands;
+    } else {
+      json[r'brands'] = null;
     }
-    if (avoidBrands != null) {
-      json[r'avoidBrands'] = avoidBrands;
+    if (this.avoidBrands != null) {
+      json[r'avoidBrands'] = this.avoidBrands;
+    } else {
+      json[r'avoidBrands'] = null;
     }
-    if (minPrice != null) {
-      json[r'minPrice'] = minPrice;
+    if (this.minPrice != null) {
+      json[r'minPrice'] = this.minPrice;
+    } else {
+      json[r'minPrice'] = null;
     }
-    if (maxPrice != null) {
-      json[r'maxPrice'] = maxPrice;
+    if (this.maxPrice != null) {
+      json[r'maxPrice'] = this.maxPrice;
+    } else {
+      json[r'maxPrice'] = null;
     }
-    if (sizes != null) {
-      json[r'sizes'] = sizes;
+    if (this.sizes != null) {
+      json[r'sizes'] = this.sizes;
+    } else {
+      json[r'sizes'] = null;
     }
-    if (colors != null) {
-      json[r'colors'] = colors;
+    if (this.colors != null) {
+      json[r'colors'] = this.colors;
+    } else {
+      json[r'colors'] = null;
     }
-    if (conditions != null) {
-      json[r'conditions'] = conditions;
+    if (this.conditions != null) {
+      json[r'conditions'] = this.conditions;
+    } else {
+      json[r'conditions'] = null;
     }
-    if (include != null) {
-      json[r'include'] = include;
+    if (this.include != null) {
+      json[r'include'] = this.include;
+    } else {
+      json[r'include'] = null;
     }
-    if (exclude != null) {
-      json[r'exclude'] = exclude;
+    if (this.exclude != null) {
+      json[r'exclude'] = this.exclude;
+    } else {
+      json[r'exclude'] = null;
     }
-    if (freeShipping != null) {
-      json[r'freeShipping'] = freeShipping;
+    if (this.freeShipping != null) {
+      json[r'freeShipping'] = this.freeShipping;
+    } else {
+      json[r'freeShipping'] = null;
     }
-    if (anchors != null) {
-      json[r'anchors'] = anchors;
+    if (this.anchors != null) {
+      json[r'anchors'] = this.anchors;
+    } else {
+      json[r'anchors'] = null;
     }
-    if (rejected != null) {
-      json[r'rejected'] = rejected;
+    if (this.rejected != null) {
+      json[r'rejected'] = this.rejected;
+    } else {
+      json[r'rejected'] = null;
     }
-    if (photo != null) {
-      json[r'photo'] = photo;
+    if (this.photo != null) {
+      json[r'photo'] = this.photo;
+    } else {
+      json[r'photo'] = null;
     }
-    if (gift != null) {
-      json[r'gift'] = gift;
+    if (this.gift != null) {
+      json[r'gift'] = this.gift;
+    } else {
+      json[r'gift'] = null;
     }
-    if (parts != null) {
-      json[r'parts'] = parts;
+    if (this.parts != null) {
+      json[r'parts'] = this.parts;
+    } else {
+      json[r'parts'] = null;
     }
-    if (totalMax != null) {
-      json[r'totalMax'] = totalMax;
+    if (this.totalMax != null) {
+      json[r'totalMax'] = this.totalMax;
+    } else {
+      json[r'totalMax'] = null;
     }
-    if (pending != null) {
-      json[r'pending'] = pending;
+    if (this.pending != null) {
+      json[r'pending'] = this.pending;
+    } else {
+      json[r'pending'] = null;
     }
-    if (digest != null) {
-      json[r'digest'] = digest;
+    if (this.digest != null) {
+      json[r'digest'] = this.digest;
+    } else {
+      json[r'digest'] = null;
     }
-    if (digestAt != null) {
-      json[r'digestAt'] = digestAt;
+    if (this.digestAt != null) {
+      json[r'digestAt'] = this.digestAt;
+    } else {
+      json[r'digestAt'] = null;
     }
-    if (dropsSeen != null) {
-      json[r'dropsSeen'] = dropsSeen;
+    if (this.dropsSeen != null) {
+      json[r'dropsSeen'] = this.dropsSeen;
+    } else {
+      json[r'dropsSeen'] = null;
     }
     return json;
   }
@@ -222,93 +266,113 @@ class CreateBuyerAgentSessionTurnResponseBrief {
   /// Returns a new [CreateBuyerAgentSessionTurnResponseBrief] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerAgentSessionTurnResponseBrief fromJson(dynamic value) {
+  static CreateBuyerAgentSessionTurnResponseBrief? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateBuyerAgentSessionTurnResponseBrief(
         want: mapValueOfType<String>(json, r'want'),
         category: mapValueOfType<String>(json, r'category'),
-        brands: json[r'brands'] is List
-          ? (json[r'brands'] as List).cast<String>()
-          : null,
-        avoidBrands: json[r'avoidBrands'] is List
-          ? (json[r'avoidBrands'] as List).cast<String>()
-          : null,
+        brands: json[r'brands'] is Iterable
+            ? (json[r'brands'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        avoidBrands: json[r'avoidBrands'] is Iterable
+            ? (json[r'avoidBrands'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         minPrice: json[r'minPrice'] == null
-          ? null
-          : num.parse(json[r'minPrice'].toString()),
+            ? null
+            : num.parse('${json[r'minPrice']}'),
         maxPrice: json[r'maxPrice'] == null
-          ? null
-          : num.parse(json[r'maxPrice'].toString()),
-        sizes: json[r'sizes'] is List
-          ? (json[r'sizes'] as List).cast<String>()
-          : null,
-        colors: json[r'colors'] is List
-          ? (json[r'colors'] as List).cast<String>()
-          : null,
-        conditions: json[r'conditions'] is List
-          ? (json[r'conditions'] as List).cast<String>()
-          : null,
-        include: json[r'include'] is List
-          ? (json[r'include'] as List).cast<String>()
-          : null,
-        exclude: json[r'exclude'] is List
-          ? (json[r'exclude'] as List).cast<String>()
-          : null,
+            ? null
+            : num.parse('${json[r'maxPrice']}'),
+        sizes: json[r'sizes'] is Iterable
+            ? (json[r'sizes'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        colors: json[r'colors'] is Iterable
+            ? (json[r'colors'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        conditions: json[r'conditions'] is Iterable
+            ? (json[r'conditions'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        include: json[r'include'] is Iterable
+            ? (json[r'include'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        exclude: json[r'exclude'] is Iterable
+            ? (json[r'exclude'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         freeShipping: mapValueOfType<bool>(json, r'freeShipping'),
-        anchors: json[r'anchors'] is List
-          ? (json[r'anchors'] as List).cast<String>()
-          : null,
-        rejected: json[r'rejected'] is List
-          ? (json[r'rejected'] as List).cast<String>()
-          : null,
+        anchors: json[r'anchors'] is Iterable
+            ? (json[r'anchors'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        rejected: json[r'rejected'] is Iterable
+            ? (json[r'rejected'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         photo: mapValueOfType<bool>(json, r'photo'),
         gift: ForOccasion.fromJson(json[r'gift']),
-        parts: json[r'parts'] is List
-          ? (json[r'parts'] as List).cast<String>()
-          : null,
+        parts: json[r'parts'] is Iterable
+            ? (json[r'parts'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         totalMax: json[r'totalMax'] == null
-          ? null
-          : num.parse(json[r'totalMax'].toString()),
+            ? null
+            : num.parse('${json[r'totalMax']}'),
         pending: CreateBuyerAgentSessionResponseBriefPending.fromJson(json[r'pending']),
         digest: mapValueOfType<bool>(json, r'digest'),
         digestAt: mapValueOfType<String>(json, r'digestAt'),
-        dropsSeen: mapValueOfType<Map<String, Object>>(json, r'dropsSeen'),
+        dropsSeen: mapCastOfType<String, Object>(json, r'dropsSeen') ?? const {},
       );
     }
     return null;
   }
 
-  static List<CreateBuyerAgentSessionTurnResponseBrief> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerAgentSessionTurnResponseBrief.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerAgentSessionTurnResponseBrief>[];
+  static List<CreateBuyerAgentSessionTurnResponseBrief> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerAgentSessionTurnResponseBrief>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerAgentSessionTurnResponseBrief.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerAgentSessionTurnResponseBrief> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerAgentSessionTurnResponseBrief>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerAgentSessionTurnResponseBrief.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerAgentSessionTurnResponseBrief.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerAgentSessionTurnResponseBrief-objects as value to a dart map
-  static Map<String, List<CreateBuyerAgentSessionTurnResponseBrief>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerAgentSessionTurnResponseBrief>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerAgentSessionTurnResponseBrief>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerAgentSessionTurnResponseBrief.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerAgentSessionTurnResponseBrief.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

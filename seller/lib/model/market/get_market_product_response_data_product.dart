@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,417 +13,538 @@ part of openapi.api;
 class GetMarketProductResponseDataProduct {
   /// Returns a new [GetMarketProductResponseDataProduct] instance.
   GetMarketProductResponseDataProduct({
-    @required this.images,
-    @required this.id,
+    required this.images,
+    required this.id,
+    required this.categorySlug,
+    required this.name,
     this.brand,
-    @required this.name,
-    @required this.createdAt,
-    @required this.status,
-    this.retailCents,
-    this.externalId,
-    this.approvedAt,
-    this.imageUrl,
-    @required this.featured,
-    @required this.categorySlug,
-    this.approvedByUserId,
     this.model,
     this.colorway,
     this.styleCode,
+    this.retailCents,
     this.releaseDate,
+    this.imageUrl,
+    required this.status,
     this.submittedByUserId,
+    this.approvedByUserId,
+    this.approvedAt,
     this.rejectionReason,
     this.proposedVariants = const [],
     this.verification = const {},
-    this.aiVerdict,
+    this.aiVerdict = const {},
     this.submissionSource,
     this.duplicateOfSkuId,
     this.preferredProviderSlug,
-    @required this.allowPreBid,
+    required this.allowPreBid,
     this.preBidOpensAt,
+    required this.featured,
     this.externalSource,
+    this.externalId,
     this.externalSyncedAt,
     this.gradedGradeKeys = const [],
     this.lowestAskCents,
     this.highestBidCents,
     this.lastSaleCents,
-    @required this.tradesCount,
-    @required this.popularity,
+    required this.tradesCount,
+    required this.popularity,
     this.colorFamily = const [],
     this.metal,
     this.grossWeightMg,
     this.finenessPpm,
     this.metalForm,
+    required this.createdAt,
   });
 
   GetMarketProductResponseDataProductImages images;
 
   String id;
 
-  String brand;
+  String categorySlug;
 
   String name;
 
-  DateTime createdAt;
+  String? brand;
+
+  String? model;
+
+  String? colorway;
+
+  String? styleCode;
+
+  num? retailCents;
+
+  String? releaseDate;
+
+  String? imageUrl;
 
   String status;
 
-  num retailCents;
+  String? submittedByUserId;
 
-  String externalId;
+  String? approvedByUserId;
 
-  DateTime approvedAt;
+  DateTime? approvedAt;
 
-  String imageUrl;
+  String? rejectionReason;
 
-  bool featured;
-
-  String categorySlug;
-
-  String approvedByUserId;
-
-  String model;
-
-  String colorway;
-
-  String styleCode;
-
-  String releaseDate;
-
-  String submittedByUserId;
-
-  String rejectionReason;
-
+  /// Variants the SUBMITTER proposed, e.g. the sizes a shoe comes in.  This used to be smuggled through `rejectionReason` as a JSON blob, and the approve path then nulled that column and inserted variants from the admin's own request body — so the seller's proposal was collected and discarded. Its own column, so the round trip is real.
   List<GetMarketProductResponseDataProductProposedVariants> proposedVariants;
 
+  /// What the identifier lookup found at submission time — the evidence a reviewer needs, including a CONTRADICTION, which is the useful case.
   Map<String, Object> verification;
 
-  Map<String, Object> aiVerdict;
+  /// The screening verdict. Advisory: it never approves on its own.
+  Map<String, Object>? aiVerdict;
 
-  String submissionSource;
+  /// Which surface it came from — listing_form | bulk_market | quick_list | …
+  String? submissionSource;
 
-  String duplicateOfSkuId;
+  /// Set when the submission turned out to duplicate an existing product. Closing it as a DUPLICATE rather than a rejection is what lets the UI offer \"propose this as an edit instead\", which is the more useful outcome and keeps the contributor contributing.
+  String? duplicateOfSkuId;
 
-  String preferredProviderSlug;
+  String? preferredProviderSlug;
 
   bool allowPreBid;
 
-  DateTime preBidOpensAt;
+  DateTime? preBidOpensAt;
 
-  String externalSource;
+  bool featured;
 
-  DateTime externalSyncedAt;
+  /// Identity for catalog rows imported from an outside source, e.g. ('discogs', '<master id>'). NULL for hand-created / seller-submitted rows. `UNIQUE(external_source, external_id) WHERE external_source IS NOT NULL` is what makes a scheduled re-import idempotent — the pre-existing `UNIQUE(style_code)` cannot do that job, because it is global across categories and a label's catalogue number is only unique within that label. See migration 0231.
+  String? externalSource;
 
+  String? externalId;
+
+  DateTime? externalSyncedAt;
+
+  /// Grade tiers this SKU has open asks in. Migration 0283.  A ROLLUP for the same reason the price columns are: browse must answer \"graded only\" from one table. Joining variants back in is the 42-second query 0239 removed, and `market-browse-shape.test.ts` guards against it.
   List<String> gradedGradeKeys;
 
-  num lowestAskCents;
+  num? lowestAskCents;
 
-  num highestBidCents;
+  num? highestBidCents;
 
-  num lastSaleCents;
+  num? lastSaleCents;
 
   num tradesCount;
 
+  /// The browse ranking. Higher is more prominent; 0 means unranked.  Exists because the default sort had nothing to sort on: `trades_count` is 0 on all 14,380,403 approved rows, and the trades, asks, bids, variants and watches tables are all empty, so the \"trending\" order was heap order. Written by services/crossly-market/popularity.ts, which seeds it from a curated list and then adds real activity on top as it arrives — one column, so no second ordering path has to be built later.
   num popularity;
 
+  /// Colour families named in this row's name, e.g. `{black,white}`.  DERIVED, not imported: the catalog has no colour, and `colorway` holds the model line rather than a colour. See packages/shared/src/constants/market-colors.ts for the measured coverage and why this is materialised instead of matched per request.
   List<String> colorFamily;
 
-  String metal;
+  /// 0441 — precious metal content (docs/PRECIOUS-METALS.md §2). All four NULL on a product that is not metal. `fineness_ppm` may be NULL with a `metal` set: the coin says \"Silver\" but not its purity, and no melt is shown for it rather than a guessed one.
+  String? metal;
 
-  num grossWeightMg;
+  num? grossWeightMg;
 
-  num finenessPpm;
+  num? finenessPpm;
 
-  String metalForm;
+  /// bullion_coin | bar | round | numismatic
+  String? metalForm;
+
+  DateTime createdAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetMarketProductResponseDataProduct &&
-     other.images == images &&
-     other.id == id &&
-     other.brand == brand &&
-     other.name == name &&
-     other.createdAt == createdAt &&
-     other.status == status &&
-     other.retailCents == retailCents &&
-     other.externalId == externalId &&
-     other.approvedAt == approvedAt &&
-     other.imageUrl == imageUrl &&
-     other.featured == featured &&
-     other.categorySlug == categorySlug &&
-     other.approvedByUserId == approvedByUserId &&
-     other.model == model &&
-     other.colorway == colorway &&
-     other.styleCode == styleCode &&
-     other.releaseDate == releaseDate &&
-     other.submittedByUserId == submittedByUserId &&
-     other.rejectionReason == rejectionReason &&
-     other.proposedVariants == proposedVariants &&
-     other.verification == verification &&
-     other.aiVerdict == aiVerdict &&
-     other.submissionSource == submissionSource &&
-     other.duplicateOfSkuId == duplicateOfSkuId &&
-     other.preferredProviderSlug == preferredProviderSlug &&
-     other.allowPreBid == allowPreBid &&
-     other.preBidOpensAt == preBidOpensAt &&
-     other.externalSource == externalSource &&
-     other.externalSyncedAt == externalSyncedAt &&
-     other.gradedGradeKeys == gradedGradeKeys &&
-     other.lowestAskCents == lowestAskCents &&
-     other.highestBidCents == highestBidCents &&
-     other.lastSaleCents == lastSaleCents &&
-     other.tradesCount == tradesCount &&
-     other.popularity == popularity &&
-     other.colorFamily == colorFamily &&
-     other.metal == metal &&
-     other.grossWeightMg == grossWeightMg &&
-     other.finenessPpm == finenessPpm &&
-     other.metalForm == metalForm;
+    other.images == images &&
+    other.id == id &&
+    other.categorySlug == categorySlug &&
+    other.name == name &&
+    other.brand == brand &&
+    other.model == model &&
+    other.colorway == colorway &&
+    other.styleCode == styleCode &&
+    other.retailCents == retailCents &&
+    other.releaseDate == releaseDate &&
+    other.imageUrl == imageUrl &&
+    other.status == status &&
+    other.submittedByUserId == submittedByUserId &&
+    other.approvedByUserId == approvedByUserId &&
+    other.approvedAt == approvedAt &&
+    other.rejectionReason == rejectionReason &&
+    _deepEquality.equals(other.proposedVariants, proposedVariants) &&
+    _deepEquality.equals(other.verification, verification) &&
+    _deepEquality.equals(other.aiVerdict, aiVerdict) &&
+    other.submissionSource == submissionSource &&
+    other.duplicateOfSkuId == duplicateOfSkuId &&
+    other.preferredProviderSlug == preferredProviderSlug &&
+    other.allowPreBid == allowPreBid &&
+    other.preBidOpensAt == preBidOpensAt &&
+    other.featured == featured &&
+    other.externalSource == externalSource &&
+    other.externalId == externalId &&
+    other.externalSyncedAt == externalSyncedAt &&
+    _deepEquality.equals(other.gradedGradeKeys, gradedGradeKeys) &&
+    other.lowestAskCents == lowestAskCents &&
+    other.highestBidCents == highestBidCents &&
+    other.lastSaleCents == lastSaleCents &&
+    other.tradesCount == tradesCount &&
+    other.popularity == popularity &&
+    _deepEquality.equals(other.colorFamily, colorFamily) &&
+    other.metal == metal &&
+    other.grossWeightMg == grossWeightMg &&
+    other.finenessPpm == finenessPpm &&
+    other.metalForm == metalForm &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (images == null ? 0 : images.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (brand == null ? 0 : brand.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (retailCents == null ? 0 : retailCents.hashCode) +
-    (externalId == null ? 0 : externalId.hashCode) +
-    (approvedAt == null ? 0 : approvedAt.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (featured == null ? 0 : featured.hashCode) +
-    (categorySlug == null ? 0 : categorySlug.hashCode) +
-    (approvedByUserId == null ? 0 : approvedByUserId.hashCode) +
-    (model == null ? 0 : model.hashCode) +
-    (colorway == null ? 0 : colorway.hashCode) +
-    (styleCode == null ? 0 : styleCode.hashCode) +
-    (releaseDate == null ? 0 : releaseDate.hashCode) +
-    (submittedByUserId == null ? 0 : submittedByUserId.hashCode) +
-    (rejectionReason == null ? 0 : rejectionReason.hashCode) +
-    (proposedVariants == null ? 0 : proposedVariants.hashCode) +
-    (verification == null ? 0 : verification.hashCode) +
-    (aiVerdict == null ? 0 : aiVerdict.hashCode) +
-    (submissionSource == null ? 0 : submissionSource.hashCode) +
-    (duplicateOfSkuId == null ? 0 : duplicateOfSkuId.hashCode) +
-    (preferredProviderSlug == null ? 0 : preferredProviderSlug.hashCode) +
-    (allowPreBid == null ? 0 : allowPreBid.hashCode) +
-    (preBidOpensAt == null ? 0 : preBidOpensAt.hashCode) +
-    (externalSource == null ? 0 : externalSource.hashCode) +
-    (externalSyncedAt == null ? 0 : externalSyncedAt.hashCode) +
-    (gradedGradeKeys == null ? 0 : gradedGradeKeys.hashCode) +
-    (lowestAskCents == null ? 0 : lowestAskCents.hashCode) +
-    (highestBidCents == null ? 0 : highestBidCents.hashCode) +
-    (lastSaleCents == null ? 0 : lastSaleCents.hashCode) +
-    (tradesCount == null ? 0 : tradesCount.hashCode) +
-    (popularity == null ? 0 : popularity.hashCode) +
-    (colorFamily == null ? 0 : colorFamily.hashCode) +
-    (metal == null ? 0 : metal.hashCode) +
-    (grossWeightMg == null ? 0 : grossWeightMg.hashCode) +
-    (finenessPpm == null ? 0 : finenessPpm.hashCode) +
-    (metalForm == null ? 0 : metalForm.hashCode);
+    // ignore: unnecessary_parenthesis
+    (images.hashCode) +
+    (id.hashCode) +
+    (categorySlug.hashCode) +
+    (name.hashCode) +
+    (brand == null ? 0 : brand!.hashCode) +
+    (model == null ? 0 : model!.hashCode) +
+    (colorway == null ? 0 : colorway!.hashCode) +
+    (styleCode == null ? 0 : styleCode!.hashCode) +
+    (retailCents == null ? 0 : retailCents!.hashCode) +
+    (releaseDate == null ? 0 : releaseDate!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (status.hashCode) +
+    (submittedByUserId == null ? 0 : submittedByUserId!.hashCode) +
+    (approvedByUserId == null ? 0 : approvedByUserId!.hashCode) +
+    (approvedAt == null ? 0 : approvedAt!.hashCode) +
+    (rejectionReason == null ? 0 : rejectionReason!.hashCode) +
+    (proposedVariants.hashCode) +
+    (verification.hashCode) +
+    (aiVerdict == null ? 0 : aiVerdict!.hashCode) +
+    (submissionSource == null ? 0 : submissionSource!.hashCode) +
+    (duplicateOfSkuId == null ? 0 : duplicateOfSkuId!.hashCode) +
+    (preferredProviderSlug == null ? 0 : preferredProviderSlug!.hashCode) +
+    (allowPreBid.hashCode) +
+    (preBidOpensAt == null ? 0 : preBidOpensAt!.hashCode) +
+    (featured.hashCode) +
+    (externalSource == null ? 0 : externalSource!.hashCode) +
+    (externalId == null ? 0 : externalId!.hashCode) +
+    (externalSyncedAt == null ? 0 : externalSyncedAt!.hashCode) +
+    (gradedGradeKeys.hashCode) +
+    (lowestAskCents == null ? 0 : lowestAskCents!.hashCode) +
+    (highestBidCents == null ? 0 : highestBidCents!.hashCode) +
+    (lastSaleCents == null ? 0 : lastSaleCents!.hashCode) +
+    (tradesCount.hashCode) +
+    (popularity.hashCode) +
+    (colorFamily.hashCode) +
+    (metal == null ? 0 : metal!.hashCode) +
+    (grossWeightMg == null ? 0 : grossWeightMg!.hashCode) +
+    (finenessPpm == null ? 0 : finenessPpm!.hashCode) +
+    (metalForm == null ? 0 : metalForm!.hashCode) +
+    (createdAt.hashCode);
 
   @override
-  String toString() => 'GetMarketProductResponseDataProduct[images=$images, id=$id, brand=$brand, name=$name, createdAt=$createdAt, status=$status, retailCents=$retailCents, externalId=$externalId, approvedAt=$approvedAt, imageUrl=$imageUrl, featured=$featured, categorySlug=$categorySlug, approvedByUserId=$approvedByUserId, model=$model, colorway=$colorway, styleCode=$styleCode, releaseDate=$releaseDate, submittedByUserId=$submittedByUserId, rejectionReason=$rejectionReason, proposedVariants=$proposedVariants, verification=$verification, aiVerdict=$aiVerdict, submissionSource=$submissionSource, duplicateOfSkuId=$duplicateOfSkuId, preferredProviderSlug=$preferredProviderSlug, allowPreBid=$allowPreBid, preBidOpensAt=$preBidOpensAt, externalSource=$externalSource, externalSyncedAt=$externalSyncedAt, gradedGradeKeys=$gradedGradeKeys, lowestAskCents=$lowestAskCents, highestBidCents=$highestBidCents, lastSaleCents=$lastSaleCents, tradesCount=$tradesCount, popularity=$popularity, colorFamily=$colorFamily, metal=$metal, grossWeightMg=$grossWeightMg, finenessPpm=$finenessPpm, metalForm=$metalForm]';
+  String toString() => 'GetMarketProductResponseDataProduct[images=$images, id=$id, categorySlug=$categorySlug, name=$name, brand=$brand, model=$model, colorway=$colorway, styleCode=$styleCode, retailCents=$retailCents, releaseDate=$releaseDate, imageUrl=$imageUrl, status=$status, submittedByUserId=$submittedByUserId, approvedByUserId=$approvedByUserId, approvedAt=$approvedAt, rejectionReason=$rejectionReason, proposedVariants=$proposedVariants, verification=$verification, aiVerdict=$aiVerdict, submissionSource=$submissionSource, duplicateOfSkuId=$duplicateOfSkuId, preferredProviderSlug=$preferredProviderSlug, allowPreBid=$allowPreBid, preBidOpensAt=$preBidOpensAt, featured=$featured, externalSource=$externalSource, externalId=$externalId, externalSyncedAt=$externalSyncedAt, gradedGradeKeys=$gradedGradeKeys, lowestAskCents=$lowestAskCents, highestBidCents=$highestBidCents, lastSaleCents=$lastSaleCents, tradesCount=$tradesCount, popularity=$popularity, colorFamily=$colorFamily, metal=$metal, grossWeightMg=$grossWeightMg, finenessPpm=$finenessPpm, metalForm=$metalForm, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'images'] = images;
-      json[r'id'] = id;
-    if (brand != null) {
-      json[r'brand'] = brand;
+      json[r'images'] = this.images;
+      json[r'id'] = this.id;
+      json[r'categorySlug'] = this.categorySlug;
+      json[r'name'] = this.name;
+    if (this.brand != null) {
+      json[r'brand'] = this.brand;
+    } else {
+      json[r'brand'] = null;
     }
-      json[r'name'] = name;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'status'] = status;
-    if (retailCents != null) {
-      json[r'retailCents'] = retailCents;
+    if (this.model != null) {
+      json[r'model'] = this.model;
+    } else {
+      json[r'model'] = null;
     }
-    if (externalId != null) {
-      json[r'externalId'] = externalId;
+    if (this.colorway != null) {
+      json[r'colorway'] = this.colorway;
+    } else {
+      json[r'colorway'] = null;
     }
-    if (approvedAt != null) {
-      json[r'approvedAt'] = approvedAt.toUtc().toIso8601String();
+    if (this.styleCode != null) {
+      json[r'styleCode'] = this.styleCode;
+    } else {
+      json[r'styleCode'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.retailCents != null) {
+      json[r'retailCents'] = this.retailCents;
+    } else {
+      json[r'retailCents'] = null;
     }
-      json[r'featured'] = featured;
-      json[r'categorySlug'] = categorySlug;
-    if (approvedByUserId != null) {
-      json[r'approvedByUserId'] = approvedByUserId;
+    if (this.releaseDate != null) {
+      json[r'releaseDate'] = this.releaseDate;
+    } else {
+      json[r'releaseDate'] = null;
     }
-    if (model != null) {
-      json[r'model'] = model;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-    if (colorway != null) {
-      json[r'colorway'] = colorway;
+      json[r'status'] = this.status;
+    if (this.submittedByUserId != null) {
+      json[r'submittedByUserId'] = this.submittedByUserId;
+    } else {
+      json[r'submittedByUserId'] = null;
     }
-    if (styleCode != null) {
-      json[r'styleCode'] = styleCode;
+    if (this.approvedByUserId != null) {
+      json[r'approvedByUserId'] = this.approvedByUserId;
+    } else {
+      json[r'approvedByUserId'] = null;
     }
-    if (releaseDate != null) {
-      json[r'releaseDate'] = releaseDate;
+    if (this.approvedAt != null) {
+      json[r'approvedAt'] = this.approvedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'approvedAt'] = null;
     }
-    if (submittedByUserId != null) {
-      json[r'submittedByUserId'] = submittedByUserId;
+    if (this.rejectionReason != null) {
+      json[r'rejectionReason'] = this.rejectionReason;
+    } else {
+      json[r'rejectionReason'] = null;
     }
-    if (rejectionReason != null) {
-      json[r'rejectionReason'] = rejectionReason;
+      json[r'proposedVariants'] = this.proposedVariants;
+      json[r'verification'] = this.verification;
+    if (this.aiVerdict != null) {
+      json[r'aiVerdict'] = this.aiVerdict;
+    } else {
+      json[r'aiVerdict'] = null;
     }
-      json[r'proposedVariants'] = proposedVariants;
-      json[r'verification'] = verification;
-    if (aiVerdict != null) {
-      json[r'aiVerdict'] = aiVerdict;
+    if (this.submissionSource != null) {
+      json[r'submissionSource'] = this.submissionSource;
+    } else {
+      json[r'submissionSource'] = null;
     }
-    if (submissionSource != null) {
-      json[r'submissionSource'] = submissionSource;
+    if (this.duplicateOfSkuId != null) {
+      json[r'duplicateOfSkuId'] = this.duplicateOfSkuId;
+    } else {
+      json[r'duplicateOfSkuId'] = null;
     }
-    if (duplicateOfSkuId != null) {
-      json[r'duplicateOfSkuId'] = duplicateOfSkuId;
+    if (this.preferredProviderSlug != null) {
+      json[r'preferredProviderSlug'] = this.preferredProviderSlug;
+    } else {
+      json[r'preferredProviderSlug'] = null;
     }
-    if (preferredProviderSlug != null) {
-      json[r'preferredProviderSlug'] = preferredProviderSlug;
+      json[r'allowPreBid'] = this.allowPreBid;
+    if (this.preBidOpensAt != null) {
+      json[r'preBidOpensAt'] = this.preBidOpensAt!.toUtc().toIso8601String();
+    } else {
+      json[r'preBidOpensAt'] = null;
     }
-      json[r'allowPreBid'] = allowPreBid;
-    if (preBidOpensAt != null) {
-      json[r'preBidOpensAt'] = preBidOpensAt.toUtc().toIso8601String();
+      json[r'featured'] = this.featured;
+    if (this.externalSource != null) {
+      json[r'externalSource'] = this.externalSource;
+    } else {
+      json[r'externalSource'] = null;
     }
-    if (externalSource != null) {
-      json[r'externalSource'] = externalSource;
+    if (this.externalId != null) {
+      json[r'externalId'] = this.externalId;
+    } else {
+      json[r'externalId'] = null;
     }
-    if (externalSyncedAt != null) {
-      json[r'externalSyncedAt'] = externalSyncedAt.toUtc().toIso8601String();
+    if (this.externalSyncedAt != null) {
+      json[r'externalSyncedAt'] = this.externalSyncedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'externalSyncedAt'] = null;
     }
-      json[r'gradedGradeKeys'] = gradedGradeKeys;
-    if (lowestAskCents != null) {
-      json[r'lowestAskCents'] = lowestAskCents;
+      json[r'gradedGradeKeys'] = this.gradedGradeKeys;
+    if (this.lowestAskCents != null) {
+      json[r'lowestAskCents'] = this.lowestAskCents;
+    } else {
+      json[r'lowestAskCents'] = null;
     }
-    if (highestBidCents != null) {
-      json[r'highestBidCents'] = highestBidCents;
+    if (this.highestBidCents != null) {
+      json[r'highestBidCents'] = this.highestBidCents;
+    } else {
+      json[r'highestBidCents'] = null;
     }
-    if (lastSaleCents != null) {
-      json[r'lastSaleCents'] = lastSaleCents;
+    if (this.lastSaleCents != null) {
+      json[r'lastSaleCents'] = this.lastSaleCents;
+    } else {
+      json[r'lastSaleCents'] = null;
     }
-      json[r'tradesCount'] = tradesCount;
-      json[r'popularity'] = popularity;
-      json[r'colorFamily'] = colorFamily;
-    if (metal != null) {
-      json[r'metal'] = metal;
+      json[r'tradesCount'] = this.tradesCount;
+      json[r'popularity'] = this.popularity;
+      json[r'colorFamily'] = this.colorFamily;
+    if (this.metal != null) {
+      json[r'metal'] = this.metal;
+    } else {
+      json[r'metal'] = null;
     }
-    if (grossWeightMg != null) {
-      json[r'grossWeightMg'] = grossWeightMg;
+    if (this.grossWeightMg != null) {
+      json[r'grossWeightMg'] = this.grossWeightMg;
+    } else {
+      json[r'grossWeightMg'] = null;
     }
-    if (finenessPpm != null) {
-      json[r'finenessPpm'] = finenessPpm;
+    if (this.finenessPpm != null) {
+      json[r'finenessPpm'] = this.finenessPpm;
+    } else {
+      json[r'finenessPpm'] = null;
     }
-    if (metalForm != null) {
-      json[r'metalForm'] = metalForm;
+    if (this.metalForm != null) {
+      json[r'metalForm'] = this.metalForm;
+    } else {
+      json[r'metalForm'] = null;
     }
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
     return json;
   }
 
   /// Returns a new [GetMarketProductResponseDataProduct] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetMarketProductResponseDataProduct fromJson(dynamic value) {
+  static GetMarketProductResponseDataProduct? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'images'), 'Required key "GetMarketProductResponseDataProduct[images]" is missing from JSON.');
+        assert(json[r'images'] != null, 'Required key "GetMarketProductResponseDataProduct[images]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "GetMarketProductResponseDataProduct[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetMarketProductResponseDataProduct[id]" has a null value in JSON.');
+        assert(json.containsKey(r'categorySlug'), 'Required key "GetMarketProductResponseDataProduct[categorySlug]" is missing from JSON.');
+        assert(json[r'categorySlug'] != null, 'Required key "GetMarketProductResponseDataProduct[categorySlug]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetMarketProductResponseDataProduct[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetMarketProductResponseDataProduct[name]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetMarketProductResponseDataProduct[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetMarketProductResponseDataProduct[status]" has a null value in JSON.');
+        assert(json.containsKey(r'proposedVariants'), 'Required key "GetMarketProductResponseDataProduct[proposedVariants]" is missing from JSON.');
+        assert(json[r'proposedVariants'] != null, 'Required key "GetMarketProductResponseDataProduct[proposedVariants]" has a null value in JSON.');
+        assert(json.containsKey(r'verification'), 'Required key "GetMarketProductResponseDataProduct[verification]" is missing from JSON.');
+        assert(json[r'verification'] != null, 'Required key "GetMarketProductResponseDataProduct[verification]" has a null value in JSON.');
+        assert(json.containsKey(r'allowPreBid'), 'Required key "GetMarketProductResponseDataProduct[allowPreBid]" is missing from JSON.');
+        assert(json[r'allowPreBid'] != null, 'Required key "GetMarketProductResponseDataProduct[allowPreBid]" has a null value in JSON.');
+        assert(json.containsKey(r'featured'), 'Required key "GetMarketProductResponseDataProduct[featured]" is missing from JSON.');
+        assert(json[r'featured'] != null, 'Required key "GetMarketProductResponseDataProduct[featured]" has a null value in JSON.');
+        assert(json.containsKey(r'gradedGradeKeys'), 'Required key "GetMarketProductResponseDataProduct[gradedGradeKeys]" is missing from JSON.');
+        assert(json[r'gradedGradeKeys'] != null, 'Required key "GetMarketProductResponseDataProduct[gradedGradeKeys]" has a null value in JSON.');
+        assert(json.containsKey(r'tradesCount'), 'Required key "GetMarketProductResponseDataProduct[tradesCount]" is missing from JSON.');
+        assert(json[r'tradesCount'] != null, 'Required key "GetMarketProductResponseDataProduct[tradesCount]" has a null value in JSON.');
+        assert(json.containsKey(r'popularity'), 'Required key "GetMarketProductResponseDataProduct[popularity]" is missing from JSON.');
+        assert(json[r'popularity'] != null, 'Required key "GetMarketProductResponseDataProduct[popularity]" has a null value in JSON.');
+        assert(json.containsKey(r'colorFamily'), 'Required key "GetMarketProductResponseDataProduct[colorFamily]" is missing from JSON.');
+        assert(json[r'colorFamily'] != null, 'Required key "GetMarketProductResponseDataProduct[colorFamily]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "GetMarketProductResponseDataProduct[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "GetMarketProductResponseDataProduct[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetMarketProductResponseDataProduct(
-        images: GetMarketProductResponseDataProductImages.fromJson(json[r'images']),
-        id: mapValueOfType<String>(json, r'id'),
+        images: GetMarketProductResponseDataProductImages.fromJson(json[r'images'])!,
+        id: mapValueOfType<String>(json, r'id')!,
+        categorySlug: mapValueOfType<String>(json, r'categorySlug')!,
+        name: mapValueOfType<String>(json, r'name')!,
         brand: mapValueOfType<String>(json, r'brand'),
-        name: mapValueOfType<String>(json, r'name'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        status: mapValueOfType<String>(json, r'status'),
-        retailCents: json[r'retailCents'] == null
-          ? null
-          : num.parse(json[r'retailCents'].toString()),
-        externalId: mapValueOfType<String>(json, r'externalId'),
-        approvedAt: mapDateTime(json, r'approvedAt', ''),
-        imageUrl: mapValueOfType<String>(json, r'imageUrl'),
-        featured: mapValueOfType<bool>(json, r'featured'),
-        categorySlug: mapValueOfType<String>(json, r'categorySlug'),
-        approvedByUserId: mapValueOfType<String>(json, r'approvedByUserId'),
         model: mapValueOfType<String>(json, r'model'),
         colorway: mapValueOfType<String>(json, r'colorway'),
         styleCode: mapValueOfType<String>(json, r'styleCode'),
+        retailCents: json[r'retailCents'] == null
+            ? null
+            : num.parse('${json[r'retailCents']}'),
         releaseDate: mapValueOfType<String>(json, r'releaseDate'),
+        imageUrl: mapValueOfType<String>(json, r'imageUrl'),
+        status: mapValueOfType<String>(json, r'status')!,
         submittedByUserId: mapValueOfType<String>(json, r'submittedByUserId'),
+        approvedByUserId: mapValueOfType<String>(json, r'approvedByUserId'),
+        approvedAt: mapDateTime(json, r'approvedAt', r''),
         rejectionReason: mapValueOfType<String>(json, r'rejectionReason'),
         proposedVariants: GetMarketProductResponseDataProductProposedVariants.listFromJson(json[r'proposedVariants']),
-        verification: mapValueOfType<Map<String, Object>>(json, r'verification'),
-        aiVerdict: mapValueOfType<Map<String, Object>>(json, r'aiVerdict'),
+        verification: mapCastOfType<String, Object>(json, r'verification')!,
+        aiVerdict: mapCastOfType<String, Object>(json, r'aiVerdict') ?? const {},
         submissionSource: mapValueOfType<String>(json, r'submissionSource'),
         duplicateOfSkuId: mapValueOfType<String>(json, r'duplicateOfSkuId'),
         preferredProviderSlug: mapValueOfType<String>(json, r'preferredProviderSlug'),
-        allowPreBid: mapValueOfType<bool>(json, r'allowPreBid'),
-        preBidOpensAt: mapDateTime(json, r'preBidOpensAt', ''),
+        allowPreBid: mapValueOfType<bool>(json, r'allowPreBid')!,
+        preBidOpensAt: mapDateTime(json, r'preBidOpensAt', r''),
+        featured: mapValueOfType<bool>(json, r'featured')!,
         externalSource: mapValueOfType<String>(json, r'externalSource'),
-        externalSyncedAt: mapDateTime(json, r'externalSyncedAt', ''),
-        gradedGradeKeys: json[r'gradedGradeKeys'] is List
-          ? (json[r'gradedGradeKeys'] as List).cast<String>()
-          : null,
+        externalId: mapValueOfType<String>(json, r'externalId'),
+        externalSyncedAt: mapDateTime(json, r'externalSyncedAt', r''),
+        gradedGradeKeys: json[r'gradedGradeKeys'] is Iterable
+            ? (json[r'gradedGradeKeys'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         lowestAskCents: json[r'lowestAskCents'] == null
-          ? null
-          : num.parse(json[r'lowestAskCents'].toString()),
+            ? null
+            : num.parse('${json[r'lowestAskCents']}'),
         highestBidCents: json[r'highestBidCents'] == null
-          ? null
-          : num.parse(json[r'highestBidCents'].toString()),
+            ? null
+            : num.parse('${json[r'highestBidCents']}'),
         lastSaleCents: json[r'lastSaleCents'] == null
-          ? null
-          : num.parse(json[r'lastSaleCents'].toString()),
-        tradesCount: json[r'tradesCount'] == null
-          ? null
-          : num.parse(json[r'tradesCount'].toString()),
-        popularity: json[r'popularity'] == null
-          ? null
-          : num.parse(json[r'popularity'].toString()),
-        colorFamily: json[r'colorFamily'] is List
-          ? (json[r'colorFamily'] as List).cast<String>()
-          : null,
+            ? null
+            : num.parse('${json[r'lastSaleCents']}'),
+        tradesCount: num.parse('${json[r'tradesCount']}'),
+        popularity: num.parse('${json[r'popularity']}'),
+        colorFamily: json[r'colorFamily'] is Iterable
+            ? (json[r'colorFamily'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         metal: mapValueOfType<String>(json, r'metal'),
         grossWeightMg: json[r'grossWeightMg'] == null
-          ? null
-          : num.parse(json[r'grossWeightMg'].toString()),
+            ? null
+            : num.parse('${json[r'grossWeightMg']}'),
         finenessPpm: json[r'finenessPpm'] == null
-          ? null
-          : num.parse(json[r'finenessPpm'].toString()),
+            ? null
+            : num.parse('${json[r'finenessPpm']}'),
         metalForm: mapValueOfType<String>(json, r'metalForm'),
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
       );
     }
     return null;
   }
 
-  static List<GetMarketProductResponseDataProduct> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetMarketProductResponseDataProduct.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetMarketProductResponseDataProduct>[];
+  static List<GetMarketProductResponseDataProduct> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetMarketProductResponseDataProduct>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetMarketProductResponseDataProduct.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetMarketProductResponseDataProduct> mapFromJson(dynamic json) {
     final map = <String, GetMarketProductResponseDataProduct>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetMarketProductResponseDataProduct.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetMarketProductResponseDataProduct.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetMarketProductResponseDataProduct-objects as value to a dart map
-  static Map<String, List<GetMarketProductResponseDataProduct>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetMarketProductResponseDataProduct>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetMarketProductResponseDataProduct>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetMarketProductResponseDataProduct.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetMarketProductResponseDataProduct.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'images',
+    'id',
+    'categorySlug',
+    'name',
+    'status',
+    'proposedVariants',
+    'verification',
+    'allowPreBid',
+    'featured',
+    'gradedGradeKeys',
+    'tradesCount',
+    'popularity',
+    'colorFamily',
+    'createdAt',
+  };
 }
 

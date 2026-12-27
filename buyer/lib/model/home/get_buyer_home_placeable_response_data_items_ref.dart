@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetBuyerHomePlaceableResponseDataItemsRef {
   /// Returns a new [GetBuyerHomePlaceableResponseDataItemsRef] instance.
   GetBuyerHomePlaceableResponseDataItemsRef({
-    @required this.kind,
-    @required this.id,
+    required this.kind,
+    required this.id,
   });
 
   GetBuyerHomePlaceableResponseDataItemsRefKindEnum kind;
@@ -23,111 +23,139 @@ class GetBuyerHomePlaceableResponseDataItemsRef {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerHomePlaceableResponseDataItemsRef &&
-     other.kind == kind &&
-     other.id == id;
+    other.kind == kind &&
+    other.id == id;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (id == null ? 0 : id.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (id.hashCode);
 
   @override
   String toString() => 'GetBuyerHomePlaceableResponseDataItemsRef[kind=$kind, id=$id]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'id'] = id;
+      json[r'kind'] = this.kind;
+      json[r'id'] = this.id;
     return json;
   }
 
   /// Returns a new [GetBuyerHomePlaceableResponseDataItemsRef] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerHomePlaceableResponseDataItemsRef fromJson(dynamic value) {
+  static GetBuyerHomePlaceableResponseDataItemsRef? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "GetBuyerHomePlaceableResponseDataItemsRef[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetBuyerHomePlaceableResponseDataItemsRef[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "GetBuyerHomePlaceableResponseDataItemsRef[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetBuyerHomePlaceableResponseDataItemsRef[id]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerHomePlaceableResponseDataItemsRef(
-        kind: GetBuyerHomePlaceableResponseDataItemsRefKindEnum.fromJson(json[r'kind']),
-        id: mapValueOfType<String>(json, r'id'),
+        kind: GetBuyerHomePlaceableResponseDataItemsRefKindEnum.fromJson(json[r'kind'])!,
+        id: mapValueOfType<String>(json, r'id')!,
       );
     }
     return null;
   }
 
-  static List<GetBuyerHomePlaceableResponseDataItemsRef> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerHomePlaceableResponseDataItemsRef.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerHomePlaceableResponseDataItemsRef>[];
+  static List<GetBuyerHomePlaceableResponseDataItemsRef> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerHomePlaceableResponseDataItemsRef>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerHomePlaceableResponseDataItemsRef.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerHomePlaceableResponseDataItemsRef> mapFromJson(dynamic json) {
     final map = <String, GetBuyerHomePlaceableResponseDataItemsRef>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerHomePlaceableResponseDataItemsRef.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerHomePlaceableResponseDataItemsRef.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerHomePlaceableResponseDataItemsRef-objects as value to a dart map
-  static Map<String, List<GetBuyerHomePlaceableResponseDataItemsRef>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerHomePlaceableResponseDataItemsRef>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerHomePlaceableResponseDataItemsRef>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerHomePlaceableResponseDataItemsRef.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerHomePlaceableResponseDataItemsRef.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'id',
+  };
 }
 
 
-class GetBuyerHomePlaceableResponseDataItemsRefKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(this.value);
+enum GetBuyerHomePlaceableResponseDataItemsRefKindEnum {
+  vault._(r'vault'),
+  token._(r'token'),
+  inventory._(r'inventory'),
+  portal._(r'portal'),
+  purchase._(r'purchase'),
+  nft._(r'nft'),
+  portfolio._(r'portfolio'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const vault = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'vault');
-  static const token = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'token');
-  static const inventory = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'inventory');
-  static const portal = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'portal');
-  static const purchase = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'purchase');
-  static const nft = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'nft');
-  static const portfolio = GetBuyerHomePlaceableResponseDataItemsRefKindEnum._(r'portfolio');
+  /// Returns the instance of [GetBuyerHomePlaceableResponseDataItemsRefKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerHomePlaceableResponseDataItemsRefKindEnum? fromJson(dynamic value) => GetBuyerHomePlaceableResponseDataItemsRefKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerHomePlaceableResponseDataItemsRefKindEnum].
-  static const values = <GetBuyerHomePlaceableResponseDataItemsRefKindEnum>[
-    vault,
-    token,
-    inventory,
-    portal,
-    purchase,
-    nft,
-    portfolio,
-  ];
-
-  static GetBuyerHomePlaceableResponseDataItemsRefKindEnum fromJson(dynamic value) =>
-    GetBuyerHomePlaceableResponseDataItemsRefKindEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerHomePlaceableResponseDataItemsRefKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerHomePlaceableResponseDataItemsRefKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerHomePlaceableResponseDataItemsRefKindEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerHomePlaceableResponseDataItemsRefKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerHomePlaceableResponseDataItemsRefKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerHomePlaceableResponseDataItemsRefKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerHomePlaceableResponseDataItemsRefKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerHomePlaceableResponseDataItemsRefKindEnum] to String,
@@ -137,9 +165,10 @@ class GetBuyerHomePlaceableResponseDataItemsRefKindEnumTypeTransformer {
 
   const GetBuyerHomePlaceableResponseDataItemsRefKindEnumTypeTransformer._();
 
-  String encode(GetBuyerHomePlaceableResponseDataItemsRefKindEnum data) => data.value;
+  String encode(GetBuyerHomePlaceableResponseDataItemsRefKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerHomePlaceableResponseDataItemsRefKindEnum.
+  /// Returns the instance of [GetBuyerHomePlaceableResponseDataItemsRefKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -147,9 +176,12 @@ class GetBuyerHomePlaceableResponseDataItemsRefKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerHomePlaceableResponseDataItemsRefKindEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerHomePlaceableResponseDataItemsRefKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerHomePlaceableResponseDataItemsRefKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'vault': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.vault;
         case r'token': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.token;
         case r'inventory': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.inventory;
@@ -158,7 +190,7 @@ class GetBuyerHomePlaceableResponseDataItemsRefKindEnumTypeTransformer {
         case r'nft': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.nft;
         case r'portfolio': return GetBuyerHomePlaceableResponseDataItemsRefKindEnum.portfolio;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -166,8 +198,8 @@ class GetBuyerHomePlaceableResponseDataItemsRefKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBuyerHomePlaceableResponseDataItemsRefKindEnumTypeTransformer] instance.
-  static GetBuyerHomePlaceableResponseDataItemsRefKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerHomePlaceableResponseDataItemsRefKindEnumTypeTransformer? _instance;
 }
 
 

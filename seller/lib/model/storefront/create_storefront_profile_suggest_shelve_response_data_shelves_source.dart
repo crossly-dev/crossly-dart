@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,53 +13,53 @@ part of openapi.api;
 class CreateStorefrontProfileSuggestShelveResponseDataShelvesSource {
   /// Returns a new [CreateStorefrontProfileSuggestShelveResponseDataShelvesSource] instance.
   CreateStorefrontProfileSuggestShelveResponseDataShelvesSource({
-    @required this.mode,
-    this.listingIds,
-    this.tags,
+    required this.mode,
+    this.listingIds = const [],
+    this.tags = const [],
     this.tagMatch,
-    this.category,
+    this.category = const {},
     this.smart,
     this.priceMinCents,
     this.priceMaxCents,
-    this.conditions,
-    this.excludeTags,
-    this.filters,
-    this.catalogIds,
-    @required this.sort,
-    @required this.limit,
+    this.conditions = const [],
+    this.excludeTags = const [],
+    this.filters = const {},
+    this.catalogIds = const [],
+    required this.sort,
+    required this.limit,
   });
 
   CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum mode;
 
   /// mode 'manual': platform_listing ids in order (max 200).
-  List<String> listingIds;
+  List<String>? listingIds;
 
   /// mode 'tags': the listing tags (listings.tags) to match, case-insensitive.
-  List<String> tags;
+  List<String>? tags;
 
-  CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum tagMatch;
+  CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum? tagMatch;
 
   /// mode 'category': listings.category {main, sub?, sub2?}.
-  Map<String, Object> category;
+  Map<String, Object>? category;
 
   /// mode 'smart': the rule. 'under_price' uses priceMaxCents.
-  CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum smart;
+  CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum? smart;
 
   /// Narrowing filters, any mode but manual.
-  num priceMinCents;
+  num? priceMinCents;
 
-  num priceMaxCents;
+  num? priceMaxCents;
 
-  List<String> conditions;
+  List<String>? conditions;
 
   /// Tags to leave out (e.g. \"hidden\").
-  List<String> excludeTags;
+  List<String>? excludeTags;
 
   /// Fine-grained program filters (on sale, group buy, rentable, members only…), any mode but manual (./filters.ts).
-  Map<String, Object> filters;
+  Map<String, Object>? filters;
 
   /// W6 trade sites: only items in these wholesale catalogs (crossly_catalogs ids), any mode but manual. On a trade site every source already draws from the store's wholesale catalogs; this narrows it to some of them. A retail source that names catalogs is narrowed the same way.
-  List<String> catalogIds;
+  List<String>? catalogIds;
 
   CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum sort;
 
@@ -68,193 +68,246 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSource {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateStorefrontProfileSuggestShelveResponseDataShelvesSource &&
-     other.mode == mode &&
-     other.listingIds == listingIds &&
-     other.tags == tags &&
-     other.tagMatch == tagMatch &&
-     other.category == category &&
-     other.smart == smart &&
-     other.priceMinCents == priceMinCents &&
-     other.priceMaxCents == priceMaxCents &&
-     other.conditions == conditions &&
-     other.excludeTags == excludeTags &&
-     other.filters == filters &&
-     other.catalogIds == catalogIds &&
-     other.sort == sort &&
-     other.limit == limit;
+    other.mode == mode &&
+    _deepEquality.equals(other.listingIds, listingIds) &&
+    _deepEquality.equals(other.tags, tags) &&
+    other.tagMatch == tagMatch &&
+    _deepEquality.equals(other.category, category) &&
+    other.smart == smart &&
+    other.priceMinCents == priceMinCents &&
+    other.priceMaxCents == priceMaxCents &&
+    _deepEquality.equals(other.conditions, conditions) &&
+    _deepEquality.equals(other.excludeTags, excludeTags) &&
+    _deepEquality.equals(other.filters, filters) &&
+    _deepEquality.equals(other.catalogIds, catalogIds) &&
+    other.sort == sort &&
+    other.limit == limit;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (mode == null ? 0 : mode.hashCode) +
-    (listingIds == null ? 0 : listingIds.hashCode) +
-    (tags == null ? 0 : tags.hashCode) +
-    (tagMatch == null ? 0 : tagMatch.hashCode) +
-    (category == null ? 0 : category.hashCode) +
-    (smart == null ? 0 : smart.hashCode) +
-    (priceMinCents == null ? 0 : priceMinCents.hashCode) +
-    (priceMaxCents == null ? 0 : priceMaxCents.hashCode) +
-    (conditions == null ? 0 : conditions.hashCode) +
-    (excludeTags == null ? 0 : excludeTags.hashCode) +
-    (filters == null ? 0 : filters.hashCode) +
-    (catalogIds == null ? 0 : catalogIds.hashCode) +
-    (sort == null ? 0 : sort.hashCode) +
-    (limit == null ? 0 : limit.hashCode);
+    // ignore: unnecessary_parenthesis
+    (mode.hashCode) +
+    (listingIds == null ? 0 : listingIds!.hashCode) +
+    (tags == null ? 0 : tags!.hashCode) +
+    (tagMatch == null ? 0 : tagMatch!.hashCode) +
+    (category == null ? 0 : category!.hashCode) +
+    (smart == null ? 0 : smart!.hashCode) +
+    (priceMinCents == null ? 0 : priceMinCents!.hashCode) +
+    (priceMaxCents == null ? 0 : priceMaxCents!.hashCode) +
+    (conditions == null ? 0 : conditions!.hashCode) +
+    (excludeTags == null ? 0 : excludeTags!.hashCode) +
+    (filters == null ? 0 : filters!.hashCode) +
+    (catalogIds == null ? 0 : catalogIds!.hashCode) +
+    (sort.hashCode) +
+    (limit.hashCode);
 
   @override
   String toString() => 'CreateStorefrontProfileSuggestShelveResponseDataShelvesSource[mode=$mode, listingIds=$listingIds, tags=$tags, tagMatch=$tagMatch, category=$category, smart=$smart, priceMinCents=$priceMinCents, priceMaxCents=$priceMaxCents, conditions=$conditions, excludeTags=$excludeTags, filters=$filters, catalogIds=$catalogIds, sort=$sort, limit=$limit]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'mode'] = mode;
-    if (listingIds != null) {
-      json[r'listingIds'] = listingIds;
+      json[r'mode'] = this.mode;
+    if (this.listingIds != null) {
+      json[r'listingIds'] = this.listingIds;
+    } else {
+      json[r'listingIds'] = null;
     }
-    if (tags != null) {
-      json[r'tags'] = tags;
+    if (this.tags != null) {
+      json[r'tags'] = this.tags;
+    } else {
+      json[r'tags'] = null;
     }
-    if (tagMatch != null) {
-      json[r'tagMatch'] = tagMatch;
+    if (this.tagMatch != null) {
+      json[r'tagMatch'] = this.tagMatch;
+    } else {
+      json[r'tagMatch'] = null;
     }
-    if (category != null) {
-      json[r'category'] = category;
+    if (this.category != null) {
+      json[r'category'] = this.category;
+    } else {
+      json[r'category'] = null;
     }
-    if (smart != null) {
-      json[r'smart'] = smart;
+    if (this.smart != null) {
+      json[r'smart'] = this.smart;
+    } else {
+      json[r'smart'] = null;
     }
-    if (priceMinCents != null) {
-      json[r'priceMinCents'] = priceMinCents;
+    if (this.priceMinCents != null) {
+      json[r'priceMinCents'] = this.priceMinCents;
+    } else {
+      json[r'priceMinCents'] = null;
     }
-    if (priceMaxCents != null) {
-      json[r'priceMaxCents'] = priceMaxCents;
+    if (this.priceMaxCents != null) {
+      json[r'priceMaxCents'] = this.priceMaxCents;
+    } else {
+      json[r'priceMaxCents'] = null;
     }
-    if (conditions != null) {
-      json[r'conditions'] = conditions;
+    if (this.conditions != null) {
+      json[r'conditions'] = this.conditions;
+    } else {
+      json[r'conditions'] = null;
     }
-    if (excludeTags != null) {
-      json[r'excludeTags'] = excludeTags;
+    if (this.excludeTags != null) {
+      json[r'excludeTags'] = this.excludeTags;
+    } else {
+      json[r'excludeTags'] = null;
     }
-    if (filters != null) {
-      json[r'filters'] = filters;
+    if (this.filters != null) {
+      json[r'filters'] = this.filters;
+    } else {
+      json[r'filters'] = null;
     }
-    if (catalogIds != null) {
-      json[r'catalogIds'] = catalogIds;
+    if (this.catalogIds != null) {
+      json[r'catalogIds'] = this.catalogIds;
+    } else {
+      json[r'catalogIds'] = null;
     }
-      json[r'sort'] = sort;
-      json[r'limit'] = limit;
+      json[r'sort'] = this.sort;
+      json[r'limit'] = this.limit;
     return json;
   }
 
   /// Returns a new [CreateStorefrontProfileSuggestShelveResponseDataShelvesSource] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSource fromJson(dynamic value) {
+  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSource? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'mode'), 'Required key "CreateStorefrontProfileSuggestShelveResponseDataShelvesSource[mode]" is missing from JSON.');
+        assert(json[r'mode'] != null, 'Required key "CreateStorefrontProfileSuggestShelveResponseDataShelvesSource[mode]" has a null value in JSON.');
+        assert(json.containsKey(r'sort'), 'Required key "CreateStorefrontProfileSuggestShelveResponseDataShelvesSource[sort]" is missing from JSON.');
+        assert(json[r'sort'] != null, 'Required key "CreateStorefrontProfileSuggestShelveResponseDataShelvesSource[sort]" has a null value in JSON.');
+        assert(json.containsKey(r'limit'), 'Required key "CreateStorefrontProfileSuggestShelveResponseDataShelvesSource[limit]" is missing from JSON.');
+        assert(json[r'limit'] != null, 'Required key "CreateStorefrontProfileSuggestShelveResponseDataShelvesSource[limit]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateStorefrontProfileSuggestShelveResponseDataShelvesSource(
-        mode: CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.fromJson(json[r'mode']),
-        listingIds: json[r'listingIds'] is List
-          ? (json[r'listingIds'] as List).cast<String>()
-          : null,
-        tags: json[r'tags'] is List
-          ? (json[r'tags'] as List).cast<String>()
-          : null,
+        mode: CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.fromJson(json[r'mode'])!,
+        listingIds: json[r'listingIds'] is Iterable
+            ? (json[r'listingIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        tags: json[r'tags'] is Iterable
+            ? (json[r'tags'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         tagMatch: CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum.fromJson(json[r'tagMatch']),
-        category: mapValueOfType<Map<String, Object>>(json, r'category'),
+        category: mapCastOfType<String, Object>(json, r'category') ?? const {},
         smart: CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum.fromJson(json[r'smart']),
         priceMinCents: json[r'priceMinCents'] == null
-          ? null
-          : num.parse(json[r'priceMinCents'].toString()),
+            ? null
+            : num.parse('${json[r'priceMinCents']}'),
         priceMaxCents: json[r'priceMaxCents'] == null
-          ? null
-          : num.parse(json[r'priceMaxCents'].toString()),
-        conditions: json[r'conditions'] is List
-          ? (json[r'conditions'] as List).cast<String>()
-          : null,
-        excludeTags: json[r'excludeTags'] is List
-          ? (json[r'excludeTags'] as List).cast<String>()
-          : null,
-        filters: mapValueOfType<Map<String, Object>>(json, r'filters'),
-        catalogIds: json[r'catalogIds'] is List
-          ? (json[r'catalogIds'] as List).cast<String>()
-          : null,
-        sort: CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum.fromJson(json[r'sort']),
-        limit: json[r'limit'] == null
-          ? null
-          : num.parse(json[r'limit'].toString()),
+            ? null
+            : num.parse('${json[r'priceMaxCents']}'),
+        conditions: json[r'conditions'] is Iterable
+            ? (json[r'conditions'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        excludeTags: json[r'excludeTags'] is Iterable
+            ? (json[r'excludeTags'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        filters: mapCastOfType<String, Object>(json, r'filters') ?? const {},
+        catalogIds: json[r'catalogIds'] is Iterable
+            ? (json[r'catalogIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        sort: CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum.fromJson(json[r'sort'])!,
+        limit: num.parse('${json[r'limit']}'),
       );
     }
     return null;
   }
 
-  static List<CreateStorefrontProfileSuggestShelveResponseDataShelvesSource> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateStorefrontProfileSuggestShelveResponseDataShelvesSource.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateStorefrontProfileSuggestShelveResponseDataShelvesSource>[];
+  static List<CreateStorefrontProfileSuggestShelveResponseDataShelvesSource> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateStorefrontProfileSuggestShelveResponseDataShelvesSource>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateStorefrontProfileSuggestShelveResponseDataShelvesSource.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateStorefrontProfileSuggestShelveResponseDataShelvesSource> mapFromJson(dynamic json) {
     final map = <String, CreateStorefrontProfileSuggestShelveResponseDataShelvesSource>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateStorefrontProfileSuggestShelveResponseDataShelvesSource.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateStorefrontProfileSuggestShelveResponseDataShelvesSource.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateStorefrontProfileSuggestShelveResponseDataShelvesSource-objects as value to a dart map
-  static Map<String, List<CreateStorefrontProfileSuggestShelveResponseDataShelvesSource>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateStorefrontProfileSuggestShelveResponseDataShelvesSource>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateStorefrontProfileSuggestShelveResponseDataShelvesSource>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateStorefrontProfileSuggestShelveResponseDataShelvesSource.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateStorefrontProfileSuggestShelveResponseDataShelvesSource.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'mode',
+    'sort',
+    'limit',
+  };
 }
 
 
-class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum._(this.value);
+enum CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum {
+  tags._(r'tags'),
+  all._(r'all'),
+  category._(r'category'),
+  manual._(r'manual'),
+  smart._(r'smart'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const all = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum._(r'all');
-  static const category = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum._(r'category');
-  static const tags = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum._(r'tags');
-  static const manual = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum._(r'manual');
-  static const smart = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum._(r'smart');
+  /// Returns the instance of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum? fromJson(dynamic value) => CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum].
-  static const values = <CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum>[
-    all,
-    category,
-    tags,
-    manual,
-    smart,
-  ];
-
-  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum fromJson(dynamic value) =>
-    CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnumTypeTransformer().decode(value);
-
-  static List<CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum>[];
+  /// Returns a [List] containing instances of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum] to String,
@@ -264,9 +317,10 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnumTypeT
 
   const CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnumTypeTransformer._();
 
-  String encode(CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum data) => data.value;
+  String encode(CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.
+  /// Returns the instance of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -274,16 +328,19 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnumTypeT
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum decode(dynamic data, {bool allowNull}) {
+  CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'tags': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.tags;
         case r'all': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.all;
         case r'category': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.category;
-        case r'tags': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.tags;
         case r'manual': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.manual;
         case r'smart': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnum.smart;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -291,40 +348,47 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnumTypeT
     return null;
   }
 
-  /// Singleton [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnumTypeTransformer] instance.
-  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceModeEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum._(this.value);
+enum CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum {
+  all._(r'all'),
+  any._(r'any'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const all = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum._(r'all');
-  static const any = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum._(r'any');
+  /// Returns the instance of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum? fromJson(dynamic value) => CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum].
-  static const values = <CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum>[
-    all,
-    any,
-  ];
-
-  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum fromJson(dynamic value) =>
-    CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnumTypeTransformer().decode(value);
-
-  static List<CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum>[];
+  /// Returns a [List] containing instances of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum] to String,
@@ -334,9 +398,10 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnumT
 
   const CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnumTypeTransformer._();
 
-  String encode(CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum data) => data.value;
+  String encode(CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum.
+  /// Returns the instance of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -344,13 +409,16 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnumT
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum decode(dynamic data, {bool allowNull}) {
+  CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'all': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum.all;
         case r'any': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnum.any;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -358,54 +426,54 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnumT
     return null;
   }
 
-  /// Singleton [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnumTypeTransformer] instance.
-  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceTagMatchEnumTypeTransformer? _instance;
 }
 
 
 /// mode 'smart': the rule. 'under_price' uses priceMaxCents.
-class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum._(this.value);
+enum CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum {
+  backInStock._(r'back_in_stock'),
+  newest._(r'newest'),
+  endingSoon._(r'ending_soon'),
+  onSale._(r'on_sale'),
+  priceDrops._(r'price_drops'),
+  bestSellers._(r'best_sellers'),
+  mostViewed._(r'most_viewed'),
+  mostSaved._(r'most_saved'),
+  underPrice._(r'under_price'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const newest = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum._(r'newest');
-  static const endingSoon = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum._(r'ending_soon');
-  static const backInStock = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum._(r'back_in_stock');
-  static const onSale = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum._(r'on_sale');
-  static const priceDrops = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum._(r'price_drops');
-  static const bestSellers = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum._(r'best_sellers');
-  static const mostViewed = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum._(r'most_viewed');
-  static const mostSaved = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum._(r'most_saved');
-  static const underPrice = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum._(r'under_price');
+  /// Returns the instance of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum? fromJson(dynamic value) => CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum].
-  static const values = <CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum>[
-    newest,
-    endingSoon,
-    backInStock,
-    onSale,
-    priceDrops,
-    bestSellers,
-    mostViewed,
-    mostSaved,
-    underPrice,
-  ];
-
-  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum fromJson(dynamic value) =>
-    CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnumTypeTransformer().decode(value);
-
-  static List<CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum>[];
+  /// Returns a [List] containing instances of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum] to String,
@@ -415,9 +483,10 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnumType
 
   const CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnumTypeTransformer._();
 
-  String encode(CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum data) => data.value;
+  String encode(CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum.
+  /// Returns the instance of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -425,12 +494,15 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnumType
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum decode(dynamic data, {bool allowNull}) {
+  CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'back_in_stock': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum.backInStock;
         case r'newest': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum.newest;
         case r'ending_soon': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum.endingSoon;
-        case r'back_in_stock': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum.backInStock;
         case r'on_sale': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum.onSale;
         case r'price_drops': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum.priceDrops;
         case r'best_sellers': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum.bestSellers;
@@ -438,7 +510,7 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnumType
         case r'most_saved': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum.mostSaved;
         case r'under_price': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnum.underPrice;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -446,48 +518,51 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnumType
     return null;
   }
 
-  /// Singleton [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnumTypeTransformer] instance.
-  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSmartEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum._(this.value);
+enum CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum {
+  title._(r'title'),
+  manual._(r'manual'),
+  newest._(r'newest'),
+  popular._(r'popular'),
+  priceAsc._(r'price_asc'),
+  priceDesc._(r'price_desc'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const manual = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum._(r'manual');
-  static const title = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum._(r'title');
-  static const newest = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum._(r'newest');
-  static const popular = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum._(r'popular');
-  static const priceAsc = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum._(r'price_asc');
-  static const priceDesc = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum._(r'price_desc');
+  /// Returns the instance of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum? fromJson(dynamic value) => CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum].
-  static const values = <CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum>[
-    manual,
-    title,
-    newest,
-    popular,
-    priceAsc,
-    priceDesc,
-  ];
-
-  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum fromJson(dynamic value) =>
-    CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnumTypeTransformer().decode(value);
-
-  static List<CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum>[];
+  /// Returns a [List] containing instances of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum] to String,
@@ -497,9 +572,10 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnumTypeT
 
   const CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnumTypeTransformer._();
 
-  String encode(CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum data) => data.value;
+  String encode(CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum.
+  /// Returns the instance of [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -507,17 +583,20 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnumTypeT
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum decode(dynamic data, {bool allowNull}) {
+  CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'manual': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum.manual;
+      switch (data) {
         case r'title': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum.title;
+        case r'manual': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum.manual;
         case r'newest': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum.newest;
         case r'popular': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum.popular;
         case r'price_asc': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum.priceAsc;
         case r'price_desc': return CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnum.priceDesc;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -525,8 +604,8 @@ class CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnumTypeT
     return null;
   }
 
-  /// Singleton [CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnumTypeTransformer] instance.
-  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateStorefrontProfileSuggestShelveResponseDataShelvesSourceSortEnumTypeTransformer? _instance;
 }
 
 

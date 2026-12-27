@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,31 +13,31 @@ part of openapi.api;
 class CreateListingBulkCrosspostPreflightResponseAccounts {
   /// Returns a new [CreateListingBulkCrosspostPreflightResponseAccounts] instance.
   CreateListingBulkCrosspostPreflightResponseAccounts({
-    @required this.platform,
+    required this.platform,
     this.accountLabel,
-    @required this.accountStatus,
-    @required this.ready,
+    required this.accountStatus,
+    required this.ready,
     this.action,
     this.notice,
-    @required this.readyCount,
+    required this.readyCount,
     this.blocked = const [],
-    @required this.blockedCounts,
+    required this.blockedCounts,
   });
 
   String platform;
 
   /// The account's name on the marketplace, when Crossly knows it.
-  String accountLabel;
+  String? accountLabel;
 
   CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum accountStatus;
 
   /// True when the account is usable and at least one listing will go.
   bool ready;
 
-  CreateListingBulkCrosspostPreflightResponseAccountsAction action;
+  CreateListingBulkCrosspostPreflightResponseAccountsAction? action;
 
   /// A fee the seller has to accept (eBay past its free listings): send confirmOverFreeQuota to go ahead.
-  String notice;
+  String? notice;
 
   /// How many of the selection would be published there.
   num readyCount;
@@ -49,139 +49,187 @@ class CreateListingBulkCrosspostPreflightResponseAccounts {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingBulkCrosspostPreflightResponseAccounts &&
-     other.platform == platform &&
-     other.accountLabel == accountLabel &&
-     other.accountStatus == accountStatus &&
-     other.ready == ready &&
-     other.action == action &&
-     other.notice == notice &&
-     other.readyCount == readyCount &&
-     other.blocked == blocked &&
-     other.blockedCounts == blockedCounts;
+    other.platform == platform &&
+    other.accountLabel == accountLabel &&
+    other.accountStatus == accountStatus &&
+    other.ready == ready &&
+    other.action == action &&
+    other.notice == notice &&
+    other.readyCount == readyCount &&
+    _deepEquality.equals(other.blocked, blocked) &&
+    other.blockedCounts == blockedCounts;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platform == null ? 0 : platform.hashCode) +
-    (accountLabel == null ? 0 : accountLabel.hashCode) +
-    (accountStatus == null ? 0 : accountStatus.hashCode) +
-    (ready == null ? 0 : ready.hashCode) +
-    (action == null ? 0 : action.hashCode) +
-    (notice == null ? 0 : notice.hashCode) +
-    (readyCount == null ? 0 : readyCount.hashCode) +
-    (blocked == null ? 0 : blocked.hashCode) +
-    (blockedCounts == null ? 0 : blockedCounts.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platform.hashCode) +
+    (accountLabel == null ? 0 : accountLabel!.hashCode) +
+    (accountStatus.hashCode) +
+    (ready.hashCode) +
+    (action == null ? 0 : action!.hashCode) +
+    (notice == null ? 0 : notice!.hashCode) +
+    (readyCount.hashCode) +
+    (blocked.hashCode) +
+    (blockedCounts.hashCode);
 
   @override
   String toString() => 'CreateListingBulkCrosspostPreflightResponseAccounts[platform=$platform, accountLabel=$accountLabel, accountStatus=$accountStatus, ready=$ready, action=$action, notice=$notice, readyCount=$readyCount, blocked=$blocked, blockedCounts=$blockedCounts]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platform'] = platform;
-    if (accountLabel != null) {
-      json[r'accountLabel'] = accountLabel;
+      json[r'platform'] = this.platform;
+    if (this.accountLabel != null) {
+      json[r'accountLabel'] = this.accountLabel;
+    } else {
+      json[r'accountLabel'] = null;
     }
-      json[r'accountStatus'] = accountStatus;
-      json[r'ready'] = ready;
-    if (action != null) {
-      json[r'action'] = action;
+      json[r'accountStatus'] = this.accountStatus;
+      json[r'ready'] = this.ready;
+    if (this.action != null) {
+      json[r'action'] = this.action;
+    } else {
+      json[r'action'] = null;
     }
-    if (notice != null) {
-      json[r'notice'] = notice;
+    if (this.notice != null) {
+      json[r'notice'] = this.notice;
+    } else {
+      json[r'notice'] = null;
     }
-      json[r'readyCount'] = readyCount;
-      json[r'blocked'] = blocked;
-      json[r'blockedCounts'] = blockedCounts;
+      json[r'readyCount'] = this.readyCount;
+      json[r'blocked'] = this.blocked;
+      json[r'blockedCounts'] = this.blockedCounts;
     return json;
   }
 
   /// Returns a new [CreateListingBulkCrosspostPreflightResponseAccounts] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingBulkCrosspostPreflightResponseAccounts fromJson(dynamic value) {
+  static CreateListingBulkCrosspostPreflightResponseAccounts? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platform'), 'Required key "CreateListingBulkCrosspostPreflightResponseAccounts[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "CreateListingBulkCrosspostPreflightResponseAccounts[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'accountStatus'), 'Required key "CreateListingBulkCrosspostPreflightResponseAccounts[accountStatus]" is missing from JSON.');
+        assert(json[r'accountStatus'] != null, 'Required key "CreateListingBulkCrosspostPreflightResponseAccounts[accountStatus]" has a null value in JSON.');
+        assert(json.containsKey(r'ready'), 'Required key "CreateListingBulkCrosspostPreflightResponseAccounts[ready]" is missing from JSON.');
+        assert(json[r'ready'] != null, 'Required key "CreateListingBulkCrosspostPreflightResponseAccounts[ready]" has a null value in JSON.');
+        assert(json.containsKey(r'readyCount'), 'Required key "CreateListingBulkCrosspostPreflightResponseAccounts[readyCount]" is missing from JSON.');
+        assert(json[r'readyCount'] != null, 'Required key "CreateListingBulkCrosspostPreflightResponseAccounts[readyCount]" has a null value in JSON.');
+        assert(json.containsKey(r'blocked'), 'Required key "CreateListingBulkCrosspostPreflightResponseAccounts[blocked]" is missing from JSON.');
+        assert(json[r'blocked'] != null, 'Required key "CreateListingBulkCrosspostPreflightResponseAccounts[blocked]" has a null value in JSON.');
+        assert(json.containsKey(r'blockedCounts'), 'Required key "CreateListingBulkCrosspostPreflightResponseAccounts[blockedCounts]" is missing from JSON.');
+        assert(json[r'blockedCounts'] != null, 'Required key "CreateListingBulkCrosspostPreflightResponseAccounts[blockedCounts]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateListingBulkCrosspostPreflightResponseAccounts(
-        platform: mapValueOfType<String>(json, r'platform'),
+        platform: mapValueOfType<String>(json, r'platform')!,
         accountLabel: mapValueOfType<String>(json, r'accountLabel'),
-        accountStatus: CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum.fromJson(json[r'accountStatus']),
-        ready: mapValueOfType<bool>(json, r'ready'),
+        accountStatus: CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum.fromJson(json[r'accountStatus'])!,
+        ready: mapValueOfType<bool>(json, r'ready')!,
         action: CreateListingBulkCrosspostPreflightResponseAccountsAction.fromJson(json[r'action']),
         notice: mapValueOfType<String>(json, r'notice'),
-        readyCount: json[r'readyCount'] == null
-          ? null
-          : num.parse(json[r'readyCount'].toString()),
-        blocked: json[r'blocked'] is List ? (json[r'blocked'] as List).cast<Map<String, Object>>() : const [],
-        blockedCounts: CreateListingBulkCrosspostPreflightResponseAccountsBlockedCounts.fromJson(json[r'blockedCounts']),
+        readyCount: num.parse('${json[r'readyCount']}'),
+        blocked: json[r'blocked'] is List ? (json[r'blocked'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
+        blockedCounts: CreateListingBulkCrosspostPreflightResponseAccountsBlockedCounts.fromJson(json[r'blockedCounts'])!,
       );
     }
     return null;
   }
 
-  static List<CreateListingBulkCrosspostPreflightResponseAccounts> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkCrosspostPreflightResponseAccounts.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkCrosspostPreflightResponseAccounts>[];
+  static List<CreateListingBulkCrosspostPreflightResponseAccounts> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkCrosspostPreflightResponseAccounts>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkCrosspostPreflightResponseAccounts.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingBulkCrosspostPreflightResponseAccounts> mapFromJson(dynamic json) {
     final map = <String, CreateListingBulkCrosspostPreflightResponseAccounts>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingBulkCrosspostPreflightResponseAccounts.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingBulkCrosspostPreflightResponseAccounts.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingBulkCrosspostPreflightResponseAccounts-objects as value to a dart map
-  static Map<String, List<CreateListingBulkCrosspostPreflightResponseAccounts>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingBulkCrosspostPreflightResponseAccounts>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingBulkCrosspostPreflightResponseAccounts>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingBulkCrosspostPreflightResponseAccounts.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingBulkCrosspostPreflightResponseAccounts.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platform',
+    'accountStatus',
+    'ready',
+    'readyCount',
+    'blocked',
+    'blockedCounts',
+  };
 }
 
 
-class CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum._(this.value);
+enum CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum {
+  active._(r'active'),
+  notConnected._(r'not_connected'),
+  needsLogin._(r'needs_login'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum._(r'active');
-  static const notConnected = CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum._(r'not_connected');
-  static const needsLogin = CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum._(r'needs_login');
+  /// Returns the instance of [CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum? fromJson(dynamic value) => CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum].
-  static const values = <CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum>[
-    active,
-    notConnected,
-    needsLogin,
-  ];
-
-  static CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum fromJson(dynamic value) =>
-    CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnumTypeTransformer().decode(value);
-
-  static List<CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum>[];
+  /// Returns a [List] containing instances of [CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum] to String,
@@ -191,9 +239,10 @@ class CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnumTypeTr
 
   const CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnumTypeTransformer._();
 
-  String encode(CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum data) => data.value;
+  String encode(CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum.
+  /// Returns the instance of [CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -201,14 +250,17 @@ class CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnumTypeTr
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum.active;
         case r'not_connected': return CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum.notConnected;
         case r'needs_login': return CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnum.needsLogin;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -216,8 +268,8 @@ class CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnumTypeTr
     return null;
   }
 
-  /// Singleton [CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnumTypeTransformer] instance.
-  static CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingBulkCrosspostPreflightResponseAccountsAccountStatusEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetAnalyticAutomationByWorkflowIdResponseWindow {
   /// Returns a new [GetAnalyticAutomationByWorkflowIdResponseWindow] instance.
   GetAnalyticAutomationByWorkflowIdResponseWindow({
-    @required this.from,
-    @required this.to,
-    @required this.attributionWindowDays,
+    required this.from,
+    required this.to,
+    required this.attributionWindowDays,
   });
 
   /// ISO instants.
@@ -27,75 +27,102 @@ class GetAnalyticAutomationByWorkflowIdResponseWindow {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticAutomationByWorkflowIdResponseWindow &&
-     other.from == from &&
-     other.to == to &&
-     other.attributionWindowDays == attributionWindowDays;
+    other.from == from &&
+    other.to == to &&
+    other.attributionWindowDays == attributionWindowDays;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (from == null ? 0 : from.hashCode) +
-    (to == null ? 0 : to.hashCode) +
-    (attributionWindowDays == null ? 0 : attributionWindowDays.hashCode);
+    // ignore: unnecessary_parenthesis
+    (from.hashCode) +
+    (to.hashCode) +
+    (attributionWindowDays.hashCode);
 
   @override
   String toString() => 'GetAnalyticAutomationByWorkflowIdResponseWindow[from=$from, to=$to, attributionWindowDays=$attributionWindowDays]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'from'] = from;
-      json[r'to'] = to;
-      json[r'attributionWindowDays'] = attributionWindowDays;
+      json[r'from'] = this.from;
+      json[r'to'] = this.to;
+      json[r'attributionWindowDays'] = this.attributionWindowDays;
     return json;
   }
 
   /// Returns a new [GetAnalyticAutomationByWorkflowIdResponseWindow] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticAutomationByWorkflowIdResponseWindow fromJson(dynamic value) {
+  static GetAnalyticAutomationByWorkflowIdResponseWindow? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'from'), 'Required key "GetAnalyticAutomationByWorkflowIdResponseWindow[from]" is missing from JSON.');
+        assert(json[r'from'] != null, 'Required key "GetAnalyticAutomationByWorkflowIdResponseWindow[from]" has a null value in JSON.');
+        assert(json.containsKey(r'to'), 'Required key "GetAnalyticAutomationByWorkflowIdResponseWindow[to]" is missing from JSON.');
+        assert(json[r'to'] != null, 'Required key "GetAnalyticAutomationByWorkflowIdResponseWindow[to]" has a null value in JSON.');
+        assert(json.containsKey(r'attributionWindowDays'), 'Required key "GetAnalyticAutomationByWorkflowIdResponseWindow[attributionWindowDays]" is missing from JSON.');
+        assert(json[r'attributionWindowDays'] != null, 'Required key "GetAnalyticAutomationByWorkflowIdResponseWindow[attributionWindowDays]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAnalyticAutomationByWorkflowIdResponseWindow(
-        from: mapValueOfType<String>(json, r'from'),
-        to: mapValueOfType<String>(json, r'to'),
-        attributionWindowDays: json[r'attributionWindowDays'] == null
-          ? null
-          : num.parse(json[r'attributionWindowDays'].toString()),
+        from: mapValueOfType<String>(json, r'from')!,
+        to: mapValueOfType<String>(json, r'to')!,
+        attributionWindowDays: num.parse('${json[r'attributionWindowDays']}'),
       );
     }
     return null;
   }
 
-  static List<GetAnalyticAutomationByWorkflowIdResponseWindow> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticAutomationByWorkflowIdResponseWindow.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticAutomationByWorkflowIdResponseWindow>[];
+  static List<GetAnalyticAutomationByWorkflowIdResponseWindow> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticAutomationByWorkflowIdResponseWindow>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticAutomationByWorkflowIdResponseWindow.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticAutomationByWorkflowIdResponseWindow> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticAutomationByWorkflowIdResponseWindow>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticAutomationByWorkflowIdResponseWindow.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticAutomationByWorkflowIdResponseWindow.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticAutomationByWorkflowIdResponseWindow-objects as value to a dart map
-  static Map<String, List<GetAnalyticAutomationByWorkflowIdResponseWindow>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticAutomationByWorkflowIdResponseWindow>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticAutomationByWorkflowIdResponseWindow>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticAutomationByWorkflowIdResponseWindow.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticAutomationByWorkflowIdResponseWindow.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'from',
+    'to',
+    'attributionWindowDays',
+  };
 }
 

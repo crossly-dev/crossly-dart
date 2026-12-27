@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetWorldGameMineResponseDataTimeline {
   /// Returns a new [GetWorldGameMineResponseDataTimeline] instance.
   GetWorldGameMineResponseDataTimeline({
-    @required this.key,
-    @required this.label,
-    @required this.state,
+    required this.key,
+    required this.label,
+    required this.state,
   });
 
   GetWorldGameMineResponseDataTimelineKeyEnum key;
@@ -26,109 +26,143 @@ class GetWorldGameMineResponseDataTimeline {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldGameMineResponseDataTimeline &&
-     other.key == key &&
-     other.label == label &&
-     other.state == state;
+    other.key == key &&
+    other.label == label &&
+    other.state == state;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (state == null ? 0 : state.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (label.hashCode) +
+    (state.hashCode);
 
   @override
   String toString() => 'GetWorldGameMineResponseDataTimeline[key=$key, label=$label, state=$state]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'label'] = label;
-      json[r'state'] = state;
+      json[r'key'] = this.key;
+      json[r'label'] = this.label;
+      json[r'state'] = this.state;
     return json;
   }
 
   /// Returns a new [GetWorldGameMineResponseDataTimeline] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldGameMineResponseDataTimeline fromJson(dynamic value) {
+  static GetWorldGameMineResponseDataTimeline? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "GetWorldGameMineResponseDataTimeline[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetWorldGameMineResponseDataTimeline[key]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "GetWorldGameMineResponseDataTimeline[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "GetWorldGameMineResponseDataTimeline[label]" has a null value in JSON.');
+        assert(json.containsKey(r'state'), 'Required key "GetWorldGameMineResponseDataTimeline[state]" is missing from JSON.');
+        assert(json[r'state'] != null, 'Required key "GetWorldGameMineResponseDataTimeline[state]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldGameMineResponseDataTimeline(
-        key: GetWorldGameMineResponseDataTimelineKeyEnum.fromJson(json[r'key']),
-        label: mapValueOfType<String>(json, r'label'),
-        state: GetWorldGameMineResponseDataTimelineStateEnum.fromJson(json[r'state']),
+        key: GetWorldGameMineResponseDataTimelineKeyEnum.fromJson(json[r'key'])!,
+        label: mapValueOfType<String>(json, r'label')!,
+        state: GetWorldGameMineResponseDataTimelineStateEnum.fromJson(json[r'state'])!,
       );
     }
     return null;
   }
 
-  static List<GetWorldGameMineResponseDataTimeline> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameMineResponseDataTimeline.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameMineResponseDataTimeline>[];
+  static List<GetWorldGameMineResponseDataTimeline> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameMineResponseDataTimeline>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameMineResponseDataTimeline.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldGameMineResponseDataTimeline> mapFromJson(dynamic json) {
     final map = <String, GetWorldGameMineResponseDataTimeline>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldGameMineResponseDataTimeline.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldGameMineResponseDataTimeline.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldGameMineResponseDataTimeline-objects as value to a dart map
-  static Map<String, List<GetWorldGameMineResponseDataTimeline>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldGameMineResponseDataTimeline>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldGameMineResponseDataTimeline>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldGameMineResponseDataTimeline.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldGameMineResponseDataTimeline.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'label',
+    'state',
+  };
 }
 
 
-class GetWorldGameMineResponseDataTimelineKeyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldGameMineResponseDataTimelineKeyEnum._(this.value);
+enum GetWorldGameMineResponseDataTimelineKeyEnum {
+  draft._(r'draft'),
+  live._(r'live'),
+  archived._(r'archived'),
+  review._(r'review'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldGameMineResponseDataTimelineKeyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const draft = GetWorldGameMineResponseDataTimelineKeyEnum._(r'draft');
-  static const live = GetWorldGameMineResponseDataTimelineKeyEnum._(r'live');
-  static const archived = GetWorldGameMineResponseDataTimelineKeyEnum._(r'archived');
-  static const review = GetWorldGameMineResponseDataTimelineKeyEnum._(r'review');
+  /// Returns the instance of [GetWorldGameMineResponseDataTimelineKeyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldGameMineResponseDataTimelineKeyEnum? fromJson(dynamic value) => GetWorldGameMineResponseDataTimelineKeyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldGameMineResponseDataTimelineKeyEnum].
-  static const values = <GetWorldGameMineResponseDataTimelineKeyEnum>[
-    draft,
-    live,
-    archived,
-    review,
-  ];
-
-  static GetWorldGameMineResponseDataTimelineKeyEnum fromJson(dynamic value) =>
-    GetWorldGameMineResponseDataTimelineKeyEnumTypeTransformer().decode(value);
-
-  static List<GetWorldGameMineResponseDataTimelineKeyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameMineResponseDataTimelineKeyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameMineResponseDataTimelineKeyEnum>[];
+  /// Returns a [List] containing instances of [GetWorldGameMineResponseDataTimelineKeyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldGameMineResponseDataTimelineKeyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameMineResponseDataTimelineKeyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameMineResponseDataTimelineKeyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldGameMineResponseDataTimelineKeyEnum] to String,
@@ -138,9 +172,10 @@ class GetWorldGameMineResponseDataTimelineKeyEnumTypeTransformer {
 
   const GetWorldGameMineResponseDataTimelineKeyEnumTypeTransformer._();
 
-  String encode(GetWorldGameMineResponseDataTimelineKeyEnum data) => data.value;
+  String encode(GetWorldGameMineResponseDataTimelineKeyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldGameMineResponseDataTimelineKeyEnum.
+  /// Returns the instance of [GetWorldGameMineResponseDataTimelineKeyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -148,15 +183,18 @@ class GetWorldGameMineResponseDataTimelineKeyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldGameMineResponseDataTimelineKeyEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldGameMineResponseDataTimelineKeyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldGameMineResponseDataTimelineKeyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'draft': return GetWorldGameMineResponseDataTimelineKeyEnum.draft;
         case r'live': return GetWorldGameMineResponseDataTimelineKeyEnum.live;
         case r'archived': return GetWorldGameMineResponseDataTimelineKeyEnum.archived;
         case r'review': return GetWorldGameMineResponseDataTimelineKeyEnum.review;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -164,46 +202,50 @@ class GetWorldGameMineResponseDataTimelineKeyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldGameMineResponseDataTimelineKeyEnumTypeTransformer] instance.
-  static GetWorldGameMineResponseDataTimelineKeyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldGameMineResponseDataTimelineKeyEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldGameMineResponseDataTimelineStateEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldGameMineResponseDataTimelineStateEnum._(this.value);
+enum GetWorldGameMineResponseDataTimelineStateEnum {
+  skipped._(r'skipped'),
+  upcoming._(r'upcoming'),
+  current._(r'current'),
+  failed._(r'failed'),
+  done._(r'done'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldGameMineResponseDataTimelineStateEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const skipped = GetWorldGameMineResponseDataTimelineStateEnum._(r'skipped');
-  static const current = GetWorldGameMineResponseDataTimelineStateEnum._(r'current');
-  static const failed = GetWorldGameMineResponseDataTimelineStateEnum._(r'failed');
-  static const upcoming = GetWorldGameMineResponseDataTimelineStateEnum._(r'upcoming');
-  static const done = GetWorldGameMineResponseDataTimelineStateEnum._(r'done');
+  /// Returns the instance of [GetWorldGameMineResponseDataTimelineStateEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldGameMineResponseDataTimelineStateEnum? fromJson(dynamic value) => GetWorldGameMineResponseDataTimelineStateEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldGameMineResponseDataTimelineStateEnum].
-  static const values = <GetWorldGameMineResponseDataTimelineStateEnum>[
-    skipped,
-    current,
-    failed,
-    upcoming,
-    done,
-  ];
-
-  static GetWorldGameMineResponseDataTimelineStateEnum fromJson(dynamic value) =>
-    GetWorldGameMineResponseDataTimelineStateEnumTypeTransformer().decode(value);
-
-  static List<GetWorldGameMineResponseDataTimelineStateEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameMineResponseDataTimelineStateEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameMineResponseDataTimelineStateEnum>[];
+  /// Returns a [List] containing instances of [GetWorldGameMineResponseDataTimelineStateEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldGameMineResponseDataTimelineStateEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameMineResponseDataTimelineStateEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameMineResponseDataTimelineStateEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldGameMineResponseDataTimelineStateEnum] to String,
@@ -213,9 +255,10 @@ class GetWorldGameMineResponseDataTimelineStateEnumTypeTransformer {
 
   const GetWorldGameMineResponseDataTimelineStateEnumTypeTransformer._();
 
-  String encode(GetWorldGameMineResponseDataTimelineStateEnum data) => data.value;
+  String encode(GetWorldGameMineResponseDataTimelineStateEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldGameMineResponseDataTimelineStateEnum.
+  /// Returns the instance of [GetWorldGameMineResponseDataTimelineStateEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -223,16 +266,19 @@ class GetWorldGameMineResponseDataTimelineStateEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldGameMineResponseDataTimelineStateEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldGameMineResponseDataTimelineStateEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldGameMineResponseDataTimelineStateEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'skipped': return GetWorldGameMineResponseDataTimelineStateEnum.skipped;
+        case r'upcoming': return GetWorldGameMineResponseDataTimelineStateEnum.upcoming;
         case r'current': return GetWorldGameMineResponseDataTimelineStateEnum.current;
         case r'failed': return GetWorldGameMineResponseDataTimelineStateEnum.failed;
-        case r'upcoming': return GetWorldGameMineResponseDataTimelineStateEnum.upcoming;
         case r'done': return GetWorldGameMineResponseDataTimelineStateEnum.done;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -240,8 +286,8 @@ class GetWorldGameMineResponseDataTimelineStateEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldGameMineResponseDataTimelineStateEnumTypeTransformer] instance.
-  static GetWorldGameMineResponseDataTimelineStateEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldGameMineResponseDataTimelineStateEnumTypeTransformer? _instance;
 }
 
 

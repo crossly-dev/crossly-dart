@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,23 +17,23 @@ class GetVaultMarketP2pLoanResponse {
     this.name,
     this.label,
     this.imageUrl,
-    @required this.id,
-    @required this.role,
-    @required this.status,
+    required this.id,
+    required this.role,
+    required this.status,
     this.closeReason,
-    @required this.bookKey,
-    @required this.vaultItemId,
-    @required this.principalCents,
-    @required this.aprBps,
-    @required this.dailyInterestCents,
+    required this.bookKey,
+    required this.vaultItemId,
+    required this.principalCents,
+    required this.aprBps,
+    required this.dailyInterestCents,
     this.owed,
     this.payoffCents,
-    @required this.interestPaidCents,
-    @required this.principalRepaidCents,
+    required this.interestPaidCents,
+    required this.principalRepaidCents,
     this.minRepayCents,
     this.startedAt,
     this.closedAt,
-    @required this.createdAt,
+    required this.createdAt,
     this.auction,
     this.refiAuction,
     this.refinancedFromLoanId,
@@ -45,11 +45,11 @@ class GetVaultMarketP2pLoanResponse {
 
   List<GetVaultMarketP2pLoanResponseEvents> events;
 
-  String name;
+  String? name;
 
-  String label;
+  String? label;
 
-  String imageUrl;
+  String? imageUrl;
 
   String id;
 
@@ -57,7 +57,7 @@ class GetVaultMarketP2pLoanResponse {
 
   GetVaultMarketP2pLoanResponseStatusEnum status;
 
-  String closeReason;
+  String? closeReason;
 
   String bookKey;
 
@@ -69,163 +69,195 @@ class GetVaultMarketP2pLoanResponse {
 
   num dailyInterestCents;
 
-  GetVaultMarketP2pLoanResponseOwed owed;
+  GetVaultMarketP2pLoanResponseOwed? owed;
 
-  num payoffCents;
+  num? payoffCents;
 
   num interestPaidCents;
 
   num principalRepaidCents;
 
-  num minRepayCents;
+  num? minRepayCents;
 
-  String startedAt;
+  String? startedAt;
 
-  String closedAt;
+  String? closedAt;
 
   String createdAt;
 
-  GetVaultMarketP2pLoanResponseAuction auction;
+  GetVaultMarketP2pLoanResponseAuction? auction;
 
-  GetVaultMarketP2pLoanResponseAuction refiAuction;
+  GetVaultMarketP2pLoanResponseAuction? refiAuction;
 
-  String refinancedFromLoanId;
+  String? refinancedFromLoanId;
 
-  String refinancedToLoanId;
+  String? refinancedToLoanId;
 
-  num markCents;
+  num? markCents;
 
-  String markQuality;
+  String? markQuality;
 
-  num ltvBps;
+  num? ltvBps;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketP2pLoanResponse &&
-     other.events == events &&
-     other.name == name &&
-     other.label == label &&
-     other.imageUrl == imageUrl &&
-     other.id == id &&
-     other.role == role &&
-     other.status == status &&
-     other.closeReason == closeReason &&
-     other.bookKey == bookKey &&
-     other.vaultItemId == vaultItemId &&
-     other.principalCents == principalCents &&
-     other.aprBps == aprBps &&
-     other.dailyInterestCents == dailyInterestCents &&
-     other.owed == owed &&
-     other.payoffCents == payoffCents &&
-     other.interestPaidCents == interestPaidCents &&
-     other.principalRepaidCents == principalRepaidCents &&
-     other.minRepayCents == minRepayCents &&
-     other.startedAt == startedAt &&
-     other.closedAt == closedAt &&
-     other.createdAt == createdAt &&
-     other.auction == auction &&
-     other.refiAuction == refiAuction &&
-     other.refinancedFromLoanId == refinancedFromLoanId &&
-     other.refinancedToLoanId == refinancedToLoanId &&
-     other.markCents == markCents &&
-     other.markQuality == markQuality &&
-     other.ltvBps == ltvBps;
+    _deepEquality.equals(other.events, events) &&
+    other.name == name &&
+    other.label == label &&
+    other.imageUrl == imageUrl &&
+    other.id == id &&
+    other.role == role &&
+    other.status == status &&
+    other.closeReason == closeReason &&
+    other.bookKey == bookKey &&
+    other.vaultItemId == vaultItemId &&
+    other.principalCents == principalCents &&
+    other.aprBps == aprBps &&
+    other.dailyInterestCents == dailyInterestCents &&
+    other.owed == owed &&
+    other.payoffCents == payoffCents &&
+    other.interestPaidCents == interestPaidCents &&
+    other.principalRepaidCents == principalRepaidCents &&
+    other.minRepayCents == minRepayCents &&
+    other.startedAt == startedAt &&
+    other.closedAt == closedAt &&
+    other.createdAt == createdAt &&
+    other.auction == auction &&
+    other.refiAuction == refiAuction &&
+    other.refinancedFromLoanId == refinancedFromLoanId &&
+    other.refinancedToLoanId == refinancedToLoanId &&
+    other.markCents == markCents &&
+    other.markQuality == markQuality &&
+    other.ltvBps == ltvBps;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (events == null ? 0 : events.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (role == null ? 0 : role.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (closeReason == null ? 0 : closeReason.hashCode) +
-    (bookKey == null ? 0 : bookKey.hashCode) +
-    (vaultItemId == null ? 0 : vaultItemId.hashCode) +
-    (principalCents == null ? 0 : principalCents.hashCode) +
-    (aprBps == null ? 0 : aprBps.hashCode) +
-    (dailyInterestCents == null ? 0 : dailyInterestCents.hashCode) +
-    (owed == null ? 0 : owed.hashCode) +
-    (payoffCents == null ? 0 : payoffCents.hashCode) +
-    (interestPaidCents == null ? 0 : interestPaidCents.hashCode) +
-    (principalRepaidCents == null ? 0 : principalRepaidCents.hashCode) +
-    (minRepayCents == null ? 0 : minRepayCents.hashCode) +
-    (startedAt == null ? 0 : startedAt.hashCode) +
-    (closedAt == null ? 0 : closedAt.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (auction == null ? 0 : auction.hashCode) +
-    (refiAuction == null ? 0 : refiAuction.hashCode) +
-    (refinancedFromLoanId == null ? 0 : refinancedFromLoanId.hashCode) +
-    (refinancedToLoanId == null ? 0 : refinancedToLoanId.hashCode) +
-    (markCents == null ? 0 : markCents.hashCode) +
-    (markQuality == null ? 0 : markQuality.hashCode) +
-    (ltvBps == null ? 0 : ltvBps.hashCode);
+    // ignore: unnecessary_parenthesis
+    (events.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (label == null ? 0 : label!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (id.hashCode) +
+    (role.hashCode) +
+    (status.hashCode) +
+    (closeReason == null ? 0 : closeReason!.hashCode) +
+    (bookKey.hashCode) +
+    (vaultItemId.hashCode) +
+    (principalCents.hashCode) +
+    (aprBps.hashCode) +
+    (dailyInterestCents.hashCode) +
+    (owed == null ? 0 : owed!.hashCode) +
+    (payoffCents == null ? 0 : payoffCents!.hashCode) +
+    (interestPaidCents.hashCode) +
+    (principalRepaidCents.hashCode) +
+    (minRepayCents == null ? 0 : minRepayCents!.hashCode) +
+    (startedAt == null ? 0 : startedAt!.hashCode) +
+    (closedAt == null ? 0 : closedAt!.hashCode) +
+    (createdAt.hashCode) +
+    (auction == null ? 0 : auction!.hashCode) +
+    (refiAuction == null ? 0 : refiAuction!.hashCode) +
+    (refinancedFromLoanId == null ? 0 : refinancedFromLoanId!.hashCode) +
+    (refinancedToLoanId == null ? 0 : refinancedToLoanId!.hashCode) +
+    (markCents == null ? 0 : markCents!.hashCode) +
+    (markQuality == null ? 0 : markQuality!.hashCode) +
+    (ltvBps == null ? 0 : ltvBps!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketP2pLoanResponse[events=$events, name=$name, label=$label, imageUrl=$imageUrl, id=$id, role=$role, status=$status, closeReason=$closeReason, bookKey=$bookKey, vaultItemId=$vaultItemId, principalCents=$principalCents, aprBps=$aprBps, dailyInterestCents=$dailyInterestCents, owed=$owed, payoffCents=$payoffCents, interestPaidCents=$interestPaidCents, principalRepaidCents=$principalRepaidCents, minRepayCents=$minRepayCents, startedAt=$startedAt, closedAt=$closedAt, createdAt=$createdAt, auction=$auction, refiAuction=$refiAuction, refinancedFromLoanId=$refinancedFromLoanId, refinancedToLoanId=$refinancedToLoanId, markCents=$markCents, markQuality=$markQuality, ltvBps=$ltvBps]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'events'] = events;
-    if (name != null) {
-      json[r'name'] = name;
+      json[r'events'] = this.events;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (label != null) {
-      json[r'label'] = label;
+    if (this.label != null) {
+      json[r'label'] = this.label;
+    } else {
+      json[r'label'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-      json[r'id'] = id;
-      json[r'role'] = role;
-      json[r'status'] = status;
-    if (closeReason != null) {
-      json[r'closeReason'] = closeReason;
+      json[r'id'] = this.id;
+      json[r'role'] = this.role;
+      json[r'status'] = this.status;
+    if (this.closeReason != null) {
+      json[r'closeReason'] = this.closeReason;
+    } else {
+      json[r'closeReason'] = null;
     }
-      json[r'bookKey'] = bookKey;
-      json[r'vaultItemId'] = vaultItemId;
-      json[r'principalCents'] = principalCents;
-      json[r'aprBps'] = aprBps;
-      json[r'dailyInterestCents'] = dailyInterestCents;
-    if (owed != null) {
-      json[r'owed'] = owed;
+      json[r'bookKey'] = this.bookKey;
+      json[r'vaultItemId'] = this.vaultItemId;
+      json[r'principalCents'] = this.principalCents;
+      json[r'aprBps'] = this.aprBps;
+      json[r'dailyInterestCents'] = this.dailyInterestCents;
+    if (this.owed != null) {
+      json[r'owed'] = this.owed;
+    } else {
+      json[r'owed'] = null;
     }
-    if (payoffCents != null) {
-      json[r'payoffCents'] = payoffCents;
+    if (this.payoffCents != null) {
+      json[r'payoffCents'] = this.payoffCents;
+    } else {
+      json[r'payoffCents'] = null;
     }
-      json[r'interestPaidCents'] = interestPaidCents;
-      json[r'principalRepaidCents'] = principalRepaidCents;
-    if (minRepayCents != null) {
-      json[r'minRepayCents'] = minRepayCents;
+      json[r'interestPaidCents'] = this.interestPaidCents;
+      json[r'principalRepaidCents'] = this.principalRepaidCents;
+    if (this.minRepayCents != null) {
+      json[r'minRepayCents'] = this.minRepayCents;
+    } else {
+      json[r'minRepayCents'] = null;
     }
-    if (startedAt != null) {
-      json[r'startedAt'] = startedAt;
+    if (this.startedAt != null) {
+      json[r'startedAt'] = this.startedAt;
+    } else {
+      json[r'startedAt'] = null;
     }
-    if (closedAt != null) {
-      json[r'closedAt'] = closedAt;
+    if (this.closedAt != null) {
+      json[r'closedAt'] = this.closedAt;
+    } else {
+      json[r'closedAt'] = null;
     }
-      json[r'createdAt'] = createdAt;
-    if (auction != null) {
-      json[r'auction'] = auction;
+      json[r'createdAt'] = this.createdAt;
+    if (this.auction != null) {
+      json[r'auction'] = this.auction;
+    } else {
+      json[r'auction'] = null;
     }
-    if (refiAuction != null) {
-      json[r'refiAuction'] = refiAuction;
+    if (this.refiAuction != null) {
+      json[r'refiAuction'] = this.refiAuction;
+    } else {
+      json[r'refiAuction'] = null;
     }
-    if (refinancedFromLoanId != null) {
-      json[r'refinancedFromLoanId'] = refinancedFromLoanId;
+    if (this.refinancedFromLoanId != null) {
+      json[r'refinancedFromLoanId'] = this.refinancedFromLoanId;
+    } else {
+      json[r'refinancedFromLoanId'] = null;
     }
-    if (refinancedToLoanId != null) {
-      json[r'refinancedToLoanId'] = refinancedToLoanId;
+    if (this.refinancedToLoanId != null) {
+      json[r'refinancedToLoanId'] = this.refinancedToLoanId;
+    } else {
+      json[r'refinancedToLoanId'] = null;
     }
-    if (markCents != null) {
-      json[r'markCents'] = markCents;
+    if (this.markCents != null) {
+      json[r'markCents'] = this.markCents;
+    } else {
+      json[r'markCents'] = null;
     }
-    if (markQuality != null) {
-      json[r'markQuality'] = markQuality;
+    if (this.markQuality != null) {
+      json[r'markQuality'] = this.markQuality;
+    } else {
+      json[r'markQuality'] = null;
     }
-    if (ltvBps != null) {
-      json[r'ltvBps'] = ltvBps;
+    if (this.ltvBps != null) {
+      json[r'ltvBps'] = this.ltvBps;
+    } else {
+      json[r'ltvBps'] = null;
     }
     return json;
   }
@@ -233,125 +265,177 @@ class GetVaultMarketP2pLoanResponse {
   /// Returns a new [GetVaultMarketP2pLoanResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketP2pLoanResponse fromJson(dynamic value) {
+  static GetVaultMarketP2pLoanResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'events'), 'Required key "GetVaultMarketP2pLoanResponse[events]" is missing from JSON.');
+        assert(json[r'events'] != null, 'Required key "GetVaultMarketP2pLoanResponse[events]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "GetVaultMarketP2pLoanResponse[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetVaultMarketP2pLoanResponse[id]" has a null value in JSON.');
+        assert(json.containsKey(r'role'), 'Required key "GetVaultMarketP2pLoanResponse[role]" is missing from JSON.');
+        assert(json[r'role'] != null, 'Required key "GetVaultMarketP2pLoanResponse[role]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetVaultMarketP2pLoanResponse[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetVaultMarketP2pLoanResponse[status]" has a null value in JSON.');
+        assert(json.containsKey(r'bookKey'), 'Required key "GetVaultMarketP2pLoanResponse[bookKey]" is missing from JSON.');
+        assert(json[r'bookKey'] != null, 'Required key "GetVaultMarketP2pLoanResponse[bookKey]" has a null value in JSON.');
+        assert(json.containsKey(r'vaultItemId'), 'Required key "GetVaultMarketP2pLoanResponse[vaultItemId]" is missing from JSON.');
+        assert(json[r'vaultItemId'] != null, 'Required key "GetVaultMarketP2pLoanResponse[vaultItemId]" has a null value in JSON.');
+        assert(json.containsKey(r'principalCents'), 'Required key "GetVaultMarketP2pLoanResponse[principalCents]" is missing from JSON.');
+        assert(json[r'principalCents'] != null, 'Required key "GetVaultMarketP2pLoanResponse[principalCents]" has a null value in JSON.');
+        assert(json.containsKey(r'aprBps'), 'Required key "GetVaultMarketP2pLoanResponse[aprBps]" is missing from JSON.');
+        assert(json[r'aprBps'] != null, 'Required key "GetVaultMarketP2pLoanResponse[aprBps]" has a null value in JSON.');
+        assert(json.containsKey(r'dailyInterestCents'), 'Required key "GetVaultMarketP2pLoanResponse[dailyInterestCents]" is missing from JSON.');
+        assert(json[r'dailyInterestCents'] != null, 'Required key "GetVaultMarketP2pLoanResponse[dailyInterestCents]" has a null value in JSON.');
+        assert(json.containsKey(r'interestPaidCents'), 'Required key "GetVaultMarketP2pLoanResponse[interestPaidCents]" is missing from JSON.');
+        assert(json[r'interestPaidCents'] != null, 'Required key "GetVaultMarketP2pLoanResponse[interestPaidCents]" has a null value in JSON.');
+        assert(json.containsKey(r'principalRepaidCents'), 'Required key "GetVaultMarketP2pLoanResponse[principalRepaidCents]" is missing from JSON.');
+        assert(json[r'principalRepaidCents'] != null, 'Required key "GetVaultMarketP2pLoanResponse[principalRepaidCents]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "GetVaultMarketP2pLoanResponse[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "GetVaultMarketP2pLoanResponse[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketP2pLoanResponse(
         events: GetVaultMarketP2pLoanResponseEvents.listFromJson(json[r'events']),
         name: mapValueOfType<String>(json, r'name'),
         label: mapValueOfType<String>(json, r'label'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
-        id: mapValueOfType<String>(json, r'id'),
-        role: GetVaultMarketP2pLoanResponseRoleEnum.fromJson(json[r'role']),
-        status: GetVaultMarketP2pLoanResponseStatusEnum.fromJson(json[r'status']),
+        id: mapValueOfType<String>(json, r'id')!,
+        role: GetVaultMarketP2pLoanResponseRoleEnum.fromJson(json[r'role'])!,
+        status: GetVaultMarketP2pLoanResponseStatusEnum.fromJson(json[r'status'])!,
         closeReason: mapValueOfType<String>(json, r'closeReason'),
-        bookKey: mapValueOfType<String>(json, r'bookKey'),
-        vaultItemId: mapValueOfType<String>(json, r'vaultItemId'),
-        principalCents: json[r'principalCents'] == null
-          ? null
-          : num.parse(json[r'principalCents'].toString()),
-        aprBps: json[r'aprBps'] == null
-          ? null
-          : num.parse(json[r'aprBps'].toString()),
-        dailyInterestCents: json[r'dailyInterestCents'] == null
-          ? null
-          : num.parse(json[r'dailyInterestCents'].toString()),
+        bookKey: mapValueOfType<String>(json, r'bookKey')!,
+        vaultItemId: mapValueOfType<String>(json, r'vaultItemId')!,
+        principalCents: num.parse('${json[r'principalCents']}'),
+        aprBps: num.parse('${json[r'aprBps']}'),
+        dailyInterestCents: num.parse('${json[r'dailyInterestCents']}'),
         owed: GetVaultMarketP2pLoanResponseOwed.fromJson(json[r'owed']),
         payoffCents: json[r'payoffCents'] == null
-          ? null
-          : num.parse(json[r'payoffCents'].toString()),
-        interestPaidCents: json[r'interestPaidCents'] == null
-          ? null
-          : num.parse(json[r'interestPaidCents'].toString()),
-        principalRepaidCents: json[r'principalRepaidCents'] == null
-          ? null
-          : num.parse(json[r'principalRepaidCents'].toString()),
+            ? null
+            : num.parse('${json[r'payoffCents']}'),
+        interestPaidCents: num.parse('${json[r'interestPaidCents']}'),
+        principalRepaidCents: num.parse('${json[r'principalRepaidCents']}'),
         minRepayCents: json[r'minRepayCents'] == null
-          ? null
-          : num.parse(json[r'minRepayCents'].toString()),
+            ? null
+            : num.parse('${json[r'minRepayCents']}'),
         startedAt: mapValueOfType<String>(json, r'startedAt'),
         closedAt: mapValueOfType<String>(json, r'closedAt'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
         auction: GetVaultMarketP2pLoanResponseAuction.fromJson(json[r'auction']),
         refiAuction: GetVaultMarketP2pLoanResponseAuction.fromJson(json[r'refiAuction']),
         refinancedFromLoanId: mapValueOfType<String>(json, r'refinancedFromLoanId'),
         refinancedToLoanId: mapValueOfType<String>(json, r'refinancedToLoanId'),
         markCents: json[r'markCents'] == null
-          ? null
-          : num.parse(json[r'markCents'].toString()),
+            ? null
+            : num.parse('${json[r'markCents']}'),
         markQuality: mapValueOfType<String>(json, r'markQuality'),
         ltvBps: json[r'ltvBps'] == null
-          ? null
-          : num.parse(json[r'ltvBps'].toString()),
+            ? null
+            : num.parse('${json[r'ltvBps']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketP2pLoanResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketP2pLoanResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketP2pLoanResponse>[];
+  static List<GetVaultMarketP2pLoanResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketP2pLoanResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketP2pLoanResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketP2pLoanResponse> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketP2pLoanResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketP2pLoanResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketP2pLoanResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketP2pLoanResponse-objects as value to a dart map
-  static Map<String, List<GetVaultMarketP2pLoanResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketP2pLoanResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketP2pLoanResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketP2pLoanResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketP2pLoanResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'events',
+    'id',
+    'role',
+    'status',
+    'bookKey',
+    'vaultItemId',
+    'principalCents',
+    'aprBps',
+    'dailyInterestCents',
+    'interestPaidCents',
+    'principalRepaidCents',
+    'createdAt',
+  };
 }
 
 
-class GetVaultMarketP2pLoanResponseRoleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketP2pLoanResponseRoleEnum._(this.value);
+enum GetVaultMarketP2pLoanResponseRoleEnum {
+  viewer._(r'viewer'),
+  borrower._(r'borrower'),
+  lender._(r'lender'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketP2pLoanResponseRoleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const viewer = GetVaultMarketP2pLoanResponseRoleEnum._(r'viewer');
-  static const borrower = GetVaultMarketP2pLoanResponseRoleEnum._(r'borrower');
-  static const lender = GetVaultMarketP2pLoanResponseRoleEnum._(r'lender');
+  /// Returns the instance of [GetVaultMarketP2pLoanResponseRoleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketP2pLoanResponseRoleEnum? fromJson(dynamic value) => GetVaultMarketP2pLoanResponseRoleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketP2pLoanResponseRoleEnum].
-  static const values = <GetVaultMarketP2pLoanResponseRoleEnum>[
-    viewer,
-    borrower,
-    lender,
-  ];
-
-  static GetVaultMarketP2pLoanResponseRoleEnum fromJson(dynamic value) =>
-    GetVaultMarketP2pLoanResponseRoleEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketP2pLoanResponseRoleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketP2pLoanResponseRoleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketP2pLoanResponseRoleEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketP2pLoanResponseRoleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketP2pLoanResponseRoleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketP2pLoanResponseRoleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketP2pLoanResponseRoleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketP2pLoanResponseRoleEnum] to String,
@@ -361,9 +445,10 @@ class GetVaultMarketP2pLoanResponseRoleEnumTypeTransformer {
 
   const GetVaultMarketP2pLoanResponseRoleEnumTypeTransformer._();
 
-  String encode(GetVaultMarketP2pLoanResponseRoleEnum data) => data.value;
+  String encode(GetVaultMarketP2pLoanResponseRoleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketP2pLoanResponseRoleEnum.
+  /// Returns the instance of [GetVaultMarketP2pLoanResponseRoleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -371,14 +456,17 @@ class GetVaultMarketP2pLoanResponseRoleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketP2pLoanResponseRoleEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketP2pLoanResponseRoleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketP2pLoanResponseRoleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'viewer': return GetVaultMarketP2pLoanResponseRoleEnum.viewer;
         case r'borrower': return GetVaultMarketP2pLoanResponseRoleEnum.borrower;
         case r'lender': return GetVaultMarketP2pLoanResponseRoleEnum.lender;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -386,56 +474,55 @@ class GetVaultMarketP2pLoanResponseRoleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketP2pLoanResponseRoleEnumTypeTransformer] instance.
-  static GetVaultMarketP2pLoanResponseRoleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketP2pLoanResponseRoleEnumTypeTransformer? _instance;
 }
 
 
 
-class GetVaultMarketP2pLoanResponseStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketP2pLoanResponseStatusEnum._(this.value);
+enum GetVaultMarketP2pLoanResponseStatusEnum {
+  active._(r'active'),
+  cancelled._(r'cancelled'),
+  funding._(r'funding'),
+  auction._(r'auction'),
+  repaid._(r'repaid'),
+  foreclosed._(r'foreclosed'),
+  repaying._(r'repaying'),
+  refinancing._(r'refinancing'),
+  refiPending._(r'refi_pending'),
+  refinanced._(r'refinanced'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketP2pLoanResponseStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = GetVaultMarketP2pLoanResponseStatusEnum._(r'active');
-  static const cancelled = GetVaultMarketP2pLoanResponseStatusEnum._(r'cancelled');
-  static const funding = GetVaultMarketP2pLoanResponseStatusEnum._(r'funding');
-  static const auction = GetVaultMarketP2pLoanResponseStatusEnum._(r'auction');
-  static const repaid = GetVaultMarketP2pLoanResponseStatusEnum._(r'repaid');
-  static const foreclosed = GetVaultMarketP2pLoanResponseStatusEnum._(r'foreclosed');
-  static const repaying = GetVaultMarketP2pLoanResponseStatusEnum._(r'repaying');
-  static const refinancing = GetVaultMarketP2pLoanResponseStatusEnum._(r'refinancing');
-  static const refiPending = GetVaultMarketP2pLoanResponseStatusEnum._(r'refi_pending');
-  static const refinanced = GetVaultMarketP2pLoanResponseStatusEnum._(r'refinanced');
+  /// Returns the instance of [GetVaultMarketP2pLoanResponseStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketP2pLoanResponseStatusEnum? fromJson(dynamic value) => GetVaultMarketP2pLoanResponseStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketP2pLoanResponseStatusEnum].
-  static const values = <GetVaultMarketP2pLoanResponseStatusEnum>[
-    active,
-    cancelled,
-    funding,
-    auction,
-    repaid,
-    foreclosed,
-    repaying,
-    refinancing,
-    refiPending,
-    refinanced,
-  ];
-
-  static GetVaultMarketP2pLoanResponseStatusEnum fromJson(dynamic value) =>
-    GetVaultMarketP2pLoanResponseStatusEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketP2pLoanResponseStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketP2pLoanResponseStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketP2pLoanResponseStatusEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketP2pLoanResponseStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketP2pLoanResponseStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketP2pLoanResponseStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketP2pLoanResponseStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketP2pLoanResponseStatusEnum] to String,
@@ -445,9 +532,10 @@ class GetVaultMarketP2pLoanResponseStatusEnumTypeTransformer {
 
   const GetVaultMarketP2pLoanResponseStatusEnumTypeTransformer._();
 
-  String encode(GetVaultMarketP2pLoanResponseStatusEnum data) => data.value;
+  String encode(GetVaultMarketP2pLoanResponseStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketP2pLoanResponseStatusEnum.
+  /// Returns the instance of [GetVaultMarketP2pLoanResponseStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -455,9 +543,12 @@ class GetVaultMarketP2pLoanResponseStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketP2pLoanResponseStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketP2pLoanResponseStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketP2pLoanResponseStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return GetVaultMarketP2pLoanResponseStatusEnum.active;
         case r'cancelled': return GetVaultMarketP2pLoanResponseStatusEnum.cancelled;
         case r'funding': return GetVaultMarketP2pLoanResponseStatusEnum.funding;
@@ -469,7 +560,7 @@ class GetVaultMarketP2pLoanResponseStatusEnumTypeTransformer {
         case r'refi_pending': return GetVaultMarketP2pLoanResponseStatusEnum.refiPending;
         case r'refinanced': return GetVaultMarketP2pLoanResponseStatusEnum.refinanced;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -477,8 +568,8 @@ class GetVaultMarketP2pLoanResponseStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketP2pLoanResponseStatusEnumTypeTransformer] instance.
-  static GetVaultMarketP2pLoanResponseStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketP2pLoanResponseStatusEnumTypeTransformer? _instance;
 }
 
 

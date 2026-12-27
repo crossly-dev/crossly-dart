@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,36 +11,42 @@
 part of openapi.api;
 
 
-class GetStallQuoteResponseQuoteRailsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetStallQuoteResponseQuoteRailsItem._(this.value);
+enum GetStallQuoteResponseQuoteRailsItem {
+  card._(r'card'),
+  cbx._(r'cbx'),
+  bucks._(r'bucks'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetStallQuoteResponseQuoteRailsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const card = GetStallQuoteResponseQuoteRailsItem._(r'card');
-  static const cbx = GetStallQuoteResponseQuoteRailsItem._(r'cbx');
-  static const bucks = GetStallQuoteResponseQuoteRailsItem._(r'bucks');
+  /// Returns the instance of [GetStallQuoteResponseQuoteRailsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetStallQuoteResponseQuoteRailsItem? fromJson(dynamic value) => GetStallQuoteResponseQuoteRailsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetStallQuoteResponseQuoteRailsItem].
-  static const values = <GetStallQuoteResponseQuoteRailsItem>[
-    card,
-    cbx,
-    bucks,
-  ];
-
-  static GetStallQuoteResponseQuoteRailsItem fromJson(dynamic value) =>
-    GetStallQuoteResponseQuoteRailsItemTypeTransformer().decode(value);
-
-  static List<GetStallQuoteResponseQuoteRailsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetStallQuoteResponseQuoteRailsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetStallQuoteResponseQuoteRailsItem>[];
+  /// Returns a [List] containing instances of [GetStallQuoteResponseQuoteRailsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetStallQuoteResponseQuoteRailsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetStallQuoteResponseQuoteRailsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetStallQuoteResponseQuoteRailsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetStallQuoteResponseQuoteRailsItem] to String,
@@ -50,9 +56,11 @@ class GetStallQuoteResponseQuoteRailsItemTypeTransformer {
 
   const GetStallQuoteResponseQuoteRailsItemTypeTransformer._();
 
-  String encode(GetStallQuoteResponseQuoteRailsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetStallQuoteResponseQuoteRailsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetStallQuoteResponseQuoteRailsItem.
+  /// Returns the instance of [GetStallQuoteResponseQuoteRailsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -60,14 +68,17 @@ class GetStallQuoteResponseQuoteRailsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetStallQuoteResponseQuoteRailsItem decode(dynamic data, {bool allowNull}) {
+  GetStallQuoteResponseQuoteRailsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetStallQuoteResponseQuoteRailsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'card': return GetStallQuoteResponseQuoteRailsItem.card;
         case r'cbx': return GetStallQuoteResponseQuoteRailsItem.cbx;
         case r'bucks': return GetStallQuoteResponseQuoteRailsItem.bucks;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -75,7 +86,7 @@ class GetStallQuoteResponseQuoteRailsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetStallQuoteResponseQuoteRailsItemTypeTransformer] instance.
-  static GetStallQuoteResponseQuoteRailsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetStallQuoteResponseQuoteRailsItemTypeTransformer? _instance;
 }
 

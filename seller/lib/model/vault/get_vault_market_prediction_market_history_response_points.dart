@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,21 +13,21 @@ part of openapi.api;
 class GetVaultMarketPredictionMarketHistoryResponsePoints {
   /// Returns a new [GetVaultMarketPredictionMarketHistoryResponsePoints] instance.
   GetVaultMarketPredictionMarketHistoryResponsePoints({
-    @required this.t,
+    required this.t,
     this.probabilityBps,
     this.yesBidCents,
     this.yesAskCents,
-    @required this.volumeContracts,
-    @required this.openInterest,
+    required this.volumeContracts,
+    required this.openInterest,
   });
 
   String t;
 
-  num probabilityBps;
+  num? probabilityBps;
 
-  num yesBidCents;
+  num? yesBidCents;
 
-  num yesAskCents;
+  num? yesAskCents;
 
   num volumeContracts;
 
@@ -35,101 +35,132 @@ class GetVaultMarketPredictionMarketHistoryResponsePoints {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketPredictionMarketHistoryResponsePoints &&
-     other.t == t &&
-     other.probabilityBps == probabilityBps &&
-     other.yesBidCents == yesBidCents &&
-     other.yesAskCents == yesAskCents &&
-     other.volumeContracts == volumeContracts &&
-     other.openInterest == openInterest;
+    other.t == t &&
+    other.probabilityBps == probabilityBps &&
+    other.yesBidCents == yesBidCents &&
+    other.yesAskCents == yesAskCents &&
+    other.volumeContracts == volumeContracts &&
+    other.openInterest == openInterest;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (t == null ? 0 : t.hashCode) +
-    (probabilityBps == null ? 0 : probabilityBps.hashCode) +
-    (yesBidCents == null ? 0 : yesBidCents.hashCode) +
-    (yesAskCents == null ? 0 : yesAskCents.hashCode) +
-    (volumeContracts == null ? 0 : volumeContracts.hashCode) +
-    (openInterest == null ? 0 : openInterest.hashCode);
+    // ignore: unnecessary_parenthesis
+    (t.hashCode) +
+    (probabilityBps == null ? 0 : probabilityBps!.hashCode) +
+    (yesBidCents == null ? 0 : yesBidCents!.hashCode) +
+    (yesAskCents == null ? 0 : yesAskCents!.hashCode) +
+    (volumeContracts.hashCode) +
+    (openInterest.hashCode);
 
   @override
   String toString() => 'GetVaultMarketPredictionMarketHistoryResponsePoints[t=$t, probabilityBps=$probabilityBps, yesBidCents=$yesBidCents, yesAskCents=$yesAskCents, volumeContracts=$volumeContracts, openInterest=$openInterest]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r't'] = t;
-    if (probabilityBps != null) {
-      json[r'probabilityBps'] = probabilityBps;
+      json[r't'] = this.t;
+    if (this.probabilityBps != null) {
+      json[r'probabilityBps'] = this.probabilityBps;
+    } else {
+      json[r'probabilityBps'] = null;
     }
-    if (yesBidCents != null) {
-      json[r'yesBidCents'] = yesBidCents;
+    if (this.yesBidCents != null) {
+      json[r'yesBidCents'] = this.yesBidCents;
+    } else {
+      json[r'yesBidCents'] = null;
     }
-    if (yesAskCents != null) {
-      json[r'yesAskCents'] = yesAskCents;
+    if (this.yesAskCents != null) {
+      json[r'yesAskCents'] = this.yesAskCents;
+    } else {
+      json[r'yesAskCents'] = null;
     }
-      json[r'volumeContracts'] = volumeContracts;
-      json[r'openInterest'] = openInterest;
+      json[r'volumeContracts'] = this.volumeContracts;
+      json[r'openInterest'] = this.openInterest;
     return json;
   }
 
   /// Returns a new [GetVaultMarketPredictionMarketHistoryResponsePoints] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketPredictionMarketHistoryResponsePoints fromJson(dynamic value) {
+  static GetVaultMarketPredictionMarketHistoryResponsePoints? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r't'), 'Required key "GetVaultMarketPredictionMarketHistoryResponsePoints[t]" is missing from JSON.');
+        assert(json[r't'] != null, 'Required key "GetVaultMarketPredictionMarketHistoryResponsePoints[t]" has a null value in JSON.');
+        assert(json.containsKey(r'volumeContracts'), 'Required key "GetVaultMarketPredictionMarketHistoryResponsePoints[volumeContracts]" is missing from JSON.');
+        assert(json[r'volumeContracts'] != null, 'Required key "GetVaultMarketPredictionMarketHistoryResponsePoints[volumeContracts]" has a null value in JSON.');
+        assert(json.containsKey(r'openInterest'), 'Required key "GetVaultMarketPredictionMarketHistoryResponsePoints[openInterest]" is missing from JSON.');
+        assert(json[r'openInterest'] != null, 'Required key "GetVaultMarketPredictionMarketHistoryResponsePoints[openInterest]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketPredictionMarketHistoryResponsePoints(
-        t: mapValueOfType<String>(json, r't'),
+        t: mapValueOfType<String>(json, r't')!,
         probabilityBps: json[r'probabilityBps'] == null
-          ? null
-          : num.parse(json[r'probabilityBps'].toString()),
+            ? null
+            : num.parse('${json[r'probabilityBps']}'),
         yesBidCents: json[r'yesBidCents'] == null
-          ? null
-          : num.parse(json[r'yesBidCents'].toString()),
+            ? null
+            : num.parse('${json[r'yesBidCents']}'),
         yesAskCents: json[r'yesAskCents'] == null
-          ? null
-          : num.parse(json[r'yesAskCents'].toString()),
-        volumeContracts: json[r'volumeContracts'] == null
-          ? null
-          : num.parse(json[r'volumeContracts'].toString()),
-        openInterest: json[r'openInterest'] == null
-          ? null
-          : num.parse(json[r'openInterest'].toString()),
+            ? null
+            : num.parse('${json[r'yesAskCents']}'),
+        volumeContracts: num.parse('${json[r'volumeContracts']}'),
+        openInterest: num.parse('${json[r'openInterest']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketPredictionMarketHistoryResponsePoints> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPredictionMarketHistoryResponsePoints.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPredictionMarketHistoryResponsePoints>[];
+  static List<GetVaultMarketPredictionMarketHistoryResponsePoints> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPredictionMarketHistoryResponsePoints>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPredictionMarketHistoryResponsePoints.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketPredictionMarketHistoryResponsePoints> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketPredictionMarketHistoryResponsePoints>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketPredictionMarketHistoryResponsePoints.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketPredictionMarketHistoryResponsePoints.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketPredictionMarketHistoryResponsePoints-objects as value to a dart map
-  static Map<String, List<GetVaultMarketPredictionMarketHistoryResponsePoints>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketPredictionMarketHistoryResponsePoints>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketPredictionMarketHistoryResponsePoints>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketPredictionMarketHistoryResponsePoints.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketPredictionMarketHistoryResponsePoints.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    't',
+    'volumeContracts',
+    'openInterest',
+  };
 }
 

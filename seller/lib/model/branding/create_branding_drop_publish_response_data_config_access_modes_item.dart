@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,44 +11,46 @@
 part of openapi.api;
 
 
-class CreateBrandingDropPublishResponseDataConfigAccessModesItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateBrandingDropPublishResponseDataConfigAccessModesItem._(this.value);
+enum CreateBrandingDropPublishResponseDataConfigAccessModesItem {
+  public._(r'public'),
+  loyaltyTier._(r'loyalty_tier'),
+  followers._(r'followers'),
+  wholesaleBuyers._(r'wholesale_buyers'),
+  tokenHolders._(r'token_holders'),
+  invite._(r'invite'),
+  verifiedBuyers._(r'verified_buyers'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateBrandingDropPublishResponseDataConfigAccessModesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const public = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'public');
-  static const followers = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'followers');
-  static const loyaltyTier = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'loyalty_tier');
-  static const wholesaleBuyers = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'wholesale_buyers');
-  static const tokenHolders = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'token_holders');
-  static const invite = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'invite');
-  static const verifiedBuyers = CreateBrandingDropPublishResponseDataConfigAccessModesItem._(r'verified_buyers');
+  /// Returns the instance of [CreateBrandingDropPublishResponseDataConfigAccessModesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateBrandingDropPublishResponseDataConfigAccessModesItem? fromJson(dynamic value) => CreateBrandingDropPublishResponseDataConfigAccessModesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateBrandingDropPublishResponseDataConfigAccessModesItem].
-  static const values = <CreateBrandingDropPublishResponseDataConfigAccessModesItem>[
-    public,
-    followers,
-    loyaltyTier,
-    wholesaleBuyers,
-    tokenHolders,
-    invite,
-    verifiedBuyers,
-  ];
-
-  static CreateBrandingDropPublishResponseDataConfigAccessModesItem fromJson(dynamic value) =>
-    CreateBrandingDropPublishResponseDataConfigAccessModesItemTypeTransformer().decode(value);
-
-  static List<CreateBrandingDropPublishResponseDataConfigAccessModesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBrandingDropPublishResponseDataConfigAccessModesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBrandingDropPublishResponseDataConfigAccessModesItem>[];
+  /// Returns a [List] containing instances of [CreateBrandingDropPublishResponseDataConfigAccessModesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateBrandingDropPublishResponseDataConfigAccessModesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBrandingDropPublishResponseDataConfigAccessModesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBrandingDropPublishResponseDataConfigAccessModesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateBrandingDropPublishResponseDataConfigAccessModesItem] to String,
@@ -58,9 +60,11 @@ class CreateBrandingDropPublishResponseDataConfigAccessModesItemTypeTransformer 
 
   const CreateBrandingDropPublishResponseDataConfigAccessModesItemTypeTransformer._();
 
-  String encode(CreateBrandingDropPublishResponseDataConfigAccessModesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateBrandingDropPublishResponseDataConfigAccessModesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateBrandingDropPublishResponseDataConfigAccessModesItem.
+  /// Returns the instance of [CreateBrandingDropPublishResponseDataConfigAccessModesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -68,18 +72,21 @@ class CreateBrandingDropPublishResponseDataConfigAccessModesItemTypeTransformer 
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateBrandingDropPublishResponseDataConfigAccessModesItem decode(dynamic data, {bool allowNull}) {
+  CreateBrandingDropPublishResponseDataConfigAccessModesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateBrandingDropPublishResponseDataConfigAccessModesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'public': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.public;
-        case r'followers': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.followers;
         case r'loyalty_tier': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.loyaltyTier;
+        case r'followers': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.followers;
         case r'wholesale_buyers': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.wholesaleBuyers;
         case r'token_holders': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.tokenHolders;
         case r'invite': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.invite;
         case r'verified_buyers': return CreateBrandingDropPublishResponseDataConfigAccessModesItem.verifiedBuyers;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -87,7 +94,7 @@ class CreateBrandingDropPublishResponseDataConfigAccessModesItemTypeTransformer 
     return null;
   }
 
-  /// Singleton [CreateBrandingDropPublishResponseDataConfigAccessModesItemTypeTransformer] instance.
-  static CreateBrandingDropPublishResponseDataConfigAccessModesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateBrandingDropPublishResponseDataConfigAccessModesItemTypeTransformer? _instance;
 }
 

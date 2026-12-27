@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateWorldConventionCheckInResponse {
   /// Returns a new [CreateWorldConventionCheckInResponse] instance.
   CreateWorldConventionCheckInResponse({
-    @required this.checkedInAt,
-    @required this.already,
+    required this.checkedInAt,
+    required this.already,
   });
 
   String checkedInAt;
@@ -23,69 +23,95 @@ class CreateWorldConventionCheckInResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldConventionCheckInResponse &&
-     other.checkedInAt == checkedInAt &&
-     other.already == already;
+    other.checkedInAt == checkedInAt &&
+    other.already == already;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (checkedInAt == null ? 0 : checkedInAt.hashCode) +
-    (already == null ? 0 : already.hashCode);
+    // ignore: unnecessary_parenthesis
+    (checkedInAt.hashCode) +
+    (already.hashCode);
 
   @override
   String toString() => 'CreateWorldConventionCheckInResponse[checkedInAt=$checkedInAt, already=$already]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'checkedInAt'] = checkedInAt;
-      json[r'already'] = already;
+      json[r'checkedInAt'] = this.checkedInAt;
+      json[r'already'] = this.already;
     return json;
   }
 
   /// Returns a new [CreateWorldConventionCheckInResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldConventionCheckInResponse fromJson(dynamic value) {
+  static CreateWorldConventionCheckInResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'checkedInAt'), 'Required key "CreateWorldConventionCheckInResponse[checkedInAt]" is missing from JSON.');
+        assert(json[r'checkedInAt'] != null, 'Required key "CreateWorldConventionCheckInResponse[checkedInAt]" has a null value in JSON.');
+        assert(json.containsKey(r'already'), 'Required key "CreateWorldConventionCheckInResponse[already]" is missing from JSON.');
+        assert(json[r'already'] != null, 'Required key "CreateWorldConventionCheckInResponse[already]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldConventionCheckInResponse(
-        checkedInAt: mapValueOfType<String>(json, r'checkedInAt'),
-        already: mapValueOfType<bool>(json, r'already'),
+        checkedInAt: mapValueOfType<String>(json, r'checkedInAt')!,
+        already: mapValueOfType<bool>(json, r'already')!,
       );
     }
     return null;
   }
 
-  static List<CreateWorldConventionCheckInResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldConventionCheckInResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldConventionCheckInResponse>[];
+  static List<CreateWorldConventionCheckInResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldConventionCheckInResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldConventionCheckInResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldConventionCheckInResponse> mapFromJson(dynamic json) {
     final map = <String, CreateWorldConventionCheckInResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldConventionCheckInResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldConventionCheckInResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldConventionCheckInResponse-objects as value to a dart map
-  static Map<String, List<CreateWorldConventionCheckInResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldConventionCheckInResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldConventionCheckInResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldConventionCheckInResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldConventionCheckInResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'checkedInAt',
+    'already',
+  };
 }
 

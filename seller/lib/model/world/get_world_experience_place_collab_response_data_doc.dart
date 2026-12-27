@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetWorldExperiencePlaceCollabResponseDataDoc {
   /// Returns a new [GetWorldExperiencePlaceCollabResponseDataDoc] instance.
   GetWorldExperiencePlaceCollabResponseDataDoc({
-    @required this.world,
+    required this.world,
     this.nodes = const {},
     this.roots = const [],
-    this.files,
+    this.files = const [],
   });
 
   GetWorldExperiencePlaceDraftResponseDataProjectWorld world;
@@ -27,33 +27,35 @@ class GetWorldExperiencePlaceCollabResponseDataDoc {
   List<String> roots;
 
   /// Non-Studio project files, carried through untouched.
-  List<PathText> files;
+  List<PathText>? files;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldExperiencePlaceCollabResponseDataDoc &&
-     other.world == world &&
-     other.nodes == nodes &&
-     other.roots == roots &&
-     other.files == files;
+    other.world == world &&
+    _deepEquality.equals(other.nodes, nodes) &&
+    _deepEquality.equals(other.roots, roots) &&
+    _deepEquality.equals(other.files, files);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (world == null ? 0 : world.hashCode) +
-    (nodes == null ? 0 : nodes.hashCode) +
-    (roots == null ? 0 : roots.hashCode) +
-    (files == null ? 0 : files.hashCode);
+    // ignore: unnecessary_parenthesis
+    (world.hashCode) +
+    (nodes.hashCode) +
+    (roots.hashCode) +
+    (files == null ? 0 : files!.hashCode);
 
   @override
   String toString() => 'GetWorldExperiencePlaceCollabResponseDataDoc[world=$world, nodes=$nodes, roots=$roots, files=$files]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'world'] = world;
-      json[r'nodes'] = nodes;
-      json[r'roots'] = roots;
-    if (files != null) {
-      json[r'files'] = files;
+      json[r'world'] = this.world;
+      json[r'nodes'] = this.nodes;
+      json[r'roots'] = this.roots;
+    if (this.files != null) {
+      json[r'files'] = this.files;
+    } else {
+      json[r'files'] = null;
     }
     return json;
   }
@@ -61,51 +63,80 @@ class GetWorldExperiencePlaceCollabResponseDataDoc {
   /// Returns a new [GetWorldExperiencePlaceCollabResponseDataDoc] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldExperiencePlaceCollabResponseDataDoc fromJson(dynamic value) {
+  static GetWorldExperiencePlaceCollabResponseDataDoc? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'world'), 'Required key "GetWorldExperiencePlaceCollabResponseDataDoc[world]" is missing from JSON.');
+        assert(json[r'world'] != null, 'Required key "GetWorldExperiencePlaceCollabResponseDataDoc[world]" has a null value in JSON.');
+        assert(json.containsKey(r'nodes'), 'Required key "GetWorldExperiencePlaceCollabResponseDataDoc[nodes]" is missing from JSON.');
+        assert(json[r'nodes'] != null, 'Required key "GetWorldExperiencePlaceCollabResponseDataDoc[nodes]" has a null value in JSON.');
+        assert(json.containsKey(r'roots'), 'Required key "GetWorldExperiencePlaceCollabResponseDataDoc[roots]" is missing from JSON.');
+        assert(json[r'roots'] != null, 'Required key "GetWorldExperiencePlaceCollabResponseDataDoc[roots]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldExperiencePlaceCollabResponseDataDoc(
-        world: GetWorldExperiencePlaceDraftResponseDataProjectWorld.fromJson(json[r'world']),
-        nodes: mapValueOfType<Map<String, Object>>(json, r'nodes'),
-        roots: json[r'roots'] is List
-          ? (json[r'roots'] as List).cast<String>()
-          : null,
+        world: GetWorldExperiencePlaceDraftResponseDataProjectWorld.fromJson(json[r'world'])!,
+        nodes: mapCastOfType<String, Object>(json, r'nodes')!,
+        roots: json[r'roots'] is Iterable
+            ? (json[r'roots'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         files: PathText.listFromJson(json[r'files']),
       );
     }
     return null;
   }
 
-  static List<GetWorldExperiencePlaceCollabResponseDataDoc> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldExperiencePlaceCollabResponseDataDoc.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldExperiencePlaceCollabResponseDataDoc>[];
+  static List<GetWorldExperiencePlaceCollabResponseDataDoc> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldExperiencePlaceCollabResponseDataDoc>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldExperiencePlaceCollabResponseDataDoc.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldExperiencePlaceCollabResponseDataDoc> mapFromJson(dynamic json) {
     final map = <String, GetWorldExperiencePlaceCollabResponseDataDoc>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldExperiencePlaceCollabResponseDataDoc.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldExperiencePlaceCollabResponseDataDoc.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldExperiencePlaceCollabResponseDataDoc-objects as value to a dart map
-  static Map<String, List<GetWorldExperiencePlaceCollabResponseDataDoc>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldExperiencePlaceCollabResponseDataDoc>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldExperiencePlaceCollabResponseDataDoc>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldExperiencePlaceCollabResponseDataDoc.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldExperiencePlaceCollabResponseDataDoc.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'world',
+    'nodes',
+    'roots',
+  };
 }
 

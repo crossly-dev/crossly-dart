@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,44 +11,46 @@
 part of openapi.api;
 
 
-class ListBrandingDropsItemConfigWherePlacementsItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListBrandingDropsItemConfigWherePlacementsItem._(this.value);
+enum ListBrandingDropsItemConfigWherePlacementsItem {
+  storefront._(r'storefront'),
+  live._(r'live'),
+  wholesale._(r'wholesale'),
+  shop._(r'shop'),
+  world._(r'world'),
+  site._(r'site'),
+  embed._(r'embed'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListBrandingDropsItemConfigWherePlacementsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const storefront = ListBrandingDropsItemConfigWherePlacementsItem._(r'storefront');
-  static const live = ListBrandingDropsItemConfigWherePlacementsItem._(r'live');
-  static const wholesale = ListBrandingDropsItemConfigWherePlacementsItem._(r'wholesale');
-  static const world = ListBrandingDropsItemConfigWherePlacementsItem._(r'world');
-  static const shop = ListBrandingDropsItemConfigWherePlacementsItem._(r'shop');
-  static const site = ListBrandingDropsItemConfigWherePlacementsItem._(r'site');
-  static const embed = ListBrandingDropsItemConfigWherePlacementsItem._(r'embed');
+  /// Returns the instance of [ListBrandingDropsItemConfigWherePlacementsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListBrandingDropsItemConfigWherePlacementsItem? fromJson(dynamic value) => ListBrandingDropsItemConfigWherePlacementsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListBrandingDropsItemConfigWherePlacementsItem].
-  static const values = <ListBrandingDropsItemConfigWherePlacementsItem>[
-    storefront,
-    live,
-    wholesale,
-    world,
-    shop,
-    site,
-    embed,
-  ];
-
-  static ListBrandingDropsItemConfigWherePlacementsItem fromJson(dynamic value) =>
-    ListBrandingDropsItemConfigWherePlacementsItemTypeTransformer().decode(value);
-
-  static List<ListBrandingDropsItemConfigWherePlacementsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListBrandingDropsItemConfigWherePlacementsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListBrandingDropsItemConfigWherePlacementsItem>[];
+  /// Returns a [List] containing instances of [ListBrandingDropsItemConfigWherePlacementsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListBrandingDropsItemConfigWherePlacementsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListBrandingDropsItemConfigWherePlacementsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListBrandingDropsItemConfigWherePlacementsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListBrandingDropsItemConfigWherePlacementsItem] to String,
@@ -58,9 +60,11 @@ class ListBrandingDropsItemConfigWherePlacementsItemTypeTransformer {
 
   const ListBrandingDropsItemConfigWherePlacementsItemTypeTransformer._();
 
-  String encode(ListBrandingDropsItemConfigWherePlacementsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListBrandingDropsItemConfigWherePlacementsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListBrandingDropsItemConfigWherePlacementsItem.
+  /// Returns the instance of [ListBrandingDropsItemConfigWherePlacementsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -68,18 +72,21 @@ class ListBrandingDropsItemConfigWherePlacementsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListBrandingDropsItemConfigWherePlacementsItem decode(dynamic data, {bool allowNull}) {
+  ListBrandingDropsItemConfigWherePlacementsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListBrandingDropsItemConfigWherePlacementsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'storefront': return ListBrandingDropsItemConfigWherePlacementsItem.storefront;
         case r'live': return ListBrandingDropsItemConfigWherePlacementsItem.live;
         case r'wholesale': return ListBrandingDropsItemConfigWherePlacementsItem.wholesale;
-        case r'world': return ListBrandingDropsItemConfigWherePlacementsItem.world;
         case r'shop': return ListBrandingDropsItemConfigWherePlacementsItem.shop;
+        case r'world': return ListBrandingDropsItemConfigWherePlacementsItem.world;
         case r'site': return ListBrandingDropsItemConfigWherePlacementsItem.site;
         case r'embed': return ListBrandingDropsItemConfigWherePlacementsItem.embed;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -87,7 +94,7 @@ class ListBrandingDropsItemConfigWherePlacementsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListBrandingDropsItemConfigWherePlacementsItemTypeTransformer] instance.
-  static ListBrandingDropsItemConfigWherePlacementsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListBrandingDropsItemConfigWherePlacementsItemTypeTransformer? _instance;
 }
 

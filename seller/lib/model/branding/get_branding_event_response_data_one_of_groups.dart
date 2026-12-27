@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class GetBrandingEventResponseDataOneOfGroups {
   /// Returns a new [GetBrandingEventResponseDataOneOfGroups] instance.
   GetBrandingEventResponseDataOneOfGroups({
-    @required this.group,
+    required this.group,
     this.events = const [],
   });
 
@@ -23,103 +23,135 @@ class GetBrandingEventResponseDataOneOfGroups {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBrandingEventResponseDataOneOfGroups &&
-     other.group == group &&
-     other.events == events;
+    other.group == group &&
+    _deepEquality.equals(other.events, events);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (group == null ? 0 : group.hashCode) +
-    (events == null ? 0 : events.hashCode);
+    // ignore: unnecessary_parenthesis
+    (group.hashCode) +
+    (events.hashCode);
 
   @override
   String toString() => 'GetBrandingEventResponseDataOneOfGroups[group=$group, events=$events]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'group'] = group;
-      json[r'events'] = events;
+      json[r'group'] = this.group;
+      json[r'events'] = this.events;
     return json;
   }
 
   /// Returns a new [GetBrandingEventResponseDataOneOfGroups] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBrandingEventResponseDataOneOfGroups fromJson(dynamic value) {
+  static GetBrandingEventResponseDataOneOfGroups? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'group'), 'Required key "GetBrandingEventResponseDataOneOfGroups[group]" is missing from JSON.');
+        assert(json[r'group'] != null, 'Required key "GetBrandingEventResponseDataOneOfGroups[group]" has a null value in JSON.');
+        assert(json.containsKey(r'events'), 'Required key "GetBrandingEventResponseDataOneOfGroups[events]" is missing from JSON.');
+        assert(json[r'events'] != null, 'Required key "GetBrandingEventResponseDataOneOfGroups[events]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBrandingEventResponseDataOneOfGroups(
-        group: GetBrandingEventResponseDataOneOfGroupsGroupEnum.fromJson(json[r'group']),
-        events: json[r'events'] is List ? (json[r'events'] as List).cast<Map<String, Object>>() : const [],
+        group: GetBrandingEventResponseDataOneOfGroupsGroupEnum.fromJson(json[r'group'])!,
+        events: json[r'events'] is List ? (json[r'events'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
       );
     }
     return null;
   }
 
-  static List<GetBrandingEventResponseDataOneOfGroups> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBrandingEventResponseDataOneOfGroups.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBrandingEventResponseDataOneOfGroups>[];
+  static List<GetBrandingEventResponseDataOneOfGroups> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBrandingEventResponseDataOneOfGroups>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBrandingEventResponseDataOneOfGroups.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBrandingEventResponseDataOneOfGroups> mapFromJson(dynamic json) {
     final map = <String, GetBrandingEventResponseDataOneOfGroups>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBrandingEventResponseDataOneOfGroups.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBrandingEventResponseDataOneOfGroups.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBrandingEventResponseDataOneOfGroups-objects as value to a dart map
-  static Map<String, List<GetBrandingEventResponseDataOneOfGroups>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBrandingEventResponseDataOneOfGroups>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBrandingEventResponseDataOneOfGroups>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBrandingEventResponseDataOneOfGroups.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBrandingEventResponseDataOneOfGroups.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'group',
+    'events',
+  };
 }
 
 
-class GetBrandingEventResponseDataOneOfGroupsGroupEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBrandingEventResponseDataOneOfGroupsGroupEnum._(this.value);
+enum GetBrandingEventResponseDataOneOfGroupsGroupEnum {
+  today._(r'today'),
+  thisWeek._(r'this_week'),
+  later._(r'later'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBrandingEventResponseDataOneOfGroupsGroupEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const today = GetBrandingEventResponseDataOneOfGroupsGroupEnum._(r'today');
-  static const thisWeek = GetBrandingEventResponseDataOneOfGroupsGroupEnum._(r'this_week');
-  static const later = GetBrandingEventResponseDataOneOfGroupsGroupEnum._(r'later');
+  /// Returns the instance of [GetBrandingEventResponseDataOneOfGroupsGroupEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBrandingEventResponseDataOneOfGroupsGroupEnum? fromJson(dynamic value) => GetBrandingEventResponseDataOneOfGroupsGroupEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBrandingEventResponseDataOneOfGroupsGroupEnum].
-  static const values = <GetBrandingEventResponseDataOneOfGroupsGroupEnum>[
-    today,
-    thisWeek,
-    later,
-  ];
-
-  static GetBrandingEventResponseDataOneOfGroupsGroupEnum fromJson(dynamic value) =>
-    GetBrandingEventResponseDataOneOfGroupsGroupEnumTypeTransformer().decode(value);
-
-  static List<GetBrandingEventResponseDataOneOfGroupsGroupEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBrandingEventResponseDataOneOfGroupsGroupEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBrandingEventResponseDataOneOfGroupsGroupEnum>[];
+  /// Returns a [List] containing instances of [GetBrandingEventResponseDataOneOfGroupsGroupEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBrandingEventResponseDataOneOfGroupsGroupEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBrandingEventResponseDataOneOfGroupsGroupEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBrandingEventResponseDataOneOfGroupsGroupEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBrandingEventResponseDataOneOfGroupsGroupEnum] to String,
@@ -129,9 +161,10 @@ class GetBrandingEventResponseDataOneOfGroupsGroupEnumTypeTransformer {
 
   const GetBrandingEventResponseDataOneOfGroupsGroupEnumTypeTransformer._();
 
-  String encode(GetBrandingEventResponseDataOneOfGroupsGroupEnum data) => data.value;
+  String encode(GetBrandingEventResponseDataOneOfGroupsGroupEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBrandingEventResponseDataOneOfGroupsGroupEnum.
+  /// Returns the instance of [GetBrandingEventResponseDataOneOfGroupsGroupEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -139,14 +172,17 @@ class GetBrandingEventResponseDataOneOfGroupsGroupEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBrandingEventResponseDataOneOfGroupsGroupEnum decode(dynamic data, {bool allowNull}) {
+  GetBrandingEventResponseDataOneOfGroupsGroupEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBrandingEventResponseDataOneOfGroupsGroupEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'today': return GetBrandingEventResponseDataOneOfGroupsGroupEnum.today;
         case r'this_week': return GetBrandingEventResponseDataOneOfGroupsGroupEnum.thisWeek;
         case r'later': return GetBrandingEventResponseDataOneOfGroupsGroupEnum.later;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -154,8 +190,8 @@ class GetBrandingEventResponseDataOneOfGroupsGroupEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBrandingEventResponseDataOneOfGroupsGroupEnumTypeTransformer] instance.
-  static GetBrandingEventResponseDataOneOfGroupsGroupEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBrandingEventResponseDataOneOfGroupsGroupEnumTypeTransformer? _instance;
 }
 
 

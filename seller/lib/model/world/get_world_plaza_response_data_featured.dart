@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,35 +13,35 @@ part of openapi.api;
 class GetWorldPlazaResponseDataFeatured {
   /// Returns a new [GetWorldPlazaResponseDataFeatured] instance.
   GetWorldPlazaResponseDataFeatured({
-    @required this.genre,
+    required this.genre,
     this.devices = const [],
     this.maxPlayers,
-    @required this.up,
-    @required this.down,
+    required this.up,
+    required this.down,
     this.thumbsUp,
-    @required this.favorites,
-    @required this.sponsored,
+    required this.favorites,
+    required this.sponsored,
     this.label,
     this.campaignId,
     this.shop,
     this.icon,
-    @required this.key,
-    @required this.kind,
-    @required this.row,
-    @required this.slot,
-    @required this.title,
-    @required this.subtitle,
+    required this.key,
+    required this.kind,
+    required this.row,
+    required this.slot,
+    required this.title,
+    required this.subtitle,
     this.thumbnail,
-    @required this.rating,
-    this.descriptors,
+    required this.rating,
+    this.descriptors = const [],
     this.stars,
-    @required this.ccu,
+    required this.ccu,
     this.friends = const [],
-    @required this.friendsCount,
-    @required this.firstParty,
-    @required this.newAndRising,
-    @required this.score,
-    @required this.play,
+    required this.friendsCount,
+    required this.firstParty,
+    required this.newAndRising,
+    required this.score,
+    required this.play,
   });
 
   GetWorldPlazaResponseDataFeaturedGenreEnum genre;
@@ -49,28 +49,28 @@ class GetWorldPlazaResponseDataFeatured {
   List<String> devices;
 
   /// Most players one server holds (null: unknown).
-  num maxPlayers;
+  num? maxPlayers;
 
   num up;
 
   num down;
 
   /// Whole-number thumbs-up percentage (null: no votes yet).
-  num thumbsUp;
+  num? thumbsUp;
 
   num favorites;
 
   /// Paid placement (06 section 9): `label` is then always \"Sponsored\".
   bool sponsored;
 
-  String label;
+  String? label;
 
-  String campaignId;
+  String? campaignId;
 
-  UsernameHref shop;
+  UsernameHref? shop;
 
   /// A Carnival game's square icon (1176 media role \"icon\", approved; falls back to the thumbnail). `thumbnail` is then the creator's thumbnail role, else the first approved screenshot, else the experience icon. Absent elsewhere.
-  String icon;
+  String? icon;
 
   String key;
 
@@ -86,14 +86,14 @@ class GetWorldPlazaResponseDataFeatured {
   /// ASCII, short: the creator, or what it is.
   String subtitle;
 
-  String thumbnail;
+  String? thumbnail;
 
   GetWorldPlazaResponseDataFeaturedRatingEnum rating;
 
   /// Content descriptors from the rating questionnaire (IARC style), shown with the badge on every surface.
-  List<String> descriptors;
+  List<String>? descriptors;
 
-  AverageCount2 stars;
+  AverageCount2? stars;
 
   /// Players in it now (every api container, refreshed every few seconds).
   num ccu;
@@ -115,269 +115,350 @@ class GetWorldPlazaResponseDataFeatured {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldPlazaResponseDataFeatured &&
-     other.genre == genre &&
-     other.devices == devices &&
-     other.maxPlayers == maxPlayers &&
-     other.up == up &&
-     other.down == down &&
-     other.thumbsUp == thumbsUp &&
-     other.favorites == favorites &&
-     other.sponsored == sponsored &&
-     other.label == label &&
-     other.campaignId == campaignId &&
-     other.shop == shop &&
-     other.icon == icon &&
-     other.key == key &&
-     other.kind == kind &&
-     other.row == row &&
-     other.slot == slot &&
-     other.title == title &&
-     other.subtitle == subtitle &&
-     other.thumbnail == thumbnail &&
-     other.rating == rating &&
-     other.descriptors == descriptors &&
-     other.stars == stars &&
-     other.ccu == ccu &&
-     other.friends == friends &&
-     other.friendsCount == friendsCount &&
-     other.firstParty == firstParty &&
-     other.newAndRising == newAndRising &&
-     other.score == score &&
-     other.play == play;
+    other.genre == genre &&
+    _deepEquality.equals(other.devices, devices) &&
+    other.maxPlayers == maxPlayers &&
+    other.up == up &&
+    other.down == down &&
+    other.thumbsUp == thumbsUp &&
+    other.favorites == favorites &&
+    other.sponsored == sponsored &&
+    other.label == label &&
+    other.campaignId == campaignId &&
+    other.shop == shop &&
+    other.icon == icon &&
+    other.key == key &&
+    other.kind == kind &&
+    other.row == row &&
+    other.slot == slot &&
+    other.title == title &&
+    other.subtitle == subtitle &&
+    other.thumbnail == thumbnail &&
+    other.rating == rating &&
+    _deepEquality.equals(other.descriptors, descriptors) &&
+    other.stars == stars &&
+    other.ccu == ccu &&
+    _deepEquality.equals(other.friends, friends) &&
+    other.friendsCount == friendsCount &&
+    other.firstParty == firstParty &&
+    other.newAndRising == newAndRising &&
+    other.score == score &&
+    other.play == play;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (genre == null ? 0 : genre.hashCode) +
-    (devices == null ? 0 : devices.hashCode) +
-    (maxPlayers == null ? 0 : maxPlayers.hashCode) +
-    (up == null ? 0 : up.hashCode) +
-    (down == null ? 0 : down.hashCode) +
-    (thumbsUp == null ? 0 : thumbsUp.hashCode) +
-    (favorites == null ? 0 : favorites.hashCode) +
-    (sponsored == null ? 0 : sponsored.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (campaignId == null ? 0 : campaignId.hashCode) +
-    (shop == null ? 0 : shop.hashCode) +
-    (icon == null ? 0 : icon.hashCode) +
-    (key == null ? 0 : key.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (row == null ? 0 : row.hashCode) +
-    (slot == null ? 0 : slot.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (subtitle == null ? 0 : subtitle.hashCode) +
-    (thumbnail == null ? 0 : thumbnail.hashCode) +
-    (rating == null ? 0 : rating.hashCode) +
-    (descriptors == null ? 0 : descriptors.hashCode) +
-    (stars == null ? 0 : stars.hashCode) +
-    (ccu == null ? 0 : ccu.hashCode) +
-    (friends == null ? 0 : friends.hashCode) +
-    (friendsCount == null ? 0 : friendsCount.hashCode) +
-    (firstParty == null ? 0 : firstParty.hashCode) +
-    (newAndRising == null ? 0 : newAndRising.hashCode) +
-    (score == null ? 0 : score.hashCode) +
-    (play == null ? 0 : play.hashCode);
+    // ignore: unnecessary_parenthesis
+    (genre.hashCode) +
+    (devices.hashCode) +
+    (maxPlayers == null ? 0 : maxPlayers!.hashCode) +
+    (up.hashCode) +
+    (down.hashCode) +
+    (thumbsUp == null ? 0 : thumbsUp!.hashCode) +
+    (favorites.hashCode) +
+    (sponsored.hashCode) +
+    (label == null ? 0 : label!.hashCode) +
+    (campaignId == null ? 0 : campaignId!.hashCode) +
+    (shop == null ? 0 : shop!.hashCode) +
+    (icon == null ? 0 : icon!.hashCode) +
+    (key.hashCode) +
+    (kind.hashCode) +
+    (row.hashCode) +
+    (slot.hashCode) +
+    (title.hashCode) +
+    (subtitle.hashCode) +
+    (thumbnail == null ? 0 : thumbnail!.hashCode) +
+    (rating.hashCode) +
+    (descriptors == null ? 0 : descriptors!.hashCode) +
+    (stars == null ? 0 : stars!.hashCode) +
+    (ccu.hashCode) +
+    (friends.hashCode) +
+    (friendsCount.hashCode) +
+    (firstParty.hashCode) +
+    (newAndRising.hashCode) +
+    (score.hashCode) +
+    (play.hashCode);
 
   @override
   String toString() => 'GetWorldPlazaResponseDataFeatured[genre=$genre, devices=$devices, maxPlayers=$maxPlayers, up=$up, down=$down, thumbsUp=$thumbsUp, favorites=$favorites, sponsored=$sponsored, label=$label, campaignId=$campaignId, shop=$shop, icon=$icon, key=$key, kind=$kind, row=$row, slot=$slot, title=$title, subtitle=$subtitle, thumbnail=$thumbnail, rating=$rating, descriptors=$descriptors, stars=$stars, ccu=$ccu, friends=$friends, friendsCount=$friendsCount, firstParty=$firstParty, newAndRising=$newAndRising, score=$score, play=$play]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'genre'] = genre;
-      json[r'devices'] = devices;
-    if (maxPlayers != null) {
-      json[r'maxPlayers'] = maxPlayers;
+      json[r'genre'] = this.genre;
+      json[r'devices'] = this.devices;
+    if (this.maxPlayers != null) {
+      json[r'maxPlayers'] = this.maxPlayers;
+    } else {
+      json[r'maxPlayers'] = null;
     }
-      json[r'up'] = up;
-      json[r'down'] = down;
-    if (thumbsUp != null) {
-      json[r'thumbsUp'] = thumbsUp;
+      json[r'up'] = this.up;
+      json[r'down'] = this.down;
+    if (this.thumbsUp != null) {
+      json[r'thumbsUp'] = this.thumbsUp;
+    } else {
+      json[r'thumbsUp'] = null;
     }
-      json[r'favorites'] = favorites;
-      json[r'sponsored'] = sponsored;
-    if (label != null) {
-      json[r'label'] = label;
+      json[r'favorites'] = this.favorites;
+      json[r'sponsored'] = this.sponsored;
+    if (this.label != null) {
+      json[r'label'] = this.label;
+    } else {
+      json[r'label'] = null;
     }
-    if (campaignId != null) {
-      json[r'campaignId'] = campaignId;
+    if (this.campaignId != null) {
+      json[r'campaignId'] = this.campaignId;
+    } else {
+      json[r'campaignId'] = null;
     }
-    if (shop != null) {
-      json[r'shop'] = shop;
+    if (this.shop != null) {
+      json[r'shop'] = this.shop;
+    } else {
+      json[r'shop'] = null;
     }
-    if (icon != null) {
-      json[r'icon'] = icon;
+    if (this.icon != null) {
+      json[r'icon'] = this.icon;
+    } else {
+      json[r'icon'] = null;
     }
-      json[r'key'] = key;
-      json[r'kind'] = kind;
-      json[r'row'] = row;
-      json[r'slot'] = slot;
-      json[r'title'] = title;
-      json[r'subtitle'] = subtitle;
-    if (thumbnail != null) {
-      json[r'thumbnail'] = thumbnail;
+      json[r'key'] = this.key;
+      json[r'kind'] = this.kind;
+      json[r'row'] = this.row;
+      json[r'slot'] = this.slot;
+      json[r'title'] = this.title;
+      json[r'subtitle'] = this.subtitle;
+    if (this.thumbnail != null) {
+      json[r'thumbnail'] = this.thumbnail;
+    } else {
+      json[r'thumbnail'] = null;
     }
-      json[r'rating'] = rating;
-    if (descriptors != null) {
-      json[r'descriptors'] = descriptors;
+      json[r'rating'] = this.rating;
+    if (this.descriptors != null) {
+      json[r'descriptors'] = this.descriptors;
+    } else {
+      json[r'descriptors'] = null;
     }
-    if (stars != null) {
-      json[r'stars'] = stars;
+    if (this.stars != null) {
+      json[r'stars'] = this.stars;
+    } else {
+      json[r'stars'] = null;
     }
-      json[r'ccu'] = ccu;
-      json[r'friends'] = friends;
-      json[r'friendsCount'] = friendsCount;
-      json[r'firstParty'] = firstParty;
-      json[r'newAndRising'] = newAndRising;
-      json[r'score'] = score;
-      json[r'play'] = play;
+      json[r'ccu'] = this.ccu;
+      json[r'friends'] = this.friends;
+      json[r'friendsCount'] = this.friendsCount;
+      json[r'firstParty'] = this.firstParty;
+      json[r'newAndRising'] = this.newAndRising;
+      json[r'score'] = this.score;
+      json[r'play'] = this.play;
     return json;
   }
 
   /// Returns a new [GetWorldPlazaResponseDataFeatured] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldPlazaResponseDataFeatured fromJson(dynamic value) {
+  static GetWorldPlazaResponseDataFeatured? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'genre'), 'Required key "GetWorldPlazaResponseDataFeatured[genre]" is missing from JSON.');
+        assert(json[r'genre'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[genre]" has a null value in JSON.');
+        assert(json.containsKey(r'devices'), 'Required key "GetWorldPlazaResponseDataFeatured[devices]" is missing from JSON.');
+        assert(json[r'devices'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[devices]" has a null value in JSON.');
+        assert(json.containsKey(r'up'), 'Required key "GetWorldPlazaResponseDataFeatured[up]" is missing from JSON.');
+        assert(json[r'up'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[up]" has a null value in JSON.');
+        assert(json.containsKey(r'down'), 'Required key "GetWorldPlazaResponseDataFeatured[down]" is missing from JSON.');
+        assert(json[r'down'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[down]" has a null value in JSON.');
+        assert(json.containsKey(r'favorites'), 'Required key "GetWorldPlazaResponseDataFeatured[favorites]" is missing from JSON.');
+        assert(json[r'favorites'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[favorites]" has a null value in JSON.');
+        assert(json.containsKey(r'sponsored'), 'Required key "GetWorldPlazaResponseDataFeatured[sponsored]" is missing from JSON.');
+        assert(json[r'sponsored'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[sponsored]" has a null value in JSON.');
+        assert(json.containsKey(r'key'), 'Required key "GetWorldPlazaResponseDataFeatured[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[key]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "GetWorldPlazaResponseDataFeatured[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'row'), 'Required key "GetWorldPlazaResponseDataFeatured[row]" is missing from JSON.');
+        assert(json[r'row'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[row]" has a null value in JSON.');
+        assert(json.containsKey(r'slot'), 'Required key "GetWorldPlazaResponseDataFeatured[slot]" is missing from JSON.');
+        assert(json[r'slot'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[slot]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "GetWorldPlazaResponseDataFeatured[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[title]" has a null value in JSON.');
+        assert(json.containsKey(r'subtitle'), 'Required key "GetWorldPlazaResponseDataFeatured[subtitle]" is missing from JSON.');
+        assert(json[r'subtitle'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[subtitle]" has a null value in JSON.');
+        assert(json.containsKey(r'rating'), 'Required key "GetWorldPlazaResponseDataFeatured[rating]" is missing from JSON.');
+        assert(json[r'rating'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[rating]" has a null value in JSON.');
+        assert(json.containsKey(r'ccu'), 'Required key "GetWorldPlazaResponseDataFeatured[ccu]" is missing from JSON.');
+        assert(json[r'ccu'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[ccu]" has a null value in JSON.');
+        assert(json.containsKey(r'friends'), 'Required key "GetWorldPlazaResponseDataFeatured[friends]" is missing from JSON.');
+        assert(json[r'friends'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[friends]" has a null value in JSON.');
+        assert(json.containsKey(r'friendsCount'), 'Required key "GetWorldPlazaResponseDataFeatured[friendsCount]" is missing from JSON.');
+        assert(json[r'friendsCount'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[friendsCount]" has a null value in JSON.');
+        assert(json.containsKey(r'firstParty'), 'Required key "GetWorldPlazaResponseDataFeatured[firstParty]" is missing from JSON.');
+        assert(json[r'firstParty'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[firstParty]" has a null value in JSON.');
+        assert(json.containsKey(r'newAndRising'), 'Required key "GetWorldPlazaResponseDataFeatured[newAndRising]" is missing from JSON.');
+        assert(json[r'newAndRising'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[newAndRising]" has a null value in JSON.');
+        assert(json.containsKey(r'score'), 'Required key "GetWorldPlazaResponseDataFeatured[score]" is missing from JSON.');
+        assert(json[r'score'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[score]" has a null value in JSON.');
+        assert(json.containsKey(r'play'), 'Required key "GetWorldPlazaResponseDataFeatured[play]" is missing from JSON.');
+        assert(json[r'play'] != null, 'Required key "GetWorldPlazaResponseDataFeatured[play]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldPlazaResponseDataFeatured(
-        genre: GetWorldPlazaResponseDataFeaturedGenreEnum.fromJson(json[r'genre']),
-        devices: json[r'devices'] is List
-          ? (json[r'devices'] as List).cast<String>()
-          : null,
+        genre: GetWorldPlazaResponseDataFeaturedGenreEnum.fromJson(json[r'genre'])!,
+        devices: json[r'devices'] is Iterable
+            ? (json[r'devices'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         maxPlayers: json[r'maxPlayers'] == null
-          ? null
-          : num.parse(json[r'maxPlayers'].toString()),
-        up: json[r'up'] == null
-          ? null
-          : num.parse(json[r'up'].toString()),
-        down: json[r'down'] == null
-          ? null
-          : num.parse(json[r'down'].toString()),
+            ? null
+            : num.parse('${json[r'maxPlayers']}'),
+        up: num.parse('${json[r'up']}'),
+        down: num.parse('${json[r'down']}'),
         thumbsUp: json[r'thumbsUp'] == null
-          ? null
-          : num.parse(json[r'thumbsUp'].toString()),
-        favorites: json[r'favorites'] == null
-          ? null
-          : num.parse(json[r'favorites'].toString()),
-        sponsored: mapValueOfType<bool>(json, r'sponsored'),
+            ? null
+            : num.parse('${json[r'thumbsUp']}'),
+        favorites: num.parse('${json[r'favorites']}'),
+        sponsored: mapValueOfType<bool>(json, r'sponsored')!,
         label: mapValueOfType<String>(json, r'label'),
         campaignId: mapValueOfType<String>(json, r'campaignId'),
         shop: UsernameHref.fromJson(json[r'shop']),
         icon: mapValueOfType<String>(json, r'icon'),
-        key: mapValueOfType<String>(json, r'key'),
-        kind: GetWorldPlazaResponseDataFeaturedKindEnum.fromJson(json[r'kind']),
-        row: GetWorldPlazaResponseDataFeaturedRowEnum.fromJson(json[r'row']),
-        slot: json[r'slot'] == null
-          ? null
-          : num.parse(json[r'slot'].toString()),
-        title: mapValueOfType<String>(json, r'title'),
-        subtitle: mapValueOfType<String>(json, r'subtitle'),
+        key: mapValueOfType<String>(json, r'key')!,
+        kind: GetWorldPlazaResponseDataFeaturedKindEnum.fromJson(json[r'kind'])!,
+        row: GetWorldPlazaResponseDataFeaturedRowEnum.fromJson(json[r'row'])!,
+        slot: num.parse('${json[r'slot']}'),
+        title: mapValueOfType<String>(json, r'title')!,
+        subtitle: mapValueOfType<String>(json, r'subtitle')!,
         thumbnail: mapValueOfType<String>(json, r'thumbnail'),
-        rating: GetWorldPlazaResponseDataFeaturedRatingEnum.fromJson(json[r'rating']),
-        descriptors: json[r'descriptors'] is List
-          ? (json[r'descriptors'] as List).cast<String>()
-          : null,
+        rating: GetWorldPlazaResponseDataFeaturedRatingEnum.fromJson(json[r'rating'])!,
+        descriptors: json[r'descriptors'] is Iterable
+            ? (json[r'descriptors'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         stars: AverageCount2.fromJson(json[r'stars']),
-        ccu: json[r'ccu'] == null
-          ? null
-          : num.parse(json[r'ccu'].toString()),
+        ccu: num.parse('${json[r'ccu']}'),
         friends: UserIdName.listFromJson(json[r'friends']),
-        friendsCount: json[r'friendsCount'] == null
-          ? null
-          : num.parse(json[r'friendsCount'].toString()),
-        firstParty: mapValueOfType<bool>(json, r'firstParty'),
-        newAndRising: mapValueOfType<bool>(json, r'newAndRising'),
-        score: json[r'score'] == null
-          ? null
-          : num.parse(json[r'score'].toString()),
-        play: HrefPlace.fromJson(json[r'play']),
+        friendsCount: num.parse('${json[r'friendsCount']}'),
+        firstParty: mapValueOfType<bool>(json, r'firstParty')!,
+        newAndRising: mapValueOfType<bool>(json, r'newAndRising')!,
+        score: num.parse('${json[r'score']}'),
+        play: HrefPlace.fromJson(json[r'play'])!,
       );
     }
     return null;
   }
 
-  static List<GetWorldPlazaResponseDataFeatured> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPlazaResponseDataFeatured.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPlazaResponseDataFeatured>[];
+  static List<GetWorldPlazaResponseDataFeatured> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPlazaResponseDataFeatured>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPlazaResponseDataFeatured.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldPlazaResponseDataFeatured> mapFromJson(dynamic json) {
     final map = <String, GetWorldPlazaResponseDataFeatured>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldPlazaResponseDataFeatured.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldPlazaResponseDataFeatured.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldPlazaResponseDataFeatured-objects as value to a dart map
-  static Map<String, List<GetWorldPlazaResponseDataFeatured>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldPlazaResponseDataFeatured>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldPlazaResponseDataFeatured>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldPlazaResponseDataFeatured.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldPlazaResponseDataFeatured.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'genre',
+    'devices',
+    'up',
+    'down',
+    'favorites',
+    'sponsored',
+    'key',
+    'kind',
+    'row',
+    'slot',
+    'title',
+    'subtitle',
+    'rating',
+    'ccu',
+    'friends',
+    'friendsCount',
+    'firstParty',
+    'newAndRising',
+    'score',
+    'play',
+  };
 }
 
 
-class GetWorldPlazaResponseDataFeaturedGenreEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldPlazaResponseDataFeaturedGenreEnum._(this.value);
+enum GetWorldPlazaResponseDataFeaturedGenreEnum {
+  shopping._(r'shopping'),
+  other._(r'other'),
+  social._(r'social'),
+  strategy._(r'strategy'),
+  hangout._(r'hangout'),
+  simulation._(r'simulation'),
+  obby._(r'obby'),
+  adventure._(r'adventure'),
+  roleplay._(r'roleplay'),
+  sports._(r'sports'),
+  arcade._(r'arcade'),
+  cardGames._(r'card_games'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldPlazaResponseDataFeaturedGenreEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const shopping = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'shopping');
-  static const other = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'other');
-  static const social = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'social');
-  static const strategy = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'strategy');
-  static const hangout = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'hangout');
-  static const simulation = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'simulation');
-  static const obby = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'obby');
-  static const adventure = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'adventure');
-  static const roleplay = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'roleplay');
-  static const sports = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'sports');
-  static const arcade = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'arcade');
-  static const cardGames = GetWorldPlazaResponseDataFeaturedGenreEnum._(r'card_games');
+  /// Returns the instance of [GetWorldPlazaResponseDataFeaturedGenreEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldPlazaResponseDataFeaturedGenreEnum? fromJson(dynamic value) => GetWorldPlazaResponseDataFeaturedGenreEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldPlazaResponseDataFeaturedGenreEnum].
-  static const values = <GetWorldPlazaResponseDataFeaturedGenreEnum>[
-    shopping,
-    other,
-    social,
-    strategy,
-    hangout,
-    simulation,
-    obby,
-    adventure,
-    roleplay,
-    sports,
-    arcade,
-    cardGames,
-  ];
-
-  static GetWorldPlazaResponseDataFeaturedGenreEnum fromJson(dynamic value) =>
-    GetWorldPlazaResponseDataFeaturedGenreEnumTypeTransformer().decode(value);
-
-  static List<GetWorldPlazaResponseDataFeaturedGenreEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPlazaResponseDataFeaturedGenreEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPlazaResponseDataFeaturedGenreEnum>[];
+  /// Returns a [List] containing instances of [GetWorldPlazaResponseDataFeaturedGenreEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldPlazaResponseDataFeaturedGenreEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPlazaResponseDataFeaturedGenreEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPlazaResponseDataFeaturedGenreEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldPlazaResponseDataFeaturedGenreEnum] to String,
@@ -387,9 +468,10 @@ class GetWorldPlazaResponseDataFeaturedGenreEnumTypeTransformer {
 
   const GetWorldPlazaResponseDataFeaturedGenreEnumTypeTransformer._();
 
-  String encode(GetWorldPlazaResponseDataFeaturedGenreEnum data) => data.value;
+  String encode(GetWorldPlazaResponseDataFeaturedGenreEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldPlazaResponseDataFeaturedGenreEnum.
+  /// Returns the instance of [GetWorldPlazaResponseDataFeaturedGenreEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -397,9 +479,12 @@ class GetWorldPlazaResponseDataFeaturedGenreEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldPlazaResponseDataFeaturedGenreEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldPlazaResponseDataFeaturedGenreEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldPlazaResponseDataFeaturedGenreEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'shopping': return GetWorldPlazaResponseDataFeaturedGenreEnum.shopping;
         case r'other': return GetWorldPlazaResponseDataFeaturedGenreEnum.other;
         case r'social': return GetWorldPlazaResponseDataFeaturedGenreEnum.social;
@@ -413,7 +498,7 @@ class GetWorldPlazaResponseDataFeaturedGenreEnumTypeTransformer {
         case r'arcade': return GetWorldPlazaResponseDataFeaturedGenreEnum.arcade;
         case r'card_games': return GetWorldPlazaResponseDataFeaturedGenreEnum.cardGames;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -421,44 +506,49 @@ class GetWorldPlazaResponseDataFeaturedGenreEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldPlazaResponseDataFeaturedGenreEnumTypeTransformer] instance.
-  static GetWorldPlazaResponseDataFeaturedGenreEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldPlazaResponseDataFeaturedGenreEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldPlazaResponseDataFeaturedKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldPlazaResponseDataFeaturedKindEnum._(this.value);
+enum GetWorldPlazaResponseDataFeaturedKindEnum {
+  worlds._(r'worlds'),
+  classic._(r'classic'),
+  firstParty._(r'first_party'),
+  tcgTable._(r'tcg_table'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldPlazaResponseDataFeaturedKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const worlds = GetWorldPlazaResponseDataFeaturedKindEnum._(r'worlds');
-  static const classic = GetWorldPlazaResponseDataFeaturedKindEnum._(r'classic');
-  static const firstParty = GetWorldPlazaResponseDataFeaturedKindEnum._(r'first_party');
-  static const tcgTable = GetWorldPlazaResponseDataFeaturedKindEnum._(r'tcg_table');
+  /// Returns the instance of [GetWorldPlazaResponseDataFeaturedKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldPlazaResponseDataFeaturedKindEnum? fromJson(dynamic value) => GetWorldPlazaResponseDataFeaturedKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldPlazaResponseDataFeaturedKindEnum].
-  static const values = <GetWorldPlazaResponseDataFeaturedKindEnum>[
-    worlds,
-    classic,
-    firstParty,
-    tcgTable,
-  ];
-
-  static GetWorldPlazaResponseDataFeaturedKindEnum fromJson(dynamic value) =>
-    GetWorldPlazaResponseDataFeaturedKindEnumTypeTransformer().decode(value);
-
-  static List<GetWorldPlazaResponseDataFeaturedKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPlazaResponseDataFeaturedKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPlazaResponseDataFeaturedKindEnum>[];
+  /// Returns a [List] containing instances of [GetWorldPlazaResponseDataFeaturedKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldPlazaResponseDataFeaturedKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPlazaResponseDataFeaturedKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPlazaResponseDataFeaturedKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldPlazaResponseDataFeaturedKindEnum] to String,
@@ -468,9 +558,10 @@ class GetWorldPlazaResponseDataFeaturedKindEnumTypeTransformer {
 
   const GetWorldPlazaResponseDataFeaturedKindEnumTypeTransformer._();
 
-  String encode(GetWorldPlazaResponseDataFeaturedKindEnum data) => data.value;
+  String encode(GetWorldPlazaResponseDataFeaturedKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldPlazaResponseDataFeaturedKindEnum.
+  /// Returns the instance of [GetWorldPlazaResponseDataFeaturedKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -478,15 +569,18 @@ class GetWorldPlazaResponseDataFeaturedKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldPlazaResponseDataFeaturedKindEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldPlazaResponseDataFeaturedKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldPlazaResponseDataFeaturedKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'worlds': return GetWorldPlazaResponseDataFeaturedKindEnum.worlds;
         case r'classic': return GetWorldPlazaResponseDataFeaturedKindEnum.classic;
         case r'first_party': return GetWorldPlazaResponseDataFeaturedKindEnum.firstParty;
         case r'tcg_table': return GetWorldPlazaResponseDataFeaturedKindEnum.tcgTable;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -494,44 +588,49 @@ class GetWorldPlazaResponseDataFeaturedKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldPlazaResponseDataFeaturedKindEnumTypeTransformer] instance.
-  static GetWorldPlazaResponseDataFeaturedKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldPlazaResponseDataFeaturedKindEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldPlazaResponseDataFeaturedRowEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldPlazaResponseDataFeaturedRowEnum._(this.value);
+enum GetWorldPlazaResponseDataFeaturedRowEnum {
+  new_._(r'new'),
+  top._(r'top'),
+  friends._(r'friends'),
+  more._(r'more'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldPlazaResponseDataFeaturedRowEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const new_ = GetWorldPlazaResponseDataFeaturedRowEnum._(r'new');
-  static const top = GetWorldPlazaResponseDataFeaturedRowEnum._(r'top');
-  static const friends = GetWorldPlazaResponseDataFeaturedRowEnum._(r'friends');
-  static const more = GetWorldPlazaResponseDataFeaturedRowEnum._(r'more');
+  /// Returns the instance of [GetWorldPlazaResponseDataFeaturedRowEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldPlazaResponseDataFeaturedRowEnum? fromJson(dynamic value) => GetWorldPlazaResponseDataFeaturedRowEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldPlazaResponseDataFeaturedRowEnum].
-  static const values = <GetWorldPlazaResponseDataFeaturedRowEnum>[
-    new_,
-    top,
-    friends,
-    more,
-  ];
-
-  static GetWorldPlazaResponseDataFeaturedRowEnum fromJson(dynamic value) =>
-    GetWorldPlazaResponseDataFeaturedRowEnumTypeTransformer().decode(value);
-
-  static List<GetWorldPlazaResponseDataFeaturedRowEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPlazaResponseDataFeaturedRowEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPlazaResponseDataFeaturedRowEnum>[];
+  /// Returns a [List] containing instances of [GetWorldPlazaResponseDataFeaturedRowEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldPlazaResponseDataFeaturedRowEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPlazaResponseDataFeaturedRowEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPlazaResponseDataFeaturedRowEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldPlazaResponseDataFeaturedRowEnum] to String,
@@ -541,9 +640,10 @@ class GetWorldPlazaResponseDataFeaturedRowEnumTypeTransformer {
 
   const GetWorldPlazaResponseDataFeaturedRowEnumTypeTransformer._();
 
-  String encode(GetWorldPlazaResponseDataFeaturedRowEnum data) => data.value;
+  String encode(GetWorldPlazaResponseDataFeaturedRowEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldPlazaResponseDataFeaturedRowEnum.
+  /// Returns the instance of [GetWorldPlazaResponseDataFeaturedRowEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -551,15 +651,18 @@ class GetWorldPlazaResponseDataFeaturedRowEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldPlazaResponseDataFeaturedRowEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldPlazaResponseDataFeaturedRowEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldPlazaResponseDataFeaturedRowEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'new': return GetWorldPlazaResponseDataFeaturedRowEnum.new_;
         case r'top': return GetWorldPlazaResponseDataFeaturedRowEnum.top;
         case r'friends': return GetWorldPlazaResponseDataFeaturedRowEnum.friends;
         case r'more': return GetWorldPlazaResponseDataFeaturedRowEnum.more;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -567,42 +670,48 @@ class GetWorldPlazaResponseDataFeaturedRowEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldPlazaResponseDataFeaturedRowEnumTypeTransformer] instance.
-  static GetWorldPlazaResponseDataFeaturedRowEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldPlazaResponseDataFeaturedRowEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldPlazaResponseDataFeaturedRatingEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldPlazaResponseDataFeaturedRatingEnum._(this.value);
+enum GetWorldPlazaResponseDataFeaturedRatingEnum {
+  everyone._(r'everyone'),
+  teen._(r'teen'),
+  mature._(r'mature'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldPlazaResponseDataFeaturedRatingEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const everyone = GetWorldPlazaResponseDataFeaturedRatingEnum._(r'everyone');
-  static const teen = GetWorldPlazaResponseDataFeaturedRatingEnum._(r'teen');
-  static const mature = GetWorldPlazaResponseDataFeaturedRatingEnum._(r'mature');
+  /// Returns the instance of [GetWorldPlazaResponseDataFeaturedRatingEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldPlazaResponseDataFeaturedRatingEnum? fromJson(dynamic value) => GetWorldPlazaResponseDataFeaturedRatingEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldPlazaResponseDataFeaturedRatingEnum].
-  static const values = <GetWorldPlazaResponseDataFeaturedRatingEnum>[
-    everyone,
-    teen,
-    mature,
-  ];
-
-  static GetWorldPlazaResponseDataFeaturedRatingEnum fromJson(dynamic value) =>
-    GetWorldPlazaResponseDataFeaturedRatingEnumTypeTransformer().decode(value);
-
-  static List<GetWorldPlazaResponseDataFeaturedRatingEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPlazaResponseDataFeaturedRatingEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPlazaResponseDataFeaturedRatingEnum>[];
+  /// Returns a [List] containing instances of [GetWorldPlazaResponseDataFeaturedRatingEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldPlazaResponseDataFeaturedRatingEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPlazaResponseDataFeaturedRatingEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPlazaResponseDataFeaturedRatingEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldPlazaResponseDataFeaturedRatingEnum] to String,
@@ -612,9 +721,10 @@ class GetWorldPlazaResponseDataFeaturedRatingEnumTypeTransformer {
 
   const GetWorldPlazaResponseDataFeaturedRatingEnumTypeTransformer._();
 
-  String encode(GetWorldPlazaResponseDataFeaturedRatingEnum data) => data.value;
+  String encode(GetWorldPlazaResponseDataFeaturedRatingEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldPlazaResponseDataFeaturedRatingEnum.
+  /// Returns the instance of [GetWorldPlazaResponseDataFeaturedRatingEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -622,14 +732,17 @@ class GetWorldPlazaResponseDataFeaturedRatingEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldPlazaResponseDataFeaturedRatingEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldPlazaResponseDataFeaturedRatingEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldPlazaResponseDataFeaturedRatingEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'everyone': return GetWorldPlazaResponseDataFeaturedRatingEnum.everyone;
         case r'teen': return GetWorldPlazaResponseDataFeaturedRatingEnum.teen;
         case r'mature': return GetWorldPlazaResponseDataFeaturedRatingEnum.mature;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -637,8 +750,8 @@ class GetWorldPlazaResponseDataFeaturedRatingEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldPlazaResponseDataFeaturedRatingEnumTypeTransformer] instance.
-  static GetWorldPlazaResponseDataFeaturedRatingEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldPlazaResponseDataFeaturedRatingEnumTypeTransformer? _instance;
 }
 
 

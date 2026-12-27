@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class ListWorldExperiencePlacePublishesItemChecks {
   /// Returns a new [ListWorldExperiencePlacePublishesItemChecks] instance.
   ListWorldExperiencePlacePublishesItemChecks({
-    @required this.blocking,
-    @required this.warnings,
+    required this.blocking,
+    required this.warnings,
     this.problems = const [],
-    @required this.scriptsChanged,
+    required this.scriptsChanged,
     this.scan,
   });
 
@@ -28,36 +28,38 @@ class ListWorldExperiencePlacePublishesItemChecks {
 
   bool scriptsChanged;
 
-  ListWorldExperiencePlacePublishesItemChecksScan scan;
+  ListWorldExperiencePlacePublishesItemChecksScan? scan;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldExperiencePlacePublishesItemChecks &&
-     other.blocking == blocking &&
-     other.warnings == warnings &&
-     other.problems == problems &&
-     other.scriptsChanged == scriptsChanged &&
-     other.scan == scan;
+    other.blocking == blocking &&
+    other.warnings == warnings &&
+    _deepEquality.equals(other.problems, problems) &&
+    other.scriptsChanged == scriptsChanged &&
+    other.scan == scan;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (blocking == null ? 0 : blocking.hashCode) +
-    (warnings == null ? 0 : warnings.hashCode) +
-    (problems == null ? 0 : problems.hashCode) +
-    (scriptsChanged == null ? 0 : scriptsChanged.hashCode) +
-    (scan == null ? 0 : scan.hashCode);
+    // ignore: unnecessary_parenthesis
+    (blocking.hashCode) +
+    (warnings.hashCode) +
+    (problems.hashCode) +
+    (scriptsChanged.hashCode) +
+    (scan == null ? 0 : scan!.hashCode);
 
   @override
   String toString() => 'ListWorldExperiencePlacePublishesItemChecks[blocking=$blocking, warnings=$warnings, problems=$problems, scriptsChanged=$scriptsChanged, scan=$scan]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'blocking'] = blocking;
-      json[r'warnings'] = warnings;
-      json[r'problems'] = problems;
-      json[r'scriptsChanged'] = scriptsChanged;
-    if (scan != null) {
-      json[r'scan'] = scan;
+      json[r'blocking'] = this.blocking;
+      json[r'warnings'] = this.warnings;
+      json[r'problems'] = this.problems;
+      json[r'scriptsChanged'] = this.scriptsChanged;
+    if (this.scan != null) {
+      json[r'scan'] = this.scan;
+    } else {
+      json[r'scan'] = null;
     }
     return json;
   }
@@ -65,54 +67,82 @@ class ListWorldExperiencePlacePublishesItemChecks {
   /// Returns a new [ListWorldExperiencePlacePublishesItemChecks] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldExperiencePlacePublishesItemChecks fromJson(dynamic value) {
+  static ListWorldExperiencePlacePublishesItemChecks? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'blocking'), 'Required key "ListWorldExperiencePlacePublishesItemChecks[blocking]" is missing from JSON.');
+        assert(json[r'blocking'] != null, 'Required key "ListWorldExperiencePlacePublishesItemChecks[blocking]" has a null value in JSON.');
+        assert(json.containsKey(r'warnings'), 'Required key "ListWorldExperiencePlacePublishesItemChecks[warnings]" is missing from JSON.');
+        assert(json[r'warnings'] != null, 'Required key "ListWorldExperiencePlacePublishesItemChecks[warnings]" has a null value in JSON.');
+        assert(json.containsKey(r'problems'), 'Required key "ListWorldExperiencePlacePublishesItemChecks[problems]" is missing from JSON.');
+        assert(json[r'problems'] != null, 'Required key "ListWorldExperiencePlacePublishesItemChecks[problems]" has a null value in JSON.');
+        assert(json.containsKey(r'scriptsChanged'), 'Required key "ListWorldExperiencePlacePublishesItemChecks[scriptsChanged]" is missing from JSON.');
+        assert(json[r'scriptsChanged'] != null, 'Required key "ListWorldExperiencePlacePublishesItemChecks[scriptsChanged]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorldExperiencePlacePublishesItemChecks(
-        blocking: json[r'blocking'] == null
-          ? null
-          : num.parse(json[r'blocking'].toString()),
-        warnings: json[r'warnings'] == null
-          ? null
-          : num.parse(json[r'warnings'].toString()),
-        problems: json[r'problems'] is List ? (json[r'problems'] as List).cast<Map<String, Object>>() : const [],
-        scriptsChanged: mapValueOfType<bool>(json, r'scriptsChanged'),
+        blocking: num.parse('${json[r'blocking']}'),
+        warnings: num.parse('${json[r'warnings']}'),
+        problems: json[r'problems'] is List ? (json[r'problems'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
+        scriptsChanged: mapValueOfType<bool>(json, r'scriptsChanged')!,
         scan: ListWorldExperiencePlacePublishesItemChecksScan.fromJson(json[r'scan']),
       );
     }
     return null;
   }
 
-  static List<ListWorldExperiencePlacePublishesItemChecks> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldExperiencePlacePublishesItemChecks.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldExperiencePlacePublishesItemChecks>[];
+  static List<ListWorldExperiencePlacePublishesItemChecks> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldExperiencePlacePublishesItemChecks>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldExperiencePlacePublishesItemChecks.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldExperiencePlacePublishesItemChecks> mapFromJson(dynamic json) {
     final map = <String, ListWorldExperiencePlacePublishesItemChecks>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldExperiencePlacePublishesItemChecks.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldExperiencePlacePublishesItemChecks.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldExperiencePlacePublishesItemChecks-objects as value to a dart map
-  static Map<String, List<ListWorldExperiencePlacePublishesItemChecks>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldExperiencePlacePublishesItemChecks>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldExperiencePlacePublishesItemChecks>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldExperiencePlacePublishesItemChecks.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldExperiencePlacePublishesItemChecks.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'blocking',
+    'warnings',
+    'problems',
+    'scriptsChanged',
+  };
 }
 

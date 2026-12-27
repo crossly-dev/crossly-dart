@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,36 +11,42 @@
 part of openapi.api;
 
 
-class ListShowroomItemSearchItemBadgesItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListShowroomItemSearchItemBadgesItem._(this.value);
+enum ListShowroomItemSearchItemBadgesItem {
+  listed._(r'listed'),
+  passport._(r'passport'),
+  multiUnit._(r'multi_unit'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListShowroomItemSearchItemBadgesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const listed = ListShowroomItemSearchItemBadgesItem._(r'listed');
-  static const passport = ListShowroomItemSearchItemBadgesItem._(r'passport');
-  static const multiUnit = ListShowroomItemSearchItemBadgesItem._(r'multi_unit');
+  /// Returns the instance of [ListShowroomItemSearchItemBadgesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListShowroomItemSearchItemBadgesItem? fromJson(dynamic value) => ListShowroomItemSearchItemBadgesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListShowroomItemSearchItemBadgesItem].
-  static const values = <ListShowroomItemSearchItemBadgesItem>[
-    listed,
-    passport,
-    multiUnit,
-  ];
-
-  static ListShowroomItemSearchItemBadgesItem fromJson(dynamic value) =>
-    ListShowroomItemSearchItemBadgesItemTypeTransformer().decode(value);
-
-  static List<ListShowroomItemSearchItemBadgesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListShowroomItemSearchItemBadgesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListShowroomItemSearchItemBadgesItem>[];
+  /// Returns a [List] containing instances of [ListShowroomItemSearchItemBadgesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListShowroomItemSearchItemBadgesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListShowroomItemSearchItemBadgesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListShowroomItemSearchItemBadgesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListShowroomItemSearchItemBadgesItem] to String,
@@ -50,9 +56,11 @@ class ListShowroomItemSearchItemBadgesItemTypeTransformer {
 
   const ListShowroomItemSearchItemBadgesItemTypeTransformer._();
 
-  String encode(ListShowroomItemSearchItemBadgesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListShowroomItemSearchItemBadgesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListShowroomItemSearchItemBadgesItem.
+  /// Returns the instance of [ListShowroomItemSearchItemBadgesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -60,14 +68,17 @@ class ListShowroomItemSearchItemBadgesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListShowroomItemSearchItemBadgesItem decode(dynamic data, {bool allowNull}) {
+  ListShowroomItemSearchItemBadgesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListShowroomItemSearchItemBadgesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'listed': return ListShowroomItemSearchItemBadgesItem.listed;
         case r'passport': return ListShowroomItemSearchItemBadgesItem.passport;
         case r'multi_unit': return ListShowroomItemSearchItemBadgesItem.multiUnit;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -75,7 +86,7 @@ class ListShowroomItemSearchItemBadgesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListShowroomItemSearchItemBadgesItemTypeTransformer] instance.
-  static ListShowroomItemSearchItemBadgesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListShowroomItemSearchItemBadgesItemTypeTransformer? _instance;
 }
 

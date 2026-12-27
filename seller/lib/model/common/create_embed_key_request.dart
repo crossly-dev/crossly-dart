@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateEmbedKeyRequest {
   /// Returns a new [CreateEmbedKeyRequest] instance.
   CreateEmbedKeyRequest({
-    @required this.name,
+    required this.name,
     this.allowedOrigins = const [],
     this.environment,
   });
@@ -24,33 +24,33 @@ class CreateEmbedKeyRequest {
   /// Origins permitted to use this key, e.g. [\"https://shop.example.com\"]. LEAVE EMPTY to allow any origin — necessary when embedding on a platform whose domain you do not control, and the reason this is not locked by default.
   List<String> allowedOrigins;
 
-  /// Omit for this server's own: live on crossly.net, test on sandbox.crossly.net. The other one is refused.
-  CreateEmbedKeyRequestEnvironmentEnum environment;
+  /// Omit for live. A test key serves a sandbox seller only (https://crossly.net/docs/api-app-sandbox); asking for one on a live account is 403 credential_environment_mismatch.
+  CreateEmbedKeyRequestEnvironmentEnum? environment;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateEmbedKeyRequest &&
-     other.name == name &&
-     other.allowedOrigins == allowedOrigins &&
-     other.environment == environment;
+    other.name == name &&
+    _deepEquality.equals(other.allowedOrigins, allowedOrigins) &&
+    other.environment == environment;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (allowedOrigins == null ? 0 : allowedOrigins.hashCode) +
-    (environment == null ? 0 : environment.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name.hashCode) +
+    (allowedOrigins.hashCode) +
+    (environment == null ? 0 : environment!.hashCode);
 
   @override
   String toString() => 'CreateEmbedKeyRequest[name=$name, allowedOrigins=$allowedOrigins, environment=$environment]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'name'] = name;
-    if (allowedOrigins != null) {
-      json[r'allowedOrigins'] = allowedOrigins;
-    }
-    if (environment != null) {
-      json[r'environment'] = environment;
+      json[r'name'] = this.name;
+      json[r'allowedOrigins'] = this.allowedOrigins;
+    if (this.environment != null) {
+      json[r'environment'] = this.environment;
+    } else {
+      json[r'environment'] = null;
     }
     return json;
   }
@@ -58,82 +58,112 @@ class CreateEmbedKeyRequest {
   /// Returns a new [CreateEmbedKeyRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateEmbedKeyRequest fromJson(dynamic value) {
+  static CreateEmbedKeyRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'name'), 'Required key "CreateEmbedKeyRequest[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreateEmbedKeyRequest[name]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateEmbedKeyRequest(
-        name: mapValueOfType<String>(json, r'name'),
-        allowedOrigins: json[r'allowedOrigins'] is List
-          ? (json[r'allowedOrigins'] as List).cast<String>()
-          : null,
+        name: mapValueOfType<String>(json, r'name')!,
+        allowedOrigins: json[r'allowedOrigins'] is Iterable
+            ? (json[r'allowedOrigins'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         environment: CreateEmbedKeyRequestEnvironmentEnum.fromJson(json[r'environment']),
       );
     }
     return null;
   }
 
-  static List<CreateEmbedKeyRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateEmbedKeyRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateEmbedKeyRequest>[];
+  static List<CreateEmbedKeyRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateEmbedKeyRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateEmbedKeyRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateEmbedKeyRequest> mapFromJson(dynamic json) {
     final map = <String, CreateEmbedKeyRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateEmbedKeyRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateEmbedKeyRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateEmbedKeyRequest-objects as value to a dart map
-  static Map<String, List<CreateEmbedKeyRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateEmbedKeyRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateEmbedKeyRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateEmbedKeyRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateEmbedKeyRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'name',
+  };
 }
 
-/// Omit for this server's own: live on crossly.net, test on sandbox.crossly.net. The other one is refused.
-class CreateEmbedKeyRequestEnvironmentEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateEmbedKeyRequestEnvironmentEnum._(this.value);
+/// Omit for live. A test key serves a sandbox seller only (https://crossly.net/docs/api-app-sandbox); asking for one on a live account is 403 credential_environment_mismatch.
+enum CreateEmbedKeyRequestEnvironmentEnum {
+  live._(r'live'),
+  test._(r'test'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateEmbedKeyRequestEnvironmentEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const live = CreateEmbedKeyRequestEnvironmentEnum._(r'live');
-  static const test = CreateEmbedKeyRequestEnvironmentEnum._(r'test');
+  /// Returns the instance of [CreateEmbedKeyRequestEnvironmentEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateEmbedKeyRequestEnvironmentEnum? fromJson(dynamic value) => CreateEmbedKeyRequestEnvironmentEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateEmbedKeyRequestEnvironmentEnum].
-  static const values = <CreateEmbedKeyRequestEnvironmentEnum>[
-    live,
-    test,
-  ];
-
-  static CreateEmbedKeyRequestEnvironmentEnum fromJson(dynamic value) =>
-    CreateEmbedKeyRequestEnvironmentEnumTypeTransformer().decode(value);
-
-  static List<CreateEmbedKeyRequestEnvironmentEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateEmbedKeyRequestEnvironmentEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateEmbedKeyRequestEnvironmentEnum>[];
+  /// Returns a [List] containing instances of [CreateEmbedKeyRequestEnvironmentEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateEmbedKeyRequestEnvironmentEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateEmbedKeyRequestEnvironmentEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateEmbedKeyRequestEnvironmentEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateEmbedKeyRequestEnvironmentEnum] to String,
@@ -143,9 +173,10 @@ class CreateEmbedKeyRequestEnvironmentEnumTypeTransformer {
 
   const CreateEmbedKeyRequestEnvironmentEnumTypeTransformer._();
 
-  String encode(CreateEmbedKeyRequestEnvironmentEnum data) => data.value;
+  String encode(CreateEmbedKeyRequestEnvironmentEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateEmbedKeyRequestEnvironmentEnum.
+  /// Returns the instance of [CreateEmbedKeyRequestEnvironmentEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -153,13 +184,16 @@ class CreateEmbedKeyRequestEnvironmentEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateEmbedKeyRequestEnvironmentEnum decode(dynamic data, {bool allowNull}) {
+  CreateEmbedKeyRequestEnvironmentEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateEmbedKeyRequestEnvironmentEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'live': return CreateEmbedKeyRequestEnvironmentEnum.live;
         case r'test': return CreateEmbedKeyRequestEnvironmentEnum.test;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -167,8 +201,8 @@ class CreateEmbedKeyRequestEnvironmentEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateEmbedKeyRequestEnvironmentEnumTypeTransformer] instance.
-  static CreateEmbedKeyRequestEnvironmentEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateEmbedKeyRequestEnvironmentEnumTypeTransformer? _instance;
 }
 
 

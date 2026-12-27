@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,51 +13,59 @@ part of openapi.api;
 class GetAnalyticBenchmarkResponseDataByPlatformMetrics {
   /// Returns a new [GetAnalyticBenchmarkResponseDataByPlatformMetrics] instance.
   GetAnalyticBenchmarkResponseDataByPlatformMetrics({
-    this.medianDaysToSell,
-    this.takeRate,
-    this.sellThrough90d,
-    this.offerDiscount,
+    this.medianDaysToSell = const {},
+    this.takeRate = const {},
+    this.sellThrough90d = const {},
+    this.offerDiscount = const {},
   });
 
-  Map<String, Object> medianDaysToSell;
+  Map<String, Object>? medianDaysToSell;
 
-  Map<String, Object> takeRate;
+  Map<String, Object>? takeRate;
 
-  Map<String, Object> sellThrough90d;
+  Map<String, Object>? sellThrough90d;
 
-  Map<String, Object> offerDiscount;
+  Map<String, Object>? offerDiscount;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticBenchmarkResponseDataByPlatformMetrics &&
-     other.medianDaysToSell == medianDaysToSell &&
-     other.takeRate == takeRate &&
-     other.sellThrough90d == sellThrough90d &&
-     other.offerDiscount == offerDiscount;
+    _deepEquality.equals(other.medianDaysToSell, medianDaysToSell) &&
+    _deepEquality.equals(other.takeRate, takeRate) &&
+    _deepEquality.equals(other.sellThrough90d, sellThrough90d) &&
+    _deepEquality.equals(other.offerDiscount, offerDiscount);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (medianDaysToSell == null ? 0 : medianDaysToSell.hashCode) +
-    (takeRate == null ? 0 : takeRate.hashCode) +
-    (sellThrough90d == null ? 0 : sellThrough90d.hashCode) +
-    (offerDiscount == null ? 0 : offerDiscount.hashCode);
+    // ignore: unnecessary_parenthesis
+    (medianDaysToSell == null ? 0 : medianDaysToSell!.hashCode) +
+    (takeRate == null ? 0 : takeRate!.hashCode) +
+    (sellThrough90d == null ? 0 : sellThrough90d!.hashCode) +
+    (offerDiscount == null ? 0 : offerDiscount!.hashCode);
 
   @override
   String toString() => 'GetAnalyticBenchmarkResponseDataByPlatformMetrics[medianDaysToSell=$medianDaysToSell, takeRate=$takeRate, sellThrough90d=$sellThrough90d, offerDiscount=$offerDiscount]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (medianDaysToSell != null) {
-      json[r'medianDaysToSell'] = medianDaysToSell;
+    if (this.medianDaysToSell != null) {
+      json[r'medianDaysToSell'] = this.medianDaysToSell;
+    } else {
+      json[r'medianDaysToSell'] = null;
     }
-    if (takeRate != null) {
-      json[r'takeRate'] = takeRate;
+    if (this.takeRate != null) {
+      json[r'takeRate'] = this.takeRate;
+    } else {
+      json[r'takeRate'] = null;
     }
-    if (sellThrough90d != null) {
-      json[r'sellThrough90d'] = sellThrough90d;
+    if (this.sellThrough90d != null) {
+      json[r'sellThrough90d'] = this.sellThrough90d;
+    } else {
+      json[r'sellThrough90d'] = null;
     }
-    if (offerDiscount != null) {
-      json[r'offerDiscount'] = offerDiscount;
+    if (this.offerDiscount != null) {
+      json[r'offerDiscount'] = this.offerDiscount;
+    } else {
+      json[r'offerDiscount'] = null;
     }
     return json;
   }
@@ -65,49 +73,69 @@ class GetAnalyticBenchmarkResponseDataByPlatformMetrics {
   /// Returns a new [GetAnalyticBenchmarkResponseDataByPlatformMetrics] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticBenchmarkResponseDataByPlatformMetrics fromJson(dynamic value) {
+  static GetAnalyticBenchmarkResponseDataByPlatformMetrics? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetAnalyticBenchmarkResponseDataByPlatformMetrics(
-        medianDaysToSell: mapValueOfType<Map<String, Object>>(json, r'medianDaysToSell'),
-        takeRate: mapValueOfType<Map<String, Object>>(json, r'takeRate'),
-        sellThrough90d: mapValueOfType<Map<String, Object>>(json, r'sellThrough90d'),
-        offerDiscount: mapValueOfType<Map<String, Object>>(json, r'offerDiscount'),
+        medianDaysToSell: mapCastOfType<String, Object>(json, r'medianDaysToSell') ?? const {},
+        takeRate: mapCastOfType<String, Object>(json, r'takeRate') ?? const {},
+        sellThrough90d: mapCastOfType<String, Object>(json, r'sellThrough90d') ?? const {},
+        offerDiscount: mapCastOfType<String, Object>(json, r'offerDiscount') ?? const {},
       );
     }
     return null;
   }
 
-  static List<GetAnalyticBenchmarkResponseDataByPlatformMetrics> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticBenchmarkResponseDataByPlatformMetrics.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticBenchmarkResponseDataByPlatformMetrics>[];
+  static List<GetAnalyticBenchmarkResponseDataByPlatformMetrics> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticBenchmarkResponseDataByPlatformMetrics>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticBenchmarkResponseDataByPlatformMetrics.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticBenchmarkResponseDataByPlatformMetrics> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticBenchmarkResponseDataByPlatformMetrics>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticBenchmarkResponseDataByPlatformMetrics.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticBenchmarkResponseDataByPlatformMetrics.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticBenchmarkResponseDataByPlatformMetrics-objects as value to a dart map
-  static Map<String, List<GetAnalyticBenchmarkResponseDataByPlatformMetrics>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticBenchmarkResponseDataByPlatformMetrics>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticBenchmarkResponseDataByPlatformMetrics>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticBenchmarkResponseDataByPlatformMetrics.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticBenchmarkResponseDataByPlatformMetrics.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

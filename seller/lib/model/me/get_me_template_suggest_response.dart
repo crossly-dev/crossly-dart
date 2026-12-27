@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class GetMeTemplateSuggestResponse {
   /// Returns a new [GetMeTemplateSuggestResponse] instance.
   GetMeTemplateSuggestResponse({
-    @required this.template,
+    required this.template,
   });
 
   ListMeTemplatesItem template;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetMeTemplateSuggestResponse &&
-     other.template == template;
+    other.template == template;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (template == null ? 0 : template.hashCode);
+    // ignore: unnecessary_parenthesis
+    (template.hashCode);
 
   @override
   String toString() => 'GetMeTemplateSuggestResponse[template=$template]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'template'] = template;
+      json[r'template'] = this.template;
     return json;
   }
 
   /// Returns a new [GetMeTemplateSuggestResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetMeTemplateSuggestResponse fromJson(dynamic value) {
+  static GetMeTemplateSuggestResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'template'), 'Required key "GetMeTemplateSuggestResponse[template]" is missing from JSON.');
+        assert(json[r'template'] != null, 'Required key "GetMeTemplateSuggestResponse[template]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetMeTemplateSuggestResponse(
-        template: ListMeTemplatesItem.fromJson(json[r'template']),
+        template: ListMeTemplatesItem.fromJson(json[r'template'])!,
       );
     }
     return null;
   }
 
-  static List<GetMeTemplateSuggestResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetMeTemplateSuggestResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetMeTemplateSuggestResponse>[];
+  static List<GetMeTemplateSuggestResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetMeTemplateSuggestResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetMeTemplateSuggestResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetMeTemplateSuggestResponse> mapFromJson(dynamic json) {
     final map = <String, GetMeTemplateSuggestResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetMeTemplateSuggestResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetMeTemplateSuggestResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetMeTemplateSuggestResponse-objects as value to a dart map
-  static Map<String, List<GetMeTemplateSuggestResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetMeTemplateSuggestResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetMeTemplateSuggestResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetMeTemplateSuggestResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetMeTemplateSuggestResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'template',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class ListEmbedKeysItem {
   /// Returns a new [ListEmbedKeysItem] instance.
   ListEmbedKeysItem({
-    @required this.id,
-    @required this.key,
-    @required this.name,
+    required this.id,
+    required this.key,
+    required this.name,
     this.allowedOrigins = const [],
-    @required this.environment,
+    required this.environment,
     this.lastUsedAt,
-    @required this.createdAt,
+    required this.createdAt,
   });
 
   String id;
@@ -32,99 +32,139 @@ class ListEmbedKeysItem {
 
   String environment;
 
-  DateTime lastUsedAt;
+  DateTime? lastUsedAt;
 
   DateTime createdAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListEmbedKeysItem &&
-     other.id == id &&
-     other.key == key &&
-     other.name == name &&
-     other.allowedOrigins == allowedOrigins &&
-     other.environment == environment &&
-     other.lastUsedAt == lastUsedAt &&
-     other.createdAt == createdAt;
+    other.id == id &&
+    other.key == key &&
+    other.name == name &&
+    _deepEquality.equals(other.allowedOrigins, allowedOrigins) &&
+    other.environment == environment &&
+    other.lastUsedAt == lastUsedAt &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (key == null ? 0 : key.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (allowedOrigins == null ? 0 : allowedOrigins.hashCode) +
-    (environment == null ? 0 : environment.hashCode) +
-    (lastUsedAt == null ? 0 : lastUsedAt.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (key.hashCode) +
+    (name.hashCode) +
+    (allowedOrigins.hashCode) +
+    (environment.hashCode) +
+    (lastUsedAt == null ? 0 : lastUsedAt!.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'ListEmbedKeysItem[id=$id, key=$key, name=$name, allowedOrigins=$allowedOrigins, environment=$environment, lastUsedAt=$lastUsedAt, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'key'] = key;
-      json[r'name'] = name;
-      json[r'allowedOrigins'] = allowedOrigins;
-      json[r'environment'] = environment;
-    if (lastUsedAt != null) {
-      json[r'lastUsedAt'] = lastUsedAt.toUtc().toIso8601String();
+      json[r'id'] = this.id;
+      json[r'key'] = this.key;
+      json[r'name'] = this.name;
+      json[r'allowedOrigins'] = this.allowedOrigins;
+      json[r'environment'] = this.environment;
+    if (this.lastUsedAt != null) {
+      json[r'lastUsedAt'] = this.lastUsedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'lastUsedAt'] = null;
     }
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
     return json;
   }
 
   /// Returns a new [ListEmbedKeysItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListEmbedKeysItem fromJson(dynamic value) {
+  static ListEmbedKeysItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListEmbedKeysItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListEmbedKeysItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'key'), 'Required key "ListEmbedKeysItem[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "ListEmbedKeysItem[key]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListEmbedKeysItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListEmbedKeysItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'allowedOrigins'), 'Required key "ListEmbedKeysItem[allowedOrigins]" is missing from JSON.');
+        assert(json[r'allowedOrigins'] != null, 'Required key "ListEmbedKeysItem[allowedOrigins]" has a null value in JSON.');
+        assert(json.containsKey(r'environment'), 'Required key "ListEmbedKeysItem[environment]" is missing from JSON.');
+        assert(json[r'environment'] != null, 'Required key "ListEmbedKeysItem[environment]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListEmbedKeysItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListEmbedKeysItem[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListEmbedKeysItem(
-        id: mapValueOfType<String>(json, r'id'),
-        key: mapValueOfType<String>(json, r'key'),
-        name: mapValueOfType<String>(json, r'name'),
-        allowedOrigins: json[r'allowedOrigins'] is List
-          ? (json[r'allowedOrigins'] as List).cast<String>()
-          : null,
-        environment: mapValueOfType<String>(json, r'environment'),
-        lastUsedAt: mapDateTime(json, r'lastUsedAt', ''),
-        createdAt: mapDateTime(json, r'createdAt', ''),
+        id: mapValueOfType<String>(json, r'id')!,
+        key: mapValueOfType<String>(json, r'key')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        allowedOrigins: json[r'allowedOrigins'] is Iterable
+            ? (json[r'allowedOrigins'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        environment: mapValueOfType<String>(json, r'environment')!,
+        lastUsedAt: mapDateTime(json, r'lastUsedAt', r''),
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
       );
     }
     return null;
   }
 
-  static List<ListEmbedKeysItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListEmbedKeysItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListEmbedKeysItem>[];
+  static List<ListEmbedKeysItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListEmbedKeysItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListEmbedKeysItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListEmbedKeysItem> mapFromJson(dynamic json) {
     final map = <String, ListEmbedKeysItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListEmbedKeysItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListEmbedKeysItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListEmbedKeysItem-objects as value to a dart map
-  static Map<String, List<ListEmbedKeysItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListEmbedKeysItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListEmbedKeysItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListEmbedKeysItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListEmbedKeysItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'key',
+    'name',
+    'allowedOrigins',
+    'environment',
+    'createdAt',
+  };
 }
 

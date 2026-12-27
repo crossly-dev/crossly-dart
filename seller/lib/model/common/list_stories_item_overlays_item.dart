@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class ListStoriesItemOverlaysItem {
   /// Returns a new [ListStoriesItemOverlaysItem] instance.
   ListStoriesItemOverlaysItem({
-    @required this.id,
-    @required this.kind,
+    required this.id,
+    required this.kind,
     this.text,
     this.font,
     this.color,
@@ -37,245 +37,369 @@ class ListStoriesItemOverlaysItem {
 
   String kind;
 
-  String text;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? text;
 
-  ListStoriesItemOverlaysItemFontEnum font;
+  ListStoriesItemOverlaysItemFontEnum? font;
 
-  String color;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? color;
 
-  ListStoriesItemOverlaysItemBackgroundEnum background;
+  ListStoriesItemOverlaysItemBackgroundEnum? background;
 
-  ListStoriesItemOverlaysItemAlignEnum align;
+  ListStoriesItemOverlaysItemAlignEnum? align;
 
-  num x;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? x;
 
-  num y;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? y;
 
-  num scale;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? scale;
 
-  num rotation;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? rotation;
 
-  String platformListingId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? platformListingId;
 
-  ListStoriesItemOverlaysItemVariantEnum variant;
+  ListStoriesItemOverlaysItemVariantEnum? variant;
 
-  String username;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? username;
 
-  String url;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? url;
 
-  String label;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? label;
 
-  String emoji;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? emoji;
 
   List<Map<String, Object>> strokes;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListStoriesItemOverlaysItem &&
-     other.id == id &&
-     other.kind == kind &&
-     other.text == text &&
-     other.font == font &&
-     other.color == color &&
-     other.background == background &&
-     other.align == align &&
-     other.x == x &&
-     other.y == y &&
-     other.scale == scale &&
-     other.rotation == rotation &&
-     other.platformListingId == platformListingId &&
-     other.variant == variant &&
-     other.username == username &&
-     other.url == url &&
-     other.label == label &&
-     other.emoji == emoji &&
-     other.strokes == strokes;
+    other.id == id &&
+    other.kind == kind &&
+    other.text == text &&
+    other.font == font &&
+    other.color == color &&
+    other.background == background &&
+    other.align == align &&
+    other.x == x &&
+    other.y == y &&
+    other.scale == scale &&
+    other.rotation == rotation &&
+    other.platformListingId == platformListingId &&
+    other.variant == variant &&
+    other.username == username &&
+    other.url == url &&
+    other.label == label &&
+    other.emoji == emoji &&
+    _deepEquality.equals(other.strokes, strokes);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (text == null ? 0 : text.hashCode) +
-    (font == null ? 0 : font.hashCode) +
-    (color == null ? 0 : color.hashCode) +
-    (background == null ? 0 : background.hashCode) +
-    (align == null ? 0 : align.hashCode) +
-    (x == null ? 0 : x.hashCode) +
-    (y == null ? 0 : y.hashCode) +
-    (scale == null ? 0 : scale.hashCode) +
-    (rotation == null ? 0 : rotation.hashCode) +
-    (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (variant == null ? 0 : variant.hashCode) +
-    (username == null ? 0 : username.hashCode) +
-    (url == null ? 0 : url.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (emoji == null ? 0 : emoji.hashCode) +
-    (strokes == null ? 0 : strokes.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (kind.hashCode) +
+    (text == null ? 0 : text!.hashCode) +
+    (font == null ? 0 : font!.hashCode) +
+    (color == null ? 0 : color!.hashCode) +
+    (background == null ? 0 : background!.hashCode) +
+    (align == null ? 0 : align!.hashCode) +
+    (x == null ? 0 : x!.hashCode) +
+    (y == null ? 0 : y!.hashCode) +
+    (scale == null ? 0 : scale!.hashCode) +
+    (rotation == null ? 0 : rotation!.hashCode) +
+    (platformListingId == null ? 0 : platformListingId!.hashCode) +
+    (variant == null ? 0 : variant!.hashCode) +
+    (username == null ? 0 : username!.hashCode) +
+    (url == null ? 0 : url!.hashCode) +
+    (label == null ? 0 : label!.hashCode) +
+    (emoji == null ? 0 : emoji!.hashCode) +
+    (strokes.hashCode);
 
   @override
   String toString() => 'ListStoriesItemOverlaysItem[id=$id, kind=$kind, text=$text, font=$font, color=$color, background=$background, align=$align, x=$x, y=$y, scale=$scale, rotation=$rotation, platformListingId=$platformListingId, variant=$variant, username=$username, url=$url, label=$label, emoji=$emoji, strokes=$strokes]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'kind'] = kind;
-    if (text != null) {
-      json[r'text'] = text;
+      json[r'id'] = this.id;
+      json[r'kind'] = this.kind;
+    if (this.text != null) {
+      json[r'text'] = this.text;
+    } else {
+      json[r'text'] = null;
     }
-    if (font != null) {
-      json[r'font'] = font;
+    if (this.font != null) {
+      json[r'font'] = this.font;
+    } else {
+      json[r'font'] = null;
     }
-    if (color != null) {
-      json[r'color'] = color;
+    if (this.color != null) {
+      json[r'color'] = this.color;
+    } else {
+      json[r'color'] = null;
     }
-    if (background != null) {
-      json[r'background'] = background;
+    if (this.background != null) {
+      json[r'background'] = this.background;
+    } else {
+      json[r'background'] = null;
     }
-    if (align != null) {
-      json[r'align'] = align;
+    if (this.align != null) {
+      json[r'align'] = this.align;
+    } else {
+      json[r'align'] = null;
     }
-    if (x != null) {
-      json[r'x'] = x;
+    if (this.x != null) {
+      json[r'x'] = this.x;
+    } else {
+      json[r'x'] = null;
     }
-    if (y != null) {
-      json[r'y'] = y;
+    if (this.y != null) {
+      json[r'y'] = this.y;
+    } else {
+      json[r'y'] = null;
     }
-    if (scale != null) {
-      json[r'scale'] = scale;
+    if (this.scale != null) {
+      json[r'scale'] = this.scale;
+    } else {
+      json[r'scale'] = null;
     }
-    if (rotation != null) {
-      json[r'rotation'] = rotation;
+    if (this.rotation != null) {
+      json[r'rotation'] = this.rotation;
+    } else {
+      json[r'rotation'] = null;
     }
-    if (platformListingId != null) {
-      json[r'platformListingId'] = platformListingId;
+    if (this.platformListingId != null) {
+      json[r'platformListingId'] = this.platformListingId;
+    } else {
+      json[r'platformListingId'] = null;
     }
-    if (variant != null) {
-      json[r'variant'] = variant;
+    if (this.variant != null) {
+      json[r'variant'] = this.variant;
+    } else {
+      json[r'variant'] = null;
     }
-    if (username != null) {
-      json[r'username'] = username;
+    if (this.username != null) {
+      json[r'username'] = this.username;
+    } else {
+      json[r'username'] = null;
     }
-    if (url != null) {
-      json[r'url'] = url;
+    if (this.url != null) {
+      json[r'url'] = this.url;
+    } else {
+      json[r'url'] = null;
     }
-    if (label != null) {
-      json[r'label'] = label;
+    if (this.label != null) {
+      json[r'label'] = this.label;
+    } else {
+      json[r'label'] = null;
     }
-    if (emoji != null) {
-      json[r'emoji'] = emoji;
+    if (this.emoji != null) {
+      json[r'emoji'] = this.emoji;
+    } else {
+      json[r'emoji'] = null;
     }
-    if (strokes != null) {
-      json[r'strokes'] = strokes;
-    }
+      json[r'strokes'] = this.strokes;
     return json;
   }
 
   /// Returns a new [ListStoriesItemOverlaysItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListStoriesItemOverlaysItem fromJson(dynamic value) {
+  static ListStoriesItemOverlaysItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListStoriesItemOverlaysItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListStoriesItemOverlaysItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "ListStoriesItemOverlaysItem[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "ListStoriesItemOverlaysItem[kind]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListStoriesItemOverlaysItem(
-        id: mapValueOfType<String>(json, r'id'),
-        kind: mapValueOfType<String>(json, r'kind'),
+        id: mapValueOfType<String>(json, r'id')!,
+        kind: mapValueOfType<String>(json, r'kind')!,
         text: mapValueOfType<String>(json, r'text'),
         font: ListStoriesItemOverlaysItemFontEnum.fromJson(json[r'font']),
         color: mapValueOfType<String>(json, r'color'),
         background: ListStoriesItemOverlaysItemBackgroundEnum.fromJson(json[r'background']),
         align: ListStoriesItemOverlaysItemAlignEnum.fromJson(json[r'align']),
         x: json[r'x'] == null
-          ? null
-          : num.parse(json[r'x'].toString()),
+            ? null
+            : num.parse('${json[r'x']}'),
         y: json[r'y'] == null
-          ? null
-          : num.parse(json[r'y'].toString()),
+            ? null
+            : num.parse('${json[r'y']}'),
         scale: json[r'scale'] == null
-          ? null
-          : num.parse(json[r'scale'].toString()),
+            ? null
+            : num.parse('${json[r'scale']}'),
         rotation: json[r'rotation'] == null
-          ? null
-          : num.parse(json[r'rotation'].toString()),
+            ? null
+            : num.parse('${json[r'rotation']}'),
         platformListingId: mapValueOfType<String>(json, r'platformListingId'),
         variant: ListStoriesItemOverlaysItemVariantEnum.fromJson(json[r'variant']),
         username: mapValueOfType<String>(json, r'username'),
         url: mapValueOfType<String>(json, r'url'),
         label: mapValueOfType<String>(json, r'label'),
         emoji: mapValueOfType<String>(json, r'emoji'),
-        strokes: json[r'strokes'] is List ? (json[r'strokes'] as List).cast<Map<String, Object>>() : const [],
+        strokes: json[r'strokes'] is List ? (json[r'strokes'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
       );
     }
     return null;
   }
 
-  static List<ListStoriesItemOverlaysItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStoriesItemOverlaysItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStoriesItemOverlaysItem>[];
+  static List<ListStoriesItemOverlaysItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStoriesItemOverlaysItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStoriesItemOverlaysItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListStoriesItemOverlaysItem> mapFromJson(dynamic json) {
     final map = <String, ListStoriesItemOverlaysItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListStoriesItemOverlaysItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListStoriesItemOverlaysItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListStoriesItemOverlaysItem-objects as value to a dart map
-  static Map<String, List<ListStoriesItemOverlaysItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListStoriesItemOverlaysItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListStoriesItemOverlaysItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListStoriesItemOverlaysItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListStoriesItemOverlaysItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'kind',
+  };
 }
 
 
-class ListStoriesItemOverlaysItemFontEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListStoriesItemOverlaysItemFontEnum._(this.value);
+enum ListStoriesItemOverlaysItemFontEnum {
+  strong._(r'strong'),
+  classic._(r'classic'),
+  modern._(r'modern'),
+  neon._(r'neon'),
+  typewriter._(r'typewriter'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListStoriesItemOverlaysItemFontEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const strong = ListStoriesItemOverlaysItemFontEnum._(r'strong');
-  static const classic = ListStoriesItemOverlaysItemFontEnum._(r'classic');
-  static const modern = ListStoriesItemOverlaysItemFontEnum._(r'modern');
-  static const neon = ListStoriesItemOverlaysItemFontEnum._(r'neon');
-  static const typewriter = ListStoriesItemOverlaysItemFontEnum._(r'typewriter');
+  /// Returns the instance of [ListStoriesItemOverlaysItemFontEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListStoriesItemOverlaysItemFontEnum? fromJson(dynamic value) => ListStoriesItemOverlaysItemFontEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListStoriesItemOverlaysItemFontEnum].
-  static const values = <ListStoriesItemOverlaysItemFontEnum>[
-    strong,
-    classic,
-    modern,
-    neon,
-    typewriter,
-  ];
-
-  static ListStoriesItemOverlaysItemFontEnum fromJson(dynamic value) =>
-    ListStoriesItemOverlaysItemFontEnumTypeTransformer().decode(value);
-
-  static List<ListStoriesItemOverlaysItemFontEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStoriesItemOverlaysItemFontEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStoriesItemOverlaysItemFontEnum>[];
+  /// Returns a [List] containing instances of [ListStoriesItemOverlaysItemFontEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListStoriesItemOverlaysItemFontEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStoriesItemOverlaysItemFontEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStoriesItemOverlaysItemFontEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListStoriesItemOverlaysItemFontEnum] to String,
@@ -285,9 +409,10 @@ class ListStoriesItemOverlaysItemFontEnumTypeTransformer {
 
   const ListStoriesItemOverlaysItemFontEnumTypeTransformer._();
 
-  String encode(ListStoriesItemOverlaysItemFontEnum data) => data.value;
+  String encode(ListStoriesItemOverlaysItemFontEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListStoriesItemOverlaysItemFontEnum.
+  /// Returns the instance of [ListStoriesItemOverlaysItemFontEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -295,16 +420,19 @@ class ListStoriesItemOverlaysItemFontEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListStoriesItemOverlaysItemFontEnum decode(dynamic data, {bool allowNull}) {
+  ListStoriesItemOverlaysItemFontEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListStoriesItemOverlaysItemFontEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'strong': return ListStoriesItemOverlaysItemFontEnum.strong;
         case r'classic': return ListStoriesItemOverlaysItemFontEnum.classic;
         case r'modern': return ListStoriesItemOverlaysItemFontEnum.modern;
         case r'neon': return ListStoriesItemOverlaysItemFontEnum.neon;
         case r'typewriter': return ListStoriesItemOverlaysItemFontEnum.typewriter;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -312,42 +440,48 @@ class ListStoriesItemOverlaysItemFontEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListStoriesItemOverlaysItemFontEnumTypeTransformer] instance.
-  static ListStoriesItemOverlaysItemFontEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListStoriesItemOverlaysItemFontEnumTypeTransformer? _instance;
 }
 
 
 
-class ListStoriesItemOverlaysItemBackgroundEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListStoriesItemOverlaysItemBackgroundEnum._(this.value);
+enum ListStoriesItemOverlaysItemBackgroundEnum {
+  none._(r'none'),
+  solid._(r'solid'),
+  translucent._(r'translucent'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListStoriesItemOverlaysItemBackgroundEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = ListStoriesItemOverlaysItemBackgroundEnum._(r'none');
-  static const solid = ListStoriesItemOverlaysItemBackgroundEnum._(r'solid');
-  static const translucent = ListStoriesItemOverlaysItemBackgroundEnum._(r'translucent');
+  /// Returns the instance of [ListStoriesItemOverlaysItemBackgroundEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListStoriesItemOverlaysItemBackgroundEnum? fromJson(dynamic value) => ListStoriesItemOverlaysItemBackgroundEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListStoriesItemOverlaysItemBackgroundEnum].
-  static const values = <ListStoriesItemOverlaysItemBackgroundEnum>[
-    none,
-    solid,
-    translucent,
-  ];
-
-  static ListStoriesItemOverlaysItemBackgroundEnum fromJson(dynamic value) =>
-    ListStoriesItemOverlaysItemBackgroundEnumTypeTransformer().decode(value);
-
-  static List<ListStoriesItemOverlaysItemBackgroundEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStoriesItemOverlaysItemBackgroundEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStoriesItemOverlaysItemBackgroundEnum>[];
+  /// Returns a [List] containing instances of [ListStoriesItemOverlaysItemBackgroundEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListStoriesItemOverlaysItemBackgroundEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStoriesItemOverlaysItemBackgroundEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStoriesItemOverlaysItemBackgroundEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListStoriesItemOverlaysItemBackgroundEnum] to String,
@@ -357,9 +491,10 @@ class ListStoriesItemOverlaysItemBackgroundEnumTypeTransformer {
 
   const ListStoriesItemOverlaysItemBackgroundEnumTypeTransformer._();
 
-  String encode(ListStoriesItemOverlaysItemBackgroundEnum data) => data.value;
+  String encode(ListStoriesItemOverlaysItemBackgroundEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListStoriesItemOverlaysItemBackgroundEnum.
+  /// Returns the instance of [ListStoriesItemOverlaysItemBackgroundEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -367,14 +502,17 @@ class ListStoriesItemOverlaysItemBackgroundEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListStoriesItemOverlaysItemBackgroundEnum decode(dynamic data, {bool allowNull}) {
+  ListStoriesItemOverlaysItemBackgroundEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListStoriesItemOverlaysItemBackgroundEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return ListStoriesItemOverlaysItemBackgroundEnum.none;
         case r'solid': return ListStoriesItemOverlaysItemBackgroundEnum.solid;
         case r'translucent': return ListStoriesItemOverlaysItemBackgroundEnum.translucent;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -382,42 +520,48 @@ class ListStoriesItemOverlaysItemBackgroundEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListStoriesItemOverlaysItemBackgroundEnumTypeTransformer] instance.
-  static ListStoriesItemOverlaysItemBackgroundEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListStoriesItemOverlaysItemBackgroundEnumTypeTransformer? _instance;
 }
 
 
 
-class ListStoriesItemOverlaysItemAlignEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListStoriesItemOverlaysItemAlignEnum._(this.value);
+enum ListStoriesItemOverlaysItemAlignEnum {
+  left._(r'left'),
+  right._(r'right'),
+  center._(r'center'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListStoriesItemOverlaysItemAlignEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const left = ListStoriesItemOverlaysItemAlignEnum._(r'left');
-  static const right = ListStoriesItemOverlaysItemAlignEnum._(r'right');
-  static const center = ListStoriesItemOverlaysItemAlignEnum._(r'center');
+  /// Returns the instance of [ListStoriesItemOverlaysItemAlignEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListStoriesItemOverlaysItemAlignEnum? fromJson(dynamic value) => ListStoriesItemOverlaysItemAlignEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListStoriesItemOverlaysItemAlignEnum].
-  static const values = <ListStoriesItemOverlaysItemAlignEnum>[
-    left,
-    right,
-    center,
-  ];
-
-  static ListStoriesItemOverlaysItemAlignEnum fromJson(dynamic value) =>
-    ListStoriesItemOverlaysItemAlignEnumTypeTransformer().decode(value);
-
-  static List<ListStoriesItemOverlaysItemAlignEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStoriesItemOverlaysItemAlignEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStoriesItemOverlaysItemAlignEnum>[];
+  /// Returns a [List] containing instances of [ListStoriesItemOverlaysItemAlignEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListStoriesItemOverlaysItemAlignEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStoriesItemOverlaysItemAlignEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStoriesItemOverlaysItemAlignEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListStoriesItemOverlaysItemAlignEnum] to String,
@@ -427,9 +571,10 @@ class ListStoriesItemOverlaysItemAlignEnumTypeTransformer {
 
   const ListStoriesItemOverlaysItemAlignEnumTypeTransformer._();
 
-  String encode(ListStoriesItemOverlaysItemAlignEnum data) => data.value;
+  String encode(ListStoriesItemOverlaysItemAlignEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListStoriesItemOverlaysItemAlignEnum.
+  /// Returns the instance of [ListStoriesItemOverlaysItemAlignEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -437,14 +582,17 @@ class ListStoriesItemOverlaysItemAlignEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListStoriesItemOverlaysItemAlignEnum decode(dynamic data, {bool allowNull}) {
+  ListStoriesItemOverlaysItemAlignEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListStoriesItemOverlaysItemAlignEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'left': return ListStoriesItemOverlaysItemAlignEnum.left;
         case r'right': return ListStoriesItemOverlaysItemAlignEnum.right;
         case r'center': return ListStoriesItemOverlaysItemAlignEnum.center;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -452,40 +600,47 @@ class ListStoriesItemOverlaysItemAlignEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListStoriesItemOverlaysItemAlignEnumTypeTransformer] instance.
-  static ListStoriesItemOverlaysItemAlignEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListStoriesItemOverlaysItemAlignEnumTypeTransformer? _instance;
 }
 
 
 
-class ListStoriesItemOverlaysItemVariantEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListStoriesItemOverlaysItemVariantEnum._(this.value);
+enum ListStoriesItemOverlaysItemVariantEnum {
+  light._(r'light'),
+  dark._(r'dark'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListStoriesItemOverlaysItemVariantEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const light = ListStoriesItemOverlaysItemVariantEnum._(r'light');
-  static const dark = ListStoriesItemOverlaysItemVariantEnum._(r'dark');
+  /// Returns the instance of [ListStoriesItemOverlaysItemVariantEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListStoriesItemOverlaysItemVariantEnum? fromJson(dynamic value) => ListStoriesItemOverlaysItemVariantEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListStoriesItemOverlaysItemVariantEnum].
-  static const values = <ListStoriesItemOverlaysItemVariantEnum>[
-    light,
-    dark,
-  ];
-
-  static ListStoriesItemOverlaysItemVariantEnum fromJson(dynamic value) =>
-    ListStoriesItemOverlaysItemVariantEnumTypeTransformer().decode(value);
-
-  static List<ListStoriesItemOverlaysItemVariantEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStoriesItemOverlaysItemVariantEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStoriesItemOverlaysItemVariantEnum>[];
+  /// Returns a [List] containing instances of [ListStoriesItemOverlaysItemVariantEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListStoriesItemOverlaysItemVariantEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStoriesItemOverlaysItemVariantEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStoriesItemOverlaysItemVariantEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListStoriesItemOverlaysItemVariantEnum] to String,
@@ -495,9 +650,10 @@ class ListStoriesItemOverlaysItemVariantEnumTypeTransformer {
 
   const ListStoriesItemOverlaysItemVariantEnumTypeTransformer._();
 
-  String encode(ListStoriesItemOverlaysItemVariantEnum data) => data.value;
+  String encode(ListStoriesItemOverlaysItemVariantEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListStoriesItemOverlaysItemVariantEnum.
+  /// Returns the instance of [ListStoriesItemOverlaysItemVariantEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -505,13 +661,16 @@ class ListStoriesItemOverlaysItemVariantEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListStoriesItemOverlaysItemVariantEnum decode(dynamic data, {bool allowNull}) {
+  ListStoriesItemOverlaysItemVariantEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListStoriesItemOverlaysItemVariantEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'light': return ListStoriesItemOverlaysItemVariantEnum.light;
         case r'dark': return ListStoriesItemOverlaysItemVariantEnum.dark;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -519,8 +678,8 @@ class ListStoriesItemOverlaysItemVariantEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListStoriesItemOverlaysItemVariantEnumTypeTransformer] instance.
-  static ListStoriesItemOverlaysItemVariantEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListStoriesItemOverlaysItemVariantEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateBuyerWholesaleUploadValidateResponseDataLines {
   /// Returns a new [CreateBuyerWholesaleUploadValidateResponseDataLines] instance.
   CreateBuyerWholesaleUploadValidateResponseDataLines({
-    @required this.platformListingId,
+    required this.platformListingId,
     this.listingVariantId,
     this.variantName,
     this.catalogId,
@@ -23,45 +23,45 @@ class CreateBuyerWholesaleUploadValidateResponseDataLines {
     this.imageUrl,
     this.sku,
     this.category,
-    @required this.quantity,
+    required this.quantity,
     this.unitPriceCents,
-    @required this.pricesHidden,
+    required this.pricesHidden,
     this.stock,
-    @required this.available,
-    @required this.terms,
+    required this.available,
+    required this.terms,
     this.flags = const [],
     this.fileLines = const [],
   });
 
   String platformListingId;
 
-  String listingVariantId;
+  String? listingVariantId;
 
-  String variantName;
+  String? variantName;
 
-  String catalogId;
+  String? catalogId;
 
-  String sellerUserId;
+  String? sellerUserId;
 
-  String slug;
+  String? slug;
 
-  String title;
+  String? title;
 
-  String imageUrl;
+  String? imageUrl;
 
-  String sku;
+  String? sku;
 
-  String category;
+  String? category;
 
   num quantity;
 
   /// Today's unit price at this quantity; null when hidden or unavailable.
-  num unitPriceCents;
+  num? unitPriceCents;
 
   bool pricesHidden;
 
   /// Units buyable now; null = untracked.
-  num stock;
+  num? stock;
 
   bool available;
 
@@ -73,103 +73,147 @@ class CreateBuyerWholesaleUploadValidateResponseDataLines {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerWholesaleUploadValidateResponseDataLines &&
-     other.platformListingId == platformListingId &&
-     other.listingVariantId == listingVariantId &&
-     other.variantName == variantName &&
-     other.catalogId == catalogId &&
-     other.sellerUserId == sellerUserId &&
-     other.slug == slug &&
-     other.title == title &&
-     other.imageUrl == imageUrl &&
-     other.sku == sku &&
-     other.category == category &&
-     other.quantity == quantity &&
-     other.unitPriceCents == unitPriceCents &&
-     other.pricesHidden == pricesHidden &&
-     other.stock == stock &&
-     other.available == available &&
-     other.terms == terms &&
-     other.flags == flags &&
-     other.fileLines == fileLines;
+    other.platformListingId == platformListingId &&
+    other.listingVariantId == listingVariantId &&
+    other.variantName == variantName &&
+    other.catalogId == catalogId &&
+    other.sellerUserId == sellerUserId &&
+    other.slug == slug &&
+    other.title == title &&
+    other.imageUrl == imageUrl &&
+    other.sku == sku &&
+    other.category == category &&
+    other.quantity == quantity &&
+    other.unitPriceCents == unitPriceCents &&
+    other.pricesHidden == pricesHidden &&
+    other.stock == stock &&
+    other.available == available &&
+    other.terms == terms &&
+    _deepEquality.equals(other.flags, flags) &&
+    _deepEquality.equals(other.fileLines, fileLines);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (listingVariantId == null ? 0 : listingVariantId.hashCode) +
-    (variantName == null ? 0 : variantName.hashCode) +
-    (catalogId == null ? 0 : catalogId.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (sku == null ? 0 : sku.hashCode) +
-    (category == null ? 0 : category.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (unitPriceCents == null ? 0 : unitPriceCents.hashCode) +
-    (pricesHidden == null ? 0 : pricesHidden.hashCode) +
-    (stock == null ? 0 : stock.hashCode) +
-    (available == null ? 0 : available.hashCode) +
-    (terms == null ? 0 : terms.hashCode) +
-    (flags == null ? 0 : flags.hashCode) +
-    (fileLines == null ? 0 : fileLines.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platformListingId.hashCode) +
+    (listingVariantId == null ? 0 : listingVariantId!.hashCode) +
+    (variantName == null ? 0 : variantName!.hashCode) +
+    (catalogId == null ? 0 : catalogId!.hashCode) +
+    (sellerUserId == null ? 0 : sellerUserId!.hashCode) +
+    (slug == null ? 0 : slug!.hashCode) +
+    (title == null ? 0 : title!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (sku == null ? 0 : sku!.hashCode) +
+    (category == null ? 0 : category!.hashCode) +
+    (quantity.hashCode) +
+    (unitPriceCents == null ? 0 : unitPriceCents!.hashCode) +
+    (pricesHidden.hashCode) +
+    (stock == null ? 0 : stock!.hashCode) +
+    (available.hashCode) +
+    (terms.hashCode) +
+    (flags.hashCode) +
+    (fileLines.hashCode);
 
   @override
   String toString() => 'CreateBuyerWholesaleUploadValidateResponseDataLines[platformListingId=$platformListingId, listingVariantId=$listingVariantId, variantName=$variantName, catalogId=$catalogId, sellerUserId=$sellerUserId, slug=$slug, title=$title, imageUrl=$imageUrl, sku=$sku, category=$category, quantity=$quantity, unitPriceCents=$unitPriceCents, pricesHidden=$pricesHidden, stock=$stock, available=$available, terms=$terms, flags=$flags, fileLines=$fileLines]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platformListingId'] = platformListingId;
-    if (listingVariantId != null) {
-      json[r'listingVariantId'] = listingVariantId;
+      json[r'platformListingId'] = this.platformListingId;
+    if (this.listingVariantId != null) {
+      json[r'listingVariantId'] = this.listingVariantId;
+    } else {
+      json[r'listingVariantId'] = null;
     }
-    if (variantName != null) {
-      json[r'variantName'] = variantName;
+    if (this.variantName != null) {
+      json[r'variantName'] = this.variantName;
+    } else {
+      json[r'variantName'] = null;
     }
-    if (catalogId != null) {
-      json[r'catalogId'] = catalogId;
+    if (this.catalogId != null) {
+      json[r'catalogId'] = this.catalogId;
+    } else {
+      json[r'catalogId'] = null;
     }
-    if (sellerUserId != null) {
-      json[r'sellerUserId'] = sellerUserId;
+    if (this.sellerUserId != null) {
+      json[r'sellerUserId'] = this.sellerUserId;
+    } else {
+      json[r'sellerUserId'] = null;
     }
-    if (slug != null) {
-      json[r'slug'] = slug;
+    if (this.slug != null) {
+      json[r'slug'] = this.slug;
+    } else {
+      json[r'slug'] = null;
     }
-    if (title != null) {
-      json[r'title'] = title;
+    if (this.title != null) {
+      json[r'title'] = this.title;
+    } else {
+      json[r'title'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-    if (sku != null) {
-      json[r'sku'] = sku;
+    if (this.sku != null) {
+      json[r'sku'] = this.sku;
+    } else {
+      json[r'sku'] = null;
     }
-    if (category != null) {
-      json[r'category'] = category;
+    if (this.category != null) {
+      json[r'category'] = this.category;
+    } else {
+      json[r'category'] = null;
     }
-      json[r'quantity'] = quantity;
-    if (unitPriceCents != null) {
-      json[r'unitPriceCents'] = unitPriceCents;
+      json[r'quantity'] = this.quantity;
+    if (this.unitPriceCents != null) {
+      json[r'unitPriceCents'] = this.unitPriceCents;
+    } else {
+      json[r'unitPriceCents'] = null;
     }
-      json[r'pricesHidden'] = pricesHidden;
-    if (stock != null) {
-      json[r'stock'] = stock;
+      json[r'pricesHidden'] = this.pricesHidden;
+    if (this.stock != null) {
+      json[r'stock'] = this.stock;
+    } else {
+      json[r'stock'] = null;
     }
-      json[r'available'] = available;
-      json[r'terms'] = terms;
-      json[r'flags'] = flags;
-      json[r'fileLines'] = fileLines;
+      json[r'available'] = this.available;
+      json[r'terms'] = this.terms;
+      json[r'flags'] = this.flags;
+      json[r'fileLines'] = this.fileLines;
     return json;
   }
 
   /// Returns a new [CreateBuyerWholesaleUploadValidateResponseDataLines] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerWholesaleUploadValidateResponseDataLines fromJson(dynamic value) {
+  static CreateBuyerWholesaleUploadValidateResponseDataLines? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platformListingId'), 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[platformListingId]" is missing from JSON.');
+        assert(json[r'platformListingId'] != null, 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[platformListingId]" has a null value in JSON.');
+        assert(json.containsKey(r'quantity'), 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[quantity]" is missing from JSON.');
+        assert(json[r'quantity'] != null, 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[quantity]" has a null value in JSON.');
+        assert(json.containsKey(r'pricesHidden'), 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[pricesHidden]" is missing from JSON.');
+        assert(json[r'pricesHidden'] != null, 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[pricesHidden]" has a null value in JSON.');
+        assert(json.containsKey(r'available'), 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[available]" is missing from JSON.');
+        assert(json[r'available'] != null, 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[available]" has a null value in JSON.');
+        assert(json.containsKey(r'terms'), 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[terms]" is missing from JSON.');
+        assert(json[r'terms'] != null, 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[terms]" has a null value in JSON.');
+        assert(json.containsKey(r'flags'), 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[flags]" is missing from JSON.');
+        assert(json[r'flags'] != null, 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[flags]" has a null value in JSON.');
+        assert(json.containsKey(r'fileLines'), 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[fileLines]" is missing from JSON.');
+        assert(json[r'fileLines'] != null, 'Required key "CreateBuyerWholesaleUploadValidateResponseDataLines[fileLines]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateBuyerWholesaleUploadValidateResponseDataLines(
-        platformListingId: mapValueOfType<String>(json, r'platformListingId'),
+        platformListingId: mapValueOfType<String>(json, r'platformListingId')!,
         listingVariantId: mapValueOfType<String>(json, r'listingVariantId'),
         variantName: mapValueOfType<String>(json, r'variantName'),
         catalogId: mapValueOfType<String>(json, r'catalogId'),
@@ -179,57 +223,74 @@ class CreateBuyerWholesaleUploadValidateResponseDataLines {
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
         sku: mapValueOfType<String>(json, r'sku'),
         category: mapValueOfType<String>(json, r'category'),
-        quantity: json[r'quantity'] == null
-          ? null
-          : num.parse(json[r'quantity'].toString()),
+        quantity: num.parse('${json[r'quantity']}'),
         unitPriceCents: json[r'unitPriceCents'] == null
-          ? null
-          : num.parse(json[r'unitPriceCents'].toString()),
-        pricesHidden: mapValueOfType<bool>(json, r'pricesHidden'),
+            ? null
+            : num.parse('${json[r'unitPriceCents']}'),
+        pricesHidden: mapValueOfType<bool>(json, r'pricesHidden')!,
         stock: json[r'stock'] == null
-          ? null
-          : num.parse(json[r'stock'].toString()),
-        available: mapValueOfType<bool>(json, r'available'),
-        terms: BuyerWholesaleOrderSheetResponseDataLinesTerms.fromJson(json[r'terms']),
+            ? null
+            : num.parse('${json[r'stock']}'),
+        available: mapValueOfType<bool>(json, r'available')!,
+        terms: BuyerWholesaleOrderSheetResponseDataLinesTerms.fromJson(json[r'terms'])!,
         flags: CreateBuyerWholesaleUploadValidateResponseDataLinesFlagsItem.listFromJson(json[r'flags']),
-        fileLines: json[r'fileLines'] is List
-          ? (json[r'fileLines'] as List).cast<num>()
-          : null,
+        fileLines: json[r'fileLines'] is Iterable
+            ? (json[r'fileLines'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<CreateBuyerWholesaleUploadValidateResponseDataLines> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerWholesaleUploadValidateResponseDataLines.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerWholesaleUploadValidateResponseDataLines>[];
+  static List<CreateBuyerWholesaleUploadValidateResponseDataLines> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerWholesaleUploadValidateResponseDataLines>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerWholesaleUploadValidateResponseDataLines.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerWholesaleUploadValidateResponseDataLines> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerWholesaleUploadValidateResponseDataLines>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerWholesaleUploadValidateResponseDataLines.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerWholesaleUploadValidateResponseDataLines.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerWholesaleUploadValidateResponseDataLines-objects as value to a dart map
-  static Map<String, List<CreateBuyerWholesaleUploadValidateResponseDataLines>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerWholesaleUploadValidateResponseDataLines>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerWholesaleUploadValidateResponseDataLines>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerWholesaleUploadValidateResponseDataLines.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerWholesaleUploadValidateResponseDataLines.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platformListingId',
+    'quantity',
+    'pricesHidden',
+    'available',
+    'terms',
+    'flags',
+    'fileLines',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,90 +13,118 @@ part of openapi.api;
 class ListVaultMarketOffersItemInstantExit {
   /// Returns a new [ListVaultMarketOffersItemInstantExit] instance.
   ListVaultMarketOffersItemInstantExit({
-    @required this.available,
+    required this.available,
     this.reason,
     this.sellableUnitIds = const [],
   });
 
   bool available;
 
-  String reason;
+  String? reason;
 
   List<String> sellableUnitIds;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketOffersItemInstantExit &&
-     other.available == available &&
-     other.reason == reason &&
-     other.sellableUnitIds == sellableUnitIds;
+    other.available == available &&
+    other.reason == reason &&
+    _deepEquality.equals(other.sellableUnitIds, sellableUnitIds);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (available == null ? 0 : available.hashCode) +
-    (reason == null ? 0 : reason.hashCode) +
-    (sellableUnitIds == null ? 0 : sellableUnitIds.hashCode);
+    // ignore: unnecessary_parenthesis
+    (available.hashCode) +
+    (reason == null ? 0 : reason!.hashCode) +
+    (sellableUnitIds.hashCode);
 
   @override
   String toString() => 'ListVaultMarketOffersItemInstantExit[available=$available, reason=$reason, sellableUnitIds=$sellableUnitIds]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'available'] = available;
-    if (reason != null) {
-      json[r'reason'] = reason;
+      json[r'available'] = this.available;
+    if (this.reason != null) {
+      json[r'reason'] = this.reason;
+    } else {
+      json[r'reason'] = null;
     }
-      json[r'sellableUnitIds'] = sellableUnitIds;
+      json[r'sellableUnitIds'] = this.sellableUnitIds;
     return json;
   }
 
   /// Returns a new [ListVaultMarketOffersItemInstantExit] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketOffersItemInstantExit fromJson(dynamic value) {
+  static ListVaultMarketOffersItemInstantExit? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'available'), 'Required key "ListVaultMarketOffersItemInstantExit[available]" is missing from JSON.');
+        assert(json[r'available'] != null, 'Required key "ListVaultMarketOffersItemInstantExit[available]" has a null value in JSON.');
+        assert(json.containsKey(r'sellableUnitIds'), 'Required key "ListVaultMarketOffersItemInstantExit[sellableUnitIds]" is missing from JSON.');
+        assert(json[r'sellableUnitIds'] != null, 'Required key "ListVaultMarketOffersItemInstantExit[sellableUnitIds]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketOffersItemInstantExit(
-        available: mapValueOfType<bool>(json, r'available'),
+        available: mapValueOfType<bool>(json, r'available')!,
         reason: mapValueOfType<String>(json, r'reason'),
-        sellableUnitIds: json[r'sellableUnitIds'] is List
-          ? (json[r'sellableUnitIds'] as List).cast<String>()
-          : null,
+        sellableUnitIds: json[r'sellableUnitIds'] is Iterable
+            ? (json[r'sellableUnitIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketOffersItemInstantExit> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketOffersItemInstantExit.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketOffersItemInstantExit>[];
+  static List<ListVaultMarketOffersItemInstantExit> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketOffersItemInstantExit>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketOffersItemInstantExit.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketOffersItemInstantExit> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketOffersItemInstantExit>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketOffersItemInstantExit.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketOffersItemInstantExit.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketOffersItemInstantExit-objects as value to a dart map
-  static Map<String, List<ListVaultMarketOffersItemInstantExit>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketOffersItemInstantExit>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketOffersItemInstantExit>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketOffersItemInstantExit.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketOffersItemInstantExit.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'available',
+    'sellableUnitIds',
+  };
 }
 

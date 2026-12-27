@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class ProductionApi {
-  ProductionApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  ProductionApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,27 +25,18 @@ class ProductionApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductionCandidateAcceptRequest] createProductionCandidateAcceptRequest (required):
-  Future<Response> createProductionCandidateAcceptWithHttpInfo(String id, CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createProductionCandidateAcceptRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductionCandidateAcceptRequest');
-    }
-
+  Future<Response> createProductionCandidateAcceptWithHttpInfo(String id, CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/candidates/{id}/accept'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createProductionCandidateAcceptRequest;
+    Object? postBody = createProductionCandidateAcceptRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -56,8 +47,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -68,19 +59,19 @@ class ProductionApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductionCandidateAcceptRequest] createProductionCandidateAcceptRequest (required):
-  Future<CreateProductionCandidateAcceptResponse> createProductionCandidateAccept(String id, CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest,) async {
-    final response = await createProductionCandidateAcceptWithHttpInfo(id, createProductionCandidateAcceptRequest,);
+  Future<CreateProductionCandidateAcceptResponse?> createProductionCandidateAccept(String id, CreateProductionCandidateAcceptRequest createProductionCandidateAcceptRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createProductionCandidateAcceptWithHttpInfo(id, createProductionCandidateAcceptRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateProductionCandidateAcceptResponse',) as CreateProductionCandidateAcceptResponse;
     
     }
-    return Future<CreateProductionCandidateAcceptResponse>.value();
+    return null;
   }
 
   /// Ops: open a purchase order for a candidate. Admin PAT only.
@@ -90,24 +81,18 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createProductionCandidatePoWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createProductionCandidatePoWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/candidates/{id}/po'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -118,8 +103,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -128,19 +113,19 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<UpdateProductionPoResponse> createProductionCandidatePo(String id,) async {
-    final response = await createProductionCandidatePoWithHttpInfo(id,);
+  Future<UpdateProductionPoResponse?> createProductionCandidatePo(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createProductionCandidatePoWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateProductionPoResponse',) as UpdateProductionPoResponse;
     
     }
-    return Future<UpdateProductionPoResponse>.value();
+    return null;
   }
 
   /// Back (support: true) or un-back a design on the production ballot. One vote per person per design; voters must have bought on Crossly.
@@ -152,24 +137,18 @@ class ProductionApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductionCandidateVoteRequest] createProductionCandidateVoteRequest:
-  Future<Response> createProductionCandidateVoteWithHttpInfo(String id, { CreateProductionCandidateVoteRequest createProductionCandidateVoteRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createProductionCandidateVoteWithHttpInfo(String id, { CreateProductionCandidateVoteRequest? createProductionCandidateVoteRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/candidates/{id}/vote'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createProductionCandidateVoteRequest;
+    Object? postBody = createProductionCandidateVoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -180,8 +159,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -192,19 +171,19 @@ class ProductionApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductionCandidateVoteRequest] createProductionCandidateVoteRequest:
-  Future<CreateProductionCandidateVoteResponse> createProductionCandidateVote(String id, { CreateProductionCandidateVoteRequest createProductionCandidateVoteRequest, }) async {
-    final response = await createProductionCandidateVoteWithHttpInfo(id,  createProductionCandidateVoteRequest: createProductionCandidateVoteRequest, );
+  Future<CreateProductionCandidateVoteResponse?> createProductionCandidateVote(String id, { CreateProductionCandidateVoteRequest? createProductionCandidateVoteRequest, Future<void>? abortTrigger, }) async {
+    final response = await createProductionCandidateVoteWithHttpInfo(id, createProductionCandidateVoteRequest: createProductionCandidateVoteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateProductionCandidateVoteResponse',) as CreateProductionCandidateVoteResponse;
     
     }
-    return Future<CreateProductionCandidateVoteResponse>.value();
+    return null;
   }
 
   /// Set a design's production brief (materials, finish, box, reference images).
@@ -216,27 +195,18 @@ class ProductionApi {
   /// * [String] cosmeticId (required):
   ///
   /// * [CreateProductionDesignBriefRequest] createProductionDesignBriefRequest (required):
-  Future<Response> createProductionDesignBriefWithHttpInfo(String cosmeticId, CreateProductionDesignBriefRequest createProductionDesignBriefRequest,) async {
-    // Verify required params are set.
-    if (cosmeticId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: cosmeticId');
-    }
-    if (createProductionDesignBriefRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductionDesignBriefRequest');
-    }
-
+  Future<Response> createProductionDesignBriefWithHttpInfo(String cosmeticId, CreateProductionDesignBriefRequest createProductionDesignBriefRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/designs/{cosmeticId}/brief'
       .replaceAll('{cosmeticId}', cosmeticId);
 
     // ignore: prefer_final_locals
-    Object postBody = createProductionDesignBriefRequest;
+    Object? postBody = createProductionDesignBriefRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -247,8 +217,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -259,19 +229,19 @@ class ProductionApi {
   /// * [String] cosmeticId (required):
   ///
   /// * [CreateProductionDesignBriefRequest] createProductionDesignBriefRequest (required):
-  Future<CreateProductionDesignSpecResponse> createProductionDesignBrief(String cosmeticId, CreateProductionDesignBriefRequest createProductionDesignBriefRequest,) async {
-    final response = await createProductionDesignBriefWithHttpInfo(cosmeticId, createProductionDesignBriefRequest,);
+  Future<CreateProductionDesignSpecResponse?> createProductionDesignBrief(String cosmeticId, CreateProductionDesignBriefRequest createProductionDesignBriefRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createProductionDesignBriefWithHttpInfo(cosmeticId, createProductionDesignBriefRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateProductionDesignSpecResponse',) as CreateProductionDesignSpecResponse;
     
     }
-    return Future<CreateProductionDesignSpecResponse>.value();
+    return null;
   }
 
   /// Opt a design in or out of physical production.
@@ -283,27 +253,18 @@ class ProductionApi {
   /// * [String] cosmeticId (required):
   ///
   /// * [CreateProductionDesignConsentRequest] createProductionDesignConsentRequest (required):
-  Future<Response> createProductionDesignConsentWithHttpInfo(String cosmeticId, CreateProductionDesignConsentRequest createProductionDesignConsentRequest,) async {
-    // Verify required params are set.
-    if (cosmeticId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: cosmeticId');
-    }
-    if (createProductionDesignConsentRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductionDesignConsentRequest');
-    }
-
+  Future<Response> createProductionDesignConsentWithHttpInfo(String cosmeticId, CreateProductionDesignConsentRequest createProductionDesignConsentRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/designs/{cosmeticId}/consent'
       .replaceAll('{cosmeticId}', cosmeticId);
 
     // ignore: prefer_final_locals
-    Object postBody = createProductionDesignConsentRequest;
+    Object? postBody = createProductionDesignConsentRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -314,8 +275,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -326,19 +287,19 @@ class ProductionApi {
   /// * [String] cosmeticId (required):
   ///
   /// * [CreateProductionDesignConsentRequest] createProductionDesignConsentRequest (required):
-  Future<CreateProductionDesignSpecResponse> createProductionDesignConsent(String cosmeticId, CreateProductionDesignConsentRequest createProductionDesignConsentRequest,) async {
-    final response = await createProductionDesignConsentWithHttpInfo(cosmeticId, createProductionDesignConsentRequest,);
+  Future<CreateProductionDesignSpecResponse?> createProductionDesignConsent(String cosmeticId, CreateProductionDesignConsentRequest createProductionDesignConsentRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createProductionDesignConsentWithHttpInfo(cosmeticId, createProductionDesignConsentRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateProductionDesignSpecResponse',) as CreateProductionDesignSpecResponse;
     
     }
-    return Future<CreateProductionDesignSpecResponse>.value();
+    return null;
   }
 
   /// Set a design's production spec (category, materials, complexity, packaging).
@@ -350,27 +311,18 @@ class ProductionApi {
   /// * [String] cosmeticId (required):
   ///
   /// * [CreateProductionDesignSpecRequest] createProductionDesignSpecRequest (required):
-  Future<Response> createProductionDesignSpecWithHttpInfo(String cosmeticId, CreateProductionDesignSpecRequest createProductionDesignSpecRequest,) async {
-    // Verify required params are set.
-    if (cosmeticId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: cosmeticId');
-    }
-    if (createProductionDesignSpecRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductionDesignSpecRequest');
-    }
-
+  Future<Response> createProductionDesignSpecWithHttpInfo(String cosmeticId, CreateProductionDesignSpecRequest createProductionDesignSpecRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/designs/{cosmeticId}/spec'
       .replaceAll('{cosmeticId}', cosmeticId);
 
     // ignore: prefer_final_locals
-    Object postBody = createProductionDesignSpecRequest;
+    Object? postBody = createProductionDesignSpecRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -381,8 +333,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -393,19 +345,19 @@ class ProductionApi {
   /// * [String] cosmeticId (required):
   ///
   /// * [CreateProductionDesignSpecRequest] createProductionDesignSpecRequest (required):
-  Future<CreateProductionDesignSpecResponse> createProductionDesignSpec(String cosmeticId, CreateProductionDesignSpecRequest createProductionDesignSpecRequest,) async {
-    final response = await createProductionDesignSpecWithHttpInfo(cosmeticId, createProductionDesignSpecRequest,);
+  Future<CreateProductionDesignSpecResponse?> createProductionDesignSpec(String cosmeticId, CreateProductionDesignSpecRequest createProductionDesignSpecRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createProductionDesignSpecWithHttpInfo(cosmeticId, createProductionDesignSpecRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateProductionDesignSpecResponse',) as CreateProductionDesignSpecResponse;
     
     }
-    return Future<CreateProductionDesignSpecResponse>.value();
+    return null;
   }
 
   /// Estimate a run's landed cost from a spec + edition size (overshoots for safety).
@@ -415,23 +367,17 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [CreateProductionEstimateRequest] createProductionEstimateRequest (required):
-  Future<Response> createProductionEstimateWithHttpInfo(CreateProductionEstimateRequest createProductionEstimateRequest,) async {
-    // Verify required params are set.
-    if (createProductionEstimateRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createProductionEstimateRequest');
-    }
-
+  Future<Response> createProductionEstimateWithHttpInfo(CreateProductionEstimateRequest createProductionEstimateRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/estimate';
 
     // ignore: prefer_final_locals
-    Object postBody = createProductionEstimateRequest;
+    Object? postBody = createProductionEstimateRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -442,8 +388,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -452,19 +398,19 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [CreateProductionEstimateRequest] createProductionEstimateRequest (required):
-  Future<CreateProductionEstimateResponse> createProductionEstimate(CreateProductionEstimateRequest createProductionEstimateRequest,) async {
-    final response = await createProductionEstimateWithHttpInfo(createProductionEstimateRequest,);
+  Future<CreateProductionEstimateResponse?> createProductionEstimate(CreateProductionEstimateRequest createProductionEstimateRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createProductionEstimateWithHttpInfo(createProductionEstimateRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateProductionEstimateResponse',) as CreateProductionEstimateResponse;
     
     }
-    return Future<CreateProductionEstimateResponse>.value();
+    return null;
   }
 
   /// Buy a limited-edition unit of a physical run (holder pricing applies).
@@ -476,24 +422,18 @@ class ProductionApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductionRunPurchaseRequest] createProductionRunPurchaseRequest:
-  Future<Response> createProductionRunPurchaseWithHttpInfo(String id, { CreateProductionRunPurchaseRequest createProductionRunPurchaseRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createProductionRunPurchaseWithHttpInfo(String id, { CreateProductionRunPurchaseRequest? createProductionRunPurchaseRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/runs/{id}/purchase'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createProductionRunPurchaseRequest;
+    Object? postBody = createProductionRunPurchaseRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -504,8 +444,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -516,19 +456,19 @@ class ProductionApi {
   /// * [String] id (required):
   ///
   /// * [CreateProductionRunPurchaseRequest] createProductionRunPurchaseRequest:
-  Future<CreateProductionRunPurchaseResponse> createProductionRunPurchase(String id, { CreateProductionRunPurchaseRequest createProductionRunPurchaseRequest, }) async {
-    final response = await createProductionRunPurchaseWithHttpInfo(id,  createProductionRunPurchaseRequest: createProductionRunPurchaseRequest, );
+  Future<CreateProductionRunPurchaseResponse?> createProductionRunPurchase(String id, { CreateProductionRunPurchaseRequest? createProductionRunPurchaseRequest, Future<void>? abortTrigger, }) async {
+    final response = await createProductionRunPurchaseWithHttpInfo(id, createProductionRunPurchaseRequest: createProductionRunPurchaseRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateProductionRunPurchaseResponse',) as CreateProductionRunPurchaseResponse;
     
     }
-    return Future<CreateProductionRunPurchaseResponse>.value();
+    return null;
   }
 
   /// Sell it again: a draft listing of something you bought on Crossly, carrying its purchase receipt so the next buyer inherits its provenance.
@@ -538,24 +478,18 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createReceiptRelistWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createReceiptRelistWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/receipts/{id}/relist'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -566,8 +500,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -576,36 +510,35 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateReceiptRelistResponse> createReceiptRelist(String id,) async {
-    final response = await createReceiptRelistWithHttpInfo(id,);
+  Future<CreateReceiptRelistResponse?> createReceiptRelist(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createReceiptRelistWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateReceiptRelistResponse',) as CreateReceiptRelistResponse;
     
     }
-    return Future<CreateReceiptRelistResponse>.value();
+    return null;
   }
 
   /// The ballot: designs waiting for a physical run, most backed first, and whether you may vote.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getProductionBallotWithHttpInfo() async {
+  Future<Response> getProductionBallotWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/ballot';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -616,42 +549,41 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The ballot: designs waiting for a physical run, most backed first, and whether you may vote.
-  Future<GetProductionBallotResponse> getProductionBallot() async {
-    final response = await getProductionBallotWithHttpInfo();
+  Future<GetProductionBallotResponse?> getProductionBallot({ Future<void>? abortTrigger, }) async {
+    final response = await getProductionBallotWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductionBallotResponse',) as GetProductionBallotResponse;
     
     }
-    return Future<GetProductionBallotResponse>.value();
+    return null;
   }
 
   /// Your designs that have graduated toward a physical run.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getProductionCandidateWithHttpInfo() async {
+  Future<Response> getProductionCandidateWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/candidates';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -662,25 +594,25 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your designs that have graduated toward a physical run.
-  Future<GetProductionCandidateResponse> getProductionCandidate() async {
-    final response = await getProductionCandidateWithHttpInfo();
+  Future<GetProductionCandidateResponse?> getProductionCandidate({ Future<void>? abortTrigger, }) async {
+    final response = await getProductionCandidateWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductionCandidateResponse',) as GetProductionCandidateResponse;
     
     }
-    return Future<GetProductionCandidateResponse>.value();
+    return null;
   }
 
   /// Read a design's production preferences (spec, brief, opt-out).
@@ -690,24 +622,18 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] cosmeticId (required):
-  Future<Response> getProductionDesignPrefWithHttpInfo(String cosmeticId,) async {
-    // Verify required params are set.
-    if (cosmeticId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: cosmeticId');
-    }
-
+  Future<Response> getProductionDesignPrefWithHttpInfo(String cosmeticId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/designs/{cosmeticId}/prefs'
       .replaceAll('{cosmeticId}', cosmeticId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -718,8 +644,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -728,36 +654,35 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] cosmeticId (required):
-  Future<GetProductionDesignPrefResponse> getProductionDesignPref(String cosmeticId,) async {
-    final response = await getProductionDesignPrefWithHttpInfo(cosmeticId,);
+  Future<GetProductionDesignPrefResponse?> getProductionDesignPref(String cosmeticId, { Future<void>? abortTrigger, }) async {
+    final response = await getProductionDesignPrefWithHttpInfo(cosmeticId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductionDesignPrefResponse',) as GetProductionDesignPrefResponse;
     
     }
-    return Future<GetProductionDesignPrefResponse>.value();
+    return null;
   }
 
   /// Limited-edition units you own, with fulfillment status.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getProductionDropWithHttpInfo() async {
+  Future<Response> getProductionDropWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/drops';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -768,42 +693,41 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Limited-edition units you own, with fulfillment status.
-  Future<GetProductionDropResponse> getProductionDrop() async {
-    final response = await getProductionDropWithHttpInfo();
+  Future<GetProductionDropResponse?> getProductionDrop({ Future<void>? abortTrigger, }) async {
+    final response = await getProductionDropWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductionDropResponse',) as GetProductionDropResponse;
     
     }
-    return Future<GetProductionDropResponse>.value();
+    return null;
   }
 
   /// Your CBX earnings from physical production (royalties + balance + lines).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getProductionEarningWithHttpInfo() async {
+  Future<Response> getProductionEarningWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/earnings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -814,42 +738,41 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your CBX earnings from physical production (royalties + balance + lines).
-  Future<GetProductionEarningResponse> getProductionEarning() async {
-    final response = await getProductionEarningWithHttpInfo();
+  Future<GetProductionEarningResponse?> getProductionEarning({ Future<void>? abortTrigger, }) async {
+    final response = await getProductionEarningWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductionEarningResponse',) as GetProductionEarningResponse;
     
     }
-    return Future<GetProductionEarningResponse>.value();
+    return null;
   }
 
   /// Your production lines dashboard (candidate + run + inventory).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getProductionLineWithHttpInfo() async {
+  Future<Response> getProductionLineWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/lines';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -860,25 +783,25 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your production lines dashboard (candidate + run + inventory).
-  Future<GetProductionLineResponse> getProductionLine() async {
-    final response = await getProductionLineWithHttpInfo();
+  Future<GetProductionLineResponse?> getProductionLine({ Future<void>? abortTrigger, }) async {
+    final response = await getProductionLineWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductionLineResponse',) as GetProductionLineResponse;
     
     }
-    return Future<GetProductionLineResponse>.value();
+    return null;
   }
 
   /// Ops: list purchase orders (optionally for one candidate). Admin PAT only.
@@ -888,24 +811,21 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] candidateId:
-  Future<Response> getProductionPoWithHttpInfo({ String candidateId, }) async {
-    // Verify required params are set.
-
+  Future<Response> getProductionPoWithHttpInfo({ String? candidateId, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/pos';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (candidateId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'candidateId', candidateId));
+      queryParams.addAll(_queryParams('', 'candidateId', candidateId));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -916,8 +836,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -926,19 +846,19 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] candidateId:
-  Future<GetProductionPoResponse> getProductionPo({ String candidateId, }) async {
-    final response = await getProductionPoWithHttpInfo( candidateId: candidateId, );
+  Future<GetProductionPoResponse?> getProductionPo({ String? candidateId, Future<void>? abortTrigger, }) async {
+    final response = await getProductionPoWithHttpInfo(candidateId: candidateId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductionPoResponse',) as GetProductionPoResponse;
     
     }
-    return Future<GetProductionPoResponse>.value();
+    return null;
   }
 
   /// Ops: reconcile a PO's actuals against the estimate. Admin PAT only.
@@ -948,24 +868,18 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] poId (required):
-  Future<Response> getProductionPoReconcileWithHttpInfo(String poId,) async {
-    // Verify required params are set.
-    if (poId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: poId');
-    }
-
+  Future<Response> getProductionPoReconcileWithHttpInfo(String poId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/pos/{poId}/reconcile'
       .replaceAll('{poId}', poId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -976,8 +890,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -986,36 +900,35 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] poId (required):
-  Future<GetProductionPoReconcileResponse> getProductionPoReconcile(String poId,) async {
-    final response = await getProductionPoReconcileWithHttpInfo(poId,);
+  Future<GetProductionPoReconcileResponse?> getProductionPoReconcile(String poId, { Future<void>? abortTrigger, }) async {
+    final response = await getProductionPoReconcileWithHttpInfo(poId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductionPoReconcileResponse',) as GetProductionPoReconcileResponse;
     
     }
-    return Future<GetProductionPoReconcileResponse>.value();
+    return null;
   }
 
   /// Browse open limited-edition physical runs (graduated designs).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getProductionRunWithHttpInfo() async {
+  Future<Response> getProductionRunWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/runs';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1026,25 +939,25 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Browse open limited-edition physical runs (graduated designs).
-  Future<GetProductionRunResponse> getProductionRun() async {
-    final response = await getProductionRunWithHttpInfo();
+  Future<GetProductionRunResponse?> getProductionRun({ Future<void>? abortTrigger, }) async {
+    final response = await getProductionRunWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetProductionRunResponse',) as GetProductionRunResponse;
     
     }
-    return Future<GetProductionRunResponse>.value();
+    return null;
   }
 
   /// Crossly provenance behind a shop listing: owners on Crossly and since when (never who or for how much). Null when not bought here.
@@ -1054,24 +967,18 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<Response> getShopListingProvenanceWithHttpInfo(String slug,) async {
-    // Verify required params are set.
-    if (slug == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: slug');
-    }
-
+  Future<Response> getShopListingProvenanceWithHttpInfo(String slug, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/shop/listings/{slug}/provenance'
       .replaceAll('{slug}', slug);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1082,8 +989,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1092,19 +999,19 @@ class ProductionApi {
   /// Parameters:
   ///
   /// * [String] slug (required):
-  Future<GetShopListingProvenanceResponse> getShopListingProvenance(String slug,) async {
-    final response = await getShopListingProvenanceWithHttpInfo(slug,);
+  Future<GetShopListingProvenanceResponse?> getShopListingProvenance(String slug, { Future<void>? abortTrigger, }) async {
+    final response = await getShopListingProvenanceWithHttpInfo(slug, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetShopListingProvenanceResponse',) as GetShopListingProvenanceResponse;
     
     }
-    return Future<GetShopListingProvenanceResponse>.value();
+    return null;
   }
 
   /// Ops: update a PO (supplier, freight, actuals, QC, status). Admin PAT only.
@@ -1116,27 +1023,18 @@ class ProductionApi {
   /// * [String] poId (required):
   ///
   /// * [UpdateProductionPoRequest] updateProductionPoRequest (required):
-  Future<Response> updateProductionPoWithHttpInfo(String poId, UpdateProductionPoRequest updateProductionPoRequest,) async {
-    // Verify required params are set.
-    if (poId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: poId');
-    }
-    if (updateProductionPoRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateProductionPoRequest');
-    }
-
+  Future<Response> updateProductionPoWithHttpInfo(String poId, UpdateProductionPoRequest updateProductionPoRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/production/pos/{poId}'
       .replaceAll('{poId}', poId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateProductionPoRequest;
+    Object? postBody = updateProductionPoRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1147,8 +1045,8 @@ class ProductionApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1159,18 +1057,18 @@ class ProductionApi {
   /// * [String] poId (required):
   ///
   /// * [UpdateProductionPoRequest] updateProductionPoRequest (required):
-  Future<UpdateProductionPoResponse> updateProductionPo(String poId, UpdateProductionPoRequest updateProductionPoRequest,) async {
-    final response = await updateProductionPoWithHttpInfo(poId, updateProductionPoRequest,);
+  Future<UpdateProductionPoResponse?> updateProductionPo(String poId, UpdateProductionPoRequest updateProductionPoRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateProductionPoWithHttpInfo(poId, updateProductionPoRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateProductionPoResponse',) as UpdateProductionPoResponse;
     
     }
-    return Future<UpdateProductionPoResponse>.value();
+    return null;
   }
 }

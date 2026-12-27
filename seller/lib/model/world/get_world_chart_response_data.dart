@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetWorldChartResponseData {
   /// Returns a new [GetWorldChartResponseData] instance.
   GetWorldChartResponseData({
-    @required this.chart,
-    @required this.label,
-    @required this.blurb,
+    required this.chart,
+    required this.label,
+    required this.blurb,
     this.genre,
-    @required this.generatedAt,
+    required this.generatedAt,
     this.entries = const [],
   });
 
@@ -27,7 +27,7 @@ class GetWorldChartResponseData {
 
   String blurb;
 
-  GetWorldChartResponseDataGenreEnum genre;
+  GetWorldChartResponseDataGenreEnum? genre;
 
   String generatedAt;
 
@@ -35,127 +35,167 @@ class GetWorldChartResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldChartResponseData &&
-     other.chart == chart &&
-     other.label == label &&
-     other.blurb == blurb &&
-     other.genre == genre &&
-     other.generatedAt == generatedAt &&
-     other.entries == entries;
+    other.chart == chart &&
+    other.label == label &&
+    other.blurb == blurb &&
+    other.genre == genre &&
+    other.generatedAt == generatedAt &&
+    _deepEquality.equals(other.entries, entries);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (chart == null ? 0 : chart.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (blurb == null ? 0 : blurb.hashCode) +
-    (genre == null ? 0 : genre.hashCode) +
-    (generatedAt == null ? 0 : generatedAt.hashCode) +
-    (entries == null ? 0 : entries.hashCode);
+    // ignore: unnecessary_parenthesis
+    (chart.hashCode) +
+    (label.hashCode) +
+    (blurb.hashCode) +
+    (genre == null ? 0 : genre!.hashCode) +
+    (generatedAt.hashCode) +
+    (entries.hashCode);
 
   @override
   String toString() => 'GetWorldChartResponseData[chart=$chart, label=$label, blurb=$blurb, genre=$genre, generatedAt=$generatedAt, entries=$entries]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'chart'] = chart;
-      json[r'label'] = label;
-      json[r'blurb'] = blurb;
-    if (genre != null) {
-      json[r'genre'] = genre;
+      json[r'chart'] = this.chart;
+      json[r'label'] = this.label;
+      json[r'blurb'] = this.blurb;
+    if (this.genre != null) {
+      json[r'genre'] = this.genre;
+    } else {
+      json[r'genre'] = null;
     }
-      json[r'generatedAt'] = generatedAt;
-      json[r'entries'] = entries;
+      json[r'generatedAt'] = this.generatedAt;
+      json[r'entries'] = this.entries;
     return json;
   }
 
   /// Returns a new [GetWorldChartResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldChartResponseData fromJson(dynamic value) {
+  static GetWorldChartResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'chart'), 'Required key "GetWorldChartResponseData[chart]" is missing from JSON.');
+        assert(json[r'chart'] != null, 'Required key "GetWorldChartResponseData[chart]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "GetWorldChartResponseData[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "GetWorldChartResponseData[label]" has a null value in JSON.');
+        assert(json.containsKey(r'blurb'), 'Required key "GetWorldChartResponseData[blurb]" is missing from JSON.');
+        assert(json[r'blurb'] != null, 'Required key "GetWorldChartResponseData[blurb]" has a null value in JSON.');
+        assert(json.containsKey(r'generatedAt'), 'Required key "GetWorldChartResponseData[generatedAt]" is missing from JSON.');
+        assert(json[r'generatedAt'] != null, 'Required key "GetWorldChartResponseData[generatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'entries'), 'Required key "GetWorldChartResponseData[entries]" is missing from JSON.');
+        assert(json[r'entries'] != null, 'Required key "GetWorldChartResponseData[entries]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldChartResponseData(
-        chart: GetWorldChartResponseDataChartEnum.fromJson(json[r'chart']),
-        label: mapValueOfType<String>(json, r'label'),
-        blurb: mapValueOfType<String>(json, r'blurb'),
+        chart: GetWorldChartResponseDataChartEnum.fromJson(json[r'chart'])!,
+        label: mapValueOfType<String>(json, r'label')!,
+        blurb: mapValueOfType<String>(json, r'blurb')!,
         genre: GetWorldChartResponseDataGenreEnum.fromJson(json[r'genre']),
-        generatedAt: mapValueOfType<String>(json, r'generatedAt'),
+        generatedAt: mapValueOfType<String>(json, r'generatedAt')!,
         entries: GetWorldChartResponseDataEntries.listFromJson(json[r'entries']),
       );
     }
     return null;
   }
 
-  static List<GetWorldChartResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldChartResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldChartResponseData>[];
+  static List<GetWorldChartResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldChartResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldChartResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldChartResponseData> mapFromJson(dynamic json) {
     final map = <String, GetWorldChartResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldChartResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldChartResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldChartResponseData-objects as value to a dart map
-  static Map<String, List<GetWorldChartResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldChartResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldChartResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldChartResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldChartResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'chart',
+    'label',
+    'blurb',
+    'generatedAt',
+    'entries',
+  };
 }
 
 
-class GetWorldChartResponseDataChartEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldChartResponseDataChartEnum._(this.value);
+enum GetWorldChartResponseDataChartEnum {
+  friends._(r'friends'),
+  topPlaying._(r'top-playing'),
+  trending._(r'trending'),
+  newRising._(r'new-rising'),
+  topRated._(r'top-rated'),
+  mostFavorited._(r'most-favorited'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldChartResponseDataChartEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const friends = GetWorldChartResponseDataChartEnum._(r'friends');
-  static const topPlaying = GetWorldChartResponseDataChartEnum._(r'top-playing');
-  static const trending = GetWorldChartResponseDataChartEnum._(r'trending');
-  static const newRising = GetWorldChartResponseDataChartEnum._(r'new-rising');
-  static const topRated = GetWorldChartResponseDataChartEnum._(r'top-rated');
-  static const mostFavorited = GetWorldChartResponseDataChartEnum._(r'most-favorited');
+  /// Returns the instance of [GetWorldChartResponseDataChartEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldChartResponseDataChartEnum? fromJson(dynamic value) => GetWorldChartResponseDataChartEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldChartResponseDataChartEnum].
-  static const values = <GetWorldChartResponseDataChartEnum>[
-    friends,
-    topPlaying,
-    trending,
-    newRising,
-    topRated,
-    mostFavorited,
-  ];
-
-  static GetWorldChartResponseDataChartEnum fromJson(dynamic value) =>
-    GetWorldChartResponseDataChartEnumTypeTransformer().decode(value);
-
-  static List<GetWorldChartResponseDataChartEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldChartResponseDataChartEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldChartResponseDataChartEnum>[];
+  /// Returns a [List] containing instances of [GetWorldChartResponseDataChartEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldChartResponseDataChartEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldChartResponseDataChartEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldChartResponseDataChartEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldChartResponseDataChartEnum] to String,
@@ -165,9 +205,10 @@ class GetWorldChartResponseDataChartEnumTypeTransformer {
 
   const GetWorldChartResponseDataChartEnumTypeTransformer._();
 
-  String encode(GetWorldChartResponseDataChartEnum data) => data.value;
+  String encode(GetWorldChartResponseDataChartEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldChartResponseDataChartEnum.
+  /// Returns the instance of [GetWorldChartResponseDataChartEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -175,9 +216,12 @@ class GetWorldChartResponseDataChartEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldChartResponseDataChartEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldChartResponseDataChartEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldChartResponseDataChartEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'friends': return GetWorldChartResponseDataChartEnum.friends;
         case r'top-playing': return GetWorldChartResponseDataChartEnum.topPlaying;
         case r'trending': return GetWorldChartResponseDataChartEnum.trending;
@@ -185,7 +229,7 @@ class GetWorldChartResponseDataChartEnumTypeTransformer {
         case r'top-rated': return GetWorldChartResponseDataChartEnum.topRated;
         case r'most-favorited': return GetWorldChartResponseDataChartEnum.mostFavorited;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -193,60 +237,57 @@ class GetWorldChartResponseDataChartEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldChartResponseDataChartEnumTypeTransformer] instance.
-  static GetWorldChartResponseDataChartEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldChartResponseDataChartEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldChartResponseDataGenreEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldChartResponseDataGenreEnum._(this.value);
+enum GetWorldChartResponseDataGenreEnum {
+  shopping._(r'shopping'),
+  other._(r'other'),
+  social._(r'social'),
+  strategy._(r'strategy'),
+  hangout._(r'hangout'),
+  simulation._(r'simulation'),
+  obby._(r'obby'),
+  adventure._(r'adventure'),
+  roleplay._(r'roleplay'),
+  sports._(r'sports'),
+  arcade._(r'arcade'),
+  cardGames._(r'card_games'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldChartResponseDataGenreEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const shopping = GetWorldChartResponseDataGenreEnum._(r'shopping');
-  static const other = GetWorldChartResponseDataGenreEnum._(r'other');
-  static const social = GetWorldChartResponseDataGenreEnum._(r'social');
-  static const strategy = GetWorldChartResponseDataGenreEnum._(r'strategy');
-  static const hangout = GetWorldChartResponseDataGenreEnum._(r'hangout');
-  static const simulation = GetWorldChartResponseDataGenreEnum._(r'simulation');
-  static const obby = GetWorldChartResponseDataGenreEnum._(r'obby');
-  static const adventure = GetWorldChartResponseDataGenreEnum._(r'adventure');
-  static const roleplay = GetWorldChartResponseDataGenreEnum._(r'roleplay');
-  static const sports = GetWorldChartResponseDataGenreEnum._(r'sports');
-  static const arcade = GetWorldChartResponseDataGenreEnum._(r'arcade');
-  static const cardGames = GetWorldChartResponseDataGenreEnum._(r'card_games');
+  /// Returns the instance of [GetWorldChartResponseDataGenreEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldChartResponseDataGenreEnum? fromJson(dynamic value) => GetWorldChartResponseDataGenreEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldChartResponseDataGenreEnum].
-  static const values = <GetWorldChartResponseDataGenreEnum>[
-    shopping,
-    other,
-    social,
-    strategy,
-    hangout,
-    simulation,
-    obby,
-    adventure,
-    roleplay,
-    sports,
-    arcade,
-    cardGames,
-  ];
-
-  static GetWorldChartResponseDataGenreEnum fromJson(dynamic value) =>
-    GetWorldChartResponseDataGenreEnumTypeTransformer().decode(value);
-
-  static List<GetWorldChartResponseDataGenreEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldChartResponseDataGenreEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldChartResponseDataGenreEnum>[];
+  /// Returns a [List] containing instances of [GetWorldChartResponseDataGenreEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldChartResponseDataGenreEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldChartResponseDataGenreEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldChartResponseDataGenreEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldChartResponseDataGenreEnum] to String,
@@ -256,9 +297,10 @@ class GetWorldChartResponseDataGenreEnumTypeTransformer {
 
   const GetWorldChartResponseDataGenreEnumTypeTransformer._();
 
-  String encode(GetWorldChartResponseDataGenreEnum data) => data.value;
+  String encode(GetWorldChartResponseDataGenreEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldChartResponseDataGenreEnum.
+  /// Returns the instance of [GetWorldChartResponseDataGenreEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -266,9 +308,12 @@ class GetWorldChartResponseDataGenreEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldChartResponseDataGenreEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldChartResponseDataGenreEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldChartResponseDataGenreEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'shopping': return GetWorldChartResponseDataGenreEnum.shopping;
         case r'other': return GetWorldChartResponseDataGenreEnum.other;
         case r'social': return GetWorldChartResponseDataGenreEnum.social;
@@ -282,7 +327,7 @@ class GetWorldChartResponseDataGenreEnumTypeTransformer {
         case r'arcade': return GetWorldChartResponseDataGenreEnum.arcade;
         case r'card_games': return GetWorldChartResponseDataGenreEnum.cardGames;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -290,8 +335,8 @@ class GetWorldChartResponseDataGenreEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldChartResponseDataGenreEnumTypeTransformer] instance.
-  static GetWorldChartResponseDataGenreEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldChartResponseDataGenreEnumTypeTransformer? _instance;
 }
 
 

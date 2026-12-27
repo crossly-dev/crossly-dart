@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,59 +13,83 @@ part of openapi.api;
 class UpdateToolboxAssetRequest {
   /// Returns a new [UpdateToolboxAssetRequest] instance.
   UpdateToolboxAssetRequest({
-    this.name,
-    this.description,
     this.tags = const [],
+    this.description,
+    this.name,
     this.priceCents,
     this.thumbnailUrl,
   });
 
-  String name;
-
-  String description;
-
   List<String> tags;
 
-  num priceCents;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? description;
 
-  String thumbnailUrl;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? name;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? priceCents;
+
+  String? thumbnailUrl;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateToolboxAssetRequest &&
-     other.name == name &&
-     other.description == description &&
-     other.tags == tags &&
-     other.priceCents == priceCents &&
-     other.thumbnailUrl == thumbnailUrl;
+    _deepEquality.equals(other.tags, tags) &&
+    other.description == description &&
+    other.name == name &&
+    other.priceCents == priceCents &&
+    other.thumbnailUrl == thumbnailUrl;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (tags == null ? 0 : tags.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (thumbnailUrl == null ? 0 : thumbnailUrl.hashCode);
+    // ignore: unnecessary_parenthesis
+    (tags.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (priceCents == null ? 0 : priceCents!.hashCode) +
+    (thumbnailUrl == null ? 0 : thumbnailUrl!.hashCode);
 
   @override
-  String toString() => 'UpdateToolboxAssetRequest[name=$name, description=$description, tags=$tags, priceCents=$priceCents, thumbnailUrl=$thumbnailUrl]';
+  String toString() => 'UpdateToolboxAssetRequest[tags=$tags, description=$description, name=$name, priceCents=$priceCents, thumbnailUrl=$thumbnailUrl]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (name != null) {
-      json[r'name'] = name;
+      json[r'tags'] = this.tags;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (description != null) {
-      json[r'description'] = description;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (tags != null) {
-      json[r'tags'] = tags;
+    if (this.priceCents != null) {
+      json[r'priceCents'] = this.priceCents;
+    } else {
+      json[r'priceCents'] = null;
     }
-    if (priceCents != null) {
-      json[r'priceCents'] = priceCents;
-    }
-    if (thumbnailUrl != null) {
-      json[r'thumbnailUrl'] = thumbnailUrl;
+    if (this.thumbnailUrl != null) {
+      json[r'thumbnailUrl'] = this.thumbnailUrl;
+    } else {
+      json[r'thumbnailUrl'] = null;
     }
     return json;
   }
@@ -73,54 +97,74 @@ class UpdateToolboxAssetRequest {
   /// Returns a new [UpdateToolboxAssetRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateToolboxAssetRequest fromJson(dynamic value) {
+  static UpdateToolboxAssetRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateToolboxAssetRequest(
-        name: mapValueOfType<String>(json, r'name'),
+        tags: json[r'tags'] is Iterable
+            ? (json[r'tags'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         description: mapValueOfType<String>(json, r'description'),
-        tags: json[r'tags'] is List
-          ? (json[r'tags'] as List).cast<String>()
-          : null,
+        name: mapValueOfType<String>(json, r'name'),
         priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
+            ? null
+            : num.parse('${json[r'priceCents']}'),
         thumbnailUrl: mapValueOfType<String>(json, r'thumbnailUrl'),
       );
     }
     return null;
   }
 
-  static List<UpdateToolboxAssetRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateToolboxAssetRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateToolboxAssetRequest>[];
+  static List<UpdateToolboxAssetRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateToolboxAssetRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateToolboxAssetRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateToolboxAssetRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateToolboxAssetRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateToolboxAssetRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateToolboxAssetRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateToolboxAssetRequest-objects as value to a dart map
-  static Map<String, List<UpdateToolboxAssetRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateToolboxAssetRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateToolboxAssetRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateToolboxAssetRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateToolboxAssetRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

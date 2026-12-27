@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,26 +14,44 @@ class CreateBuyerEventRsvpRequest {
   /// Returns a new [CreateBuyerEventRsvpRequest] instance.
   CreateBuyerEventRsvpRequest({
     this.status,
+    this.occurrence,
   });
 
-  CreateBuyerEventRsvpRequestStatusEnum status;
+  CreateBuyerEventRsvpRequestStatusEnum? status;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? occurrence;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerEventRsvpRequest &&
-     other.status == status;
+    other.status == status &&
+    other.occurrence == occurrence;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (status == null ? 0 : status.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status == null ? 0 : status!.hashCode) +
+    (occurrence == null ? 0 : occurrence!.hashCode);
 
   @override
-  String toString() => 'CreateBuyerEventRsvpRequest[status=$status]';
+  String toString() => 'CreateBuyerEventRsvpRequest[status=$status, occurrence=$occurrence]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (status != null) {
-      json[r'status'] = status;
+    if (this.status != null) {
+      json[r'status'] = this.status;
+    } else {
+      json[r'status'] = null;
+    }
+    if (this.occurrence != null) {
+      json[r'occurrence'] = this.occurrence;
+    } else {
+      json[r'occurrence'] = null;
     }
     return json;
   }
@@ -41,78 +59,106 @@ class CreateBuyerEventRsvpRequest {
   /// Returns a new [CreateBuyerEventRsvpRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerEventRsvpRequest fromJson(dynamic value) {
+  static CreateBuyerEventRsvpRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateBuyerEventRsvpRequest(
         status: CreateBuyerEventRsvpRequestStatusEnum.fromJson(json[r'status']),
+        occurrence: mapValueOfType<String>(json, r'occurrence'),
       );
     }
     return null;
   }
 
-  static List<CreateBuyerEventRsvpRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerEventRsvpRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerEventRsvpRequest>[];
+  static List<CreateBuyerEventRsvpRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerEventRsvpRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerEventRsvpRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerEventRsvpRequest> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerEventRsvpRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerEventRsvpRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerEventRsvpRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerEventRsvpRequest-objects as value to a dart map
-  static Map<String, List<CreateBuyerEventRsvpRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerEventRsvpRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerEventRsvpRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerEventRsvpRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerEventRsvpRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class CreateBuyerEventRsvpRequestStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateBuyerEventRsvpRequestStatusEnum._(this.value);
+enum CreateBuyerEventRsvpRequestStatusEnum {
+  going._(r'going'),
+  interested._(r'interested'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateBuyerEventRsvpRequestStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const going = CreateBuyerEventRsvpRequestStatusEnum._(r'going');
-  static const interested = CreateBuyerEventRsvpRequestStatusEnum._(r'interested');
+  /// Returns the instance of [CreateBuyerEventRsvpRequestStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateBuyerEventRsvpRequestStatusEnum? fromJson(dynamic value) => CreateBuyerEventRsvpRequestStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateBuyerEventRsvpRequestStatusEnum].
-  static const values = <CreateBuyerEventRsvpRequestStatusEnum>[
-    going,
-    interested,
-  ];
-
-  static CreateBuyerEventRsvpRequestStatusEnum fromJson(dynamic value) =>
-    CreateBuyerEventRsvpRequestStatusEnumTypeTransformer().decode(value);
-
-  static List<CreateBuyerEventRsvpRequestStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerEventRsvpRequestStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerEventRsvpRequestStatusEnum>[];
+  /// Returns a [List] containing instances of [CreateBuyerEventRsvpRequestStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateBuyerEventRsvpRequestStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerEventRsvpRequestStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerEventRsvpRequestStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateBuyerEventRsvpRequestStatusEnum] to String,
@@ -122,9 +168,10 @@ class CreateBuyerEventRsvpRequestStatusEnumTypeTransformer {
 
   const CreateBuyerEventRsvpRequestStatusEnumTypeTransformer._();
 
-  String encode(CreateBuyerEventRsvpRequestStatusEnum data) => data.value;
+  String encode(CreateBuyerEventRsvpRequestStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateBuyerEventRsvpRequestStatusEnum.
+  /// Returns the instance of [CreateBuyerEventRsvpRequestStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -132,13 +179,16 @@ class CreateBuyerEventRsvpRequestStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateBuyerEventRsvpRequestStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreateBuyerEventRsvpRequestStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateBuyerEventRsvpRequestStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'going': return CreateBuyerEventRsvpRequestStatusEnum.going;
         case r'interested': return CreateBuyerEventRsvpRequestStatusEnum.interested;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -146,8 +196,8 @@ class CreateBuyerEventRsvpRequestStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateBuyerEventRsvpRequestStatusEnumTypeTransformer] instance.
-  static CreateBuyerEventRsvpRequestStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateBuyerEventRsvpRequestStatusEnumTypeTransformer? _instance;
 }
 
 

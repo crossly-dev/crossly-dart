@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,62 +11,55 @@
 part of openapi.api;
 
 
-class UpdateConnectionEmailImapRequestWatchedPlatformsItem {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateConnectionEmailImapRequestWatchedPlatformsItem._(this.value);
+enum UpdateConnectionEmailImapRequestWatchedPlatformsItem {
+  ebay._(r'ebay'),
+  poshmark._(r'poshmark'),
+  mercari._(r'mercari'),
+  depop._(r'depop'),
+  grailed._(r'grailed'),
+  vinted._(r'vinted'),
+  etsy._(r'etsy'),
+  facebook._(r'facebook'),
+  whatnot._(r'whatnot'),
+  offerup._(r'offerup'),
+  vestiaire._(r'vestiaire'),
+  stockx._(r'stockx'),
+  reverb._(r'reverb'),
+  tcgplayer._(r'tcgplayer'),
+  bonanza._(r'bonanza'),
+  shopify._(r'shopify'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateConnectionEmailImapRequestWatchedPlatformsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ebay = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'ebay');
-  static const poshmark = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'poshmark');
-  static const mercari = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'mercari');
-  static const depop = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'depop');
-  static const grailed = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'grailed');
-  static const vinted = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'vinted');
-  static const etsy = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'etsy');
-  static const facebook = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'facebook');
-  static const whatnot = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'whatnot');
-  static const offerup = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'offerup');
-  static const vestiaire = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'vestiaire');
-  static const stockx = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'stockx');
-  static const reverb = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'reverb');
-  static const tcgplayer = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'tcgplayer');
-  static const bonanza = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'bonanza');
-  static const shopify = UpdateConnectionEmailImapRequestWatchedPlatformsItem._(r'shopify');
+  /// Returns the instance of [UpdateConnectionEmailImapRequestWatchedPlatformsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateConnectionEmailImapRequestWatchedPlatformsItem? fromJson(dynamic value) => UpdateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateConnectionEmailImapRequestWatchedPlatformsItem].
-  static const values = <UpdateConnectionEmailImapRequestWatchedPlatformsItem>[
-    ebay,
-    poshmark,
-    mercari,
-    depop,
-    grailed,
-    vinted,
-    etsy,
-    facebook,
-    whatnot,
-    offerup,
-    vestiaire,
-    stockx,
-    reverb,
-    tcgplayer,
-    bonanza,
-    shopify,
-  ];
-
-  static UpdateConnectionEmailImapRequestWatchedPlatformsItem fromJson(dynamic value) =>
-    UpdateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer().decode(value);
-
-  static List<UpdateConnectionEmailImapRequestWatchedPlatformsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateConnectionEmailImapRequestWatchedPlatformsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateConnectionEmailImapRequestWatchedPlatformsItem>[];
+  /// Returns a [List] containing instances of [UpdateConnectionEmailImapRequestWatchedPlatformsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateConnectionEmailImapRequestWatchedPlatformsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateConnectionEmailImapRequestWatchedPlatformsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateConnectionEmailImapRequestWatchedPlatformsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateConnectionEmailImapRequestWatchedPlatformsItem] to String,
@@ -76,9 +69,11 @@ class UpdateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer {
 
   const UpdateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer._();
 
-  String encode(UpdateConnectionEmailImapRequestWatchedPlatformsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(UpdateConnectionEmailImapRequestWatchedPlatformsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateConnectionEmailImapRequestWatchedPlatformsItem.
+  /// Returns the instance of [UpdateConnectionEmailImapRequestWatchedPlatformsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -86,9 +81,12 @@ class UpdateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateConnectionEmailImapRequestWatchedPlatformsItem decode(dynamic data, {bool allowNull}) {
+  UpdateConnectionEmailImapRequestWatchedPlatformsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateConnectionEmailImapRequestWatchedPlatformsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ebay': return UpdateConnectionEmailImapRequestWatchedPlatformsItem.ebay;
         case r'poshmark': return UpdateConnectionEmailImapRequestWatchedPlatformsItem.poshmark;
         case r'mercari': return UpdateConnectionEmailImapRequestWatchedPlatformsItem.mercari;
@@ -106,7 +104,7 @@ class UpdateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer {
         case r'bonanza': return UpdateConnectionEmailImapRequestWatchedPlatformsItem.bonanza;
         case r'shopify': return UpdateConnectionEmailImapRequestWatchedPlatformsItem.shopify;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -114,7 +112,7 @@ class UpdateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer] instance.
-  static UpdateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateConnectionEmailImapRequestWatchedPlatformsItemTypeTransformer? _instance;
 }
 

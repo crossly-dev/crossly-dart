@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,58 +14,58 @@ class CreateWebhookResponse {
   /// Returns a new [CreateWebhookResponse] instance.
   CreateWebhookResponse({
     this.secret,
-    @required this.id,
-    this.name,
-    @required this.createdAt,
+    required this.url,
     this.description,
+    required this.id,
+    required this.kind,
+    this.name,
+    required this.createdAt,
     this.storefrontId,
-    @required this.kind,
-    @required this.enabled,
-    @required this.consecutiveFailures,
+    required this.enabled,
+    required this.consecutiveFailures,
     this.lastError,
     this.lastErrorAt,
     this.events = const [],
-    @required this.url,
+    this.oauthAppId,
     this.secretRotatedAt,
     this.lastDeliveryAt,
-    this.oauthAppId,
     this.destination = const {},
-    @required this.eventDelivery,
-    @required this.hasBotToken,
+    required this.eventDelivery,
+    required this.hasBotToken,
     this.headerNames = const [],
   });
 
-  String secret;
+  String? secret;
+
+  String url;
+
+  String? description;
 
   String id;
 
-  String name;
+  CreateWebhookResponseKindEnum kind;
+
+  String? name;
 
   DateTime createdAt;
 
-  String description;
-
-  String storefrontId;
-
-  CreateWebhookResponseKindEnum kind;
+  String? storefrontId;
 
   bool enabled;
 
   num consecutiveFailures;
 
-  String lastError;
+  String? lastError;
 
-  DateTime lastErrorAt;
+  DateTime? lastErrorAt;
 
   List<String> events;
 
-  String url;
+  String? oauthAppId;
 
-  DateTime secretRotatedAt;
+  DateTime? secretRotatedAt;
 
-  DateTime lastDeliveryAt;
-
-  String oauthAppId;
+  DateTime? lastDeliveryAt;
 
   Map<String, Object> destination;
 
@@ -78,211 +78,280 @@ class CreateWebhookResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWebhookResponse &&
-     other.secret == secret &&
-     other.id == id &&
-     other.name == name &&
-     other.createdAt == createdAt &&
-     other.description == description &&
-     other.storefrontId == storefrontId &&
-     other.kind == kind &&
-     other.enabled == enabled &&
-     other.consecutiveFailures == consecutiveFailures &&
-     other.lastError == lastError &&
-     other.lastErrorAt == lastErrorAt &&
-     other.events == events &&
-     other.url == url &&
-     other.secretRotatedAt == secretRotatedAt &&
-     other.lastDeliveryAt == lastDeliveryAt &&
-     other.oauthAppId == oauthAppId &&
-     other.destination == destination &&
-     other.eventDelivery == eventDelivery &&
-     other.hasBotToken == hasBotToken &&
-     other.headerNames == headerNames;
+    other.secret == secret &&
+    other.url == url &&
+    other.description == description &&
+    other.id == id &&
+    other.kind == kind &&
+    other.name == name &&
+    other.createdAt == createdAt &&
+    other.storefrontId == storefrontId &&
+    other.enabled == enabled &&
+    other.consecutiveFailures == consecutiveFailures &&
+    other.lastError == lastError &&
+    other.lastErrorAt == lastErrorAt &&
+    _deepEquality.equals(other.events, events) &&
+    other.oauthAppId == oauthAppId &&
+    other.secretRotatedAt == secretRotatedAt &&
+    other.lastDeliveryAt == lastDeliveryAt &&
+    _deepEquality.equals(other.destination, destination) &&
+    other.eventDelivery == eventDelivery &&
+    other.hasBotToken == hasBotToken &&
+    _deepEquality.equals(other.headerNames, headerNames);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (secret == null ? 0 : secret.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (enabled == null ? 0 : enabled.hashCode) +
-    (consecutiveFailures == null ? 0 : consecutiveFailures.hashCode) +
-    (lastError == null ? 0 : lastError.hashCode) +
-    (lastErrorAt == null ? 0 : lastErrorAt.hashCode) +
-    (events == null ? 0 : events.hashCode) +
-    (url == null ? 0 : url.hashCode) +
-    (secretRotatedAt == null ? 0 : secretRotatedAt.hashCode) +
-    (lastDeliveryAt == null ? 0 : lastDeliveryAt.hashCode) +
-    (oauthAppId == null ? 0 : oauthAppId.hashCode) +
-    (destination == null ? 0 : destination.hashCode) +
-    (eventDelivery == null ? 0 : eventDelivery.hashCode) +
-    (hasBotToken == null ? 0 : hasBotToken.hashCode) +
-    (headerNames == null ? 0 : headerNames.hashCode);
+    // ignore: unnecessary_parenthesis
+    (secret == null ? 0 : secret!.hashCode) +
+    (url.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (id.hashCode) +
+    (kind.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (createdAt.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (enabled.hashCode) +
+    (consecutiveFailures.hashCode) +
+    (lastError == null ? 0 : lastError!.hashCode) +
+    (lastErrorAt == null ? 0 : lastErrorAt!.hashCode) +
+    (events.hashCode) +
+    (oauthAppId == null ? 0 : oauthAppId!.hashCode) +
+    (secretRotatedAt == null ? 0 : secretRotatedAt!.hashCode) +
+    (lastDeliveryAt == null ? 0 : lastDeliveryAt!.hashCode) +
+    (destination.hashCode) +
+    (eventDelivery.hashCode) +
+    (hasBotToken.hashCode) +
+    (headerNames.hashCode);
 
   @override
-  String toString() => 'CreateWebhookResponse[secret=$secret, id=$id, name=$name, createdAt=$createdAt, description=$description, storefrontId=$storefrontId, kind=$kind, enabled=$enabled, consecutiveFailures=$consecutiveFailures, lastError=$lastError, lastErrorAt=$lastErrorAt, events=$events, url=$url, secretRotatedAt=$secretRotatedAt, lastDeliveryAt=$lastDeliveryAt, oauthAppId=$oauthAppId, destination=$destination, eventDelivery=$eventDelivery, hasBotToken=$hasBotToken, headerNames=$headerNames]';
+  String toString() => 'CreateWebhookResponse[secret=$secret, url=$url, description=$description, id=$id, kind=$kind, name=$name, createdAt=$createdAt, storefrontId=$storefrontId, enabled=$enabled, consecutiveFailures=$consecutiveFailures, lastError=$lastError, lastErrorAt=$lastErrorAt, events=$events, oauthAppId=$oauthAppId, secretRotatedAt=$secretRotatedAt, lastDeliveryAt=$lastDeliveryAt, destination=$destination, eventDelivery=$eventDelivery, hasBotToken=$hasBotToken, headerNames=$headerNames]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (secret != null) {
-      json[r'secret'] = secret;
+    if (this.secret != null) {
+      json[r'secret'] = this.secret;
+    } else {
+      json[r'secret'] = null;
     }
-      json[r'id'] = id;
-    if (name != null) {
-      json[r'name'] = name;
+      json[r'url'] = this.url;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-    if (description != null) {
-      json[r'description'] = description;
+      json[r'id'] = this.id;
+      json[r'kind'] = this.kind;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-      json[r'kind'] = kind;
-      json[r'enabled'] = enabled;
-      json[r'consecutiveFailures'] = consecutiveFailures;
-    if (lastError != null) {
-      json[r'lastError'] = lastError;
+      json[r'enabled'] = this.enabled;
+      json[r'consecutiveFailures'] = this.consecutiveFailures;
+    if (this.lastError != null) {
+      json[r'lastError'] = this.lastError;
+    } else {
+      json[r'lastError'] = null;
     }
-    if (lastErrorAt != null) {
-      json[r'lastErrorAt'] = lastErrorAt.toUtc().toIso8601String();
+    if (this.lastErrorAt != null) {
+      json[r'lastErrorAt'] = this.lastErrorAt!.toUtc().toIso8601String();
+    } else {
+      json[r'lastErrorAt'] = null;
     }
-      json[r'events'] = events;
-      json[r'url'] = url;
-    if (secretRotatedAt != null) {
-      json[r'secretRotatedAt'] = secretRotatedAt.toUtc().toIso8601String();
+      json[r'events'] = this.events;
+    if (this.oauthAppId != null) {
+      json[r'oauthAppId'] = this.oauthAppId;
+    } else {
+      json[r'oauthAppId'] = null;
     }
-    if (lastDeliveryAt != null) {
-      json[r'lastDeliveryAt'] = lastDeliveryAt.toUtc().toIso8601String();
+    if (this.secretRotatedAt != null) {
+      json[r'secretRotatedAt'] = this.secretRotatedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'secretRotatedAt'] = null;
     }
-    if (oauthAppId != null) {
-      json[r'oauthAppId'] = oauthAppId;
+    if (this.lastDeliveryAt != null) {
+      json[r'lastDeliveryAt'] = this.lastDeliveryAt!.toUtc().toIso8601String();
+    } else {
+      json[r'lastDeliveryAt'] = null;
     }
-      json[r'destination'] = destination;
-      json[r'eventDelivery'] = eventDelivery;
-      json[r'hasBotToken'] = hasBotToken;
-      json[r'headerNames'] = headerNames;
+      json[r'destination'] = this.destination;
+      json[r'eventDelivery'] = this.eventDelivery;
+      json[r'hasBotToken'] = this.hasBotToken;
+      json[r'headerNames'] = this.headerNames;
     return json;
   }
 
   /// Returns a new [CreateWebhookResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWebhookResponse fromJson(dynamic value) {
+  static CreateWebhookResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'url'), 'Required key "CreateWebhookResponse[url]" is missing from JSON.');
+        assert(json[r'url'] != null, 'Required key "CreateWebhookResponse[url]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "CreateWebhookResponse[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateWebhookResponse[id]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "CreateWebhookResponse[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreateWebhookResponse[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "CreateWebhookResponse[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "CreateWebhookResponse[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'enabled'), 'Required key "CreateWebhookResponse[enabled]" is missing from JSON.');
+        assert(json[r'enabled'] != null, 'Required key "CreateWebhookResponse[enabled]" has a null value in JSON.');
+        assert(json.containsKey(r'consecutiveFailures'), 'Required key "CreateWebhookResponse[consecutiveFailures]" is missing from JSON.');
+        assert(json[r'consecutiveFailures'] != null, 'Required key "CreateWebhookResponse[consecutiveFailures]" has a null value in JSON.');
+        assert(json.containsKey(r'events'), 'Required key "CreateWebhookResponse[events]" is missing from JSON.');
+        assert(json[r'events'] != null, 'Required key "CreateWebhookResponse[events]" has a null value in JSON.');
+        assert(json.containsKey(r'destination'), 'Required key "CreateWebhookResponse[destination]" is missing from JSON.');
+        assert(json[r'destination'] != null, 'Required key "CreateWebhookResponse[destination]" has a null value in JSON.');
+        assert(json.containsKey(r'eventDelivery'), 'Required key "CreateWebhookResponse[eventDelivery]" is missing from JSON.');
+        assert(json[r'eventDelivery'] != null, 'Required key "CreateWebhookResponse[eventDelivery]" has a null value in JSON.');
+        assert(json.containsKey(r'hasBotToken'), 'Required key "CreateWebhookResponse[hasBotToken]" is missing from JSON.');
+        assert(json[r'hasBotToken'] != null, 'Required key "CreateWebhookResponse[hasBotToken]" has a null value in JSON.');
+        assert(json.containsKey(r'headerNames'), 'Required key "CreateWebhookResponse[headerNames]" is missing from JSON.');
+        assert(json[r'headerNames'] != null, 'Required key "CreateWebhookResponse[headerNames]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWebhookResponse(
         secret: mapValueOfType<String>(json, r'secret'),
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
+        url: mapValueOfType<String>(json, r'url')!,
         description: mapValueOfType<String>(json, r'description'),
+        id: mapValueOfType<String>(json, r'id')!,
+        kind: CreateWebhookResponseKindEnum.fromJson(json[r'kind'])!,
+        name: mapValueOfType<String>(json, r'name'),
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        kind: CreateWebhookResponseKindEnum.fromJson(json[r'kind']),
-        enabled: mapValueOfType<bool>(json, r'enabled'),
-        consecutiveFailures: json[r'consecutiveFailures'] == null
-          ? null
-          : num.parse(json[r'consecutiveFailures'].toString()),
+        enabled: mapValueOfType<bool>(json, r'enabled')!,
+        consecutiveFailures: num.parse('${json[r'consecutiveFailures']}'),
         lastError: mapValueOfType<String>(json, r'lastError'),
-        lastErrorAt: mapDateTime(json, r'lastErrorAt', ''),
-        events: json[r'events'] is List
-          ? (json[r'events'] as List).cast<String>()
-          : null,
-        url: mapValueOfType<String>(json, r'url'),
-        secretRotatedAt: mapDateTime(json, r'secretRotatedAt', ''),
-        lastDeliveryAt: mapDateTime(json, r'lastDeliveryAt', ''),
+        lastErrorAt: mapDateTime(json, r'lastErrorAt', r''),
+        events: json[r'events'] is Iterable
+            ? (json[r'events'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         oauthAppId: mapValueOfType<String>(json, r'oauthAppId'),
-        destination: mapValueOfType<Map<String, Object>>(json, r'destination'),
-        eventDelivery: mapValueOfType<bool>(json, r'eventDelivery'),
-        hasBotToken: mapValueOfType<bool>(json, r'hasBotToken'),
-        headerNames: json[r'headerNames'] is List
-          ? (json[r'headerNames'] as List).cast<String>()
-          : null,
+        secretRotatedAt: mapDateTime(json, r'secretRotatedAt', r''),
+        lastDeliveryAt: mapDateTime(json, r'lastDeliveryAt', r''),
+        destination: mapCastOfType<String, Object>(json, r'destination')!,
+        eventDelivery: mapValueOfType<bool>(json, r'eventDelivery')!,
+        hasBotToken: mapValueOfType<bool>(json, r'hasBotToken')!,
+        headerNames: json[r'headerNames'] is Iterable
+            ? (json[r'headerNames'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<CreateWebhookResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWebhookResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWebhookResponse>[];
+  static List<CreateWebhookResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWebhookResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWebhookResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWebhookResponse> mapFromJson(dynamic json) {
     final map = <String, CreateWebhookResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWebhookResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWebhookResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWebhookResponse-objects as value to a dart map
-  static Map<String, List<CreateWebhookResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWebhookResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWebhookResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWebhookResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWebhookResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'url',
+    'id',
+    'kind',
+    'createdAt',
+    'enabled',
+    'consecutiveFailures',
+    'events',
+    'destination',
+    'eventDelivery',
+    'hasBotToken',
+    'headerNames',
+  };
 }
 
 
-class CreateWebhookResponseKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWebhookResponseKindEnum._(this.value);
+enum CreateWebhookResponseKindEnum {
+  json._(r'json'),
+  teams._(r'teams'),
+  telegram._(r'telegram'),
+  discord._(r'discord'),
+  slack._(r'slack'),
+  googleChat._(r'google_chat'),
+  mattermost._(r'mattermost'),
+  basecamp._(r'basecamp'),
+  zapier._(r'zapier'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWebhookResponseKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const json = CreateWebhookResponseKindEnum._(r'json');
-  static const teams = CreateWebhookResponseKindEnum._(r'teams');
-  static const discord = CreateWebhookResponseKindEnum._(r'discord');
-  static const slack = CreateWebhookResponseKindEnum._(r'slack');
-  static const telegram = CreateWebhookResponseKindEnum._(r'telegram');
-  static const googleChat = CreateWebhookResponseKindEnum._(r'google_chat');
-  static const mattermost = CreateWebhookResponseKindEnum._(r'mattermost');
-  static const basecamp = CreateWebhookResponseKindEnum._(r'basecamp');
-  static const zapier = CreateWebhookResponseKindEnum._(r'zapier');
+  /// Returns the instance of [CreateWebhookResponseKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWebhookResponseKindEnum? fromJson(dynamic value) => CreateWebhookResponseKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWebhookResponseKindEnum].
-  static const values = <CreateWebhookResponseKindEnum>[
-    json,
-    teams,
-    discord,
-    slack,
-    telegram,
-    googleChat,
-    mattermost,
-    basecamp,
-    zapier,
-  ];
-
-  static CreateWebhookResponseKindEnum fromJson(dynamic value) =>
-    CreateWebhookResponseKindEnumTypeTransformer().decode(value);
-
-  static List<CreateWebhookResponseKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWebhookResponseKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWebhookResponseKindEnum>[];
+  /// Returns a [List] containing instances of [CreateWebhookResponseKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWebhookResponseKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWebhookResponseKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWebhookResponseKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWebhookResponseKindEnum] to String,
@@ -292,9 +361,10 @@ class CreateWebhookResponseKindEnumTypeTransformer {
 
   const CreateWebhookResponseKindEnumTypeTransformer._();
 
-  String encode(CreateWebhookResponseKindEnum data) => data.value;
+  String encode(CreateWebhookResponseKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWebhookResponseKindEnum.
+  /// Returns the instance of [CreateWebhookResponseKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -302,20 +372,23 @@ class CreateWebhookResponseKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWebhookResponseKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateWebhookResponseKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWebhookResponseKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'json': return CreateWebhookResponseKindEnum.json;
         case r'teams': return CreateWebhookResponseKindEnum.teams;
+        case r'telegram': return CreateWebhookResponseKindEnum.telegram;
         case r'discord': return CreateWebhookResponseKindEnum.discord;
         case r'slack': return CreateWebhookResponseKindEnum.slack;
-        case r'telegram': return CreateWebhookResponseKindEnum.telegram;
         case r'google_chat': return CreateWebhookResponseKindEnum.googleChat;
         case r'mattermost': return CreateWebhookResponseKindEnum.mattermost;
         case r'basecamp': return CreateWebhookResponseKindEnum.basecamp;
         case r'zapier': return CreateWebhookResponseKindEnum.zapier;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -323,8 +396,8 @@ class CreateWebhookResponseKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWebhookResponseKindEnumTypeTransformer] instance.
-  static CreateWebhookResponseKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWebhookResponseKindEnumTypeTransformer? _instance;
 }
 
 

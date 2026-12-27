@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -19,97 +19,139 @@ class UpdateNetworkPoolRequest {
     this.platforms = const [],
   });
 
-  bool shareEnabled;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? shareEnabled;
 
-  bool followEnabled;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? followEnabled;
 
-  bool likeEnabled;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? likeEnabled;
 
   List<String> platforms;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateNetworkPoolRequest &&
-     other.shareEnabled == shareEnabled &&
-     other.followEnabled == followEnabled &&
-     other.likeEnabled == likeEnabled &&
-     other.platforms == platforms;
+    other.shareEnabled == shareEnabled &&
+    other.followEnabled == followEnabled &&
+    other.likeEnabled == likeEnabled &&
+    _deepEquality.equals(other.platforms, platforms);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (shareEnabled == null ? 0 : shareEnabled.hashCode) +
-    (followEnabled == null ? 0 : followEnabled.hashCode) +
-    (likeEnabled == null ? 0 : likeEnabled.hashCode) +
-    (platforms == null ? 0 : platforms.hashCode);
+    // ignore: unnecessary_parenthesis
+    (shareEnabled == null ? 0 : shareEnabled!.hashCode) +
+    (followEnabled == null ? 0 : followEnabled!.hashCode) +
+    (likeEnabled == null ? 0 : likeEnabled!.hashCode) +
+    (platforms.hashCode);
 
   @override
   String toString() => 'UpdateNetworkPoolRequest[shareEnabled=$shareEnabled, followEnabled=$followEnabled, likeEnabled=$likeEnabled, platforms=$platforms]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (shareEnabled != null) {
-      json[r'shareEnabled'] = shareEnabled;
+    if (this.shareEnabled != null) {
+      json[r'shareEnabled'] = this.shareEnabled;
+    } else {
+      json[r'shareEnabled'] = null;
     }
-    if (followEnabled != null) {
-      json[r'followEnabled'] = followEnabled;
+    if (this.followEnabled != null) {
+      json[r'followEnabled'] = this.followEnabled;
+    } else {
+      json[r'followEnabled'] = null;
     }
-    if (likeEnabled != null) {
-      json[r'likeEnabled'] = likeEnabled;
+    if (this.likeEnabled != null) {
+      json[r'likeEnabled'] = this.likeEnabled;
+    } else {
+      json[r'likeEnabled'] = null;
     }
-    if (platforms != null) {
-      json[r'platforms'] = platforms;
-    }
+      json[r'platforms'] = this.platforms;
     return json;
   }
 
   /// Returns a new [UpdateNetworkPoolRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateNetworkPoolRequest fromJson(dynamic value) {
+  static UpdateNetworkPoolRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateNetworkPoolRequest(
         shareEnabled: mapValueOfType<bool>(json, r'shareEnabled'),
         followEnabled: mapValueOfType<bool>(json, r'followEnabled'),
         likeEnabled: mapValueOfType<bool>(json, r'likeEnabled'),
-        platforms: json[r'platforms'] is List
-          ? (json[r'platforms'] as List).cast<String>()
-          : null,
+        platforms: json[r'platforms'] is Iterable
+            ? (json[r'platforms'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<UpdateNetworkPoolRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateNetworkPoolRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateNetworkPoolRequest>[];
+  static List<UpdateNetworkPoolRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateNetworkPoolRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateNetworkPoolRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateNetworkPoolRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateNetworkPoolRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateNetworkPoolRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateNetworkPoolRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateNetworkPoolRequest-objects as value to a dart map
-  static Map<String, List<UpdateNetworkPoolRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateNetworkPoolRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateNetworkPoolRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateNetworkPoolRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateNetworkPoolRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

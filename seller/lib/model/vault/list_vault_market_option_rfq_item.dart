@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,18 +13,20 @@ part of openapi.api;
 class ListVaultMarketOptionRfqItem {
   /// Returns a new [ListVaultMarketOptionRfqItem] instance.
   ListVaultMarketOptionRfqItem({
-    @required this.id,
-    @required this.createdAt,
-    @required this.expiresAt,
-    @required this.status,
+    required this.status,
+    required this.id,
+    required this.createdAt,
+    required this.expiresAt,
     this.closedAt,
-    @required this.side,
-    @required this.qtyMilli,
-    @required this.filledMilli,
-    @required this.contractId,
+    required this.side,
+    required this.qtyMilli,
+    required this.filledMilli,
+    required this.contractId,
     this.limitCents,
-    @required this.requesterUserId,
+    required this.requesterUserId,
   });
+
+  ListVaultMarketOptionRfqItemStatusEnum status;
 
   String id;
 
@@ -32,9 +34,7 @@ class ListVaultMarketOptionRfqItem {
 
   DateTime expiresAt;
 
-  ListVaultMarketOptionRfqItemStatusEnum status;
-
-  DateTime closedAt;
+  DateTime? closedAt;
 
   ListVaultMarketOptionRfqItemSideEnum side;
 
@@ -44,157 +44,209 @@ class ListVaultMarketOptionRfqItem {
 
   String contractId;
 
-  num limitCents;
+  num? limitCents;
 
   String requesterUserId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketOptionRfqItem &&
-     other.id == id &&
-     other.createdAt == createdAt &&
-     other.expiresAt == expiresAt &&
-     other.status == status &&
-     other.closedAt == closedAt &&
-     other.side == side &&
-     other.qtyMilli == qtyMilli &&
-     other.filledMilli == filledMilli &&
-     other.contractId == contractId &&
-     other.limitCents == limitCents &&
-     other.requesterUserId == requesterUserId;
+    other.status == status &&
+    other.id == id &&
+    other.createdAt == createdAt &&
+    other.expiresAt == expiresAt &&
+    other.closedAt == closedAt &&
+    other.side == side &&
+    other.qtyMilli == qtyMilli &&
+    other.filledMilli == filledMilli &&
+    other.contractId == contractId &&
+    other.limitCents == limitCents &&
+    other.requesterUserId == requesterUserId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (closedAt == null ? 0 : closedAt.hashCode) +
-    (side == null ? 0 : side.hashCode) +
-    (qtyMilli == null ? 0 : qtyMilli.hashCode) +
-    (filledMilli == null ? 0 : filledMilli.hashCode) +
-    (contractId == null ? 0 : contractId.hashCode) +
-    (limitCents == null ? 0 : limitCents.hashCode) +
-    (requesterUserId == null ? 0 : requesterUserId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status.hashCode) +
+    (id.hashCode) +
+    (createdAt.hashCode) +
+    (expiresAt.hashCode) +
+    (closedAt == null ? 0 : closedAt!.hashCode) +
+    (side.hashCode) +
+    (qtyMilli.hashCode) +
+    (filledMilli.hashCode) +
+    (contractId.hashCode) +
+    (limitCents == null ? 0 : limitCents!.hashCode) +
+    (requesterUserId.hashCode);
 
   @override
-  String toString() => 'ListVaultMarketOptionRfqItem[id=$id, createdAt=$createdAt, expiresAt=$expiresAt, status=$status, closedAt=$closedAt, side=$side, qtyMilli=$qtyMilli, filledMilli=$filledMilli, contractId=$contractId, limitCents=$limitCents, requesterUserId=$requesterUserId]';
+  String toString() => 'ListVaultMarketOptionRfqItem[status=$status, id=$id, createdAt=$createdAt, expiresAt=$expiresAt, closedAt=$closedAt, side=$side, qtyMilli=$qtyMilli, filledMilli=$filledMilli, contractId=$contractId, limitCents=$limitCents, requesterUserId=$requesterUserId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'expiresAt'] = expiresAt.toUtc().toIso8601String();
-      json[r'status'] = status;
-    if (closedAt != null) {
-      json[r'closedAt'] = closedAt.toUtc().toIso8601String();
+      json[r'status'] = this.status;
+      json[r'id'] = this.id;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+      json[r'expiresAt'] = this.expiresAt.toUtc().toIso8601String();
+    if (this.closedAt != null) {
+      json[r'closedAt'] = this.closedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'closedAt'] = null;
     }
-      json[r'side'] = side;
-      json[r'qtyMilli'] = qtyMilli;
-      json[r'filledMilli'] = filledMilli;
-      json[r'contractId'] = contractId;
-    if (limitCents != null) {
-      json[r'limitCents'] = limitCents;
+      json[r'side'] = this.side;
+      json[r'qtyMilli'] = this.qtyMilli;
+      json[r'filledMilli'] = this.filledMilli;
+      json[r'contractId'] = this.contractId;
+    if (this.limitCents != null) {
+      json[r'limitCents'] = this.limitCents;
+    } else {
+      json[r'limitCents'] = null;
     }
-      json[r'requesterUserId'] = requesterUserId;
+      json[r'requesterUserId'] = this.requesterUserId;
     return json;
   }
 
   /// Returns a new [ListVaultMarketOptionRfqItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketOptionRfqItem fromJson(dynamic value) {
+  static ListVaultMarketOptionRfqItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "ListVaultMarketOptionRfqItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListVaultMarketOptionRfqItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListVaultMarketOptionRfqItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListVaultMarketOptionRfqItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListVaultMarketOptionRfqItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListVaultMarketOptionRfqItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'expiresAt'), 'Required key "ListVaultMarketOptionRfqItem[expiresAt]" is missing from JSON.');
+        assert(json[r'expiresAt'] != null, 'Required key "ListVaultMarketOptionRfqItem[expiresAt]" has a null value in JSON.');
+        assert(json.containsKey(r'side'), 'Required key "ListVaultMarketOptionRfqItem[side]" is missing from JSON.');
+        assert(json[r'side'] != null, 'Required key "ListVaultMarketOptionRfqItem[side]" has a null value in JSON.');
+        assert(json.containsKey(r'qtyMilli'), 'Required key "ListVaultMarketOptionRfqItem[qtyMilli]" is missing from JSON.');
+        assert(json[r'qtyMilli'] != null, 'Required key "ListVaultMarketOptionRfqItem[qtyMilli]" has a null value in JSON.');
+        assert(json.containsKey(r'filledMilli'), 'Required key "ListVaultMarketOptionRfqItem[filledMilli]" is missing from JSON.');
+        assert(json[r'filledMilli'] != null, 'Required key "ListVaultMarketOptionRfqItem[filledMilli]" has a null value in JSON.');
+        assert(json.containsKey(r'contractId'), 'Required key "ListVaultMarketOptionRfqItem[contractId]" is missing from JSON.');
+        assert(json[r'contractId'] != null, 'Required key "ListVaultMarketOptionRfqItem[contractId]" has a null value in JSON.');
+        assert(json.containsKey(r'requesterUserId'), 'Required key "ListVaultMarketOptionRfqItem[requesterUserId]" is missing from JSON.');
+        assert(json[r'requesterUserId'] != null, 'Required key "ListVaultMarketOptionRfqItem[requesterUserId]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketOptionRfqItem(
-        id: mapValueOfType<String>(json, r'id'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        expiresAt: mapDateTime(json, r'expiresAt', ''),
-        status: ListVaultMarketOptionRfqItemStatusEnum.fromJson(json[r'status']),
-        closedAt: mapDateTime(json, r'closedAt', ''),
-        side: ListVaultMarketOptionRfqItemSideEnum.fromJson(json[r'side']),
-        qtyMilli: json[r'qtyMilli'] == null
-          ? null
-          : num.parse(json[r'qtyMilli'].toString()),
-        filledMilli: json[r'filledMilli'] == null
-          ? null
-          : num.parse(json[r'filledMilli'].toString()),
-        contractId: mapValueOfType<String>(json, r'contractId'),
+        status: ListVaultMarketOptionRfqItemStatusEnum.fromJson(json[r'status'])!,
+        id: mapValueOfType<String>(json, r'id')!,
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
+        expiresAt: mapDateTime(json, r'expiresAt', r'')!,
+        closedAt: mapDateTime(json, r'closedAt', r''),
+        side: ListVaultMarketOptionRfqItemSideEnum.fromJson(json[r'side'])!,
+        qtyMilli: num.parse('${json[r'qtyMilli']}'),
+        filledMilli: num.parse('${json[r'filledMilli']}'),
+        contractId: mapValueOfType<String>(json, r'contractId')!,
         limitCents: json[r'limitCents'] == null
-          ? null
-          : num.parse(json[r'limitCents'].toString()),
-        requesterUserId: mapValueOfType<String>(json, r'requesterUserId'),
+            ? null
+            : num.parse('${json[r'limitCents']}'),
+        requesterUserId: mapValueOfType<String>(json, r'requesterUserId')!,
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketOptionRfqItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketOptionRfqItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketOptionRfqItem>[];
+  static List<ListVaultMarketOptionRfqItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketOptionRfqItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketOptionRfqItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketOptionRfqItem> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketOptionRfqItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketOptionRfqItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketOptionRfqItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketOptionRfqItem-objects as value to a dart map
-  static Map<String, List<ListVaultMarketOptionRfqItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketOptionRfqItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketOptionRfqItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketOptionRfqItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketOptionRfqItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'id',
+    'createdAt',
+    'expiresAt',
+    'side',
+    'qtyMilli',
+    'filledMilli',
+    'contractId',
+    'requesterUserId',
+  };
 }
 
 
-class ListVaultMarketOptionRfqItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketOptionRfqItemStatusEnum._(this.value);
+enum ListVaultMarketOptionRfqItemStatusEnum {
+  expired._(r'expired'),
+  open._(r'open'),
+  cancelled._(r'cancelled'),
+  filled._(r'filled'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketOptionRfqItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const expired = ListVaultMarketOptionRfqItemStatusEnum._(r'expired');
-  static const cancelled = ListVaultMarketOptionRfqItemStatusEnum._(r'cancelled');
-  static const open = ListVaultMarketOptionRfqItemStatusEnum._(r'open');
-  static const filled = ListVaultMarketOptionRfqItemStatusEnum._(r'filled');
+  /// Returns the instance of [ListVaultMarketOptionRfqItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketOptionRfqItemStatusEnum? fromJson(dynamic value) => ListVaultMarketOptionRfqItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketOptionRfqItemStatusEnum].
-  static const values = <ListVaultMarketOptionRfqItemStatusEnum>[
-    expired,
-    cancelled,
-    open,
-    filled,
-  ];
-
-  static ListVaultMarketOptionRfqItemStatusEnum fromJson(dynamic value) =>
-    ListVaultMarketOptionRfqItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketOptionRfqItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketOptionRfqItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketOptionRfqItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketOptionRfqItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketOptionRfqItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketOptionRfqItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketOptionRfqItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketOptionRfqItemStatusEnum] to String,
@@ -204,9 +256,10 @@ class ListVaultMarketOptionRfqItemStatusEnumTypeTransformer {
 
   const ListVaultMarketOptionRfqItemStatusEnumTypeTransformer._();
 
-  String encode(ListVaultMarketOptionRfqItemStatusEnum data) => data.value;
+  String encode(ListVaultMarketOptionRfqItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketOptionRfqItemStatusEnum.
+  /// Returns the instance of [ListVaultMarketOptionRfqItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -214,15 +267,18 @@ class ListVaultMarketOptionRfqItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketOptionRfqItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketOptionRfqItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketOptionRfqItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'expired': return ListVaultMarketOptionRfqItemStatusEnum.expired;
-        case r'cancelled': return ListVaultMarketOptionRfqItemStatusEnum.cancelled;
         case r'open': return ListVaultMarketOptionRfqItemStatusEnum.open;
+        case r'cancelled': return ListVaultMarketOptionRfqItemStatusEnum.cancelled;
         case r'filled': return ListVaultMarketOptionRfqItemStatusEnum.filled;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -230,40 +286,47 @@ class ListVaultMarketOptionRfqItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketOptionRfqItemStatusEnumTypeTransformer] instance.
-  static ListVaultMarketOptionRfqItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketOptionRfqItemStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketOptionRfqItemSideEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketOptionRfqItemSideEnum._(this.value);
+enum ListVaultMarketOptionRfqItemSideEnum {
+  buy._(r'buy'),
+  sell._(r'sell'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketOptionRfqItemSideEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const buy = ListVaultMarketOptionRfqItemSideEnum._(r'buy');
-  static const sell = ListVaultMarketOptionRfqItemSideEnum._(r'sell');
+  /// Returns the instance of [ListVaultMarketOptionRfqItemSideEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketOptionRfqItemSideEnum? fromJson(dynamic value) => ListVaultMarketOptionRfqItemSideEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketOptionRfqItemSideEnum].
-  static const values = <ListVaultMarketOptionRfqItemSideEnum>[
-    buy,
-    sell,
-  ];
-
-  static ListVaultMarketOptionRfqItemSideEnum fromJson(dynamic value) =>
-    ListVaultMarketOptionRfqItemSideEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketOptionRfqItemSideEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketOptionRfqItemSideEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketOptionRfqItemSideEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketOptionRfqItemSideEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketOptionRfqItemSideEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketOptionRfqItemSideEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketOptionRfqItemSideEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketOptionRfqItemSideEnum] to String,
@@ -273,9 +336,10 @@ class ListVaultMarketOptionRfqItemSideEnumTypeTransformer {
 
   const ListVaultMarketOptionRfqItemSideEnumTypeTransformer._();
 
-  String encode(ListVaultMarketOptionRfqItemSideEnum data) => data.value;
+  String encode(ListVaultMarketOptionRfqItemSideEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketOptionRfqItemSideEnum.
+  /// Returns the instance of [ListVaultMarketOptionRfqItemSideEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -283,13 +347,16 @@ class ListVaultMarketOptionRfqItemSideEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketOptionRfqItemSideEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketOptionRfqItemSideEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketOptionRfqItemSideEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'buy': return ListVaultMarketOptionRfqItemSideEnum.buy;
         case r'sell': return ListVaultMarketOptionRfqItemSideEnum.sell;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -297,8 +364,8 @@ class ListVaultMarketOptionRfqItemSideEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketOptionRfqItemSideEnumTypeTransformer] instance.
-  static ListVaultMarketOptionRfqItemSideEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketOptionRfqItemSideEnumTypeTransformer? _instance;
 }
 
 

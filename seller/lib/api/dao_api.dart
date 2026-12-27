@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class DAOApi {
-  DAOApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  DAOApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,23 +25,17 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [CreateDaoProposalRequest] createDaoProposalRequest (required):
-  Future<Response> createDaoProposalWithHttpInfo(CreateDaoProposalRequest createDaoProposalRequest,) async {
-    // Verify required params are set.
-    if (createDaoProposalRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDaoProposalRequest');
-    }
-
+  Future<Response> createDaoProposalWithHttpInfo(CreateDaoProposalRequest createDaoProposalRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/dao/proposals';
 
     // ignore: prefer_final_locals
-    Object postBody = createDaoProposalRequest;
+    Object? postBody = createDaoProposalRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -52,8 +46,8 @@ class DAOApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -64,19 +58,19 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [CreateDaoProposalRequest] createDaoProposalRequest (required):
-  Future<CreateDaoProposalResponse> createDaoProposal(CreateDaoProposalRequest createDaoProposalRequest,) async {
-    final response = await createDaoProposalWithHttpInfo(createDaoProposalRequest,);
+  Future<CreateDaoProposalResponse?> createDaoProposal(CreateDaoProposalRequest createDaoProposalRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createDaoProposalWithHttpInfo(createDaoProposalRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDaoProposalResponse',) as CreateDaoProposalResponse;
     
     }
-    return Future<CreateDaoProposalResponse>.value();
+    return null;
   }
 
   /// Close a proposal whose window has passed and record the outcome.
@@ -88,24 +82,18 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createDaoProposalFinaliseWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createDaoProposalFinaliseWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/dao/proposals/{id}/finalise'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -116,8 +104,8 @@ class DAOApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -128,19 +116,19 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateDaoProposalFinaliseResponse> createDaoProposalFinalise(String id,) async {
-    final response = await createDaoProposalFinaliseWithHttpInfo(id,);
+  Future<CreateDaoProposalFinaliseResponse?> createDaoProposalFinalise(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createDaoProposalFinaliseWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDaoProposalFinaliseResponse',) as CreateDaoProposalFinaliseResponse;
     
     }
-    return Future<CreateDaoProposalFinaliseResponse>.value();
+    return null;
   }
 
   /// Put your draft to a vote. Snapshots voting power.
@@ -154,27 +142,18 @@ class DAOApi {
   /// * [String] id (required):
   ///
   /// * [CreateDaoProposalOpenRequest] createDaoProposalOpenRequest (required):
-  Future<Response> createDaoProposalOpenWithHttpInfo(String id, CreateDaoProposalOpenRequest createDaoProposalOpenRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createDaoProposalOpenRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDaoProposalOpenRequest');
-    }
-
+  Future<Response> createDaoProposalOpenWithHttpInfo(String id, CreateDaoProposalOpenRequest createDaoProposalOpenRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/dao/proposals/{id}/open'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createDaoProposalOpenRequest;
+    Object? postBody = createDaoProposalOpenRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -185,8 +164,8 @@ class DAOApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -199,19 +178,19 @@ class DAOApi {
   /// * [String] id (required):
   ///
   /// * [CreateDaoProposalOpenRequest] createDaoProposalOpenRequest (required):
-  Future<CreateDaoProposalOpenResponse> createDaoProposalOpen(String id, CreateDaoProposalOpenRequest createDaoProposalOpenRequest,) async {
-    final response = await createDaoProposalOpenWithHttpInfo(id, createDaoProposalOpenRequest,);
+  Future<CreateDaoProposalOpenResponse?> createDaoProposalOpen(String id, CreateDaoProposalOpenRequest createDaoProposalOpenRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createDaoProposalOpenWithHttpInfo(id, createDaoProposalOpenRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDaoProposalOpenResponse',) as CreateDaoProposalOpenResponse;
     
     }
-    return Future<CreateDaoProposalOpenResponse>.value();
+    return null;
   }
 
   /// Operator block. There is no matching power to PASS.
@@ -225,27 +204,18 @@ class DAOApi {
   /// * [String] id (required):
   ///
   /// * [CreateDaoProposalVetoRequest] createDaoProposalVetoRequest (required):
-  Future<Response> createDaoProposalVetoWithHttpInfo(String id, CreateDaoProposalVetoRequest createDaoProposalVetoRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createDaoProposalVetoRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDaoProposalVetoRequest');
-    }
-
+  Future<Response> createDaoProposalVetoWithHttpInfo(String id, CreateDaoProposalVetoRequest createDaoProposalVetoRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/dao/proposals/{id}/veto'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createDaoProposalVetoRequest;
+    Object? postBody = createDaoProposalVetoRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -256,8 +226,8 @@ class DAOApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -270,19 +240,19 @@ class DAOApi {
   /// * [String] id (required):
   ///
   /// * [CreateDaoProposalVetoRequest] createDaoProposalVetoRequest (required):
-  Future<CreateDaoProposalVetoResponse> createDaoProposalVeto(String id, CreateDaoProposalVetoRequest createDaoProposalVetoRequest,) async {
-    final response = await createDaoProposalVetoWithHttpInfo(id, createDaoProposalVetoRequest,);
+  Future<CreateDaoProposalVetoResponse?> createDaoProposalVeto(String id, CreateDaoProposalVetoRequest createDaoProposalVetoRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createDaoProposalVetoWithHttpInfo(id, createDaoProposalVetoRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDaoProposalVetoResponse',) as CreateDaoProposalVetoResponse;
     
     }
-    return Future<CreateDaoProposalVetoResponse>.value();
+    return null;
   }
 
   /// Cast or change a vote while the window is open.
@@ -296,27 +266,18 @@ class DAOApi {
   /// * [String] id (required):
   ///
   /// * [CreateDaoProposalVoteRequest] createDaoProposalVoteRequest (required):
-  Future<Response> createDaoProposalVoteWithHttpInfo(String id, CreateDaoProposalVoteRequest createDaoProposalVoteRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createDaoProposalVoteRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createDaoProposalVoteRequest');
-    }
-
+  Future<Response> createDaoProposalVoteWithHttpInfo(String id, CreateDaoProposalVoteRequest createDaoProposalVoteRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/dao/proposals/{id}/vote'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createDaoProposalVoteRequest;
+    Object? postBody = createDaoProposalVoteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -327,8 +288,8 @@ class DAOApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -341,19 +302,19 @@ class DAOApi {
   /// * [String] id (required):
   ///
   /// * [CreateDaoProposalVoteRequest] createDaoProposalVoteRequest (required):
-  Future<CreateDaoProposalVoteResponse> createDaoProposalVote(String id, CreateDaoProposalVoteRequest createDaoProposalVoteRequest,) async {
-    final response = await createDaoProposalVoteWithHttpInfo(id, createDaoProposalVoteRequest,);
+  Future<CreateDaoProposalVoteResponse?> createDaoProposalVote(String id, CreateDaoProposalVoteRequest createDaoProposalVoteRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createDaoProposalVoteWithHttpInfo(id, createDaoProposalVoteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateDaoProposalVoteResponse',) as CreateDaoProposalVoteResponse;
     
     }
-    return Future<CreateDaoProposalVoteResponse>.value();
+    return null;
   }
 
   /// Withdraw your own DRAFT.
@@ -367,24 +328,18 @@ class DAOApi {
   /// * [String] id (required):
   ///
   /// * [SubjectIdRequest] subjectIdRequest:
-  Future<Response> deleteDaoProposalWithHttpInfo(String id, { SubjectIdRequest subjectIdRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteDaoProposalWithHttpInfo(String id, { SubjectIdRequest? subjectIdRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/dao/proposals/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = subjectIdRequest;
+    Object? postBody = subjectIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -395,8 +350,8 @@ class DAOApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -409,19 +364,19 @@ class DAOApi {
   /// * [String] id (required):
   ///
   /// * [SubjectIdRequest] subjectIdRequest:
-  Future<DeleteDaoProposalResponse> deleteDaoProposal(String id, { SubjectIdRequest subjectIdRequest, }) async {
-    final response = await deleteDaoProposalWithHttpInfo(id,  subjectIdRequest: subjectIdRequest, );
+  Future<DeleteDaoProposalResponse?> deleteDaoProposal(String id, { SubjectIdRequest? subjectIdRequest, Future<void>? abortTrigger, }) async {
+    final response = await deleteDaoProposalWithHttpInfo(id, subjectIdRequest: subjectIdRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteDaoProposalResponse',) as DeleteDaoProposalResponse;
     
     }
-    return Future<DeleteDaoProposalResponse>.value();
+    return null;
   }
 
   /// The live count.
@@ -433,24 +388,18 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getDaoProposalTallyWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getDaoProposalTallyWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/dao/proposals/{id}/tally'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -461,8 +410,8 @@ class DAOApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -473,19 +422,19 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetDaoProposalTallyResponse> getDaoProposalTally(String id,) async {
-    final response = await getDaoProposalTallyWithHttpInfo(id,);
+  Future<GetDaoProposalTallyResponse?> getDaoProposalTally(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getDaoProposalTallyWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDaoProposalTallyResponse',) as GetDaoProposalTallyResponse;
     
     }
-    return Future<GetDaoProposalTallyResponse>.value();
+    return null;
   }
 
   /// One holder's participation: votes, voting power over time, share.
@@ -497,24 +446,18 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<Response> getDaoSubjectParticipationWithHttpInfo(String subjectId,) async {
-    // Verify required params are set.
-    if (subjectId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: subjectId');
-    }
-
+  Future<Response> getDaoSubjectParticipationWithHttpInfo(String subjectId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/dao/subjects/{subjectId}/participation'
       .replaceAll('{subjectId}', subjectId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -525,8 +468,8 @@ class DAOApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -537,19 +480,19 @@ class DAOApi {
   /// Parameters:
   ///
   /// * [String] subjectId (required):
-  Future<GetDaoSubjectParticipationResponse> getDaoSubjectParticipation(String subjectId,) async {
-    final response = await getDaoSubjectParticipationWithHttpInfo(subjectId,);
+  Future<GetDaoSubjectParticipationResponse?> getDaoSubjectParticipation(String subjectId, { Future<void>? abortTrigger, }) async {
+    final response = await getDaoSubjectParticipationWithHttpInfo(subjectId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDaoSubjectParticipationResponse',) as GetDaoSubjectParticipationResponse;
     
     }
-    return Future<GetDaoSubjectParticipationResponse>.value();
+    return null;
   }
 
   /// The proposal queue.
@@ -563,27 +506,24 @@ class DAOApi {
   /// * [String] status:
   ///
   /// * [num] limit:
-  Future<Response> listDaoProposalsWithHttpInfo({ String status, num limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listDaoProposalsWithHttpInfo({ String? status, num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/dao/proposals';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -594,8 +534,8 @@ class DAOApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -608,18 +548,18 @@ class DAOApi {
   /// * [String] status:
   ///
   /// * [num] limit:
-  Future<ListDaoProposalsResponse> listDaoProposals({ String status, num limit, }) async {
-    final response = await listDaoProposalsWithHttpInfo( status: status, limit: limit, );
+  Future<ListDaoProposalsResponse?> listDaoProposals({ String? status, num? limit, Future<void>? abortTrigger, }) async {
+    final response = await listDaoProposalsWithHttpInfo(status: status, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListDaoProposalsResponse',) as ListDaoProposalsResponse;
     
     }
-    return Future<ListDaoProposalsResponse>.value();
+    return null;
   }
 }

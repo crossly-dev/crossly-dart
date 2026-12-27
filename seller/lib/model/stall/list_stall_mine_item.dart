@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,39 +13,39 @@ part of openapi.api;
 class ListStallMineItem {
   /// Returns a new [ListStallMineItem] instance.
   ListStallMineItem({
-    @required this.stats,
-    @required this.upcoming,
+    required this.stats,
+    required this.upcoming,
     this.drawnBooth,
     this.boothTrimmed = const [],
-    @required this.id,
-    @required this.street,
-    @required this.spotIndex,
-    @required this.unit,
+    required this.id,
+    required this.street,
+    required this.spotIndex,
+    required this.unit,
     this.units = const [],
-    @required this.startsAt,
-    @required this.endsAt,
-    @required this.status,
-    @required this.rail,
-    @required this.owner,
-    @required this.quote,
-    @required this.totalCents,
-    @required this.refundedCents,
-    @required this.cancellable,
+    required this.startsAt,
+    required this.endsAt,
+    required this.status,
+    required this.rail,
+    required this.owner,
+    required this.quote,
+    required this.totalCents,
+    required this.refundedCents,
+    required this.cancellable,
     this.listingIds = const [],
-    @required this.boothKind,
-    @required this.capacity,
+    required this.boothKind,
+    required this.capacity,
     this.awning,
     this.booth,
     this.sign,
-    @required this.attendant,
-    @required this.createdAt,
+    required this.attendant,
+    required this.createdAt,
   });
 
   ListStallMineItemStats stats;
 
   bool upcoming;
 
-  CreateStallBookResponseBookingBooth drawnBooth;
+  CreateStallBookResponseBookingBooth? drawnBooth;
 
   List<ListStallMineItemBoothTrimmed> boothTrimmed;
 
@@ -83,11 +83,11 @@ class ListStallMineItem {
 
   num capacity;
 
-  ColourPattern awning;
+  ColourPattern? awning;
 
-  CreateStallBookResponseBookingBooth booth;
+  CreateStallBookResponseBookingBooth? booth;
 
-  String sign;
+  String? sign;
 
   bool attendant;
 
@@ -95,215 +95,308 @@ class ListStallMineItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListStallMineItem &&
-     other.stats == stats &&
-     other.upcoming == upcoming &&
-     other.drawnBooth == drawnBooth &&
-     other.boothTrimmed == boothTrimmed &&
-     other.id == id &&
-     other.street == street &&
-     other.spotIndex == spotIndex &&
-     other.unit == unit &&
-     other.units == units &&
-     other.startsAt == startsAt &&
-     other.endsAt == endsAt &&
-     other.status == status &&
-     other.rail == rail &&
-     other.owner == owner &&
-     other.quote == quote &&
-     other.totalCents == totalCents &&
-     other.refundedCents == refundedCents &&
-     other.cancellable == cancellable &&
-     other.listingIds == listingIds &&
-     other.boothKind == boothKind &&
-     other.capacity == capacity &&
-     other.awning == awning &&
-     other.booth == booth &&
-     other.sign == sign &&
-     other.attendant == attendant &&
-     other.createdAt == createdAt;
+    other.stats == stats &&
+    other.upcoming == upcoming &&
+    other.drawnBooth == drawnBooth &&
+    _deepEquality.equals(other.boothTrimmed, boothTrimmed) &&
+    other.id == id &&
+    other.street == street &&
+    other.spotIndex == spotIndex &&
+    other.unit == unit &&
+    _deepEquality.equals(other.units, units) &&
+    other.startsAt == startsAt &&
+    other.endsAt == endsAt &&
+    other.status == status &&
+    other.rail == rail &&
+    other.owner == owner &&
+    other.quote == quote &&
+    other.totalCents == totalCents &&
+    other.refundedCents == refundedCents &&
+    other.cancellable == cancellable &&
+    _deepEquality.equals(other.listingIds, listingIds) &&
+    other.boothKind == boothKind &&
+    other.capacity == capacity &&
+    other.awning == awning &&
+    other.booth == booth &&
+    other.sign == sign &&
+    other.attendant == attendant &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (stats == null ? 0 : stats.hashCode) +
-    (upcoming == null ? 0 : upcoming.hashCode) +
-    (drawnBooth == null ? 0 : drawnBooth.hashCode) +
-    (boothTrimmed == null ? 0 : boothTrimmed.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (street == null ? 0 : street.hashCode) +
-    (spotIndex == null ? 0 : spotIndex.hashCode) +
-    (unit == null ? 0 : unit.hashCode) +
-    (units == null ? 0 : units.hashCode) +
-    (startsAt == null ? 0 : startsAt.hashCode) +
-    (endsAt == null ? 0 : endsAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (rail == null ? 0 : rail.hashCode) +
-    (owner == null ? 0 : owner.hashCode) +
-    (quote == null ? 0 : quote.hashCode) +
-    (totalCents == null ? 0 : totalCents.hashCode) +
-    (refundedCents == null ? 0 : refundedCents.hashCode) +
-    (cancellable == null ? 0 : cancellable.hashCode) +
-    (listingIds == null ? 0 : listingIds.hashCode) +
-    (boothKind == null ? 0 : boothKind.hashCode) +
-    (capacity == null ? 0 : capacity.hashCode) +
-    (awning == null ? 0 : awning.hashCode) +
-    (booth == null ? 0 : booth.hashCode) +
-    (sign == null ? 0 : sign.hashCode) +
-    (attendant == null ? 0 : attendant.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (stats.hashCode) +
+    (upcoming.hashCode) +
+    (drawnBooth == null ? 0 : drawnBooth!.hashCode) +
+    (boothTrimmed.hashCode) +
+    (id.hashCode) +
+    (street.hashCode) +
+    (spotIndex.hashCode) +
+    (unit.hashCode) +
+    (units.hashCode) +
+    (startsAt.hashCode) +
+    (endsAt.hashCode) +
+    (status.hashCode) +
+    (rail.hashCode) +
+    (owner.hashCode) +
+    (quote.hashCode) +
+    (totalCents.hashCode) +
+    (refundedCents.hashCode) +
+    (cancellable.hashCode) +
+    (listingIds.hashCode) +
+    (boothKind.hashCode) +
+    (capacity.hashCode) +
+    (awning == null ? 0 : awning!.hashCode) +
+    (booth == null ? 0 : booth!.hashCode) +
+    (sign == null ? 0 : sign!.hashCode) +
+    (attendant.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'ListStallMineItem[stats=$stats, upcoming=$upcoming, drawnBooth=$drawnBooth, boothTrimmed=$boothTrimmed, id=$id, street=$street, spotIndex=$spotIndex, unit=$unit, units=$units, startsAt=$startsAt, endsAt=$endsAt, status=$status, rail=$rail, owner=$owner, quote=$quote, totalCents=$totalCents, refundedCents=$refundedCents, cancellable=$cancellable, listingIds=$listingIds, boothKind=$boothKind, capacity=$capacity, awning=$awning, booth=$booth, sign=$sign, attendant=$attendant, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'stats'] = stats;
-      json[r'upcoming'] = upcoming;
-    if (drawnBooth != null) {
-      json[r'drawnBooth'] = drawnBooth;
+      json[r'stats'] = this.stats;
+      json[r'upcoming'] = this.upcoming;
+    if (this.drawnBooth != null) {
+      json[r'drawnBooth'] = this.drawnBooth;
+    } else {
+      json[r'drawnBooth'] = null;
     }
-      json[r'boothTrimmed'] = boothTrimmed;
-      json[r'id'] = id;
-      json[r'street'] = street;
-      json[r'spotIndex'] = spotIndex;
-      json[r'unit'] = unit;
-      json[r'units'] = units;
-      json[r'startsAt'] = startsAt;
-      json[r'endsAt'] = endsAt;
-      json[r'status'] = status;
-      json[r'rail'] = rail;
-      json[r'owner'] = owner;
-      json[r'quote'] = quote;
-      json[r'totalCents'] = totalCents;
-      json[r'refundedCents'] = refundedCents;
-      json[r'cancellable'] = cancellable;
-      json[r'listingIds'] = listingIds;
-      json[r'boothKind'] = boothKind;
-      json[r'capacity'] = capacity;
-    if (awning != null) {
-      json[r'awning'] = awning;
+      json[r'boothTrimmed'] = this.boothTrimmed;
+      json[r'id'] = this.id;
+      json[r'street'] = this.street;
+      json[r'spotIndex'] = this.spotIndex;
+      json[r'unit'] = this.unit;
+      json[r'units'] = this.units;
+      json[r'startsAt'] = this.startsAt;
+      json[r'endsAt'] = this.endsAt;
+      json[r'status'] = this.status;
+      json[r'rail'] = this.rail;
+      json[r'owner'] = this.owner;
+      json[r'quote'] = this.quote;
+      json[r'totalCents'] = this.totalCents;
+      json[r'refundedCents'] = this.refundedCents;
+      json[r'cancellable'] = this.cancellable;
+      json[r'listingIds'] = this.listingIds;
+      json[r'boothKind'] = this.boothKind;
+      json[r'capacity'] = this.capacity;
+    if (this.awning != null) {
+      json[r'awning'] = this.awning;
+    } else {
+      json[r'awning'] = null;
     }
-    if (booth != null) {
-      json[r'booth'] = booth;
+    if (this.booth != null) {
+      json[r'booth'] = this.booth;
+    } else {
+      json[r'booth'] = null;
     }
-    if (sign != null) {
-      json[r'sign'] = sign;
+    if (this.sign != null) {
+      json[r'sign'] = this.sign;
+    } else {
+      json[r'sign'] = null;
     }
-      json[r'attendant'] = attendant;
-      json[r'createdAt'] = createdAt;
+      json[r'attendant'] = this.attendant;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [ListStallMineItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListStallMineItem fromJson(dynamic value) {
+  static ListStallMineItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'stats'), 'Required key "ListStallMineItem[stats]" is missing from JSON.');
+        assert(json[r'stats'] != null, 'Required key "ListStallMineItem[stats]" has a null value in JSON.');
+        assert(json.containsKey(r'upcoming'), 'Required key "ListStallMineItem[upcoming]" is missing from JSON.');
+        assert(json[r'upcoming'] != null, 'Required key "ListStallMineItem[upcoming]" has a null value in JSON.');
+        assert(json.containsKey(r'boothTrimmed'), 'Required key "ListStallMineItem[boothTrimmed]" is missing from JSON.');
+        assert(json[r'boothTrimmed'] != null, 'Required key "ListStallMineItem[boothTrimmed]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListStallMineItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListStallMineItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'street'), 'Required key "ListStallMineItem[street]" is missing from JSON.');
+        assert(json[r'street'] != null, 'Required key "ListStallMineItem[street]" has a null value in JSON.');
+        assert(json.containsKey(r'spotIndex'), 'Required key "ListStallMineItem[spotIndex]" is missing from JSON.');
+        assert(json[r'spotIndex'] != null, 'Required key "ListStallMineItem[spotIndex]" has a null value in JSON.');
+        assert(json.containsKey(r'unit'), 'Required key "ListStallMineItem[unit]" is missing from JSON.');
+        assert(json[r'unit'] != null, 'Required key "ListStallMineItem[unit]" has a null value in JSON.');
+        assert(json.containsKey(r'units'), 'Required key "ListStallMineItem[units]" is missing from JSON.');
+        assert(json[r'units'] != null, 'Required key "ListStallMineItem[units]" has a null value in JSON.');
+        assert(json.containsKey(r'startsAt'), 'Required key "ListStallMineItem[startsAt]" is missing from JSON.');
+        assert(json[r'startsAt'] != null, 'Required key "ListStallMineItem[startsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'endsAt'), 'Required key "ListStallMineItem[endsAt]" is missing from JSON.');
+        assert(json[r'endsAt'] != null, 'Required key "ListStallMineItem[endsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListStallMineItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListStallMineItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'rail'), 'Required key "ListStallMineItem[rail]" is missing from JSON.');
+        assert(json[r'rail'] != null, 'Required key "ListStallMineItem[rail]" has a null value in JSON.');
+        assert(json.containsKey(r'owner'), 'Required key "ListStallMineItem[owner]" is missing from JSON.');
+        assert(json[r'owner'] != null, 'Required key "ListStallMineItem[owner]" has a null value in JSON.');
+        assert(json.containsKey(r'quote'), 'Required key "ListStallMineItem[quote]" is missing from JSON.');
+        assert(json[r'quote'] != null, 'Required key "ListStallMineItem[quote]" has a null value in JSON.');
+        assert(json.containsKey(r'totalCents'), 'Required key "ListStallMineItem[totalCents]" is missing from JSON.');
+        assert(json[r'totalCents'] != null, 'Required key "ListStallMineItem[totalCents]" has a null value in JSON.');
+        assert(json.containsKey(r'refundedCents'), 'Required key "ListStallMineItem[refundedCents]" is missing from JSON.');
+        assert(json[r'refundedCents'] != null, 'Required key "ListStallMineItem[refundedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'cancellable'), 'Required key "ListStallMineItem[cancellable]" is missing from JSON.');
+        assert(json[r'cancellable'] != null, 'Required key "ListStallMineItem[cancellable]" has a null value in JSON.');
+        assert(json.containsKey(r'listingIds'), 'Required key "ListStallMineItem[listingIds]" is missing from JSON.');
+        assert(json[r'listingIds'] != null, 'Required key "ListStallMineItem[listingIds]" has a null value in JSON.');
+        assert(json.containsKey(r'boothKind'), 'Required key "ListStallMineItem[boothKind]" is missing from JSON.');
+        assert(json[r'boothKind'] != null, 'Required key "ListStallMineItem[boothKind]" has a null value in JSON.');
+        assert(json.containsKey(r'capacity'), 'Required key "ListStallMineItem[capacity]" is missing from JSON.');
+        assert(json[r'capacity'] != null, 'Required key "ListStallMineItem[capacity]" has a null value in JSON.');
+        assert(json.containsKey(r'attendant'), 'Required key "ListStallMineItem[attendant]" is missing from JSON.');
+        assert(json[r'attendant'] != null, 'Required key "ListStallMineItem[attendant]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListStallMineItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListStallMineItem[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListStallMineItem(
-        stats: ListStallMineItemStats.fromJson(json[r'stats']),
-        upcoming: mapValueOfType<bool>(json, r'upcoming'),
+        stats: ListStallMineItemStats.fromJson(json[r'stats'])!,
+        upcoming: mapValueOfType<bool>(json, r'upcoming')!,
         drawnBooth: CreateStallBookResponseBookingBooth.fromJson(json[r'drawnBooth']),
         boothTrimmed: ListStallMineItemBoothTrimmed.listFromJson(json[r'boothTrimmed']),
-        id: mapValueOfType<String>(json, r'id'),
-        street: mapValueOfType<String>(json, r'street'),
-        spotIndex: json[r'spotIndex'] == null
-          ? null
-          : num.parse(json[r'spotIndex'].toString()),
-        unit: ListStallMineItemUnitEnum.fromJson(json[r'unit']),
+        id: mapValueOfType<String>(json, r'id')!,
+        street: mapValueOfType<String>(json, r'street')!,
+        spotIndex: num.parse('${json[r'spotIndex']}'),
+        unit: ListStallMineItemUnitEnum.fromJson(json[r'unit'])!,
         units: CreateStallBookResponseBookingUnits.listFromJson(json[r'units']),
-        startsAt: mapValueOfType<String>(json, r'startsAt'),
-        endsAt: mapValueOfType<String>(json, r'endsAt'),
-        status: ListStallMineItemStatusEnum.fromJson(json[r'status']),
-        rail: ListStallMineItemRailEnum.fromJson(json[r'rail']),
-        owner: CreateStallBookResponseBookingOwner.fromJson(json[r'owner']),
-        quote: ListStallMineItemQuote.fromJson(json[r'quote']),
-        totalCents: json[r'totalCents'] == null
-          ? null
-          : num.parse(json[r'totalCents'].toString()),
-        refundedCents: json[r'refundedCents'] == null
-          ? null
-          : num.parse(json[r'refundedCents'].toString()),
-        cancellable: mapValueOfType<bool>(json, r'cancellable'),
-        listingIds: json[r'listingIds'] is List
-          ? (json[r'listingIds'] as List).cast<String>()
-          : null,
-        boothKind: ListStallMineItemBoothKindEnum.fromJson(json[r'boothKind']),
-        capacity: json[r'capacity'] == null
-          ? null
-          : num.parse(json[r'capacity'].toString()),
+        startsAt: mapValueOfType<String>(json, r'startsAt')!,
+        endsAt: mapValueOfType<String>(json, r'endsAt')!,
+        status: ListStallMineItemStatusEnum.fromJson(json[r'status'])!,
+        rail: ListStallMineItemRailEnum.fromJson(json[r'rail'])!,
+        owner: CreateStallBookResponseBookingOwner.fromJson(json[r'owner'])!,
+        quote: ListStallMineItemQuote.fromJson(json[r'quote'])!,
+        totalCents: num.parse('${json[r'totalCents']}'),
+        refundedCents: num.parse('${json[r'refundedCents']}'),
+        cancellable: mapValueOfType<bool>(json, r'cancellable')!,
+        listingIds: json[r'listingIds'] is Iterable
+            ? (json[r'listingIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        boothKind: ListStallMineItemBoothKindEnum.fromJson(json[r'boothKind'])!,
+        capacity: num.parse('${json[r'capacity']}'),
         awning: ColourPattern.fromJson(json[r'awning']),
         booth: CreateStallBookResponseBookingBooth.fromJson(json[r'booth']),
         sign: mapValueOfType<String>(json, r'sign'),
-        attendant: mapValueOfType<bool>(json, r'attendant'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        attendant: mapValueOfType<bool>(json, r'attendant')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<ListStallMineItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStallMineItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStallMineItem>[];
+  static List<ListStallMineItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStallMineItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStallMineItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListStallMineItem> mapFromJson(dynamic json) {
     final map = <String, ListStallMineItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListStallMineItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListStallMineItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListStallMineItem-objects as value to a dart map
-  static Map<String, List<ListStallMineItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListStallMineItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListStallMineItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListStallMineItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListStallMineItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'stats',
+    'upcoming',
+    'boothTrimmed',
+    'id',
+    'street',
+    'spotIndex',
+    'unit',
+    'units',
+    'startsAt',
+    'endsAt',
+    'status',
+    'rail',
+    'owner',
+    'quote',
+    'totalCents',
+    'refundedCents',
+    'cancellable',
+    'listingIds',
+    'boothKind',
+    'capacity',
+    'attendant',
+    'createdAt',
+  };
 }
 
 
-class ListStallMineItemUnitEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListStallMineItemUnitEnum._(this.value);
+enum ListStallMineItemUnitEnum {
+  day._(r'day'),
+  event._(r'event'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListStallMineItemUnitEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const day = ListStallMineItemUnitEnum._(r'day');
-  static const event = ListStallMineItemUnitEnum._(r'event');
+  /// Returns the instance of [ListStallMineItemUnitEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListStallMineItemUnitEnum? fromJson(dynamic value) => ListStallMineItemUnitEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListStallMineItemUnitEnum].
-  static const values = <ListStallMineItemUnitEnum>[
-    day,
-    event,
-  ];
-
-  static ListStallMineItemUnitEnum fromJson(dynamic value) =>
-    ListStallMineItemUnitEnumTypeTransformer().decode(value);
-
-  static List<ListStallMineItemUnitEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStallMineItemUnitEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStallMineItemUnitEnum>[];
+  /// Returns a [List] containing instances of [ListStallMineItemUnitEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListStallMineItemUnitEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStallMineItemUnitEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStallMineItemUnitEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListStallMineItemUnitEnum] to String,
@@ -313,9 +406,10 @@ class ListStallMineItemUnitEnumTypeTransformer {
 
   const ListStallMineItemUnitEnumTypeTransformer._();
 
-  String encode(ListStallMineItemUnitEnum data) => data.value;
+  String encode(ListStallMineItemUnitEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListStallMineItemUnitEnum.
+  /// Returns the instance of [ListStallMineItemUnitEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -323,13 +417,16 @@ class ListStallMineItemUnitEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListStallMineItemUnitEnum decode(dynamic data, {bool allowNull}) {
+  ListStallMineItemUnitEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListStallMineItemUnitEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'day': return ListStallMineItemUnitEnum.day;
         case r'event': return ListStallMineItemUnitEnum.event;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -337,44 +434,49 @@ class ListStallMineItemUnitEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListStallMineItemUnitEnumTypeTransformer] instance.
-  static ListStallMineItemUnitEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListStallMineItemUnitEnumTypeTransformer? _instance;
 }
 
 
 
-class ListStallMineItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListStallMineItemStatusEnum._(this.value);
+enum ListStallMineItemStatusEnum {
+  cancelled._(r'cancelled'),
+  ended._(r'ended'),
+  booked._(r'booked'),
+  folded._(r'folded'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListStallMineItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cancelled = ListStallMineItemStatusEnum._(r'cancelled');
-  static const ended = ListStallMineItemStatusEnum._(r'ended');
-  static const booked = ListStallMineItemStatusEnum._(r'booked');
-  static const folded = ListStallMineItemStatusEnum._(r'folded');
+  /// Returns the instance of [ListStallMineItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListStallMineItemStatusEnum? fromJson(dynamic value) => ListStallMineItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListStallMineItemStatusEnum].
-  static const values = <ListStallMineItemStatusEnum>[
-    cancelled,
-    ended,
-    booked,
-    folded,
-  ];
-
-  static ListStallMineItemStatusEnum fromJson(dynamic value) =>
-    ListStallMineItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListStallMineItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStallMineItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStallMineItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListStallMineItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListStallMineItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStallMineItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStallMineItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListStallMineItemStatusEnum] to String,
@@ -384,9 +486,10 @@ class ListStallMineItemStatusEnumTypeTransformer {
 
   const ListStallMineItemStatusEnumTypeTransformer._();
 
-  String encode(ListStallMineItemStatusEnum data) => data.value;
+  String encode(ListStallMineItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListStallMineItemStatusEnum.
+  /// Returns the instance of [ListStallMineItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -394,15 +497,18 @@ class ListStallMineItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListStallMineItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListStallMineItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListStallMineItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cancelled': return ListStallMineItemStatusEnum.cancelled;
         case r'ended': return ListStallMineItemStatusEnum.ended;
         case r'booked': return ListStallMineItemStatusEnum.booked;
         case r'folded': return ListStallMineItemStatusEnum.folded;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -410,42 +516,48 @@ class ListStallMineItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListStallMineItemStatusEnumTypeTransformer] instance.
-  static ListStallMineItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListStallMineItemStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class ListStallMineItemRailEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListStallMineItemRailEnum._(this.value);
+enum ListStallMineItemRailEnum {
+  card._(r'card'),
+  cbx._(r'cbx'),
+  bucks._(r'bucks'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListStallMineItemRailEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const card = ListStallMineItemRailEnum._(r'card');
-  static const cbx = ListStallMineItemRailEnum._(r'cbx');
-  static const bucks = ListStallMineItemRailEnum._(r'bucks');
+  /// Returns the instance of [ListStallMineItemRailEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListStallMineItemRailEnum? fromJson(dynamic value) => ListStallMineItemRailEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListStallMineItemRailEnum].
-  static const values = <ListStallMineItemRailEnum>[
-    card,
-    cbx,
-    bucks,
-  ];
-
-  static ListStallMineItemRailEnum fromJson(dynamic value) =>
-    ListStallMineItemRailEnumTypeTransformer().decode(value);
-
-  static List<ListStallMineItemRailEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStallMineItemRailEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStallMineItemRailEnum>[];
+  /// Returns a [List] containing instances of [ListStallMineItemRailEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListStallMineItemRailEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStallMineItemRailEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStallMineItemRailEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListStallMineItemRailEnum] to String,
@@ -455,9 +567,10 @@ class ListStallMineItemRailEnumTypeTransformer {
 
   const ListStallMineItemRailEnumTypeTransformer._();
 
-  String encode(ListStallMineItemRailEnum data) => data.value;
+  String encode(ListStallMineItemRailEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListStallMineItemRailEnum.
+  /// Returns the instance of [ListStallMineItemRailEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -465,14 +578,17 @@ class ListStallMineItemRailEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListStallMineItemRailEnum decode(dynamic data, {bool allowNull}) {
+  ListStallMineItemRailEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListStallMineItemRailEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'card': return ListStallMineItemRailEnum.card;
         case r'cbx': return ListStallMineItemRailEnum.cbx;
         case r'bucks': return ListStallMineItemRailEnum.bucks;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -480,42 +596,48 @@ class ListStallMineItemRailEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListStallMineItemRailEnumTypeTransformer] instance.
-  static ListStallMineItemRailEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListStallMineItemRailEnumTypeTransformer? _instance;
 }
 
 
 
-class ListStallMineItemBoothKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListStallMineItemBoothKindEnum._(this.value);
+enum ListStallMineItemBoothKindEnum {
+  cart._(r'cart'),
+  booth._(r'booth'),
+  pavilion._(r'pavilion'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListStallMineItemBoothKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cart = ListStallMineItemBoothKindEnum._(r'cart');
-  static const booth = ListStallMineItemBoothKindEnum._(r'booth');
-  static const pavilion = ListStallMineItemBoothKindEnum._(r'pavilion');
+  /// Returns the instance of [ListStallMineItemBoothKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListStallMineItemBoothKindEnum? fromJson(dynamic value) => ListStallMineItemBoothKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListStallMineItemBoothKindEnum].
-  static const values = <ListStallMineItemBoothKindEnum>[
-    cart,
-    booth,
-    pavilion,
-  ];
-
-  static ListStallMineItemBoothKindEnum fromJson(dynamic value) =>
-    ListStallMineItemBoothKindEnumTypeTransformer().decode(value);
-
-  static List<ListStallMineItemBoothKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStallMineItemBoothKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStallMineItemBoothKindEnum>[];
+  /// Returns a [List] containing instances of [ListStallMineItemBoothKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListStallMineItemBoothKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStallMineItemBoothKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStallMineItemBoothKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListStallMineItemBoothKindEnum] to String,
@@ -525,9 +647,10 @@ class ListStallMineItemBoothKindEnumTypeTransformer {
 
   const ListStallMineItemBoothKindEnumTypeTransformer._();
 
-  String encode(ListStallMineItemBoothKindEnum data) => data.value;
+  String encode(ListStallMineItemBoothKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListStallMineItemBoothKindEnum.
+  /// Returns the instance of [ListStallMineItemBoothKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -535,14 +658,17 @@ class ListStallMineItemBoothKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListStallMineItemBoothKindEnum decode(dynamic data, {bool allowNull}) {
+  ListStallMineItemBoothKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListStallMineItemBoothKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cart': return ListStallMineItemBoothKindEnum.cart;
         case r'booth': return ListStallMineItemBoothKindEnum.booth;
         case r'pavilion': return ListStallMineItemBoothKindEnum.pavilion;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -550,8 +676,8 @@ class ListStallMineItemBoothKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListStallMineItemBoothKindEnumTypeTransformer] instance.
-  static ListStallMineItemBoothKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListStallMineItemBoothKindEnumTypeTransformer? _instance;
 }
 
 

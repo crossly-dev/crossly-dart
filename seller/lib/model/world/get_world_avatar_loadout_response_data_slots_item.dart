@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,42 +11,45 @@
 part of openapi.api;
 
 
-class GetWorldAvatarLoadoutResponseDataSlotsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldAvatarLoadoutResponseDataSlotsItem._(this.value);
+enum GetWorldAvatarLoadoutResponseDataSlotsItem {
+  avatarHead._(r'avatar_head'),
+  avatarBody._(r'avatar_body'),
+  avatarOuter._(r'avatar_outer'),
+  avatarLegs._(r'avatar_legs'),
+  avatarFeet._(r'avatar_feet'),
+  avatarBack._(r'avatar_back'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldAvatarLoadoutResponseDataSlotsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const head = GetWorldAvatarLoadoutResponseDataSlotsItem._(r'avatar_head');
-  static const body = GetWorldAvatarLoadoutResponseDataSlotsItem._(r'avatar_body');
-  static const outer = GetWorldAvatarLoadoutResponseDataSlotsItem._(r'avatar_outer');
-  static const legs = GetWorldAvatarLoadoutResponseDataSlotsItem._(r'avatar_legs');
-  static const feet = GetWorldAvatarLoadoutResponseDataSlotsItem._(r'avatar_feet');
-  static const back = GetWorldAvatarLoadoutResponseDataSlotsItem._(r'avatar_back');
+  /// Returns the instance of [GetWorldAvatarLoadoutResponseDataSlotsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldAvatarLoadoutResponseDataSlotsItem? fromJson(dynamic value) => GetWorldAvatarLoadoutResponseDataSlotsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldAvatarLoadoutResponseDataSlotsItem].
-  static const values = <GetWorldAvatarLoadoutResponseDataSlotsItem>[
-    head,
-    body,
-    outer,
-    legs,
-    feet,
-    back,
-  ];
-
-  static GetWorldAvatarLoadoutResponseDataSlotsItem fromJson(dynamic value) =>
-    GetWorldAvatarLoadoutResponseDataSlotsItemTypeTransformer().decode(value);
-
-  static List<GetWorldAvatarLoadoutResponseDataSlotsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAvatarLoadoutResponseDataSlotsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAvatarLoadoutResponseDataSlotsItem>[];
+  /// Returns a [List] containing instances of [GetWorldAvatarLoadoutResponseDataSlotsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldAvatarLoadoutResponseDataSlotsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAvatarLoadoutResponseDataSlotsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAvatarLoadoutResponseDataSlotsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldAvatarLoadoutResponseDataSlotsItem] to String,
@@ -56,9 +59,11 @@ class GetWorldAvatarLoadoutResponseDataSlotsItemTypeTransformer {
 
   const GetWorldAvatarLoadoutResponseDataSlotsItemTypeTransformer._();
 
-  String encode(GetWorldAvatarLoadoutResponseDataSlotsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetWorldAvatarLoadoutResponseDataSlotsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldAvatarLoadoutResponseDataSlotsItem.
+  /// Returns the instance of [GetWorldAvatarLoadoutResponseDataSlotsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -66,17 +71,20 @@ class GetWorldAvatarLoadoutResponseDataSlotsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldAvatarLoadoutResponseDataSlotsItem decode(dynamic data, {bool allowNull}) {
+  GetWorldAvatarLoadoutResponseDataSlotsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldAvatarLoadoutResponseDataSlotsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'avatar_head': return GetWorldAvatarLoadoutResponseDataSlotsItem.head;
-        case r'avatar_body': return GetWorldAvatarLoadoutResponseDataSlotsItem.body;
-        case r'avatar_outer': return GetWorldAvatarLoadoutResponseDataSlotsItem.outer;
-        case r'avatar_legs': return GetWorldAvatarLoadoutResponseDataSlotsItem.legs;
-        case r'avatar_feet': return GetWorldAvatarLoadoutResponseDataSlotsItem.feet;
-        case r'avatar_back': return GetWorldAvatarLoadoutResponseDataSlotsItem.back;
+      switch (data) {
+        case r'avatar_head': return GetWorldAvatarLoadoutResponseDataSlotsItem.avatarHead;
+        case r'avatar_body': return GetWorldAvatarLoadoutResponseDataSlotsItem.avatarBody;
+        case r'avatar_outer': return GetWorldAvatarLoadoutResponseDataSlotsItem.avatarOuter;
+        case r'avatar_legs': return GetWorldAvatarLoadoutResponseDataSlotsItem.avatarLegs;
+        case r'avatar_feet': return GetWorldAvatarLoadoutResponseDataSlotsItem.avatarFeet;
+        case r'avatar_back': return GetWorldAvatarLoadoutResponseDataSlotsItem.avatarBack;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -84,7 +92,7 @@ class GetWorldAvatarLoadoutResponseDataSlotsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldAvatarLoadoutResponseDataSlotsItemTypeTransformer] instance.
-  static GetWorldAvatarLoadoutResponseDataSlotsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldAvatarLoadoutResponseDataSlotsItemTypeTransformer? _instance;
 }
 

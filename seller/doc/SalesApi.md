@@ -61,9 +61,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **listSales**
-> ListSalesResponse listSales(page, limit)
+> ListSalesResponse listSales(page, limit, clientReferenceId)
 
 List sales (each unique sale event).
+
+Each sale carries `clientReferenceId`: YOUR id for the listing that sold, as you set it on POST or PATCH /v1/listings (null when you gave none; another app’s id is never shown). Filter with ?clientReferenceId=.
 
 ### Example
 ```dart
@@ -78,9 +80,10 @@ import 'package:crossly/api.dart';
 final api_instance = SalesApi();
 final page = 56; // int | 
 final limit = 56; // int | 
+final clientReferenceId = clientReferenceId_example; // String | Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings).
 
 try {
-    final result = api_instance.listSales(page, limit);
+    final result = api_instance.listSales(page, limit, clientReferenceId);
     print(result);
 } catch (e) {
     print('Exception when calling SalesApi->listSales: $e\n');
@@ -93,6 +96,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int**|  | [optional] [default to 1]
  **limit** | **int**|  | [optional] [default to 25]
+ **clientReferenceId** | **String**| Only rows whose listing carries this clientReferenceId of yours (your own item id, set on POST or PATCH /v1/listings). | [optional] 
 
 ### Return type
 

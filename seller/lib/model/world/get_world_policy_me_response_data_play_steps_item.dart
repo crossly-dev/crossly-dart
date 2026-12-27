@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,34 +11,41 @@
 part of openapi.api;
 
 
-class GetWorldPolicyMeResponseDataPlayStepsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldPolicyMeResponseDataPlayStepsItem._(this.value);
+enum GetWorldPolicyMeResponseDataPlayStepsItem {
+  region._(r'region'),
+  parentLink._(r'parent_link'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldPolicyMeResponseDataPlayStepsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const region = GetWorldPolicyMeResponseDataPlayStepsItem._(r'region');
-  static const parentLink = GetWorldPolicyMeResponseDataPlayStepsItem._(r'parent_link');
+  /// Returns the instance of [GetWorldPolicyMeResponseDataPlayStepsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldPolicyMeResponseDataPlayStepsItem? fromJson(dynamic value) => GetWorldPolicyMeResponseDataPlayStepsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldPolicyMeResponseDataPlayStepsItem].
-  static const values = <GetWorldPolicyMeResponseDataPlayStepsItem>[
-    region,
-    parentLink,
-  ];
-
-  static GetWorldPolicyMeResponseDataPlayStepsItem fromJson(dynamic value) =>
-    GetWorldPolicyMeResponseDataPlayStepsItemTypeTransformer().decode(value);
-
-  static List<GetWorldPolicyMeResponseDataPlayStepsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPolicyMeResponseDataPlayStepsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPolicyMeResponseDataPlayStepsItem>[];
+  /// Returns a [List] containing instances of [GetWorldPolicyMeResponseDataPlayStepsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldPolicyMeResponseDataPlayStepsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPolicyMeResponseDataPlayStepsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPolicyMeResponseDataPlayStepsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldPolicyMeResponseDataPlayStepsItem] to String,
@@ -48,9 +55,11 @@ class GetWorldPolicyMeResponseDataPlayStepsItemTypeTransformer {
 
   const GetWorldPolicyMeResponseDataPlayStepsItemTypeTransformer._();
 
-  String encode(GetWorldPolicyMeResponseDataPlayStepsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetWorldPolicyMeResponseDataPlayStepsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldPolicyMeResponseDataPlayStepsItem.
+  /// Returns the instance of [GetWorldPolicyMeResponseDataPlayStepsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -58,13 +67,16 @@ class GetWorldPolicyMeResponseDataPlayStepsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldPolicyMeResponseDataPlayStepsItem decode(dynamic data, {bool allowNull}) {
+  GetWorldPolicyMeResponseDataPlayStepsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldPolicyMeResponseDataPlayStepsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'region': return GetWorldPolicyMeResponseDataPlayStepsItem.region;
         case r'parent_link': return GetWorldPolicyMeResponseDataPlayStepsItem.parentLink;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -72,7 +84,7 @@ class GetWorldPolicyMeResponseDataPlayStepsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldPolicyMeResponseDataPlayStepsItemTypeTransformer] instance.
-  static GetWorldPolicyMeResponseDataPlayStepsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldPolicyMeResponseDataPlayStepsItemTypeTransformer? _instance;
 }
 

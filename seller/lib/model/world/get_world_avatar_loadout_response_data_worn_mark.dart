@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetWorldAvatarLoadoutResponseDataWornMark {
   /// Returns a new [GetWorldAvatarLoadoutResponseDataWornMark] instance.
   GetWorldAvatarLoadoutResponseDataWornMark({
-    @required this.verified,
-    @required this.verdict,
+    required this.verified,
+    required this.verdict,
     this.purchasedAt,
     this.matchedIdentifier,
     this.sourcePlatform,
@@ -25,45 +25,51 @@ class GetWorldAvatarLoadoutResponseDataWornMark {
   GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum verdict;
 
   /// ISO-8601. \"Owned since March\" is the badge.
-  String purchasedAt;
+  String? purchasedAt;
 
-  String matchedIdentifier;
+  String? matchedIdentifier;
 
   /// Always 'crossly' when verified — the scope limit, rendered rather than implied away.
-  String sourcePlatform;
+  String? sourcePlatform;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldAvatarLoadoutResponseDataWornMark &&
-     other.verified == verified &&
-     other.verdict == verdict &&
-     other.purchasedAt == purchasedAt &&
-     other.matchedIdentifier == matchedIdentifier &&
-     other.sourcePlatform == sourcePlatform;
+    other.verified == verified &&
+    other.verdict == verdict &&
+    other.purchasedAt == purchasedAt &&
+    other.matchedIdentifier == matchedIdentifier &&
+    other.sourcePlatform == sourcePlatform;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (verified == null ? 0 : verified.hashCode) +
-    (verdict == null ? 0 : verdict.hashCode) +
-    (purchasedAt == null ? 0 : purchasedAt.hashCode) +
-    (matchedIdentifier == null ? 0 : matchedIdentifier.hashCode) +
-    (sourcePlatform == null ? 0 : sourcePlatform.hashCode);
+    // ignore: unnecessary_parenthesis
+    (verified.hashCode) +
+    (verdict.hashCode) +
+    (purchasedAt == null ? 0 : purchasedAt!.hashCode) +
+    (matchedIdentifier == null ? 0 : matchedIdentifier!.hashCode) +
+    (sourcePlatform == null ? 0 : sourcePlatform!.hashCode);
 
   @override
   String toString() => 'GetWorldAvatarLoadoutResponseDataWornMark[verified=$verified, verdict=$verdict, purchasedAt=$purchasedAt, matchedIdentifier=$matchedIdentifier, sourcePlatform=$sourcePlatform]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'verified'] = verified;
-      json[r'verdict'] = verdict;
-    if (purchasedAt != null) {
-      json[r'purchasedAt'] = purchasedAt;
+      json[r'verified'] = this.verified;
+      json[r'verdict'] = this.verdict;
+    if (this.purchasedAt != null) {
+      json[r'purchasedAt'] = this.purchasedAt;
+    } else {
+      json[r'purchasedAt'] = null;
     }
-    if (matchedIdentifier != null) {
-      json[r'matchedIdentifier'] = matchedIdentifier;
+    if (this.matchedIdentifier != null) {
+      json[r'matchedIdentifier'] = this.matchedIdentifier;
+    } else {
+      json[r'matchedIdentifier'] = null;
     }
-    if (sourcePlatform != null) {
-      json[r'sourcePlatform'] = sourcePlatform;
+    if (this.sourcePlatform != null) {
+      json[r'sourcePlatform'] = this.sourcePlatform;
+    } else {
+      json[r'sourcePlatform'] = null;
     }
     return json;
   }
@@ -71,12 +77,24 @@ class GetWorldAvatarLoadoutResponseDataWornMark {
   /// Returns a new [GetWorldAvatarLoadoutResponseDataWornMark] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldAvatarLoadoutResponseDataWornMark fromJson(dynamic value) {
+  static GetWorldAvatarLoadoutResponseDataWornMark? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'verified'), 'Required key "GetWorldAvatarLoadoutResponseDataWornMark[verified]" is missing from JSON.');
+        assert(json[r'verified'] != null, 'Required key "GetWorldAvatarLoadoutResponseDataWornMark[verified]" has a null value in JSON.');
+        assert(json.containsKey(r'verdict'), 'Required key "GetWorldAvatarLoadoutResponseDataWornMark[verdict]" is missing from JSON.');
+        assert(json[r'verdict'] != null, 'Required key "GetWorldAvatarLoadoutResponseDataWornMark[verdict]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldAvatarLoadoutResponseDataWornMark(
-        verified: mapValueOfType<bool>(json, r'verified'),
-        verdict: GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum.fromJson(json[r'verdict']),
+        verified: mapValueOfType<bool>(json, r'verified')!,
+        verdict: GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum.fromJson(json[r'verdict'])!,
         purchasedAt: mapValueOfType<String>(json, r'purchasedAt'),
         matchedIdentifier: mapValueOfType<String>(json, r'matchedIdentifier'),
         sourcePlatform: mapValueOfType<String>(json, r'sourcePlatform'),
@@ -85,72 +103,91 @@ class GetWorldAvatarLoadoutResponseDataWornMark {
     return null;
   }
 
-  static List<GetWorldAvatarLoadoutResponseDataWornMark> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAvatarLoadoutResponseDataWornMark.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAvatarLoadoutResponseDataWornMark>[];
+  static List<GetWorldAvatarLoadoutResponseDataWornMark> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAvatarLoadoutResponseDataWornMark>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAvatarLoadoutResponseDataWornMark.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldAvatarLoadoutResponseDataWornMark> mapFromJson(dynamic json) {
     final map = <String, GetWorldAvatarLoadoutResponseDataWornMark>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldAvatarLoadoutResponseDataWornMark.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldAvatarLoadoutResponseDataWornMark.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldAvatarLoadoutResponseDataWornMark-objects as value to a dart map
-  static Map<String, List<GetWorldAvatarLoadoutResponseDataWornMark>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldAvatarLoadoutResponseDataWornMark>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldAvatarLoadoutResponseDataWornMark>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldAvatarLoadoutResponseDataWornMark.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldAvatarLoadoutResponseDataWornMark.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'verified',
+    'verdict',
+  };
 }
 
 
-class GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum._(this.value);
+enum GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum {
+  verified._(r'verified'),
+  revoked._(r'revoked'),
+  noReceipt._(r'no_receipt'),
+  noIdentifier._(r'no_identifier'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const verified = GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum._(r'verified');
-  static const revoked = GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum._(r'revoked');
-  static const noReceipt = GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum._(r'no_receipt');
-  static const noIdentifier = GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum._(r'no_identifier');
+  /// Returns the instance of [GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum? fromJson(dynamic value) => GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum].
-  static const values = <GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum>[
-    verified,
-    revoked,
-    noReceipt,
-    noIdentifier,
-  ];
-
-  static GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum fromJson(dynamic value) =>
-    GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnumTypeTransformer().decode(value);
-
-  static List<GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum>[];
+  /// Returns a [List] containing instances of [GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum] to String,
@@ -160,9 +197,10 @@ class GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnumTypeTransformer {
 
   const GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnumTypeTransformer._();
 
-  String encode(GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum data) => data.value;
+  String encode(GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum.
+  /// Returns the instance of [GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -170,15 +208,18 @@ class GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'verified': return GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum.verified;
         case r'revoked': return GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum.revoked;
         case r'no_receipt': return GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum.noReceipt;
         case r'no_identifier': return GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnum.noIdentifier;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -186,8 +227,8 @@ class GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnumTypeTransformer] instance.
-  static GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldAvatarLoadoutResponseDataWornMarkVerdictEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,41 +13,51 @@ part of openapi.api;
 class CreateCbxCampaignRequestWeighting {
   /// Returns a new [CreateCbxCampaignRequestWeighting] instance.
   CreateCbxCampaignRequestWeighting({
-    @required this.metric,
+    required this.metric,
     this.mode,
     this.capPerSubject,
   });
 
   CreateCbxCampaignRequestWeightingMetricEnum metric;
 
-  CreateCbxCampaignRequestWeightingModeEnum mode;
+  CreateCbxCampaignRequestWeightingModeEnum? mode;
 
-  num capPerSubject;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? capPerSubject;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCbxCampaignRequestWeighting &&
-     other.metric == metric &&
-     other.mode == mode &&
-     other.capPerSubject == capPerSubject;
+    other.metric == metric &&
+    other.mode == mode &&
+    other.capPerSubject == capPerSubject;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (metric == null ? 0 : metric.hashCode) +
-    (mode == null ? 0 : mode.hashCode) +
-    (capPerSubject == null ? 0 : capPerSubject.hashCode);
+    // ignore: unnecessary_parenthesis
+    (metric.hashCode) +
+    (mode == null ? 0 : mode!.hashCode) +
+    (capPerSubject == null ? 0 : capPerSubject!.hashCode);
 
   @override
   String toString() => 'CreateCbxCampaignRequestWeighting[metric=$metric, mode=$mode, capPerSubject=$capPerSubject]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'metric'] = metric;
-    if (mode != null) {
-      json[r'mode'] = mode;
+      json[r'metric'] = this.metric;
+    if (this.mode != null) {
+      json[r'mode'] = this.mode;
+    } else {
+      json[r'mode'] = null;
     }
-    if (capPerSubject != null) {
-      json[r'capPerSubject'] = capPerSubject;
+    if (this.capPerSubject != null) {
+      json[r'capPerSubject'] = this.capPerSubject;
+    } else {
+      json[r'capPerSubject'] = null;
     }
     return json;
   }
@@ -55,86 +65,114 @@ class CreateCbxCampaignRequestWeighting {
   /// Returns a new [CreateCbxCampaignRequestWeighting] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateCbxCampaignRequestWeighting fromJson(dynamic value) {
+  static CreateCbxCampaignRequestWeighting? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'metric'), 'Required key "CreateCbxCampaignRequestWeighting[metric]" is missing from JSON.');
+        assert(json[r'metric'] != null, 'Required key "CreateCbxCampaignRequestWeighting[metric]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateCbxCampaignRequestWeighting(
-        metric: CreateCbxCampaignRequestWeightingMetricEnum.fromJson(json[r'metric']),
+        metric: CreateCbxCampaignRequestWeightingMetricEnum.fromJson(json[r'metric'])!,
         mode: CreateCbxCampaignRequestWeightingModeEnum.fromJson(json[r'mode']),
         capPerSubject: json[r'capPerSubject'] == null
-          ? null
-          : num.parse(json[r'capPerSubject'].toString()),
+            ? null
+            : num.parse('${json[r'capPerSubject']}'),
       );
     }
     return null;
   }
 
-  static List<CreateCbxCampaignRequestWeighting> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCbxCampaignRequestWeighting.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCbxCampaignRequestWeighting>[];
+  static List<CreateCbxCampaignRequestWeighting> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCbxCampaignRequestWeighting>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCbxCampaignRequestWeighting.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateCbxCampaignRequestWeighting> mapFromJson(dynamic json) {
     final map = <String, CreateCbxCampaignRequestWeighting>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateCbxCampaignRequestWeighting.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateCbxCampaignRequestWeighting.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateCbxCampaignRequestWeighting-objects as value to a dart map
-  static Map<String, List<CreateCbxCampaignRequestWeighting>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateCbxCampaignRequestWeighting>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateCbxCampaignRequestWeighting>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateCbxCampaignRequestWeighting.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateCbxCampaignRequestWeighting.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'metric',
+  };
 }
 
 
-class CreateCbxCampaignRequestWeightingMetricEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateCbxCampaignRequestWeightingMetricEnum._(this.value);
+enum CreateCbxCampaignRequestWeightingMetricEnum {
+  accrualsCount._(r'accruals_count'),
+  accruedCents._(r'accrued_cents'),
+  spendCount._(r'spend_count'),
+  spendBaseUnits._(r'spend_base_units'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateCbxCampaignRequestWeightingMetricEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const accrualsCount = CreateCbxCampaignRequestWeightingMetricEnum._(r'accruals_count');
-  static const accruedCents = CreateCbxCampaignRequestWeightingMetricEnum._(r'accrued_cents');
-  static const spendCount = CreateCbxCampaignRequestWeightingMetricEnum._(r'spend_count');
-  static const spendBaseUnits = CreateCbxCampaignRequestWeightingMetricEnum._(r'spend_base_units');
+  /// Returns the instance of [CreateCbxCampaignRequestWeightingMetricEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateCbxCampaignRequestWeightingMetricEnum? fromJson(dynamic value) => CreateCbxCampaignRequestWeightingMetricEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateCbxCampaignRequestWeightingMetricEnum].
-  static const values = <CreateCbxCampaignRequestWeightingMetricEnum>[
-    accrualsCount,
-    accruedCents,
-    spendCount,
-    spendBaseUnits,
-  ];
-
-  static CreateCbxCampaignRequestWeightingMetricEnum fromJson(dynamic value) =>
-    CreateCbxCampaignRequestWeightingMetricEnumTypeTransformer().decode(value);
-
-  static List<CreateCbxCampaignRequestWeightingMetricEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCbxCampaignRequestWeightingMetricEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCbxCampaignRequestWeightingMetricEnum>[];
+  /// Returns a [List] containing instances of [CreateCbxCampaignRequestWeightingMetricEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateCbxCampaignRequestWeightingMetricEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCbxCampaignRequestWeightingMetricEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCbxCampaignRequestWeightingMetricEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateCbxCampaignRequestWeightingMetricEnum] to String,
@@ -144,9 +182,10 @@ class CreateCbxCampaignRequestWeightingMetricEnumTypeTransformer {
 
   const CreateCbxCampaignRequestWeightingMetricEnumTypeTransformer._();
 
-  String encode(CreateCbxCampaignRequestWeightingMetricEnum data) => data.value;
+  String encode(CreateCbxCampaignRequestWeightingMetricEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateCbxCampaignRequestWeightingMetricEnum.
+  /// Returns the instance of [CreateCbxCampaignRequestWeightingMetricEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -154,15 +193,18 @@ class CreateCbxCampaignRequestWeightingMetricEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateCbxCampaignRequestWeightingMetricEnum decode(dynamic data, {bool allowNull}) {
+  CreateCbxCampaignRequestWeightingMetricEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateCbxCampaignRequestWeightingMetricEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'accruals_count': return CreateCbxCampaignRequestWeightingMetricEnum.accrualsCount;
         case r'accrued_cents': return CreateCbxCampaignRequestWeightingMetricEnum.accruedCents;
         case r'spend_count': return CreateCbxCampaignRequestWeightingMetricEnum.spendCount;
         case r'spend_base_units': return CreateCbxCampaignRequestWeightingMetricEnum.spendBaseUnits;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -170,40 +212,47 @@ class CreateCbxCampaignRequestWeightingMetricEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateCbxCampaignRequestWeightingMetricEnumTypeTransformer] instance.
-  static CreateCbxCampaignRequestWeightingMetricEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateCbxCampaignRequestWeightingMetricEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateCbxCampaignRequestWeightingModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateCbxCampaignRequestWeightingModeEnum._(this.value);
+enum CreateCbxCampaignRequestWeightingModeEnum {
+  equal._(r'equal'),
+  proportional._(r'proportional'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateCbxCampaignRequestWeightingModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const equal = CreateCbxCampaignRequestWeightingModeEnum._(r'equal');
-  static const proportional = CreateCbxCampaignRequestWeightingModeEnum._(r'proportional');
+  /// Returns the instance of [CreateCbxCampaignRequestWeightingModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateCbxCampaignRequestWeightingModeEnum? fromJson(dynamic value) => CreateCbxCampaignRequestWeightingModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateCbxCampaignRequestWeightingModeEnum].
-  static const values = <CreateCbxCampaignRequestWeightingModeEnum>[
-    equal,
-    proportional,
-  ];
-
-  static CreateCbxCampaignRequestWeightingModeEnum fromJson(dynamic value) =>
-    CreateCbxCampaignRequestWeightingModeEnumTypeTransformer().decode(value);
-
-  static List<CreateCbxCampaignRequestWeightingModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCbxCampaignRequestWeightingModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCbxCampaignRequestWeightingModeEnum>[];
+  /// Returns a [List] containing instances of [CreateCbxCampaignRequestWeightingModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateCbxCampaignRequestWeightingModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCbxCampaignRequestWeightingModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCbxCampaignRequestWeightingModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateCbxCampaignRequestWeightingModeEnum] to String,
@@ -213,9 +262,10 @@ class CreateCbxCampaignRequestWeightingModeEnumTypeTransformer {
 
   const CreateCbxCampaignRequestWeightingModeEnumTypeTransformer._();
 
-  String encode(CreateCbxCampaignRequestWeightingModeEnum data) => data.value;
+  String encode(CreateCbxCampaignRequestWeightingModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateCbxCampaignRequestWeightingModeEnum.
+  /// Returns the instance of [CreateCbxCampaignRequestWeightingModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -223,13 +273,16 @@ class CreateCbxCampaignRequestWeightingModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateCbxCampaignRequestWeightingModeEnum decode(dynamic data, {bool allowNull}) {
+  CreateCbxCampaignRequestWeightingModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateCbxCampaignRequestWeightingModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'equal': return CreateCbxCampaignRequestWeightingModeEnum.equal;
         case r'proportional': return CreateCbxCampaignRequestWeightingModeEnum.proportional;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -237,8 +290,8 @@ class CreateCbxCampaignRequestWeightingModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateCbxCampaignRequestWeightingModeEnumTypeTransformer] instance.
-  static CreateCbxCampaignRequestWeightingModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateCbxCampaignRequestWeightingModeEnumTypeTransformer? _instance;
 }
 
 

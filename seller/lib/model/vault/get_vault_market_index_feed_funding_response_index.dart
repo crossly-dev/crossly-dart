@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetVaultMarketIndexFeedFundingResponseIndex {
   /// Returns a new [GetVaultMarketIndexFeedFundingResponseIndex] instance.
   GetVaultMarketIndexFeedFundingResponseIndex({
-    @required this.slug,
-    @required this.name,
-    @required this.kind,
-    @required this.weighting,
-    @required this.baseValue,
+    required this.slug,
+    required this.name,
+    required this.kind,
+    required this.weighting,
+    required this.baseValue,
     this.inceptionDay,
   });
 
@@ -31,39 +31,41 @@ class GetVaultMarketIndexFeedFundingResponseIndex {
 
   num baseValue;
 
-  String inceptionDay;
+  String? inceptionDay;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketIndexFeedFundingResponseIndex &&
-     other.slug == slug &&
-     other.name == name &&
-     other.kind == kind &&
-     other.weighting == weighting &&
-     other.baseValue == baseValue &&
-     other.inceptionDay == inceptionDay;
+    other.slug == slug &&
+    other.name == name &&
+    other.kind == kind &&
+    other.weighting == weighting &&
+    other.baseValue == baseValue &&
+    other.inceptionDay == inceptionDay;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (slug == null ? 0 : slug.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (weighting == null ? 0 : weighting.hashCode) +
-    (baseValue == null ? 0 : baseValue.hashCode) +
-    (inceptionDay == null ? 0 : inceptionDay.hashCode);
+    // ignore: unnecessary_parenthesis
+    (slug.hashCode) +
+    (name.hashCode) +
+    (kind.hashCode) +
+    (weighting.hashCode) +
+    (baseValue.hashCode) +
+    (inceptionDay == null ? 0 : inceptionDay!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketIndexFeedFundingResponseIndex[slug=$slug, name=$name, kind=$kind, weighting=$weighting, baseValue=$baseValue, inceptionDay=$inceptionDay]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'slug'] = slug;
-      json[r'name'] = name;
-      json[r'kind'] = kind;
-      json[r'weighting'] = weighting;
-      json[r'baseValue'] = baseValue;
-    if (inceptionDay != null) {
-      json[r'inceptionDay'] = inceptionDay;
+      json[r'slug'] = this.slug;
+      json[r'name'] = this.name;
+      json[r'kind'] = this.kind;
+      json[r'weighting'] = this.weighting;
+      json[r'baseValue'] = this.baseValue;
+    if (this.inceptionDay != null) {
+      json[r'inceptionDay'] = this.inceptionDay;
+    } else {
+      json[r'inceptionDay'] = null;
     }
     return json;
   }
@@ -71,93 +73,129 @@ class GetVaultMarketIndexFeedFundingResponseIndex {
   /// Returns a new [GetVaultMarketIndexFeedFundingResponseIndex] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketIndexFeedFundingResponseIndex fromJson(dynamic value) {
+  static GetVaultMarketIndexFeedFundingResponseIndex? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'slug'), 'Required key "GetVaultMarketIndexFeedFundingResponseIndex[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "GetVaultMarketIndexFeedFundingResponseIndex[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetVaultMarketIndexFeedFundingResponseIndex[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetVaultMarketIndexFeedFundingResponseIndex[name]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "GetVaultMarketIndexFeedFundingResponseIndex[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetVaultMarketIndexFeedFundingResponseIndex[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'weighting'), 'Required key "GetVaultMarketIndexFeedFundingResponseIndex[weighting]" is missing from JSON.');
+        assert(json[r'weighting'] != null, 'Required key "GetVaultMarketIndexFeedFundingResponseIndex[weighting]" has a null value in JSON.');
+        assert(json.containsKey(r'baseValue'), 'Required key "GetVaultMarketIndexFeedFundingResponseIndex[baseValue]" is missing from JSON.');
+        assert(json[r'baseValue'] != null, 'Required key "GetVaultMarketIndexFeedFundingResponseIndex[baseValue]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketIndexFeedFundingResponseIndex(
-        slug: mapValueOfType<String>(json, r'slug'),
-        name: mapValueOfType<String>(json, r'name'),
-        kind: GetVaultMarketIndexFeedFundingResponseIndexKindEnum.fromJson(json[r'kind']),
-        weighting: GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum.fromJson(json[r'weighting']),
-        baseValue: json[r'baseValue'] == null
-          ? null
-          : num.parse(json[r'baseValue'].toString()),
+        slug: mapValueOfType<String>(json, r'slug')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        kind: GetVaultMarketIndexFeedFundingResponseIndexKindEnum.fromJson(json[r'kind'])!,
+        weighting: GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum.fromJson(json[r'weighting'])!,
+        baseValue: num.parse('${json[r'baseValue']}'),
         inceptionDay: mapValueOfType<String>(json, r'inceptionDay'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketIndexFeedFundingResponseIndex> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketIndexFeedFundingResponseIndex.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketIndexFeedFundingResponseIndex>[];
+  static List<GetVaultMarketIndexFeedFundingResponseIndex> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketIndexFeedFundingResponseIndex>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketIndexFeedFundingResponseIndex.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketIndexFeedFundingResponseIndex> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketIndexFeedFundingResponseIndex>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketIndexFeedFundingResponseIndex.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketIndexFeedFundingResponseIndex.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketIndexFeedFundingResponseIndex-objects as value to a dart map
-  static Map<String, List<GetVaultMarketIndexFeedFundingResponseIndex>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketIndexFeedFundingResponseIndex>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketIndexFeedFundingResponseIndex>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketIndexFeedFundingResponseIndex.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketIndexFeedFundingResponseIndex.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'slug',
+    'name',
+    'kind',
+    'weighting',
+    'baseValue',
+  };
 }
 
 
-class GetVaultMarketIndexFeedFundingResponseIndexKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketIndexFeedFundingResponseIndexKindEnum._(this.value);
+enum GetVaultMarketIndexFeedFundingResponseIndexKindEnum {
+  custom._(r'custom'),
+  brand._(r'brand'),
+  category._(r'category'),
+  segment._(r'segment'),
+  curated._(r'curated'),
+  composite._(r'composite'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketIndexFeedFundingResponseIndexKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const custom = GetVaultMarketIndexFeedFundingResponseIndexKindEnum._(r'custom');
-  static const brand = GetVaultMarketIndexFeedFundingResponseIndexKindEnum._(r'brand');
-  static const category = GetVaultMarketIndexFeedFundingResponseIndexKindEnum._(r'category');
-  static const segment = GetVaultMarketIndexFeedFundingResponseIndexKindEnum._(r'segment');
-  static const curated = GetVaultMarketIndexFeedFundingResponseIndexKindEnum._(r'curated');
-  static const composite = GetVaultMarketIndexFeedFundingResponseIndexKindEnum._(r'composite');
+  /// Returns the instance of [GetVaultMarketIndexFeedFundingResponseIndexKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketIndexFeedFundingResponseIndexKindEnum? fromJson(dynamic value) => GetVaultMarketIndexFeedFundingResponseIndexKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketIndexFeedFundingResponseIndexKindEnum].
-  static const values = <GetVaultMarketIndexFeedFundingResponseIndexKindEnum>[
-    custom,
-    brand,
-    category,
-    segment,
-    curated,
-    composite,
-  ];
-
-  static GetVaultMarketIndexFeedFundingResponseIndexKindEnum fromJson(dynamic value) =>
-    GetVaultMarketIndexFeedFundingResponseIndexKindEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketIndexFeedFundingResponseIndexKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketIndexFeedFundingResponseIndexKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketIndexFeedFundingResponseIndexKindEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketIndexFeedFundingResponseIndexKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketIndexFeedFundingResponseIndexKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketIndexFeedFundingResponseIndexKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketIndexFeedFundingResponseIndexKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketIndexFeedFundingResponseIndexKindEnum] to String,
@@ -167,9 +205,10 @@ class GetVaultMarketIndexFeedFundingResponseIndexKindEnumTypeTransformer {
 
   const GetVaultMarketIndexFeedFundingResponseIndexKindEnumTypeTransformer._();
 
-  String encode(GetVaultMarketIndexFeedFundingResponseIndexKindEnum data) => data.value;
+  String encode(GetVaultMarketIndexFeedFundingResponseIndexKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketIndexFeedFundingResponseIndexKindEnum.
+  /// Returns the instance of [GetVaultMarketIndexFeedFundingResponseIndexKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -177,9 +216,12 @@ class GetVaultMarketIndexFeedFundingResponseIndexKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketIndexFeedFundingResponseIndexKindEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketIndexFeedFundingResponseIndexKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketIndexFeedFundingResponseIndexKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'custom': return GetVaultMarketIndexFeedFundingResponseIndexKindEnum.custom;
         case r'brand': return GetVaultMarketIndexFeedFundingResponseIndexKindEnum.brand;
         case r'category': return GetVaultMarketIndexFeedFundingResponseIndexKindEnum.category;
@@ -187,7 +229,7 @@ class GetVaultMarketIndexFeedFundingResponseIndexKindEnumTypeTransformer {
         case r'curated': return GetVaultMarketIndexFeedFundingResponseIndexKindEnum.curated;
         case r'composite': return GetVaultMarketIndexFeedFundingResponseIndexKindEnum.composite;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -195,44 +237,49 @@ class GetVaultMarketIndexFeedFundingResponseIndexKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketIndexFeedFundingResponseIndexKindEnumTypeTransformer] instance.
-  static GetVaultMarketIndexFeedFundingResponseIndexKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketIndexFeedFundingResponseIndexKindEnumTypeTransformer? _instance;
 }
 
 
 
-class GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum._(this.value);
+enum GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum {
+  mark._(r'mark'),
+  equal._(r'equal'),
+  vaultCap._(r'vault_cap'),
+  turnover._(r'turnover'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const mark = GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum._(r'mark');
-  static const equal = GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum._(r'equal');
-  static const vaultCap = GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum._(r'vault_cap');
-  static const turnover = GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum._(r'turnover');
+  /// Returns the instance of [GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum? fromJson(dynamic value) => GetVaultMarketIndexFeedFundingResponseIndexWeightingEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum].
-  static const values = <GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum>[
-    mark,
-    equal,
-    vaultCap,
-    turnover,
-  ];
-
-  static GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum fromJson(dynamic value) =>
-    GetVaultMarketIndexFeedFundingResponseIndexWeightingEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum] to String,
@@ -242,9 +289,10 @@ class GetVaultMarketIndexFeedFundingResponseIndexWeightingEnumTypeTransformer {
 
   const GetVaultMarketIndexFeedFundingResponseIndexWeightingEnumTypeTransformer._();
 
-  String encode(GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum data) => data.value;
+  String encode(GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum.
+  /// Returns the instance of [GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -252,15 +300,18 @@ class GetVaultMarketIndexFeedFundingResponseIndexWeightingEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'mark': return GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum.mark;
         case r'equal': return GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum.equal;
         case r'vault_cap': return GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum.vaultCap;
         case r'turnover': return GetVaultMarketIndexFeedFundingResponseIndexWeightingEnum.turnover;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -268,8 +319,8 @@ class GetVaultMarketIndexFeedFundingResponseIndexWeightingEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketIndexFeedFundingResponseIndexWeightingEnumTypeTransformer] instance.
-  static GetVaultMarketIndexFeedFundingResponseIndexWeightingEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketIndexFeedFundingResponseIndexWeightingEnumTypeTransformer? _instance;
 }
 
 

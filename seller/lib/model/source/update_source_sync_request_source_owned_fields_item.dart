@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,46 +11,47 @@
 part of openapi.api;
 
 
-class UpdateSourceSyncRequestSourceOwnedFieldsItem {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateSourceSyncRequestSourceOwnedFieldsItem._(this.value);
+enum UpdateSourceSyncRequestSourceOwnedFieldsItem {
+  tags._(r'tags'),
+  description._(r'description'),
+  brand._(r'brand'),
+  images._(r'images'),
+  title._(r'title'),
+  price._(r'price'),
+  sku._(r'sku'),
+  quantity._(r'quantity'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateSourceSyncRequestSourceOwnedFieldsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const brand = UpdateSourceSyncRequestSourceOwnedFieldsItem._(r'brand');
-  static const description = UpdateSourceSyncRequestSourceOwnedFieldsItem._(r'description');
-  static const images = UpdateSourceSyncRequestSourceOwnedFieldsItem._(r'images');
-  static const sku = UpdateSourceSyncRequestSourceOwnedFieldsItem._(r'sku');
-  static const quantity = UpdateSourceSyncRequestSourceOwnedFieldsItem._(r'quantity');
-  static const tags = UpdateSourceSyncRequestSourceOwnedFieldsItem._(r'tags');
-  static const title = UpdateSourceSyncRequestSourceOwnedFieldsItem._(r'title');
-  static const price = UpdateSourceSyncRequestSourceOwnedFieldsItem._(r'price');
+  /// Returns the instance of [UpdateSourceSyncRequestSourceOwnedFieldsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateSourceSyncRequestSourceOwnedFieldsItem? fromJson(dynamic value) => UpdateSourceSyncRequestSourceOwnedFieldsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateSourceSyncRequestSourceOwnedFieldsItem].
-  static const values = <UpdateSourceSyncRequestSourceOwnedFieldsItem>[
-    brand,
-    description,
-    images,
-    sku,
-    quantity,
-    tags,
-    title,
-    price,
-  ];
-
-  static UpdateSourceSyncRequestSourceOwnedFieldsItem fromJson(dynamic value) =>
-    UpdateSourceSyncRequestSourceOwnedFieldsItemTypeTransformer().decode(value);
-
-  static List<UpdateSourceSyncRequestSourceOwnedFieldsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateSourceSyncRequestSourceOwnedFieldsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateSourceSyncRequestSourceOwnedFieldsItem>[];
+  /// Returns a [List] containing instances of [UpdateSourceSyncRequestSourceOwnedFieldsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateSourceSyncRequestSourceOwnedFieldsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateSourceSyncRequestSourceOwnedFieldsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateSourceSyncRequestSourceOwnedFieldsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateSourceSyncRequestSourceOwnedFieldsItem] to String,
@@ -60,9 +61,11 @@ class UpdateSourceSyncRequestSourceOwnedFieldsItemTypeTransformer {
 
   const UpdateSourceSyncRequestSourceOwnedFieldsItemTypeTransformer._();
 
-  String encode(UpdateSourceSyncRequestSourceOwnedFieldsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(UpdateSourceSyncRequestSourceOwnedFieldsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateSourceSyncRequestSourceOwnedFieldsItem.
+  /// Returns the instance of [UpdateSourceSyncRequestSourceOwnedFieldsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -70,19 +73,22 @@ class UpdateSourceSyncRequestSourceOwnedFieldsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateSourceSyncRequestSourceOwnedFieldsItem decode(dynamic data, {bool allowNull}) {
+  UpdateSourceSyncRequestSourceOwnedFieldsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateSourceSyncRequestSourceOwnedFieldsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'brand': return UpdateSourceSyncRequestSourceOwnedFieldsItem.brand;
-        case r'description': return UpdateSourceSyncRequestSourceOwnedFieldsItem.description;
-        case r'images': return UpdateSourceSyncRequestSourceOwnedFieldsItem.images;
-        case r'sku': return UpdateSourceSyncRequestSourceOwnedFieldsItem.sku;
-        case r'quantity': return UpdateSourceSyncRequestSourceOwnedFieldsItem.quantity;
+      switch (data) {
         case r'tags': return UpdateSourceSyncRequestSourceOwnedFieldsItem.tags;
+        case r'description': return UpdateSourceSyncRequestSourceOwnedFieldsItem.description;
+        case r'brand': return UpdateSourceSyncRequestSourceOwnedFieldsItem.brand;
+        case r'images': return UpdateSourceSyncRequestSourceOwnedFieldsItem.images;
         case r'title': return UpdateSourceSyncRequestSourceOwnedFieldsItem.title;
         case r'price': return UpdateSourceSyncRequestSourceOwnedFieldsItem.price;
+        case r'sku': return UpdateSourceSyncRequestSourceOwnedFieldsItem.sku;
+        case r'quantity': return UpdateSourceSyncRequestSourceOwnedFieldsItem.quantity;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -90,7 +96,7 @@ class UpdateSourceSyncRequestSourceOwnedFieldsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateSourceSyncRequestSourceOwnedFieldsItemTypeTransformer] instance.
-  static UpdateSourceSyncRequestSourceOwnedFieldsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateSourceSyncRequestSourceOwnedFieldsItemTypeTransformer? _instance;
 }
 

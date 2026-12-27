@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,31 +13,31 @@ part of openapi.api;
 class ListStorefrontConsignmentConsignorsItem {
   /// Returns a new [ListStorefrontConsignmentConsignorsItem] instance.
   ListStorefrontConsignmentConsignorsItem({
-    @required this.id,
-    @required this.name,
+    required this.id,
+    required this.name,
     this.email,
     this.phone,
-    @required this.payoutMethod,
-    @required this.stripeAccountOnFile,
-    @required this.defaultSplitBps,
+    required this.payoutMethod,
+    required this.stripeAccountOnFile,
+    required this.defaultSplitBps,
     this.notes,
-    @required this.archived,
-    @required this.createdAt,
-    @required this.items,
-    @required this.activeItems,
-    @required this.soldItems,
-    @required this.soldCents,
-    @required this.owedCents,
-    @required this.paidCents,
+    required this.archived,
+    required this.createdAt,
+    required this.items,
+    required this.activeItems,
+    required this.soldItems,
+    required this.soldCents,
+    required this.owedCents,
+    required this.paidCents,
   });
 
   String id;
 
   String name;
 
-  String email;
+  String? email;
 
-  String phone;
+  String? phone;
 
   ListStorefrontConsignmentConsignorsItemPayoutMethodEnum payoutMethod;
 
@@ -46,7 +46,7 @@ class ListStorefrontConsignmentConsignorsItem {
 
   num defaultSplitBps;
 
-  String notes;
+  String? notes;
 
   bool archived;
 
@@ -68,177 +68,235 @@ class ListStorefrontConsignmentConsignorsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListStorefrontConsignmentConsignorsItem &&
-     other.id == id &&
-     other.name == name &&
-     other.email == email &&
-     other.phone == phone &&
-     other.payoutMethod == payoutMethod &&
-     other.stripeAccountOnFile == stripeAccountOnFile &&
-     other.defaultSplitBps == defaultSplitBps &&
-     other.notes == notes &&
-     other.archived == archived &&
-     other.createdAt == createdAt &&
-     other.items == items &&
-     other.activeItems == activeItems &&
-     other.soldItems == soldItems &&
-     other.soldCents == soldCents &&
-     other.owedCents == owedCents &&
-     other.paidCents == paidCents;
+    other.id == id &&
+    other.name == name &&
+    other.email == email &&
+    other.phone == phone &&
+    other.payoutMethod == payoutMethod &&
+    other.stripeAccountOnFile == stripeAccountOnFile &&
+    other.defaultSplitBps == defaultSplitBps &&
+    other.notes == notes &&
+    other.archived == archived &&
+    other.createdAt == createdAt &&
+    other.items == items &&
+    other.activeItems == activeItems &&
+    other.soldItems == soldItems &&
+    other.soldCents == soldCents &&
+    other.owedCents == owedCents &&
+    other.paidCents == paidCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (email == null ? 0 : email.hashCode) +
-    (phone == null ? 0 : phone.hashCode) +
-    (payoutMethod == null ? 0 : payoutMethod.hashCode) +
-    (stripeAccountOnFile == null ? 0 : stripeAccountOnFile.hashCode) +
-    (defaultSplitBps == null ? 0 : defaultSplitBps.hashCode) +
-    (notes == null ? 0 : notes.hashCode) +
-    (archived == null ? 0 : archived.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (items == null ? 0 : items.hashCode) +
-    (activeItems == null ? 0 : activeItems.hashCode) +
-    (soldItems == null ? 0 : soldItems.hashCode) +
-    (soldCents == null ? 0 : soldCents.hashCode) +
-    (owedCents == null ? 0 : owedCents.hashCode) +
-    (paidCents == null ? 0 : paidCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (name.hashCode) +
+    (email == null ? 0 : email!.hashCode) +
+    (phone == null ? 0 : phone!.hashCode) +
+    (payoutMethod.hashCode) +
+    (stripeAccountOnFile.hashCode) +
+    (defaultSplitBps.hashCode) +
+    (notes == null ? 0 : notes!.hashCode) +
+    (archived.hashCode) +
+    (createdAt.hashCode) +
+    (items.hashCode) +
+    (activeItems.hashCode) +
+    (soldItems.hashCode) +
+    (soldCents.hashCode) +
+    (owedCents.hashCode) +
+    (paidCents.hashCode);
 
   @override
   String toString() => 'ListStorefrontConsignmentConsignorsItem[id=$id, name=$name, email=$email, phone=$phone, payoutMethod=$payoutMethod, stripeAccountOnFile=$stripeAccountOnFile, defaultSplitBps=$defaultSplitBps, notes=$notes, archived=$archived, createdAt=$createdAt, items=$items, activeItems=$activeItems, soldItems=$soldItems, soldCents=$soldCents, owedCents=$owedCents, paidCents=$paidCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'name'] = name;
-    if (email != null) {
-      json[r'email'] = email;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+    if (this.email != null) {
+      json[r'email'] = this.email;
+    } else {
+      json[r'email'] = null;
     }
-    if (phone != null) {
-      json[r'phone'] = phone;
+    if (this.phone != null) {
+      json[r'phone'] = this.phone;
+    } else {
+      json[r'phone'] = null;
     }
-      json[r'payoutMethod'] = payoutMethod;
-      json[r'stripeAccountOnFile'] = stripeAccountOnFile;
-      json[r'defaultSplitBps'] = defaultSplitBps;
-    if (notes != null) {
-      json[r'notes'] = notes;
+      json[r'payoutMethod'] = this.payoutMethod;
+      json[r'stripeAccountOnFile'] = this.stripeAccountOnFile;
+      json[r'defaultSplitBps'] = this.defaultSplitBps;
+    if (this.notes != null) {
+      json[r'notes'] = this.notes;
+    } else {
+      json[r'notes'] = null;
     }
-      json[r'archived'] = archived;
-      json[r'createdAt'] = createdAt;
-      json[r'items'] = items;
-      json[r'activeItems'] = activeItems;
-      json[r'soldItems'] = soldItems;
-      json[r'soldCents'] = soldCents;
-      json[r'owedCents'] = owedCents;
-      json[r'paidCents'] = paidCents;
+      json[r'archived'] = this.archived;
+      json[r'createdAt'] = this.createdAt;
+      json[r'items'] = this.items;
+      json[r'activeItems'] = this.activeItems;
+      json[r'soldItems'] = this.soldItems;
+      json[r'soldCents'] = this.soldCents;
+      json[r'owedCents'] = this.owedCents;
+      json[r'paidCents'] = this.paidCents;
     return json;
   }
 
   /// Returns a new [ListStorefrontConsignmentConsignorsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListStorefrontConsignmentConsignorsItem fromJson(dynamic value) {
+  static ListStorefrontConsignmentConsignorsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListStorefrontConsignmentConsignorsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListStorefrontConsignmentConsignorsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListStorefrontConsignmentConsignorsItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListStorefrontConsignmentConsignorsItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'payoutMethod'), 'Required key "ListStorefrontConsignmentConsignorsItem[payoutMethod]" is missing from JSON.');
+        assert(json[r'payoutMethod'] != null, 'Required key "ListStorefrontConsignmentConsignorsItem[payoutMethod]" has a null value in JSON.');
+        assert(json.containsKey(r'stripeAccountOnFile'), 'Required key "ListStorefrontConsignmentConsignorsItem[stripeAccountOnFile]" is missing from JSON.');
+        assert(json[r'stripeAccountOnFile'] != null, 'Required key "ListStorefrontConsignmentConsignorsItem[stripeAccountOnFile]" has a null value in JSON.');
+        assert(json.containsKey(r'defaultSplitBps'), 'Required key "ListStorefrontConsignmentConsignorsItem[defaultSplitBps]" is missing from JSON.');
+        assert(json[r'defaultSplitBps'] != null, 'Required key "ListStorefrontConsignmentConsignorsItem[defaultSplitBps]" has a null value in JSON.');
+        assert(json.containsKey(r'archived'), 'Required key "ListStorefrontConsignmentConsignorsItem[archived]" is missing from JSON.');
+        assert(json[r'archived'] != null, 'Required key "ListStorefrontConsignmentConsignorsItem[archived]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListStorefrontConsignmentConsignorsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListStorefrontConsignmentConsignorsItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'items'), 'Required key "ListStorefrontConsignmentConsignorsItem[items]" is missing from JSON.');
+        assert(json[r'items'] != null, 'Required key "ListStorefrontConsignmentConsignorsItem[items]" has a null value in JSON.');
+        assert(json.containsKey(r'activeItems'), 'Required key "ListStorefrontConsignmentConsignorsItem[activeItems]" is missing from JSON.');
+        assert(json[r'activeItems'] != null, 'Required key "ListStorefrontConsignmentConsignorsItem[activeItems]" has a null value in JSON.');
+        assert(json.containsKey(r'soldItems'), 'Required key "ListStorefrontConsignmentConsignorsItem[soldItems]" is missing from JSON.');
+        assert(json[r'soldItems'] != null, 'Required key "ListStorefrontConsignmentConsignorsItem[soldItems]" has a null value in JSON.');
+        assert(json.containsKey(r'soldCents'), 'Required key "ListStorefrontConsignmentConsignorsItem[soldCents]" is missing from JSON.');
+        assert(json[r'soldCents'] != null, 'Required key "ListStorefrontConsignmentConsignorsItem[soldCents]" has a null value in JSON.');
+        assert(json.containsKey(r'owedCents'), 'Required key "ListStorefrontConsignmentConsignorsItem[owedCents]" is missing from JSON.');
+        assert(json[r'owedCents'] != null, 'Required key "ListStorefrontConsignmentConsignorsItem[owedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'paidCents'), 'Required key "ListStorefrontConsignmentConsignorsItem[paidCents]" is missing from JSON.');
+        assert(json[r'paidCents'] != null, 'Required key "ListStorefrontConsignmentConsignorsItem[paidCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListStorefrontConsignmentConsignorsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
         email: mapValueOfType<String>(json, r'email'),
         phone: mapValueOfType<String>(json, r'phone'),
-        payoutMethod: ListStorefrontConsignmentConsignorsItemPayoutMethodEnum.fromJson(json[r'payoutMethod']),
-        stripeAccountOnFile: mapValueOfType<bool>(json, r'stripeAccountOnFile'),
-        defaultSplitBps: json[r'defaultSplitBps'] == null
-          ? null
-          : num.parse(json[r'defaultSplitBps'].toString()),
+        payoutMethod: ListStorefrontConsignmentConsignorsItemPayoutMethodEnum.fromJson(json[r'payoutMethod'])!,
+        stripeAccountOnFile: mapValueOfType<bool>(json, r'stripeAccountOnFile')!,
+        defaultSplitBps: num.parse('${json[r'defaultSplitBps']}'),
         notes: mapValueOfType<String>(json, r'notes'),
-        archived: mapValueOfType<bool>(json, r'archived'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        items: json[r'items'] == null
-          ? null
-          : num.parse(json[r'items'].toString()),
-        activeItems: json[r'activeItems'] == null
-          ? null
-          : num.parse(json[r'activeItems'].toString()),
-        soldItems: json[r'soldItems'] == null
-          ? null
-          : num.parse(json[r'soldItems'].toString()),
-        soldCents: json[r'soldCents'] == null
-          ? null
-          : num.parse(json[r'soldCents'].toString()),
-        owedCents: json[r'owedCents'] == null
-          ? null
-          : num.parse(json[r'owedCents'].toString()),
-        paidCents: json[r'paidCents'] == null
-          ? null
-          : num.parse(json[r'paidCents'].toString()),
+        archived: mapValueOfType<bool>(json, r'archived')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        items: num.parse('${json[r'items']}'),
+        activeItems: num.parse('${json[r'activeItems']}'),
+        soldItems: num.parse('${json[r'soldItems']}'),
+        soldCents: num.parse('${json[r'soldCents']}'),
+        owedCents: num.parse('${json[r'owedCents']}'),
+        paidCents: num.parse('${json[r'paidCents']}'),
       );
     }
     return null;
   }
 
-  static List<ListStorefrontConsignmentConsignorsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStorefrontConsignmentConsignorsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStorefrontConsignmentConsignorsItem>[];
+  static List<ListStorefrontConsignmentConsignorsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStorefrontConsignmentConsignorsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStorefrontConsignmentConsignorsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListStorefrontConsignmentConsignorsItem> mapFromJson(dynamic json) {
     final map = <String, ListStorefrontConsignmentConsignorsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListStorefrontConsignmentConsignorsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListStorefrontConsignmentConsignorsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListStorefrontConsignmentConsignorsItem-objects as value to a dart map
-  static Map<String, List<ListStorefrontConsignmentConsignorsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListStorefrontConsignmentConsignorsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListStorefrontConsignmentConsignorsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListStorefrontConsignmentConsignorsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListStorefrontConsignmentConsignorsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'name',
+    'payoutMethod',
+    'stripeAccountOnFile',
+    'defaultSplitBps',
+    'archived',
+    'createdAt',
+    'items',
+    'activeItems',
+    'soldItems',
+    'soldCents',
+    'owedCents',
+    'paidCents',
+  };
 }
 
 
-class ListStorefrontConsignmentConsignorsItemPayoutMethodEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListStorefrontConsignmentConsignorsItemPayoutMethodEnum._(this.value);
+enum ListStorefrontConsignmentConsignorsItemPayoutMethodEnum {
+  manual._(r'manual'),
+  stripeConnectTransfer._(r'stripe_connect_transfer'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListStorefrontConsignmentConsignorsItemPayoutMethodEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const manual = ListStorefrontConsignmentConsignorsItemPayoutMethodEnum._(r'manual');
-  static const stripeConnectTransfer = ListStorefrontConsignmentConsignorsItemPayoutMethodEnum._(r'stripe_connect_transfer');
+  /// Returns the instance of [ListStorefrontConsignmentConsignorsItemPayoutMethodEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListStorefrontConsignmentConsignorsItemPayoutMethodEnum? fromJson(dynamic value) => ListStorefrontConsignmentConsignorsItemPayoutMethodEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListStorefrontConsignmentConsignorsItemPayoutMethodEnum].
-  static const values = <ListStorefrontConsignmentConsignorsItemPayoutMethodEnum>[
-    manual,
-    stripeConnectTransfer,
-  ];
-
-  static ListStorefrontConsignmentConsignorsItemPayoutMethodEnum fromJson(dynamic value) =>
-    ListStorefrontConsignmentConsignorsItemPayoutMethodEnumTypeTransformer().decode(value);
-
-  static List<ListStorefrontConsignmentConsignorsItemPayoutMethodEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStorefrontConsignmentConsignorsItemPayoutMethodEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStorefrontConsignmentConsignorsItemPayoutMethodEnum>[];
+  /// Returns a [List] containing instances of [ListStorefrontConsignmentConsignorsItemPayoutMethodEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListStorefrontConsignmentConsignorsItemPayoutMethodEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStorefrontConsignmentConsignorsItemPayoutMethodEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStorefrontConsignmentConsignorsItemPayoutMethodEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListStorefrontConsignmentConsignorsItemPayoutMethodEnum] to String,
@@ -248,9 +306,10 @@ class ListStorefrontConsignmentConsignorsItemPayoutMethodEnumTypeTransformer {
 
   const ListStorefrontConsignmentConsignorsItemPayoutMethodEnumTypeTransformer._();
 
-  String encode(ListStorefrontConsignmentConsignorsItemPayoutMethodEnum data) => data.value;
+  String encode(ListStorefrontConsignmentConsignorsItemPayoutMethodEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListStorefrontConsignmentConsignorsItemPayoutMethodEnum.
+  /// Returns the instance of [ListStorefrontConsignmentConsignorsItemPayoutMethodEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -258,13 +317,16 @@ class ListStorefrontConsignmentConsignorsItemPayoutMethodEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListStorefrontConsignmentConsignorsItemPayoutMethodEnum decode(dynamic data, {bool allowNull}) {
+  ListStorefrontConsignmentConsignorsItemPayoutMethodEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListStorefrontConsignmentConsignorsItemPayoutMethodEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'manual': return ListStorefrontConsignmentConsignorsItemPayoutMethodEnum.manual;
         case r'stripe_connect_transfer': return ListStorefrontConsignmentConsignorsItemPayoutMethodEnum.stripeConnectTransfer;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -272,8 +334,8 @@ class ListStorefrontConsignmentConsignorsItemPayoutMethodEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListStorefrontConsignmentConsignorsItemPayoutMethodEnumTypeTransformer] instance.
-  static ListStorefrontConsignmentConsignorsItemPayoutMethodEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListStorefrontConsignmentConsignorsItemPayoutMethodEnumTypeTransformer? _instance;
 }
 
 

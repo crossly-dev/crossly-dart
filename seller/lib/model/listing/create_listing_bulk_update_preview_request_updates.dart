@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -33,143 +33,287 @@ class CreateListingBulkUpdatePreviewRequestUpdates {
     this.descriptionFooter,
   });
 
-  CreateListingBulkUpdatePreviewRequestUpdatesTitle title;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesTitle? title;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesTitle description;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesTitle? description;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesPrice price;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesPrice? price;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesCondition condition;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesCondition? condition;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesBrand brand;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesBrand? brand;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesBrand size;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesBrand? size;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesColors colors;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesColors? colors;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesCategoryId categoryId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesCategoryId? categoryId;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesTags tags;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesTags? tags;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesQuantity quantity;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesQuantity? quantity;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesCogs cogs;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesCogs? cogs;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesSku sku;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesSku? sku;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesPolicyPresetId policyPresetId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesPolicyPresetId? policyPresetId;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesPackage package;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesPackage? package;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesAcceptOffers acceptOffers;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesAcceptOffers? acceptOffers;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesOfferFloor offerFloor;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesOfferFloor? offerFloor;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice platformPrice;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesPlatformPrice? platformPrice;
 
-  CreateListingBulkUpdatePreviewRequestUpdatesDescriptionFooter descriptionFooter;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateListingBulkUpdatePreviewRequestUpdatesDescriptionFooter? descriptionFooter;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingBulkUpdatePreviewRequestUpdates &&
-     other.title == title &&
-     other.description == description &&
-     other.price == price &&
-     other.condition == condition &&
-     other.brand == brand &&
-     other.size == size &&
-     other.colors == colors &&
-     other.categoryId == categoryId &&
-     other.tags == tags &&
-     other.quantity == quantity &&
-     other.cogs == cogs &&
-     other.sku == sku &&
-     other.policyPresetId == policyPresetId &&
-     other.package == package &&
-     other.acceptOffers == acceptOffers &&
-     other.offerFloor == offerFloor &&
-     other.platformPrice == platformPrice &&
-     other.descriptionFooter == descriptionFooter;
+    other.title == title &&
+    other.description == description &&
+    other.price == price &&
+    other.condition == condition &&
+    other.brand == brand &&
+    other.size == size &&
+    other.colors == colors &&
+    other.categoryId == categoryId &&
+    other.tags == tags &&
+    other.quantity == quantity &&
+    other.cogs == cogs &&
+    other.sku == sku &&
+    other.policyPresetId == policyPresetId &&
+    other.package == package &&
+    other.acceptOffers == acceptOffers &&
+    other.offerFloor == offerFloor &&
+    other.platformPrice == platformPrice &&
+    other.descriptionFooter == descriptionFooter;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (title == null ? 0 : title.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (price == null ? 0 : price.hashCode) +
-    (condition == null ? 0 : condition.hashCode) +
-    (brand == null ? 0 : brand.hashCode) +
-    (size == null ? 0 : size.hashCode) +
-    (colors == null ? 0 : colors.hashCode) +
-    (categoryId == null ? 0 : categoryId.hashCode) +
-    (tags == null ? 0 : tags.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (cogs == null ? 0 : cogs.hashCode) +
-    (sku == null ? 0 : sku.hashCode) +
-    (policyPresetId == null ? 0 : policyPresetId.hashCode) +
-    (package == null ? 0 : package.hashCode) +
-    (acceptOffers == null ? 0 : acceptOffers.hashCode) +
-    (offerFloor == null ? 0 : offerFloor.hashCode) +
-    (platformPrice == null ? 0 : platformPrice.hashCode) +
-    (descriptionFooter == null ? 0 : descriptionFooter.hashCode);
+    // ignore: unnecessary_parenthesis
+    (title == null ? 0 : title!.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (price == null ? 0 : price!.hashCode) +
+    (condition == null ? 0 : condition!.hashCode) +
+    (brand == null ? 0 : brand!.hashCode) +
+    (size == null ? 0 : size!.hashCode) +
+    (colors == null ? 0 : colors!.hashCode) +
+    (categoryId == null ? 0 : categoryId!.hashCode) +
+    (tags == null ? 0 : tags!.hashCode) +
+    (quantity == null ? 0 : quantity!.hashCode) +
+    (cogs == null ? 0 : cogs!.hashCode) +
+    (sku == null ? 0 : sku!.hashCode) +
+    (policyPresetId == null ? 0 : policyPresetId!.hashCode) +
+    (package == null ? 0 : package!.hashCode) +
+    (acceptOffers == null ? 0 : acceptOffers!.hashCode) +
+    (offerFloor == null ? 0 : offerFloor!.hashCode) +
+    (platformPrice == null ? 0 : platformPrice!.hashCode) +
+    (descriptionFooter == null ? 0 : descriptionFooter!.hashCode);
 
   @override
   String toString() => 'CreateListingBulkUpdatePreviewRequestUpdates[title=$title, description=$description, price=$price, condition=$condition, brand=$brand, size=$size, colors=$colors, categoryId=$categoryId, tags=$tags, quantity=$quantity, cogs=$cogs, sku=$sku, policyPresetId=$policyPresetId, package=$package, acceptOffers=$acceptOffers, offerFloor=$offerFloor, platformPrice=$platformPrice, descriptionFooter=$descriptionFooter]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (title != null) {
-      json[r'title'] = title;
+    if (this.title != null) {
+      json[r'title'] = this.title;
+    } else {
+      json[r'title'] = null;
     }
-    if (description != null) {
-      json[r'description'] = description;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (price != null) {
-      json[r'price'] = price;
+    if (this.price != null) {
+      json[r'price'] = this.price;
+    } else {
+      json[r'price'] = null;
     }
-    if (condition != null) {
-      json[r'condition'] = condition;
+    if (this.condition != null) {
+      json[r'condition'] = this.condition;
+    } else {
+      json[r'condition'] = null;
     }
-    if (brand != null) {
-      json[r'brand'] = brand;
+    if (this.brand != null) {
+      json[r'brand'] = this.brand;
+    } else {
+      json[r'brand'] = null;
     }
-    if (size != null) {
-      json[r'size'] = size;
+    if (this.size != null) {
+      json[r'size'] = this.size;
+    } else {
+      json[r'size'] = null;
     }
-    if (colors != null) {
-      json[r'colors'] = colors;
+    if (this.colors != null) {
+      json[r'colors'] = this.colors;
+    } else {
+      json[r'colors'] = null;
     }
-    if (categoryId != null) {
-      json[r'categoryId'] = categoryId;
+    if (this.categoryId != null) {
+      json[r'categoryId'] = this.categoryId;
+    } else {
+      json[r'categoryId'] = null;
     }
-    if (tags != null) {
-      json[r'tags'] = tags;
+    if (this.tags != null) {
+      json[r'tags'] = this.tags;
+    } else {
+      json[r'tags'] = null;
     }
-    if (quantity != null) {
-      json[r'quantity'] = quantity;
+    if (this.quantity != null) {
+      json[r'quantity'] = this.quantity;
+    } else {
+      json[r'quantity'] = null;
     }
-    if (cogs != null) {
-      json[r'cogs'] = cogs;
+    if (this.cogs != null) {
+      json[r'cogs'] = this.cogs;
+    } else {
+      json[r'cogs'] = null;
     }
-    if (sku != null) {
-      json[r'sku'] = sku;
+    if (this.sku != null) {
+      json[r'sku'] = this.sku;
+    } else {
+      json[r'sku'] = null;
     }
-    if (policyPresetId != null) {
-      json[r'policyPresetId'] = policyPresetId;
+    if (this.policyPresetId != null) {
+      json[r'policyPresetId'] = this.policyPresetId;
+    } else {
+      json[r'policyPresetId'] = null;
     }
-    if (package != null) {
-      json[r'package'] = package;
+    if (this.package != null) {
+      json[r'package'] = this.package;
+    } else {
+      json[r'package'] = null;
     }
-    if (acceptOffers != null) {
-      json[r'acceptOffers'] = acceptOffers;
+    if (this.acceptOffers != null) {
+      json[r'acceptOffers'] = this.acceptOffers;
+    } else {
+      json[r'acceptOffers'] = null;
     }
-    if (offerFloor != null) {
-      json[r'offerFloor'] = offerFloor;
+    if (this.offerFloor != null) {
+      json[r'offerFloor'] = this.offerFloor;
+    } else {
+      json[r'offerFloor'] = null;
     }
-    if (platformPrice != null) {
-      json[r'platformPrice'] = platformPrice;
+    if (this.platformPrice != null) {
+      json[r'platformPrice'] = this.platformPrice;
+    } else {
+      json[r'platformPrice'] = null;
     }
-    if (descriptionFooter != null) {
-      json[r'descriptionFooter'] = descriptionFooter;
+    if (this.descriptionFooter != null) {
+      json[r'descriptionFooter'] = this.descriptionFooter;
+    } else {
+      json[r'descriptionFooter'] = null;
     }
     return json;
   }
@@ -177,9 +321,17 @@ class CreateListingBulkUpdatePreviewRequestUpdates {
   /// Returns a new [CreateListingBulkUpdatePreviewRequestUpdates] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingBulkUpdatePreviewRequestUpdates fromJson(dynamic value) {
+  static CreateListingBulkUpdatePreviewRequestUpdates? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateListingBulkUpdatePreviewRequestUpdates(
         title: CreateListingBulkUpdatePreviewRequestUpdatesTitle.fromJson(json[r'title']),
         description: CreateListingBulkUpdatePreviewRequestUpdatesTitle.fromJson(json[r'description']),
@@ -204,36 +356,48 @@ class CreateListingBulkUpdatePreviewRequestUpdates {
     return null;
   }
 
-  static List<CreateListingBulkUpdatePreviewRequestUpdates> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkUpdatePreviewRequestUpdates.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkUpdatePreviewRequestUpdates>[];
+  static List<CreateListingBulkUpdatePreviewRequestUpdates> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkUpdatePreviewRequestUpdates>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkUpdatePreviewRequestUpdates.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingBulkUpdatePreviewRequestUpdates> mapFromJson(dynamic json) {
     final map = <String, CreateListingBulkUpdatePreviewRequestUpdates>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingBulkUpdatePreviewRequestUpdates.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingBulkUpdatePreviewRequestUpdates.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingBulkUpdatePreviewRequestUpdates-objects as value to a dart map
-  static Map<String, List<CreateListingBulkUpdatePreviewRequestUpdates>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingBulkUpdatePreviewRequestUpdates>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingBulkUpdatePreviewRequestUpdates>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingBulkUpdatePreviewRequestUpdates.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingBulkUpdatePreviewRequestUpdates.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

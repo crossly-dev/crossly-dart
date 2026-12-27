@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class ListCosmUnlocksItem {
   /// Returns a new [ListCosmUnlocksItem] instance.
   ListCosmUnlocksItem({
-    @required this.key,
-    @required this.value,
-    @required this.sku,
-    @required this.name,
+    required this.key,
+    required this.value,
+    required this.sku,
+    required this.name,
   });
 
   String key;
@@ -29,77 +29,109 @@ class ListCosmUnlocksItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListCosmUnlocksItem &&
-     other.key == key &&
-     other.value == value &&
-     other.sku == sku &&
-     other.name == name;
+    other.key == key &&
+    other.value == value &&
+    other.sku == sku &&
+    other.name == name;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (value == null ? 0 : value.hashCode) +
-    (sku == null ? 0 : sku.hashCode) +
-    (name == null ? 0 : name.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (value.hashCode) +
+    (sku.hashCode) +
+    (name.hashCode);
 
   @override
   String toString() => 'ListCosmUnlocksItem[key=$key, value=$value, sku=$sku, name=$name]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'value'] = value;
-      json[r'sku'] = sku;
-      json[r'name'] = name;
+      json[r'key'] = this.key;
+      json[r'value'] = this.value;
+      json[r'sku'] = this.sku;
+      json[r'name'] = this.name;
     return json;
   }
 
   /// Returns a new [ListCosmUnlocksItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListCosmUnlocksItem fromJson(dynamic value) {
+  static ListCosmUnlocksItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "ListCosmUnlocksItem[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "ListCosmUnlocksItem[key]" has a null value in JSON.');
+        assert(json.containsKey(r'value'), 'Required key "ListCosmUnlocksItem[value]" is missing from JSON.');
+        assert(json[r'value'] != null, 'Required key "ListCosmUnlocksItem[value]" has a null value in JSON.');
+        assert(json.containsKey(r'sku'), 'Required key "ListCosmUnlocksItem[sku]" is missing from JSON.');
+        assert(json[r'sku'] != null, 'Required key "ListCosmUnlocksItem[sku]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListCosmUnlocksItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListCosmUnlocksItem[name]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListCosmUnlocksItem(
-        key: mapValueOfType<String>(json, r'key'),
-        value: mapValueOfType<String>(json, r'value'),
-        sku: mapValueOfType<String>(json, r'sku'),
-        name: mapValueOfType<String>(json, r'name'),
+        key: mapValueOfType<String>(json, r'key')!,
+        value: mapValueOfType<String>(json, r'value')!,
+        sku: mapValueOfType<String>(json, r'sku')!,
+        name: mapValueOfType<String>(json, r'name')!,
       );
     }
     return null;
   }
 
-  static List<ListCosmUnlocksItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCosmUnlocksItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCosmUnlocksItem>[];
+  static List<ListCosmUnlocksItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCosmUnlocksItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCosmUnlocksItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListCosmUnlocksItem> mapFromJson(dynamic json) {
     final map = <String, ListCosmUnlocksItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListCosmUnlocksItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListCosmUnlocksItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListCosmUnlocksItem-objects as value to a dart map
-  static Map<String, List<ListCosmUnlocksItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListCosmUnlocksItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListCosmUnlocksItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListCosmUnlocksItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListCosmUnlocksItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'value',
+    'sku',
+    'name',
+  };
 }
 

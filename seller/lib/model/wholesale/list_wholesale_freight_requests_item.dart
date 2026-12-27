@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,21 +14,25 @@ class ListWholesaleFreightRequestsItem {
   /// Returns a new [ListWholesaleFreightRequestsItem] instance.
   ListWholesaleFreightRequestsItem({
     this.buyerName,
-    @required this.id,
-    @required this.createdAt,
-    @required this.updatedAt,
-    @required this.status,
+    required this.status,
     this.note,
-    @required this.sellerUserId,
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.buyerUserId,
+    required this.sellerUserId,
     this.lines = const [],
-    @required this.buyerUserId,
-    this.shipTo,
+    this.shipTo = const {},
     this.sellerNote,
     this.quotedCents,
     this.weightLbs,
   });
 
-  String buyerName;
+  String? buyerName;
+
+  String status;
+
+  String? note;
 
   String id;
 
@@ -36,86 +40,94 @@ class ListWholesaleFreightRequestsItem {
 
   DateTime updatedAt;
 
-  String status;
-
-  String note;
+  String buyerUserId;
 
   String sellerUserId;
 
   List<CreateWholesaleFreightRequestAnswerResponseDataLines> lines;
 
-  String buyerUserId;
+  Map<String, Object>? shipTo;
 
-  Map<String, Object> shipTo;
+  String? sellerNote;
 
-  String sellerNote;
+  num? quotedCents;
 
-  num quotedCents;
-
-  num weightLbs;
+  num? weightLbs;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWholesaleFreightRequestsItem &&
-     other.buyerName == buyerName &&
-     other.id == id &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt &&
-     other.status == status &&
-     other.note == note &&
-     other.sellerUserId == sellerUserId &&
-     other.lines == lines &&
-     other.buyerUserId == buyerUserId &&
-     other.shipTo == shipTo &&
-     other.sellerNote == sellerNote &&
-     other.quotedCents == quotedCents &&
-     other.weightLbs == weightLbs;
+    other.buyerName == buyerName &&
+    other.status == status &&
+    other.note == note &&
+    other.id == id &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt &&
+    other.buyerUserId == buyerUserId &&
+    other.sellerUserId == sellerUserId &&
+    _deepEquality.equals(other.lines, lines) &&
+    _deepEquality.equals(other.shipTo, shipTo) &&
+    other.sellerNote == sellerNote &&
+    other.quotedCents == quotedCents &&
+    other.weightLbs == weightLbs;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (buyerName == null ? 0 : buyerName.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (lines == null ? 0 : lines.hashCode) +
-    (buyerUserId == null ? 0 : buyerUserId.hashCode) +
-    (shipTo == null ? 0 : shipTo.hashCode) +
-    (sellerNote == null ? 0 : sellerNote.hashCode) +
-    (quotedCents == null ? 0 : quotedCents.hashCode) +
-    (weightLbs == null ? 0 : weightLbs.hashCode);
+    // ignore: unnecessary_parenthesis
+    (buyerName == null ? 0 : buyerName!.hashCode) +
+    (status.hashCode) +
+    (note == null ? 0 : note!.hashCode) +
+    (id.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode) +
+    (buyerUserId.hashCode) +
+    (sellerUserId.hashCode) +
+    (lines.hashCode) +
+    (shipTo == null ? 0 : shipTo!.hashCode) +
+    (sellerNote == null ? 0 : sellerNote!.hashCode) +
+    (quotedCents == null ? 0 : quotedCents!.hashCode) +
+    (weightLbs == null ? 0 : weightLbs!.hashCode);
 
   @override
-  String toString() => 'ListWholesaleFreightRequestsItem[buyerName=$buyerName, id=$id, createdAt=$createdAt, updatedAt=$updatedAt, status=$status, note=$note, sellerUserId=$sellerUserId, lines=$lines, buyerUserId=$buyerUserId, shipTo=$shipTo, sellerNote=$sellerNote, quotedCents=$quotedCents, weightLbs=$weightLbs]';
+  String toString() => 'ListWholesaleFreightRequestsItem[buyerName=$buyerName, status=$status, note=$note, id=$id, createdAt=$createdAt, updatedAt=$updatedAt, buyerUserId=$buyerUserId, sellerUserId=$sellerUserId, lines=$lines, shipTo=$shipTo, sellerNote=$sellerNote, quotedCents=$quotedCents, weightLbs=$weightLbs]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (buyerName != null) {
-      json[r'buyerName'] = buyerName;
+    if (this.buyerName != null) {
+      json[r'buyerName'] = this.buyerName;
+    } else {
+      json[r'buyerName'] = null;
     }
-      json[r'id'] = id;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
-      json[r'status'] = status;
-    if (note != null) {
-      json[r'note'] = note;
+      json[r'status'] = this.status;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
-      json[r'sellerUserId'] = sellerUserId;
-      json[r'lines'] = lines;
-      json[r'buyerUserId'] = buyerUserId;
-    if (shipTo != null) {
-      json[r'shipTo'] = shipTo;
+      json[r'id'] = this.id;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+      json[r'updatedAt'] = this.updatedAt.toUtc().toIso8601String();
+      json[r'buyerUserId'] = this.buyerUserId;
+      json[r'sellerUserId'] = this.sellerUserId;
+      json[r'lines'] = this.lines;
+    if (this.shipTo != null) {
+      json[r'shipTo'] = this.shipTo;
+    } else {
+      json[r'shipTo'] = null;
     }
-    if (sellerNote != null) {
-      json[r'sellerNote'] = sellerNote;
+    if (this.sellerNote != null) {
+      json[r'sellerNote'] = this.sellerNote;
+    } else {
+      json[r'sellerNote'] = null;
     }
-    if (quotedCents != null) {
-      json[r'quotedCents'] = quotedCents;
+    if (this.quotedCents != null) {
+      json[r'quotedCents'] = this.quotedCents;
+    } else {
+      json[r'quotedCents'] = null;
     }
-    if (weightLbs != null) {
-      json[r'weightLbs'] = weightLbs;
+    if (this.weightLbs != null) {
+      json[r'weightLbs'] = this.weightLbs;
+    } else {
+      json[r'weightLbs'] = null;
     }
     return json;
   }
@@ -123,62 +135,103 @@ class ListWholesaleFreightRequestsItem {
   /// Returns a new [ListWholesaleFreightRequestsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWholesaleFreightRequestsItem fromJson(dynamic value) {
+  static ListWholesaleFreightRequestsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "ListWholesaleFreightRequestsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListWholesaleFreightRequestsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListWholesaleFreightRequestsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListWholesaleFreightRequestsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListWholesaleFreightRequestsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListWholesaleFreightRequestsItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "ListWholesaleFreightRequestsItem[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "ListWholesaleFreightRequestsItem[updatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'buyerUserId'), 'Required key "ListWholesaleFreightRequestsItem[buyerUserId]" is missing from JSON.');
+        assert(json[r'buyerUserId'] != null, 'Required key "ListWholesaleFreightRequestsItem[buyerUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'sellerUserId'), 'Required key "ListWholesaleFreightRequestsItem[sellerUserId]" is missing from JSON.');
+        assert(json[r'sellerUserId'] != null, 'Required key "ListWholesaleFreightRequestsItem[sellerUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'lines'), 'Required key "ListWholesaleFreightRequestsItem[lines]" is missing from JSON.');
+        assert(json[r'lines'] != null, 'Required key "ListWholesaleFreightRequestsItem[lines]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWholesaleFreightRequestsItem(
         buyerName: mapValueOfType<String>(json, r'buyerName'),
-        id: mapValueOfType<String>(json, r'id'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        updatedAt: mapDateTime(json, r'updatedAt', ''),
-        status: mapValueOfType<String>(json, r'status'),
+        status: mapValueOfType<String>(json, r'status')!,
         note: mapValueOfType<String>(json, r'note'),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
+        id: mapValueOfType<String>(json, r'id')!,
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
+        updatedAt: mapDateTime(json, r'updatedAt', r'')!,
+        buyerUserId: mapValueOfType<String>(json, r'buyerUserId')!,
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId')!,
         lines: CreateWholesaleFreightRequestAnswerResponseDataLines.listFromJson(json[r'lines']),
-        buyerUserId: mapValueOfType<String>(json, r'buyerUserId'),
-        shipTo: mapValueOfType<Map<String, Object>>(json, r'shipTo'),
+        shipTo: mapCastOfType<String, Object>(json, r'shipTo') ?? const {},
         sellerNote: mapValueOfType<String>(json, r'sellerNote'),
         quotedCents: json[r'quotedCents'] == null
-          ? null
-          : num.parse(json[r'quotedCents'].toString()),
+            ? null
+            : num.parse('${json[r'quotedCents']}'),
         weightLbs: json[r'weightLbs'] == null
-          ? null
-          : num.parse(json[r'weightLbs'].toString()),
+            ? null
+            : num.parse('${json[r'weightLbs']}'),
       );
     }
     return null;
   }
 
-  static List<ListWholesaleFreightRequestsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWholesaleFreightRequestsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWholesaleFreightRequestsItem>[];
+  static List<ListWholesaleFreightRequestsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWholesaleFreightRequestsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWholesaleFreightRequestsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWholesaleFreightRequestsItem> mapFromJson(dynamic json) {
     final map = <String, ListWholesaleFreightRequestsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWholesaleFreightRequestsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWholesaleFreightRequestsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWholesaleFreightRequestsItem-objects as value to a dart map
-  static Map<String, List<ListWholesaleFreightRequestsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWholesaleFreightRequestsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWholesaleFreightRequestsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWholesaleFreightRequestsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWholesaleFreightRequestsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'id',
+    'createdAt',
+    'updatedAt',
+    'buyerUserId',
+    'sellerUserId',
+    'lines',
+  };
 }
 

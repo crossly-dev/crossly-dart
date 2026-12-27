@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,38 +11,43 @@
 part of openapi.api;
 
 
-class UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem._(this.value);
+enum UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem {
+  USPS._(r'USPS'),
+  UPS._(r'UPS'),
+  fedEx._(r'FedEx'),
+  DHL._(r'DHL'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const USPS = UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem._(r'USPS');
-  static const UPS = UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem._(r'UPS');
-  static const fedEx = UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem._(r'FedEx');
-  static const DHL = UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem._(r'DHL');
+  /// Returns the instance of [UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem? fromJson(dynamic value) => UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem].
-  static const values = <UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem>[
-    USPS,
-    UPS,
-    fedEx,
-    DHL,
-  ];
-
-  static UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem fromJson(dynamic value) =>
-    UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemTypeTransformer().decode(value);
-
-  static List<UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem>[];
+  /// Returns a [List] containing instances of [UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem] to String,
@@ -52,9 +57,11 @@ class UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemTypeTrans
 
   const UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemTypeTransformer._();
 
-  String encode(UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem.
+  /// Returns the instance of [UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -62,15 +69,18 @@ class UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemTypeTrans
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem decode(dynamic data, {bool allowNull}) {
+  UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'USPS': return UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem.USPS;
         case r'UPS': return UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem.UPS;
         case r'FedEx': return UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem.fedEx;
         case r'DHL': return UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItem.DHL;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -78,7 +88,7 @@ class UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemTypeTrans
     return null;
   }
 
-  /// Singleton [UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemTypeTransformer] instance.
-  static UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateStorefrontShippingRequestShippingPolicyDomesticCarriersItemTypeTransformer? _instance;
 }
 

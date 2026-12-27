@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,114 +14,145 @@ class UpdateSkuPresetDefaultResponseAutoFill {
   /// Returns a new [UpdateSkuPresetDefaultResponseAutoFill] instance.
   UpdateSkuPresetDefaultResponseAutoFill({
     this.template,
-    @required this.source_,
+    required this.source_,
   });
 
-  String template;
+  String? template;
 
   UpdateSkuPresetDefaultResponseAutoFillSource_Enum source_;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateSkuPresetDefaultResponseAutoFill &&
-     other.template == template &&
-     other.source_ == source_;
+    other.template == template &&
+    other.source_ == source_;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (template == null ? 0 : template.hashCode) +
-    (source_ == null ? 0 : source_.hashCode);
+    // ignore: unnecessary_parenthesis
+    (template == null ? 0 : template!.hashCode) +
+    (source_.hashCode);
 
   @override
   String toString() => 'UpdateSkuPresetDefaultResponseAutoFill[template=$template, source_=$source_]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (template != null) {
-      json[r'template'] = template;
+    if (this.template != null) {
+      json[r'template'] = this.template;
+    } else {
+      json[r'template'] = null;
     }
-      json[r'source'] = source_;
+      json[r'source'] = this.source_;
     return json;
   }
 
   /// Returns a new [UpdateSkuPresetDefaultResponseAutoFill] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateSkuPresetDefaultResponseAutoFill fromJson(dynamic value) {
+  static UpdateSkuPresetDefaultResponseAutoFill? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'source'), 'Required key "UpdateSkuPresetDefaultResponseAutoFill[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "UpdateSkuPresetDefaultResponseAutoFill[source]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateSkuPresetDefaultResponseAutoFill(
         template: mapValueOfType<String>(json, r'template'),
-        source_: UpdateSkuPresetDefaultResponseAutoFillSource_Enum.fromJson(json[r'source']),
+        source_: UpdateSkuPresetDefaultResponseAutoFillSource_Enum.fromJson(json[r'source'])!,
       );
     }
     return null;
   }
 
-  static List<UpdateSkuPresetDefaultResponseAutoFill> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateSkuPresetDefaultResponseAutoFill.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateSkuPresetDefaultResponseAutoFill>[];
+  static List<UpdateSkuPresetDefaultResponseAutoFill> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateSkuPresetDefaultResponseAutoFill>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateSkuPresetDefaultResponseAutoFill.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateSkuPresetDefaultResponseAutoFill> mapFromJson(dynamic json) {
     final map = <String, UpdateSkuPresetDefaultResponseAutoFill>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateSkuPresetDefaultResponseAutoFill.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateSkuPresetDefaultResponseAutoFill.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateSkuPresetDefaultResponseAutoFill-objects as value to a dart map
-  static Map<String, List<UpdateSkuPresetDefaultResponseAutoFill>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateSkuPresetDefaultResponseAutoFill>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateSkuPresetDefaultResponseAutoFill>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateSkuPresetDefaultResponseAutoFill.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateSkuPresetDefaultResponseAutoFill.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'source',
+  };
 }
 
 
-class UpdateSkuPresetDefaultResponseAutoFillSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateSkuPresetDefaultResponseAutoFillSource_Enum._(this.value);
+enum UpdateSkuPresetDefaultResponseAutoFillSource_Enum {
+  legacy._(r'legacy'),
+  none._(r'none'),
+  preset._(r'preset'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateSkuPresetDefaultResponseAutoFillSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const legacy = UpdateSkuPresetDefaultResponseAutoFillSource_Enum._(r'legacy');
-  static const none = UpdateSkuPresetDefaultResponseAutoFillSource_Enum._(r'none');
-  static const preset = UpdateSkuPresetDefaultResponseAutoFillSource_Enum._(r'preset');
+  /// Returns the instance of [UpdateSkuPresetDefaultResponseAutoFillSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateSkuPresetDefaultResponseAutoFillSource_Enum? fromJson(dynamic value) => UpdateSkuPresetDefaultResponseAutoFillSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateSkuPresetDefaultResponseAutoFillSource_Enum].
-  static const values = <UpdateSkuPresetDefaultResponseAutoFillSource_Enum>[
-    legacy,
-    none,
-    preset,
-  ];
-
-  static UpdateSkuPresetDefaultResponseAutoFillSource_Enum fromJson(dynamic value) =>
-    UpdateSkuPresetDefaultResponseAutoFillSource_EnumTypeTransformer().decode(value);
-
-  static List<UpdateSkuPresetDefaultResponseAutoFillSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateSkuPresetDefaultResponseAutoFillSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateSkuPresetDefaultResponseAutoFillSource_Enum>[];
+  /// Returns a [List] containing instances of [UpdateSkuPresetDefaultResponseAutoFillSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateSkuPresetDefaultResponseAutoFillSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateSkuPresetDefaultResponseAutoFillSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateSkuPresetDefaultResponseAutoFillSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateSkuPresetDefaultResponseAutoFillSource_Enum] to String,
@@ -131,9 +162,10 @@ class UpdateSkuPresetDefaultResponseAutoFillSource_EnumTypeTransformer {
 
   const UpdateSkuPresetDefaultResponseAutoFillSource_EnumTypeTransformer._();
 
-  String encode(UpdateSkuPresetDefaultResponseAutoFillSource_Enum data) => data.value;
+  String encode(UpdateSkuPresetDefaultResponseAutoFillSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateSkuPresetDefaultResponseAutoFillSource_Enum.
+  /// Returns the instance of [UpdateSkuPresetDefaultResponseAutoFillSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -141,14 +173,17 @@ class UpdateSkuPresetDefaultResponseAutoFillSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateSkuPresetDefaultResponseAutoFillSource_Enum decode(dynamic data, {bool allowNull}) {
+  UpdateSkuPresetDefaultResponseAutoFillSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateSkuPresetDefaultResponseAutoFillSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'legacy': return UpdateSkuPresetDefaultResponseAutoFillSource_Enum.legacy;
         case r'none': return UpdateSkuPresetDefaultResponseAutoFillSource_Enum.none;
         case r'preset': return UpdateSkuPresetDefaultResponseAutoFillSource_Enum.preset;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -156,8 +191,8 @@ class UpdateSkuPresetDefaultResponseAutoFillSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateSkuPresetDefaultResponseAutoFillSource_EnumTypeTransformer] instance.
-  static UpdateSkuPresetDefaultResponseAutoFillSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateSkuPresetDefaultResponseAutoFillSource_EnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -26,94 +26,116 @@ class UpdateShowroom2ResponseDataRoomLook {
     this.windowMood,
   });
 
-  UpdateShowroom2ResponseDataRoomLookThemeEnum theme;
+  UpdateShowroom2ResponseDataRoomLookThemeEnum? theme;
 
-  UpdateShowroom2ResponseDataRoomLookWallEnum wall;
+  UpdateShowroom2ResponseDataRoomLookWallEnum? wall;
 
-  UpdateShowroom2ResponseDataRoomLookFloorEnum floor;
+  UpdateShowroom2ResponseDataRoomLookFloorEnum? floor;
 
-  String coveColour;
+  String? coveColour;
 
-  num coveIntensity;
+  num? coveIntensity;
 
-  String shopfront;
+  String? shopfront;
 
-  String shopfrontColour;
+  String? shopfrontColour;
 
-  String facade;
+  String? facade;
 
-  String signStyle;
+  String? signStyle;
 
-  String signFont;
+  String? signFont;
 
-  UpdateShowroom2ResponseDataRoomLookWindowMoodEnum windowMood;
+  UpdateShowroom2ResponseDataRoomLookWindowMoodEnum? windowMood;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateShowroom2ResponseDataRoomLook &&
-     other.theme == theme &&
-     other.wall == wall &&
-     other.floor == floor &&
-     other.coveColour == coveColour &&
-     other.coveIntensity == coveIntensity &&
-     other.shopfront == shopfront &&
-     other.shopfrontColour == shopfrontColour &&
-     other.facade == facade &&
-     other.signStyle == signStyle &&
-     other.signFont == signFont &&
-     other.windowMood == windowMood;
+    other.theme == theme &&
+    other.wall == wall &&
+    other.floor == floor &&
+    other.coveColour == coveColour &&
+    other.coveIntensity == coveIntensity &&
+    other.shopfront == shopfront &&
+    other.shopfrontColour == shopfrontColour &&
+    other.facade == facade &&
+    other.signStyle == signStyle &&
+    other.signFont == signFont &&
+    other.windowMood == windowMood;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (theme == null ? 0 : theme.hashCode) +
-    (wall == null ? 0 : wall.hashCode) +
-    (floor == null ? 0 : floor.hashCode) +
-    (coveColour == null ? 0 : coveColour.hashCode) +
-    (coveIntensity == null ? 0 : coveIntensity.hashCode) +
-    (shopfront == null ? 0 : shopfront.hashCode) +
-    (shopfrontColour == null ? 0 : shopfrontColour.hashCode) +
-    (facade == null ? 0 : facade.hashCode) +
-    (signStyle == null ? 0 : signStyle.hashCode) +
-    (signFont == null ? 0 : signFont.hashCode) +
-    (windowMood == null ? 0 : windowMood.hashCode);
+    // ignore: unnecessary_parenthesis
+    (theme == null ? 0 : theme!.hashCode) +
+    (wall == null ? 0 : wall!.hashCode) +
+    (floor == null ? 0 : floor!.hashCode) +
+    (coveColour == null ? 0 : coveColour!.hashCode) +
+    (coveIntensity == null ? 0 : coveIntensity!.hashCode) +
+    (shopfront == null ? 0 : shopfront!.hashCode) +
+    (shopfrontColour == null ? 0 : shopfrontColour!.hashCode) +
+    (facade == null ? 0 : facade!.hashCode) +
+    (signStyle == null ? 0 : signStyle!.hashCode) +
+    (signFont == null ? 0 : signFont!.hashCode) +
+    (windowMood == null ? 0 : windowMood!.hashCode);
 
   @override
   String toString() => 'UpdateShowroom2ResponseDataRoomLook[theme=$theme, wall=$wall, floor=$floor, coveColour=$coveColour, coveIntensity=$coveIntensity, shopfront=$shopfront, shopfrontColour=$shopfrontColour, facade=$facade, signStyle=$signStyle, signFont=$signFont, windowMood=$windowMood]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (theme != null) {
-      json[r'theme'] = theme;
+    if (this.theme != null) {
+      json[r'theme'] = this.theme;
+    } else {
+      json[r'theme'] = null;
     }
-    if (wall != null) {
-      json[r'wall'] = wall;
+    if (this.wall != null) {
+      json[r'wall'] = this.wall;
+    } else {
+      json[r'wall'] = null;
     }
-    if (floor != null) {
-      json[r'floor'] = floor;
+    if (this.floor != null) {
+      json[r'floor'] = this.floor;
+    } else {
+      json[r'floor'] = null;
     }
-    if (coveColour != null) {
-      json[r'coveColour'] = coveColour;
+    if (this.coveColour != null) {
+      json[r'coveColour'] = this.coveColour;
+    } else {
+      json[r'coveColour'] = null;
     }
-    if (coveIntensity != null) {
-      json[r'coveIntensity'] = coveIntensity;
+    if (this.coveIntensity != null) {
+      json[r'coveIntensity'] = this.coveIntensity;
+    } else {
+      json[r'coveIntensity'] = null;
     }
-    if (shopfront != null) {
-      json[r'shopfront'] = shopfront;
+    if (this.shopfront != null) {
+      json[r'shopfront'] = this.shopfront;
+    } else {
+      json[r'shopfront'] = null;
     }
-    if (shopfrontColour != null) {
-      json[r'shopfrontColour'] = shopfrontColour;
+    if (this.shopfrontColour != null) {
+      json[r'shopfrontColour'] = this.shopfrontColour;
+    } else {
+      json[r'shopfrontColour'] = null;
     }
-    if (facade != null) {
-      json[r'facade'] = facade;
+    if (this.facade != null) {
+      json[r'facade'] = this.facade;
+    } else {
+      json[r'facade'] = null;
     }
-    if (signStyle != null) {
-      json[r'signStyle'] = signStyle;
+    if (this.signStyle != null) {
+      json[r'signStyle'] = this.signStyle;
+    } else {
+      json[r'signStyle'] = null;
     }
-    if (signFont != null) {
-      json[r'signFont'] = signFont;
+    if (this.signFont != null) {
+      json[r'signFont'] = this.signFont;
+    } else {
+      json[r'signFont'] = null;
     }
-    if (windowMood != null) {
-      json[r'windowMood'] = windowMood;
+    if (this.windowMood != null) {
+      json[r'windowMood'] = this.windowMood;
+    } else {
+      json[r'windowMood'] = null;
     }
     return json;
   }
@@ -121,17 +143,25 @@ class UpdateShowroom2ResponseDataRoomLook {
   /// Returns a new [UpdateShowroom2ResponseDataRoomLook] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateShowroom2ResponseDataRoomLook fromJson(dynamic value) {
+  static UpdateShowroom2ResponseDataRoomLook? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateShowroom2ResponseDataRoomLook(
         theme: UpdateShowroom2ResponseDataRoomLookThemeEnum.fromJson(json[r'theme']),
         wall: UpdateShowroom2ResponseDataRoomLookWallEnum.fromJson(json[r'wall']),
         floor: UpdateShowroom2ResponseDataRoomLookFloorEnum.fromJson(json[r'floor']),
         coveColour: mapValueOfType<String>(json, r'coveColour'),
         coveIntensity: json[r'coveIntensity'] == null
-          ? null
-          : num.parse(json[r'coveIntensity'].toString()),
+            ? null
+            : num.parse('${json[r'coveIntensity']}'),
         shopfront: mapValueOfType<String>(json, r'shopfront'),
         shopfrontColour: mapValueOfType<String>(json, r'shopfrontColour'),
         facade: mapValueOfType<String>(json, r'facade'),
@@ -143,76 +173,91 @@ class UpdateShowroom2ResponseDataRoomLook {
     return null;
   }
 
-  static List<UpdateShowroom2ResponseDataRoomLook> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroom2ResponseDataRoomLook.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroom2ResponseDataRoomLook>[];
+  static List<UpdateShowroom2ResponseDataRoomLook> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroom2ResponseDataRoomLook>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroom2ResponseDataRoomLook.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateShowroom2ResponseDataRoomLook> mapFromJson(dynamic json) {
     final map = <String, UpdateShowroom2ResponseDataRoomLook>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateShowroom2ResponseDataRoomLook.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateShowroom2ResponseDataRoomLook.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateShowroom2ResponseDataRoomLook-objects as value to a dart map
-  static Map<String, List<UpdateShowroom2ResponseDataRoomLook>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateShowroom2ResponseDataRoomLook>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateShowroom2ResponseDataRoomLook>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateShowroom2ResponseDataRoomLook.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateShowroom2ResponseDataRoomLook.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class UpdateShowroom2ResponseDataRoomLookThemeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroom2ResponseDataRoomLookThemeEnum._(this.value);
+enum UpdateShowroom2ResponseDataRoomLookThemeEnum {
+  studio._(r'studio'),
+  noir._(r'noir'),
+  daylight._(r'daylight'),
+  vitrine._(r'vitrine'),
+  street._(r'street'),
+  storybook._(r'storybook'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroom2ResponseDataRoomLookThemeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const studio = UpdateShowroom2ResponseDataRoomLookThemeEnum._(r'studio');
-  static const noir = UpdateShowroom2ResponseDataRoomLookThemeEnum._(r'noir');
-  static const daylight = UpdateShowroom2ResponseDataRoomLookThemeEnum._(r'daylight');
-  static const vitrine = UpdateShowroom2ResponseDataRoomLookThemeEnum._(r'vitrine');
-  static const street = UpdateShowroom2ResponseDataRoomLookThemeEnum._(r'street');
-  static const storybook = UpdateShowroom2ResponseDataRoomLookThemeEnum._(r'storybook');
+  /// Returns the instance of [UpdateShowroom2ResponseDataRoomLookThemeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroom2ResponseDataRoomLookThemeEnum? fromJson(dynamic value) => UpdateShowroom2ResponseDataRoomLookThemeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroom2ResponseDataRoomLookThemeEnum].
-  static const values = <UpdateShowroom2ResponseDataRoomLookThemeEnum>[
-    studio,
-    noir,
-    daylight,
-    vitrine,
-    street,
-    storybook,
-  ];
-
-  static UpdateShowroom2ResponseDataRoomLookThemeEnum fromJson(dynamic value) =>
-    UpdateShowroom2ResponseDataRoomLookThemeEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroom2ResponseDataRoomLookThemeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroom2ResponseDataRoomLookThemeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroom2ResponseDataRoomLookThemeEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroom2ResponseDataRoomLookThemeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroom2ResponseDataRoomLookThemeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroom2ResponseDataRoomLookThemeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroom2ResponseDataRoomLookThemeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroom2ResponseDataRoomLookThemeEnum] to String,
@@ -222,9 +267,10 @@ class UpdateShowroom2ResponseDataRoomLookThemeEnumTypeTransformer {
 
   const UpdateShowroom2ResponseDataRoomLookThemeEnumTypeTransformer._();
 
-  String encode(UpdateShowroom2ResponseDataRoomLookThemeEnum data) => data.value;
+  String encode(UpdateShowroom2ResponseDataRoomLookThemeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroom2ResponseDataRoomLookThemeEnum.
+  /// Returns the instance of [UpdateShowroom2ResponseDataRoomLookThemeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -232,9 +278,12 @@ class UpdateShowroom2ResponseDataRoomLookThemeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroom2ResponseDataRoomLookThemeEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroom2ResponseDataRoomLookThemeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroom2ResponseDataRoomLookThemeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'studio': return UpdateShowroom2ResponseDataRoomLookThemeEnum.studio;
         case r'noir': return UpdateShowroom2ResponseDataRoomLookThemeEnum.noir;
         case r'daylight': return UpdateShowroom2ResponseDataRoomLookThemeEnum.daylight;
@@ -242,7 +291,7 @@ class UpdateShowroom2ResponseDataRoomLookThemeEnumTypeTransformer {
         case r'street': return UpdateShowroom2ResponseDataRoomLookThemeEnum.street;
         case r'storybook': return UpdateShowroom2ResponseDataRoomLookThemeEnum.storybook;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -250,64 +299,59 @@ class UpdateShowroom2ResponseDataRoomLookThemeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroom2ResponseDataRoomLookThemeEnumTypeTransformer] instance.
-  static UpdateShowroom2ResponseDataRoomLookThemeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroom2ResponseDataRoomLookThemeEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateShowroom2ResponseDataRoomLookWallEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroom2ResponseDataRoomLookWallEnum._(this.value);
+enum UpdateShowroom2ResponseDataRoomLookWallEnum {
+  metal._(r'metal'),
+  plaster._(r'plaster'),
+  concrete._(r'concrete'),
+  wood._(r'wood'),
+  walnut._(r'walnut'),
+  leather._(r'leather'),
+  felt._(r'felt'),
+  cardboard._(r'cardboard'),
+  marble._(r'marble'),
+  oak._(r'oak'),
+  brushedSteel._(r'brushed_steel'),
+  carpet._(r'carpet'),
+  tile._(r'tile'),
+  paintedMetal._(r'painted_metal'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroom2ResponseDataRoomLookWallEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const metal = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'metal');
-  static const plaster = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'plaster');
-  static const concrete = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'concrete');
-  static const wood = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'wood');
-  static const walnut = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'walnut');
-  static const leather = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'leather');
-  static const felt = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'felt');
-  static const cardboard = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'cardboard');
-  static const marble = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'marble');
-  static const oak = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'oak');
-  static const brushedSteel = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'brushed_steel');
-  static const carpet = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'carpet');
-  static const tile = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'tile');
-  static const paintedMetal = UpdateShowroom2ResponseDataRoomLookWallEnum._(r'painted_metal');
+  /// Returns the instance of [UpdateShowroom2ResponseDataRoomLookWallEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroom2ResponseDataRoomLookWallEnum? fromJson(dynamic value) => UpdateShowroom2ResponseDataRoomLookWallEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroom2ResponseDataRoomLookWallEnum].
-  static const values = <UpdateShowroom2ResponseDataRoomLookWallEnum>[
-    metal,
-    plaster,
-    concrete,
-    wood,
-    walnut,
-    leather,
-    felt,
-    cardboard,
-    marble,
-    oak,
-    brushedSteel,
-    carpet,
-    tile,
-    paintedMetal,
-  ];
-
-  static UpdateShowroom2ResponseDataRoomLookWallEnum fromJson(dynamic value) =>
-    UpdateShowroom2ResponseDataRoomLookWallEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroom2ResponseDataRoomLookWallEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroom2ResponseDataRoomLookWallEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroom2ResponseDataRoomLookWallEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroom2ResponseDataRoomLookWallEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroom2ResponseDataRoomLookWallEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroom2ResponseDataRoomLookWallEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroom2ResponseDataRoomLookWallEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroom2ResponseDataRoomLookWallEnum] to String,
@@ -317,9 +361,10 @@ class UpdateShowroom2ResponseDataRoomLookWallEnumTypeTransformer {
 
   const UpdateShowroom2ResponseDataRoomLookWallEnumTypeTransformer._();
 
-  String encode(UpdateShowroom2ResponseDataRoomLookWallEnum data) => data.value;
+  String encode(UpdateShowroom2ResponseDataRoomLookWallEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroom2ResponseDataRoomLookWallEnum.
+  /// Returns the instance of [UpdateShowroom2ResponseDataRoomLookWallEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -327,9 +372,12 @@ class UpdateShowroom2ResponseDataRoomLookWallEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroom2ResponseDataRoomLookWallEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroom2ResponseDataRoomLookWallEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroom2ResponseDataRoomLookWallEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'metal': return UpdateShowroom2ResponseDataRoomLookWallEnum.metal;
         case r'plaster': return UpdateShowroom2ResponseDataRoomLookWallEnum.plaster;
         case r'concrete': return UpdateShowroom2ResponseDataRoomLookWallEnum.concrete;
@@ -345,7 +393,7 @@ class UpdateShowroom2ResponseDataRoomLookWallEnumTypeTransformer {
         case r'tile': return UpdateShowroom2ResponseDataRoomLookWallEnum.tile;
         case r'painted_metal': return UpdateShowroom2ResponseDataRoomLookWallEnum.paintedMetal;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -353,64 +401,59 @@ class UpdateShowroom2ResponseDataRoomLookWallEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroom2ResponseDataRoomLookWallEnumTypeTransformer] instance.
-  static UpdateShowroom2ResponseDataRoomLookWallEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroom2ResponseDataRoomLookWallEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateShowroom2ResponseDataRoomLookFloorEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroom2ResponseDataRoomLookFloorEnum._(this.value);
+enum UpdateShowroom2ResponseDataRoomLookFloorEnum {
+  metal._(r'metal'),
+  plaster._(r'plaster'),
+  concrete._(r'concrete'),
+  wood._(r'wood'),
+  walnut._(r'walnut'),
+  leather._(r'leather'),
+  felt._(r'felt'),
+  cardboard._(r'cardboard'),
+  marble._(r'marble'),
+  oak._(r'oak'),
+  brushedSteel._(r'brushed_steel'),
+  carpet._(r'carpet'),
+  tile._(r'tile'),
+  paintedMetal._(r'painted_metal'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroom2ResponseDataRoomLookFloorEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const metal = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'metal');
-  static const plaster = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'plaster');
-  static const concrete = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'concrete');
-  static const wood = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'wood');
-  static const walnut = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'walnut');
-  static const leather = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'leather');
-  static const felt = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'felt');
-  static const cardboard = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'cardboard');
-  static const marble = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'marble');
-  static const oak = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'oak');
-  static const brushedSteel = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'brushed_steel');
-  static const carpet = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'carpet');
-  static const tile = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'tile');
-  static const paintedMetal = UpdateShowroom2ResponseDataRoomLookFloorEnum._(r'painted_metal');
+  /// Returns the instance of [UpdateShowroom2ResponseDataRoomLookFloorEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroom2ResponseDataRoomLookFloorEnum? fromJson(dynamic value) => UpdateShowroom2ResponseDataRoomLookFloorEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroom2ResponseDataRoomLookFloorEnum].
-  static const values = <UpdateShowroom2ResponseDataRoomLookFloorEnum>[
-    metal,
-    plaster,
-    concrete,
-    wood,
-    walnut,
-    leather,
-    felt,
-    cardboard,
-    marble,
-    oak,
-    brushedSteel,
-    carpet,
-    tile,
-    paintedMetal,
-  ];
-
-  static UpdateShowroom2ResponseDataRoomLookFloorEnum fromJson(dynamic value) =>
-    UpdateShowroom2ResponseDataRoomLookFloorEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroom2ResponseDataRoomLookFloorEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroom2ResponseDataRoomLookFloorEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroom2ResponseDataRoomLookFloorEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroom2ResponseDataRoomLookFloorEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroom2ResponseDataRoomLookFloorEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroom2ResponseDataRoomLookFloorEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroom2ResponseDataRoomLookFloorEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroom2ResponseDataRoomLookFloorEnum] to String,
@@ -420,9 +463,10 @@ class UpdateShowroom2ResponseDataRoomLookFloorEnumTypeTransformer {
 
   const UpdateShowroom2ResponseDataRoomLookFloorEnumTypeTransformer._();
 
-  String encode(UpdateShowroom2ResponseDataRoomLookFloorEnum data) => data.value;
+  String encode(UpdateShowroom2ResponseDataRoomLookFloorEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroom2ResponseDataRoomLookFloorEnum.
+  /// Returns the instance of [UpdateShowroom2ResponseDataRoomLookFloorEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -430,9 +474,12 @@ class UpdateShowroom2ResponseDataRoomLookFloorEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroom2ResponseDataRoomLookFloorEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroom2ResponseDataRoomLookFloorEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroom2ResponseDataRoomLookFloorEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'metal': return UpdateShowroom2ResponseDataRoomLookFloorEnum.metal;
         case r'plaster': return UpdateShowroom2ResponseDataRoomLookFloorEnum.plaster;
         case r'concrete': return UpdateShowroom2ResponseDataRoomLookFloorEnum.concrete;
@@ -448,7 +495,7 @@ class UpdateShowroom2ResponseDataRoomLookFloorEnumTypeTransformer {
         case r'tile': return UpdateShowroom2ResponseDataRoomLookFloorEnum.tile;
         case r'painted_metal': return UpdateShowroom2ResponseDataRoomLookFloorEnum.paintedMetal;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -456,46 +503,50 @@ class UpdateShowroom2ResponseDataRoomLookFloorEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroom2ResponseDataRoomLookFloorEnumTypeTransformer] instance.
-  static UpdateShowroom2ResponseDataRoomLookFloorEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroom2ResponseDataRoomLookFloorEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateShowroom2ResponseDataRoomLookWindowMoodEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateShowroom2ResponseDataRoomLookWindowMoodEnum._(this.value);
+enum UpdateShowroom2ResponseDataRoomLookWindowMoodEnum {
+  none._(r'none'),
+  party._(r'party'),
+  warm._(r'warm'),
+  candle._(r'candle'),
+  cool._(r'cool'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateShowroom2ResponseDataRoomLookWindowMoodEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = UpdateShowroom2ResponseDataRoomLookWindowMoodEnum._(r'none');
-  static const party = UpdateShowroom2ResponseDataRoomLookWindowMoodEnum._(r'party');
-  static const warm = UpdateShowroom2ResponseDataRoomLookWindowMoodEnum._(r'warm');
-  static const candle = UpdateShowroom2ResponseDataRoomLookWindowMoodEnum._(r'candle');
-  static const cool = UpdateShowroom2ResponseDataRoomLookWindowMoodEnum._(r'cool');
+  /// Returns the instance of [UpdateShowroom2ResponseDataRoomLookWindowMoodEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateShowroom2ResponseDataRoomLookWindowMoodEnum? fromJson(dynamic value) => UpdateShowroom2ResponseDataRoomLookWindowMoodEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateShowroom2ResponseDataRoomLookWindowMoodEnum].
-  static const values = <UpdateShowroom2ResponseDataRoomLookWindowMoodEnum>[
-    none,
-    party,
-    warm,
-    candle,
-    cool,
-  ];
-
-  static UpdateShowroom2ResponseDataRoomLookWindowMoodEnum fromJson(dynamic value) =>
-    UpdateShowroom2ResponseDataRoomLookWindowMoodEnumTypeTransformer().decode(value);
-
-  static List<UpdateShowroom2ResponseDataRoomLookWindowMoodEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateShowroom2ResponseDataRoomLookWindowMoodEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateShowroom2ResponseDataRoomLookWindowMoodEnum>[];
+  /// Returns a [List] containing instances of [UpdateShowroom2ResponseDataRoomLookWindowMoodEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateShowroom2ResponseDataRoomLookWindowMoodEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateShowroom2ResponseDataRoomLookWindowMoodEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateShowroom2ResponseDataRoomLookWindowMoodEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateShowroom2ResponseDataRoomLookWindowMoodEnum] to String,
@@ -505,9 +556,10 @@ class UpdateShowroom2ResponseDataRoomLookWindowMoodEnumTypeTransformer {
 
   const UpdateShowroom2ResponseDataRoomLookWindowMoodEnumTypeTransformer._();
 
-  String encode(UpdateShowroom2ResponseDataRoomLookWindowMoodEnum data) => data.value;
+  String encode(UpdateShowroom2ResponseDataRoomLookWindowMoodEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateShowroom2ResponseDataRoomLookWindowMoodEnum.
+  /// Returns the instance of [UpdateShowroom2ResponseDataRoomLookWindowMoodEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -515,16 +567,19 @@ class UpdateShowroom2ResponseDataRoomLookWindowMoodEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateShowroom2ResponseDataRoomLookWindowMoodEnum decode(dynamic data, {bool allowNull}) {
+  UpdateShowroom2ResponseDataRoomLookWindowMoodEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateShowroom2ResponseDataRoomLookWindowMoodEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return UpdateShowroom2ResponseDataRoomLookWindowMoodEnum.none;
         case r'party': return UpdateShowroom2ResponseDataRoomLookWindowMoodEnum.party;
         case r'warm': return UpdateShowroom2ResponseDataRoomLookWindowMoodEnum.warm;
         case r'candle': return UpdateShowroom2ResponseDataRoomLookWindowMoodEnum.candle;
         case r'cool': return UpdateShowroom2ResponseDataRoomLookWindowMoodEnum.cool;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -532,8 +587,8 @@ class UpdateShowroom2ResponseDataRoomLookWindowMoodEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateShowroom2ResponseDataRoomLookWindowMoodEnumTypeTransformer] instance.
-  static UpdateShowroom2ResponseDataRoomLookWindowMoodEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateShowroom2ResponseDataRoomLookWindowMoodEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,20 +13,20 @@ part of openapi.api;
 class CreateVaultMarketPredictionComboRfqResponse {
   /// Returns a new [CreateVaultMarketPredictionComboRfqResponse] instance.
   CreateVaultMarketPredictionComboRfqResponse({
-    @required this.words,
-    @required this.id,
-    @required this.venue,
-    @required this.playMoney,
+    required this.words,
+    required this.id,
+    required this.venue,
+    required this.playMoney,
     this.legs = const [],
-    @required this.contracts,
+    required this.contracts,
     this.fairBps,
-    @required this.status,
-    @required this.expiresAt,
+    required this.status,
+    required this.expiresAt,
     this.comboId,
-    @required this.mine,
+    required this.mine,
     this.limitCents,
     this.quotes = const [],
-    @required this.createdAt,
+    required this.createdAt,
   });
 
   String words;
@@ -41,17 +41,17 @@ class CreateVaultMarketPredictionComboRfqResponse {
 
   num contracts;
 
-  num fairBps;
+  num? fairBps;
 
   String status;
 
   String expiresAt;
 
-  String comboId;
+  String? comboId;
 
   bool mine;
 
-  num limitCents;
+  num? limitCents;
 
   List<ListVaultMarketPredictionComboRfqsItemQuotes> quotes;
 
@@ -59,163 +59,226 @@ class CreateVaultMarketPredictionComboRfqResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketPredictionComboRfqResponse &&
-     other.words == words &&
-     other.id == id &&
-     other.venue == venue &&
-     other.playMoney == playMoney &&
-     other.legs == legs &&
-     other.contracts == contracts &&
-     other.fairBps == fairBps &&
-     other.status == status &&
-     other.expiresAt == expiresAt &&
-     other.comboId == comboId &&
-     other.mine == mine &&
-     other.limitCents == limitCents &&
-     other.quotes == quotes &&
-     other.createdAt == createdAt;
+    other.words == words &&
+    other.id == id &&
+    other.venue == venue &&
+    other.playMoney == playMoney &&
+    _deepEquality.equals(other.legs, legs) &&
+    other.contracts == contracts &&
+    other.fairBps == fairBps &&
+    other.status == status &&
+    other.expiresAt == expiresAt &&
+    other.comboId == comboId &&
+    other.mine == mine &&
+    other.limitCents == limitCents &&
+    _deepEquality.equals(other.quotes, quotes) &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (words == null ? 0 : words.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (venue == null ? 0 : venue.hashCode) +
-    (playMoney == null ? 0 : playMoney.hashCode) +
-    (legs == null ? 0 : legs.hashCode) +
-    (contracts == null ? 0 : contracts.hashCode) +
-    (fairBps == null ? 0 : fairBps.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (comboId == null ? 0 : comboId.hashCode) +
-    (mine == null ? 0 : mine.hashCode) +
-    (limitCents == null ? 0 : limitCents.hashCode) +
-    (quotes == null ? 0 : quotes.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (words.hashCode) +
+    (id.hashCode) +
+    (venue.hashCode) +
+    (playMoney.hashCode) +
+    (legs.hashCode) +
+    (contracts.hashCode) +
+    (fairBps == null ? 0 : fairBps!.hashCode) +
+    (status.hashCode) +
+    (expiresAt.hashCode) +
+    (comboId == null ? 0 : comboId!.hashCode) +
+    (mine.hashCode) +
+    (limitCents == null ? 0 : limitCents!.hashCode) +
+    (quotes.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketPredictionComboRfqResponse[words=$words, id=$id, venue=$venue, playMoney=$playMoney, legs=$legs, contracts=$contracts, fairBps=$fairBps, status=$status, expiresAt=$expiresAt, comboId=$comboId, mine=$mine, limitCents=$limitCents, quotes=$quotes, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'words'] = words;
-      json[r'id'] = id;
-      json[r'venue'] = venue;
-      json[r'playMoney'] = playMoney;
-      json[r'legs'] = legs;
-      json[r'contracts'] = contracts;
-    if (fairBps != null) {
-      json[r'fairBps'] = fairBps;
+      json[r'words'] = this.words;
+      json[r'id'] = this.id;
+      json[r'venue'] = this.venue;
+      json[r'playMoney'] = this.playMoney;
+      json[r'legs'] = this.legs;
+      json[r'contracts'] = this.contracts;
+    if (this.fairBps != null) {
+      json[r'fairBps'] = this.fairBps;
+    } else {
+      json[r'fairBps'] = null;
     }
-      json[r'status'] = status;
-      json[r'expiresAt'] = expiresAt;
-    if (comboId != null) {
-      json[r'comboId'] = comboId;
+      json[r'status'] = this.status;
+      json[r'expiresAt'] = this.expiresAt;
+    if (this.comboId != null) {
+      json[r'comboId'] = this.comboId;
+    } else {
+      json[r'comboId'] = null;
     }
-      json[r'mine'] = mine;
-    if (limitCents != null) {
-      json[r'limitCents'] = limitCents;
+      json[r'mine'] = this.mine;
+    if (this.limitCents != null) {
+      json[r'limitCents'] = this.limitCents;
+    } else {
+      json[r'limitCents'] = null;
     }
-      json[r'quotes'] = quotes;
-      json[r'createdAt'] = createdAt;
+      json[r'quotes'] = this.quotes;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [CreateVaultMarketPredictionComboRfqResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketPredictionComboRfqResponse fromJson(dynamic value) {
+  static CreateVaultMarketPredictionComboRfqResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'words'), 'Required key "CreateVaultMarketPredictionComboRfqResponse[words]" is missing from JSON.');
+        assert(json[r'words'] != null, 'Required key "CreateVaultMarketPredictionComboRfqResponse[words]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "CreateVaultMarketPredictionComboRfqResponse[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateVaultMarketPredictionComboRfqResponse[id]" has a null value in JSON.');
+        assert(json.containsKey(r'venue'), 'Required key "CreateVaultMarketPredictionComboRfqResponse[venue]" is missing from JSON.');
+        assert(json[r'venue'] != null, 'Required key "CreateVaultMarketPredictionComboRfqResponse[venue]" has a null value in JSON.');
+        assert(json.containsKey(r'playMoney'), 'Required key "CreateVaultMarketPredictionComboRfqResponse[playMoney]" is missing from JSON.');
+        assert(json[r'playMoney'] != null, 'Required key "CreateVaultMarketPredictionComboRfqResponse[playMoney]" has a null value in JSON.');
+        assert(json.containsKey(r'legs'), 'Required key "CreateVaultMarketPredictionComboRfqResponse[legs]" is missing from JSON.');
+        assert(json[r'legs'] != null, 'Required key "CreateVaultMarketPredictionComboRfqResponse[legs]" has a null value in JSON.');
+        assert(json.containsKey(r'contracts'), 'Required key "CreateVaultMarketPredictionComboRfqResponse[contracts]" is missing from JSON.');
+        assert(json[r'contracts'] != null, 'Required key "CreateVaultMarketPredictionComboRfqResponse[contracts]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "CreateVaultMarketPredictionComboRfqResponse[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "CreateVaultMarketPredictionComboRfqResponse[status]" has a null value in JSON.');
+        assert(json.containsKey(r'expiresAt'), 'Required key "CreateVaultMarketPredictionComboRfqResponse[expiresAt]" is missing from JSON.');
+        assert(json[r'expiresAt'] != null, 'Required key "CreateVaultMarketPredictionComboRfqResponse[expiresAt]" has a null value in JSON.');
+        assert(json.containsKey(r'mine'), 'Required key "CreateVaultMarketPredictionComboRfqResponse[mine]" is missing from JSON.');
+        assert(json[r'mine'] != null, 'Required key "CreateVaultMarketPredictionComboRfqResponse[mine]" has a null value in JSON.');
+        assert(json.containsKey(r'quotes'), 'Required key "CreateVaultMarketPredictionComboRfqResponse[quotes]" is missing from JSON.');
+        assert(json[r'quotes'] != null, 'Required key "CreateVaultMarketPredictionComboRfqResponse[quotes]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "CreateVaultMarketPredictionComboRfqResponse[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "CreateVaultMarketPredictionComboRfqResponse[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketPredictionComboRfqResponse(
-        words: mapValueOfType<String>(json, r'words'),
-        id: mapValueOfType<String>(json, r'id'),
-        venue: CreateVaultMarketPredictionComboRfqResponseVenueEnum.fromJson(json[r'venue']),
-        playMoney: mapValueOfType<bool>(json, r'playMoney'),
+        words: mapValueOfType<String>(json, r'words')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        venue: CreateVaultMarketPredictionComboRfqResponseVenueEnum.fromJson(json[r'venue'])!,
+        playMoney: mapValueOfType<bool>(json, r'playMoney')!,
         legs: ListVaultMarketPredictionComboRfqsItemLegs.listFromJson(json[r'legs']),
-        contracts: json[r'contracts'] == null
-          ? null
-          : num.parse(json[r'contracts'].toString()),
+        contracts: num.parse('${json[r'contracts']}'),
         fairBps: json[r'fairBps'] == null
-          ? null
-          : num.parse(json[r'fairBps'].toString()),
-        status: mapValueOfType<String>(json, r'status'),
-        expiresAt: mapValueOfType<String>(json, r'expiresAt'),
+            ? null
+            : num.parse('${json[r'fairBps']}'),
+        status: mapValueOfType<String>(json, r'status')!,
+        expiresAt: mapValueOfType<String>(json, r'expiresAt')!,
         comboId: mapValueOfType<String>(json, r'comboId'),
-        mine: mapValueOfType<bool>(json, r'mine'),
+        mine: mapValueOfType<bool>(json, r'mine')!,
         limitCents: json[r'limitCents'] == null
-          ? null
-          : num.parse(json[r'limitCents'].toString()),
+            ? null
+            : num.parse('${json[r'limitCents']}'),
         quotes: ListVaultMarketPredictionComboRfqsItemQuotes.listFromJson(json[r'quotes']),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketPredictionComboRfqResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPredictionComboRfqResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPredictionComboRfqResponse>[];
+  static List<CreateVaultMarketPredictionComboRfqResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPredictionComboRfqResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPredictionComboRfqResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketPredictionComboRfqResponse> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketPredictionComboRfqResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketPredictionComboRfqResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketPredictionComboRfqResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketPredictionComboRfqResponse-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketPredictionComboRfqResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketPredictionComboRfqResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketPredictionComboRfqResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketPredictionComboRfqResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketPredictionComboRfqResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'words',
+    'id',
+    'venue',
+    'playMoney',
+    'legs',
+    'contracts',
+    'status',
+    'expiresAt',
+    'mine',
+    'quotes',
+    'createdAt',
+  };
 }
 
 
-class CreateVaultMarketPredictionComboRfqResponseVenueEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketPredictionComboRfqResponseVenueEnum._(this.value);
+enum CreateVaultMarketPredictionComboRfqResponseVenueEnum {
+  self._(r'self'),
+  partner._(r'partner'),
+  paper._(r'paper'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketPredictionComboRfqResponseVenueEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const self = CreateVaultMarketPredictionComboRfqResponseVenueEnum._(r'self');
-  static const partner = CreateVaultMarketPredictionComboRfqResponseVenueEnum._(r'partner');
-  static const paper = CreateVaultMarketPredictionComboRfqResponseVenueEnum._(r'paper');
+  /// Returns the instance of [CreateVaultMarketPredictionComboRfqResponseVenueEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketPredictionComboRfqResponseVenueEnum? fromJson(dynamic value) => CreateVaultMarketPredictionComboRfqResponseVenueEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketPredictionComboRfqResponseVenueEnum].
-  static const values = <CreateVaultMarketPredictionComboRfqResponseVenueEnum>[
-    self,
-    partner,
-    paper,
-  ];
-
-  static CreateVaultMarketPredictionComboRfqResponseVenueEnum fromJson(dynamic value) =>
-    CreateVaultMarketPredictionComboRfqResponseVenueEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketPredictionComboRfqResponseVenueEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketPredictionComboRfqResponseVenueEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketPredictionComboRfqResponseVenueEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketPredictionComboRfqResponseVenueEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketPredictionComboRfqResponseVenueEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketPredictionComboRfqResponseVenueEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketPredictionComboRfqResponseVenueEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketPredictionComboRfqResponseVenueEnum] to String,
@@ -225,9 +288,10 @@ class CreateVaultMarketPredictionComboRfqResponseVenueEnumTypeTransformer {
 
   const CreateVaultMarketPredictionComboRfqResponseVenueEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketPredictionComboRfqResponseVenueEnum data) => data.value;
+  String encode(CreateVaultMarketPredictionComboRfqResponseVenueEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketPredictionComboRfqResponseVenueEnum.
+  /// Returns the instance of [CreateVaultMarketPredictionComboRfqResponseVenueEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -235,14 +299,17 @@ class CreateVaultMarketPredictionComboRfqResponseVenueEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketPredictionComboRfqResponseVenueEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketPredictionComboRfqResponseVenueEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketPredictionComboRfqResponseVenueEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'self': return CreateVaultMarketPredictionComboRfqResponseVenueEnum.self;
         case r'partner': return CreateVaultMarketPredictionComboRfqResponseVenueEnum.partner;
         case r'paper': return CreateVaultMarketPredictionComboRfqResponseVenueEnum.paper;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -250,8 +317,8 @@ class CreateVaultMarketPredictionComboRfqResponseVenueEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketPredictionComboRfqResponseVenueEnumTypeTransformer] instance.
-  static CreateVaultMarketPredictionComboRfqResponseVenueEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketPredictionComboRfqResponseVenueEnumTypeTransformer? _instance;
 }
 
 

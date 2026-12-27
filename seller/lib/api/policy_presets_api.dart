@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class PolicyPresetsApi {
-  PolicyPresetsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  PolicyPresetsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,23 +25,17 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [CreateGeoLocationCheckRequest] createGeoLocationCheckRequest (required):
-  Future<Response> createGeoLocationCheckWithHttpInfo(CreateGeoLocationCheckRequest createGeoLocationCheckRequest,) async {
-    // Verify required params are set.
-    if (createGeoLocationCheckRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createGeoLocationCheckRequest');
-    }
-
+  Future<Response> createGeoLocationCheckWithHttpInfo(CreateGeoLocationCheckRequest createGeoLocationCheckRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/geo/location-check';
 
     // ignore: prefer_final_locals
-    Object postBody = createGeoLocationCheckRequest;
+    Object? postBody = createGeoLocationCheckRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -52,8 +46,8 @@ class PolicyPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -64,19 +58,19 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [CreateGeoLocationCheckRequest] createGeoLocationCheckRequest (required):
-  Future<CreateGeoLocationCheckResponse> createGeoLocationCheck(CreateGeoLocationCheckRequest createGeoLocationCheckRequest,) async {
-    final response = await createGeoLocationCheckWithHttpInfo(createGeoLocationCheckRequest,);
+  Future<CreateGeoLocationCheckResponse?> createGeoLocationCheck(CreateGeoLocationCheckRequest createGeoLocationCheckRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createGeoLocationCheckWithHttpInfo(createGeoLocationCheckRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateGeoLocationCheckResponse',) as CreateGeoLocationCheckResponse;
     
     }
-    return Future<CreateGeoLocationCheckResponse>.value();
+    return null;
   }
 
   /// Create a return / shipping / payment / pricing policy preset.
@@ -86,23 +80,17 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [CreatePolicyPresetRequest] createPolicyPresetRequest (required):
-  Future<Response> createPolicyPresetWithHttpInfo(CreatePolicyPresetRequest createPolicyPresetRequest,) async {
-    // Verify required params are set.
-    if (createPolicyPresetRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createPolicyPresetRequest');
-    }
-
+  Future<Response> createPolicyPresetWithHttpInfo(CreatePolicyPresetRequest createPolicyPresetRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/policy-presets';
 
     // ignore: prefer_final_locals
-    Object postBody = createPolicyPresetRequest;
+    Object? postBody = createPolicyPresetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -113,8 +101,8 @@ class PolicyPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -123,19 +111,19 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [CreatePolicyPresetRequest] createPolicyPresetRequest (required):
-  Future<CreatePolicyPresetResponse> createPolicyPreset(CreatePolicyPresetRequest createPolicyPresetRequest,) async {
-    final response = await createPolicyPresetWithHttpInfo(createPolicyPresetRequest,);
+  Future<CreatePolicyPresetResponse?> createPolicyPreset(CreatePolicyPresetRequest createPolicyPresetRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createPolicyPresetWithHttpInfo(createPolicyPresetRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePolicyPresetResponse',) as CreatePolicyPresetResponse;
     
     }
-    return Future<CreatePolicyPresetResponse>.value();
+    return null;
   }
 
   /// Copy a policy preset (\"<name> (copy)\", never the default; a pricing copy applies nowhere yet).
@@ -145,24 +133,18 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createPolicyPresetDuplicateWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createPolicyPresetDuplicateWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/policy-presets/{id}/duplicate'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -173,8 +155,8 @@ class PolicyPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -183,19 +165,19 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListPolicyPresetsItem> createPolicyPresetDuplicate(String id,) async {
-    final response = await createPolicyPresetDuplicateWithHttpInfo(id,);
+  Future<ListPolicyPresetsItem?> createPolicyPresetDuplicate(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createPolicyPresetDuplicateWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListPolicyPresetsItem',) as ListPolicyPresetsItem;
     
     }
-    return Future<ListPolicyPresetsItem>.value();
+    return null;
   }
 
   /// Delete a policy preset. Listings that used it switch to the default preset of its kind.
@@ -205,24 +187,18 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deletePolicyPresetWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deletePolicyPresetWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/policy-presets/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -233,8 +209,8 @@ class PolicyPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -243,19 +219,19 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeletePolicyPresetResponse> deletePolicyPreset(String id,) async {
-    final response = await deletePolicyPresetWithHttpInfo(id,);
+  Future<DeletePolicyPresetResponse?> deletePolicyPreset(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deletePolicyPresetWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeletePolicyPresetResponse',) as DeletePolicyPresetResponse;
     
     }
-    return Future<DeletePolicyPresetResponse>.value();
+    return null;
   }
 
   /// The store's shipping / return / payment policy presets by kind, with each kind's default (X-Storefront-Id, else the default store).
@@ -263,18 +239,17 @@ class PolicyPresetsApi {
   /// Pass a preset `id` as `policies.shippingPresetId` / `returnPresetId` / `paymentPresetId` on POST or PATCH /v1/listings (null = the marketplace's own default). A kind you omit uses `defaultPresetId`.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getPolicyWithHttpInfo() async {
+  Future<Response> getPolicyWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/policies';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -285,44 +260,43 @@ class PolicyPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The store's shipping / return / payment policy presets by kind, with each kind's default (X-Storefront-Id, else the default store).
   ///
   /// Pass a preset `id` as `policies.shippingPresetId` / `returnPresetId` / `paymentPresetId` on POST or PATCH /v1/listings (null = the marketplace's own default). A kind you omit uses `defaultPresetId`.
-  Future<GetPolicyResponse> getPolicy() async {
-    final response = await getPolicyWithHttpInfo();
+  Future<GetPolicyResponse?> getPolicy({ Future<void>? abortTrigger, }) async {
+    final response = await getPolicyWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPolicyResponse',) as GetPolicyResponse;
     
     }
-    return Future<GetPolicyResponse>.value();
+    return null;
   }
 
   /// Settings that fit no policy kind: vacation mode (schedule, scope, message, auto-actions).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getPolicyGeneralWithHttpInfo() async {
+  Future<Response> getPolicyGeneralWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/policies/general';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -333,25 +307,25 @@ class PolicyPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Settings that fit no policy kind: vacation mode (schedule, scope, message, auto-actions).
-  Future<GetPolicyGeneralResponse> getPolicyGeneral() async {
-    final response = await getPolicyGeneralWithHttpInfo();
+  Future<GetPolicyGeneralResponse?> getPolicyGeneral({ Future<void>? abortTrigger, }) async {
+    final response = await getPolicyGeneralWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPolicyGeneralResponse',) as GetPolicyGeneralResponse;
     
     }
-    return Future<GetPolicyGeneralResponse>.value();
+    return null;
   }
 
   /// One policy: its fields, how many listings use it, where it applies per platform account (use this policy / the marketplace's own setting / default for that marketplace) with what each marketplace receives, and its history.
@@ -361,24 +335,18 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getPolicyPresetWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getPolicyPresetWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/policy-presets/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -389,8 +357,8 @@ class PolicyPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -399,36 +367,35 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetPolicyPresetResponse> getPolicyPreset(String id,) async {
-    final response = await getPolicyPresetWithHttpInfo(id,);
+  Future<GetPolicyPresetResponse?> getPolicyPreset(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getPolicyPresetWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetPolicyPresetResponse',) as GetPolicyPresetResponse;
     
     }
-    return Future<GetPolicyPresetResponse>.value();
+    return null;
   }
 
   /// The connected platform accounts a policy can apply to (\"Where this applies\").
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listPolicyPresetAccountsWithHttpInfo() async {
+  Future<Response> listPolicyPresetAccountsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/policy-presets/accounts';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -439,25 +406,25 @@ class PolicyPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The connected platform accounts a policy can apply to (\"Where this applies\").
-  Future<ListPolicyPresetAccountsResponse> listPolicyPresetAccounts() async {
-    final response = await listPolicyPresetAccountsWithHttpInfo();
+  Future<ListPolicyPresetAccountsResponse?> listPolicyPresetAccounts({ Future<void>? abortTrigger, }) async {
+    final response = await listPolicyPresetAccountsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListPolicyPresetAccountsResponse',) as ListPolicyPresetAccountsResponse;
     
     }
-    return Future<ListPolicyPresetAccountsResponse>.value();
+    return null;
   }
 
   /// List the seller's return / shipping / payment / pricing policy presets (no kind = the three listing kinds). meta.migrationNotices lists defaults the policy migration demoted (kind still has no default).
@@ -467,24 +434,21 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [String] kind:
-  Future<Response> listPolicyPresetsWithHttpInfo({ String kind, }) async {
-    // Verify required params are set.
-
+  Future<Response> listPolicyPresetsWithHttpInfo({ String? kind, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/policy-presets';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (kind != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'kind', kind));
+      queryParams.addAll(_queryParams('', 'kind', kind));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -495,8 +459,8 @@ class PolicyPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -505,19 +469,19 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [String] kind:
-  Future<ListPolicyPresetsResponse> listPolicyPresets({ String kind, }) async {
-    final response = await listPolicyPresetsWithHttpInfo( kind: kind, );
+  Future<ListPolicyPresetsResponse?> listPolicyPresets({ String? kind, Future<void>? abortTrigger, }) async {
+    final response = await listPolicyPresetsWithHttpInfo(kind: kind, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListPolicyPresetsResponse',) as ListPolicyPresetsResponse;
     
     }
-    return Future<ListPolicyPresetsResponse>.value();
+    return null;
   }
 
   /// Save vacation mode: on now or scheduled, everywhere or chosen accounts, message, auto-actions.
@@ -527,23 +491,17 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [UpdatePolicyGeneralRequest] updatePolicyGeneralRequest (required):
-  Future<Response> updatePolicyGeneralWithHttpInfo(UpdatePolicyGeneralRequest updatePolicyGeneralRequest,) async {
-    // Verify required params are set.
-    if (updatePolicyGeneralRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updatePolicyGeneralRequest');
-    }
-
+  Future<Response> updatePolicyGeneralWithHttpInfo(UpdatePolicyGeneralRequest updatePolicyGeneralRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/policies/general';
 
     // ignore: prefer_final_locals
-    Object postBody = updatePolicyGeneralRequest;
+    Object? postBody = updatePolicyGeneralRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -554,8 +512,8 @@ class PolicyPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -564,19 +522,19 @@ class PolicyPresetsApi {
   /// Parameters:
   ///
   /// * [UpdatePolicyGeneralRequest] updatePolicyGeneralRequest (required):
-  Future<UpdatePolicyGeneralResponse> updatePolicyGeneral(UpdatePolicyGeneralRequest updatePolicyGeneralRequest,) async {
-    final response = await updatePolicyGeneralWithHttpInfo(updatePolicyGeneralRequest,);
+  Future<UpdatePolicyGeneralResponse?> updatePolicyGeneral(UpdatePolicyGeneralRequest updatePolicyGeneralRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updatePolicyGeneralWithHttpInfo(updatePolicyGeneralRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdatePolicyGeneralResponse',) as UpdatePolicyGeneralResponse;
     
     }
-    return Future<UpdatePolicyGeneralResponse>.value();
+    return null;
   }
 
   /// Update a policy preset.
@@ -588,27 +546,18 @@ class PolicyPresetsApi {
   /// * [String] id (required):
   ///
   /// * [UpdatePolicyPresetRequest] updatePolicyPresetRequest (required):
-  Future<Response> updatePolicyPresetWithHttpInfo(String id, UpdatePolicyPresetRequest updatePolicyPresetRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updatePolicyPresetRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updatePolicyPresetRequest');
-    }
-
+  Future<Response> updatePolicyPresetWithHttpInfo(String id, UpdatePolicyPresetRequest updatePolicyPresetRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/policy-presets/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updatePolicyPresetRequest;
+    Object? postBody = updatePolicyPresetRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -619,8 +568,8 @@ class PolicyPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -631,19 +580,19 @@ class PolicyPresetsApi {
   /// * [String] id (required):
   ///
   /// * [UpdatePolicyPresetRequest] updatePolicyPresetRequest (required):
-  Future<CreatePolicyPresetResponse> updatePolicyPreset(String id, UpdatePolicyPresetRequest updatePolicyPresetRequest,) async {
-    final response = await updatePolicyPresetWithHttpInfo(id, updatePolicyPresetRequest,);
+  Future<CreatePolicyPresetResponse?> updatePolicyPreset(String id, UpdatePolicyPresetRequest updatePolicyPresetRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updatePolicyPresetWithHttpInfo(id, updatePolicyPresetRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePolicyPresetResponse',) as CreatePolicyPresetResponse;
     
     }
-    return Future<CreatePolicyPresetResponse>.value();
+    return null;
   }
 
   /// Replace where a policy applies: per platform account, push (use this policy), marketplace (the marketplace's own setting, optionally an eBay business policy id) or off (pricing), and isDefault (default for that marketplace).
@@ -655,27 +604,18 @@ class PolicyPresetsApi {
   /// * [String] id (required):
   ///
   /// * [UpdatePolicyPresetApplicationRequest] updatePolicyPresetApplicationRequest (required):
-  Future<Response> updatePolicyPresetApplicationWithHttpInfo(String id, UpdatePolicyPresetApplicationRequest updatePolicyPresetApplicationRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updatePolicyPresetApplicationRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updatePolicyPresetApplicationRequest');
-    }
-
+  Future<Response> updatePolicyPresetApplicationWithHttpInfo(String id, UpdatePolicyPresetApplicationRequest updatePolicyPresetApplicationRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/policy-presets/{id}/applications'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updatePolicyPresetApplicationRequest;
+    Object? postBody = updatePolicyPresetApplicationRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -686,8 +626,8 @@ class PolicyPresetsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -698,18 +638,18 @@ class PolicyPresetsApi {
   /// * [String] id (required):
   ///
   /// * [UpdatePolicyPresetApplicationRequest] updatePolicyPresetApplicationRequest (required):
-  Future<UpdatePolicyPresetApplicationResponse> updatePolicyPresetApplication(String id, UpdatePolicyPresetApplicationRequest updatePolicyPresetApplicationRequest,) async {
-    final response = await updatePolicyPresetApplicationWithHttpInfo(id, updatePolicyPresetApplicationRequest,);
+  Future<UpdatePolicyPresetApplicationResponse?> updatePolicyPresetApplication(String id, UpdatePolicyPresetApplicationRequest updatePolicyPresetApplicationRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updatePolicyPresetApplicationWithHttpInfo(id, updatePolicyPresetApplicationRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdatePolicyPresetApplicationResponse',) as UpdatePolicyPresetApplicationResponse;
     
     }
-    return Future<UpdatePolicyPresetApplicationResponse>.value();
+    return null;
   }
 }

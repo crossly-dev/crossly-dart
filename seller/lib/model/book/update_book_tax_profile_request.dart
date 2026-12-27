@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -25,93 +25,125 @@ class UpdateBookTaxProfileRequest {
     this.address,
   });
 
-  String timezone;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? timezone;
 
-  UpdateBookTaxProfileRequestFilingStatusEnum filingStatus;
+  UpdateBookTaxProfileRequestFilingStatusEnum? filingStatus;
 
-  String state;
+  String? state;
 
-  // minimum: 0
-  // maximum: 10000
-  int setAsideRateBps;
+  /// Minimum value: 0
+  /// Maximum value: 10000
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  int? setAsideRateBps;
 
-  // minimum: 0
-  // maximum: 10000
-  int federalRateBps;
+  /// Minimum value: 0
+  /// Maximum value: 10000
+  int? federalRateBps;
 
-  // minimum: 0
-  // maximum: 10000
-  int stateRateBps;
+  /// Minimum value: 0
+  /// Maximum value: 10000
+  int? stateRateBps;
 
-  UpdateBookTaxProfileRequestAccountingMethodEnum accountingMethod;
+  UpdateBookTaxProfileRequestAccountingMethodEnum? accountingMethod;
 
-  String businessName;
+  String? businessName;
 
-  String ein;
+  String? ein;
 
-  String address;
+  String? address;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateBookTaxProfileRequest &&
-     other.timezone == timezone &&
-     other.filingStatus == filingStatus &&
-     other.state == state &&
-     other.setAsideRateBps == setAsideRateBps &&
-     other.federalRateBps == federalRateBps &&
-     other.stateRateBps == stateRateBps &&
-     other.accountingMethod == accountingMethod &&
-     other.businessName == businessName &&
-     other.ein == ein &&
-     other.address == address;
+    other.timezone == timezone &&
+    other.filingStatus == filingStatus &&
+    other.state == state &&
+    other.setAsideRateBps == setAsideRateBps &&
+    other.federalRateBps == federalRateBps &&
+    other.stateRateBps == stateRateBps &&
+    other.accountingMethod == accountingMethod &&
+    other.businessName == businessName &&
+    other.ein == ein &&
+    other.address == address;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (timezone == null ? 0 : timezone.hashCode) +
-    (filingStatus == null ? 0 : filingStatus.hashCode) +
-    (state == null ? 0 : state.hashCode) +
-    (setAsideRateBps == null ? 0 : setAsideRateBps.hashCode) +
-    (federalRateBps == null ? 0 : federalRateBps.hashCode) +
-    (stateRateBps == null ? 0 : stateRateBps.hashCode) +
-    (accountingMethod == null ? 0 : accountingMethod.hashCode) +
-    (businessName == null ? 0 : businessName.hashCode) +
-    (ein == null ? 0 : ein.hashCode) +
-    (address == null ? 0 : address.hashCode);
+    // ignore: unnecessary_parenthesis
+    (timezone == null ? 0 : timezone!.hashCode) +
+    (filingStatus == null ? 0 : filingStatus!.hashCode) +
+    (state == null ? 0 : state!.hashCode) +
+    (setAsideRateBps == null ? 0 : setAsideRateBps!.hashCode) +
+    (federalRateBps == null ? 0 : federalRateBps!.hashCode) +
+    (stateRateBps == null ? 0 : stateRateBps!.hashCode) +
+    (accountingMethod == null ? 0 : accountingMethod!.hashCode) +
+    (businessName == null ? 0 : businessName!.hashCode) +
+    (ein == null ? 0 : ein!.hashCode) +
+    (address == null ? 0 : address!.hashCode);
 
   @override
   String toString() => 'UpdateBookTaxProfileRequest[timezone=$timezone, filingStatus=$filingStatus, state=$state, setAsideRateBps=$setAsideRateBps, federalRateBps=$federalRateBps, stateRateBps=$stateRateBps, accountingMethod=$accountingMethod, businessName=$businessName, ein=$ein, address=$address]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (timezone != null) {
-      json[r'timezone'] = timezone;
+    if (this.timezone != null) {
+      json[r'timezone'] = this.timezone;
+    } else {
+      json[r'timezone'] = null;
     }
-    if (filingStatus != null) {
-      json[r'filingStatus'] = filingStatus;
+    if (this.filingStatus != null) {
+      json[r'filingStatus'] = this.filingStatus;
+    } else {
+      json[r'filingStatus'] = null;
     }
-    if (state != null) {
-      json[r'state'] = state;
+    if (this.state != null) {
+      json[r'state'] = this.state;
+    } else {
+      json[r'state'] = null;
     }
-    if (setAsideRateBps != null) {
-      json[r'setAsideRateBps'] = setAsideRateBps;
+    if (this.setAsideRateBps != null) {
+      json[r'setAsideRateBps'] = this.setAsideRateBps;
+    } else {
+      json[r'setAsideRateBps'] = null;
     }
-    if (federalRateBps != null) {
-      json[r'federalRateBps'] = federalRateBps;
+    if (this.federalRateBps != null) {
+      json[r'federalRateBps'] = this.federalRateBps;
+    } else {
+      json[r'federalRateBps'] = null;
     }
-    if (stateRateBps != null) {
-      json[r'stateRateBps'] = stateRateBps;
+    if (this.stateRateBps != null) {
+      json[r'stateRateBps'] = this.stateRateBps;
+    } else {
+      json[r'stateRateBps'] = null;
     }
-    if (accountingMethod != null) {
-      json[r'accountingMethod'] = accountingMethod;
+    if (this.accountingMethod != null) {
+      json[r'accountingMethod'] = this.accountingMethod;
+    } else {
+      json[r'accountingMethod'] = null;
     }
-    if (businessName != null) {
-      json[r'businessName'] = businessName;
+    if (this.businessName != null) {
+      json[r'businessName'] = this.businessName;
+    } else {
+      json[r'businessName'] = null;
     }
-    if (ein != null) {
-      json[r'ein'] = ein;
+    if (this.ein != null) {
+      json[r'ein'] = this.ein;
+    } else {
+      json[r'ein'] = null;
     }
-    if (address != null) {
-      json[r'address'] = address;
+    if (this.address != null) {
+      json[r'address'] = this.address;
+    } else {
+      json[r'address'] = null;
     }
     return json;
   }
@@ -119,9 +151,17 @@ class UpdateBookTaxProfileRequest {
   /// Returns a new [UpdateBookTaxProfileRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateBookTaxProfileRequest fromJson(dynamic value) {
+  static UpdateBookTaxProfileRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateBookTaxProfileRequest(
         timezone: mapValueOfType<String>(json, r'timezone'),
         filingStatus: UpdateBookTaxProfileRequestFilingStatusEnum.fromJson(json[r'filingStatus']),
@@ -138,72 +178,89 @@ class UpdateBookTaxProfileRequest {
     return null;
   }
 
-  static List<UpdateBookTaxProfileRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateBookTaxProfileRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateBookTaxProfileRequest>[];
+  static List<UpdateBookTaxProfileRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateBookTaxProfileRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateBookTaxProfileRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateBookTaxProfileRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateBookTaxProfileRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateBookTaxProfileRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateBookTaxProfileRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateBookTaxProfileRequest-objects as value to a dart map
-  static Map<String, List<UpdateBookTaxProfileRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateBookTaxProfileRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateBookTaxProfileRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateBookTaxProfileRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateBookTaxProfileRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class UpdateBookTaxProfileRequestFilingStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateBookTaxProfileRequestFilingStatusEnum._(this.value);
+enum UpdateBookTaxProfileRequestFilingStatusEnum {
+  single._(r'single'),
+  marriedJoint._(r'married_joint'),
+  marriedSeparate._(r'married_separate'),
+  headOfHousehold._(r'head_of_household'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateBookTaxProfileRequestFilingStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const single = UpdateBookTaxProfileRequestFilingStatusEnum._(r'single');
-  static const marriedJoint = UpdateBookTaxProfileRequestFilingStatusEnum._(r'married_joint');
-  static const marriedSeparate = UpdateBookTaxProfileRequestFilingStatusEnum._(r'married_separate');
-  static const headOfHousehold = UpdateBookTaxProfileRequestFilingStatusEnum._(r'head_of_household');
+  /// Returns the instance of [UpdateBookTaxProfileRequestFilingStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateBookTaxProfileRequestFilingStatusEnum? fromJson(dynamic value) => UpdateBookTaxProfileRequestFilingStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateBookTaxProfileRequestFilingStatusEnum].
-  static const values = <UpdateBookTaxProfileRequestFilingStatusEnum>[
-    single,
-    marriedJoint,
-    marriedSeparate,
-    headOfHousehold,
-  ];
-
-  static UpdateBookTaxProfileRequestFilingStatusEnum fromJson(dynamic value) =>
-    UpdateBookTaxProfileRequestFilingStatusEnumTypeTransformer().decode(value);
-
-  static List<UpdateBookTaxProfileRequestFilingStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateBookTaxProfileRequestFilingStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateBookTaxProfileRequestFilingStatusEnum>[];
+  /// Returns a [List] containing instances of [UpdateBookTaxProfileRequestFilingStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateBookTaxProfileRequestFilingStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateBookTaxProfileRequestFilingStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateBookTaxProfileRequestFilingStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateBookTaxProfileRequestFilingStatusEnum] to String,
@@ -213,9 +270,10 @@ class UpdateBookTaxProfileRequestFilingStatusEnumTypeTransformer {
 
   const UpdateBookTaxProfileRequestFilingStatusEnumTypeTransformer._();
 
-  String encode(UpdateBookTaxProfileRequestFilingStatusEnum data) => data.value;
+  String encode(UpdateBookTaxProfileRequestFilingStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateBookTaxProfileRequestFilingStatusEnum.
+  /// Returns the instance of [UpdateBookTaxProfileRequestFilingStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -223,15 +281,18 @@ class UpdateBookTaxProfileRequestFilingStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateBookTaxProfileRequestFilingStatusEnum decode(dynamic data, {bool allowNull}) {
+  UpdateBookTaxProfileRequestFilingStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateBookTaxProfileRequestFilingStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'single': return UpdateBookTaxProfileRequestFilingStatusEnum.single;
         case r'married_joint': return UpdateBookTaxProfileRequestFilingStatusEnum.marriedJoint;
         case r'married_separate': return UpdateBookTaxProfileRequestFilingStatusEnum.marriedSeparate;
         case r'head_of_household': return UpdateBookTaxProfileRequestFilingStatusEnum.headOfHousehold;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -239,40 +300,47 @@ class UpdateBookTaxProfileRequestFilingStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateBookTaxProfileRequestFilingStatusEnumTypeTransformer] instance.
-  static UpdateBookTaxProfileRequestFilingStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateBookTaxProfileRequestFilingStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateBookTaxProfileRequestAccountingMethodEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateBookTaxProfileRequestAccountingMethodEnum._(this.value);
+enum UpdateBookTaxProfileRequestAccountingMethodEnum {
+  cash._(r'cash'),
+  accrual._(r'accrual'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateBookTaxProfileRequestAccountingMethodEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cash = UpdateBookTaxProfileRequestAccountingMethodEnum._(r'cash');
-  static const accrual = UpdateBookTaxProfileRequestAccountingMethodEnum._(r'accrual');
+  /// Returns the instance of [UpdateBookTaxProfileRequestAccountingMethodEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateBookTaxProfileRequestAccountingMethodEnum? fromJson(dynamic value) => UpdateBookTaxProfileRequestAccountingMethodEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateBookTaxProfileRequestAccountingMethodEnum].
-  static const values = <UpdateBookTaxProfileRequestAccountingMethodEnum>[
-    cash,
-    accrual,
-  ];
-
-  static UpdateBookTaxProfileRequestAccountingMethodEnum fromJson(dynamic value) =>
-    UpdateBookTaxProfileRequestAccountingMethodEnumTypeTransformer().decode(value);
-
-  static List<UpdateBookTaxProfileRequestAccountingMethodEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateBookTaxProfileRequestAccountingMethodEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateBookTaxProfileRequestAccountingMethodEnum>[];
+  /// Returns a [List] containing instances of [UpdateBookTaxProfileRequestAccountingMethodEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateBookTaxProfileRequestAccountingMethodEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateBookTaxProfileRequestAccountingMethodEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateBookTaxProfileRequestAccountingMethodEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateBookTaxProfileRequestAccountingMethodEnum] to String,
@@ -282,9 +350,10 @@ class UpdateBookTaxProfileRequestAccountingMethodEnumTypeTransformer {
 
   const UpdateBookTaxProfileRequestAccountingMethodEnumTypeTransformer._();
 
-  String encode(UpdateBookTaxProfileRequestAccountingMethodEnum data) => data.value;
+  String encode(UpdateBookTaxProfileRequestAccountingMethodEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateBookTaxProfileRequestAccountingMethodEnum.
+  /// Returns the instance of [UpdateBookTaxProfileRequestAccountingMethodEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -292,13 +361,16 @@ class UpdateBookTaxProfileRequestAccountingMethodEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateBookTaxProfileRequestAccountingMethodEnum decode(dynamic data, {bool allowNull}) {
+  UpdateBookTaxProfileRequestAccountingMethodEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateBookTaxProfileRequestAccountingMethodEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cash': return UpdateBookTaxProfileRequestAccountingMethodEnum.cash;
         case r'accrual': return UpdateBookTaxProfileRequestAccountingMethodEnum.accrual;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -306,8 +378,8 @@ class UpdateBookTaxProfileRequestAccountingMethodEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateBookTaxProfileRequestAccountingMethodEnumTypeTransformer] instance.
-  static UpdateBookTaxProfileRequestAccountingMethodEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateBookTaxProfileRequestAccountingMethodEnumTypeTransformer? _instance;
 }
 
 

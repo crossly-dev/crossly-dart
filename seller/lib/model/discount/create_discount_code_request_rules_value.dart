@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -19,46 +19,54 @@ class CreateDiscountCodeRequestRulesValue {
     this.rounding,
   });
 
-  num percentBps;
+  num? percentBps;
 
-  num amountCents;
+  num? amountCents;
 
   /// The most one order can get off, whatever the % says.
-  num maxDiscountCents;
+  num? maxDiscountCents;
 
-  CreateDiscountCodeRequestRulesValueRoundingEnum rounding;
+  CreateDiscountCodeRequestRulesValueRoundingEnum? rounding;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateDiscountCodeRequestRulesValue &&
-     other.percentBps == percentBps &&
-     other.amountCents == amountCents &&
-     other.maxDiscountCents == maxDiscountCents &&
-     other.rounding == rounding;
+    other.percentBps == percentBps &&
+    other.amountCents == amountCents &&
+    other.maxDiscountCents == maxDiscountCents &&
+    other.rounding == rounding;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (percentBps == null ? 0 : percentBps.hashCode) +
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (maxDiscountCents == null ? 0 : maxDiscountCents.hashCode) +
-    (rounding == null ? 0 : rounding.hashCode);
+    // ignore: unnecessary_parenthesis
+    (percentBps == null ? 0 : percentBps!.hashCode) +
+    (amountCents == null ? 0 : amountCents!.hashCode) +
+    (maxDiscountCents == null ? 0 : maxDiscountCents!.hashCode) +
+    (rounding == null ? 0 : rounding!.hashCode);
 
   @override
   String toString() => 'CreateDiscountCodeRequestRulesValue[percentBps=$percentBps, amountCents=$amountCents, maxDiscountCents=$maxDiscountCents, rounding=$rounding]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (percentBps != null) {
-      json[r'percentBps'] = percentBps;
+    if (this.percentBps != null) {
+      json[r'percentBps'] = this.percentBps;
+    } else {
+      json[r'percentBps'] = null;
     }
-    if (amountCents != null) {
-      json[r'amountCents'] = amountCents;
+    if (this.amountCents != null) {
+      json[r'amountCents'] = this.amountCents;
+    } else {
+      json[r'amountCents'] = null;
     }
-    if (maxDiscountCents != null) {
-      json[r'maxDiscountCents'] = maxDiscountCents;
+    if (this.maxDiscountCents != null) {
+      json[r'maxDiscountCents'] = this.maxDiscountCents;
+    } else {
+      json[r'maxDiscountCents'] = null;
     }
-    if (rounding != null) {
-      json[r'rounding'] = rounding;
+    if (this.rounding != null) {
+      json[r'rounding'] = this.rounding;
+    } else {
+      json[r'rounding'] = null;
     }
     return json;
   }
@@ -66,89 +74,115 @@ class CreateDiscountCodeRequestRulesValue {
   /// Returns a new [CreateDiscountCodeRequestRulesValue] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateDiscountCodeRequestRulesValue fromJson(dynamic value) {
+  static CreateDiscountCodeRequestRulesValue? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateDiscountCodeRequestRulesValue(
         percentBps: json[r'percentBps'] == null
-          ? null
-          : num.parse(json[r'percentBps'].toString()),
+            ? null
+            : num.parse('${json[r'percentBps']}'),
         amountCents: json[r'amountCents'] == null
-          ? null
-          : num.parse(json[r'amountCents'].toString()),
+            ? null
+            : num.parse('${json[r'amountCents']}'),
         maxDiscountCents: json[r'maxDiscountCents'] == null
-          ? null
-          : num.parse(json[r'maxDiscountCents'].toString()),
+            ? null
+            : num.parse('${json[r'maxDiscountCents']}'),
         rounding: CreateDiscountCodeRequestRulesValueRoundingEnum.fromJson(json[r'rounding']),
       );
     }
     return null;
   }
 
-  static List<CreateDiscountCodeRequestRulesValue> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDiscountCodeRequestRulesValue.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDiscountCodeRequestRulesValue>[];
+  static List<CreateDiscountCodeRequestRulesValue> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDiscountCodeRequestRulesValue>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDiscountCodeRequestRulesValue.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateDiscountCodeRequestRulesValue> mapFromJson(dynamic json) {
     final map = <String, CreateDiscountCodeRequestRulesValue>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateDiscountCodeRequestRulesValue.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateDiscountCodeRequestRulesValue.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateDiscountCodeRequestRulesValue-objects as value to a dart map
-  static Map<String, List<CreateDiscountCodeRequestRulesValue>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateDiscountCodeRequestRulesValue>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateDiscountCodeRequestRulesValue>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateDiscountCodeRequestRulesValue.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateDiscountCodeRequestRulesValue.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class CreateDiscountCodeRequestRulesValueRoundingEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateDiscountCodeRequestRulesValueRoundingEnum._(this.value);
+enum CreateDiscountCodeRequestRulesValueRoundingEnum {
+  none._(r'none'),
+  downDollar._(r'down_dollar'),
+  nearestDollar._(r'nearest_dollar'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateDiscountCodeRequestRulesValueRoundingEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = CreateDiscountCodeRequestRulesValueRoundingEnum._(r'none');
-  static const downDollar = CreateDiscountCodeRequestRulesValueRoundingEnum._(r'down_dollar');
-  static const nearestDollar = CreateDiscountCodeRequestRulesValueRoundingEnum._(r'nearest_dollar');
+  /// Returns the instance of [CreateDiscountCodeRequestRulesValueRoundingEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateDiscountCodeRequestRulesValueRoundingEnum? fromJson(dynamic value) => CreateDiscountCodeRequestRulesValueRoundingEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateDiscountCodeRequestRulesValueRoundingEnum].
-  static const values = <CreateDiscountCodeRequestRulesValueRoundingEnum>[
-    none,
-    downDollar,
-    nearestDollar,
-  ];
-
-  static CreateDiscountCodeRequestRulesValueRoundingEnum fromJson(dynamic value) =>
-    CreateDiscountCodeRequestRulesValueRoundingEnumTypeTransformer().decode(value);
-
-  static List<CreateDiscountCodeRequestRulesValueRoundingEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDiscountCodeRequestRulesValueRoundingEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDiscountCodeRequestRulesValueRoundingEnum>[];
+  /// Returns a [List] containing instances of [CreateDiscountCodeRequestRulesValueRoundingEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateDiscountCodeRequestRulesValueRoundingEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDiscountCodeRequestRulesValueRoundingEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDiscountCodeRequestRulesValueRoundingEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateDiscountCodeRequestRulesValueRoundingEnum] to String,
@@ -158,9 +192,10 @@ class CreateDiscountCodeRequestRulesValueRoundingEnumTypeTransformer {
 
   const CreateDiscountCodeRequestRulesValueRoundingEnumTypeTransformer._();
 
-  String encode(CreateDiscountCodeRequestRulesValueRoundingEnum data) => data.value;
+  String encode(CreateDiscountCodeRequestRulesValueRoundingEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateDiscountCodeRequestRulesValueRoundingEnum.
+  /// Returns the instance of [CreateDiscountCodeRequestRulesValueRoundingEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -168,14 +203,17 @@ class CreateDiscountCodeRequestRulesValueRoundingEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateDiscountCodeRequestRulesValueRoundingEnum decode(dynamic data, {bool allowNull}) {
+  CreateDiscountCodeRequestRulesValueRoundingEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateDiscountCodeRequestRulesValueRoundingEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return CreateDiscountCodeRequestRulesValueRoundingEnum.none;
         case r'down_dollar': return CreateDiscountCodeRequestRulesValueRoundingEnum.downDollar;
         case r'nearest_dollar': return CreateDiscountCodeRequestRulesValueRoundingEnum.nearestDollar;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -183,8 +221,8 @@ class CreateDiscountCodeRequestRulesValueRoundingEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateDiscountCodeRequestRulesValueRoundingEnumTypeTransformer] instance.
-  static CreateDiscountCodeRequestRulesValueRoundingEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateDiscountCodeRequestRulesValueRoundingEnumTypeTransformer? _instance;
 }
 
 

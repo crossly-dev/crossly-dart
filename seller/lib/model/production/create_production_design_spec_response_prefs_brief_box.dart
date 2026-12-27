@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -27,99 +27,121 @@ class CreateProductionDesignSpecResponsePrefsBriefBox {
   });
 
   /// 'rigid_magnetic' | 'two_piece_lid' | 'mailer' | 'tube' | 'drawstring' | 'custom'.
-  String boxType;
+  String? boxType;
 
-  String dimensions;
+  String? dimensions;
 
   /// Exterior finish: matte / soft-touch / gloss / foil-stamped / embossed.
-  String exteriorFinish;
+  String? exteriorFinish;
 
-  String exteriorPrint;
+  String? exteriorPrint;
 
-  String interiorPrint;
+  String? interiorPrint;
 
   /// Insert: none / foam / tissue / custom_tray / crinkle.
-  String insert;
+  String? insert;
 
   /// Closure: magnetic / ribbon / tuck / seal_sticker.
-  String closure;
+  String? closure;
 
-  bool hangtag;
+  bool? hangtag;
 
   /// A numbered certificate of authenticity in the box.
-  bool numberedCoa;
+  bool? numberedCoa;
 
   /// Stickers, thank-you card, dust bag, etc.
-  String extras;
+  String? extras;
 
-  String notes;
+  String? notes;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateProductionDesignSpecResponsePrefsBriefBox &&
-     other.boxType == boxType &&
-     other.dimensions == dimensions &&
-     other.exteriorFinish == exteriorFinish &&
-     other.exteriorPrint == exteriorPrint &&
-     other.interiorPrint == interiorPrint &&
-     other.insert == insert &&
-     other.closure == closure &&
-     other.hangtag == hangtag &&
-     other.numberedCoa == numberedCoa &&
-     other.extras == extras &&
-     other.notes == notes;
+    other.boxType == boxType &&
+    other.dimensions == dimensions &&
+    other.exteriorFinish == exteriorFinish &&
+    other.exteriorPrint == exteriorPrint &&
+    other.interiorPrint == interiorPrint &&
+    other.insert == insert &&
+    other.closure == closure &&
+    other.hangtag == hangtag &&
+    other.numberedCoa == numberedCoa &&
+    other.extras == extras &&
+    other.notes == notes;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (boxType == null ? 0 : boxType.hashCode) +
-    (dimensions == null ? 0 : dimensions.hashCode) +
-    (exteriorFinish == null ? 0 : exteriorFinish.hashCode) +
-    (exteriorPrint == null ? 0 : exteriorPrint.hashCode) +
-    (interiorPrint == null ? 0 : interiorPrint.hashCode) +
-    (insert == null ? 0 : insert.hashCode) +
-    (closure == null ? 0 : closure.hashCode) +
-    (hangtag == null ? 0 : hangtag.hashCode) +
-    (numberedCoa == null ? 0 : numberedCoa.hashCode) +
-    (extras == null ? 0 : extras.hashCode) +
-    (notes == null ? 0 : notes.hashCode);
+    // ignore: unnecessary_parenthesis
+    (boxType == null ? 0 : boxType!.hashCode) +
+    (dimensions == null ? 0 : dimensions!.hashCode) +
+    (exteriorFinish == null ? 0 : exteriorFinish!.hashCode) +
+    (exteriorPrint == null ? 0 : exteriorPrint!.hashCode) +
+    (interiorPrint == null ? 0 : interiorPrint!.hashCode) +
+    (insert == null ? 0 : insert!.hashCode) +
+    (closure == null ? 0 : closure!.hashCode) +
+    (hangtag == null ? 0 : hangtag!.hashCode) +
+    (numberedCoa == null ? 0 : numberedCoa!.hashCode) +
+    (extras == null ? 0 : extras!.hashCode) +
+    (notes == null ? 0 : notes!.hashCode);
 
   @override
   String toString() => 'CreateProductionDesignSpecResponsePrefsBriefBox[boxType=$boxType, dimensions=$dimensions, exteriorFinish=$exteriorFinish, exteriorPrint=$exteriorPrint, interiorPrint=$interiorPrint, insert=$insert, closure=$closure, hangtag=$hangtag, numberedCoa=$numberedCoa, extras=$extras, notes=$notes]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (boxType != null) {
-      json[r'boxType'] = boxType;
+    if (this.boxType != null) {
+      json[r'boxType'] = this.boxType;
+    } else {
+      json[r'boxType'] = null;
     }
-    if (dimensions != null) {
-      json[r'dimensions'] = dimensions;
+    if (this.dimensions != null) {
+      json[r'dimensions'] = this.dimensions;
+    } else {
+      json[r'dimensions'] = null;
     }
-    if (exteriorFinish != null) {
-      json[r'exteriorFinish'] = exteriorFinish;
+    if (this.exteriorFinish != null) {
+      json[r'exteriorFinish'] = this.exteriorFinish;
+    } else {
+      json[r'exteriorFinish'] = null;
     }
-    if (exteriorPrint != null) {
-      json[r'exteriorPrint'] = exteriorPrint;
+    if (this.exteriorPrint != null) {
+      json[r'exteriorPrint'] = this.exteriorPrint;
+    } else {
+      json[r'exteriorPrint'] = null;
     }
-    if (interiorPrint != null) {
-      json[r'interiorPrint'] = interiorPrint;
+    if (this.interiorPrint != null) {
+      json[r'interiorPrint'] = this.interiorPrint;
+    } else {
+      json[r'interiorPrint'] = null;
     }
-    if (insert != null) {
-      json[r'insert'] = insert;
+    if (this.insert != null) {
+      json[r'insert'] = this.insert;
+    } else {
+      json[r'insert'] = null;
     }
-    if (closure != null) {
-      json[r'closure'] = closure;
+    if (this.closure != null) {
+      json[r'closure'] = this.closure;
+    } else {
+      json[r'closure'] = null;
     }
-    if (hangtag != null) {
-      json[r'hangtag'] = hangtag;
+    if (this.hangtag != null) {
+      json[r'hangtag'] = this.hangtag;
+    } else {
+      json[r'hangtag'] = null;
     }
-    if (numberedCoa != null) {
-      json[r'numberedCoa'] = numberedCoa;
+    if (this.numberedCoa != null) {
+      json[r'numberedCoa'] = this.numberedCoa;
+    } else {
+      json[r'numberedCoa'] = null;
     }
-    if (extras != null) {
-      json[r'extras'] = extras;
+    if (this.extras != null) {
+      json[r'extras'] = this.extras;
+    } else {
+      json[r'extras'] = null;
     }
-    if (notes != null) {
-      json[r'notes'] = notes;
+    if (this.notes != null) {
+      json[r'notes'] = this.notes;
+    } else {
+      json[r'notes'] = null;
     }
     return json;
   }
@@ -127,9 +149,17 @@ class CreateProductionDesignSpecResponsePrefsBriefBox {
   /// Returns a new [CreateProductionDesignSpecResponsePrefsBriefBox] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateProductionDesignSpecResponsePrefsBriefBox fromJson(dynamic value) {
+  static CreateProductionDesignSpecResponsePrefsBriefBox? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateProductionDesignSpecResponsePrefsBriefBox(
         boxType: mapValueOfType<String>(json, r'boxType'),
         dimensions: mapValueOfType<String>(json, r'dimensions'),
@@ -147,36 +177,48 @@ class CreateProductionDesignSpecResponsePrefsBriefBox {
     return null;
   }
 
-  static List<CreateProductionDesignSpecResponsePrefsBriefBox> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductionDesignSpecResponsePrefsBriefBox.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductionDesignSpecResponsePrefsBriefBox>[];
+  static List<CreateProductionDesignSpecResponsePrefsBriefBox> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductionDesignSpecResponsePrefsBriefBox>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductionDesignSpecResponsePrefsBriefBox.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateProductionDesignSpecResponsePrefsBriefBox> mapFromJson(dynamic json) {
     final map = <String, CreateProductionDesignSpecResponsePrefsBriefBox>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateProductionDesignSpecResponsePrefsBriefBox.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateProductionDesignSpecResponsePrefsBriefBox.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateProductionDesignSpecResponsePrefsBriefBox-objects as value to a dart map
-  static Map<String, List<CreateProductionDesignSpecResponsePrefsBriefBox>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateProductionDesignSpecResponsePrefsBriefBox>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateProductionDesignSpecResponsePrefsBriefBox>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateProductionDesignSpecResponsePrefsBriefBox.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateProductionDesignSpecResponsePrefsBriefBox.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

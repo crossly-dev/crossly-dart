@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,42 +11,45 @@
 part of openapi.api;
 
 
-class CreateFundingApplyRequestUsesItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateFundingApplyRequestUsesItem._(this.value);
+enum CreateFundingApplyRequestUsesItem {
+  ads._(r'ads'),
+  wholesaleOnCrossly._(r'wholesale_on_crossly'),
+  verifiedWholesaler._(r'verified_wholesaler'),
+  shippingLabels._(r'shipping_labels'),
+  crosslyFees._(r'crossly_fees'),
+  vaultFees._(r'vault_fees'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateFundingApplyRequestUsesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ads = CreateFundingApplyRequestUsesItem._(r'ads');
-  static const wholesaleOnCrossly = CreateFundingApplyRequestUsesItem._(r'wholesale_on_crossly');
-  static const verifiedWholesaler = CreateFundingApplyRequestUsesItem._(r'verified_wholesaler');
-  static const shippingLabels = CreateFundingApplyRequestUsesItem._(r'shipping_labels');
-  static const crosslyFees = CreateFundingApplyRequestUsesItem._(r'crossly_fees');
-  static const vaultFees = CreateFundingApplyRequestUsesItem._(r'vault_fees');
+  /// Returns the instance of [CreateFundingApplyRequestUsesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateFundingApplyRequestUsesItem? fromJson(dynamic value) => CreateFundingApplyRequestUsesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateFundingApplyRequestUsesItem].
-  static const values = <CreateFundingApplyRequestUsesItem>[
-    ads,
-    wholesaleOnCrossly,
-    verifiedWholesaler,
-    shippingLabels,
-    crosslyFees,
-    vaultFees,
-  ];
-
-  static CreateFundingApplyRequestUsesItem fromJson(dynamic value) =>
-    CreateFundingApplyRequestUsesItemTypeTransformer().decode(value);
-
-  static List<CreateFundingApplyRequestUsesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateFundingApplyRequestUsesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateFundingApplyRequestUsesItem>[];
+  /// Returns a [List] containing instances of [CreateFundingApplyRequestUsesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateFundingApplyRequestUsesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateFundingApplyRequestUsesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateFundingApplyRequestUsesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateFundingApplyRequestUsesItem] to String,
@@ -56,9 +59,11 @@ class CreateFundingApplyRequestUsesItemTypeTransformer {
 
   const CreateFundingApplyRequestUsesItemTypeTransformer._();
 
-  String encode(CreateFundingApplyRequestUsesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateFundingApplyRequestUsesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateFundingApplyRequestUsesItem.
+  /// Returns the instance of [CreateFundingApplyRequestUsesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -66,9 +71,12 @@ class CreateFundingApplyRequestUsesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateFundingApplyRequestUsesItem decode(dynamic data, {bool allowNull}) {
+  CreateFundingApplyRequestUsesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateFundingApplyRequestUsesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ads': return CreateFundingApplyRequestUsesItem.ads;
         case r'wholesale_on_crossly': return CreateFundingApplyRequestUsesItem.wholesaleOnCrossly;
         case r'verified_wholesaler': return CreateFundingApplyRequestUsesItem.verifiedWholesaler;
@@ -76,7 +84,7 @@ class CreateFundingApplyRequestUsesItemTypeTransformer {
         case r'crossly_fees': return CreateFundingApplyRequestUsesItem.crosslyFees;
         case r'vault_fees': return CreateFundingApplyRequestUsesItem.vaultFees;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -84,7 +92,7 @@ class CreateFundingApplyRequestUsesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateFundingApplyRequestUsesItemTypeTransformer] instance.
-  static CreateFundingApplyRequestUsesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateFundingApplyRequestUsesItemTypeTransformer? _instance;
 }
 

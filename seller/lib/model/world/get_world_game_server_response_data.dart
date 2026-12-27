@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetWorldGameServerResponseData {
   /// Returns a new [GetWorldGameServerResponseData] instance.
   GetWorldGameServerResponseData({
-    @required this.key,
-    @required this.experienceId,
-    @required this.generatedAt,
+    required this.key,
+    required this.experienceId,
+    required this.generatedAt,
     this.servers = const [],
-    @required this.total,
+    required this.total,
     this.privateServers = const [],
   });
 
@@ -37,87 +37,123 @@ class GetWorldGameServerResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldGameServerResponseData &&
-     other.key == key &&
-     other.experienceId == experienceId &&
-     other.generatedAt == generatedAt &&
-     other.servers == servers &&
-     other.total == total &&
-     other.privateServers == privateServers;
+    other.key == key &&
+    other.experienceId == experienceId &&
+    other.generatedAt == generatedAt &&
+    _deepEquality.equals(other.servers, servers) &&
+    other.total == total &&
+    _deepEquality.equals(other.privateServers, privateServers);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (experienceId == null ? 0 : experienceId.hashCode) +
-    (generatedAt == null ? 0 : generatedAt.hashCode) +
-    (servers == null ? 0 : servers.hashCode) +
-    (total == null ? 0 : total.hashCode) +
-    (privateServers == null ? 0 : privateServers.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (experienceId.hashCode) +
+    (generatedAt.hashCode) +
+    (servers.hashCode) +
+    (total.hashCode) +
+    (privateServers.hashCode);
 
   @override
   String toString() => 'GetWorldGameServerResponseData[key=$key, experienceId=$experienceId, generatedAt=$generatedAt, servers=$servers, total=$total, privateServers=$privateServers]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'experienceId'] = experienceId;
-      json[r'generatedAt'] = generatedAt;
-      json[r'servers'] = servers;
-      json[r'total'] = total;
-      json[r'privateServers'] = privateServers;
+      json[r'key'] = this.key;
+      json[r'experienceId'] = this.experienceId;
+      json[r'generatedAt'] = this.generatedAt;
+      json[r'servers'] = this.servers;
+      json[r'total'] = this.total;
+      json[r'privateServers'] = this.privateServers;
     return json;
   }
 
   /// Returns a new [GetWorldGameServerResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldGameServerResponseData fromJson(dynamic value) {
+  static GetWorldGameServerResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "GetWorldGameServerResponseData[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetWorldGameServerResponseData[key]" has a null value in JSON.');
+        assert(json.containsKey(r'experienceId'), 'Required key "GetWorldGameServerResponseData[experienceId]" is missing from JSON.');
+        assert(json[r'experienceId'] != null, 'Required key "GetWorldGameServerResponseData[experienceId]" has a null value in JSON.');
+        assert(json.containsKey(r'generatedAt'), 'Required key "GetWorldGameServerResponseData[generatedAt]" is missing from JSON.');
+        assert(json[r'generatedAt'] != null, 'Required key "GetWorldGameServerResponseData[generatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'servers'), 'Required key "GetWorldGameServerResponseData[servers]" is missing from JSON.');
+        assert(json[r'servers'] != null, 'Required key "GetWorldGameServerResponseData[servers]" has a null value in JSON.');
+        assert(json.containsKey(r'total'), 'Required key "GetWorldGameServerResponseData[total]" is missing from JSON.');
+        assert(json[r'total'] != null, 'Required key "GetWorldGameServerResponseData[total]" has a null value in JSON.');
+        assert(json.containsKey(r'privateServers'), 'Required key "GetWorldGameServerResponseData[privateServers]" is missing from JSON.');
+        assert(json[r'privateServers'] != null, 'Required key "GetWorldGameServerResponseData[privateServers]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldGameServerResponseData(
-        key: mapValueOfType<String>(json, r'key'),
-        experienceId: mapValueOfType<String>(json, r'experienceId'),
-        generatedAt: mapValueOfType<String>(json, r'generatedAt'),
+        key: mapValueOfType<String>(json, r'key')!,
+        experienceId: mapValueOfType<String>(json, r'experienceId')!,
+        generatedAt: mapValueOfType<String>(json, r'generatedAt')!,
         servers: GetWorldGameServerResponseDataServers.listFromJson(json[r'servers']),
-        total: json[r'total'] == null
-          ? null
-          : num.parse(json[r'total'].toString()),
+        total: num.parse('${json[r'total']}'),
         privateServers: GetWorldGameServerResponseDataPrivateServers.listFromJson(json[r'privateServers']),
       );
     }
     return null;
   }
 
-  static List<GetWorldGameServerResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldGameServerResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldGameServerResponseData>[];
+  static List<GetWorldGameServerResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldGameServerResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldGameServerResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldGameServerResponseData> mapFromJson(dynamic json) {
     final map = <String, GetWorldGameServerResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldGameServerResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldGameServerResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldGameServerResponseData-objects as value to a dart map
-  static Map<String, List<GetWorldGameServerResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldGameServerResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldGameServerResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldGameServerResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldGameServerResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'experienceId',
+    'generatedAt',
+    'servers',
+    'total',
+    'privateServers',
+  };
 }
 

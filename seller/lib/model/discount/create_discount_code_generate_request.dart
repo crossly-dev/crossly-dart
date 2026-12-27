@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,41 +13,57 @@ part of openapi.api;
 class CreateDiscountCodeGenerateRequest {
   /// Returns a new [CreateDiscountCodeGenerateRequest] instance.
   CreateDiscountCodeGenerateRequest({
-    @required this.count,
+    required this.count,
     this.prefix,
     this.length,
   });
 
   num count;
 
-  String prefix;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? prefix;
 
-  num length;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? length;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateDiscountCodeGenerateRequest &&
-     other.count == count &&
-     other.prefix == prefix &&
-     other.length == length;
+    other.count == count &&
+    other.prefix == prefix &&
+    other.length == length;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (count == null ? 0 : count.hashCode) +
-    (prefix == null ? 0 : prefix.hashCode) +
-    (length == null ? 0 : length.hashCode);
+    // ignore: unnecessary_parenthesis
+    (count.hashCode) +
+    (prefix == null ? 0 : prefix!.hashCode) +
+    (length == null ? 0 : length!.hashCode);
 
   @override
   String toString() => 'CreateDiscountCodeGenerateRequest[count=$count, prefix=$prefix, length=$length]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'count'] = count;
-    if (prefix != null) {
-      json[r'prefix'] = prefix;
+      json[r'count'] = this.count;
+    if (this.prefix != null) {
+      json[r'prefix'] = this.prefix;
+    } else {
+      json[r'prefix'] = null;
     }
-    if (length != null) {
-      json[r'length'] = length;
+    if (this.length != null) {
+      json[r'length'] = this.length;
+    } else {
+      json[r'length'] = null;
     }
     return json;
   }
@@ -55,52 +71,73 @@ class CreateDiscountCodeGenerateRequest {
   /// Returns a new [CreateDiscountCodeGenerateRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateDiscountCodeGenerateRequest fromJson(dynamic value) {
+  static CreateDiscountCodeGenerateRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'count'), 'Required key "CreateDiscountCodeGenerateRequest[count]" is missing from JSON.');
+        assert(json[r'count'] != null, 'Required key "CreateDiscountCodeGenerateRequest[count]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateDiscountCodeGenerateRequest(
-        count: json[r'count'] == null
-          ? null
-          : num.parse(json[r'count'].toString()),
+        count: num.parse('${json[r'count']}'),
         prefix: mapValueOfType<String>(json, r'prefix'),
         length: json[r'length'] == null
-          ? null
-          : num.parse(json[r'length'].toString()),
+            ? null
+            : num.parse('${json[r'length']}'),
       );
     }
     return null;
   }
 
-  static List<CreateDiscountCodeGenerateRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDiscountCodeGenerateRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDiscountCodeGenerateRequest>[];
+  static List<CreateDiscountCodeGenerateRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDiscountCodeGenerateRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDiscountCodeGenerateRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateDiscountCodeGenerateRequest> mapFromJson(dynamic json) {
     final map = <String, CreateDiscountCodeGenerateRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateDiscountCodeGenerateRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateDiscountCodeGenerateRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateDiscountCodeGenerateRequest-objects as value to a dart map
-  static Map<String, List<CreateDiscountCodeGenerateRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateDiscountCodeGenerateRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateDiscountCodeGenerateRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateDiscountCodeGenerateRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateDiscountCodeGenerateRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'count',
+  };
 }
 

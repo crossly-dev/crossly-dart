@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,28 +20,38 @@ class UpdateWorldHomeBuilderResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWorldHomeBuilderResponseData &&
-     other.builders == builders;
+    _deepEquality.equals(other.builders, builders);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (builders == null ? 0 : builders.hashCode);
+    // ignore: unnecessary_parenthesis
+    (builders.hashCode);
 
   @override
   String toString() => 'UpdateWorldHomeBuilderResponseData[builders=$builders]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'builders'] = builders;
+      json[r'builders'] = this.builders;
     return json;
   }
 
   /// Returns a new [UpdateWorldHomeBuilderResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateWorldHomeBuilderResponseData fromJson(dynamic value) {
+  static UpdateWorldHomeBuilderResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'builders'), 'Required key "UpdateWorldHomeBuilderResponseData[builders]" is missing from JSON.');
+        assert(json[r'builders'] != null, 'Required key "UpdateWorldHomeBuilderResponseData[builders]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateWorldHomeBuilderResponseData(
         builders: ListHomeMineBuildersItem.listFromJson(json[r'builders']),
       );
@@ -49,36 +59,49 @@ class UpdateWorldHomeBuilderResponseData {
     return null;
   }
 
-  static List<UpdateWorldHomeBuilderResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldHomeBuilderResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldHomeBuilderResponseData>[];
+  static List<UpdateWorldHomeBuilderResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldHomeBuilderResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldHomeBuilderResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateWorldHomeBuilderResponseData> mapFromJson(dynamic json) {
     final map = <String, UpdateWorldHomeBuilderResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateWorldHomeBuilderResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateWorldHomeBuilderResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateWorldHomeBuilderResponseData-objects as value to a dart map
-  static Map<String, List<UpdateWorldHomeBuilderResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateWorldHomeBuilderResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateWorldHomeBuilderResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateWorldHomeBuilderResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateWorldHomeBuilderResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'builders',
+  };
 }
 

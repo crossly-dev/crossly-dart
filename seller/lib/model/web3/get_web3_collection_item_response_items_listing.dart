@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetWeb3CollectionItemResponseItemsListing {
   /// Returns a new [GetWeb3CollectionItemResponseItemsListing] instance.
   GetWeb3CollectionItemResponseItemsListing({
-    @required this.orderHash,
-    @required this.priceWei,
+    required this.orderHash,
+    required this.priceWei,
   });
 
   String orderHash;
@@ -23,69 +23,95 @@ class GetWeb3CollectionItemResponseItemsListing {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWeb3CollectionItemResponseItemsListing &&
-     other.orderHash == orderHash &&
-     other.priceWei == priceWei;
+    other.orderHash == orderHash &&
+    other.priceWei == priceWei;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (orderHash == null ? 0 : orderHash.hashCode) +
-    (priceWei == null ? 0 : priceWei.hashCode);
+    // ignore: unnecessary_parenthesis
+    (orderHash.hashCode) +
+    (priceWei.hashCode);
 
   @override
   String toString() => 'GetWeb3CollectionItemResponseItemsListing[orderHash=$orderHash, priceWei=$priceWei]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'orderHash'] = orderHash;
-      json[r'priceWei'] = priceWei;
+      json[r'orderHash'] = this.orderHash;
+      json[r'priceWei'] = this.priceWei;
     return json;
   }
 
   /// Returns a new [GetWeb3CollectionItemResponseItemsListing] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWeb3CollectionItemResponseItemsListing fromJson(dynamic value) {
+  static GetWeb3CollectionItemResponseItemsListing? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'orderHash'), 'Required key "GetWeb3CollectionItemResponseItemsListing[orderHash]" is missing from JSON.');
+        assert(json[r'orderHash'] != null, 'Required key "GetWeb3CollectionItemResponseItemsListing[orderHash]" has a null value in JSON.');
+        assert(json.containsKey(r'priceWei'), 'Required key "GetWeb3CollectionItemResponseItemsListing[priceWei]" is missing from JSON.');
+        assert(json[r'priceWei'] != null, 'Required key "GetWeb3CollectionItemResponseItemsListing[priceWei]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWeb3CollectionItemResponseItemsListing(
-        orderHash: mapValueOfType<String>(json, r'orderHash'),
-        priceWei: mapValueOfType<String>(json, r'priceWei'),
+        orderHash: mapValueOfType<String>(json, r'orderHash')!,
+        priceWei: mapValueOfType<String>(json, r'priceWei')!,
       );
     }
     return null;
   }
 
-  static List<GetWeb3CollectionItemResponseItemsListing> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3CollectionItemResponseItemsListing.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3CollectionItemResponseItemsListing>[];
+  static List<GetWeb3CollectionItemResponseItemsListing> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3CollectionItemResponseItemsListing>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3CollectionItemResponseItemsListing.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWeb3CollectionItemResponseItemsListing> mapFromJson(dynamic json) {
     final map = <String, GetWeb3CollectionItemResponseItemsListing>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWeb3CollectionItemResponseItemsListing.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWeb3CollectionItemResponseItemsListing.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWeb3CollectionItemResponseItemsListing-objects as value to a dart map
-  static Map<String, List<GetWeb3CollectionItemResponseItemsListing>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWeb3CollectionItemResponseItemsListing>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWeb3CollectionItemResponseItemsListing>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWeb3CollectionItemResponseItemsListing.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWeb3CollectionItemResponseItemsListing.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'orderHash',
+    'priceWei',
+  };
 }
 

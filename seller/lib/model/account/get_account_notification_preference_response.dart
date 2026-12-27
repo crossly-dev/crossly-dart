@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -22,30 +22,32 @@ class GetAccountNotificationPreferenceResponse {
 
   List<GetAccountNotificationPreferenceResponseGroups> groups;
 
-  GetAccountNotificationPreferenceResponseSchedule schedule;
+  GetAccountNotificationPreferenceResponseSchedule? schedule;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAccountNotificationPreferenceResponse &&
-     other.channels == channels &&
-     other.groups == groups &&
-     other.schedule == schedule;
+    _deepEquality.equals(other.channels, channels) &&
+    _deepEquality.equals(other.groups, groups) &&
+    other.schedule == schedule;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (channels == null ? 0 : channels.hashCode) +
-    (groups == null ? 0 : groups.hashCode) +
-    (schedule == null ? 0 : schedule.hashCode);
+    // ignore: unnecessary_parenthesis
+    (channels.hashCode) +
+    (groups.hashCode) +
+    (schedule == null ? 0 : schedule!.hashCode);
 
   @override
   String toString() => 'GetAccountNotificationPreferenceResponse[channels=$channels, groups=$groups, schedule=$schedule]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'channels'] = channels;
-      json[r'groups'] = groups;
-    if (schedule != null) {
-      json[r'schedule'] = schedule;
+      json[r'channels'] = this.channels;
+      json[r'groups'] = this.groups;
+    if (this.schedule != null) {
+      json[r'schedule'] = this.schedule;
+    } else {
+      json[r'schedule'] = null;
     }
     return json;
   }
@@ -53,9 +55,21 @@ class GetAccountNotificationPreferenceResponse {
   /// Returns a new [GetAccountNotificationPreferenceResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAccountNotificationPreferenceResponse fromJson(dynamic value) {
+  static GetAccountNotificationPreferenceResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'channels'), 'Required key "GetAccountNotificationPreferenceResponse[channels]" is missing from JSON.');
+        assert(json[r'channels'] != null, 'Required key "GetAccountNotificationPreferenceResponse[channels]" has a null value in JSON.');
+        assert(json.containsKey(r'groups'), 'Required key "GetAccountNotificationPreferenceResponse[groups]" is missing from JSON.');
+        assert(json[r'groups'] != null, 'Required key "GetAccountNotificationPreferenceResponse[groups]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAccountNotificationPreferenceResponse(
         channels: GetAccountNotificationPreferenceResponseChannelsItem.listFromJson(json[r'channels']),
         groups: GetAccountNotificationPreferenceResponseGroups.listFromJson(json[r'groups']),
@@ -65,36 +79,50 @@ class GetAccountNotificationPreferenceResponse {
     return null;
   }
 
-  static List<GetAccountNotificationPreferenceResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAccountNotificationPreferenceResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAccountNotificationPreferenceResponse>[];
+  static List<GetAccountNotificationPreferenceResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAccountNotificationPreferenceResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAccountNotificationPreferenceResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAccountNotificationPreferenceResponse> mapFromJson(dynamic json) {
     final map = <String, GetAccountNotificationPreferenceResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAccountNotificationPreferenceResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAccountNotificationPreferenceResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAccountNotificationPreferenceResponse-objects as value to a dart map
-  static Map<String, List<GetAccountNotificationPreferenceResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAccountNotificationPreferenceResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAccountNotificationPreferenceResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAccountNotificationPreferenceResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAccountNotificationPreferenceResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'channels',
+    'groups',
+  };
 }
 

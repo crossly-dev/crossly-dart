@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -16,24 +16,26 @@ class GetProductionDesignPrefResponse {
     this.prefs,
   });
 
-  GetProductionDesignPrefResponsePrefs prefs;
+  GetProductionDesignPrefResponsePrefs? prefs;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetProductionDesignPrefResponse &&
-     other.prefs == prefs;
+    other.prefs == prefs;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (prefs == null ? 0 : prefs.hashCode);
+    // ignore: unnecessary_parenthesis
+    (prefs == null ? 0 : prefs!.hashCode);
 
   @override
   String toString() => 'GetProductionDesignPrefResponse[prefs=$prefs]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (prefs != null) {
-      json[r'prefs'] = prefs;
+    if (this.prefs != null) {
+      json[r'prefs'] = this.prefs;
+    } else {
+      json[r'prefs'] = null;
     }
     return json;
   }
@@ -41,9 +43,17 @@ class GetProductionDesignPrefResponse {
   /// Returns a new [GetProductionDesignPrefResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetProductionDesignPrefResponse fromJson(dynamic value) {
+  static GetProductionDesignPrefResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetProductionDesignPrefResponse(
         prefs: GetProductionDesignPrefResponsePrefs.fromJson(json[r'prefs']),
       );
@@ -51,36 +61,48 @@ class GetProductionDesignPrefResponse {
     return null;
   }
 
-  static List<GetProductionDesignPrefResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetProductionDesignPrefResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetProductionDesignPrefResponse>[];
+  static List<GetProductionDesignPrefResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetProductionDesignPrefResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetProductionDesignPrefResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetProductionDesignPrefResponse> mapFromJson(dynamic json) {
     final map = <String, GetProductionDesignPrefResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetProductionDesignPrefResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetProductionDesignPrefResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetProductionDesignPrefResponse-objects as value to a dart map
-  static Map<String, List<GetProductionDesignPrefResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetProductionDesignPrefResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetProductionDesignPrefResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetProductionDesignPrefResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetProductionDesignPrefResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

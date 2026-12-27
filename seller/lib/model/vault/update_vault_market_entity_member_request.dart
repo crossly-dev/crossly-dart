@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -15,41 +15,47 @@ class UpdateVaultMarketEntityMemberRequest {
   UpdateVaultMarketEntityMemberRequest({
     this.role,
     this.limits,
-    this.subaccountIds,
+    this.subaccountIds = const [],
   });
 
-  UpdateVaultMarketEntityMemberRequestRoleEnum role;
+  UpdateVaultMarketEntityMemberRequestRoleEnum? role;
 
-  CreateVaultMarketEntityMemberRequestLimits limits;
+  CreateVaultMarketEntityMemberRequestLimits? limits;
 
-  List<String> subaccountIds;
+  List<String>? subaccountIds;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateVaultMarketEntityMemberRequest &&
-     other.role == role &&
-     other.limits == limits &&
-     other.subaccountIds == subaccountIds;
+    other.role == role &&
+    other.limits == limits &&
+    _deepEquality.equals(other.subaccountIds, subaccountIds);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (role == null ? 0 : role.hashCode) +
-    (limits == null ? 0 : limits.hashCode) +
-    (subaccountIds == null ? 0 : subaccountIds.hashCode);
+    // ignore: unnecessary_parenthesis
+    (role == null ? 0 : role!.hashCode) +
+    (limits == null ? 0 : limits!.hashCode) +
+    (subaccountIds == null ? 0 : subaccountIds!.hashCode);
 
   @override
   String toString() => 'UpdateVaultMarketEntityMemberRequest[role=$role, limits=$limits, subaccountIds=$subaccountIds]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (role != null) {
-      json[r'role'] = role;
+    if (this.role != null) {
+      json[r'role'] = this.role;
+    } else {
+      json[r'role'] = null;
     }
-    if (limits != null) {
-      json[r'limits'] = limits;
+    if (this.limits != null) {
+      json[r'limits'] = this.limits;
+    } else {
+      json[r'limits'] = null;
     }
-    if (subaccountIds != null) {
-      json[r'subaccountIds'] = subaccountIds;
+    if (this.subaccountIds != null) {
+      json[r'subaccountIds'] = this.subaccountIds;
+    } else {
+      json[r'subaccountIds'] = null;
     }
     return json;
   }
@@ -57,88 +63,112 @@ class UpdateVaultMarketEntityMemberRequest {
   /// Returns a new [UpdateVaultMarketEntityMemberRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateVaultMarketEntityMemberRequest fromJson(dynamic value) {
+  static UpdateVaultMarketEntityMemberRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateVaultMarketEntityMemberRequest(
         role: UpdateVaultMarketEntityMemberRequestRoleEnum.fromJson(json[r'role']),
         limits: CreateVaultMarketEntityMemberRequestLimits.fromJson(json[r'limits']),
-        subaccountIds: json[r'subaccountIds'] is List
-          ? (json[r'subaccountIds'] as List).cast<String>()
-          : null,
+        subaccountIds: json[r'subaccountIds'] is Iterable
+            ? (json[r'subaccountIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<UpdateVaultMarketEntityMemberRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateVaultMarketEntityMemberRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateVaultMarketEntityMemberRequest>[];
+  static List<UpdateVaultMarketEntityMemberRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateVaultMarketEntityMemberRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateVaultMarketEntityMemberRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateVaultMarketEntityMemberRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateVaultMarketEntityMemberRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateVaultMarketEntityMemberRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateVaultMarketEntityMemberRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateVaultMarketEntityMemberRequest-objects as value to a dart map
-  static Map<String, List<UpdateVaultMarketEntityMemberRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateVaultMarketEntityMemberRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateVaultMarketEntityMemberRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateVaultMarketEntityMemberRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateVaultMarketEntityMemberRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class UpdateVaultMarketEntityMemberRequestRoleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateVaultMarketEntityMemberRequestRoleEnum._(this.value);
+enum UpdateVaultMarketEntityMemberRequestRoleEnum {
+  viewer._(r'viewer'),
+  trader._(r'trader'),
+  admin._(r'admin'),
+  ops._(r'ops'),
+  risk._(r'risk'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateVaultMarketEntityMemberRequestRoleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const viewer = UpdateVaultMarketEntityMemberRequestRoleEnum._(r'viewer');
-  static const trader = UpdateVaultMarketEntityMemberRequestRoleEnum._(r'trader');
-  static const admin = UpdateVaultMarketEntityMemberRequestRoleEnum._(r'admin');
-  static const ops = UpdateVaultMarketEntityMemberRequestRoleEnum._(r'ops');
-  static const risk = UpdateVaultMarketEntityMemberRequestRoleEnum._(r'risk');
+  /// Returns the instance of [UpdateVaultMarketEntityMemberRequestRoleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateVaultMarketEntityMemberRequestRoleEnum? fromJson(dynamic value) => UpdateVaultMarketEntityMemberRequestRoleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateVaultMarketEntityMemberRequestRoleEnum].
-  static const values = <UpdateVaultMarketEntityMemberRequestRoleEnum>[
-    viewer,
-    trader,
-    admin,
-    ops,
-    risk,
-  ];
-
-  static UpdateVaultMarketEntityMemberRequestRoleEnum fromJson(dynamic value) =>
-    UpdateVaultMarketEntityMemberRequestRoleEnumTypeTransformer().decode(value);
-
-  static List<UpdateVaultMarketEntityMemberRequestRoleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateVaultMarketEntityMemberRequestRoleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateVaultMarketEntityMemberRequestRoleEnum>[];
+  /// Returns a [List] containing instances of [UpdateVaultMarketEntityMemberRequestRoleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateVaultMarketEntityMemberRequestRoleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateVaultMarketEntityMemberRequestRoleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateVaultMarketEntityMemberRequestRoleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateVaultMarketEntityMemberRequestRoleEnum] to String,
@@ -148,9 +178,10 @@ class UpdateVaultMarketEntityMemberRequestRoleEnumTypeTransformer {
 
   const UpdateVaultMarketEntityMemberRequestRoleEnumTypeTransformer._();
 
-  String encode(UpdateVaultMarketEntityMemberRequestRoleEnum data) => data.value;
+  String encode(UpdateVaultMarketEntityMemberRequestRoleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateVaultMarketEntityMemberRequestRoleEnum.
+  /// Returns the instance of [UpdateVaultMarketEntityMemberRequestRoleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -158,16 +189,19 @@ class UpdateVaultMarketEntityMemberRequestRoleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateVaultMarketEntityMemberRequestRoleEnum decode(dynamic data, {bool allowNull}) {
+  UpdateVaultMarketEntityMemberRequestRoleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateVaultMarketEntityMemberRequestRoleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'viewer': return UpdateVaultMarketEntityMemberRequestRoleEnum.viewer;
         case r'trader': return UpdateVaultMarketEntityMemberRequestRoleEnum.trader;
         case r'admin': return UpdateVaultMarketEntityMemberRequestRoleEnum.admin;
         case r'ops': return UpdateVaultMarketEntityMemberRequestRoleEnum.ops;
         case r'risk': return UpdateVaultMarketEntityMemberRequestRoleEnum.risk;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -175,8 +209,8 @@ class UpdateVaultMarketEntityMemberRequestRoleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateVaultMarketEntityMemberRequestRoleEnumTypeTransformer] instance.
-  static UpdateVaultMarketEntityMemberRequestRoleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateVaultMarketEntityMemberRequestRoleEnumTypeTransformer? _instance;
 }
 
 

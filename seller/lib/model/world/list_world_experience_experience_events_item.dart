@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,17 +13,17 @@ part of openapi.api;
 class ListWorldExperienceExperienceEventsItem {
   /// Returns a new [ListWorldExperienceExperienceEventsItem] instance.
   ListWorldExperienceExperienceEventsItem({
-    @required this.id,
-    @required this.experienceId,
+    required this.id,
+    required this.experienceId,
     this.placeId,
     this.liveEventId,
-    @required this.title,
-    @required this.description,
+    required this.title,
+    required this.description,
     this.thumbnailUrl,
-    @required this.startsAt,
-    @required this.endsAt,
-    @required this.status,
-    @required this.rsvpCount,
+    required this.startsAt,
+    required this.endsAt,
+    required this.status,
+    required this.rsvpCount,
     this.going,
   });
 
@@ -31,15 +31,15 @@ class ListWorldExperienceExperienceEventsItem {
 
   String experienceId;
 
-  String placeId;
+  String? placeId;
 
-  String liveEventId;
+  String? liveEventId;
 
   String title;
 
   String description;
 
-  String thumbnailUrl;
+  String? thumbnailUrl;
 
   String startsAt;
 
@@ -50,63 +50,71 @@ class ListWorldExperienceExperienceEventsItem {
   num rsvpCount;
 
   /// Signed-in reader only: whether they RSVPed.
-  bool going;
+  bool? going;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldExperienceExperienceEventsItem &&
-     other.id == id &&
-     other.experienceId == experienceId &&
-     other.placeId == placeId &&
-     other.liveEventId == liveEventId &&
-     other.title == title &&
-     other.description == description &&
-     other.thumbnailUrl == thumbnailUrl &&
-     other.startsAt == startsAt &&
-     other.endsAt == endsAt &&
-     other.status == status &&
-     other.rsvpCount == rsvpCount &&
-     other.going == going;
+    other.id == id &&
+    other.experienceId == experienceId &&
+    other.placeId == placeId &&
+    other.liveEventId == liveEventId &&
+    other.title == title &&
+    other.description == description &&
+    other.thumbnailUrl == thumbnailUrl &&
+    other.startsAt == startsAt &&
+    other.endsAt == endsAt &&
+    other.status == status &&
+    other.rsvpCount == rsvpCount &&
+    other.going == going;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (experienceId == null ? 0 : experienceId.hashCode) +
-    (placeId == null ? 0 : placeId.hashCode) +
-    (liveEventId == null ? 0 : liveEventId.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (thumbnailUrl == null ? 0 : thumbnailUrl.hashCode) +
-    (startsAt == null ? 0 : startsAt.hashCode) +
-    (endsAt == null ? 0 : endsAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (rsvpCount == null ? 0 : rsvpCount.hashCode) +
-    (going == null ? 0 : going.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (experienceId.hashCode) +
+    (placeId == null ? 0 : placeId!.hashCode) +
+    (liveEventId == null ? 0 : liveEventId!.hashCode) +
+    (title.hashCode) +
+    (description.hashCode) +
+    (thumbnailUrl == null ? 0 : thumbnailUrl!.hashCode) +
+    (startsAt.hashCode) +
+    (endsAt.hashCode) +
+    (status.hashCode) +
+    (rsvpCount.hashCode) +
+    (going == null ? 0 : going!.hashCode);
 
   @override
   String toString() => 'ListWorldExperienceExperienceEventsItem[id=$id, experienceId=$experienceId, placeId=$placeId, liveEventId=$liveEventId, title=$title, description=$description, thumbnailUrl=$thumbnailUrl, startsAt=$startsAt, endsAt=$endsAt, status=$status, rsvpCount=$rsvpCount, going=$going]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'experienceId'] = experienceId;
-    if (placeId != null) {
-      json[r'placeId'] = placeId;
+      json[r'id'] = this.id;
+      json[r'experienceId'] = this.experienceId;
+    if (this.placeId != null) {
+      json[r'placeId'] = this.placeId;
+    } else {
+      json[r'placeId'] = null;
     }
-    if (liveEventId != null) {
-      json[r'liveEventId'] = liveEventId;
+    if (this.liveEventId != null) {
+      json[r'liveEventId'] = this.liveEventId;
+    } else {
+      json[r'liveEventId'] = null;
     }
-      json[r'title'] = title;
-      json[r'description'] = description;
-    if (thumbnailUrl != null) {
-      json[r'thumbnailUrl'] = thumbnailUrl;
+      json[r'title'] = this.title;
+      json[r'description'] = this.description;
+    if (this.thumbnailUrl != null) {
+      json[r'thumbnailUrl'] = this.thumbnailUrl;
+    } else {
+      json[r'thumbnailUrl'] = null;
     }
-      json[r'startsAt'] = startsAt;
-      json[r'endsAt'] = endsAt;
-      json[r'status'] = status;
-      json[r'rsvpCount'] = rsvpCount;
-    if (going != null) {
-      json[r'going'] = going;
+      json[r'startsAt'] = this.startsAt;
+      json[r'endsAt'] = this.endsAt;
+      json[r'status'] = this.status;
+      json[r'rsvpCount'] = this.rsvpCount;
+    if (this.going != null) {
+      json[r'going'] = this.going;
+    } else {
+      json[r'going'] = null;
     }
     return json;
   }
@@ -114,95 +122,142 @@ class ListWorldExperienceExperienceEventsItem {
   /// Returns a new [ListWorldExperienceExperienceEventsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldExperienceExperienceEventsItem fromJson(dynamic value) {
+  static ListWorldExperienceExperienceEventsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListWorldExperienceExperienceEventsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListWorldExperienceExperienceEventsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'experienceId'), 'Required key "ListWorldExperienceExperienceEventsItem[experienceId]" is missing from JSON.');
+        assert(json[r'experienceId'] != null, 'Required key "ListWorldExperienceExperienceEventsItem[experienceId]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "ListWorldExperienceExperienceEventsItem[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "ListWorldExperienceExperienceEventsItem[title]" has a null value in JSON.');
+        assert(json.containsKey(r'description'), 'Required key "ListWorldExperienceExperienceEventsItem[description]" is missing from JSON.');
+        assert(json[r'description'] != null, 'Required key "ListWorldExperienceExperienceEventsItem[description]" has a null value in JSON.');
+        assert(json.containsKey(r'startsAt'), 'Required key "ListWorldExperienceExperienceEventsItem[startsAt]" is missing from JSON.');
+        assert(json[r'startsAt'] != null, 'Required key "ListWorldExperienceExperienceEventsItem[startsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'endsAt'), 'Required key "ListWorldExperienceExperienceEventsItem[endsAt]" is missing from JSON.');
+        assert(json[r'endsAt'] != null, 'Required key "ListWorldExperienceExperienceEventsItem[endsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListWorldExperienceExperienceEventsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListWorldExperienceExperienceEventsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'rsvpCount'), 'Required key "ListWorldExperienceExperienceEventsItem[rsvpCount]" is missing from JSON.');
+        assert(json[r'rsvpCount'] != null, 'Required key "ListWorldExperienceExperienceEventsItem[rsvpCount]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorldExperienceExperienceEventsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        experienceId: mapValueOfType<String>(json, r'experienceId'),
+        id: mapValueOfType<String>(json, r'id')!,
+        experienceId: mapValueOfType<String>(json, r'experienceId')!,
         placeId: mapValueOfType<String>(json, r'placeId'),
         liveEventId: mapValueOfType<String>(json, r'liveEventId'),
-        title: mapValueOfType<String>(json, r'title'),
-        description: mapValueOfType<String>(json, r'description'),
+        title: mapValueOfType<String>(json, r'title')!,
+        description: mapValueOfType<String>(json, r'description')!,
         thumbnailUrl: mapValueOfType<String>(json, r'thumbnailUrl'),
-        startsAt: mapValueOfType<String>(json, r'startsAt'),
-        endsAt: mapValueOfType<String>(json, r'endsAt'),
-        status: ListWorldExperienceExperienceEventsItemStatusEnum.fromJson(json[r'status']),
-        rsvpCount: json[r'rsvpCount'] == null
-          ? null
-          : num.parse(json[r'rsvpCount'].toString()),
+        startsAt: mapValueOfType<String>(json, r'startsAt')!,
+        endsAt: mapValueOfType<String>(json, r'endsAt')!,
+        status: ListWorldExperienceExperienceEventsItemStatusEnum.fromJson(json[r'status'])!,
+        rsvpCount: num.parse('${json[r'rsvpCount']}'),
         going: mapValueOfType<bool>(json, r'going'),
       );
     }
     return null;
   }
 
-  static List<ListWorldExperienceExperienceEventsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldExperienceExperienceEventsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldExperienceExperienceEventsItem>[];
+  static List<ListWorldExperienceExperienceEventsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldExperienceExperienceEventsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldExperienceExperienceEventsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldExperienceExperienceEventsItem> mapFromJson(dynamic json) {
     final map = <String, ListWorldExperienceExperienceEventsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldExperienceExperienceEventsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldExperienceExperienceEventsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldExperienceExperienceEventsItem-objects as value to a dart map
-  static Map<String, List<ListWorldExperienceExperienceEventsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldExperienceExperienceEventsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldExperienceExperienceEventsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldExperienceExperienceEventsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldExperienceExperienceEventsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'experienceId',
+    'title',
+    'description',
+    'startsAt',
+    'endsAt',
+    'status',
+    'rsvpCount',
+  };
 }
 
 
-class ListWorldExperienceExperienceEventsItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWorldExperienceExperienceEventsItemStatusEnum._(this.value);
+enum ListWorldExperienceExperienceEventsItemStatusEnum {
+  live._(r'live'),
+  cancelled._(r'cancelled'),
+  scheduled._(r'scheduled'),
+  ended._(r'ended'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWorldExperienceExperienceEventsItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const live = ListWorldExperienceExperienceEventsItemStatusEnum._(r'live');
-  static const cancelled = ListWorldExperienceExperienceEventsItemStatusEnum._(r'cancelled');
-  static const scheduled = ListWorldExperienceExperienceEventsItemStatusEnum._(r'scheduled');
-  static const ended = ListWorldExperienceExperienceEventsItemStatusEnum._(r'ended');
+  /// Returns the instance of [ListWorldExperienceExperienceEventsItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWorldExperienceExperienceEventsItemStatusEnum? fromJson(dynamic value) => ListWorldExperienceExperienceEventsItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWorldExperienceExperienceEventsItemStatusEnum].
-  static const values = <ListWorldExperienceExperienceEventsItemStatusEnum>[
-    live,
-    cancelled,
-    scheduled,
-    ended,
-  ];
-
-  static ListWorldExperienceExperienceEventsItemStatusEnum fromJson(dynamic value) =>
-    ListWorldExperienceExperienceEventsItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListWorldExperienceExperienceEventsItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldExperienceExperienceEventsItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldExperienceExperienceEventsItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListWorldExperienceExperienceEventsItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWorldExperienceExperienceEventsItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldExperienceExperienceEventsItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldExperienceExperienceEventsItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWorldExperienceExperienceEventsItemStatusEnum] to String,
@@ -212,9 +267,10 @@ class ListWorldExperienceExperienceEventsItemStatusEnumTypeTransformer {
 
   const ListWorldExperienceExperienceEventsItemStatusEnumTypeTransformer._();
 
-  String encode(ListWorldExperienceExperienceEventsItemStatusEnum data) => data.value;
+  String encode(ListWorldExperienceExperienceEventsItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWorldExperienceExperienceEventsItemStatusEnum.
+  /// Returns the instance of [ListWorldExperienceExperienceEventsItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -222,15 +278,18 @@ class ListWorldExperienceExperienceEventsItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWorldExperienceExperienceEventsItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListWorldExperienceExperienceEventsItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWorldExperienceExperienceEventsItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'live': return ListWorldExperienceExperienceEventsItemStatusEnum.live;
         case r'cancelled': return ListWorldExperienceExperienceEventsItemStatusEnum.cancelled;
         case r'scheduled': return ListWorldExperienceExperienceEventsItemStatusEnum.scheduled;
         case r'ended': return ListWorldExperienceExperienceEventsItemStatusEnum.ended;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -238,8 +297,8 @@ class ListWorldExperienceExperienceEventsItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWorldExperienceExperienceEventsItemStatusEnumTypeTransformer] instance.
-  static ListWorldExperienceExperienceEventsItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWorldExperienceExperienceEventsItemStatusEnumTypeTransformer? _instance;
 }
 
 

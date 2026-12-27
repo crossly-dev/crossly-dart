@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class UpdateInboxSettingRequestAutoAssignRules {
   /// Returns a new [UpdateInboxSettingRequestAutoAssignRules] instance.
   UpdateInboxSettingRequestAutoAssignRules({
-    @required this.assigneeUserId,
+    required this.assigneeUserId,
     this.id,
     this.platform,
     this.label,
@@ -21,41 +21,53 @@ class UpdateInboxSettingRequestAutoAssignRules {
 
   String assigneeUserId;
 
-  String id;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? id;
 
-  String platform;
+  String? platform;
 
-  String label;
+  String? label;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateInboxSettingRequestAutoAssignRules &&
-     other.assigneeUserId == assigneeUserId &&
-     other.id == id &&
-     other.platform == platform &&
-     other.label == label;
+    other.assigneeUserId == assigneeUserId &&
+    other.id == id &&
+    other.platform == platform &&
+    other.label == label;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (assigneeUserId == null ? 0 : assigneeUserId.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (label == null ? 0 : label.hashCode);
+    // ignore: unnecessary_parenthesis
+    (assigneeUserId.hashCode) +
+    (id == null ? 0 : id!.hashCode) +
+    (platform == null ? 0 : platform!.hashCode) +
+    (label == null ? 0 : label!.hashCode);
 
   @override
   String toString() => 'UpdateInboxSettingRequestAutoAssignRules[assigneeUserId=$assigneeUserId, id=$id, platform=$platform, label=$label]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'assigneeUserId'] = assigneeUserId;
-    if (id != null) {
-      json[r'id'] = id;
+      json[r'assigneeUserId'] = this.assigneeUserId;
+    if (this.id != null) {
+      json[r'id'] = this.id;
+    } else {
+      json[r'id'] = null;
     }
-    if (platform != null) {
-      json[r'platform'] = platform;
+    if (this.platform != null) {
+      json[r'platform'] = this.platform;
+    } else {
+      json[r'platform'] = null;
     }
-    if (label != null) {
-      json[r'label'] = label;
+    if (this.label != null) {
+      json[r'label'] = this.label;
+    } else {
+      json[r'label'] = null;
     }
     return json;
   }
@@ -63,11 +75,21 @@ class UpdateInboxSettingRequestAutoAssignRules {
   /// Returns a new [UpdateInboxSettingRequestAutoAssignRules] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateInboxSettingRequestAutoAssignRules fromJson(dynamic value) {
+  static UpdateInboxSettingRequestAutoAssignRules? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'assigneeUserId'), 'Required key "UpdateInboxSettingRequestAutoAssignRules[assigneeUserId]" is missing from JSON.');
+        assert(json[r'assigneeUserId'] != null, 'Required key "UpdateInboxSettingRequestAutoAssignRules[assigneeUserId]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateInboxSettingRequestAutoAssignRules(
-        assigneeUserId: mapValueOfType<String>(json, r'assigneeUserId'),
+        assigneeUserId: mapValueOfType<String>(json, r'assigneeUserId')!,
         id: mapValueOfType<String>(json, r'id'),
         platform: mapValueOfType<String>(json, r'platform'),
         label: mapValueOfType<String>(json, r'label'),
@@ -76,36 +98,49 @@ class UpdateInboxSettingRequestAutoAssignRules {
     return null;
   }
 
-  static List<UpdateInboxSettingRequestAutoAssignRules> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateInboxSettingRequestAutoAssignRules.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateInboxSettingRequestAutoAssignRules>[];
+  static List<UpdateInboxSettingRequestAutoAssignRules> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateInboxSettingRequestAutoAssignRules>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateInboxSettingRequestAutoAssignRules.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateInboxSettingRequestAutoAssignRules> mapFromJson(dynamic json) {
     final map = <String, UpdateInboxSettingRequestAutoAssignRules>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateInboxSettingRequestAutoAssignRules.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateInboxSettingRequestAutoAssignRules.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateInboxSettingRequestAutoAssignRules-objects as value to a dart map
-  static Map<String, List<UpdateInboxSettingRequestAutoAssignRules>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateInboxSettingRequestAutoAssignRules>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateInboxSettingRequestAutoAssignRules>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateInboxSettingRequestAutoAssignRules.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateInboxSettingRequestAutoAssignRules.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'assigneeUserId',
+  };
 }
 

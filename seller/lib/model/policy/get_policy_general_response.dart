@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class GetPolicyGeneralResponse {
   /// Returns a new [GetPolicyGeneralResponse] instance.
   GetPolicyGeneralResponse({
-    @required this.vacation,
+    required this.vacation,
   });
 
   GetPolicyGeneralResponseVacation vacation;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetPolicyGeneralResponse &&
-     other.vacation == vacation;
+    other.vacation == vacation;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (vacation == null ? 0 : vacation.hashCode);
+    // ignore: unnecessary_parenthesis
+    (vacation.hashCode);
 
   @override
   String toString() => 'GetPolicyGeneralResponse[vacation=$vacation]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'vacation'] = vacation;
+      json[r'vacation'] = this.vacation;
     return json;
   }
 
   /// Returns a new [GetPolicyGeneralResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetPolicyGeneralResponse fromJson(dynamic value) {
+  static GetPolicyGeneralResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'vacation'), 'Required key "GetPolicyGeneralResponse[vacation]" is missing from JSON.');
+        assert(json[r'vacation'] != null, 'Required key "GetPolicyGeneralResponse[vacation]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetPolicyGeneralResponse(
-        vacation: GetPolicyGeneralResponseVacation.fromJson(json[r'vacation']),
+        vacation: GetPolicyGeneralResponseVacation.fromJson(json[r'vacation'])!,
       );
     }
     return null;
   }
 
-  static List<GetPolicyGeneralResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetPolicyGeneralResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetPolicyGeneralResponse>[];
+  static List<GetPolicyGeneralResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetPolicyGeneralResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetPolicyGeneralResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetPolicyGeneralResponse> mapFromJson(dynamic json) {
     final map = <String, GetPolicyGeneralResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetPolicyGeneralResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetPolicyGeneralResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetPolicyGeneralResponse-objects as value to a dart map
-  static Map<String, List<GetPolicyGeneralResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetPolicyGeneralResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetPolicyGeneralResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetPolicyGeneralResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetPolicyGeneralResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'vacation',
+  };
 }
 

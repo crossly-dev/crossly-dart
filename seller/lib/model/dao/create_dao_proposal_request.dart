@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class CreateDaoProposalRequest {
   /// Returns a new [CreateDaoProposalRequest] instance.
   CreateDaoProposalRequest({
-    @required this.subjectId,
-    @required this.title,
-    @required this.body,
-    @required this.beneficiaryKind,
+    required this.subjectId,
+    required this.title,
+    required this.body,
+    required this.beneficiaryKind,
     this.beneficiaryNote,
     this.requestedBaseUnits,
     this.proposalKind,
@@ -34,78 +34,118 @@ class CreateDaoProposalRequest {
 
   CreateDaoProposalRequestBeneficiaryKindEnum beneficiaryKind;
 
-  String beneficiaryNote;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? beneficiaryNote;
 
-  String requestedBaseUnits;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? requestedBaseUnits;
 
-  CreateDaoProposalRequestProposalKindEnum proposalKind;
+  CreateDaoProposalRequestProposalKindEnum? proposalKind;
 
   Map<String, Object> params;
 
-  num quorumBps;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? quorumBps;
 
-  num passThresholdBps;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? passThresholdBps;
 
-  CreateDaoProposalRequestCharityGoal charityGoal;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateDaoProposalRequestCharityGoal? charityGoal;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateDaoProposalRequest &&
-     other.subjectId == subjectId &&
-     other.title == title &&
-     other.body == body &&
-     other.beneficiaryKind == beneficiaryKind &&
-     other.beneficiaryNote == beneficiaryNote &&
-     other.requestedBaseUnits == requestedBaseUnits &&
-     other.proposalKind == proposalKind &&
-     other.params == params &&
-     other.quorumBps == quorumBps &&
-     other.passThresholdBps == passThresholdBps &&
-     other.charityGoal == charityGoal;
+    other.subjectId == subjectId &&
+    other.title == title &&
+    other.body == body &&
+    other.beneficiaryKind == beneficiaryKind &&
+    other.beneficiaryNote == beneficiaryNote &&
+    other.requestedBaseUnits == requestedBaseUnits &&
+    other.proposalKind == proposalKind &&
+    _deepEquality.equals(other.params, params) &&
+    other.quorumBps == quorumBps &&
+    other.passThresholdBps == passThresholdBps &&
+    other.charityGoal == charityGoal;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (subjectId == null ? 0 : subjectId.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (body == null ? 0 : body.hashCode) +
-    (beneficiaryKind == null ? 0 : beneficiaryKind.hashCode) +
-    (beneficiaryNote == null ? 0 : beneficiaryNote.hashCode) +
-    (requestedBaseUnits == null ? 0 : requestedBaseUnits.hashCode) +
-    (proposalKind == null ? 0 : proposalKind.hashCode) +
-    (params == null ? 0 : params.hashCode) +
-    (quorumBps == null ? 0 : quorumBps.hashCode) +
-    (passThresholdBps == null ? 0 : passThresholdBps.hashCode) +
-    (charityGoal == null ? 0 : charityGoal.hashCode);
+    // ignore: unnecessary_parenthesis
+    (subjectId.hashCode) +
+    (title.hashCode) +
+    (body.hashCode) +
+    (beneficiaryKind.hashCode) +
+    (beneficiaryNote == null ? 0 : beneficiaryNote!.hashCode) +
+    (requestedBaseUnits == null ? 0 : requestedBaseUnits!.hashCode) +
+    (proposalKind == null ? 0 : proposalKind!.hashCode) +
+    (params.hashCode) +
+    (quorumBps == null ? 0 : quorumBps!.hashCode) +
+    (passThresholdBps == null ? 0 : passThresholdBps!.hashCode) +
+    (charityGoal == null ? 0 : charityGoal!.hashCode);
 
   @override
   String toString() => 'CreateDaoProposalRequest[subjectId=$subjectId, title=$title, body=$body, beneficiaryKind=$beneficiaryKind, beneficiaryNote=$beneficiaryNote, requestedBaseUnits=$requestedBaseUnits, proposalKind=$proposalKind, params=$params, quorumBps=$quorumBps, passThresholdBps=$passThresholdBps, charityGoal=$charityGoal]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'subjectId'] = subjectId;
-      json[r'title'] = title;
-      json[r'body'] = body;
-      json[r'beneficiaryKind'] = beneficiaryKind;
-    if (beneficiaryNote != null) {
-      json[r'beneficiaryNote'] = beneficiaryNote;
+      json[r'subjectId'] = this.subjectId;
+      json[r'title'] = this.title;
+      json[r'body'] = this.body;
+      json[r'beneficiaryKind'] = this.beneficiaryKind;
+    if (this.beneficiaryNote != null) {
+      json[r'beneficiaryNote'] = this.beneficiaryNote;
+    } else {
+      json[r'beneficiaryNote'] = null;
     }
-    if (requestedBaseUnits != null) {
-      json[r'requestedBaseUnits'] = requestedBaseUnits;
+    if (this.requestedBaseUnits != null) {
+      json[r'requestedBaseUnits'] = this.requestedBaseUnits;
+    } else {
+      json[r'requestedBaseUnits'] = null;
     }
-    if (proposalKind != null) {
-      json[r'proposalKind'] = proposalKind;
+    if (this.proposalKind != null) {
+      json[r'proposalKind'] = this.proposalKind;
+    } else {
+      json[r'proposalKind'] = null;
     }
-    if (params != null) {
-      json[r'params'] = params;
+      json[r'params'] = this.params;
+    if (this.quorumBps != null) {
+      json[r'quorumBps'] = this.quorumBps;
+    } else {
+      json[r'quorumBps'] = null;
     }
-    if (quorumBps != null) {
-      json[r'quorumBps'] = quorumBps;
+    if (this.passThresholdBps != null) {
+      json[r'passThresholdBps'] = this.passThresholdBps;
+    } else {
+      json[r'passThresholdBps'] = null;
     }
-    if (passThresholdBps != null) {
-      json[r'passThresholdBps'] = passThresholdBps;
-    }
-    if (charityGoal != null) {
-      json[r'charityGoal'] = charityGoal;
+    if (this.charityGoal != null) {
+      json[r'charityGoal'] = this.charityGoal;
+    } else {
+      json[r'charityGoal'] = null;
     }
     return json;
   }
@@ -113,100 +153,135 @@ class CreateDaoProposalRequest {
   /// Returns a new [CreateDaoProposalRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateDaoProposalRequest fromJson(dynamic value) {
+  static CreateDaoProposalRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'subjectId'), 'Required key "CreateDaoProposalRequest[subjectId]" is missing from JSON.');
+        assert(json[r'subjectId'] != null, 'Required key "CreateDaoProposalRequest[subjectId]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "CreateDaoProposalRequest[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "CreateDaoProposalRequest[title]" has a null value in JSON.');
+        assert(json.containsKey(r'body'), 'Required key "CreateDaoProposalRequest[body]" is missing from JSON.');
+        assert(json[r'body'] != null, 'Required key "CreateDaoProposalRequest[body]" has a null value in JSON.');
+        assert(json.containsKey(r'beneficiaryKind'), 'Required key "CreateDaoProposalRequest[beneficiaryKind]" is missing from JSON.');
+        assert(json[r'beneficiaryKind'] != null, 'Required key "CreateDaoProposalRequest[beneficiaryKind]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateDaoProposalRequest(
-        subjectId: mapValueOfType<String>(json, r'subjectId'),
-        title: mapValueOfType<String>(json, r'title'),
-        body: mapValueOfType<String>(json, r'body'),
-        beneficiaryKind: CreateDaoProposalRequestBeneficiaryKindEnum.fromJson(json[r'beneficiaryKind']),
+        subjectId: mapValueOfType<String>(json, r'subjectId')!,
+        title: mapValueOfType<String>(json, r'title')!,
+        body: mapValueOfType<String>(json, r'body')!,
+        beneficiaryKind: CreateDaoProposalRequestBeneficiaryKindEnum.fromJson(json[r'beneficiaryKind'])!,
         beneficiaryNote: mapValueOfType<String>(json, r'beneficiaryNote'),
         requestedBaseUnits: mapValueOfType<String>(json, r'requestedBaseUnits'),
         proposalKind: CreateDaoProposalRequestProposalKindEnum.fromJson(json[r'proposalKind']),
-        params: mapValueOfType<Map<String, Object>>(json, r'params'),
+        params: mapCastOfType<String, Object>(json, r'params') ?? const {},
         quorumBps: json[r'quorumBps'] == null
-          ? null
-          : num.parse(json[r'quorumBps'].toString()),
+            ? null
+            : num.parse('${json[r'quorumBps']}'),
         passThresholdBps: json[r'passThresholdBps'] == null
-          ? null
-          : num.parse(json[r'passThresholdBps'].toString()),
+            ? null
+            : num.parse('${json[r'passThresholdBps']}'),
         charityGoal: CreateDaoProposalRequestCharityGoal.fromJson(json[r'charityGoal']),
       );
     }
     return null;
   }
 
-  static List<CreateDaoProposalRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDaoProposalRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDaoProposalRequest>[];
+  static List<CreateDaoProposalRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDaoProposalRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDaoProposalRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateDaoProposalRequest> mapFromJson(dynamic json) {
     final map = <String, CreateDaoProposalRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateDaoProposalRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateDaoProposalRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateDaoProposalRequest-objects as value to a dart map
-  static Map<String, List<CreateDaoProposalRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateDaoProposalRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateDaoProposalRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateDaoProposalRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateDaoProposalRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'subjectId',
+    'title',
+    'body',
+    'beneficiaryKind',
+  };
 }
 
 
-class CreateDaoProposalRequestBeneficiaryKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateDaoProposalRequestBeneficiaryKindEnum._(this.value);
+enum CreateDaoProposalRequestBeneficiaryKindEnum {
+  marketing._(r'marketing'),
+  policy._(r'policy'),
+  grant._(r'grant'),
+  communityEvent._(r'community_event'),
+  charity._(r'charity'),
+  fundingPool._(r'funding_pool'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateDaoProposalRequestBeneficiaryKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const marketing = CreateDaoProposalRequestBeneficiaryKindEnum._(r'marketing');
-  static const policy = CreateDaoProposalRequestBeneficiaryKindEnum._(r'policy');
-  static const grant = CreateDaoProposalRequestBeneficiaryKindEnum._(r'grant');
-  static const communityEvent = CreateDaoProposalRequestBeneficiaryKindEnum._(r'community_event');
-  static const charity = CreateDaoProposalRequestBeneficiaryKindEnum._(r'charity');
-  static const fundingPool = CreateDaoProposalRequestBeneficiaryKindEnum._(r'funding_pool');
+  /// Returns the instance of [CreateDaoProposalRequestBeneficiaryKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateDaoProposalRequestBeneficiaryKindEnum? fromJson(dynamic value) => CreateDaoProposalRequestBeneficiaryKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateDaoProposalRequestBeneficiaryKindEnum].
-  static const values = <CreateDaoProposalRequestBeneficiaryKindEnum>[
-    marketing,
-    policy,
-    grant,
-    communityEvent,
-    charity,
-    fundingPool,
-  ];
-
-  static CreateDaoProposalRequestBeneficiaryKindEnum fromJson(dynamic value) =>
-    CreateDaoProposalRequestBeneficiaryKindEnumTypeTransformer().decode(value);
-
-  static List<CreateDaoProposalRequestBeneficiaryKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDaoProposalRequestBeneficiaryKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDaoProposalRequestBeneficiaryKindEnum>[];
+  /// Returns a [List] containing instances of [CreateDaoProposalRequestBeneficiaryKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateDaoProposalRequestBeneficiaryKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDaoProposalRequestBeneficiaryKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDaoProposalRequestBeneficiaryKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateDaoProposalRequestBeneficiaryKindEnum] to String,
@@ -216,9 +291,10 @@ class CreateDaoProposalRequestBeneficiaryKindEnumTypeTransformer {
 
   const CreateDaoProposalRequestBeneficiaryKindEnumTypeTransformer._();
 
-  String encode(CreateDaoProposalRequestBeneficiaryKindEnum data) => data.value;
+  String encode(CreateDaoProposalRequestBeneficiaryKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateDaoProposalRequestBeneficiaryKindEnum.
+  /// Returns the instance of [CreateDaoProposalRequestBeneficiaryKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -226,9 +302,12 @@ class CreateDaoProposalRequestBeneficiaryKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateDaoProposalRequestBeneficiaryKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateDaoProposalRequestBeneficiaryKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateDaoProposalRequestBeneficiaryKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'marketing': return CreateDaoProposalRequestBeneficiaryKindEnum.marketing;
         case r'policy': return CreateDaoProposalRequestBeneficiaryKindEnum.policy;
         case r'grant': return CreateDaoProposalRequestBeneficiaryKindEnum.grant;
@@ -236,7 +315,7 @@ class CreateDaoProposalRequestBeneficiaryKindEnumTypeTransformer {
         case r'charity': return CreateDaoProposalRequestBeneficiaryKindEnum.charity;
         case r'funding_pool': return CreateDaoProposalRequestBeneficiaryKindEnum.fundingPool;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -244,46 +323,50 @@ class CreateDaoProposalRequestBeneficiaryKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateDaoProposalRequestBeneficiaryKindEnumTypeTransformer] instance.
-  static CreateDaoProposalRequestBeneficiaryKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateDaoProposalRequestBeneficiaryKindEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateDaoProposalRequestProposalKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateDaoProposalRequestProposalKindEnum._(this.value);
+enum CreateDaoProposalRequestProposalKindEnum {
+  spend._(r'spend'),
+  poolParameter._(r'pool_parameter'),
+  poolAllocation._(r'pool_allocation'),
+  spendCategory._(r'spend_category'),
+  supplierAllowlist._(r'supplier_allowlist'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateDaoProposalRequestProposalKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const spend = CreateDaoProposalRequestProposalKindEnum._(r'spend');
-  static const poolParameter = CreateDaoProposalRequestProposalKindEnum._(r'pool_parameter');
-  static const poolAllocation = CreateDaoProposalRequestProposalKindEnum._(r'pool_allocation');
-  static const spendCategory = CreateDaoProposalRequestProposalKindEnum._(r'spend_category');
-  static const supplierAllowlist = CreateDaoProposalRequestProposalKindEnum._(r'supplier_allowlist');
+  /// Returns the instance of [CreateDaoProposalRequestProposalKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateDaoProposalRequestProposalKindEnum? fromJson(dynamic value) => CreateDaoProposalRequestProposalKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateDaoProposalRequestProposalKindEnum].
-  static const values = <CreateDaoProposalRequestProposalKindEnum>[
-    spend,
-    poolParameter,
-    poolAllocation,
-    spendCategory,
-    supplierAllowlist,
-  ];
-
-  static CreateDaoProposalRequestProposalKindEnum fromJson(dynamic value) =>
-    CreateDaoProposalRequestProposalKindEnumTypeTransformer().decode(value);
-
-  static List<CreateDaoProposalRequestProposalKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDaoProposalRequestProposalKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDaoProposalRequestProposalKindEnum>[];
+  /// Returns a [List] containing instances of [CreateDaoProposalRequestProposalKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateDaoProposalRequestProposalKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDaoProposalRequestProposalKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDaoProposalRequestProposalKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateDaoProposalRequestProposalKindEnum] to String,
@@ -293,9 +376,10 @@ class CreateDaoProposalRequestProposalKindEnumTypeTransformer {
 
   const CreateDaoProposalRequestProposalKindEnumTypeTransformer._();
 
-  String encode(CreateDaoProposalRequestProposalKindEnum data) => data.value;
+  String encode(CreateDaoProposalRequestProposalKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateDaoProposalRequestProposalKindEnum.
+  /// Returns the instance of [CreateDaoProposalRequestProposalKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -303,16 +387,19 @@ class CreateDaoProposalRequestProposalKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateDaoProposalRequestProposalKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateDaoProposalRequestProposalKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateDaoProposalRequestProposalKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'spend': return CreateDaoProposalRequestProposalKindEnum.spend;
         case r'pool_parameter': return CreateDaoProposalRequestProposalKindEnum.poolParameter;
         case r'pool_allocation': return CreateDaoProposalRequestProposalKindEnum.poolAllocation;
         case r'spend_category': return CreateDaoProposalRequestProposalKindEnum.spendCategory;
         case r'supplier_allowlist': return CreateDaoProposalRequestProposalKindEnum.supplierAllowlist;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -320,8 +407,8 @@ class CreateDaoProposalRequestProposalKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateDaoProposalRequestProposalKindEnumTypeTransformer] instance.
-  static CreateDaoProposalRequestProposalKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateDaoProposalRequestProposalKindEnumTypeTransformer? _instance;
 }
 
 

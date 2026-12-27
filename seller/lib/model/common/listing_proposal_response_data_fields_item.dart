@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,38 +11,43 @@
 part of openapi.api;
 
 
-class ListingProposalResponseDataFieldsItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListingProposalResponseDataFieldsItem._(this.value);
+enum ListingProposalResponseDataFieldsItem {
+  tags._(r'tags'),
+  description._(r'description'),
+  title._(r'title'),
+  specifics._(r'specifics'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListingProposalResponseDataFieldsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const description = ListingProposalResponseDataFieldsItem._(r'description');
-  static const tags = ListingProposalResponseDataFieldsItem._(r'tags');
-  static const title = ListingProposalResponseDataFieldsItem._(r'title');
-  static const specifics = ListingProposalResponseDataFieldsItem._(r'specifics');
+  /// Returns the instance of [ListingProposalResponseDataFieldsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListingProposalResponseDataFieldsItem? fromJson(dynamic value) => ListingProposalResponseDataFieldsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListingProposalResponseDataFieldsItem].
-  static const values = <ListingProposalResponseDataFieldsItem>[
-    description,
-    tags,
-    title,
-    specifics,
-  ];
-
-  static ListingProposalResponseDataFieldsItem fromJson(dynamic value) =>
-    ListingProposalResponseDataFieldsItemTypeTransformer().decode(value);
-
-  static List<ListingProposalResponseDataFieldsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListingProposalResponseDataFieldsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListingProposalResponseDataFieldsItem>[];
+  /// Returns a [List] containing instances of [ListingProposalResponseDataFieldsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListingProposalResponseDataFieldsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListingProposalResponseDataFieldsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListingProposalResponseDataFieldsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListingProposalResponseDataFieldsItem] to String,
@@ -52,9 +57,11 @@ class ListingProposalResponseDataFieldsItemTypeTransformer {
 
   const ListingProposalResponseDataFieldsItemTypeTransformer._();
 
-  String encode(ListingProposalResponseDataFieldsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListingProposalResponseDataFieldsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListingProposalResponseDataFieldsItem.
+  /// Returns the instance of [ListingProposalResponseDataFieldsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -62,15 +69,18 @@ class ListingProposalResponseDataFieldsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListingProposalResponseDataFieldsItem decode(dynamic data, {bool allowNull}) {
+  ListingProposalResponseDataFieldsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListingProposalResponseDataFieldsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'description': return ListingProposalResponseDataFieldsItem.description;
+      switch (data) {
         case r'tags': return ListingProposalResponseDataFieldsItem.tags;
+        case r'description': return ListingProposalResponseDataFieldsItem.description;
         case r'title': return ListingProposalResponseDataFieldsItem.title;
         case r'specifics': return ListingProposalResponseDataFieldsItem.specifics;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -78,7 +88,7 @@ class ListingProposalResponseDataFieldsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListingProposalResponseDataFieldsItemTypeTransformer] instance.
-  static ListingProposalResponseDataFieldsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListingProposalResponseDataFieldsItemTypeTransformer? _instance;
 }
 

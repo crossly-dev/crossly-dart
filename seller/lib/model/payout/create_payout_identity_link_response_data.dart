@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class CreatePayoutIdentityLinkResponseData {
   /// Returns a new [CreatePayoutIdentityLinkResponseData] instance.
   CreatePayoutIdentityLinkResponseData({
-    @required this.url,
-    @required this.type,
-    @required this.expiresAt,
-    @required this.accountSource,
+    required this.url,
+    required this.type,
+    required this.expiresAt,
+    required this.accountSource,
   });
 
   String url;
@@ -29,109 +29,148 @@ class CreatePayoutIdentityLinkResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreatePayoutIdentityLinkResponseData &&
-     other.url == url &&
-     other.type == type &&
-     other.expiresAt == expiresAt &&
-     other.accountSource == accountSource;
+    other.url == url &&
+    other.type == type &&
+    other.expiresAt == expiresAt &&
+    other.accountSource == accountSource;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (url == null ? 0 : url.hashCode) +
-    (type == null ? 0 : type.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (accountSource == null ? 0 : accountSource.hashCode);
+    // ignore: unnecessary_parenthesis
+    (url.hashCode) +
+    (type.hashCode) +
+    (expiresAt.hashCode) +
+    (accountSource.hashCode);
 
   @override
   String toString() => 'CreatePayoutIdentityLinkResponseData[url=$url, type=$type, expiresAt=$expiresAt, accountSource=$accountSource]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'url'] = url;
-      json[r'type'] = type;
-      json[r'expiresAt'] = expiresAt;
-      json[r'accountSource'] = accountSource;
+      json[r'url'] = this.url;
+      json[r'type'] = this.type;
+      json[r'expiresAt'] = this.expiresAt;
+      json[r'accountSource'] = this.accountSource;
     return json;
   }
 
   /// Returns a new [CreatePayoutIdentityLinkResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreatePayoutIdentityLinkResponseData fromJson(dynamic value) {
+  static CreatePayoutIdentityLinkResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'url'), 'Required key "CreatePayoutIdentityLinkResponseData[url]" is missing from JSON.');
+        assert(json[r'url'] != null, 'Required key "CreatePayoutIdentityLinkResponseData[url]" has a null value in JSON.');
+        assert(json.containsKey(r'type'), 'Required key "CreatePayoutIdentityLinkResponseData[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "CreatePayoutIdentityLinkResponseData[type]" has a null value in JSON.');
+        assert(json.containsKey(r'expiresAt'), 'Required key "CreatePayoutIdentityLinkResponseData[expiresAt]" is missing from JSON.');
+        assert(json[r'expiresAt'] != null, 'Required key "CreatePayoutIdentityLinkResponseData[expiresAt]" has a null value in JSON.');
+        assert(json.containsKey(r'accountSource'), 'Required key "CreatePayoutIdentityLinkResponseData[accountSource]" is missing from JSON.');
+        assert(json[r'accountSource'] != null, 'Required key "CreatePayoutIdentityLinkResponseData[accountSource]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreatePayoutIdentityLinkResponseData(
-        url: mapValueOfType<String>(json, r'url'),
-        type: CreatePayoutIdentityLinkResponseDataTypeEnum.fromJson(json[r'type']),
-        expiresAt: mapValueOfType<String>(json, r'expiresAt'),
-        accountSource: CreatePayoutIdentityLinkResponseDataAccountSourceEnum.fromJson(json[r'accountSource']),
+        url: mapValueOfType<String>(json, r'url')!,
+        type: CreatePayoutIdentityLinkResponseDataTypeEnum.fromJson(json[r'type'])!,
+        expiresAt: mapValueOfType<String>(json, r'expiresAt')!,
+        accountSource: CreatePayoutIdentityLinkResponseDataAccountSourceEnum.fromJson(json[r'accountSource'])!,
       );
     }
     return null;
   }
 
-  static List<CreatePayoutIdentityLinkResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePayoutIdentityLinkResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePayoutIdentityLinkResponseData>[];
+  static List<CreatePayoutIdentityLinkResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePayoutIdentityLinkResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePayoutIdentityLinkResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreatePayoutIdentityLinkResponseData> mapFromJson(dynamic json) {
     final map = <String, CreatePayoutIdentityLinkResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreatePayoutIdentityLinkResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreatePayoutIdentityLinkResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreatePayoutIdentityLinkResponseData-objects as value to a dart map
-  static Map<String, List<CreatePayoutIdentityLinkResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreatePayoutIdentityLinkResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreatePayoutIdentityLinkResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreatePayoutIdentityLinkResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreatePayoutIdentityLinkResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'url',
+    'type',
+    'expiresAt',
+    'accountSource',
+  };
 }
 
 
-class CreatePayoutIdentityLinkResponseDataTypeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreatePayoutIdentityLinkResponseDataTypeEnum._(this.value);
+enum CreatePayoutIdentityLinkResponseDataTypeEnum {
+  accountOnboarding._(r'account_onboarding'),
+  accountUpdate._(r'account_update'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreatePayoutIdentityLinkResponseDataTypeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const onboarding = CreatePayoutIdentityLinkResponseDataTypeEnum._(r'account_onboarding');
-  static const update = CreatePayoutIdentityLinkResponseDataTypeEnum._(r'account_update');
+  /// Returns the instance of [CreatePayoutIdentityLinkResponseDataTypeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreatePayoutIdentityLinkResponseDataTypeEnum? fromJson(dynamic value) => CreatePayoutIdentityLinkResponseDataTypeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreatePayoutIdentityLinkResponseDataTypeEnum].
-  static const values = <CreatePayoutIdentityLinkResponseDataTypeEnum>[
-    onboarding,
-    update,
-  ];
-
-  static CreatePayoutIdentityLinkResponseDataTypeEnum fromJson(dynamic value) =>
-    CreatePayoutIdentityLinkResponseDataTypeEnumTypeTransformer().decode(value);
-
-  static List<CreatePayoutIdentityLinkResponseDataTypeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePayoutIdentityLinkResponseDataTypeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePayoutIdentityLinkResponseDataTypeEnum>[];
+  /// Returns a [List] containing instances of [CreatePayoutIdentityLinkResponseDataTypeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreatePayoutIdentityLinkResponseDataTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePayoutIdentityLinkResponseDataTypeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePayoutIdentityLinkResponseDataTypeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreatePayoutIdentityLinkResponseDataTypeEnum] to String,
@@ -141,9 +180,10 @@ class CreatePayoutIdentityLinkResponseDataTypeEnumTypeTransformer {
 
   const CreatePayoutIdentityLinkResponseDataTypeEnumTypeTransformer._();
 
-  String encode(CreatePayoutIdentityLinkResponseDataTypeEnum data) => data.value;
+  String encode(CreatePayoutIdentityLinkResponseDataTypeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreatePayoutIdentityLinkResponseDataTypeEnum.
+  /// Returns the instance of [CreatePayoutIdentityLinkResponseDataTypeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -151,13 +191,16 @@ class CreatePayoutIdentityLinkResponseDataTypeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreatePayoutIdentityLinkResponseDataTypeEnum decode(dynamic data, {bool allowNull}) {
+  CreatePayoutIdentityLinkResponseDataTypeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreatePayoutIdentityLinkResponseDataTypeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'account_onboarding': return CreatePayoutIdentityLinkResponseDataTypeEnum.onboarding;
-        case r'account_update': return CreatePayoutIdentityLinkResponseDataTypeEnum.update;
+      switch (data) {
+        case r'account_onboarding': return CreatePayoutIdentityLinkResponseDataTypeEnum.accountOnboarding;
+        case r'account_update': return CreatePayoutIdentityLinkResponseDataTypeEnum.accountUpdate;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -165,40 +208,47 @@ class CreatePayoutIdentityLinkResponseDataTypeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreatePayoutIdentityLinkResponseDataTypeEnumTypeTransformer] instance.
-  static CreatePayoutIdentityLinkResponseDataTypeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreatePayoutIdentityLinkResponseDataTypeEnumTypeTransformer? _instance;
 }
 
 
 
-class CreatePayoutIdentityLinkResponseDataAccountSourceEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreatePayoutIdentityLinkResponseDataAccountSourceEnum._(this.value);
+enum CreatePayoutIdentityLinkResponseDataAccountSourceEnum {
+  store._(r'store'),
+  owner._(r'owner'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreatePayoutIdentityLinkResponseDataAccountSourceEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const store = CreatePayoutIdentityLinkResponseDataAccountSourceEnum._(r'store');
-  static const owner = CreatePayoutIdentityLinkResponseDataAccountSourceEnum._(r'owner');
+  /// Returns the instance of [CreatePayoutIdentityLinkResponseDataAccountSourceEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreatePayoutIdentityLinkResponseDataAccountSourceEnum? fromJson(dynamic value) => CreatePayoutIdentityLinkResponseDataAccountSourceEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreatePayoutIdentityLinkResponseDataAccountSourceEnum].
-  static const values = <CreatePayoutIdentityLinkResponseDataAccountSourceEnum>[
-    store,
-    owner,
-  ];
-
-  static CreatePayoutIdentityLinkResponseDataAccountSourceEnum fromJson(dynamic value) =>
-    CreatePayoutIdentityLinkResponseDataAccountSourceEnumTypeTransformer().decode(value);
-
-  static List<CreatePayoutIdentityLinkResponseDataAccountSourceEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePayoutIdentityLinkResponseDataAccountSourceEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePayoutIdentityLinkResponseDataAccountSourceEnum>[];
+  /// Returns a [List] containing instances of [CreatePayoutIdentityLinkResponseDataAccountSourceEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreatePayoutIdentityLinkResponseDataAccountSourceEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePayoutIdentityLinkResponseDataAccountSourceEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePayoutIdentityLinkResponseDataAccountSourceEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreatePayoutIdentityLinkResponseDataAccountSourceEnum] to String,
@@ -208,9 +258,10 @@ class CreatePayoutIdentityLinkResponseDataAccountSourceEnumTypeTransformer {
 
   const CreatePayoutIdentityLinkResponseDataAccountSourceEnumTypeTransformer._();
 
-  String encode(CreatePayoutIdentityLinkResponseDataAccountSourceEnum data) => data.value;
+  String encode(CreatePayoutIdentityLinkResponseDataAccountSourceEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreatePayoutIdentityLinkResponseDataAccountSourceEnum.
+  /// Returns the instance of [CreatePayoutIdentityLinkResponseDataAccountSourceEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -218,13 +269,16 @@ class CreatePayoutIdentityLinkResponseDataAccountSourceEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreatePayoutIdentityLinkResponseDataAccountSourceEnum decode(dynamic data, {bool allowNull}) {
+  CreatePayoutIdentityLinkResponseDataAccountSourceEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreatePayoutIdentityLinkResponseDataAccountSourceEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'store': return CreatePayoutIdentityLinkResponseDataAccountSourceEnum.store;
         case r'owner': return CreatePayoutIdentityLinkResponseDataAccountSourceEnum.owner;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -232,8 +286,8 @@ class CreatePayoutIdentityLinkResponseDataAccountSourceEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreatePayoutIdentityLinkResponseDataAccountSourceEnumTypeTransformer] instance.
-  static CreatePayoutIdentityLinkResponseDataAccountSourceEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreatePayoutIdentityLinkResponseDataAccountSourceEnumTypeTransformer? _instance;
 }
 
 

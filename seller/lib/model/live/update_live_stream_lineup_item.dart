@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,28 +13,28 @@ part of openapi.api;
 class UpdateLiveStreamLineupItem {
   /// Returns a new [UpdateLiveStreamLineupItem] instance.
   UpdateLiveStreamLineupItem({
-    @required this.platformListingId,
-    @required this.position,
+    required this.platformListingId,
+    required this.position,
     this.slug,
     this.title,
-    @required this.priceCents,
+    required this.priceCents,
     this.imageUrl,
-    @required this.available,
-    @required this.pinned,
-    @required this.fromVault,
+    required this.available,
+    required this.pinned,
+    required this.fromVault,
   });
 
   String platformListingId;
 
   num position;
 
-  String slug;
+  String? slug;
 
-  String title;
+  String? title;
 
   num priceCents;
 
-  String imageUrl;
+  String? imageUrl;
 
   bool available;
 
@@ -44,107 +44,147 @@ class UpdateLiveStreamLineupItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateLiveStreamLineupItem &&
-     other.platformListingId == platformListingId &&
-     other.position == position &&
-     other.slug == slug &&
-     other.title == title &&
-     other.priceCents == priceCents &&
-     other.imageUrl == imageUrl &&
-     other.available == available &&
-     other.pinned == pinned &&
-     other.fromVault == fromVault;
+    other.platformListingId == platformListingId &&
+    other.position == position &&
+    other.slug == slug &&
+    other.title == title &&
+    other.priceCents == priceCents &&
+    other.imageUrl == imageUrl &&
+    other.available == available &&
+    other.pinned == pinned &&
+    other.fromVault == fromVault;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (position == null ? 0 : position.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (available == null ? 0 : available.hashCode) +
-    (pinned == null ? 0 : pinned.hashCode) +
-    (fromVault == null ? 0 : fromVault.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platformListingId.hashCode) +
+    (position.hashCode) +
+    (slug == null ? 0 : slug!.hashCode) +
+    (title == null ? 0 : title!.hashCode) +
+    (priceCents.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (available.hashCode) +
+    (pinned.hashCode) +
+    (fromVault.hashCode);
 
   @override
   String toString() => 'UpdateLiveStreamLineupItem[platformListingId=$platformListingId, position=$position, slug=$slug, title=$title, priceCents=$priceCents, imageUrl=$imageUrl, available=$available, pinned=$pinned, fromVault=$fromVault]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platformListingId'] = platformListingId;
-      json[r'position'] = position;
-    if (slug != null) {
-      json[r'slug'] = slug;
+      json[r'platformListingId'] = this.platformListingId;
+      json[r'position'] = this.position;
+    if (this.slug != null) {
+      json[r'slug'] = this.slug;
+    } else {
+      json[r'slug'] = null;
     }
-    if (title != null) {
-      json[r'title'] = title;
+    if (this.title != null) {
+      json[r'title'] = this.title;
+    } else {
+      json[r'title'] = null;
     }
-      json[r'priceCents'] = priceCents;
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+      json[r'priceCents'] = this.priceCents;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-      json[r'available'] = available;
-      json[r'pinned'] = pinned;
-      json[r'fromVault'] = fromVault;
+      json[r'available'] = this.available;
+      json[r'pinned'] = this.pinned;
+      json[r'fromVault'] = this.fromVault;
     return json;
   }
 
   /// Returns a new [UpdateLiveStreamLineupItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateLiveStreamLineupItem fromJson(dynamic value) {
+  static UpdateLiveStreamLineupItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platformListingId'), 'Required key "UpdateLiveStreamLineupItem[platformListingId]" is missing from JSON.');
+        assert(json[r'platformListingId'] != null, 'Required key "UpdateLiveStreamLineupItem[platformListingId]" has a null value in JSON.');
+        assert(json.containsKey(r'position'), 'Required key "UpdateLiveStreamLineupItem[position]" is missing from JSON.');
+        assert(json[r'position'] != null, 'Required key "UpdateLiveStreamLineupItem[position]" has a null value in JSON.');
+        assert(json.containsKey(r'priceCents'), 'Required key "UpdateLiveStreamLineupItem[priceCents]" is missing from JSON.');
+        assert(json[r'priceCents'] != null, 'Required key "UpdateLiveStreamLineupItem[priceCents]" has a null value in JSON.');
+        assert(json.containsKey(r'available'), 'Required key "UpdateLiveStreamLineupItem[available]" is missing from JSON.');
+        assert(json[r'available'] != null, 'Required key "UpdateLiveStreamLineupItem[available]" has a null value in JSON.');
+        assert(json.containsKey(r'pinned'), 'Required key "UpdateLiveStreamLineupItem[pinned]" is missing from JSON.');
+        assert(json[r'pinned'] != null, 'Required key "UpdateLiveStreamLineupItem[pinned]" has a null value in JSON.');
+        assert(json.containsKey(r'fromVault'), 'Required key "UpdateLiveStreamLineupItem[fromVault]" is missing from JSON.');
+        assert(json[r'fromVault'] != null, 'Required key "UpdateLiveStreamLineupItem[fromVault]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateLiveStreamLineupItem(
-        platformListingId: mapValueOfType<String>(json, r'platformListingId'),
-        position: json[r'position'] == null
-          ? null
-          : num.parse(json[r'position'].toString()),
+        platformListingId: mapValueOfType<String>(json, r'platformListingId')!,
+        position: num.parse('${json[r'position']}'),
         slug: mapValueOfType<String>(json, r'slug'),
         title: mapValueOfType<String>(json, r'title'),
-        priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
+        priceCents: num.parse('${json[r'priceCents']}'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
-        available: mapValueOfType<bool>(json, r'available'),
-        pinned: mapValueOfType<bool>(json, r'pinned'),
-        fromVault: mapValueOfType<bool>(json, r'fromVault'),
+        available: mapValueOfType<bool>(json, r'available')!,
+        pinned: mapValueOfType<bool>(json, r'pinned')!,
+        fromVault: mapValueOfType<bool>(json, r'fromVault')!,
       );
     }
     return null;
   }
 
-  static List<UpdateLiveStreamLineupItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateLiveStreamLineupItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateLiveStreamLineupItem>[];
+  static List<UpdateLiveStreamLineupItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateLiveStreamLineupItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateLiveStreamLineupItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateLiveStreamLineupItem> mapFromJson(dynamic json) {
     final map = <String, UpdateLiveStreamLineupItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateLiveStreamLineupItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateLiveStreamLineupItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateLiveStreamLineupItem-objects as value to a dart map
-  static Map<String, List<UpdateLiveStreamLineupItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateLiveStreamLineupItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateLiveStreamLineupItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateLiveStreamLineupItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateLiveStreamLineupItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platformListingId',
+    'position',
+    'priceCents',
+    'available',
+    'pinned',
+    'fromVault',
+  };
 }
 

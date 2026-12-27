@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class GetVaultMarketOptionAnalyticResponseSmileByStrike {
   /// Returns a new [GetVaultMarketOptionAnalyticResponseSmileByStrike] instance.
   GetVaultMarketOptionAnalyticResponseSmileByStrike({
-    @required this.strikeCents,
-    @required this.callOiMilli,
-    @required this.putOiMilli,
-    @required this.callVolume1dMilli,
-    @required this.putVolume1dMilli,
-    @required this.callVolume30dMilli,
-    @required this.putVolume30dMilli,
+    required this.strikeCents,
+    required this.callOiMilli,
+    required this.putOiMilli,
+    required this.callVolume1dMilli,
+    required this.putVolume1dMilli,
+    required this.callVolume30dMilli,
+    required this.putVolume30dMilli,
     this.iv,
   });
 
@@ -37,45 +37,47 @@ class GetVaultMarketOptionAnalyticResponseSmileByStrike {
 
   num putVolume30dMilli;
 
-  num iv;
+  num? iv;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketOptionAnalyticResponseSmileByStrike &&
-     other.strikeCents == strikeCents &&
-     other.callOiMilli == callOiMilli &&
-     other.putOiMilli == putOiMilli &&
-     other.callVolume1dMilli == callVolume1dMilli &&
-     other.putVolume1dMilli == putVolume1dMilli &&
-     other.callVolume30dMilli == callVolume30dMilli &&
-     other.putVolume30dMilli == putVolume30dMilli &&
-     other.iv == iv;
+    other.strikeCents == strikeCents &&
+    other.callOiMilli == callOiMilli &&
+    other.putOiMilli == putOiMilli &&
+    other.callVolume1dMilli == callVolume1dMilli &&
+    other.putVolume1dMilli == putVolume1dMilli &&
+    other.callVolume30dMilli == callVolume30dMilli &&
+    other.putVolume30dMilli == putVolume30dMilli &&
+    other.iv == iv;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (strikeCents == null ? 0 : strikeCents.hashCode) +
-    (callOiMilli == null ? 0 : callOiMilli.hashCode) +
-    (putOiMilli == null ? 0 : putOiMilli.hashCode) +
-    (callVolume1dMilli == null ? 0 : callVolume1dMilli.hashCode) +
-    (putVolume1dMilli == null ? 0 : putVolume1dMilli.hashCode) +
-    (callVolume30dMilli == null ? 0 : callVolume30dMilli.hashCode) +
-    (putVolume30dMilli == null ? 0 : putVolume30dMilli.hashCode) +
-    (iv == null ? 0 : iv.hashCode);
+    // ignore: unnecessary_parenthesis
+    (strikeCents.hashCode) +
+    (callOiMilli.hashCode) +
+    (putOiMilli.hashCode) +
+    (callVolume1dMilli.hashCode) +
+    (putVolume1dMilli.hashCode) +
+    (callVolume30dMilli.hashCode) +
+    (putVolume30dMilli.hashCode) +
+    (iv == null ? 0 : iv!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketOptionAnalyticResponseSmileByStrike[strikeCents=$strikeCents, callOiMilli=$callOiMilli, putOiMilli=$putOiMilli, callVolume1dMilli=$callVolume1dMilli, putVolume1dMilli=$putVolume1dMilli, callVolume30dMilli=$callVolume30dMilli, putVolume30dMilli=$putVolume30dMilli, iv=$iv]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'strikeCents'] = strikeCents;
-      json[r'callOiMilli'] = callOiMilli;
-      json[r'putOiMilli'] = putOiMilli;
-      json[r'callVolume1dMilli'] = callVolume1dMilli;
-      json[r'putVolume1dMilli'] = putVolume1dMilli;
-      json[r'callVolume30dMilli'] = callVolume30dMilli;
-      json[r'putVolume30dMilli'] = putVolume30dMilli;
-    if (iv != null) {
-      json[r'iv'] = iv;
+      json[r'strikeCents'] = this.strikeCents;
+      json[r'callOiMilli'] = this.callOiMilli;
+      json[r'putOiMilli'] = this.putOiMilli;
+      json[r'callVolume1dMilli'] = this.callVolume1dMilli;
+      json[r'putVolume1dMilli'] = this.putVolume1dMilli;
+      json[r'callVolume30dMilli'] = this.callVolume30dMilli;
+      json[r'putVolume30dMilli'] = this.putVolume30dMilli;
+    if (this.iv != null) {
+      json[r'iv'] = this.iv;
+    } else {
+      json[r'iv'] = null;
     }
     return json;
   }
@@ -83,69 +85,96 @@ class GetVaultMarketOptionAnalyticResponseSmileByStrike {
   /// Returns a new [GetVaultMarketOptionAnalyticResponseSmileByStrike] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketOptionAnalyticResponseSmileByStrike fromJson(dynamic value) {
+  static GetVaultMarketOptionAnalyticResponseSmileByStrike? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'strikeCents'), 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[strikeCents]" is missing from JSON.');
+        assert(json[r'strikeCents'] != null, 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[strikeCents]" has a null value in JSON.');
+        assert(json.containsKey(r'callOiMilli'), 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[callOiMilli]" is missing from JSON.');
+        assert(json[r'callOiMilli'] != null, 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[callOiMilli]" has a null value in JSON.');
+        assert(json.containsKey(r'putOiMilli'), 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[putOiMilli]" is missing from JSON.');
+        assert(json[r'putOiMilli'] != null, 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[putOiMilli]" has a null value in JSON.');
+        assert(json.containsKey(r'callVolume1dMilli'), 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[callVolume1dMilli]" is missing from JSON.');
+        assert(json[r'callVolume1dMilli'] != null, 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[callVolume1dMilli]" has a null value in JSON.');
+        assert(json.containsKey(r'putVolume1dMilli'), 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[putVolume1dMilli]" is missing from JSON.');
+        assert(json[r'putVolume1dMilli'] != null, 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[putVolume1dMilli]" has a null value in JSON.');
+        assert(json.containsKey(r'callVolume30dMilli'), 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[callVolume30dMilli]" is missing from JSON.');
+        assert(json[r'callVolume30dMilli'] != null, 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[callVolume30dMilli]" has a null value in JSON.');
+        assert(json.containsKey(r'putVolume30dMilli'), 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[putVolume30dMilli]" is missing from JSON.');
+        assert(json[r'putVolume30dMilli'] != null, 'Required key "GetVaultMarketOptionAnalyticResponseSmileByStrike[putVolume30dMilli]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketOptionAnalyticResponseSmileByStrike(
-        strikeCents: json[r'strikeCents'] == null
-          ? null
-          : num.parse(json[r'strikeCents'].toString()),
-        callOiMilli: json[r'callOiMilli'] == null
-          ? null
-          : num.parse(json[r'callOiMilli'].toString()),
-        putOiMilli: json[r'putOiMilli'] == null
-          ? null
-          : num.parse(json[r'putOiMilli'].toString()),
-        callVolume1dMilli: json[r'callVolume1dMilli'] == null
-          ? null
-          : num.parse(json[r'callVolume1dMilli'].toString()),
-        putVolume1dMilli: json[r'putVolume1dMilli'] == null
-          ? null
-          : num.parse(json[r'putVolume1dMilli'].toString()),
-        callVolume30dMilli: json[r'callVolume30dMilli'] == null
-          ? null
-          : num.parse(json[r'callVolume30dMilli'].toString()),
-        putVolume30dMilli: json[r'putVolume30dMilli'] == null
-          ? null
-          : num.parse(json[r'putVolume30dMilli'].toString()),
+        strikeCents: num.parse('${json[r'strikeCents']}'),
+        callOiMilli: num.parse('${json[r'callOiMilli']}'),
+        putOiMilli: num.parse('${json[r'putOiMilli']}'),
+        callVolume1dMilli: num.parse('${json[r'callVolume1dMilli']}'),
+        putVolume1dMilli: num.parse('${json[r'putVolume1dMilli']}'),
+        callVolume30dMilli: num.parse('${json[r'callVolume30dMilli']}'),
+        putVolume30dMilli: num.parse('${json[r'putVolume30dMilli']}'),
         iv: json[r'iv'] == null
-          ? null
-          : num.parse(json[r'iv'].toString()),
+            ? null
+            : num.parse('${json[r'iv']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketOptionAnalyticResponseSmileByStrike> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketOptionAnalyticResponseSmileByStrike.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketOptionAnalyticResponseSmileByStrike>[];
+  static List<GetVaultMarketOptionAnalyticResponseSmileByStrike> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketOptionAnalyticResponseSmileByStrike>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketOptionAnalyticResponseSmileByStrike.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketOptionAnalyticResponseSmileByStrike> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketOptionAnalyticResponseSmileByStrike>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketOptionAnalyticResponseSmileByStrike.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketOptionAnalyticResponseSmileByStrike.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketOptionAnalyticResponseSmileByStrike-objects as value to a dart map
-  static Map<String, List<GetVaultMarketOptionAnalyticResponseSmileByStrike>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketOptionAnalyticResponseSmileByStrike>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketOptionAnalyticResponseSmileByStrike>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketOptionAnalyticResponseSmileByStrike.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketOptionAnalyticResponseSmileByStrike.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'strikeCents',
+    'callOiMilli',
+    'putOiMilli',
+    'callVolume1dMilli',
+    'putVolume1dMilli',
+    'callVolume30dMilli',
+    'putVolume30dMilli',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class GetVaultMarketCreatorDashboardResponse {
   /// Returns a new [GetVaultMarketCreatorDashboardResponse] instance.
   GetVaultMarketCreatorDashboardResponse({
-    @required this.joined,
-    @required this.joinedAt,
-    @required this.acceptedVersion,
-    @required this.programme,
+    required this.joined,
+    required this.joinedAt,
+    required this.acceptedVersion,
+    required this.programme,
     this.codes = const [],
-    @required this.earnings,
+    required this.earnings,
     this.recent = const [],
   });
 
@@ -38,89 +38,130 @@ class GetVaultMarketCreatorDashboardResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketCreatorDashboardResponse &&
-     other.joined == joined &&
-     other.joinedAt == joinedAt &&
-     other.acceptedVersion == acceptedVersion &&
-     other.programme == programme &&
-     other.codes == codes &&
-     other.earnings == earnings &&
-     other.recent == recent;
+    other.joined == joined &&
+    other.joinedAt == joinedAt &&
+    other.acceptedVersion == acceptedVersion &&
+    other.programme == programme &&
+    _deepEquality.equals(other.codes, codes) &&
+    other.earnings == earnings &&
+    _deepEquality.equals(other.recent, recent);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (joined == null ? 0 : joined.hashCode) +
-    (joinedAt == null ? 0 : joinedAt.hashCode) +
-    (acceptedVersion == null ? 0 : acceptedVersion.hashCode) +
-    (programme == null ? 0 : programme.hashCode) +
-    (codes == null ? 0 : codes.hashCode) +
-    (earnings == null ? 0 : earnings.hashCode) +
-    (recent == null ? 0 : recent.hashCode);
+    // ignore: unnecessary_parenthesis
+    (joined.hashCode) +
+    (joinedAt.hashCode) +
+    (acceptedVersion.hashCode) +
+    (programme.hashCode) +
+    (codes.hashCode) +
+    (earnings.hashCode) +
+    (recent.hashCode);
 
   @override
   String toString() => 'GetVaultMarketCreatorDashboardResponse[joined=$joined, joinedAt=$joinedAt, acceptedVersion=$acceptedVersion, programme=$programme, codes=$codes, earnings=$earnings, recent=$recent]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'joined'] = joined;
-      json[r'joinedAt'] = joinedAt;
-      json[r'acceptedVersion'] = acceptedVersion;
-      json[r'programme'] = programme;
-      json[r'codes'] = codes;
-      json[r'earnings'] = earnings;
-      json[r'recent'] = recent;
+      json[r'joined'] = this.joined;
+      json[r'joinedAt'] = this.joinedAt;
+      json[r'acceptedVersion'] = this.acceptedVersion;
+      json[r'programme'] = this.programme;
+      json[r'codes'] = this.codes;
+      json[r'earnings'] = this.earnings;
+      json[r'recent'] = this.recent;
     return json;
   }
 
   /// Returns a new [GetVaultMarketCreatorDashboardResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketCreatorDashboardResponse fromJson(dynamic value) {
+  static GetVaultMarketCreatorDashboardResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'joined'), 'Required key "GetVaultMarketCreatorDashboardResponse[joined]" is missing from JSON.');
+        assert(json[r'joined'] != null, 'Required key "GetVaultMarketCreatorDashboardResponse[joined]" has a null value in JSON.');
+        assert(json.containsKey(r'joinedAt'), 'Required key "GetVaultMarketCreatorDashboardResponse[joinedAt]" is missing from JSON.');
+        assert(json[r'joinedAt'] != null, 'Required key "GetVaultMarketCreatorDashboardResponse[joinedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'acceptedVersion'), 'Required key "GetVaultMarketCreatorDashboardResponse[acceptedVersion]" is missing from JSON.');
+        assert(json[r'acceptedVersion'] != null, 'Required key "GetVaultMarketCreatorDashboardResponse[acceptedVersion]" has a null value in JSON.');
+        assert(json.containsKey(r'programme'), 'Required key "GetVaultMarketCreatorDashboardResponse[programme]" is missing from JSON.');
+        assert(json[r'programme'] != null, 'Required key "GetVaultMarketCreatorDashboardResponse[programme]" has a null value in JSON.');
+        assert(json.containsKey(r'codes'), 'Required key "GetVaultMarketCreatorDashboardResponse[codes]" is missing from JSON.');
+        assert(json[r'codes'] != null, 'Required key "GetVaultMarketCreatorDashboardResponse[codes]" has a null value in JSON.');
+        assert(json.containsKey(r'earnings'), 'Required key "GetVaultMarketCreatorDashboardResponse[earnings]" is missing from JSON.');
+        assert(json[r'earnings'] != null, 'Required key "GetVaultMarketCreatorDashboardResponse[earnings]" has a null value in JSON.');
+        assert(json.containsKey(r'recent'), 'Required key "GetVaultMarketCreatorDashboardResponse[recent]" is missing from JSON.');
+        assert(json[r'recent'] != null, 'Required key "GetVaultMarketCreatorDashboardResponse[recent]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketCreatorDashboardResponse(
-        joined: mapValueOfType<bool>(json, r'joined'),
-        joinedAt: mapValueOfType<String>(json, r'joinedAt'),
-        acceptedVersion: mapValueOfType<String>(json, r'acceptedVersion'),
-        programme: GetVaultMarketCreatorProgrammeResponse.fromJson(json[r'programme']),
+        joined: mapValueOfType<bool>(json, r'joined')!,
+        joinedAt: mapValueOfType<String>(json, r'joinedAt')!,
+        acceptedVersion: mapValueOfType<String>(json, r'acceptedVersion')!,
+        programme: GetVaultMarketCreatorProgrammeResponse.fromJson(json[r'programme'])!,
         codes: GetVaultMarketCreatorDashboardResponseCodes.listFromJson(json[r'codes']),
-        earnings: GetVaultMarketCreatorDashboardResponseEarnings.fromJson(json[r'earnings']),
+        earnings: GetVaultMarketCreatorDashboardResponseEarnings.fromJson(json[r'earnings'])!,
         recent: GetVaultMarketCreatorDashboardResponseRecent.listFromJson(json[r'recent']),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketCreatorDashboardResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketCreatorDashboardResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketCreatorDashboardResponse>[];
+  static List<GetVaultMarketCreatorDashboardResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketCreatorDashboardResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketCreatorDashboardResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketCreatorDashboardResponse> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketCreatorDashboardResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketCreatorDashboardResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketCreatorDashboardResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketCreatorDashboardResponse-objects as value to a dart map
-  static Map<String, List<GetVaultMarketCreatorDashboardResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketCreatorDashboardResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketCreatorDashboardResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketCreatorDashboardResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketCreatorDashboardResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'joined',
+    'joinedAt',
+    'acceptedVersion',
+    'programme',
+    'codes',
+    'earnings',
+    'recent',
+  };
 }
 

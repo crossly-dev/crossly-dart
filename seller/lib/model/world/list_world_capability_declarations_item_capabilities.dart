@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class ListWorldCapabilityDeclarationsItemCapabilities {
   /// Returns a new [ListWorldCapabilityDeclarationsItemCapabilities] instance.
   ListWorldCapabilityDeclarationsItemCapabilities({
-    @required this.kind,
+    required this.kind,
     this.params = const {},
-    @required this.summary,
+    required this.summary,
   });
 
   ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum kind;
@@ -26,127 +26,152 @@ class ListWorldCapabilityDeclarationsItemCapabilities {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldCapabilityDeclarationsItemCapabilities &&
-     other.kind == kind &&
-     other.params == params &&
-     other.summary == summary;
+    other.kind == kind &&
+    _deepEquality.equals(other.params, params) &&
+    other.summary == summary;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (params == null ? 0 : params.hashCode) +
-    (summary == null ? 0 : summary.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (params.hashCode) +
+    (summary.hashCode);
 
   @override
   String toString() => 'ListWorldCapabilityDeclarationsItemCapabilities[kind=$kind, params=$params, summary=$summary]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'params'] = params;
-      json[r'summary'] = summary;
+      json[r'kind'] = this.kind;
+      json[r'params'] = this.params;
+      json[r'summary'] = this.summary;
     return json;
   }
 
   /// Returns a new [ListWorldCapabilityDeclarationsItemCapabilities] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldCapabilityDeclarationsItemCapabilities fromJson(dynamic value) {
+  static ListWorldCapabilityDeclarationsItemCapabilities? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "ListWorldCapabilityDeclarationsItemCapabilities[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "ListWorldCapabilityDeclarationsItemCapabilities[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'params'), 'Required key "ListWorldCapabilityDeclarationsItemCapabilities[params]" is missing from JSON.');
+        assert(json[r'params'] != null, 'Required key "ListWorldCapabilityDeclarationsItemCapabilities[params]" has a null value in JSON.');
+        assert(json.containsKey(r'summary'), 'Required key "ListWorldCapabilityDeclarationsItemCapabilities[summary]" is missing from JSON.');
+        assert(json[r'summary'] != null, 'Required key "ListWorldCapabilityDeclarationsItemCapabilities[summary]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorldCapabilityDeclarationsItemCapabilities(
-        kind: ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum.fromJson(json[r'kind']),
-        params: mapValueOfType<Map<String, Object>>(json, r'params'),
-        summary: mapValueOfType<String>(json, r'summary'),
+        kind: ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum.fromJson(json[r'kind'])!,
+        params: mapCastOfType<String, Object>(json, r'params')!,
+        summary: mapValueOfType<String>(json, r'summary')!,
       );
     }
     return null;
   }
 
-  static List<ListWorldCapabilityDeclarationsItemCapabilities> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldCapabilityDeclarationsItemCapabilities.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldCapabilityDeclarationsItemCapabilities>[];
+  static List<ListWorldCapabilityDeclarationsItemCapabilities> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldCapabilityDeclarationsItemCapabilities>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldCapabilityDeclarationsItemCapabilities.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldCapabilityDeclarationsItemCapabilities> mapFromJson(dynamic json) {
     final map = <String, ListWorldCapabilityDeclarationsItemCapabilities>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldCapabilityDeclarationsItemCapabilities.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldCapabilityDeclarationsItemCapabilities.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldCapabilityDeclarationsItemCapabilities-objects as value to a dart map
-  static Map<String, List<ListWorldCapabilityDeclarationsItemCapabilities>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldCapabilityDeclarationsItemCapabilities>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldCapabilityDeclarationsItemCapabilities>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldCapabilityDeclarationsItemCapabilities.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldCapabilityDeclarationsItemCapabilities.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'params',
+    'summary',
+  };
 }
 
 
-class ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(this.value);
+enum ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum {
+  portal._(r'portal'),
+  interactive._(r'interactive'),
+  place._(r'place'),
+  display._(r'display'),
+  badge._(r'badge'),
+  perk._(r'perk'),
+  wear._(r'wear'),
+  emote._(r'emote'),
+  roomTheme._(r'room_theme'),
+  pet._(r'pet'),
+  gate._(r'gate'),
+  quest._(r'quest'),
+  gamePass._(r'game_pass'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const portal = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(r'portal');
-  static const interactive = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(r'interactive');
-  static const place = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(r'place');
-  static const display = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(r'display');
-  static const badge = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(r'badge');
-  static const perk = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(r'perk');
-  static const wear = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(r'wear');
-  static const emote = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(r'emote');
-  static const roomTheme = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(r'room_theme');
-  static const pet = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(r'pet');
-  static const gate = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(r'gate');
-  static const quest = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(r'quest');
-  static const gamePass = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum._(r'game_pass');
+  /// Returns the instance of [ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum? fromJson(dynamic value) => ListWorldCapabilityDeclarationsItemCapabilitiesKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum].
-  static const values = <ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum>[
-    portal,
-    interactive,
-    place,
-    display,
-    badge,
-    perk,
-    wear,
-    emote,
-    roomTheme,
-    pet,
-    gate,
-    quest,
-    gamePass,
-  ];
-
-  static ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum fromJson(dynamic value) =>
-    ListWorldCapabilityDeclarationsItemCapabilitiesKindEnumTypeTransformer().decode(value);
-
-  static List<ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum>[];
+  /// Returns a [List] containing instances of [ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum] to String,
@@ -156,9 +181,10 @@ class ListWorldCapabilityDeclarationsItemCapabilitiesKindEnumTypeTransformer {
 
   const ListWorldCapabilityDeclarationsItemCapabilitiesKindEnumTypeTransformer._();
 
-  String encode(ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum data) => data.value;
+  String encode(ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum.
+  /// Returns the instance of [ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -166,9 +192,12 @@ class ListWorldCapabilityDeclarationsItemCapabilitiesKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum decode(dynamic data, {bool allowNull}) {
+  ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'portal': return ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum.portal;
         case r'interactive': return ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum.interactive;
         case r'place': return ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum.place;
@@ -183,7 +212,7 @@ class ListWorldCapabilityDeclarationsItemCapabilitiesKindEnumTypeTransformer {
         case r'quest': return ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum.quest;
         case r'game_pass': return ListWorldCapabilityDeclarationsItemCapabilitiesKindEnum.gamePass;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -191,8 +220,8 @@ class ListWorldCapabilityDeclarationsItemCapabilitiesKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWorldCapabilityDeclarationsItemCapabilitiesKindEnumTypeTransformer] instance.
-  static ListWorldCapabilityDeclarationsItemCapabilitiesKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWorldCapabilityDeclarationsItemCapabilitiesKindEnumTypeTransformer? _instance;
 }
 
 

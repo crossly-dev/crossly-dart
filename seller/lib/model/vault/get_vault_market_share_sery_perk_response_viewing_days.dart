@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,14 +13,14 @@ part of openapi.api;
 class GetVaultMarketShareSeryPerkResponseViewingDays {
   /// Returns a new [GetVaultMarketShareSeryPerkResponseViewingDays] instance.
   GetVaultMarketShareSeryPerkResponseViewingDays({
-    @required this.id,
-    @required this.startsAt,
-    @required this.endsAt,
-    @required this.location,
-    @required this.capacity,
-    @required this.guestsAllowed,
-    @required this.placesLeft,
-    @required this.status,
+    required this.id,
+    required this.startsAt,
+    required this.endsAt,
+    required this.location,
+    required this.capacity,
+    required this.guestsAllowed,
+    required this.placesLeft,
+    required this.status,
     this.note,
     this.myBooking,
   });
@@ -41,55 +41,59 @@ class GetVaultMarketShareSeryPerkResponseViewingDays {
 
   GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum status;
 
-  String note;
+  String? note;
 
-  GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking myBooking;
+  GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking? myBooking;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketShareSeryPerkResponseViewingDays &&
-     other.id == id &&
-     other.startsAt == startsAt &&
-     other.endsAt == endsAt &&
-     other.location == location &&
-     other.capacity == capacity &&
-     other.guestsAllowed == guestsAllowed &&
-     other.placesLeft == placesLeft &&
-     other.status == status &&
-     other.note == note &&
-     other.myBooking == myBooking;
+    other.id == id &&
+    other.startsAt == startsAt &&
+    other.endsAt == endsAt &&
+    other.location == location &&
+    other.capacity == capacity &&
+    other.guestsAllowed == guestsAllowed &&
+    other.placesLeft == placesLeft &&
+    other.status == status &&
+    other.note == note &&
+    other.myBooking == myBooking;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (startsAt == null ? 0 : startsAt.hashCode) +
-    (endsAt == null ? 0 : endsAt.hashCode) +
-    (location == null ? 0 : location.hashCode) +
-    (capacity == null ? 0 : capacity.hashCode) +
-    (guestsAllowed == null ? 0 : guestsAllowed.hashCode) +
-    (placesLeft == null ? 0 : placesLeft.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (myBooking == null ? 0 : myBooking.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (startsAt.hashCode) +
+    (endsAt.hashCode) +
+    (location.hashCode) +
+    (capacity.hashCode) +
+    (guestsAllowed.hashCode) +
+    (placesLeft.hashCode) +
+    (status.hashCode) +
+    (note == null ? 0 : note!.hashCode) +
+    (myBooking == null ? 0 : myBooking!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketShareSeryPerkResponseViewingDays[id=$id, startsAt=$startsAt, endsAt=$endsAt, location=$location, capacity=$capacity, guestsAllowed=$guestsAllowed, placesLeft=$placesLeft, status=$status, note=$note, myBooking=$myBooking]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'startsAt'] = startsAt;
-      json[r'endsAt'] = endsAt;
-      json[r'location'] = location;
-      json[r'capacity'] = capacity;
-      json[r'guestsAllowed'] = guestsAllowed;
-      json[r'placesLeft'] = placesLeft;
-      json[r'status'] = status;
-    if (note != null) {
-      json[r'note'] = note;
+      json[r'id'] = this.id;
+      json[r'startsAt'] = this.startsAt;
+      json[r'endsAt'] = this.endsAt;
+      json[r'location'] = this.location;
+      json[r'capacity'] = this.capacity;
+      json[r'guestsAllowed'] = this.guestsAllowed;
+      json[r'placesLeft'] = this.placesLeft;
+      json[r'status'] = this.status;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
-    if (myBooking != null) {
-      json[r'myBooking'] = myBooking;
+    if (this.myBooking != null) {
+      json[r'myBooking'] = this.myBooking;
+    } else {
+      json[r'myBooking'] = null;
     }
     return json;
   }
@@ -97,24 +101,42 @@ class GetVaultMarketShareSeryPerkResponseViewingDays {
   /// Returns a new [GetVaultMarketShareSeryPerkResponseViewingDays] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketShareSeryPerkResponseViewingDays fromJson(dynamic value) {
+  static GetVaultMarketShareSeryPerkResponseViewingDays? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[id]" has a null value in JSON.');
+        assert(json.containsKey(r'startsAt'), 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[startsAt]" is missing from JSON.');
+        assert(json[r'startsAt'] != null, 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[startsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'endsAt'), 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[endsAt]" is missing from JSON.');
+        assert(json[r'endsAt'] != null, 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[endsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'location'), 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[location]" is missing from JSON.');
+        assert(json[r'location'] != null, 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[location]" has a null value in JSON.');
+        assert(json.containsKey(r'capacity'), 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[capacity]" is missing from JSON.');
+        assert(json[r'capacity'] != null, 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[capacity]" has a null value in JSON.');
+        assert(json.containsKey(r'guestsAllowed'), 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[guestsAllowed]" is missing from JSON.');
+        assert(json[r'guestsAllowed'] != null, 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[guestsAllowed]" has a null value in JSON.');
+        assert(json.containsKey(r'placesLeft'), 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[placesLeft]" is missing from JSON.');
+        assert(json[r'placesLeft'] != null, 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[placesLeft]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetVaultMarketShareSeryPerkResponseViewingDays[status]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketShareSeryPerkResponseViewingDays(
-        id: mapValueOfType<String>(json, r'id'),
-        startsAt: mapValueOfType<String>(json, r'startsAt'),
-        endsAt: mapValueOfType<String>(json, r'endsAt'),
-        location: mapValueOfType<String>(json, r'location'),
-        capacity: json[r'capacity'] == null
-          ? null
-          : num.parse(json[r'capacity'].toString()),
-        guestsAllowed: json[r'guestsAllowed'] == null
-          ? null
-          : num.parse(json[r'guestsAllowed'].toString()),
-        placesLeft: json[r'placesLeft'] == null
-          ? null
-          : num.parse(json[r'placesLeft'].toString()),
-        status: GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum.fromJson(json[r'status']),
+        id: mapValueOfType<String>(json, r'id')!,
+        startsAt: mapValueOfType<String>(json, r'startsAt')!,
+        endsAt: mapValueOfType<String>(json, r'endsAt')!,
+        location: mapValueOfType<String>(json, r'location')!,
+        capacity: num.parse('${json[r'capacity']}'),
+        guestsAllowed: num.parse('${json[r'guestsAllowed']}'),
+        placesLeft: num.parse('${json[r'placesLeft']}'),
+        status: GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum.fromJson(json[r'status'])!,
         note: mapValueOfType<String>(json, r'note'),
         myBooking: GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking.fromJson(json[r'myBooking']),
       );
@@ -122,70 +144,96 @@ class GetVaultMarketShareSeryPerkResponseViewingDays {
     return null;
   }
 
-  static List<GetVaultMarketShareSeryPerkResponseViewingDays> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketShareSeryPerkResponseViewingDays.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketShareSeryPerkResponseViewingDays>[];
+  static List<GetVaultMarketShareSeryPerkResponseViewingDays> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketShareSeryPerkResponseViewingDays>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketShareSeryPerkResponseViewingDays.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketShareSeryPerkResponseViewingDays> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketShareSeryPerkResponseViewingDays>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketShareSeryPerkResponseViewingDays.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketShareSeryPerkResponseViewingDays.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketShareSeryPerkResponseViewingDays-objects as value to a dart map
-  static Map<String, List<GetVaultMarketShareSeryPerkResponseViewingDays>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketShareSeryPerkResponseViewingDays>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketShareSeryPerkResponseViewingDays>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketShareSeryPerkResponseViewingDays.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketShareSeryPerkResponseViewingDays.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'startsAt',
+    'endsAt',
+    'location',
+    'capacity',
+    'guestsAllowed',
+    'placesLeft',
+    'status',
+  };
 }
 
 
-class GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum._(this.value);
+enum GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum {
+  open._(r'open'),
+  cancelled._(r'cancelled'),
+  closed._(r'closed'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cancelled = GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum._(r'cancelled');
-  static const open = GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum._(r'open');
-  static const closed = GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum._(r'closed');
+  /// Returns the instance of [GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum? fromJson(dynamic value) => GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum].
-  static const values = <GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum>[
-    cancelled,
-    open,
-    closed,
-  ];
-
-  static GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum fromJson(dynamic value) =>
-    GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum] to String,
@@ -195,9 +243,10 @@ class GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnumTypeTransformer {
 
   const GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnumTypeTransformer._();
 
-  String encode(GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum data) => data.value;
+  String encode(GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum.
+  /// Returns the instance of [GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -205,14 +254,17 @@ class GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'cancelled': return GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum.cancelled;
+      switch (data) {
         case r'open': return GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum.open;
+        case r'cancelled': return GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum.cancelled;
         case r'closed': return GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnum.closed;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -220,8 +272,8 @@ class GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnumTypeTransformer] instance.
-  static GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketShareSeryPerkResponseViewingDaysStatusEnumTypeTransformer? _instance;
 }
 
 

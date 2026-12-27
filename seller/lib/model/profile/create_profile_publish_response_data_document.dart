@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,16 +13,16 @@ part of openapi.api;
 class CreateProfilePublishResponseDataDocument {
   /// Returns a new [CreateProfilePublishResponseDataDocument] instance.
   CreateProfilePublishResponseDataDocument({
-    @required this.version,
-    @required this.theme,
-    @required this.hero,
+    required this.version,
+    required this.theme,
+    required this.hero,
     this.sections = const [],
     this.socials = const [],
-    @required this.contact,
-    @required this.sources,
-    @required this.share,
-    @required this.seo,
-    @required this.privacy,
+    required this.contact,
+    required this.sources,
+    required this.share,
+    required this.seo,
+    required this.privacy,
   });
 
   num version;
@@ -49,103 +49,153 @@ class CreateProfilePublishResponseDataDocument {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateProfilePublishResponseDataDocument &&
-     other.version == version &&
-     other.theme == theme &&
-     other.hero == hero &&
-     other.sections == sections &&
-     other.socials == socials &&
-     other.contact == contact &&
-     other.sources == sources &&
-     other.share == share &&
-     other.seo == seo &&
-     other.privacy == privacy;
+    other.version == version &&
+    other.theme == theme &&
+    other.hero == hero &&
+    _deepEquality.equals(other.sections, sections) &&
+    _deepEquality.equals(other.socials, socials) &&
+    other.contact == contact &&
+    other.sources == sources &&
+    other.share == share &&
+    other.seo == seo &&
+    other.privacy == privacy;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (version == null ? 0 : version.hashCode) +
-    (theme == null ? 0 : theme.hashCode) +
-    (hero == null ? 0 : hero.hashCode) +
-    (sections == null ? 0 : sections.hashCode) +
-    (socials == null ? 0 : socials.hashCode) +
-    (contact == null ? 0 : contact.hashCode) +
-    (sources == null ? 0 : sources.hashCode) +
-    (share == null ? 0 : share.hashCode) +
-    (seo == null ? 0 : seo.hashCode) +
-    (privacy == null ? 0 : privacy.hashCode);
+    // ignore: unnecessary_parenthesis
+    (version.hashCode) +
+    (theme.hashCode) +
+    (hero.hashCode) +
+    (sections.hashCode) +
+    (socials.hashCode) +
+    (contact.hashCode) +
+    (sources.hashCode) +
+    (share.hashCode) +
+    (seo.hashCode) +
+    (privacy.hashCode);
 
   @override
   String toString() => 'CreateProfilePublishResponseDataDocument[version=$version, theme=$theme, hero=$hero, sections=$sections, socials=$socials, contact=$contact, sources=$sources, share=$share, seo=$seo, privacy=$privacy]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'version'] = version;
-      json[r'theme'] = theme;
-      json[r'hero'] = hero;
-      json[r'sections'] = sections;
-      json[r'socials'] = socials;
-      json[r'contact'] = contact;
-      json[r'sources'] = sources;
-      json[r'share'] = share;
-      json[r'seo'] = seo;
-      json[r'privacy'] = privacy;
+      json[r'version'] = this.version;
+      json[r'theme'] = this.theme;
+      json[r'hero'] = this.hero;
+      json[r'sections'] = this.sections;
+      json[r'socials'] = this.socials;
+      json[r'contact'] = this.contact;
+      json[r'sources'] = this.sources;
+      json[r'share'] = this.share;
+      json[r'seo'] = this.seo;
+      json[r'privacy'] = this.privacy;
     return json;
   }
 
   /// Returns a new [CreateProfilePublishResponseDataDocument] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateProfilePublishResponseDataDocument fromJson(dynamic value) {
+  static CreateProfilePublishResponseDataDocument? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'version'), 'Required key "CreateProfilePublishResponseDataDocument[version]" is missing from JSON.');
+        assert(json[r'version'] != null, 'Required key "CreateProfilePublishResponseDataDocument[version]" has a null value in JSON.');
+        assert(json.containsKey(r'theme'), 'Required key "CreateProfilePublishResponseDataDocument[theme]" is missing from JSON.');
+        assert(json[r'theme'] != null, 'Required key "CreateProfilePublishResponseDataDocument[theme]" has a null value in JSON.');
+        assert(json.containsKey(r'hero'), 'Required key "CreateProfilePublishResponseDataDocument[hero]" is missing from JSON.');
+        assert(json[r'hero'] != null, 'Required key "CreateProfilePublishResponseDataDocument[hero]" has a null value in JSON.');
+        assert(json.containsKey(r'sections'), 'Required key "CreateProfilePublishResponseDataDocument[sections]" is missing from JSON.');
+        assert(json[r'sections'] != null, 'Required key "CreateProfilePublishResponseDataDocument[sections]" has a null value in JSON.');
+        assert(json.containsKey(r'socials'), 'Required key "CreateProfilePublishResponseDataDocument[socials]" is missing from JSON.');
+        assert(json[r'socials'] != null, 'Required key "CreateProfilePublishResponseDataDocument[socials]" has a null value in JSON.');
+        assert(json.containsKey(r'contact'), 'Required key "CreateProfilePublishResponseDataDocument[contact]" is missing from JSON.');
+        assert(json[r'contact'] != null, 'Required key "CreateProfilePublishResponseDataDocument[contact]" has a null value in JSON.');
+        assert(json.containsKey(r'sources'), 'Required key "CreateProfilePublishResponseDataDocument[sources]" is missing from JSON.');
+        assert(json[r'sources'] != null, 'Required key "CreateProfilePublishResponseDataDocument[sources]" has a null value in JSON.');
+        assert(json.containsKey(r'share'), 'Required key "CreateProfilePublishResponseDataDocument[share]" is missing from JSON.');
+        assert(json[r'share'] != null, 'Required key "CreateProfilePublishResponseDataDocument[share]" has a null value in JSON.');
+        assert(json.containsKey(r'seo'), 'Required key "CreateProfilePublishResponseDataDocument[seo]" is missing from JSON.');
+        assert(json[r'seo'] != null, 'Required key "CreateProfilePublishResponseDataDocument[seo]" has a null value in JSON.');
+        assert(json.containsKey(r'privacy'), 'Required key "CreateProfilePublishResponseDataDocument[privacy]" is missing from JSON.');
+        assert(json[r'privacy'] != null, 'Required key "CreateProfilePublishResponseDataDocument[privacy]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateProfilePublishResponseDataDocument(
-        version: json[r'version'] == null
-          ? null
-          : num.parse(json[r'version'].toString()),
-        theme: GetProfileResponseDataDraftTheme.fromJson(json[r'theme']),
-        hero: GetProfileResponseDataDraftHero.fromJson(json[r'hero']),
-        sections: json[r'sections'] is List ? (json[r'sections'] as List).cast<Object>() : const [],
+        version: num.parse('${json[r'version']}'),
+        theme: GetProfileResponseDataDraftTheme.fromJson(json[r'theme'])!,
+        hero: GetProfileResponseDataDraftHero.fromJson(json[r'hero'])!,
+        sections: json[r'sections'] is Iterable
+            ? (json[r'sections'] as Iterable).cast<Object>().toList(growable: false)
+            : const [],
         socials: GetProfileResponseDataDraftSocials.listFromJson(json[r'socials']),
-        contact: GetProfileResponseDataDraftContact.fromJson(json[r'contact']),
-        sources: GetProfileResponseDataDraftSources.fromJson(json[r'sources']),
-        share: GetProfileResponseDataDraftShare.fromJson(json[r'share']),
-        seo: TitleDescription2.fromJson(json[r'seo']),
-        privacy: GetProfileResponseDataDraftPrivacy.fromJson(json[r'privacy']),
+        contact: GetProfileResponseDataDraftContact.fromJson(json[r'contact'])!,
+        sources: GetProfileResponseDataDraftSources.fromJson(json[r'sources'])!,
+        share: GetProfileResponseDataDraftShare.fromJson(json[r'share'])!,
+        seo: TitleDescription2.fromJson(json[r'seo'])!,
+        privacy: GetProfileResponseDataDraftPrivacy.fromJson(json[r'privacy'])!,
       );
     }
     return null;
   }
 
-  static List<CreateProfilePublishResponseDataDocument> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProfilePublishResponseDataDocument.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProfilePublishResponseDataDocument>[];
+  static List<CreateProfilePublishResponseDataDocument> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProfilePublishResponseDataDocument>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProfilePublishResponseDataDocument.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateProfilePublishResponseDataDocument> mapFromJson(dynamic json) {
     final map = <String, CreateProfilePublishResponseDataDocument>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateProfilePublishResponseDataDocument.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateProfilePublishResponseDataDocument.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateProfilePublishResponseDataDocument-objects as value to a dart map
-  static Map<String, List<CreateProfilePublishResponseDataDocument>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateProfilePublishResponseDataDocument>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateProfilePublishResponseDataDocument>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateProfilePublishResponseDataDocument.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateProfilePublishResponseDataDocument.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'version',
+    'theme',
+    'hero',
+    'sections',
+    'socials',
+    'contact',
+    'sources',
+    'share',
+    'seo',
+    'privacy',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,34 +11,41 @@
 part of openapi.api;
 
 
-class ListWalletDefaultsItemRefKindsItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListWalletDefaultsItemRefKindsItem._(this.value);
+enum ListWalletDefaultsItemRefKindsItem {
+  game._(r'game'),
+  collection._(r'collection'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWalletDefaultsItemRefKindsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const game = ListWalletDefaultsItemRefKindsItem._(r'game');
-  static const collection = ListWalletDefaultsItemRefKindsItem._(r'collection');
+  /// Returns the instance of [ListWalletDefaultsItemRefKindsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWalletDefaultsItemRefKindsItem? fromJson(dynamic value) => ListWalletDefaultsItemRefKindsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWalletDefaultsItemRefKindsItem].
-  static const values = <ListWalletDefaultsItemRefKindsItem>[
-    game,
-    collection,
-  ];
-
-  static ListWalletDefaultsItemRefKindsItem fromJson(dynamic value) =>
-    ListWalletDefaultsItemRefKindsItemTypeTransformer().decode(value);
-
-  static List<ListWalletDefaultsItemRefKindsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWalletDefaultsItemRefKindsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWalletDefaultsItemRefKindsItem>[];
+  /// Returns a [List] containing instances of [ListWalletDefaultsItemRefKindsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWalletDefaultsItemRefKindsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWalletDefaultsItemRefKindsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWalletDefaultsItemRefKindsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWalletDefaultsItemRefKindsItem] to String,
@@ -48,9 +55,11 @@ class ListWalletDefaultsItemRefKindsItemTypeTransformer {
 
   const ListWalletDefaultsItemRefKindsItemTypeTransformer._();
 
-  String encode(ListWalletDefaultsItemRefKindsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListWalletDefaultsItemRefKindsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWalletDefaultsItemRefKindsItem.
+  /// Returns the instance of [ListWalletDefaultsItemRefKindsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -58,13 +67,16 @@ class ListWalletDefaultsItemRefKindsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWalletDefaultsItemRefKindsItem decode(dynamic data, {bool allowNull}) {
+  ListWalletDefaultsItemRefKindsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWalletDefaultsItemRefKindsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'game': return ListWalletDefaultsItemRefKindsItem.game;
         case r'collection': return ListWalletDefaultsItemRefKindsItem.collection;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -72,7 +84,7 @@ class ListWalletDefaultsItemRefKindsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWalletDefaultsItemRefKindsItemTypeTransformer] instance.
-  static ListWalletDefaultsItemRefKindsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWalletDefaultsItemRefKindsItemTypeTransformer? _instance;
 }
 

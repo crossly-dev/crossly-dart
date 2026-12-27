@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class AppManagedListingsApi {
-  AppManagedListingsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  AppManagedListingsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,24 +23,18 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createListingCommandAckWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createListingCommandAckWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listing-commands/{id}/ack'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -51,8 +45,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -61,19 +55,19 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListListingCommandsItem> createListingCommandAck(String id,) async {
-    final response = await createListingCommandAckWithHttpInfo(id,);
+  Future<ListListingCommandsItem?> createListingCommandAck(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createListingCommandAckWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListListingCommandsItem',) as ListListingCommandsItem;
     
     }
-    return Future<ListListingCommandsItem>.value();
+    return null;
   }
 
   /// Report a command done on the marketplace. relist: newExternalId when a new id was issued; refund_order: platformRefundId + amount (required); submit_tracking: trackingNumber/carrier as the marketplace holds them; message_buyer: platformMessageId.
@@ -85,24 +79,18 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [CreateListingCommandCompleteRequest] createListingCommandCompleteRequest:
-  Future<Response> createListingCommandCompleteWithHttpInfo(String id, { CreateListingCommandCompleteRequest createListingCommandCompleteRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createListingCommandCompleteWithHttpInfo(String id, { CreateListingCommandCompleteRequest? createListingCommandCompleteRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listing-commands/{id}/complete'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createListingCommandCompleteRequest;
+    Object? postBody = createListingCommandCompleteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -113,8 +101,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -125,19 +113,19 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [CreateListingCommandCompleteRequest] createListingCommandCompleteRequest:
-  Future<ListListingCommandsItem> createListingCommandComplete(String id, { CreateListingCommandCompleteRequest createListingCommandCompleteRequest, }) async {
-    final response = await createListingCommandCompleteWithHttpInfo(id,  createListingCommandCompleteRequest: createListingCommandCompleteRequest, );
+  Future<ListListingCommandsItem?> createListingCommandComplete(String id, { CreateListingCommandCompleteRequest? createListingCommandCompleteRequest, Future<void>? abortTrigger, }) async {
+    final response = await createListingCommandCompleteWithHttpInfo(id, createListingCommandCompleteRequest: createListingCommandCompleteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListListingCommandsItem',) as ListListingCommandsItem;
     
     }
-    return Future<ListListingCommandsItem>.value();
+    return null;
   }
 
   /// Report a command failed, with a reason the seller will see.
@@ -149,27 +137,18 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [CreateListingCommandFailRequest] createListingCommandFailRequest (required):
-  Future<Response> createListingCommandFailWithHttpInfo(String id, CreateListingCommandFailRequest createListingCommandFailRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createListingCommandFailRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingCommandFailRequest');
-    }
-
+  Future<Response> createListingCommandFailWithHttpInfo(String id, CreateListingCommandFailRequest createListingCommandFailRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listing-commands/{id}/fail'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createListingCommandFailRequest;
+    Object? postBody = createListingCommandFailRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -180,8 +159,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -192,19 +171,19 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [CreateListingCommandFailRequest] createListingCommandFailRequest (required):
-  Future<ListListingCommandsItem> createListingCommandFail(String id, CreateListingCommandFailRequest createListingCommandFailRequest,) async {
-    final response = await createListingCommandFailWithHttpInfo(id, createListingCommandFailRequest,);
+  Future<ListListingCommandsItem?> createListingCommandFail(String id, CreateListingCommandFailRequest createListingCommandFailRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createListingCommandFailWithHttpInfo(id, createListingCommandFailRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListListingCommandsItem',) as ListListingCommandsItem;
     
     }
-    return Future<ListListingCommandsItem>.value();
+    return null;
   }
 
   /// Report a marketplace event (item.updated / ended / sold / relisted) for a listing your app manages.
@@ -218,27 +197,18 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [CreateListingEventRequest] createListingEventRequest (required):
-  Future<Response> createListingEventWithHttpInfo(String id, CreateListingEventRequest createListingEventRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createListingEventRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingEventRequest');
-    }
-
+  Future<Response> createListingEventWithHttpInfo(String id, CreateListingEventRequest createListingEventRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/{id}/events'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createListingEventRequest;
+    Object? postBody = createListingEventRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -249,8 +219,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -263,19 +233,19 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [CreateListingEventRequest] createListingEventRequest (required):
-  Future<CreateListingEventResponse> createListingEvent(String id, CreateListingEventRequest createListingEventRequest,) async {
-    final response = await createListingEventWithHttpInfo(id, createListingEventRequest,);
+  Future<CreateListingEventResponse?> createListingEvent(String id, CreateListingEventRequest createListingEventRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createListingEventWithHttpInfo(id, createListingEventRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingEventResponse',) as CreateListingEventResponse;
     
     }
-    return Future<CreateListingEventResponse>.value();
+    return null;
   }
 
   /// Report up to 100 marketplace events keyed by platform + externalId. One bad event never fails the rest.
@@ -285,23 +255,17 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [CreateListingEvent2Request] createListingEvent2Request (required):
-  Future<Response> createListingEvent2WithHttpInfo(CreateListingEvent2Request createListingEvent2Request,) async {
-    // Verify required params are set.
-    if (createListingEvent2Request == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingEvent2Request');
-    }
-
+  Future<Response> createListingEvent2WithHttpInfo(CreateListingEvent2Request createListingEvent2Request, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/events';
 
     // ignore: prefer_final_locals
-    Object postBody = createListingEvent2Request;
+    Object? postBody = createListingEvent2Request;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -312,8 +276,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -322,19 +286,19 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [CreateListingEvent2Request] createListingEvent2Request (required):
-  Future<CreateListingEvent2Response> createListingEvent2(CreateListingEvent2Request createListingEvent2Request,) async {
-    final response = await createListingEvent2WithHttpInfo(createListingEvent2Request,);
+  Future<CreateListingEvent2Response?> createListingEvent2(CreateListingEvent2Request createListingEvent2Request, { Future<void>? abortTrigger, }) async {
+    final response = await createListingEvent2WithHttpInfo(createListingEvent2Request, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingEvent2Response',) as CreateListingEvent2Response;
     
     }
-    return Future<CreateListingEvent2Response>.value();
+    return null;
   }
 
   /// Link a live marketplace listing your app already manages into Crossly (no re-listing). Idempotent.
@@ -346,23 +310,17 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [CreateListingLinkRequest] createListingLinkRequest (required):
-  Future<Response> createListingLinkWithHttpInfo(CreateListingLinkRequest createListingLinkRequest,) async {
-    // Verify required params are set.
-    if (createListingLinkRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingLinkRequest');
-    }
-
+  Future<Response> createListingLinkWithHttpInfo(CreateListingLinkRequest createListingLinkRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/link';
 
     // ignore: prefer_final_locals
-    Object postBody = createListingLinkRequest;
+    Object? postBody = createListingLinkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -373,8 +331,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -385,19 +343,19 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [CreateListingLinkRequest] createListingLinkRequest (required):
-  Future<CreateListingLinkResponse> createListingLink(CreateListingLinkRequest createListingLinkRequest,) async {
-    final response = await createListingLinkWithHttpInfo(createListingLinkRequest,);
+  Future<CreateListingLinkResponse?> createListingLink(CreateListingLinkRequest createListingLinkRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createListingLinkWithHttpInfo(createListingLinkRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingLinkResponse',) as CreateListingLinkResponse;
     
     }
-    return Future<CreateListingLinkResponse>.value();
+    return null;
   }
 
   /// Link up to 100 live marketplace listings. Each item succeeds or fails on its own; re-sending is safe.
@@ -407,23 +365,17 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [CreateListingLinkBulkRequest] createListingLinkBulkRequest (required):
-  Future<Response> createListingLinkBulkWithHttpInfo(CreateListingLinkBulkRequest createListingLinkBulkRequest,) async {
-    // Verify required params are set.
-    if (createListingLinkBulkRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createListingLinkBulkRequest');
-    }
-
+  Future<Response> createListingLinkBulkWithHttpInfo(CreateListingLinkBulkRequest createListingLinkBulkRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/link/bulk';
 
     // ignore: prefer_final_locals
-    Object postBody = createListingLinkBulkRequest;
+    Object? postBody = createListingLinkBulkRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -434,8 +386,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -444,19 +396,19 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [CreateListingLinkBulkRequest] createListingLinkBulkRequest (required):
-  Future<CreateListingLinkBulkResponse> createListingLinkBulk(CreateListingLinkBulkRequest createListingLinkBulkRequest,) async {
-    final response = await createListingLinkBulkWithHttpInfo(createListingLinkBulkRequest,);
+  Future<CreateListingLinkBulkResponse?> createListingLinkBulk(CreateListingLinkBulkRequest createListingLinkBulkRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createListingLinkBulkWithHttpInfo(createListingLinkBulkRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingLinkBulkResponse',) as CreateListingLinkBulkResponse;
     
     }
-    return Future<CreateListingLinkBulkResponse>.value();
+    return null;
   }
 
   /// End this marketplace item and relist it under Crossly. Requires consent: true.
@@ -472,28 +424,19 @@ class AppManagedListingsApi {
   /// * [String] platform (required):
   ///
   /// * [CreateListingPlatformRecloneRequest] createListingPlatformRecloneRequest:
-  Future<Response> createListingPlatformRecloneWithHttpInfo(String id, String platform, { CreateListingPlatformRecloneRequest createListingPlatformRecloneRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> createListingPlatformRecloneWithHttpInfo(String id, String platform, { CreateListingPlatformRecloneRequest? createListingPlatformRecloneRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/{id}/platforms/{platform}/reclone'
       .replaceAll('{id}', id)
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody = createListingPlatformRecloneRequest;
+    Object? postBody = createListingPlatformRecloneRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -504,8 +447,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -520,19 +463,19 @@ class AppManagedListingsApi {
   /// * [String] platform (required):
   ///
   /// * [CreateListingPlatformRecloneRequest] createListingPlatformRecloneRequest:
-  Future<CreateListingPlatformRecloneResponse> createListingPlatformReclone(String id, String platform, { CreateListingPlatformRecloneRequest createListingPlatformRecloneRequest, }) async {
-    final response = await createListingPlatformRecloneWithHttpInfo(id, platform,  createListingPlatformRecloneRequest: createListingPlatformRecloneRequest, );
+  Future<CreateListingPlatformRecloneResponse?> createListingPlatformReclone(String id, String platform, { CreateListingPlatformRecloneRequest? createListingPlatformRecloneRequest, Future<void>? abortTrigger, }) async {
+    final response = await createListingPlatformRecloneWithHttpInfo(id, platform, createListingPlatformRecloneRequest: createListingPlatformRecloneRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingPlatformRecloneResponse',) as CreateListingPlatformRecloneResponse;
     
     }
-    return Future<CreateListingPlatformRecloneResponse>.value();
+    return null;
   }
 
   /// Cancel a relist still waiting for you to end the old item.
@@ -544,28 +487,19 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [String] platform (required):
-  Future<Response> createListingPlatformRecloneCancelWithHttpInfo(String id, String platform,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> createListingPlatformRecloneCancelWithHttpInfo(String id, String platform, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/{id}/platforms/{platform}/reclone/cancel'
       .replaceAll('{id}', id)
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -576,8 +510,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -588,19 +522,19 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [String] platform (required):
-  Future<CreateListingPlatformRecloneResponse> createListingPlatformRecloneCancel(String id, String platform,) async {
-    final response = await createListingPlatformRecloneCancelWithHttpInfo(id, platform,);
+  Future<CreateListingPlatformRecloneResponse?> createListingPlatformRecloneCancel(String id, String platform, { Future<void>? abortTrigger, }) async {
+    final response = await createListingPlatformRecloneCancelWithHttpInfo(id, platform, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingPlatformRecloneResponse',) as CreateListingPlatformRecloneResponse;
     
     }
-    return Future<CreateListingPlatformRecloneResponse>.value();
+    return null;
   }
 
   /// You ended the old item on the marketplace yourself (Done).
@@ -612,28 +546,19 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [String] platform (required):
-  Future<Response> createListingPlatformRecloneSellerEndedWithHttpInfo(String id, String platform,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> createListingPlatformRecloneSellerEndedWithHttpInfo(String id, String platform, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/{id}/platforms/{platform}/reclone/seller-ended'
       .replaceAll('{id}', id)
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -644,8 +569,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -656,19 +581,19 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [String] platform (required):
-  Future<CreateListingPlatformRecloneResponse> createListingPlatformRecloneSellerEnded(String id, String platform,) async {
-    final response = await createListingPlatformRecloneSellerEndedWithHttpInfo(id, platform,);
+  Future<CreateListingPlatformRecloneResponse?> createListingPlatformRecloneSellerEnded(String id, String platform, { Future<void>? abortTrigger, }) async {
+    final response = await createListingPlatformRecloneSellerEndedWithHttpInfo(id, platform, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingPlatformRecloneResponse',) as CreateListingPlatformRecloneResponse;
     
     }
-    return Future<CreateListingPlatformRecloneResponse>.value();
+    return null;
   }
 
   /// Take over an app-managed item: Crossly acts on the marketplace itself (needs your own connection).
@@ -684,28 +609,19 @@ class AppManagedListingsApi {
   /// * [String] platform (required):
   ///
   /// * [CreateOrderTakeOverRequest] createOrderTakeOverRequest:
-  Future<Response> createListingPlatformTakeOverWithHttpInfo(String id, String platform, { CreateOrderTakeOverRequest createOrderTakeOverRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> createListingPlatformTakeOverWithHttpInfo(String id, String platform, { CreateOrderTakeOverRequest? createOrderTakeOverRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/{id}/platforms/{platform}/take-over'
       .replaceAll('{id}', id)
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody = createOrderTakeOverRequest;
+    Object? postBody = createOrderTakeOverRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -716,8 +632,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -732,19 +648,19 @@ class AppManagedListingsApi {
   /// * [String] platform (required):
   ///
   /// * [CreateOrderTakeOverRequest] createOrderTakeOverRequest:
-  Future<CreateListingPlatformTakeOverResponse> createListingPlatformTakeOver(String id, String platform, { CreateOrderTakeOverRequest createOrderTakeOverRequest, }) async {
-    final response = await createListingPlatformTakeOverWithHttpInfo(id, platform,  createOrderTakeOverRequest: createOrderTakeOverRequest, );
+  Future<CreateListingPlatformTakeOverResponse?> createListingPlatformTakeOver(String id, String platform, { CreateOrderTakeOverRequest? createOrderTakeOverRequest, Future<void>? abortTrigger, }) async {
+    final response = await createListingPlatformTakeOverWithHttpInfo(id, platform, createOrderTakeOverRequest: createOrderTakeOverRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingPlatformTakeOverResponse',) as CreateListingPlatformTakeOverResponse;
     
     }
-    return Future<CreateListingPlatformTakeOverResponse>.value();
+    return null;
   }
 
   /// Stop the app managing this listing. It stays live everywhere; the app's Crossly Shop fee ends for future sales.
@@ -754,24 +670,18 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createListingUnlinkWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createListingUnlinkWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/{id}/unlink'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -782,8 +692,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -792,19 +702,19 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateListingUnlinkResponse> createListingUnlink(String id,) async {
-    final response = await createListingUnlinkWithHttpInfo(id,);
+  Future<CreateListingUnlinkResponse?> createListingUnlink(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createListingUnlinkWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateListingUnlinkResponse',) as CreateListingUnlinkResponse;
     
     }
-    return Future<CreateListingUnlinkResponse>.value();
+    return null;
   }
 
   /// Report up to 100 order events (shipped, cancelled, refunded, delivered) keyed by platform + platformOrderId. Each completes the matching open order command. One bad event never fails the rest.
@@ -814,23 +724,17 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [CreateOrderEventRequest] createOrderEventRequest (required):
-  Future<Response> createOrderEventWithHttpInfo(CreateOrderEventRequest createOrderEventRequest,) async {
-    // Verify required params are set.
-    if (createOrderEventRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOrderEventRequest');
-    }
-
+  Future<Response> createOrderEventWithHttpInfo(CreateOrderEventRequest createOrderEventRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/orders/events';
 
     // ignore: prefer_final_locals
-    Object postBody = createOrderEventRequest;
+    Object? postBody = createOrderEventRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -841,8 +745,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -851,19 +755,19 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [CreateOrderEventRequest] createOrderEventRequest (required):
-  Future<CreateOrderEventResponse> createOrderEvent(CreateOrderEventRequest createOrderEventRequest,) async {
-    final response = await createOrderEventWithHttpInfo(createOrderEventRequest,);
+  Future<CreateOrderEventResponse?> createOrderEvent(CreateOrderEventRequest createOrderEventRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createOrderEventWithHttpInfo(createOrderEventRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOrderEventResponse',) as CreateOrderEventResponse;
     
     }
-    return Future<CreateOrderEventResponse>.value();
+    return null;
   }
 
   /// Take over the app-managed item behind an order; its actions then go through your own connection.
@@ -875,24 +779,18 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [CreateOrderTakeOverRequest] createOrderTakeOverRequest:
-  Future<Response> createOrderTakeOverWithHttpInfo(String id, { CreateOrderTakeOverRequest createOrderTakeOverRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createOrderTakeOverWithHttpInfo(String id, { CreateOrderTakeOverRequest? createOrderTakeOverRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/orders/{id}/take-over'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createOrderTakeOverRequest;
+    Object? postBody = createOrderTakeOverRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -903,8 +801,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -915,19 +813,19 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [CreateOrderTakeOverRequest] createOrderTakeOverRequest:
-  Future<CreateOrderTakeOverResponse> createOrderTakeOver(String id, { CreateOrderTakeOverRequest createOrderTakeOverRequest, }) async {
-    final response = await createOrderTakeOverWithHttpInfo(id,  createOrderTakeOverRequest: createOrderTakeOverRequest, );
+  Future<CreateOrderTakeOverResponse?> createOrderTakeOver(String id, { CreateOrderTakeOverRequest? createOrderTakeOverRequest, Future<void>? abortTrigger, }) async {
+    final response = await createOrderTakeOverWithHttpInfo(id, createOrderTakeOverRequest: createOrderTakeOverRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOrderTakeOverResponse',) as CreateOrderTakeOverResponse;
     
     }
-    return Future<CreateOrderTakeOverResponse>.value();
+    return null;
   }
 
   /// Which app manages this listing (null when none). Its fee is charged only on Crossly Shop sales, never on eBay or other marketplaces.
@@ -937,24 +835,18 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getListingManagementWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getListingManagementWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/{id}/management'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -965,8 +857,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -975,19 +867,19 @@ class AppManagedListingsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetListingManagementResponse> getListingManagement(String id,) async {
-    final response = await getListingManagementWithHttpInfo(id,);
+  Future<GetListingManagementResponse?> getListingManagement(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getListingManagementWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetListingManagementResponse',) as GetListingManagementResponse;
     
     }
-    return Future<GetListingManagementResponse>.value();
+    return null;
   }
 
   /// The latest relist-under-Crossly run for this listing on a platform (null when none).
@@ -999,28 +891,19 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [String] platform (required):
-  Future<Response> getListingPlatformRecloneWithHttpInfo(String id, String platform,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-
+  Future<Response> getListingPlatformRecloneWithHttpInfo(String id, String platform, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/{id}/platforms/{platform}/reclone'
       .replaceAll('{id}', id)
       .replaceAll('{platform}', platform);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1031,8 +914,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1043,19 +926,19 @@ class AppManagedListingsApi {
   /// * [String] id (required):
   ///
   /// * [String] platform (required):
-  Future<GetListingPlatformRecloneResponse> getListingPlatformReclone(String id, String platform,) async {
-    final response = await getListingPlatformRecloneWithHttpInfo(id, platform,);
+  Future<GetListingPlatformRecloneResponse?> getListingPlatformReclone(String id, String platform, { Future<void>? abortTrigger, }) async {
+    final response = await getListingPlatformRecloneWithHttpInfo(id, platform, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetListingPlatformRecloneResponse',) as GetListingPlatformRecloneResponse;
     
     }
-    return Future<GetListingPlatformRecloneResponse>.value();
+    return null;
   }
 
   /// Your app's listing (delist/update/relist) and order (submit_tracking, remove_tracking, cancel_order, refund_order, message_buyer) commands for this seller (default: open ones), oldest first.
@@ -1073,33 +956,30 @@ class AppManagedListingsApi {
   /// * [int] limit:
   ///
   /// * [int] page:
-  Future<Response> listListingCommandsWithHttpInfo({ String state, String type, int limit, int page, }) async {
-    // Verify required params are set.
-
+  Future<Response> listListingCommandsWithHttpInfo({ String? state, String? type, int? limit, int? page, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listing-commands';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (state != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'state', state));
+      queryParams.addAll(_queryParams('', 'state', state));
     }
     if (type != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'type', type));
+      queryParams.addAll(_queryParams('', 'type', type));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1110,8 +990,8 @@ class AppManagedListingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1128,18 +1008,18 @@ class AppManagedListingsApi {
   /// * [int] limit:
   ///
   /// * [int] page:
-  Future<ListListingCommandsResponse> listListingCommands({ String state, String type, int limit, int page, }) async {
-    final response = await listListingCommandsWithHttpInfo( state: state, type: type, limit: limit, page: page, );
+  Future<ListListingCommandsResponse?> listListingCommands({ String? state, String? type, int? limit, int? page, Future<void>? abortTrigger, }) async {
+    final response = await listListingCommandsWithHttpInfo(state: state, type: type, limit: limit, page: page, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListListingCommandsResponse',) as ListListingCommandsResponse;
     
     }
-    return Future<ListListingCommandsResponse>.value();
+    return null;
   }
 }

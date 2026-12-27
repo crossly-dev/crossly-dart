@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,33 +13,35 @@ part of openapi.api;
 class GetMarketProductResponseDataProductProposedVariants {
   /// Returns a new [GetMarketProductResponseDataProductProposedVariants] instance.
   GetMarketProductResponseDataProductProposedVariants({
-    @required this.label,
+    required this.label,
     this.sortKey,
   });
 
   String label;
 
-  num sortKey;
+  num? sortKey;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetMarketProductResponseDataProductProposedVariants &&
-     other.label == label &&
-     other.sortKey == sortKey;
+    other.label == label &&
+    other.sortKey == sortKey;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (label == null ? 0 : label.hashCode) +
-    (sortKey == null ? 0 : sortKey.hashCode);
+    // ignore: unnecessary_parenthesis
+    (label.hashCode) +
+    (sortKey == null ? 0 : sortKey!.hashCode);
 
   @override
   String toString() => 'GetMarketProductResponseDataProductProposedVariants[label=$label, sortKey=$sortKey]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'label'] = label;
-    if (sortKey != null) {
-      json[r'sortKey'] = sortKey;
+      json[r'label'] = this.label;
+    if (this.sortKey != null) {
+      json[r'sortKey'] = this.sortKey;
+    } else {
+      json[r'sortKey'] = null;
     }
     return json;
   }
@@ -47,49 +49,72 @@ class GetMarketProductResponseDataProductProposedVariants {
   /// Returns a new [GetMarketProductResponseDataProductProposedVariants] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetMarketProductResponseDataProductProposedVariants fromJson(dynamic value) {
+  static GetMarketProductResponseDataProductProposedVariants? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'label'), 'Required key "GetMarketProductResponseDataProductProposedVariants[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "GetMarketProductResponseDataProductProposedVariants[label]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetMarketProductResponseDataProductProposedVariants(
-        label: mapValueOfType<String>(json, r'label'),
+        label: mapValueOfType<String>(json, r'label')!,
         sortKey: json[r'sortKey'] == null
-          ? null
-          : num.parse(json[r'sortKey'].toString()),
+            ? null
+            : num.parse('${json[r'sortKey']}'),
       );
     }
     return null;
   }
 
-  static List<GetMarketProductResponseDataProductProposedVariants> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetMarketProductResponseDataProductProposedVariants.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetMarketProductResponseDataProductProposedVariants>[];
+  static List<GetMarketProductResponseDataProductProposedVariants> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetMarketProductResponseDataProductProposedVariants>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetMarketProductResponseDataProductProposedVariants.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetMarketProductResponseDataProductProposedVariants> mapFromJson(dynamic json) {
     final map = <String, GetMarketProductResponseDataProductProposedVariants>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetMarketProductResponseDataProductProposedVariants.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetMarketProductResponseDataProductProposedVariants.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetMarketProductResponseDataProductProposedVariants-objects as value to a dart map
-  static Map<String, List<GetMarketProductResponseDataProductProposedVariants>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetMarketProductResponseDataProductProposedVariants>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetMarketProductResponseDataProductProposedVariants>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetMarketProductResponseDataProductProposedVariants.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetMarketProductResponseDataProductProposedVariants.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'label',
+  };
 }
 

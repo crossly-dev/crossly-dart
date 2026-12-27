@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,40 +11,44 @@
 part of openapi.api;
 
 
-class CreateInventoryLabelPrintRequestFieldsItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateInventoryLabelPrintRequestFieldsItem._(this.value);
+enum CreateInventoryLabelPrintRequestFieldsItem {
+  location._(r'location'),
+  title._(r'title'),
+  price._(r'price'),
+  size._(r'size'),
+  sku._(r'sku'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateInventoryLabelPrintRequestFieldsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const location = CreateInventoryLabelPrintRequestFieldsItem._(r'location');
-  static const sku = CreateInventoryLabelPrintRequestFieldsItem._(r'sku');
-  static const size = CreateInventoryLabelPrintRequestFieldsItem._(r'size');
-  static const title = CreateInventoryLabelPrintRequestFieldsItem._(r'title');
-  static const price = CreateInventoryLabelPrintRequestFieldsItem._(r'price');
+  /// Returns the instance of [CreateInventoryLabelPrintRequestFieldsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateInventoryLabelPrintRequestFieldsItem? fromJson(dynamic value) => CreateInventoryLabelPrintRequestFieldsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateInventoryLabelPrintRequestFieldsItem].
-  static const values = <CreateInventoryLabelPrintRequestFieldsItem>[
-    location,
-    sku,
-    size,
-    title,
-    price,
-  ];
-
-  static CreateInventoryLabelPrintRequestFieldsItem fromJson(dynamic value) =>
-    CreateInventoryLabelPrintRequestFieldsItemTypeTransformer().decode(value);
-
-  static List<CreateInventoryLabelPrintRequestFieldsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateInventoryLabelPrintRequestFieldsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateInventoryLabelPrintRequestFieldsItem>[];
+  /// Returns a [List] containing instances of [CreateInventoryLabelPrintRequestFieldsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateInventoryLabelPrintRequestFieldsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateInventoryLabelPrintRequestFieldsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateInventoryLabelPrintRequestFieldsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateInventoryLabelPrintRequestFieldsItem] to String,
@@ -54,9 +58,11 @@ class CreateInventoryLabelPrintRequestFieldsItemTypeTransformer {
 
   const CreateInventoryLabelPrintRequestFieldsItemTypeTransformer._();
 
-  String encode(CreateInventoryLabelPrintRequestFieldsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateInventoryLabelPrintRequestFieldsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateInventoryLabelPrintRequestFieldsItem.
+  /// Returns the instance of [CreateInventoryLabelPrintRequestFieldsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -64,16 +70,19 @@ class CreateInventoryLabelPrintRequestFieldsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateInventoryLabelPrintRequestFieldsItem decode(dynamic data, {bool allowNull}) {
+  CreateInventoryLabelPrintRequestFieldsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateInventoryLabelPrintRequestFieldsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'location': return CreateInventoryLabelPrintRequestFieldsItem.location;
-        case r'sku': return CreateInventoryLabelPrintRequestFieldsItem.sku;
-        case r'size': return CreateInventoryLabelPrintRequestFieldsItem.size;
         case r'title': return CreateInventoryLabelPrintRequestFieldsItem.title;
         case r'price': return CreateInventoryLabelPrintRequestFieldsItem.price;
+        case r'size': return CreateInventoryLabelPrintRequestFieldsItem.size;
+        case r'sku': return CreateInventoryLabelPrintRequestFieldsItem.sku;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -81,7 +90,7 @@ class CreateInventoryLabelPrintRequestFieldsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateInventoryLabelPrintRequestFieldsItemTypeTransformer] instance.
-  static CreateInventoryLabelPrintRequestFieldsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateInventoryLabelPrintRequestFieldsItemTypeTransformer? _instance;
 }
 

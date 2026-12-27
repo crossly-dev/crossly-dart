@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,104 +13,134 @@ part of openapi.api;
 class UpdateBillingUsagePolicyRequest {
   /// Returns a new [UpdateBillingUsagePolicyRequest] instance.
   UpdateBillingUsagePolicyRequest({
-    @required this.atLimit,
+    required this.atLimit,
   });
 
   UpdateBillingUsagePolicyRequestAtLimitEnum atLimit;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateBillingUsagePolicyRequest &&
-     other.atLimit == atLimit;
+    other.atLimit == atLimit;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (atLimit == null ? 0 : atLimit.hashCode);
+    // ignore: unnecessary_parenthesis
+    (atLimit.hashCode);
 
   @override
   String toString() => 'UpdateBillingUsagePolicyRequest[atLimit=$atLimit]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'atLimit'] = atLimit;
+      json[r'atLimit'] = this.atLimit;
     return json;
   }
 
   /// Returns a new [UpdateBillingUsagePolicyRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateBillingUsagePolicyRequest fromJson(dynamic value) {
+  static UpdateBillingUsagePolicyRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'atLimit'), 'Required key "UpdateBillingUsagePolicyRequest[atLimit]" is missing from JSON.');
+        assert(json[r'atLimit'] != null, 'Required key "UpdateBillingUsagePolicyRequest[atLimit]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateBillingUsagePolicyRequest(
-        atLimit: UpdateBillingUsagePolicyRequestAtLimitEnum.fromJson(json[r'atLimit']),
+        atLimit: UpdateBillingUsagePolicyRequestAtLimitEnum.fromJson(json[r'atLimit'])!,
       );
     }
     return null;
   }
 
-  static List<UpdateBillingUsagePolicyRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateBillingUsagePolicyRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateBillingUsagePolicyRequest>[];
+  static List<UpdateBillingUsagePolicyRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateBillingUsagePolicyRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateBillingUsagePolicyRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateBillingUsagePolicyRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateBillingUsagePolicyRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateBillingUsagePolicyRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateBillingUsagePolicyRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateBillingUsagePolicyRequest-objects as value to a dart map
-  static Map<String, List<UpdateBillingUsagePolicyRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateBillingUsagePolicyRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateBillingUsagePolicyRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateBillingUsagePolicyRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateBillingUsagePolicyRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'atLimit',
+  };
 }
 
 
-class UpdateBillingUsagePolicyRequestAtLimitEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateBillingUsagePolicyRequestAtLimitEnum._(this.value);
+enum UpdateBillingUsagePolicyRequestAtLimitEnum {
+  notify._(r'notify'),
+  pauseLowPriority._(r'pause_low_priority'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateBillingUsagePolicyRequestAtLimitEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const notify = UpdateBillingUsagePolicyRequestAtLimitEnum._(r'notify');
-  static const pauseLowPriority = UpdateBillingUsagePolicyRequestAtLimitEnum._(r'pause_low_priority');
+  /// Returns the instance of [UpdateBillingUsagePolicyRequestAtLimitEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateBillingUsagePolicyRequestAtLimitEnum? fromJson(dynamic value) => UpdateBillingUsagePolicyRequestAtLimitEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateBillingUsagePolicyRequestAtLimitEnum].
-  static const values = <UpdateBillingUsagePolicyRequestAtLimitEnum>[
-    notify,
-    pauseLowPriority,
-  ];
-
-  static UpdateBillingUsagePolicyRequestAtLimitEnum fromJson(dynamic value) =>
-    UpdateBillingUsagePolicyRequestAtLimitEnumTypeTransformer().decode(value);
-
-  static List<UpdateBillingUsagePolicyRequestAtLimitEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateBillingUsagePolicyRequestAtLimitEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateBillingUsagePolicyRequestAtLimitEnum>[];
+  /// Returns a [List] containing instances of [UpdateBillingUsagePolicyRequestAtLimitEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateBillingUsagePolicyRequestAtLimitEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateBillingUsagePolicyRequestAtLimitEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateBillingUsagePolicyRequestAtLimitEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateBillingUsagePolicyRequestAtLimitEnum] to String,
@@ -120,9 +150,10 @@ class UpdateBillingUsagePolicyRequestAtLimitEnumTypeTransformer {
 
   const UpdateBillingUsagePolicyRequestAtLimitEnumTypeTransformer._();
 
-  String encode(UpdateBillingUsagePolicyRequestAtLimitEnum data) => data.value;
+  String encode(UpdateBillingUsagePolicyRequestAtLimitEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateBillingUsagePolicyRequestAtLimitEnum.
+  /// Returns the instance of [UpdateBillingUsagePolicyRequestAtLimitEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -130,13 +161,16 @@ class UpdateBillingUsagePolicyRequestAtLimitEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateBillingUsagePolicyRequestAtLimitEnum decode(dynamic data, {bool allowNull}) {
+  UpdateBillingUsagePolicyRequestAtLimitEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateBillingUsagePolicyRequestAtLimitEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'notify': return UpdateBillingUsagePolicyRequestAtLimitEnum.notify;
         case r'pause_low_priority': return UpdateBillingUsagePolicyRequestAtLimitEnum.pauseLowPriority;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -144,8 +178,8 @@ class UpdateBillingUsagePolicyRequestAtLimitEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateBillingUsagePolicyRequestAtLimitEnumTypeTransformer] instance.
-  static UpdateBillingUsagePolicyRequestAtLimitEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateBillingUsagePolicyRequestAtLimitEnumTypeTransformer? _instance;
 }
 
 

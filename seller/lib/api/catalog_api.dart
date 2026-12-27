@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class CatalogApi {
-  CatalogApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  CatalogApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -27,29 +27,20 @@ class CatalogApi {
   /// * [String] namespace (required):
   ///
   /// * [String] value (required):
-  Future<Response> getCatalogLookupWithHttpInfo(String namespace, String value,) async {
-    // Verify required params are set.
-    if (namespace == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: namespace');
-    }
-    if (value == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: value');
-    }
-
+  Future<Response> getCatalogLookupWithHttpInfo(String namespace, String value, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/catalog/lookup';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'namespace', namespace));
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'value', value));
+      queryParams.addAll(_queryParams('', 'namespace', namespace));
+      queryParams.addAll(_queryParams('', 'value', value));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -60,8 +51,8 @@ class CatalogApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -74,18 +65,18 @@ class CatalogApi {
   /// * [String] namespace (required):
   ///
   /// * [String] value (required):
-  Future<GetCatalogLookupResponse> getCatalogLookup(String namespace, String value,) async {
-    final response = await getCatalogLookupWithHttpInfo(namespace, value,);
+  Future<GetCatalogLookupResponse?> getCatalogLookup(String namespace, String value, { Future<void>? abortTrigger, }) async {
+    final response = await getCatalogLookupWithHttpInfo(namespace, value, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetCatalogLookupResponse',) as GetCatalogLookupResponse;
     
     }
-    return Future<GetCatalogLookupResponse>.value();
+    return null;
   }
 }

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,21 +13,21 @@ part of openapi.api;
 class ListIntegrationQuickbookDocsItem {
   /// Returns a new [ListIntegrationQuickbookDocsItem] instance.
   ListIntegrationQuickbookDocsItem({
-    @required this.id,
-    @required this.kind,
+    required this.id,
+    required this.kind,
     this.marketplace,
-    @required this.currency,
-    @required this.txnDate,
-    @required this.status,
-    @required this.total,
-    @required this.saleCount,
+    required this.currency,
+    required this.txnDate,
+    required this.status,
+    required this.total,
+    required this.saleCount,
     this.docNumber,
     this.qboId,
     this.qboUrl,
     this.error,
-    @required this.attempts,
+    required this.attempts,
     this.postedAt,
-    @required this.updatedAt,
+    required this.updatedAt,
   });
 
   String id;
@@ -35,7 +35,7 @@ class ListIntegrationQuickbookDocsItem {
   ListIntegrationQuickbookDocsItemKindEnum kind;
 
   /// The marketplace (platform id), or null for a COGS journal entry covering every marketplace.
-  String marketplace;
+  String? marketplace;
 
   String currency;
 
@@ -49,194 +49,251 @@ class ListIntegrationQuickbookDocsItem {
 
   num saleCount;
 
-  String docNumber;
+  String? docNumber;
 
-  String qboId;
+  String? qboId;
 
   /// Opens the transaction in QuickBooks (null until posted).
-  String qboUrl;
+  String? qboUrl;
 
-  String error;
+  String? error;
 
   num attempts;
 
-  String postedAt;
+  String? postedAt;
 
   String updatedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListIntegrationQuickbookDocsItem &&
-     other.id == id &&
-     other.kind == kind &&
-     other.marketplace == marketplace &&
-     other.currency == currency &&
-     other.txnDate == txnDate &&
-     other.status == status &&
-     other.total == total &&
-     other.saleCount == saleCount &&
-     other.docNumber == docNumber &&
-     other.qboId == qboId &&
-     other.qboUrl == qboUrl &&
-     other.error == error &&
-     other.attempts == attempts &&
-     other.postedAt == postedAt &&
-     other.updatedAt == updatedAt;
+    other.id == id &&
+    other.kind == kind &&
+    other.marketplace == marketplace &&
+    other.currency == currency &&
+    other.txnDate == txnDate &&
+    other.status == status &&
+    other.total == total &&
+    other.saleCount == saleCount &&
+    other.docNumber == docNumber &&
+    other.qboId == qboId &&
+    other.qboUrl == qboUrl &&
+    other.error == error &&
+    other.attempts == attempts &&
+    other.postedAt == postedAt &&
+    other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (marketplace == null ? 0 : marketplace.hashCode) +
-    (currency == null ? 0 : currency.hashCode) +
-    (txnDate == null ? 0 : txnDate.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (total == null ? 0 : total.hashCode) +
-    (saleCount == null ? 0 : saleCount.hashCode) +
-    (docNumber == null ? 0 : docNumber.hashCode) +
-    (qboId == null ? 0 : qboId.hashCode) +
-    (qboUrl == null ? 0 : qboUrl.hashCode) +
-    (error == null ? 0 : error.hashCode) +
-    (attempts == null ? 0 : attempts.hashCode) +
-    (postedAt == null ? 0 : postedAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (kind.hashCode) +
+    (marketplace == null ? 0 : marketplace!.hashCode) +
+    (currency.hashCode) +
+    (txnDate.hashCode) +
+    (status.hashCode) +
+    (total.hashCode) +
+    (saleCount.hashCode) +
+    (docNumber == null ? 0 : docNumber!.hashCode) +
+    (qboId == null ? 0 : qboId!.hashCode) +
+    (qboUrl == null ? 0 : qboUrl!.hashCode) +
+    (error == null ? 0 : error!.hashCode) +
+    (attempts.hashCode) +
+    (postedAt == null ? 0 : postedAt!.hashCode) +
+    (updatedAt.hashCode);
 
   @override
   String toString() => 'ListIntegrationQuickbookDocsItem[id=$id, kind=$kind, marketplace=$marketplace, currency=$currency, txnDate=$txnDate, status=$status, total=$total, saleCount=$saleCount, docNumber=$docNumber, qboId=$qboId, qboUrl=$qboUrl, error=$error, attempts=$attempts, postedAt=$postedAt, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'kind'] = kind;
-    if (marketplace != null) {
-      json[r'marketplace'] = marketplace;
+      json[r'id'] = this.id;
+      json[r'kind'] = this.kind;
+    if (this.marketplace != null) {
+      json[r'marketplace'] = this.marketplace;
+    } else {
+      json[r'marketplace'] = null;
     }
-      json[r'currency'] = currency;
-      json[r'txnDate'] = txnDate;
-      json[r'status'] = status;
-      json[r'total'] = total;
-      json[r'saleCount'] = saleCount;
-    if (docNumber != null) {
-      json[r'docNumber'] = docNumber;
+      json[r'currency'] = this.currency;
+      json[r'txnDate'] = this.txnDate;
+      json[r'status'] = this.status;
+      json[r'total'] = this.total;
+      json[r'saleCount'] = this.saleCount;
+    if (this.docNumber != null) {
+      json[r'docNumber'] = this.docNumber;
+    } else {
+      json[r'docNumber'] = null;
     }
-    if (qboId != null) {
-      json[r'qboId'] = qboId;
+    if (this.qboId != null) {
+      json[r'qboId'] = this.qboId;
+    } else {
+      json[r'qboId'] = null;
     }
-    if (qboUrl != null) {
-      json[r'qboUrl'] = qboUrl;
+    if (this.qboUrl != null) {
+      json[r'qboUrl'] = this.qboUrl;
+    } else {
+      json[r'qboUrl'] = null;
     }
-    if (error != null) {
-      json[r'error'] = error;
+    if (this.error != null) {
+      json[r'error'] = this.error;
+    } else {
+      json[r'error'] = null;
     }
-      json[r'attempts'] = attempts;
-    if (postedAt != null) {
-      json[r'postedAt'] = postedAt;
+      json[r'attempts'] = this.attempts;
+    if (this.postedAt != null) {
+      json[r'postedAt'] = this.postedAt;
+    } else {
+      json[r'postedAt'] = null;
     }
-      json[r'updatedAt'] = updatedAt;
+      json[r'updatedAt'] = this.updatedAt;
     return json;
   }
 
   /// Returns a new [ListIntegrationQuickbookDocsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListIntegrationQuickbookDocsItem fromJson(dynamic value) {
+  static ListIntegrationQuickbookDocsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListIntegrationQuickbookDocsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListIntegrationQuickbookDocsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "ListIntegrationQuickbookDocsItem[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "ListIntegrationQuickbookDocsItem[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'currency'), 'Required key "ListIntegrationQuickbookDocsItem[currency]" is missing from JSON.');
+        assert(json[r'currency'] != null, 'Required key "ListIntegrationQuickbookDocsItem[currency]" has a null value in JSON.');
+        assert(json.containsKey(r'txnDate'), 'Required key "ListIntegrationQuickbookDocsItem[txnDate]" is missing from JSON.');
+        assert(json[r'txnDate'] != null, 'Required key "ListIntegrationQuickbookDocsItem[txnDate]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListIntegrationQuickbookDocsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListIntegrationQuickbookDocsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'total'), 'Required key "ListIntegrationQuickbookDocsItem[total]" is missing from JSON.');
+        assert(json[r'total'] != null, 'Required key "ListIntegrationQuickbookDocsItem[total]" has a null value in JSON.');
+        assert(json.containsKey(r'saleCount'), 'Required key "ListIntegrationQuickbookDocsItem[saleCount]" is missing from JSON.');
+        assert(json[r'saleCount'] != null, 'Required key "ListIntegrationQuickbookDocsItem[saleCount]" has a null value in JSON.');
+        assert(json.containsKey(r'attempts'), 'Required key "ListIntegrationQuickbookDocsItem[attempts]" is missing from JSON.');
+        assert(json[r'attempts'] != null, 'Required key "ListIntegrationQuickbookDocsItem[attempts]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "ListIntegrationQuickbookDocsItem[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "ListIntegrationQuickbookDocsItem[updatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListIntegrationQuickbookDocsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        kind: ListIntegrationQuickbookDocsItemKindEnum.fromJson(json[r'kind']),
+        id: mapValueOfType<String>(json, r'id')!,
+        kind: ListIntegrationQuickbookDocsItemKindEnum.fromJson(json[r'kind'])!,
         marketplace: mapValueOfType<String>(json, r'marketplace'),
-        currency: mapValueOfType<String>(json, r'currency'),
-        txnDate: mapValueOfType<String>(json, r'txnDate'),
-        status: ListIntegrationQuickbookDocsItemStatusEnum.fromJson(json[r'status']),
-        total: json[r'total'] == null
-          ? null
-          : num.parse(json[r'total'].toString()),
-        saleCount: json[r'saleCount'] == null
-          ? null
-          : num.parse(json[r'saleCount'].toString()),
+        currency: mapValueOfType<String>(json, r'currency')!,
+        txnDate: mapValueOfType<String>(json, r'txnDate')!,
+        status: ListIntegrationQuickbookDocsItemStatusEnum.fromJson(json[r'status'])!,
+        total: num.parse('${json[r'total']}'),
+        saleCount: num.parse('${json[r'saleCount']}'),
         docNumber: mapValueOfType<String>(json, r'docNumber'),
         qboId: mapValueOfType<String>(json, r'qboId'),
         qboUrl: mapValueOfType<String>(json, r'qboUrl'),
         error: mapValueOfType<String>(json, r'error'),
-        attempts: json[r'attempts'] == null
-          ? null
-          : num.parse(json[r'attempts'].toString()),
+        attempts: num.parse('${json[r'attempts']}'),
         postedAt: mapValueOfType<String>(json, r'postedAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
       );
     }
     return null;
   }
 
-  static List<ListIntegrationQuickbookDocsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListIntegrationQuickbookDocsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListIntegrationQuickbookDocsItem>[];
+  static List<ListIntegrationQuickbookDocsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListIntegrationQuickbookDocsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListIntegrationQuickbookDocsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListIntegrationQuickbookDocsItem> mapFromJson(dynamic json) {
     final map = <String, ListIntegrationQuickbookDocsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListIntegrationQuickbookDocsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListIntegrationQuickbookDocsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListIntegrationQuickbookDocsItem-objects as value to a dart map
-  static Map<String, List<ListIntegrationQuickbookDocsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListIntegrationQuickbookDocsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListIntegrationQuickbookDocsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListIntegrationQuickbookDocsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListIntegrationQuickbookDocsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'kind',
+    'currency',
+    'txnDate',
+    'status',
+    'total',
+    'saleCount',
+    'attempts',
+    'updatedAt',
+  };
 }
 
 
-class ListIntegrationQuickbookDocsItemKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListIntegrationQuickbookDocsItemKindEnum._(this.value);
+enum ListIntegrationQuickbookDocsItemKindEnum {
+  salesReceipt._(r'sales_receipt'),
+  expense._(r'expense'),
+  refundReceipt._(r'refund_receipt'),
+  feeRefund._(r'fee_refund'),
+  journalEntry._(r'journal_entry'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListIntegrationQuickbookDocsItemKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const salesReceipt = ListIntegrationQuickbookDocsItemKindEnum._(r'sales_receipt');
-  static const expense = ListIntegrationQuickbookDocsItemKindEnum._(r'expense');
-  static const refundReceipt = ListIntegrationQuickbookDocsItemKindEnum._(r'refund_receipt');
-  static const feeRefund = ListIntegrationQuickbookDocsItemKindEnum._(r'fee_refund');
-  static const journalEntry = ListIntegrationQuickbookDocsItemKindEnum._(r'journal_entry');
+  /// Returns the instance of [ListIntegrationQuickbookDocsItemKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListIntegrationQuickbookDocsItemKindEnum? fromJson(dynamic value) => ListIntegrationQuickbookDocsItemKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListIntegrationQuickbookDocsItemKindEnum].
-  static const values = <ListIntegrationQuickbookDocsItemKindEnum>[
-    salesReceipt,
-    expense,
-    refundReceipt,
-    feeRefund,
-    journalEntry,
-  ];
-
-  static ListIntegrationQuickbookDocsItemKindEnum fromJson(dynamic value) =>
-    ListIntegrationQuickbookDocsItemKindEnumTypeTransformer().decode(value);
-
-  static List<ListIntegrationQuickbookDocsItemKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListIntegrationQuickbookDocsItemKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListIntegrationQuickbookDocsItemKindEnum>[];
+  /// Returns a [List] containing instances of [ListIntegrationQuickbookDocsItemKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListIntegrationQuickbookDocsItemKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListIntegrationQuickbookDocsItemKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListIntegrationQuickbookDocsItemKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListIntegrationQuickbookDocsItemKindEnum] to String,
@@ -246,9 +303,10 @@ class ListIntegrationQuickbookDocsItemKindEnumTypeTransformer {
 
   const ListIntegrationQuickbookDocsItemKindEnumTypeTransformer._();
 
-  String encode(ListIntegrationQuickbookDocsItemKindEnum data) => data.value;
+  String encode(ListIntegrationQuickbookDocsItemKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListIntegrationQuickbookDocsItemKindEnum.
+  /// Returns the instance of [ListIntegrationQuickbookDocsItemKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -256,16 +314,19 @@ class ListIntegrationQuickbookDocsItemKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListIntegrationQuickbookDocsItemKindEnum decode(dynamic data, {bool allowNull}) {
+  ListIntegrationQuickbookDocsItemKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListIntegrationQuickbookDocsItemKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'sales_receipt': return ListIntegrationQuickbookDocsItemKindEnum.salesReceipt;
         case r'expense': return ListIntegrationQuickbookDocsItemKindEnum.expense;
         case r'refund_receipt': return ListIntegrationQuickbookDocsItemKindEnum.refundReceipt;
         case r'fee_refund': return ListIntegrationQuickbookDocsItemKindEnum.feeRefund;
         case r'journal_entry': return ListIntegrationQuickbookDocsItemKindEnum.journalEntry;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -273,44 +334,49 @@ class ListIntegrationQuickbookDocsItemKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListIntegrationQuickbookDocsItemKindEnumTypeTransformer] instance.
-  static ListIntegrationQuickbookDocsItemKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListIntegrationQuickbookDocsItemKindEnumTypeTransformer? _instance;
 }
 
 
 
-class ListIntegrationQuickbookDocsItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListIntegrationQuickbookDocsItemStatusEnum._(this.value);
+enum ListIntegrationQuickbookDocsItemStatusEnum {
+  pending._(r'pending'),
+  failed._(r'failed'),
+  posted._(r'posted'),
+  deletedInQbo._(r'deleted_in_qbo'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListIntegrationQuickbookDocsItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const pending = ListIntegrationQuickbookDocsItemStatusEnum._(r'pending');
-  static const failed = ListIntegrationQuickbookDocsItemStatusEnum._(r'failed');
-  static const posted = ListIntegrationQuickbookDocsItemStatusEnum._(r'posted');
-  static const deletedInQbo = ListIntegrationQuickbookDocsItemStatusEnum._(r'deleted_in_qbo');
+  /// Returns the instance of [ListIntegrationQuickbookDocsItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListIntegrationQuickbookDocsItemStatusEnum? fromJson(dynamic value) => ListIntegrationQuickbookDocsItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListIntegrationQuickbookDocsItemStatusEnum].
-  static const values = <ListIntegrationQuickbookDocsItemStatusEnum>[
-    pending,
-    failed,
-    posted,
-    deletedInQbo,
-  ];
-
-  static ListIntegrationQuickbookDocsItemStatusEnum fromJson(dynamic value) =>
-    ListIntegrationQuickbookDocsItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListIntegrationQuickbookDocsItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListIntegrationQuickbookDocsItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListIntegrationQuickbookDocsItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListIntegrationQuickbookDocsItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListIntegrationQuickbookDocsItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListIntegrationQuickbookDocsItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListIntegrationQuickbookDocsItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListIntegrationQuickbookDocsItemStatusEnum] to String,
@@ -320,9 +386,10 @@ class ListIntegrationQuickbookDocsItemStatusEnumTypeTransformer {
 
   const ListIntegrationQuickbookDocsItemStatusEnumTypeTransformer._();
 
-  String encode(ListIntegrationQuickbookDocsItemStatusEnum data) => data.value;
+  String encode(ListIntegrationQuickbookDocsItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListIntegrationQuickbookDocsItemStatusEnum.
+  /// Returns the instance of [ListIntegrationQuickbookDocsItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -330,15 +397,18 @@ class ListIntegrationQuickbookDocsItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListIntegrationQuickbookDocsItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListIntegrationQuickbookDocsItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListIntegrationQuickbookDocsItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'pending': return ListIntegrationQuickbookDocsItemStatusEnum.pending;
         case r'failed': return ListIntegrationQuickbookDocsItemStatusEnum.failed;
         case r'posted': return ListIntegrationQuickbookDocsItemStatusEnum.posted;
         case r'deleted_in_qbo': return ListIntegrationQuickbookDocsItemStatusEnum.deletedInQbo;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -346,8 +416,8 @@ class ListIntegrationQuickbookDocsItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListIntegrationQuickbookDocsItemStatusEnumTypeTransformer] instance.
-  static ListIntegrationQuickbookDocsItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListIntegrationQuickbookDocsItemStatusEnumTypeTransformer? _instance;
 }
 
 

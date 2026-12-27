@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class CreateWorldExperiencePurchaseResponseData {
   /// Returns a new [CreateWorldExperiencePurchaseResponseData] instance.
   CreateWorldExperiencePurchaseResponseData({
-    @required this.intentId,
-    @required this.checkoutPath,
-    @required this.priceCents,
-    @required this.taxCents,
-    @required this.totalCents,
-    @required this.currency,
+    required this.intentId,
+    required this.checkoutPath,
+    required this.priceCents,
+    required this.taxCents,
+    required this.totalCents,
+    required this.currency,
   });
 
   String intentId;
@@ -35,91 +35,123 @@ class CreateWorldExperiencePurchaseResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldExperiencePurchaseResponseData &&
-     other.intentId == intentId &&
-     other.checkoutPath == checkoutPath &&
-     other.priceCents == priceCents &&
-     other.taxCents == taxCents &&
-     other.totalCents == totalCents &&
-     other.currency == currency;
+    other.intentId == intentId &&
+    other.checkoutPath == checkoutPath &&
+    other.priceCents == priceCents &&
+    other.taxCents == taxCents &&
+    other.totalCents == totalCents &&
+    other.currency == currency;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (intentId == null ? 0 : intentId.hashCode) +
-    (checkoutPath == null ? 0 : checkoutPath.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (taxCents == null ? 0 : taxCents.hashCode) +
-    (totalCents == null ? 0 : totalCents.hashCode) +
-    (currency == null ? 0 : currency.hashCode);
+    // ignore: unnecessary_parenthesis
+    (intentId.hashCode) +
+    (checkoutPath.hashCode) +
+    (priceCents.hashCode) +
+    (taxCents.hashCode) +
+    (totalCents.hashCode) +
+    (currency.hashCode);
 
   @override
   String toString() => 'CreateWorldExperiencePurchaseResponseData[intentId=$intentId, checkoutPath=$checkoutPath, priceCents=$priceCents, taxCents=$taxCents, totalCents=$totalCents, currency=$currency]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'intentId'] = intentId;
-      json[r'checkoutPath'] = checkoutPath;
-      json[r'priceCents'] = priceCents;
-      json[r'taxCents'] = taxCents;
-      json[r'totalCents'] = totalCents;
-      json[r'currency'] = currency;
+      json[r'intentId'] = this.intentId;
+      json[r'checkoutPath'] = this.checkoutPath;
+      json[r'priceCents'] = this.priceCents;
+      json[r'taxCents'] = this.taxCents;
+      json[r'totalCents'] = this.totalCents;
+      json[r'currency'] = this.currency;
     return json;
   }
 
   /// Returns a new [CreateWorldExperiencePurchaseResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldExperiencePurchaseResponseData fromJson(dynamic value) {
+  static CreateWorldExperiencePurchaseResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'intentId'), 'Required key "CreateWorldExperiencePurchaseResponseData[intentId]" is missing from JSON.');
+        assert(json[r'intentId'] != null, 'Required key "CreateWorldExperiencePurchaseResponseData[intentId]" has a null value in JSON.');
+        assert(json.containsKey(r'checkoutPath'), 'Required key "CreateWorldExperiencePurchaseResponseData[checkoutPath]" is missing from JSON.');
+        assert(json[r'checkoutPath'] != null, 'Required key "CreateWorldExperiencePurchaseResponseData[checkoutPath]" has a null value in JSON.');
+        assert(json.containsKey(r'priceCents'), 'Required key "CreateWorldExperiencePurchaseResponseData[priceCents]" is missing from JSON.');
+        assert(json[r'priceCents'] != null, 'Required key "CreateWorldExperiencePurchaseResponseData[priceCents]" has a null value in JSON.');
+        assert(json.containsKey(r'taxCents'), 'Required key "CreateWorldExperiencePurchaseResponseData[taxCents]" is missing from JSON.');
+        assert(json[r'taxCents'] != null, 'Required key "CreateWorldExperiencePurchaseResponseData[taxCents]" has a null value in JSON.');
+        assert(json.containsKey(r'totalCents'), 'Required key "CreateWorldExperiencePurchaseResponseData[totalCents]" is missing from JSON.');
+        assert(json[r'totalCents'] != null, 'Required key "CreateWorldExperiencePurchaseResponseData[totalCents]" has a null value in JSON.');
+        assert(json.containsKey(r'currency'), 'Required key "CreateWorldExperiencePurchaseResponseData[currency]" is missing from JSON.');
+        assert(json[r'currency'] != null, 'Required key "CreateWorldExperiencePurchaseResponseData[currency]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldExperiencePurchaseResponseData(
-        intentId: mapValueOfType<String>(json, r'intentId'),
-        checkoutPath: mapValueOfType<String>(json, r'checkoutPath'),
-        priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
-        taxCents: json[r'taxCents'] == null
-          ? null
-          : num.parse(json[r'taxCents'].toString()),
-        totalCents: json[r'totalCents'] == null
-          ? null
-          : num.parse(json[r'totalCents'].toString()),
-        currency: mapValueOfType<String>(json, r'currency'),
+        intentId: mapValueOfType<String>(json, r'intentId')!,
+        checkoutPath: mapValueOfType<String>(json, r'checkoutPath')!,
+        priceCents: num.parse('${json[r'priceCents']}'),
+        taxCents: num.parse('${json[r'taxCents']}'),
+        totalCents: num.parse('${json[r'totalCents']}'),
+        currency: mapValueOfType<String>(json, r'currency')!,
       );
     }
     return null;
   }
 
-  static List<CreateWorldExperiencePurchaseResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperiencePurchaseResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperiencePurchaseResponseData>[];
+  static List<CreateWorldExperiencePurchaseResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperiencePurchaseResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperiencePurchaseResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldExperiencePurchaseResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateWorldExperiencePurchaseResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldExperiencePurchaseResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldExperiencePurchaseResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldExperiencePurchaseResponseData-objects as value to a dart map
-  static Map<String, List<CreateWorldExperiencePurchaseResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldExperiencePurchaseResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldExperiencePurchaseResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldExperiencePurchaseResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldExperiencePurchaseResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'intentId',
+    'checkoutPath',
+    'priceCents',
+    'taxCents',
+    'totalCents',
+    'currency',
+  };
 }
 

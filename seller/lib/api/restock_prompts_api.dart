@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class RestockPromptsApi {
-  RestockPromptsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  RestockPromptsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,24 +23,18 @@ class RestockPromptsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createRestockPromptDismissWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createRestockPromptDismissWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/restock-prompts/{id}/dismiss'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -51,8 +45,8 @@ class RestockPromptsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -61,19 +55,19 @@ class RestockPromptsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> createRestockPromptDismiss(String id,) async {
-    final response = await createRestockPromptDismissWithHttpInfo(id,);
+  Future<OkResponse?> createRestockPromptDismiss(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createRestockPromptDismissWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Republish a restock prompt to platforms.
@@ -85,27 +79,18 @@ class RestockPromptsApi {
   /// * [String] id (required):
   ///
   /// * [CreateRestockPromptRepublishRequest] createRestockPromptRepublishRequest (required):
-  Future<Response> createRestockPromptRepublishWithHttpInfo(String id, CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createRestockPromptRepublishRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createRestockPromptRepublishRequest');
-    }
-
+  Future<Response> createRestockPromptRepublishWithHttpInfo(String id, CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/restock-prompts/{id}/republish'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createRestockPromptRepublishRequest;
+    Object? postBody = createRestockPromptRepublishRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -116,8 +101,8 @@ class RestockPromptsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -128,19 +113,19 @@ class RestockPromptsApi {
   /// * [String] id (required):
   ///
   /// * [CreateRestockPromptRepublishRequest] createRestockPromptRepublishRequest (required):
-  Future<CreateRestockPromptRepublishResponse> createRestockPromptRepublish(String id, CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest,) async {
-    final response = await createRestockPromptRepublishWithHttpInfo(id, createRestockPromptRepublishRequest,);
+  Future<CreateRestockPromptRepublishResponse?> createRestockPromptRepublish(String id, CreateRestockPromptRepublishRequest createRestockPromptRepublishRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createRestockPromptRepublishWithHttpInfo(id, createRestockPromptRepublishRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateRestockPromptRepublishResponse',) as CreateRestockPromptRepublishResponse;
     
     }
-    return Future<CreateRestockPromptRepublishResponse>.value();
+    return null;
   }
 
   /// Deprecated: whether every platform account of the store republishes restocked items automatically.
@@ -148,18 +133,17 @@ class RestockPromptsApi {
   /// autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getRestockPromptSettingWithHttpInfo() async {
+  Future<Response> getRestockPromptSettingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/restock-prompts/settings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -170,44 +154,43 @@ class RestockPromptsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Deprecated: whether every platform account of the store republishes restocked items automatically.
   ///
   /// autoRepublish (default true): when an item that sold out comes back in stock, Crossly republishes it to the marketplaces it came off without asking. False: a restock prompt is raised instead. A listing the seller ended by hand is never republished automatically. The setting is per platform account now (GET /api/v1/channel-accounts/:accountId/settings → restock.autoRepublish); this reads true only while every account of the store has it on. Removed next release.
-  Future<GetRestockPromptSettingResponse> getRestockPromptSetting() async {
-    final response = await getRestockPromptSettingWithHttpInfo();
+  Future<GetRestockPromptSettingResponse?> getRestockPromptSetting({ Future<void>? abortTrigger, }) async {
+    final response = await getRestockPromptSettingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetRestockPromptSettingResponse',) as GetRestockPromptSettingResponse;
     
     }
-    return Future<GetRestockPromptSettingResponse>.value();
+    return null;
   }
 
   /// List pending restock prompts.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listRestockPromptsWithHttpInfo() async {
+  Future<Response> listRestockPromptsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/restock-prompts';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -218,25 +201,25 @@ class RestockPromptsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List pending restock prompts.
-  Future<ListRestockPromptsResponse> listRestockPrompts() async {
-    final response = await listRestockPromptsWithHttpInfo();
+  Future<ListRestockPromptsResponse?> listRestockPrompts({ Future<void>? abortTrigger, }) async {
+    final response = await listRestockPromptsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListRestockPromptsResponse',) as ListRestockPromptsResponse;
     
     }
-    return Future<ListRestockPromptsResponse>.value();
+    return null;
   }
 
   /// Deprecated: turn automatic republish on or off for every platform account of the store at once. Use PUT /api/v1/channel-accounts/:accountId/settings { autoRepublish } per account (removed next release).
@@ -246,23 +229,17 @@ class RestockPromptsApi {
   /// Parameters:
   ///
   /// * [GetRestockPromptSettingResponse] getRestockPromptSettingResponse (required):
-  Future<Response> updateRestockPromptSettingWithHttpInfo(GetRestockPromptSettingResponse getRestockPromptSettingResponse,) async {
-    // Verify required params are set.
-    if (getRestockPromptSettingResponse == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: getRestockPromptSettingResponse');
-    }
-
+  Future<Response> updateRestockPromptSettingWithHttpInfo(GetRestockPromptSettingResponse getRestockPromptSettingResponse, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/restock-prompts/settings';
 
     // ignore: prefer_final_locals
-    Object postBody = getRestockPromptSettingResponse;
+    Object? postBody = getRestockPromptSettingResponse;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -273,8 +250,8 @@ class RestockPromptsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -283,18 +260,18 @@ class RestockPromptsApi {
   /// Parameters:
   ///
   /// * [GetRestockPromptSettingResponse] getRestockPromptSettingResponse (required):
-  Future<GetRestockPromptSettingResponse> updateRestockPromptSetting(GetRestockPromptSettingResponse getRestockPromptSettingResponse,) async {
-    final response = await updateRestockPromptSettingWithHttpInfo(getRestockPromptSettingResponse,);
+  Future<GetRestockPromptSettingResponse?> updateRestockPromptSetting(GetRestockPromptSettingResponse getRestockPromptSettingResponse, { Future<void>? abortTrigger, }) async {
+    final response = await updateRestockPromptSettingWithHttpInfo(getRestockPromptSettingResponse, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetRestockPromptSettingResponse',) as GetRestockPromptSettingResponse;
     
     }
-    return Future<GetRestockPromptSettingResponse>.value();
+    return null;
   }
 }

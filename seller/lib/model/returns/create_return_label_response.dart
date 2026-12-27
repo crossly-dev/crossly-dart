@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class CreateReturnLabelResponse {
   /// Returns a new [CreateReturnLabelResponse] instance.
   CreateReturnLabelResponse({
-    @required this.returnId,
-    @required this.labelUrl,
-    @required this.shareUrl,
+    required this.returnId,
+    required this.labelUrl,
+    required this.shareUrl,
     this.trackingNumber,
     this.carrier,
     this.labelCostCents,
-    @required this.alreadyPurchased,
+    required this.alreadyPurchased,
     this.sent,
     this.relayed,
   });
@@ -31,69 +31,79 @@ class CreateReturnLabelResponse {
 
   String shareUrl;
 
-  String trackingNumber;
+  String? trackingNumber;
 
-  String carrier;
+  String? carrier;
 
-  num labelCostCents;
+  num? labelCostCents;
 
   /// The return already had this label; nothing was bought.
   bool alreadyPurchased;
 
   /// Sent to the buyer through the order's messages (null = not asked).
-  bool sent;
+  bool? sent;
 
   /// The managing app was asked to send it (action authority).
-  bool relayed;
+  bool? relayed;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateReturnLabelResponse &&
-     other.returnId == returnId &&
-     other.labelUrl == labelUrl &&
-     other.shareUrl == shareUrl &&
-     other.trackingNumber == trackingNumber &&
-     other.carrier == carrier &&
-     other.labelCostCents == labelCostCents &&
-     other.alreadyPurchased == alreadyPurchased &&
-     other.sent == sent &&
-     other.relayed == relayed;
+    other.returnId == returnId &&
+    other.labelUrl == labelUrl &&
+    other.shareUrl == shareUrl &&
+    other.trackingNumber == trackingNumber &&
+    other.carrier == carrier &&
+    other.labelCostCents == labelCostCents &&
+    other.alreadyPurchased == alreadyPurchased &&
+    other.sent == sent &&
+    other.relayed == relayed;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (returnId == null ? 0 : returnId.hashCode) +
-    (labelUrl == null ? 0 : labelUrl.hashCode) +
-    (shareUrl == null ? 0 : shareUrl.hashCode) +
-    (trackingNumber == null ? 0 : trackingNumber.hashCode) +
-    (carrier == null ? 0 : carrier.hashCode) +
-    (labelCostCents == null ? 0 : labelCostCents.hashCode) +
-    (alreadyPurchased == null ? 0 : alreadyPurchased.hashCode) +
-    (sent == null ? 0 : sent.hashCode) +
-    (relayed == null ? 0 : relayed.hashCode);
+    // ignore: unnecessary_parenthesis
+    (returnId.hashCode) +
+    (labelUrl.hashCode) +
+    (shareUrl.hashCode) +
+    (trackingNumber == null ? 0 : trackingNumber!.hashCode) +
+    (carrier == null ? 0 : carrier!.hashCode) +
+    (labelCostCents == null ? 0 : labelCostCents!.hashCode) +
+    (alreadyPurchased.hashCode) +
+    (sent == null ? 0 : sent!.hashCode) +
+    (relayed == null ? 0 : relayed!.hashCode);
 
   @override
   String toString() => 'CreateReturnLabelResponse[returnId=$returnId, labelUrl=$labelUrl, shareUrl=$shareUrl, trackingNumber=$trackingNumber, carrier=$carrier, labelCostCents=$labelCostCents, alreadyPurchased=$alreadyPurchased, sent=$sent, relayed=$relayed]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'returnId'] = returnId;
-      json[r'labelUrl'] = labelUrl;
-      json[r'shareUrl'] = shareUrl;
-    if (trackingNumber != null) {
-      json[r'trackingNumber'] = trackingNumber;
+      json[r'returnId'] = this.returnId;
+      json[r'labelUrl'] = this.labelUrl;
+      json[r'shareUrl'] = this.shareUrl;
+    if (this.trackingNumber != null) {
+      json[r'trackingNumber'] = this.trackingNumber;
+    } else {
+      json[r'trackingNumber'] = null;
     }
-    if (carrier != null) {
-      json[r'carrier'] = carrier;
+    if (this.carrier != null) {
+      json[r'carrier'] = this.carrier;
+    } else {
+      json[r'carrier'] = null;
     }
-    if (labelCostCents != null) {
-      json[r'labelCostCents'] = labelCostCents;
+    if (this.labelCostCents != null) {
+      json[r'labelCostCents'] = this.labelCostCents;
+    } else {
+      json[r'labelCostCents'] = null;
     }
-      json[r'alreadyPurchased'] = alreadyPurchased;
-    if (sent != null) {
-      json[r'sent'] = sent;
+      json[r'alreadyPurchased'] = this.alreadyPurchased;
+    if (this.sent != null) {
+      json[r'sent'] = this.sent;
+    } else {
+      json[r'sent'] = null;
     }
-    if (relayed != null) {
-      json[r'relayed'] = relayed;
+    if (this.relayed != null) {
+      json[r'relayed'] = this.relayed;
+    } else {
+      json[r'relayed'] = null;
     }
     return json;
   }
@@ -101,19 +111,35 @@ class CreateReturnLabelResponse {
   /// Returns a new [CreateReturnLabelResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateReturnLabelResponse fromJson(dynamic value) {
+  static CreateReturnLabelResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'returnId'), 'Required key "CreateReturnLabelResponse[returnId]" is missing from JSON.');
+        assert(json[r'returnId'] != null, 'Required key "CreateReturnLabelResponse[returnId]" has a null value in JSON.');
+        assert(json.containsKey(r'labelUrl'), 'Required key "CreateReturnLabelResponse[labelUrl]" is missing from JSON.');
+        assert(json[r'labelUrl'] != null, 'Required key "CreateReturnLabelResponse[labelUrl]" has a null value in JSON.');
+        assert(json.containsKey(r'shareUrl'), 'Required key "CreateReturnLabelResponse[shareUrl]" is missing from JSON.');
+        assert(json[r'shareUrl'] != null, 'Required key "CreateReturnLabelResponse[shareUrl]" has a null value in JSON.');
+        assert(json.containsKey(r'alreadyPurchased'), 'Required key "CreateReturnLabelResponse[alreadyPurchased]" is missing from JSON.');
+        assert(json[r'alreadyPurchased'] != null, 'Required key "CreateReturnLabelResponse[alreadyPurchased]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateReturnLabelResponse(
-        returnId: mapValueOfType<String>(json, r'returnId'),
-        labelUrl: mapValueOfType<String>(json, r'labelUrl'),
-        shareUrl: mapValueOfType<String>(json, r'shareUrl'),
+        returnId: mapValueOfType<String>(json, r'returnId')!,
+        labelUrl: mapValueOfType<String>(json, r'labelUrl')!,
+        shareUrl: mapValueOfType<String>(json, r'shareUrl')!,
         trackingNumber: mapValueOfType<String>(json, r'trackingNumber'),
         carrier: mapValueOfType<String>(json, r'carrier'),
         labelCostCents: json[r'labelCostCents'] == null
-          ? null
-          : num.parse(json[r'labelCostCents'].toString()),
-        alreadyPurchased: mapValueOfType<bool>(json, r'alreadyPurchased'),
+            ? null
+            : num.parse('${json[r'labelCostCents']}'),
+        alreadyPurchased: mapValueOfType<bool>(json, r'alreadyPurchased')!,
         sent: mapValueOfType<bool>(json, r'sent'),
         relayed: mapValueOfType<bool>(json, r'relayed'),
       );
@@ -121,36 +147,52 @@ class CreateReturnLabelResponse {
     return null;
   }
 
-  static List<CreateReturnLabelResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateReturnLabelResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateReturnLabelResponse>[];
+  static List<CreateReturnLabelResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateReturnLabelResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateReturnLabelResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateReturnLabelResponse> mapFromJson(dynamic json) {
     final map = <String, CreateReturnLabelResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateReturnLabelResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateReturnLabelResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateReturnLabelResponse-objects as value to a dart map
-  static Map<String, List<CreateReturnLabelResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateReturnLabelResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateReturnLabelResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateReturnLabelResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateReturnLabelResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'returnId',
+    'labelUrl',
+    'shareUrl',
+    'alreadyPurchased',
+  };
 }
 

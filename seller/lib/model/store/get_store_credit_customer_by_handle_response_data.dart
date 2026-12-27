@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,31 +17,35 @@ class GetStoreCreditCustomerByHandleResponseData {
     this.account,
   });
 
-  String buyerId;
+  String? buyerId;
 
-  GetStoreCreditCustomerByHandleResponseDataAccount account;
+  GetStoreCreditCustomerByHandleResponseDataAccount? account;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetStoreCreditCustomerByHandleResponseData &&
-     other.buyerId == buyerId &&
-     other.account == account;
+    other.buyerId == buyerId &&
+    other.account == account;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (buyerId == null ? 0 : buyerId.hashCode) +
-    (account == null ? 0 : account.hashCode);
+    // ignore: unnecessary_parenthesis
+    (buyerId == null ? 0 : buyerId!.hashCode) +
+    (account == null ? 0 : account!.hashCode);
 
   @override
   String toString() => 'GetStoreCreditCustomerByHandleResponseData[buyerId=$buyerId, account=$account]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (buyerId != null) {
-      json[r'buyerId'] = buyerId;
+    if (this.buyerId != null) {
+      json[r'buyerId'] = this.buyerId;
+    } else {
+      json[r'buyerId'] = null;
     }
-    if (account != null) {
-      json[r'account'] = account;
+    if (this.account != null) {
+      json[r'account'] = this.account;
+    } else {
+      json[r'account'] = null;
     }
     return json;
   }
@@ -49,9 +53,17 @@ class GetStoreCreditCustomerByHandleResponseData {
   /// Returns a new [GetStoreCreditCustomerByHandleResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetStoreCreditCustomerByHandleResponseData fromJson(dynamic value) {
+  static GetStoreCreditCustomerByHandleResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetStoreCreditCustomerByHandleResponseData(
         buyerId: mapValueOfType<String>(json, r'buyerId'),
         account: GetStoreCreditCustomerByHandleResponseDataAccount.fromJson(json[r'account']),
@@ -60,36 +72,48 @@ class GetStoreCreditCustomerByHandleResponseData {
     return null;
   }
 
-  static List<GetStoreCreditCustomerByHandleResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetStoreCreditCustomerByHandleResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetStoreCreditCustomerByHandleResponseData>[];
+  static List<GetStoreCreditCustomerByHandleResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetStoreCreditCustomerByHandleResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetStoreCreditCustomerByHandleResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetStoreCreditCustomerByHandleResponseData> mapFromJson(dynamic json) {
     final map = <String, GetStoreCreditCustomerByHandleResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetStoreCreditCustomerByHandleResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetStoreCreditCustomerByHandleResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetStoreCreditCustomerByHandleResponseData-objects as value to a dart map
-  static Map<String, List<GetStoreCreditCustomerByHandleResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetStoreCreditCustomerByHandleResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetStoreCreditCustomerByHandleResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetStoreCreditCustomerByHandleResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetStoreCreditCustomerByHandleResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

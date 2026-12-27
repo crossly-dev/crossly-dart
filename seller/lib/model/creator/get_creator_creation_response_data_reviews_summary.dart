@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,11 +14,11 @@ class GetCreatorCreationResponseDataReviewsSummary {
   /// Returns a new [GetCreatorCreationResponseDataReviewsSummary] instance.
   GetCreatorCreationResponseDataReviewsSummary({
     this.average,
-    @required this.count,
+    required this.count,
     this.breakdown = const [],
   });
 
-  num average;
+  num? average;
 
   num count;
 
@@ -27,81 +27,107 @@ class GetCreatorCreationResponseDataReviewsSummary {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCreatorCreationResponseDataReviewsSummary &&
-     other.average == average &&
-     other.count == count &&
-     other.breakdown == breakdown;
+    other.average == average &&
+    other.count == count &&
+    _deepEquality.equals(other.breakdown, breakdown);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (average == null ? 0 : average.hashCode) +
-    (count == null ? 0 : count.hashCode) +
-    (breakdown == null ? 0 : breakdown.hashCode);
+    // ignore: unnecessary_parenthesis
+    (average == null ? 0 : average!.hashCode) +
+    (count.hashCode) +
+    (breakdown.hashCode);
 
   @override
   String toString() => 'GetCreatorCreationResponseDataReviewsSummary[average=$average, count=$count, breakdown=$breakdown]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (average != null) {
-      json[r'average'] = average;
+    if (this.average != null) {
+      json[r'average'] = this.average;
+    } else {
+      json[r'average'] = null;
     }
-      json[r'count'] = count;
-      json[r'breakdown'] = breakdown;
+      json[r'count'] = this.count;
+      json[r'breakdown'] = this.breakdown;
     return json;
   }
 
   /// Returns a new [GetCreatorCreationResponseDataReviewsSummary] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetCreatorCreationResponseDataReviewsSummary fromJson(dynamic value) {
+  static GetCreatorCreationResponseDataReviewsSummary? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'count'), 'Required key "GetCreatorCreationResponseDataReviewsSummary[count]" is missing from JSON.');
+        assert(json[r'count'] != null, 'Required key "GetCreatorCreationResponseDataReviewsSummary[count]" has a null value in JSON.');
+        assert(json.containsKey(r'breakdown'), 'Required key "GetCreatorCreationResponseDataReviewsSummary[breakdown]" is missing from JSON.');
+        assert(json[r'breakdown'] != null, 'Required key "GetCreatorCreationResponseDataReviewsSummary[breakdown]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetCreatorCreationResponseDataReviewsSummary(
         average: json[r'average'] == null
-          ? null
-          : num.parse(json[r'average'].toString()),
-        count: json[r'count'] == null
-          ? null
-          : num.parse(json[r'count'].toString()),
-        breakdown: json[r'breakdown'] is List
-          ? (json[r'breakdown'] as List).cast<num>()
-          : null,
+            ? null
+            : num.parse('${json[r'average']}'),
+        count: num.parse('${json[r'count']}'),
+        breakdown: json[r'breakdown'] is Iterable
+            ? (json[r'breakdown'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<GetCreatorCreationResponseDataReviewsSummary> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCreatorCreationResponseDataReviewsSummary.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCreatorCreationResponseDataReviewsSummary>[];
+  static List<GetCreatorCreationResponseDataReviewsSummary> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCreatorCreationResponseDataReviewsSummary>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCreatorCreationResponseDataReviewsSummary.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetCreatorCreationResponseDataReviewsSummary> mapFromJson(dynamic json) {
     final map = <String, GetCreatorCreationResponseDataReviewsSummary>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetCreatorCreationResponseDataReviewsSummary.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetCreatorCreationResponseDataReviewsSummary.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetCreatorCreationResponseDataReviewsSummary-objects as value to a dart map
-  static Map<String, List<GetCreatorCreationResponseDataReviewsSummary>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetCreatorCreationResponseDataReviewsSummary>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetCreatorCreationResponseDataReviewsSummary>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetCreatorCreationResponseDataReviewsSummary.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetCreatorCreationResponseDataReviewsSummary.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'count',
+    'breakdown',
+  };
 }
 

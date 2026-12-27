@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -23,31 +23,43 @@ class GetVaultMarketOptionHedgeResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketOptionHedgeResponse &&
-     other.protectivePuts == protectivePuts &&
-     other.coveredCalls == coveredCalls;
+    _deepEquality.equals(other.protectivePuts, protectivePuts) &&
+    _deepEquality.equals(other.coveredCalls, coveredCalls);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (protectivePuts == null ? 0 : protectivePuts.hashCode) +
-    (coveredCalls == null ? 0 : coveredCalls.hashCode);
+    // ignore: unnecessary_parenthesis
+    (protectivePuts.hashCode) +
+    (coveredCalls.hashCode);
 
   @override
   String toString() => 'GetVaultMarketOptionHedgeResponse[protectivePuts=$protectivePuts, coveredCalls=$coveredCalls]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'protectivePuts'] = protectivePuts;
-      json[r'coveredCalls'] = coveredCalls;
+      json[r'protectivePuts'] = this.protectivePuts;
+      json[r'coveredCalls'] = this.coveredCalls;
     return json;
   }
 
   /// Returns a new [GetVaultMarketOptionHedgeResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketOptionHedgeResponse fromJson(dynamic value) {
+  static GetVaultMarketOptionHedgeResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'protectivePuts'), 'Required key "GetVaultMarketOptionHedgeResponse[protectivePuts]" is missing from JSON.');
+        assert(json[r'protectivePuts'] != null, 'Required key "GetVaultMarketOptionHedgeResponse[protectivePuts]" has a null value in JSON.');
+        assert(json.containsKey(r'coveredCalls'), 'Required key "GetVaultMarketOptionHedgeResponse[coveredCalls]" is missing from JSON.');
+        assert(json[r'coveredCalls'] != null, 'Required key "GetVaultMarketOptionHedgeResponse[coveredCalls]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketOptionHedgeResponse(
         protectivePuts: GetVaultMarketOptionHedgeResponseProtectivePuts.listFromJson(json[r'protectivePuts']),
         coveredCalls: GetVaultMarketOptionHedgeResponseCoveredCalls.listFromJson(json[r'coveredCalls']),
@@ -56,36 +68,50 @@ class GetVaultMarketOptionHedgeResponse {
     return null;
   }
 
-  static List<GetVaultMarketOptionHedgeResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketOptionHedgeResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketOptionHedgeResponse>[];
+  static List<GetVaultMarketOptionHedgeResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketOptionHedgeResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketOptionHedgeResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketOptionHedgeResponse> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketOptionHedgeResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketOptionHedgeResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketOptionHedgeResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketOptionHedgeResponse-objects as value to a dart map
-  static Map<String, List<GetVaultMarketOptionHedgeResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketOptionHedgeResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketOptionHedgeResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketOptionHedgeResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketOptionHedgeResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'protectivePuts',
+    'coveredCalls',
+  };
 }
 

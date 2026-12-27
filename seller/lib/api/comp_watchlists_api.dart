@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class CompWatchlistsApi {
-  CompWatchlistsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  CompWatchlistsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class CompWatchlistsApi {
   /// Parameters:
   ///
   /// * [CreateCompWatchlistRequest] createCompWatchlistRequest (required):
-  Future<Response> createCompWatchlistWithHttpInfo(CreateCompWatchlistRequest createCompWatchlistRequest,) async {
-    // Verify required params are set.
-    if (createCompWatchlistRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createCompWatchlistRequest');
-    }
-
+  Future<Response> createCompWatchlistWithHttpInfo(CreateCompWatchlistRequest createCompWatchlistRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/comp-watchlists';
 
     // ignore: prefer_final_locals
-    Object postBody = createCompWatchlistRequest;
+    Object? postBody = createCompWatchlistRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class CompWatchlistsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class CompWatchlistsApi {
   /// Parameters:
   ///
   /// * [CreateCompWatchlistRequest] createCompWatchlistRequest (required):
-  Future<ListCompWatchlistsItem> createCompWatchlist(CreateCompWatchlistRequest createCompWatchlistRequest,) async {
-    final response = await createCompWatchlistWithHttpInfo(createCompWatchlistRequest,);
+  Future<ListCompWatchlistsItem?> createCompWatchlist(CreateCompWatchlistRequest createCompWatchlistRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createCompWatchlistWithHttpInfo(createCompWatchlistRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCompWatchlistsItem',) as ListCompWatchlistsItem;
     
     }
-    return Future<ListCompWatchlistsItem>.value();
+    return null;
   }
 
   /// Manually trigger a watchlist scrape.
@@ -82,24 +76,18 @@ class CompWatchlistsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createCompWatchlistScrapeWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createCompWatchlistScrapeWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/comp-watchlists/{id}/scrape'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -110,8 +98,8 @@ class CompWatchlistsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -120,19 +108,19 @@ class CompWatchlistsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<CreateCompWatchlistScrapeResponse> createCompWatchlistScrape(String id,) async {
-    final response = await createCompWatchlistScrapeWithHttpInfo(id,);
+  Future<CreateCompWatchlistScrapeResponse?> createCompWatchlistScrape(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createCompWatchlistScrapeWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateCompWatchlistScrapeResponse',) as CreateCompWatchlistScrapeResponse;
     
     }
-    return Future<CreateCompWatchlistScrapeResponse>.value();
+    return null;
   }
 
   /// Delete a sold-comp watchlist.
@@ -142,24 +130,18 @@ class CompWatchlistsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteCompWatchlistWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteCompWatchlistWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/comp-watchlists/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -170,8 +152,8 @@ class CompWatchlistsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -180,19 +162,19 @@ class CompWatchlistsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteCompWatchlist(String id,) async {
-    final response = await deleteCompWatchlistWithHttpInfo(id,);
+  Future<OkResponse?> deleteCompWatchlist(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteCompWatchlistWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Recent external sold comps matching this watchlist.
@@ -202,24 +184,18 @@ class CompWatchlistsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> listCompWatchlistRecentWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listCompWatchlistRecentWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/comp-watchlists/{id}/recent'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -230,8 +206,8 @@ class CompWatchlistsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -240,36 +216,35 @@ class CompWatchlistsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListCompWatchlistRecentResponse> listCompWatchlistRecent(String id,) async {
-    final response = await listCompWatchlistRecentWithHttpInfo(id,);
+  Future<ListCompWatchlistRecentResponse?> listCompWatchlistRecent(String id, { Future<void>? abortTrigger, }) async {
+    final response = await listCompWatchlistRecentWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCompWatchlistRecentResponse',) as ListCompWatchlistRecentResponse;
     
     }
-    return Future<ListCompWatchlistRecentResponse>.value();
+    return null;
   }
 
   /// List the seller's sold-comp watchlists.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listCompWatchlistsWithHttpInfo() async {
+  Future<Response> listCompWatchlistsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/comp-watchlists';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -280,24 +255,24 @@ class CompWatchlistsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List the seller's sold-comp watchlists.
-  Future<ListCompWatchlistsResponse> listCompWatchlists() async {
-    final response = await listCompWatchlistsWithHttpInfo();
+  Future<ListCompWatchlistsResponse?> listCompWatchlists({ Future<void>? abortTrigger, }) async {
+    final response = await listCompWatchlistsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListCompWatchlistsResponse',) as ListCompWatchlistsResponse;
     
     }
-    return Future<ListCompWatchlistsResponse>.value();
+    return null;
   }
 }

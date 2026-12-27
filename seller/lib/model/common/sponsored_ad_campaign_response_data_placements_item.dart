@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,42 +11,45 @@
 part of openapi.api;
 
 
-class SponsoredAdCampaignResponseDataPlacementsItem {
-  /// Instantiate a new enum with the provided [value].
-  const SponsoredAdCampaignResponseDataPlacementsItem._(this.value);
+enum SponsoredAdCampaignResponseDataPlacementsItem {
+  search._(r'search'),
+  storefront._(r'storefront'),
+  browse._(r'browse'),
+  productPage._(r'product_page'),
+  homeRail._(r'home_rail'),
+  worldsSurface._(r'worlds_surface'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const SponsoredAdCampaignResponseDataPlacementsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const search = SponsoredAdCampaignResponseDataPlacementsItem._(r'search');
-  static const storefront = SponsoredAdCampaignResponseDataPlacementsItem._(r'storefront');
-  static const browse = SponsoredAdCampaignResponseDataPlacementsItem._(r'browse');
-  static const productPage = SponsoredAdCampaignResponseDataPlacementsItem._(r'product_page');
-  static const homeRail = SponsoredAdCampaignResponseDataPlacementsItem._(r'home_rail');
-  static const worldsSurface = SponsoredAdCampaignResponseDataPlacementsItem._(r'worlds_surface');
+  /// Returns the instance of [SponsoredAdCampaignResponseDataPlacementsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static SponsoredAdCampaignResponseDataPlacementsItem? fromJson(dynamic value) => SponsoredAdCampaignResponseDataPlacementsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][SponsoredAdCampaignResponseDataPlacementsItem].
-  static const values = <SponsoredAdCampaignResponseDataPlacementsItem>[
-    search,
-    storefront,
-    browse,
-    productPage,
-    homeRail,
-    worldsSurface,
-  ];
-
-  static SponsoredAdCampaignResponseDataPlacementsItem fromJson(dynamic value) =>
-    SponsoredAdCampaignResponseDataPlacementsItemTypeTransformer().decode(value);
-
-  static List<SponsoredAdCampaignResponseDataPlacementsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(SponsoredAdCampaignResponseDataPlacementsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <SponsoredAdCampaignResponseDataPlacementsItem>[];
+  /// Returns a [List] containing instances of [SponsoredAdCampaignResponseDataPlacementsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<SponsoredAdCampaignResponseDataPlacementsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <SponsoredAdCampaignResponseDataPlacementsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = SponsoredAdCampaignResponseDataPlacementsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [SponsoredAdCampaignResponseDataPlacementsItem] to String,
@@ -56,9 +59,11 @@ class SponsoredAdCampaignResponseDataPlacementsItemTypeTransformer {
 
   const SponsoredAdCampaignResponseDataPlacementsItemTypeTransformer._();
 
-  String encode(SponsoredAdCampaignResponseDataPlacementsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(SponsoredAdCampaignResponseDataPlacementsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a SponsoredAdCampaignResponseDataPlacementsItem.
+  /// Returns the instance of [SponsoredAdCampaignResponseDataPlacementsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -66,9 +71,12 @@ class SponsoredAdCampaignResponseDataPlacementsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  SponsoredAdCampaignResponseDataPlacementsItem decode(dynamic data, {bool allowNull}) {
+  SponsoredAdCampaignResponseDataPlacementsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is SponsoredAdCampaignResponseDataPlacementsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'search': return SponsoredAdCampaignResponseDataPlacementsItem.search;
         case r'storefront': return SponsoredAdCampaignResponseDataPlacementsItem.storefront;
         case r'browse': return SponsoredAdCampaignResponseDataPlacementsItem.browse;
@@ -76,7 +84,7 @@ class SponsoredAdCampaignResponseDataPlacementsItemTypeTransformer {
         case r'home_rail': return SponsoredAdCampaignResponseDataPlacementsItem.homeRail;
         case r'worlds_surface': return SponsoredAdCampaignResponseDataPlacementsItem.worldsSurface;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -84,7 +92,7 @@ class SponsoredAdCampaignResponseDataPlacementsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [SponsoredAdCampaignResponseDataPlacementsItemTypeTransformer] instance.
-  static SponsoredAdCampaignResponseDataPlacementsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static SponsoredAdCampaignResponseDataPlacementsItemTypeTransformer? _instance;
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,52 +20,60 @@ class UpdateStorefrontShippingRequestShippingPolicyLocationRules {
     this.source_,
   });
 
-  num version;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? version;
 
   List<Object> include;
 
   List<Object> exclude;
 
-  UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum onUnsupported;
+  UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum? onUnsupported;
 
-  UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum source_;
+  UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum? source_;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateStorefrontShippingRequestShippingPolicyLocationRules &&
-     other.version == version &&
-     other.include == include &&
-     other.exclude == exclude &&
-     other.onUnsupported == onUnsupported &&
-     other.source_ == source_;
+    other.version == version &&
+    _deepEquality.equals(other.include, include) &&
+    _deepEquality.equals(other.exclude, exclude) &&
+    other.onUnsupported == onUnsupported &&
+    other.source_ == source_;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (version == null ? 0 : version.hashCode) +
-    (include == null ? 0 : include.hashCode) +
-    (exclude == null ? 0 : exclude.hashCode) +
-    (onUnsupported == null ? 0 : onUnsupported.hashCode) +
-    (source_ == null ? 0 : source_.hashCode);
+    // ignore: unnecessary_parenthesis
+    (version == null ? 0 : version!.hashCode) +
+    (include.hashCode) +
+    (exclude.hashCode) +
+    (onUnsupported == null ? 0 : onUnsupported!.hashCode) +
+    (source_ == null ? 0 : source_!.hashCode);
 
   @override
   String toString() => 'UpdateStorefrontShippingRequestShippingPolicyLocationRules[version=$version, include=$include, exclude=$exclude, onUnsupported=$onUnsupported, source_=$source_]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (version != null) {
-      json[r'version'] = version;
+    if (this.version != null) {
+      json[r'version'] = this.version;
+    } else {
+      json[r'version'] = null;
     }
-    if (include != null) {
-      json[r'include'] = include;
+      json[r'include'] = this.include;
+      json[r'exclude'] = this.exclude;
+    if (this.onUnsupported != null) {
+      json[r'onUnsupported'] = this.onUnsupported;
+    } else {
+      json[r'onUnsupported'] = null;
     }
-    if (exclude != null) {
-      json[r'exclude'] = exclude;
-    }
-    if (onUnsupported != null) {
-      json[r'onUnsupported'] = onUnsupported;
-    }
-    if (source_ != null) {
-      json[r'source'] = source_;
+    if (this.source_ != null) {
+      json[r'source'] = this.source_;
+    } else {
+      json[r'source'] = null;
     }
     return json;
   }
@@ -73,15 +81,27 @@ class UpdateStorefrontShippingRequestShippingPolicyLocationRules {
   /// Returns a new [UpdateStorefrontShippingRequestShippingPolicyLocationRules] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateStorefrontShippingRequestShippingPolicyLocationRules fromJson(dynamic value) {
+  static UpdateStorefrontShippingRequestShippingPolicyLocationRules? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateStorefrontShippingRequestShippingPolicyLocationRules(
         version: json[r'version'] == null
-          ? null
-          : num.parse(json[r'version'].toString()),
-        include: json[r'include'] is List ? (json[r'include'] as List).cast<Object>() : const [],
-        exclude: json[r'exclude'] is List ? (json[r'exclude'] as List).cast<Object>() : const [],
+            ? null
+            : num.parse('${json[r'version']}'),
+        include: json[r'include'] is Iterable
+            ? (json[r'include'] as Iterable).cast<Object>().toList(growable: false)
+            : const [],
+        exclude: json[r'exclude'] is Iterable
+            ? (json[r'exclude'] as Iterable).cast<Object>().toList(growable: false)
+            : const [],
         onUnsupported: UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum.fromJson(json[r'onUnsupported']),
         source_: UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum.fromJson(json[r'source']),
       );
@@ -89,68 +109,87 @@ class UpdateStorefrontShippingRequestShippingPolicyLocationRules {
     return null;
   }
 
-  static List<UpdateStorefrontShippingRequestShippingPolicyLocationRules> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateStorefrontShippingRequestShippingPolicyLocationRules.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateStorefrontShippingRequestShippingPolicyLocationRules>[];
+  static List<UpdateStorefrontShippingRequestShippingPolicyLocationRules> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateStorefrontShippingRequestShippingPolicyLocationRules>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateStorefrontShippingRequestShippingPolicyLocationRules.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateStorefrontShippingRequestShippingPolicyLocationRules> mapFromJson(dynamic json) {
     final map = <String, UpdateStorefrontShippingRequestShippingPolicyLocationRules>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateStorefrontShippingRequestShippingPolicyLocationRules.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateStorefrontShippingRequestShippingPolicyLocationRules.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateStorefrontShippingRequestShippingPolicyLocationRules-objects as value to a dart map
-  static Map<String, List<UpdateStorefrontShippingRequestShippingPolicyLocationRules>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateStorefrontShippingRequestShippingPolicyLocationRules>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateStorefrontShippingRequestShippingPolicyLocationRules>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateStorefrontShippingRequestShippingPolicyLocationRules.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateStorefrontShippingRequestShippingPolicyLocationRules.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum._(this.value);
+enum UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum {
+  block._(r'block'),
+  closest._(r'closest'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const block = UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum._(r'block');
-  static const closest = UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum._(r'closest');
+  /// Returns the instance of [UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum? fromJson(dynamic value) => UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum].
-  static const values = <UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum>[
-    block,
-    closest,
-  ];
-
-  static UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum fromJson(dynamic value) =>
-    UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnumTypeTransformer().decode(value);
-
-  static List<UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum>[];
+  /// Returns a [List] containing instances of [UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum] to String,
@@ -160,9 +199,10 @@ class UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnu
 
   const UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnumTypeTransformer._();
 
-  String encode(UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum data) => data.value;
+  String encode(UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum.
+  /// Returns the instance of [UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -170,13 +210,16 @@ class UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnu
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum decode(dynamic data, {bool allowNull}) {
+  UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'block': return UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum.block;
         case r'closest': return UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnum.closest;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -184,40 +227,47 @@ class UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnu
     return null;
   }
 
-  /// Singleton [UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnumTypeTransformer] instance.
-  static UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateStorefrontShippingRequestShippingPolicyLocationRulesOnUnsupportedEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum._(this.value);
+enum UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum {
+  legacy._(r'legacy'),
+  seller._(r'seller'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const legacy = UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum._(r'legacy');
-  static const seller = UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum._(r'seller');
+  /// Returns the instance of [UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum? fromJson(dynamic value) => UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum].
-  static const values = <UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum>[
-    legacy,
-    seller,
-  ];
-
-  static UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum fromJson(dynamic value) =>
-    UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_EnumTypeTransformer().decode(value);
-
-  static List<UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum>[];
+  /// Returns a [List] containing instances of [UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum] to String,
@@ -227,9 +277,10 @@ class UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_EnumTypeT
 
   const UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_EnumTypeTransformer._();
 
-  String encode(UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum data) => data.value;
+  String encode(UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum.
+  /// Returns the instance of [UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -237,13 +288,16 @@ class UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_EnumTypeT
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum decode(dynamic data, {bool allowNull}) {
+  UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'legacy': return UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum.legacy;
         case r'seller': return UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_Enum.seller;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -251,8 +305,8 @@ class UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_EnumTypeT
     return null;
   }
 
-  /// Singleton [UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_EnumTypeTransformer] instance.
-  static UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateStorefrontShippingRequestShippingPolicyLocationRulesSource_EnumTypeTransformer? _instance;
 }
 
 

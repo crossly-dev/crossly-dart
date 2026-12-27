@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateVaultMarketGradeToVaultRequest {
   /// Returns a new [CreateVaultMarketGradeToVaultRequest] instance.
   CreateVaultMarketGradeToVaultRequest({
-    @required this.source_,
+    required this.source_,
     this.inventoryItemId,
     this.vaultItemId,
     this.runId,
@@ -25,71 +25,121 @@ class CreateVaultMarketGradeToVaultRequest {
 
   CreateVaultMarketGradeToVaultRequestSource_Enum source_;
 
-  String inventoryItemId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? inventoryItemId;
 
-  String vaultItemId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? vaultItemId;
 
-  String runId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? runId;
 
   /// What it is worth, for the grader's tier limit and insurance (a raw vault unit defaults to its mark).
-  num declaredValueCents;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? declaredValueCents;
 
   /// The price in mind. Shown again after the grade; never placed without a confirmation.
-  num targetPriceCents;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? targetPriceCents;
 
-  bool prescreen;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? prescreen;
 
-  CreateVaultMarketGradeToVaultRequestMissModeEnum missMode;
+  CreateVaultMarketGradeToVaultRequestMissModeEnum? missMode;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketGradeToVaultRequest &&
-     other.source_ == source_ &&
-     other.inventoryItemId == inventoryItemId &&
-     other.vaultItemId == vaultItemId &&
-     other.runId == runId &&
-     other.declaredValueCents == declaredValueCents &&
-     other.targetPriceCents == targetPriceCents &&
-     other.prescreen == prescreen &&
-     other.missMode == missMode;
+    other.source_ == source_ &&
+    other.inventoryItemId == inventoryItemId &&
+    other.vaultItemId == vaultItemId &&
+    other.runId == runId &&
+    other.declaredValueCents == declaredValueCents &&
+    other.targetPriceCents == targetPriceCents &&
+    other.prescreen == prescreen &&
+    other.missMode == missMode;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (source_ == null ? 0 : source_.hashCode) +
-    (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
-    (vaultItemId == null ? 0 : vaultItemId.hashCode) +
-    (runId == null ? 0 : runId.hashCode) +
-    (declaredValueCents == null ? 0 : declaredValueCents.hashCode) +
-    (targetPriceCents == null ? 0 : targetPriceCents.hashCode) +
-    (prescreen == null ? 0 : prescreen.hashCode) +
-    (missMode == null ? 0 : missMode.hashCode);
+    // ignore: unnecessary_parenthesis
+    (source_.hashCode) +
+    (inventoryItemId == null ? 0 : inventoryItemId!.hashCode) +
+    (vaultItemId == null ? 0 : vaultItemId!.hashCode) +
+    (runId == null ? 0 : runId!.hashCode) +
+    (declaredValueCents == null ? 0 : declaredValueCents!.hashCode) +
+    (targetPriceCents == null ? 0 : targetPriceCents!.hashCode) +
+    (prescreen == null ? 0 : prescreen!.hashCode) +
+    (missMode == null ? 0 : missMode!.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketGradeToVaultRequest[source_=$source_, inventoryItemId=$inventoryItemId, vaultItemId=$vaultItemId, runId=$runId, declaredValueCents=$declaredValueCents, targetPriceCents=$targetPriceCents, prescreen=$prescreen, missMode=$missMode]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'source'] = source_;
-    if (inventoryItemId != null) {
-      json[r'inventoryItemId'] = inventoryItemId;
+      json[r'source'] = this.source_;
+    if (this.inventoryItemId != null) {
+      json[r'inventoryItemId'] = this.inventoryItemId;
+    } else {
+      json[r'inventoryItemId'] = null;
     }
-    if (vaultItemId != null) {
-      json[r'vaultItemId'] = vaultItemId;
+    if (this.vaultItemId != null) {
+      json[r'vaultItemId'] = this.vaultItemId;
+    } else {
+      json[r'vaultItemId'] = null;
     }
-    if (runId != null) {
-      json[r'runId'] = runId;
+    if (this.runId != null) {
+      json[r'runId'] = this.runId;
+    } else {
+      json[r'runId'] = null;
     }
-    if (declaredValueCents != null) {
-      json[r'declaredValueCents'] = declaredValueCents;
+    if (this.declaredValueCents != null) {
+      json[r'declaredValueCents'] = this.declaredValueCents;
+    } else {
+      json[r'declaredValueCents'] = null;
     }
-    if (targetPriceCents != null) {
-      json[r'targetPriceCents'] = targetPriceCents;
+    if (this.targetPriceCents != null) {
+      json[r'targetPriceCents'] = this.targetPriceCents;
+    } else {
+      json[r'targetPriceCents'] = null;
     }
-    if (prescreen != null) {
-      json[r'prescreen'] = prescreen;
+    if (this.prescreen != null) {
+      json[r'prescreen'] = this.prescreen;
+    } else {
+      json[r'prescreen'] = null;
     }
-    if (missMode != null) {
-      json[r'missMode'] = missMode;
+    if (this.missMode != null) {
+      json[r'missMode'] = this.missMode;
+    } else {
+      json[r'missMode'] = null;
     }
     return json;
   }
@@ -97,20 +147,30 @@ class CreateVaultMarketGradeToVaultRequest {
   /// Returns a new [CreateVaultMarketGradeToVaultRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketGradeToVaultRequest fromJson(dynamic value) {
+  static CreateVaultMarketGradeToVaultRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'source'), 'Required key "CreateVaultMarketGradeToVaultRequest[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "CreateVaultMarketGradeToVaultRequest[source]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketGradeToVaultRequest(
-        source_: CreateVaultMarketGradeToVaultRequestSource_Enum.fromJson(json[r'source']),
+        source_: CreateVaultMarketGradeToVaultRequestSource_Enum.fromJson(json[r'source'])!,
         inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
         vaultItemId: mapValueOfType<String>(json, r'vaultItemId'),
         runId: mapValueOfType<String>(json, r'runId'),
         declaredValueCents: json[r'declaredValueCents'] == null
-          ? null
-          : num.parse(json[r'declaredValueCents'].toString()),
+            ? null
+            : num.parse('${json[r'declaredValueCents']}'),
         targetPriceCents: json[r'targetPriceCents'] == null
-          ? null
-          : num.parse(json[r'targetPriceCents'].toString()),
+            ? null
+            : num.parse('${json[r'targetPriceCents']}'),
         prescreen: mapValueOfType<bool>(json, r'prescreen'),
         missMode: CreateVaultMarketGradeToVaultRequestMissModeEnum.fromJson(json[r'missMode']),
       );
@@ -118,68 +178,88 @@ class CreateVaultMarketGradeToVaultRequest {
     return null;
   }
 
-  static List<CreateVaultMarketGradeToVaultRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketGradeToVaultRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketGradeToVaultRequest>[];
+  static List<CreateVaultMarketGradeToVaultRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketGradeToVaultRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketGradeToVaultRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketGradeToVaultRequest> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketGradeToVaultRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketGradeToVaultRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketGradeToVaultRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketGradeToVaultRequest-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketGradeToVaultRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketGradeToVaultRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketGradeToVaultRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketGradeToVaultRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketGradeToVaultRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'source',
+  };
 }
 
 
-class CreateVaultMarketGradeToVaultRequestSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketGradeToVaultRequestSource_Enum._(this.value);
+enum CreateVaultMarketGradeToVaultRequestSource_Enum {
+  inventory._(r'inventory'),
+  vaultUnit._(r'vault_unit'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketGradeToVaultRequestSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const inventory = CreateVaultMarketGradeToVaultRequestSource_Enum._(r'inventory');
-  static const vaultUnit = CreateVaultMarketGradeToVaultRequestSource_Enum._(r'vault_unit');
+  /// Returns the instance of [CreateVaultMarketGradeToVaultRequestSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketGradeToVaultRequestSource_Enum? fromJson(dynamic value) => CreateVaultMarketGradeToVaultRequestSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketGradeToVaultRequestSource_Enum].
-  static const values = <CreateVaultMarketGradeToVaultRequestSource_Enum>[
-    inventory,
-    vaultUnit,
-  ];
-
-  static CreateVaultMarketGradeToVaultRequestSource_Enum fromJson(dynamic value) =>
-    CreateVaultMarketGradeToVaultRequestSource_EnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketGradeToVaultRequestSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketGradeToVaultRequestSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketGradeToVaultRequestSource_Enum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketGradeToVaultRequestSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketGradeToVaultRequestSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketGradeToVaultRequestSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketGradeToVaultRequestSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketGradeToVaultRequestSource_Enum] to String,
@@ -189,9 +269,10 @@ class CreateVaultMarketGradeToVaultRequestSource_EnumTypeTransformer {
 
   const CreateVaultMarketGradeToVaultRequestSource_EnumTypeTransformer._();
 
-  String encode(CreateVaultMarketGradeToVaultRequestSource_Enum data) => data.value;
+  String encode(CreateVaultMarketGradeToVaultRequestSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketGradeToVaultRequestSource_Enum.
+  /// Returns the instance of [CreateVaultMarketGradeToVaultRequestSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -199,13 +280,16 @@ class CreateVaultMarketGradeToVaultRequestSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketGradeToVaultRequestSource_Enum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketGradeToVaultRequestSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketGradeToVaultRequestSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'inventory': return CreateVaultMarketGradeToVaultRequestSource_Enum.inventory;
         case r'vault_unit': return CreateVaultMarketGradeToVaultRequestSource_Enum.vaultUnit;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -213,40 +297,47 @@ class CreateVaultMarketGradeToVaultRequestSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketGradeToVaultRequestSource_EnumTypeTransformer] instance.
-  static CreateVaultMarketGradeToVaultRequestSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketGradeToVaultRequestSource_EnumTypeTransformer? _instance;
 }
 
 
 
-class CreateVaultMarketGradeToVaultRequestMissModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketGradeToVaultRequestMissModeEnum._(this.value);
+enum CreateVaultMarketGradeToVaultRequestMissModeEnum {
+  release._(r'release'),
+  rollOver._(r'roll_over'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketGradeToVaultRequestMissModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const release = CreateVaultMarketGradeToVaultRequestMissModeEnum._(r'release');
-  static const rollOver = CreateVaultMarketGradeToVaultRequestMissModeEnum._(r'roll_over');
+  /// Returns the instance of [CreateVaultMarketGradeToVaultRequestMissModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketGradeToVaultRequestMissModeEnum? fromJson(dynamic value) => CreateVaultMarketGradeToVaultRequestMissModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketGradeToVaultRequestMissModeEnum].
-  static const values = <CreateVaultMarketGradeToVaultRequestMissModeEnum>[
-    release,
-    rollOver,
-  ];
-
-  static CreateVaultMarketGradeToVaultRequestMissModeEnum fromJson(dynamic value) =>
-    CreateVaultMarketGradeToVaultRequestMissModeEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketGradeToVaultRequestMissModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketGradeToVaultRequestMissModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketGradeToVaultRequestMissModeEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketGradeToVaultRequestMissModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketGradeToVaultRequestMissModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketGradeToVaultRequestMissModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketGradeToVaultRequestMissModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketGradeToVaultRequestMissModeEnum] to String,
@@ -256,9 +347,10 @@ class CreateVaultMarketGradeToVaultRequestMissModeEnumTypeTransformer {
 
   const CreateVaultMarketGradeToVaultRequestMissModeEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketGradeToVaultRequestMissModeEnum data) => data.value;
+  String encode(CreateVaultMarketGradeToVaultRequestMissModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketGradeToVaultRequestMissModeEnum.
+  /// Returns the instance of [CreateVaultMarketGradeToVaultRequestMissModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -266,13 +358,16 @@ class CreateVaultMarketGradeToVaultRequestMissModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketGradeToVaultRequestMissModeEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketGradeToVaultRequestMissModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketGradeToVaultRequestMissModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'release': return CreateVaultMarketGradeToVaultRequestMissModeEnum.release;
         case r'roll_over': return CreateVaultMarketGradeToVaultRequestMissModeEnum.rollOver;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -280,8 +375,8 @@ class CreateVaultMarketGradeToVaultRequestMissModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketGradeToVaultRequestMissModeEnumTypeTransformer] instance.
-  static CreateVaultMarketGradeToVaultRequestMissModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketGradeToVaultRequestMissModeEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class CreatePayoutConnectOnboardResponseData {
   /// Returns a new [CreatePayoutConnectOnboardResponseData] instance.
   CreatePayoutConnectOnboardResponseData({
-    @required this.url,
-    @required this.country,
-    @required this.agreement,
-    @required this.payoutsSupported,
-    @required this.accountSource,
+    required this.url,
+    required this.country,
+    required this.agreement,
+    required this.payoutsSupported,
+    required this.accountSource,
   });
 
   String url;
@@ -32,113 +32,155 @@ class CreatePayoutConnectOnboardResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreatePayoutConnectOnboardResponseData &&
-     other.url == url &&
-     other.country == country &&
-     other.agreement == agreement &&
-     other.payoutsSupported == payoutsSupported &&
-     other.accountSource == accountSource;
+    other.url == url &&
+    other.country == country &&
+    other.agreement == agreement &&
+    other.payoutsSupported == payoutsSupported &&
+    other.accountSource == accountSource;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (url == null ? 0 : url.hashCode) +
-    (country == null ? 0 : country.hashCode) +
-    (agreement == null ? 0 : agreement.hashCode) +
-    (payoutsSupported == null ? 0 : payoutsSupported.hashCode) +
-    (accountSource == null ? 0 : accountSource.hashCode);
+    // ignore: unnecessary_parenthesis
+    (url.hashCode) +
+    (country.hashCode) +
+    (agreement.hashCode) +
+    (payoutsSupported.hashCode) +
+    (accountSource.hashCode);
 
   @override
   String toString() => 'CreatePayoutConnectOnboardResponseData[url=$url, country=$country, agreement=$agreement, payoutsSupported=$payoutsSupported, accountSource=$accountSource]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'url'] = url;
-      json[r'country'] = country;
-      json[r'agreement'] = agreement;
-      json[r'payoutsSupported'] = payoutsSupported;
-      json[r'accountSource'] = accountSource;
+      json[r'url'] = this.url;
+      json[r'country'] = this.country;
+      json[r'agreement'] = this.agreement;
+      json[r'payoutsSupported'] = this.payoutsSupported;
+      json[r'accountSource'] = this.accountSource;
     return json;
   }
 
   /// Returns a new [CreatePayoutConnectOnboardResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreatePayoutConnectOnboardResponseData fromJson(dynamic value) {
+  static CreatePayoutConnectOnboardResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'url'), 'Required key "CreatePayoutConnectOnboardResponseData[url]" is missing from JSON.');
+        assert(json[r'url'] != null, 'Required key "CreatePayoutConnectOnboardResponseData[url]" has a null value in JSON.');
+        assert(json.containsKey(r'country'), 'Required key "CreatePayoutConnectOnboardResponseData[country]" is missing from JSON.');
+        assert(json[r'country'] != null, 'Required key "CreatePayoutConnectOnboardResponseData[country]" has a null value in JSON.');
+        assert(json.containsKey(r'agreement'), 'Required key "CreatePayoutConnectOnboardResponseData[agreement]" is missing from JSON.');
+        assert(json[r'agreement'] != null, 'Required key "CreatePayoutConnectOnboardResponseData[agreement]" has a null value in JSON.');
+        assert(json.containsKey(r'payoutsSupported'), 'Required key "CreatePayoutConnectOnboardResponseData[payoutsSupported]" is missing from JSON.');
+        assert(json[r'payoutsSupported'] != null, 'Required key "CreatePayoutConnectOnboardResponseData[payoutsSupported]" has a null value in JSON.');
+        assert(json.containsKey(r'accountSource'), 'Required key "CreatePayoutConnectOnboardResponseData[accountSource]" is missing from JSON.');
+        assert(json[r'accountSource'] != null, 'Required key "CreatePayoutConnectOnboardResponseData[accountSource]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreatePayoutConnectOnboardResponseData(
-        url: mapValueOfType<String>(json, r'url'),
-        country: mapValueOfType<String>(json, r'country'),
-        agreement: CreatePayoutConnectOnboardResponseDataAgreementEnum.fromJson(json[r'agreement']),
-        payoutsSupported: mapValueOfType<bool>(json, r'payoutsSupported'),
-        accountSource: mapValueOfType<String>(json, r'accountSource'),
+        url: mapValueOfType<String>(json, r'url')!,
+        country: mapValueOfType<String>(json, r'country')!,
+        agreement: CreatePayoutConnectOnboardResponseDataAgreementEnum.fromJson(json[r'agreement'])!,
+        payoutsSupported: mapValueOfType<bool>(json, r'payoutsSupported')!,
+        accountSource: mapValueOfType<String>(json, r'accountSource')!,
       );
     }
     return null;
   }
 
-  static List<CreatePayoutConnectOnboardResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePayoutConnectOnboardResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePayoutConnectOnboardResponseData>[];
+  static List<CreatePayoutConnectOnboardResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePayoutConnectOnboardResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePayoutConnectOnboardResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreatePayoutConnectOnboardResponseData> mapFromJson(dynamic json) {
     final map = <String, CreatePayoutConnectOnboardResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreatePayoutConnectOnboardResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreatePayoutConnectOnboardResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreatePayoutConnectOnboardResponseData-objects as value to a dart map
-  static Map<String, List<CreatePayoutConnectOnboardResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreatePayoutConnectOnboardResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreatePayoutConnectOnboardResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreatePayoutConnectOnboardResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreatePayoutConnectOnboardResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'url',
+    'country',
+    'agreement',
+    'payoutsSupported',
+    'accountSource',
+  };
 }
 
 
-class CreatePayoutConnectOnboardResponseDataAgreementEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreatePayoutConnectOnboardResponseDataAgreementEnum._(this.value);
+enum CreatePayoutConnectOnboardResponseDataAgreementEnum {
+  full._(r'full'),
+  recipient._(r'recipient'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreatePayoutConnectOnboardResponseDataAgreementEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const full = CreatePayoutConnectOnboardResponseDataAgreementEnum._(r'full');
-  static const recipient = CreatePayoutConnectOnboardResponseDataAgreementEnum._(r'recipient');
+  /// Returns the instance of [CreatePayoutConnectOnboardResponseDataAgreementEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreatePayoutConnectOnboardResponseDataAgreementEnum? fromJson(dynamic value) => CreatePayoutConnectOnboardResponseDataAgreementEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreatePayoutConnectOnboardResponseDataAgreementEnum].
-  static const values = <CreatePayoutConnectOnboardResponseDataAgreementEnum>[
-    full,
-    recipient,
-  ];
-
-  static CreatePayoutConnectOnboardResponseDataAgreementEnum fromJson(dynamic value) =>
-    CreatePayoutConnectOnboardResponseDataAgreementEnumTypeTransformer().decode(value);
-
-  static List<CreatePayoutConnectOnboardResponseDataAgreementEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePayoutConnectOnboardResponseDataAgreementEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePayoutConnectOnboardResponseDataAgreementEnum>[];
+  /// Returns a [List] containing instances of [CreatePayoutConnectOnboardResponseDataAgreementEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreatePayoutConnectOnboardResponseDataAgreementEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePayoutConnectOnboardResponseDataAgreementEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePayoutConnectOnboardResponseDataAgreementEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreatePayoutConnectOnboardResponseDataAgreementEnum] to String,
@@ -148,9 +190,10 @@ class CreatePayoutConnectOnboardResponseDataAgreementEnumTypeTransformer {
 
   const CreatePayoutConnectOnboardResponseDataAgreementEnumTypeTransformer._();
 
-  String encode(CreatePayoutConnectOnboardResponseDataAgreementEnum data) => data.value;
+  String encode(CreatePayoutConnectOnboardResponseDataAgreementEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreatePayoutConnectOnboardResponseDataAgreementEnum.
+  /// Returns the instance of [CreatePayoutConnectOnboardResponseDataAgreementEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -158,13 +201,16 @@ class CreatePayoutConnectOnboardResponseDataAgreementEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreatePayoutConnectOnboardResponseDataAgreementEnum decode(dynamic data, {bool allowNull}) {
+  CreatePayoutConnectOnboardResponseDataAgreementEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreatePayoutConnectOnboardResponseDataAgreementEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'full': return CreatePayoutConnectOnboardResponseDataAgreementEnum.full;
         case r'recipient': return CreatePayoutConnectOnboardResponseDataAgreementEnum.recipient;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -172,8 +218,8 @@ class CreatePayoutConnectOnboardResponseDataAgreementEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreatePayoutConnectOnboardResponseDataAgreementEnumTypeTransformer] instance.
-  static CreatePayoutConnectOnboardResponseDataAgreementEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreatePayoutConnectOnboardResponseDataAgreementEnumTypeTransformer? _instance;
 }
 
 

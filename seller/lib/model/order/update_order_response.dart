@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,16 +13,16 @@ part of openapi.api;
 class UpdateOrderResponse {
   /// Returns a new [UpdateOrderResponse] instance.
   UpdateOrderResponse({
-    @required this.id,
-    @required this.createdAt,
-    @required this.updatedAt,
-    @required this.userId,
-    @required this.platform,
-    @required this.status,
+    required this.status,
+    required this.id,
+    required this.platform,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.userId,
     this.notes,
     this.storefrontId,
     this.source_,
-    @required this.quantity,
+    required this.quantity,
     this.assigneeMemberId,
     this.inventoryItemId,
     this.listingId,
@@ -32,13 +32,13 @@ class UpdateOrderResponse {
     this.orderNumber,
     this.reportedByAppId,
     this.buyerUsername,
-    this.pickupPoint,
+    this.pickupPoint = const {},
     this.consolidationId,
-    @required this.dutiesCents,
+    required this.dutiesCents,
     this.dutiesRefundedAt,
-    @required this.salesChannel,
+    required this.salesChannel,
     this.channelLocationId,
-    @required this.channel,
+    required this.channel,
     this.invoiceId,
     this.buyerCompanyId,
     this.packagePresetId,
@@ -55,7 +55,7 @@ class UpdateOrderResponse {
     this.deliveredAt,
     this.carrierStatus,
     this.carrierStatusDetail,
-    this.trackingHistory,
+    this.trackingHistory = const [],
     this.deliveryLocation,
     this.deliverySignature,
     this.trackingSubmittedAt,
@@ -66,11 +66,11 @@ class UpdateOrderResponse {
     this.requestedService,
     this.shipByAt,
     this.shipByAlertedAt,
-    @required this.oversoldBy,
+    required this.oversoldBy,
     this.lastStatusCheckAt,
     this.lastChatCheckAt,
     this.lastTrackingCheckAt,
-    @required this.isDisputed,
+    required this.isDisputed,
     this.disputeReason,
     this.disputePlatformCaseId,
     this.disputeResolvedAt,
@@ -88,12 +88,16 @@ class UpdateOrderResponse {
     this.purchaseOrderRef,
     this.arrivalConditionPhotos = const [],
     this.buyerEmail,
-    @required this.fulfillmentMethod,
+    required this.fulfillmentMethod,
     this.platformConfirmedAt,
     this.deletedAt,
   });
 
+  String status;
+
   String id;
+
+  String platform;
 
   DateTime createdAt;
 
@@ -101,527 +105,651 @@ class UpdateOrderResponse {
 
   String userId;
 
-  String platform;
+  String? notes;
 
-  String status;
+  String? storefrontId;
 
-  String notes;
-
-  String storefrontId;
-
-  String source_;
+  String? source_;
 
   num quantity;
 
-  String assigneeMemberId;
+  String? assigneeMemberId;
 
-  String inventoryItemId;
+  String? inventoryItemId;
 
-  String listingId;
+  String? listingId;
 
-  String platformListingId;
+  String? platformListingId;
 
-  num handlingTimeDays;
+  num? handlingTimeDays;
 
-  String platformOrderId;
+  String? platformOrderId;
 
-  String orderNumber;
+  String? orderNumber;
 
-  String reportedByAppId;
+  String? reportedByAppId;
 
-  String buyerUsername;
+  String? buyerUsername;
 
-  Map<String, Object> pickupPoint;
+  Map<String, Object>? pickupPoint;
 
-  String consolidationId;
+  String? consolidationId;
 
   num dutiesCents;
 
-  DateTime dutiesRefundedAt;
+  DateTime? dutiesRefundedAt;
 
   String salesChannel;
 
-  String channelLocationId;
+  String? channelLocationId;
 
   String channel;
 
-  String invoiceId;
+  String? invoiceId;
 
-  String buyerCompanyId;
+  String? buyerCompanyId;
 
-  String packagePresetId;
+  String? packagePresetId;
 
-  String carrier;
+  String? carrier;
 
-  String service;
+  String? service;
 
-  String trackingNumber;
+  String? trackingNumber;
 
-  String easypostShipmentId;
+  String? easypostShipmentId;
 
-  String easypostTrackerId;
+  String? easypostTrackerId;
 
-  String easypostRateId;
+  String? easypostRateId;
 
-  String shippingLabelUrl;
+  String? shippingLabelUrl;
 
-  DateTime labelPurchasedAt;
+  DateTime? labelPurchasedAt;
 
-  DateTime shippedAt;
+  DateTime? shippedAt;
 
-  String estimatedDelivery;
+  String? estimatedDelivery;
 
-  DateTime deliveredAt;
+  DateTime? deliveredAt;
 
-  String carrierStatus;
+  String? carrierStatus;
 
-  String carrierStatusDetail;
+  String? carrierStatusDetail;
 
-  List<GetOrderResponseTrackingHistory> trackingHistory;
+  List<GetOrderResponseTrackingHistory>? trackingHistory;
 
-  String deliveryLocation;
+  String? deliveryLocation;
 
-  String deliverySignature;
+  String? deliverySignature;
 
-  DateTime trackingSubmittedAt;
+  DateTime? trackingSubmittedAt;
 
-  String trackingSubmitStatus;
+  String? trackingSubmitStatus;
 
-  String labelCost;
+  String? labelCost;
 
-  String costOfGoods;
+  String? costOfGoods;
 
-  String requestedCarrier;
+  String? requestedCarrier;
 
-  String requestedService;
+  String? requestedService;
 
-  DateTime shipByAt;
+  DateTime? shipByAt;
 
-  DateTime shipByAlertedAt;
+  DateTime? shipByAlertedAt;
 
   num oversoldBy;
 
-  DateTime lastStatusCheckAt;
+  DateTime? lastStatusCheckAt;
 
-  DateTime lastChatCheckAt;
+  DateTime? lastChatCheckAt;
 
-  DateTime lastTrackingCheckAt;
+  DateTime? lastTrackingCheckAt;
 
   bool isDisputed;
 
-  String disputeReason;
+  String? disputeReason;
 
-  String disputePlatformCaseId;
+  String? disputePlatformCaseId;
 
-  DateTime disputeResolvedAt;
+  DateTime? disputeResolvedAt;
 
-  String refundAmount;
+  String? refundAmount;
 
-  String refundReason;
+  String? refundReason;
 
-  String refundPlatformId;
+  String? refundPlatformId;
 
-  DateTime refundedAt;
+  DateTime? refundedAt;
 
-  DateTime cancelledAt;
+  DateTime? cancelledAt;
 
-  String cancellationReason;
+  String? cancellationReason;
 
-  DateTime arrivalConditionRequestedAt;
+  DateTime? arrivalConditionRequestedAt;
 
-  DateTime arrivalConditionSubmittedAt;
+  DateTime? arrivalConditionSubmittedAt;
 
-  DateTime arrivalConditionDeclinedAt;
+  DateTime? arrivalConditionDeclinedAt;
 
-  String deliveryPhotoUrl;
+  String? deliveryPhotoUrl;
 
-  String deliveryPhotoSource;
+  String? deliveryPhotoSource;
 
-  String purchaseOrderRef;
+  String? purchaseOrderRef;
 
   List<String> arrivalConditionPhotos;
 
-  String buyerEmail;
+  String? buyerEmail;
 
   String fulfillmentMethod;
 
-  DateTime platformConfirmedAt;
+  DateTime? platformConfirmedAt;
 
-  DateTime deletedAt;
+  DateTime? deletedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateOrderResponse &&
-     other.id == id &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt &&
-     other.userId == userId &&
-     other.platform == platform &&
-     other.status == status &&
-     other.notes == notes &&
-     other.storefrontId == storefrontId &&
-     other.source_ == source_ &&
-     other.quantity == quantity &&
-     other.assigneeMemberId == assigneeMemberId &&
-     other.inventoryItemId == inventoryItemId &&
-     other.listingId == listingId &&
-     other.platformListingId == platformListingId &&
-     other.handlingTimeDays == handlingTimeDays &&
-     other.platformOrderId == platformOrderId &&
-     other.orderNumber == orderNumber &&
-     other.reportedByAppId == reportedByAppId &&
-     other.buyerUsername == buyerUsername &&
-     other.pickupPoint == pickupPoint &&
-     other.consolidationId == consolidationId &&
-     other.dutiesCents == dutiesCents &&
-     other.dutiesRefundedAt == dutiesRefundedAt &&
-     other.salesChannel == salesChannel &&
-     other.channelLocationId == channelLocationId &&
-     other.channel == channel &&
-     other.invoiceId == invoiceId &&
-     other.buyerCompanyId == buyerCompanyId &&
-     other.packagePresetId == packagePresetId &&
-     other.carrier == carrier &&
-     other.service == service &&
-     other.trackingNumber == trackingNumber &&
-     other.easypostShipmentId == easypostShipmentId &&
-     other.easypostTrackerId == easypostTrackerId &&
-     other.easypostRateId == easypostRateId &&
-     other.shippingLabelUrl == shippingLabelUrl &&
-     other.labelPurchasedAt == labelPurchasedAt &&
-     other.shippedAt == shippedAt &&
-     other.estimatedDelivery == estimatedDelivery &&
-     other.deliveredAt == deliveredAt &&
-     other.carrierStatus == carrierStatus &&
-     other.carrierStatusDetail == carrierStatusDetail &&
-     other.trackingHistory == trackingHistory &&
-     other.deliveryLocation == deliveryLocation &&
-     other.deliverySignature == deliverySignature &&
-     other.trackingSubmittedAt == trackingSubmittedAt &&
-     other.trackingSubmitStatus == trackingSubmitStatus &&
-     other.labelCost == labelCost &&
-     other.costOfGoods == costOfGoods &&
-     other.requestedCarrier == requestedCarrier &&
-     other.requestedService == requestedService &&
-     other.shipByAt == shipByAt &&
-     other.shipByAlertedAt == shipByAlertedAt &&
-     other.oversoldBy == oversoldBy &&
-     other.lastStatusCheckAt == lastStatusCheckAt &&
-     other.lastChatCheckAt == lastChatCheckAt &&
-     other.lastTrackingCheckAt == lastTrackingCheckAt &&
-     other.isDisputed == isDisputed &&
-     other.disputeReason == disputeReason &&
-     other.disputePlatformCaseId == disputePlatformCaseId &&
-     other.disputeResolvedAt == disputeResolvedAt &&
-     other.refundAmount == refundAmount &&
-     other.refundReason == refundReason &&
-     other.refundPlatformId == refundPlatformId &&
-     other.refundedAt == refundedAt &&
-     other.cancelledAt == cancelledAt &&
-     other.cancellationReason == cancellationReason &&
-     other.arrivalConditionRequestedAt == arrivalConditionRequestedAt &&
-     other.arrivalConditionSubmittedAt == arrivalConditionSubmittedAt &&
-     other.arrivalConditionDeclinedAt == arrivalConditionDeclinedAt &&
-     other.deliveryPhotoUrl == deliveryPhotoUrl &&
-     other.deliveryPhotoSource == deliveryPhotoSource &&
-     other.purchaseOrderRef == purchaseOrderRef &&
-     other.arrivalConditionPhotos == arrivalConditionPhotos &&
-     other.buyerEmail == buyerEmail &&
-     other.fulfillmentMethod == fulfillmentMethod &&
-     other.platformConfirmedAt == platformConfirmedAt &&
-     other.deletedAt == deletedAt;
+    other.status == status &&
+    other.id == id &&
+    other.platform == platform &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt &&
+    other.userId == userId &&
+    other.notes == notes &&
+    other.storefrontId == storefrontId &&
+    other.source_ == source_ &&
+    other.quantity == quantity &&
+    other.assigneeMemberId == assigneeMemberId &&
+    other.inventoryItemId == inventoryItemId &&
+    other.listingId == listingId &&
+    other.platformListingId == platformListingId &&
+    other.handlingTimeDays == handlingTimeDays &&
+    other.platformOrderId == platformOrderId &&
+    other.orderNumber == orderNumber &&
+    other.reportedByAppId == reportedByAppId &&
+    other.buyerUsername == buyerUsername &&
+    _deepEquality.equals(other.pickupPoint, pickupPoint) &&
+    other.consolidationId == consolidationId &&
+    other.dutiesCents == dutiesCents &&
+    other.dutiesRefundedAt == dutiesRefundedAt &&
+    other.salesChannel == salesChannel &&
+    other.channelLocationId == channelLocationId &&
+    other.channel == channel &&
+    other.invoiceId == invoiceId &&
+    other.buyerCompanyId == buyerCompanyId &&
+    other.packagePresetId == packagePresetId &&
+    other.carrier == carrier &&
+    other.service == service &&
+    other.trackingNumber == trackingNumber &&
+    other.easypostShipmentId == easypostShipmentId &&
+    other.easypostTrackerId == easypostTrackerId &&
+    other.easypostRateId == easypostRateId &&
+    other.shippingLabelUrl == shippingLabelUrl &&
+    other.labelPurchasedAt == labelPurchasedAt &&
+    other.shippedAt == shippedAt &&
+    other.estimatedDelivery == estimatedDelivery &&
+    other.deliveredAt == deliveredAt &&
+    other.carrierStatus == carrierStatus &&
+    other.carrierStatusDetail == carrierStatusDetail &&
+    _deepEquality.equals(other.trackingHistory, trackingHistory) &&
+    other.deliveryLocation == deliveryLocation &&
+    other.deliverySignature == deliverySignature &&
+    other.trackingSubmittedAt == trackingSubmittedAt &&
+    other.trackingSubmitStatus == trackingSubmitStatus &&
+    other.labelCost == labelCost &&
+    other.costOfGoods == costOfGoods &&
+    other.requestedCarrier == requestedCarrier &&
+    other.requestedService == requestedService &&
+    other.shipByAt == shipByAt &&
+    other.shipByAlertedAt == shipByAlertedAt &&
+    other.oversoldBy == oversoldBy &&
+    other.lastStatusCheckAt == lastStatusCheckAt &&
+    other.lastChatCheckAt == lastChatCheckAt &&
+    other.lastTrackingCheckAt == lastTrackingCheckAt &&
+    other.isDisputed == isDisputed &&
+    other.disputeReason == disputeReason &&
+    other.disputePlatformCaseId == disputePlatformCaseId &&
+    other.disputeResolvedAt == disputeResolvedAt &&
+    other.refundAmount == refundAmount &&
+    other.refundReason == refundReason &&
+    other.refundPlatformId == refundPlatformId &&
+    other.refundedAt == refundedAt &&
+    other.cancelledAt == cancelledAt &&
+    other.cancellationReason == cancellationReason &&
+    other.arrivalConditionRequestedAt == arrivalConditionRequestedAt &&
+    other.arrivalConditionSubmittedAt == arrivalConditionSubmittedAt &&
+    other.arrivalConditionDeclinedAt == arrivalConditionDeclinedAt &&
+    other.deliveryPhotoUrl == deliveryPhotoUrl &&
+    other.deliveryPhotoSource == deliveryPhotoSource &&
+    other.purchaseOrderRef == purchaseOrderRef &&
+    _deepEquality.equals(other.arrivalConditionPhotos, arrivalConditionPhotos) &&
+    other.buyerEmail == buyerEmail &&
+    other.fulfillmentMethod == fulfillmentMethod &&
+    other.platformConfirmedAt == platformConfirmedAt &&
+    other.deletedAt == deletedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (userId == null ? 0 : userId.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (notes == null ? 0 : notes.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (quantity == null ? 0 : quantity.hashCode) +
-    (assigneeMemberId == null ? 0 : assigneeMemberId.hashCode) +
-    (inventoryItemId == null ? 0 : inventoryItemId.hashCode) +
-    (listingId == null ? 0 : listingId.hashCode) +
-    (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (handlingTimeDays == null ? 0 : handlingTimeDays.hashCode) +
-    (platformOrderId == null ? 0 : platformOrderId.hashCode) +
-    (orderNumber == null ? 0 : orderNumber.hashCode) +
-    (reportedByAppId == null ? 0 : reportedByAppId.hashCode) +
-    (buyerUsername == null ? 0 : buyerUsername.hashCode) +
-    (pickupPoint == null ? 0 : pickupPoint.hashCode) +
-    (consolidationId == null ? 0 : consolidationId.hashCode) +
-    (dutiesCents == null ? 0 : dutiesCents.hashCode) +
-    (dutiesRefundedAt == null ? 0 : dutiesRefundedAt.hashCode) +
-    (salesChannel == null ? 0 : salesChannel.hashCode) +
-    (channelLocationId == null ? 0 : channelLocationId.hashCode) +
-    (channel == null ? 0 : channel.hashCode) +
-    (invoiceId == null ? 0 : invoiceId.hashCode) +
-    (buyerCompanyId == null ? 0 : buyerCompanyId.hashCode) +
-    (packagePresetId == null ? 0 : packagePresetId.hashCode) +
-    (carrier == null ? 0 : carrier.hashCode) +
-    (service == null ? 0 : service.hashCode) +
-    (trackingNumber == null ? 0 : trackingNumber.hashCode) +
-    (easypostShipmentId == null ? 0 : easypostShipmentId.hashCode) +
-    (easypostTrackerId == null ? 0 : easypostTrackerId.hashCode) +
-    (easypostRateId == null ? 0 : easypostRateId.hashCode) +
-    (shippingLabelUrl == null ? 0 : shippingLabelUrl.hashCode) +
-    (labelPurchasedAt == null ? 0 : labelPurchasedAt.hashCode) +
-    (shippedAt == null ? 0 : shippedAt.hashCode) +
-    (estimatedDelivery == null ? 0 : estimatedDelivery.hashCode) +
-    (deliveredAt == null ? 0 : deliveredAt.hashCode) +
-    (carrierStatus == null ? 0 : carrierStatus.hashCode) +
-    (carrierStatusDetail == null ? 0 : carrierStatusDetail.hashCode) +
-    (trackingHistory == null ? 0 : trackingHistory.hashCode) +
-    (deliveryLocation == null ? 0 : deliveryLocation.hashCode) +
-    (deliverySignature == null ? 0 : deliverySignature.hashCode) +
-    (trackingSubmittedAt == null ? 0 : trackingSubmittedAt.hashCode) +
-    (trackingSubmitStatus == null ? 0 : trackingSubmitStatus.hashCode) +
-    (labelCost == null ? 0 : labelCost.hashCode) +
-    (costOfGoods == null ? 0 : costOfGoods.hashCode) +
-    (requestedCarrier == null ? 0 : requestedCarrier.hashCode) +
-    (requestedService == null ? 0 : requestedService.hashCode) +
-    (shipByAt == null ? 0 : shipByAt.hashCode) +
-    (shipByAlertedAt == null ? 0 : shipByAlertedAt.hashCode) +
-    (oversoldBy == null ? 0 : oversoldBy.hashCode) +
-    (lastStatusCheckAt == null ? 0 : lastStatusCheckAt.hashCode) +
-    (lastChatCheckAt == null ? 0 : lastChatCheckAt.hashCode) +
-    (lastTrackingCheckAt == null ? 0 : lastTrackingCheckAt.hashCode) +
-    (isDisputed == null ? 0 : isDisputed.hashCode) +
-    (disputeReason == null ? 0 : disputeReason.hashCode) +
-    (disputePlatformCaseId == null ? 0 : disputePlatformCaseId.hashCode) +
-    (disputeResolvedAt == null ? 0 : disputeResolvedAt.hashCode) +
-    (refundAmount == null ? 0 : refundAmount.hashCode) +
-    (refundReason == null ? 0 : refundReason.hashCode) +
-    (refundPlatformId == null ? 0 : refundPlatformId.hashCode) +
-    (refundedAt == null ? 0 : refundedAt.hashCode) +
-    (cancelledAt == null ? 0 : cancelledAt.hashCode) +
-    (cancellationReason == null ? 0 : cancellationReason.hashCode) +
-    (arrivalConditionRequestedAt == null ? 0 : arrivalConditionRequestedAt.hashCode) +
-    (arrivalConditionSubmittedAt == null ? 0 : arrivalConditionSubmittedAt.hashCode) +
-    (arrivalConditionDeclinedAt == null ? 0 : arrivalConditionDeclinedAt.hashCode) +
-    (deliveryPhotoUrl == null ? 0 : deliveryPhotoUrl.hashCode) +
-    (deliveryPhotoSource == null ? 0 : deliveryPhotoSource.hashCode) +
-    (purchaseOrderRef == null ? 0 : purchaseOrderRef.hashCode) +
-    (arrivalConditionPhotos == null ? 0 : arrivalConditionPhotos.hashCode) +
-    (buyerEmail == null ? 0 : buyerEmail.hashCode) +
-    (fulfillmentMethod == null ? 0 : fulfillmentMethod.hashCode) +
-    (platformConfirmedAt == null ? 0 : platformConfirmedAt.hashCode) +
-    (deletedAt == null ? 0 : deletedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status.hashCode) +
+    (id.hashCode) +
+    (platform.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode) +
+    (userId.hashCode) +
+    (notes == null ? 0 : notes!.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (source_ == null ? 0 : source_!.hashCode) +
+    (quantity.hashCode) +
+    (assigneeMemberId == null ? 0 : assigneeMemberId!.hashCode) +
+    (inventoryItemId == null ? 0 : inventoryItemId!.hashCode) +
+    (listingId == null ? 0 : listingId!.hashCode) +
+    (platformListingId == null ? 0 : platformListingId!.hashCode) +
+    (handlingTimeDays == null ? 0 : handlingTimeDays!.hashCode) +
+    (platformOrderId == null ? 0 : platformOrderId!.hashCode) +
+    (orderNumber == null ? 0 : orderNumber!.hashCode) +
+    (reportedByAppId == null ? 0 : reportedByAppId!.hashCode) +
+    (buyerUsername == null ? 0 : buyerUsername!.hashCode) +
+    (pickupPoint == null ? 0 : pickupPoint!.hashCode) +
+    (consolidationId == null ? 0 : consolidationId!.hashCode) +
+    (dutiesCents.hashCode) +
+    (dutiesRefundedAt == null ? 0 : dutiesRefundedAt!.hashCode) +
+    (salesChannel.hashCode) +
+    (channelLocationId == null ? 0 : channelLocationId!.hashCode) +
+    (channel.hashCode) +
+    (invoiceId == null ? 0 : invoiceId!.hashCode) +
+    (buyerCompanyId == null ? 0 : buyerCompanyId!.hashCode) +
+    (packagePresetId == null ? 0 : packagePresetId!.hashCode) +
+    (carrier == null ? 0 : carrier!.hashCode) +
+    (service == null ? 0 : service!.hashCode) +
+    (trackingNumber == null ? 0 : trackingNumber!.hashCode) +
+    (easypostShipmentId == null ? 0 : easypostShipmentId!.hashCode) +
+    (easypostTrackerId == null ? 0 : easypostTrackerId!.hashCode) +
+    (easypostRateId == null ? 0 : easypostRateId!.hashCode) +
+    (shippingLabelUrl == null ? 0 : shippingLabelUrl!.hashCode) +
+    (labelPurchasedAt == null ? 0 : labelPurchasedAt!.hashCode) +
+    (shippedAt == null ? 0 : shippedAt!.hashCode) +
+    (estimatedDelivery == null ? 0 : estimatedDelivery!.hashCode) +
+    (deliveredAt == null ? 0 : deliveredAt!.hashCode) +
+    (carrierStatus == null ? 0 : carrierStatus!.hashCode) +
+    (carrierStatusDetail == null ? 0 : carrierStatusDetail!.hashCode) +
+    (trackingHistory == null ? 0 : trackingHistory!.hashCode) +
+    (deliveryLocation == null ? 0 : deliveryLocation!.hashCode) +
+    (deliverySignature == null ? 0 : deliverySignature!.hashCode) +
+    (trackingSubmittedAt == null ? 0 : trackingSubmittedAt!.hashCode) +
+    (trackingSubmitStatus == null ? 0 : trackingSubmitStatus!.hashCode) +
+    (labelCost == null ? 0 : labelCost!.hashCode) +
+    (costOfGoods == null ? 0 : costOfGoods!.hashCode) +
+    (requestedCarrier == null ? 0 : requestedCarrier!.hashCode) +
+    (requestedService == null ? 0 : requestedService!.hashCode) +
+    (shipByAt == null ? 0 : shipByAt!.hashCode) +
+    (shipByAlertedAt == null ? 0 : shipByAlertedAt!.hashCode) +
+    (oversoldBy.hashCode) +
+    (lastStatusCheckAt == null ? 0 : lastStatusCheckAt!.hashCode) +
+    (lastChatCheckAt == null ? 0 : lastChatCheckAt!.hashCode) +
+    (lastTrackingCheckAt == null ? 0 : lastTrackingCheckAt!.hashCode) +
+    (isDisputed.hashCode) +
+    (disputeReason == null ? 0 : disputeReason!.hashCode) +
+    (disputePlatformCaseId == null ? 0 : disputePlatformCaseId!.hashCode) +
+    (disputeResolvedAt == null ? 0 : disputeResolvedAt!.hashCode) +
+    (refundAmount == null ? 0 : refundAmount!.hashCode) +
+    (refundReason == null ? 0 : refundReason!.hashCode) +
+    (refundPlatformId == null ? 0 : refundPlatformId!.hashCode) +
+    (refundedAt == null ? 0 : refundedAt!.hashCode) +
+    (cancelledAt == null ? 0 : cancelledAt!.hashCode) +
+    (cancellationReason == null ? 0 : cancellationReason!.hashCode) +
+    (arrivalConditionRequestedAt == null ? 0 : arrivalConditionRequestedAt!.hashCode) +
+    (arrivalConditionSubmittedAt == null ? 0 : arrivalConditionSubmittedAt!.hashCode) +
+    (arrivalConditionDeclinedAt == null ? 0 : arrivalConditionDeclinedAt!.hashCode) +
+    (deliveryPhotoUrl == null ? 0 : deliveryPhotoUrl!.hashCode) +
+    (deliveryPhotoSource == null ? 0 : deliveryPhotoSource!.hashCode) +
+    (purchaseOrderRef == null ? 0 : purchaseOrderRef!.hashCode) +
+    (arrivalConditionPhotos.hashCode) +
+    (buyerEmail == null ? 0 : buyerEmail!.hashCode) +
+    (fulfillmentMethod.hashCode) +
+    (platformConfirmedAt == null ? 0 : platformConfirmedAt!.hashCode) +
+    (deletedAt == null ? 0 : deletedAt!.hashCode);
 
   @override
-  String toString() => 'UpdateOrderResponse[id=$id, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, platform=$platform, status=$status, notes=$notes, storefrontId=$storefrontId, source_=$source_, quantity=$quantity, assigneeMemberId=$assigneeMemberId, inventoryItemId=$inventoryItemId, listingId=$listingId, platformListingId=$platformListingId, handlingTimeDays=$handlingTimeDays, platformOrderId=$platformOrderId, orderNumber=$orderNumber, reportedByAppId=$reportedByAppId, buyerUsername=$buyerUsername, pickupPoint=$pickupPoint, consolidationId=$consolidationId, dutiesCents=$dutiesCents, dutiesRefundedAt=$dutiesRefundedAt, salesChannel=$salesChannel, channelLocationId=$channelLocationId, channel=$channel, invoiceId=$invoiceId, buyerCompanyId=$buyerCompanyId, packagePresetId=$packagePresetId, carrier=$carrier, service=$service, trackingNumber=$trackingNumber, easypostShipmentId=$easypostShipmentId, easypostTrackerId=$easypostTrackerId, easypostRateId=$easypostRateId, shippingLabelUrl=$shippingLabelUrl, labelPurchasedAt=$labelPurchasedAt, shippedAt=$shippedAt, estimatedDelivery=$estimatedDelivery, deliveredAt=$deliveredAt, carrierStatus=$carrierStatus, carrierStatusDetail=$carrierStatusDetail, trackingHistory=$trackingHistory, deliveryLocation=$deliveryLocation, deliverySignature=$deliverySignature, trackingSubmittedAt=$trackingSubmittedAt, trackingSubmitStatus=$trackingSubmitStatus, labelCost=$labelCost, costOfGoods=$costOfGoods, requestedCarrier=$requestedCarrier, requestedService=$requestedService, shipByAt=$shipByAt, shipByAlertedAt=$shipByAlertedAt, oversoldBy=$oversoldBy, lastStatusCheckAt=$lastStatusCheckAt, lastChatCheckAt=$lastChatCheckAt, lastTrackingCheckAt=$lastTrackingCheckAt, isDisputed=$isDisputed, disputeReason=$disputeReason, disputePlatformCaseId=$disputePlatformCaseId, disputeResolvedAt=$disputeResolvedAt, refundAmount=$refundAmount, refundReason=$refundReason, refundPlatformId=$refundPlatformId, refundedAt=$refundedAt, cancelledAt=$cancelledAt, cancellationReason=$cancellationReason, arrivalConditionRequestedAt=$arrivalConditionRequestedAt, arrivalConditionSubmittedAt=$arrivalConditionSubmittedAt, arrivalConditionDeclinedAt=$arrivalConditionDeclinedAt, deliveryPhotoUrl=$deliveryPhotoUrl, deliveryPhotoSource=$deliveryPhotoSource, purchaseOrderRef=$purchaseOrderRef, arrivalConditionPhotos=$arrivalConditionPhotos, buyerEmail=$buyerEmail, fulfillmentMethod=$fulfillmentMethod, platformConfirmedAt=$platformConfirmedAt, deletedAt=$deletedAt]';
+  String toString() => 'UpdateOrderResponse[status=$status, id=$id, platform=$platform, createdAt=$createdAt, updatedAt=$updatedAt, userId=$userId, notes=$notes, storefrontId=$storefrontId, source_=$source_, quantity=$quantity, assigneeMemberId=$assigneeMemberId, inventoryItemId=$inventoryItemId, listingId=$listingId, platformListingId=$platformListingId, handlingTimeDays=$handlingTimeDays, platformOrderId=$platformOrderId, orderNumber=$orderNumber, reportedByAppId=$reportedByAppId, buyerUsername=$buyerUsername, pickupPoint=$pickupPoint, consolidationId=$consolidationId, dutiesCents=$dutiesCents, dutiesRefundedAt=$dutiesRefundedAt, salesChannel=$salesChannel, channelLocationId=$channelLocationId, channel=$channel, invoiceId=$invoiceId, buyerCompanyId=$buyerCompanyId, packagePresetId=$packagePresetId, carrier=$carrier, service=$service, trackingNumber=$trackingNumber, easypostShipmentId=$easypostShipmentId, easypostTrackerId=$easypostTrackerId, easypostRateId=$easypostRateId, shippingLabelUrl=$shippingLabelUrl, labelPurchasedAt=$labelPurchasedAt, shippedAt=$shippedAt, estimatedDelivery=$estimatedDelivery, deliveredAt=$deliveredAt, carrierStatus=$carrierStatus, carrierStatusDetail=$carrierStatusDetail, trackingHistory=$trackingHistory, deliveryLocation=$deliveryLocation, deliverySignature=$deliverySignature, trackingSubmittedAt=$trackingSubmittedAt, trackingSubmitStatus=$trackingSubmitStatus, labelCost=$labelCost, costOfGoods=$costOfGoods, requestedCarrier=$requestedCarrier, requestedService=$requestedService, shipByAt=$shipByAt, shipByAlertedAt=$shipByAlertedAt, oversoldBy=$oversoldBy, lastStatusCheckAt=$lastStatusCheckAt, lastChatCheckAt=$lastChatCheckAt, lastTrackingCheckAt=$lastTrackingCheckAt, isDisputed=$isDisputed, disputeReason=$disputeReason, disputePlatformCaseId=$disputePlatformCaseId, disputeResolvedAt=$disputeResolvedAt, refundAmount=$refundAmount, refundReason=$refundReason, refundPlatformId=$refundPlatformId, refundedAt=$refundedAt, cancelledAt=$cancelledAt, cancellationReason=$cancellationReason, arrivalConditionRequestedAt=$arrivalConditionRequestedAt, arrivalConditionSubmittedAt=$arrivalConditionSubmittedAt, arrivalConditionDeclinedAt=$arrivalConditionDeclinedAt, deliveryPhotoUrl=$deliveryPhotoUrl, deliveryPhotoSource=$deliveryPhotoSource, purchaseOrderRef=$purchaseOrderRef, arrivalConditionPhotos=$arrivalConditionPhotos, buyerEmail=$buyerEmail, fulfillmentMethod=$fulfillmentMethod, platformConfirmedAt=$platformConfirmedAt, deletedAt=$deletedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
-      json[r'userId'] = userId;
-      json[r'platform'] = platform;
-      json[r'status'] = status;
-    if (notes != null) {
-      json[r'notes'] = notes;
+      json[r'status'] = this.status;
+      json[r'id'] = this.id;
+      json[r'platform'] = this.platform;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+      json[r'updatedAt'] = this.updatedAt.toUtc().toIso8601String();
+      json[r'userId'] = this.userId;
+    if (this.notes != null) {
+      json[r'notes'] = this.notes;
+    } else {
+      json[r'notes'] = null;
     }
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-    if (source_ != null) {
-      json[r'source'] = source_;
+    if (this.source_ != null) {
+      json[r'source'] = this.source_;
+    } else {
+      json[r'source'] = null;
     }
-      json[r'quantity'] = quantity;
-    if (assigneeMemberId != null) {
-      json[r'assigneeMemberId'] = assigneeMemberId;
+      json[r'quantity'] = this.quantity;
+    if (this.assigneeMemberId != null) {
+      json[r'assigneeMemberId'] = this.assigneeMemberId;
+    } else {
+      json[r'assigneeMemberId'] = null;
     }
-    if (inventoryItemId != null) {
-      json[r'inventoryItemId'] = inventoryItemId;
+    if (this.inventoryItemId != null) {
+      json[r'inventoryItemId'] = this.inventoryItemId;
+    } else {
+      json[r'inventoryItemId'] = null;
     }
-    if (listingId != null) {
-      json[r'listingId'] = listingId;
+    if (this.listingId != null) {
+      json[r'listingId'] = this.listingId;
+    } else {
+      json[r'listingId'] = null;
     }
-    if (platformListingId != null) {
-      json[r'platformListingId'] = platformListingId;
+    if (this.platformListingId != null) {
+      json[r'platformListingId'] = this.platformListingId;
+    } else {
+      json[r'platformListingId'] = null;
     }
-    if (handlingTimeDays != null) {
-      json[r'handlingTimeDays'] = handlingTimeDays;
+    if (this.handlingTimeDays != null) {
+      json[r'handlingTimeDays'] = this.handlingTimeDays;
+    } else {
+      json[r'handlingTimeDays'] = null;
     }
-    if (platformOrderId != null) {
-      json[r'platformOrderId'] = platformOrderId;
+    if (this.platformOrderId != null) {
+      json[r'platformOrderId'] = this.platformOrderId;
+    } else {
+      json[r'platformOrderId'] = null;
     }
-    if (orderNumber != null) {
-      json[r'orderNumber'] = orderNumber;
+    if (this.orderNumber != null) {
+      json[r'orderNumber'] = this.orderNumber;
+    } else {
+      json[r'orderNumber'] = null;
     }
-    if (reportedByAppId != null) {
-      json[r'reportedByAppId'] = reportedByAppId;
+    if (this.reportedByAppId != null) {
+      json[r'reportedByAppId'] = this.reportedByAppId;
+    } else {
+      json[r'reportedByAppId'] = null;
     }
-    if (buyerUsername != null) {
-      json[r'buyerUsername'] = buyerUsername;
+    if (this.buyerUsername != null) {
+      json[r'buyerUsername'] = this.buyerUsername;
+    } else {
+      json[r'buyerUsername'] = null;
     }
-    if (pickupPoint != null) {
-      json[r'pickupPoint'] = pickupPoint;
+    if (this.pickupPoint != null) {
+      json[r'pickupPoint'] = this.pickupPoint;
+    } else {
+      json[r'pickupPoint'] = null;
     }
-    if (consolidationId != null) {
-      json[r'consolidationId'] = consolidationId;
+    if (this.consolidationId != null) {
+      json[r'consolidationId'] = this.consolidationId;
+    } else {
+      json[r'consolidationId'] = null;
     }
-      json[r'dutiesCents'] = dutiesCents;
-    if (dutiesRefundedAt != null) {
-      json[r'dutiesRefundedAt'] = dutiesRefundedAt.toUtc().toIso8601String();
+      json[r'dutiesCents'] = this.dutiesCents;
+    if (this.dutiesRefundedAt != null) {
+      json[r'dutiesRefundedAt'] = this.dutiesRefundedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'dutiesRefundedAt'] = null;
     }
-      json[r'salesChannel'] = salesChannel;
-    if (channelLocationId != null) {
-      json[r'channelLocationId'] = channelLocationId;
+      json[r'salesChannel'] = this.salesChannel;
+    if (this.channelLocationId != null) {
+      json[r'channelLocationId'] = this.channelLocationId;
+    } else {
+      json[r'channelLocationId'] = null;
     }
-      json[r'channel'] = channel;
-    if (invoiceId != null) {
-      json[r'invoiceId'] = invoiceId;
+      json[r'channel'] = this.channel;
+    if (this.invoiceId != null) {
+      json[r'invoiceId'] = this.invoiceId;
+    } else {
+      json[r'invoiceId'] = null;
     }
-    if (buyerCompanyId != null) {
-      json[r'buyerCompanyId'] = buyerCompanyId;
+    if (this.buyerCompanyId != null) {
+      json[r'buyerCompanyId'] = this.buyerCompanyId;
+    } else {
+      json[r'buyerCompanyId'] = null;
     }
-    if (packagePresetId != null) {
-      json[r'packagePresetId'] = packagePresetId;
+    if (this.packagePresetId != null) {
+      json[r'packagePresetId'] = this.packagePresetId;
+    } else {
+      json[r'packagePresetId'] = null;
     }
-    if (carrier != null) {
-      json[r'carrier'] = carrier;
+    if (this.carrier != null) {
+      json[r'carrier'] = this.carrier;
+    } else {
+      json[r'carrier'] = null;
     }
-    if (service != null) {
-      json[r'service'] = service;
+    if (this.service != null) {
+      json[r'service'] = this.service;
+    } else {
+      json[r'service'] = null;
     }
-    if (trackingNumber != null) {
-      json[r'trackingNumber'] = trackingNumber;
+    if (this.trackingNumber != null) {
+      json[r'trackingNumber'] = this.trackingNumber;
+    } else {
+      json[r'trackingNumber'] = null;
     }
-    if (easypostShipmentId != null) {
-      json[r'easypostShipmentId'] = easypostShipmentId;
+    if (this.easypostShipmentId != null) {
+      json[r'easypostShipmentId'] = this.easypostShipmentId;
+    } else {
+      json[r'easypostShipmentId'] = null;
     }
-    if (easypostTrackerId != null) {
-      json[r'easypostTrackerId'] = easypostTrackerId;
+    if (this.easypostTrackerId != null) {
+      json[r'easypostTrackerId'] = this.easypostTrackerId;
+    } else {
+      json[r'easypostTrackerId'] = null;
     }
-    if (easypostRateId != null) {
-      json[r'easypostRateId'] = easypostRateId;
+    if (this.easypostRateId != null) {
+      json[r'easypostRateId'] = this.easypostRateId;
+    } else {
+      json[r'easypostRateId'] = null;
     }
-    if (shippingLabelUrl != null) {
-      json[r'shippingLabelUrl'] = shippingLabelUrl;
+    if (this.shippingLabelUrl != null) {
+      json[r'shippingLabelUrl'] = this.shippingLabelUrl;
+    } else {
+      json[r'shippingLabelUrl'] = null;
     }
-    if (labelPurchasedAt != null) {
-      json[r'labelPurchasedAt'] = labelPurchasedAt.toUtc().toIso8601String();
+    if (this.labelPurchasedAt != null) {
+      json[r'labelPurchasedAt'] = this.labelPurchasedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'labelPurchasedAt'] = null;
     }
-    if (shippedAt != null) {
-      json[r'shippedAt'] = shippedAt.toUtc().toIso8601String();
+    if (this.shippedAt != null) {
+      json[r'shippedAt'] = this.shippedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'shippedAt'] = null;
     }
-    if (estimatedDelivery != null) {
-      json[r'estimatedDelivery'] = estimatedDelivery;
+    if (this.estimatedDelivery != null) {
+      json[r'estimatedDelivery'] = this.estimatedDelivery;
+    } else {
+      json[r'estimatedDelivery'] = null;
     }
-    if (deliveredAt != null) {
-      json[r'deliveredAt'] = deliveredAt.toUtc().toIso8601String();
+    if (this.deliveredAt != null) {
+      json[r'deliveredAt'] = this.deliveredAt!.toUtc().toIso8601String();
+    } else {
+      json[r'deliveredAt'] = null;
     }
-    if (carrierStatus != null) {
-      json[r'carrierStatus'] = carrierStatus;
+    if (this.carrierStatus != null) {
+      json[r'carrierStatus'] = this.carrierStatus;
+    } else {
+      json[r'carrierStatus'] = null;
     }
-    if (carrierStatusDetail != null) {
-      json[r'carrierStatusDetail'] = carrierStatusDetail;
+    if (this.carrierStatusDetail != null) {
+      json[r'carrierStatusDetail'] = this.carrierStatusDetail;
+    } else {
+      json[r'carrierStatusDetail'] = null;
     }
-    if (trackingHistory != null) {
-      json[r'trackingHistory'] = trackingHistory;
+    if (this.trackingHistory != null) {
+      json[r'trackingHistory'] = this.trackingHistory;
+    } else {
+      json[r'trackingHistory'] = null;
     }
-    if (deliveryLocation != null) {
-      json[r'deliveryLocation'] = deliveryLocation;
+    if (this.deliveryLocation != null) {
+      json[r'deliveryLocation'] = this.deliveryLocation;
+    } else {
+      json[r'deliveryLocation'] = null;
     }
-    if (deliverySignature != null) {
-      json[r'deliverySignature'] = deliverySignature;
+    if (this.deliverySignature != null) {
+      json[r'deliverySignature'] = this.deliverySignature;
+    } else {
+      json[r'deliverySignature'] = null;
     }
-    if (trackingSubmittedAt != null) {
-      json[r'trackingSubmittedAt'] = trackingSubmittedAt.toUtc().toIso8601String();
+    if (this.trackingSubmittedAt != null) {
+      json[r'trackingSubmittedAt'] = this.trackingSubmittedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'trackingSubmittedAt'] = null;
     }
-    if (trackingSubmitStatus != null) {
-      json[r'trackingSubmitStatus'] = trackingSubmitStatus;
+    if (this.trackingSubmitStatus != null) {
+      json[r'trackingSubmitStatus'] = this.trackingSubmitStatus;
+    } else {
+      json[r'trackingSubmitStatus'] = null;
     }
-    if (labelCost != null) {
-      json[r'labelCost'] = labelCost;
+    if (this.labelCost != null) {
+      json[r'labelCost'] = this.labelCost;
+    } else {
+      json[r'labelCost'] = null;
     }
-    if (costOfGoods != null) {
-      json[r'costOfGoods'] = costOfGoods;
+    if (this.costOfGoods != null) {
+      json[r'costOfGoods'] = this.costOfGoods;
+    } else {
+      json[r'costOfGoods'] = null;
     }
-    if (requestedCarrier != null) {
-      json[r'requestedCarrier'] = requestedCarrier;
+    if (this.requestedCarrier != null) {
+      json[r'requestedCarrier'] = this.requestedCarrier;
+    } else {
+      json[r'requestedCarrier'] = null;
     }
-    if (requestedService != null) {
-      json[r'requestedService'] = requestedService;
+    if (this.requestedService != null) {
+      json[r'requestedService'] = this.requestedService;
+    } else {
+      json[r'requestedService'] = null;
     }
-    if (shipByAt != null) {
-      json[r'shipByAt'] = shipByAt.toUtc().toIso8601String();
+    if (this.shipByAt != null) {
+      json[r'shipByAt'] = this.shipByAt!.toUtc().toIso8601String();
+    } else {
+      json[r'shipByAt'] = null;
     }
-    if (shipByAlertedAt != null) {
-      json[r'shipByAlertedAt'] = shipByAlertedAt.toUtc().toIso8601String();
+    if (this.shipByAlertedAt != null) {
+      json[r'shipByAlertedAt'] = this.shipByAlertedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'shipByAlertedAt'] = null;
     }
-      json[r'oversoldBy'] = oversoldBy;
-    if (lastStatusCheckAt != null) {
-      json[r'lastStatusCheckAt'] = lastStatusCheckAt.toUtc().toIso8601String();
+      json[r'oversoldBy'] = this.oversoldBy;
+    if (this.lastStatusCheckAt != null) {
+      json[r'lastStatusCheckAt'] = this.lastStatusCheckAt!.toUtc().toIso8601String();
+    } else {
+      json[r'lastStatusCheckAt'] = null;
     }
-    if (lastChatCheckAt != null) {
-      json[r'lastChatCheckAt'] = lastChatCheckAt.toUtc().toIso8601String();
+    if (this.lastChatCheckAt != null) {
+      json[r'lastChatCheckAt'] = this.lastChatCheckAt!.toUtc().toIso8601String();
+    } else {
+      json[r'lastChatCheckAt'] = null;
     }
-    if (lastTrackingCheckAt != null) {
-      json[r'lastTrackingCheckAt'] = lastTrackingCheckAt.toUtc().toIso8601String();
+    if (this.lastTrackingCheckAt != null) {
+      json[r'lastTrackingCheckAt'] = this.lastTrackingCheckAt!.toUtc().toIso8601String();
+    } else {
+      json[r'lastTrackingCheckAt'] = null;
     }
-      json[r'isDisputed'] = isDisputed;
-    if (disputeReason != null) {
-      json[r'disputeReason'] = disputeReason;
+      json[r'isDisputed'] = this.isDisputed;
+    if (this.disputeReason != null) {
+      json[r'disputeReason'] = this.disputeReason;
+    } else {
+      json[r'disputeReason'] = null;
     }
-    if (disputePlatformCaseId != null) {
-      json[r'disputePlatformCaseId'] = disputePlatformCaseId;
+    if (this.disputePlatformCaseId != null) {
+      json[r'disputePlatformCaseId'] = this.disputePlatformCaseId;
+    } else {
+      json[r'disputePlatformCaseId'] = null;
     }
-    if (disputeResolvedAt != null) {
-      json[r'disputeResolvedAt'] = disputeResolvedAt.toUtc().toIso8601String();
+    if (this.disputeResolvedAt != null) {
+      json[r'disputeResolvedAt'] = this.disputeResolvedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'disputeResolvedAt'] = null;
     }
-    if (refundAmount != null) {
-      json[r'refundAmount'] = refundAmount;
+    if (this.refundAmount != null) {
+      json[r'refundAmount'] = this.refundAmount;
+    } else {
+      json[r'refundAmount'] = null;
     }
-    if (refundReason != null) {
-      json[r'refundReason'] = refundReason;
+    if (this.refundReason != null) {
+      json[r'refundReason'] = this.refundReason;
+    } else {
+      json[r'refundReason'] = null;
     }
-    if (refundPlatformId != null) {
-      json[r'refundPlatformId'] = refundPlatformId;
+    if (this.refundPlatformId != null) {
+      json[r'refundPlatformId'] = this.refundPlatformId;
+    } else {
+      json[r'refundPlatformId'] = null;
     }
-    if (refundedAt != null) {
-      json[r'refundedAt'] = refundedAt.toUtc().toIso8601String();
+    if (this.refundedAt != null) {
+      json[r'refundedAt'] = this.refundedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'refundedAt'] = null;
     }
-    if (cancelledAt != null) {
-      json[r'cancelledAt'] = cancelledAt.toUtc().toIso8601String();
+    if (this.cancelledAt != null) {
+      json[r'cancelledAt'] = this.cancelledAt!.toUtc().toIso8601String();
+    } else {
+      json[r'cancelledAt'] = null;
     }
-    if (cancellationReason != null) {
-      json[r'cancellationReason'] = cancellationReason;
+    if (this.cancellationReason != null) {
+      json[r'cancellationReason'] = this.cancellationReason;
+    } else {
+      json[r'cancellationReason'] = null;
     }
-    if (arrivalConditionRequestedAt != null) {
-      json[r'arrivalConditionRequestedAt'] = arrivalConditionRequestedAt.toUtc().toIso8601String();
+    if (this.arrivalConditionRequestedAt != null) {
+      json[r'arrivalConditionRequestedAt'] = this.arrivalConditionRequestedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'arrivalConditionRequestedAt'] = null;
     }
-    if (arrivalConditionSubmittedAt != null) {
-      json[r'arrivalConditionSubmittedAt'] = arrivalConditionSubmittedAt.toUtc().toIso8601String();
+    if (this.arrivalConditionSubmittedAt != null) {
+      json[r'arrivalConditionSubmittedAt'] = this.arrivalConditionSubmittedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'arrivalConditionSubmittedAt'] = null;
     }
-    if (arrivalConditionDeclinedAt != null) {
-      json[r'arrivalConditionDeclinedAt'] = arrivalConditionDeclinedAt.toUtc().toIso8601String();
+    if (this.arrivalConditionDeclinedAt != null) {
+      json[r'arrivalConditionDeclinedAt'] = this.arrivalConditionDeclinedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'arrivalConditionDeclinedAt'] = null;
     }
-    if (deliveryPhotoUrl != null) {
-      json[r'deliveryPhotoUrl'] = deliveryPhotoUrl;
+    if (this.deliveryPhotoUrl != null) {
+      json[r'deliveryPhotoUrl'] = this.deliveryPhotoUrl;
+    } else {
+      json[r'deliveryPhotoUrl'] = null;
     }
-    if (deliveryPhotoSource != null) {
-      json[r'deliveryPhotoSource'] = deliveryPhotoSource;
+    if (this.deliveryPhotoSource != null) {
+      json[r'deliveryPhotoSource'] = this.deliveryPhotoSource;
+    } else {
+      json[r'deliveryPhotoSource'] = null;
     }
-    if (purchaseOrderRef != null) {
-      json[r'purchaseOrderRef'] = purchaseOrderRef;
+    if (this.purchaseOrderRef != null) {
+      json[r'purchaseOrderRef'] = this.purchaseOrderRef;
+    } else {
+      json[r'purchaseOrderRef'] = null;
     }
-      json[r'arrivalConditionPhotos'] = arrivalConditionPhotos;
-    if (buyerEmail != null) {
-      json[r'buyerEmail'] = buyerEmail;
+      json[r'arrivalConditionPhotos'] = this.arrivalConditionPhotos;
+    if (this.buyerEmail != null) {
+      json[r'buyerEmail'] = this.buyerEmail;
+    } else {
+      json[r'buyerEmail'] = null;
     }
-      json[r'fulfillmentMethod'] = fulfillmentMethod;
-    if (platformConfirmedAt != null) {
-      json[r'platformConfirmedAt'] = platformConfirmedAt.toUtc().toIso8601String();
+      json[r'fulfillmentMethod'] = this.fulfillmentMethod;
+    if (this.platformConfirmedAt != null) {
+      json[r'platformConfirmedAt'] = this.platformConfirmedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'platformConfirmedAt'] = null;
     }
-    if (deletedAt != null) {
-      json[r'deletedAt'] = deletedAt.toUtc().toIso8601String();
+    if (this.deletedAt != null) {
+      json[r'deletedAt'] = this.deletedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'deletedAt'] = null;
     }
     return json;
   }
@@ -629,42 +757,74 @@ class UpdateOrderResponse {
   /// Returns a new [UpdateOrderResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateOrderResponse fromJson(dynamic value) {
+  static UpdateOrderResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "UpdateOrderResponse[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "UpdateOrderResponse[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "UpdateOrderResponse[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "UpdateOrderResponse[id]" has a null value in JSON.');
+        assert(json.containsKey(r'platform'), 'Required key "UpdateOrderResponse[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "UpdateOrderResponse[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "UpdateOrderResponse[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "UpdateOrderResponse[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "UpdateOrderResponse[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "UpdateOrderResponse[updatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'userId'), 'Required key "UpdateOrderResponse[userId]" is missing from JSON.');
+        assert(json[r'userId'] != null, 'Required key "UpdateOrderResponse[userId]" has a null value in JSON.');
+        assert(json.containsKey(r'quantity'), 'Required key "UpdateOrderResponse[quantity]" is missing from JSON.');
+        assert(json[r'quantity'] != null, 'Required key "UpdateOrderResponse[quantity]" has a null value in JSON.');
+        assert(json.containsKey(r'dutiesCents'), 'Required key "UpdateOrderResponse[dutiesCents]" is missing from JSON.');
+        assert(json[r'dutiesCents'] != null, 'Required key "UpdateOrderResponse[dutiesCents]" has a null value in JSON.');
+        assert(json.containsKey(r'salesChannel'), 'Required key "UpdateOrderResponse[salesChannel]" is missing from JSON.');
+        assert(json[r'salesChannel'] != null, 'Required key "UpdateOrderResponse[salesChannel]" has a null value in JSON.');
+        assert(json.containsKey(r'channel'), 'Required key "UpdateOrderResponse[channel]" is missing from JSON.');
+        assert(json[r'channel'] != null, 'Required key "UpdateOrderResponse[channel]" has a null value in JSON.');
+        assert(json.containsKey(r'oversoldBy'), 'Required key "UpdateOrderResponse[oversoldBy]" is missing from JSON.');
+        assert(json[r'oversoldBy'] != null, 'Required key "UpdateOrderResponse[oversoldBy]" has a null value in JSON.');
+        assert(json.containsKey(r'isDisputed'), 'Required key "UpdateOrderResponse[isDisputed]" is missing from JSON.');
+        assert(json[r'isDisputed'] != null, 'Required key "UpdateOrderResponse[isDisputed]" has a null value in JSON.');
+        assert(json.containsKey(r'arrivalConditionPhotos'), 'Required key "UpdateOrderResponse[arrivalConditionPhotos]" is missing from JSON.');
+        assert(json[r'arrivalConditionPhotos'] != null, 'Required key "UpdateOrderResponse[arrivalConditionPhotos]" has a null value in JSON.');
+        assert(json.containsKey(r'fulfillmentMethod'), 'Required key "UpdateOrderResponse[fulfillmentMethod]" is missing from JSON.');
+        assert(json[r'fulfillmentMethod'] != null, 'Required key "UpdateOrderResponse[fulfillmentMethod]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateOrderResponse(
-        id: mapValueOfType<String>(json, r'id'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        updatedAt: mapDateTime(json, r'updatedAt', ''),
-        userId: mapValueOfType<String>(json, r'userId'),
-        platform: mapValueOfType<String>(json, r'platform'),
-        status: mapValueOfType<String>(json, r'status'),
+        status: mapValueOfType<String>(json, r'status')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        platform: mapValueOfType<String>(json, r'platform')!,
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
+        updatedAt: mapDateTime(json, r'updatedAt', r'')!,
+        userId: mapValueOfType<String>(json, r'userId')!,
         notes: mapValueOfType<String>(json, r'notes'),
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
         source_: mapValueOfType<String>(json, r'source'),
-        quantity: json[r'quantity'] == null
-          ? null
-          : num.parse(json[r'quantity'].toString()),
+        quantity: num.parse('${json[r'quantity']}'),
         assigneeMemberId: mapValueOfType<String>(json, r'assigneeMemberId'),
         inventoryItemId: mapValueOfType<String>(json, r'inventoryItemId'),
         listingId: mapValueOfType<String>(json, r'listingId'),
         platformListingId: mapValueOfType<String>(json, r'platformListingId'),
         handlingTimeDays: json[r'handlingTimeDays'] == null
-          ? null
-          : num.parse(json[r'handlingTimeDays'].toString()),
+            ? null
+            : num.parse('${json[r'handlingTimeDays']}'),
         platformOrderId: mapValueOfType<String>(json, r'platformOrderId'),
         orderNumber: mapValueOfType<String>(json, r'orderNumber'),
         reportedByAppId: mapValueOfType<String>(json, r'reportedByAppId'),
         buyerUsername: mapValueOfType<String>(json, r'buyerUsername'),
-        pickupPoint: mapValueOfType<Map<String, Object>>(json, r'pickupPoint'),
+        pickupPoint: mapCastOfType<String, Object>(json, r'pickupPoint') ?? const {},
         consolidationId: mapValueOfType<String>(json, r'consolidationId'),
-        dutiesCents: json[r'dutiesCents'] == null
-          ? null
-          : num.parse(json[r'dutiesCents'].toString()),
-        dutiesRefundedAt: mapDateTime(json, r'dutiesRefundedAt', ''),
-        salesChannel: mapValueOfType<String>(json, r'salesChannel'),
+        dutiesCents: num.parse('${json[r'dutiesCents']}'),
+        dutiesRefundedAt: mapDateTime(json, r'dutiesRefundedAt', r''),
+        salesChannel: mapValueOfType<String>(json, r'salesChannel')!,
         channelLocationId: mapValueOfType<String>(json, r'channelLocationId'),
-        channel: mapValueOfType<String>(json, r'channel'),
+        channel: mapValueOfType<String>(json, r'channel')!,
         invoiceId: mapValueOfType<String>(json, r'invoiceId'),
         buyerCompanyId: mapValueOfType<String>(json, r'buyerCompanyId'),
         packagePresetId: mapValueOfType<String>(json, r'packagePresetId'),
@@ -675,87 +835,111 @@ class UpdateOrderResponse {
         easypostTrackerId: mapValueOfType<String>(json, r'easypostTrackerId'),
         easypostRateId: mapValueOfType<String>(json, r'easypostRateId'),
         shippingLabelUrl: mapValueOfType<String>(json, r'shippingLabelUrl'),
-        labelPurchasedAt: mapDateTime(json, r'labelPurchasedAt', ''),
-        shippedAt: mapDateTime(json, r'shippedAt', ''),
+        labelPurchasedAt: mapDateTime(json, r'labelPurchasedAt', r''),
+        shippedAt: mapDateTime(json, r'shippedAt', r''),
         estimatedDelivery: mapValueOfType<String>(json, r'estimatedDelivery'),
-        deliveredAt: mapDateTime(json, r'deliveredAt', ''),
+        deliveredAt: mapDateTime(json, r'deliveredAt', r''),
         carrierStatus: mapValueOfType<String>(json, r'carrierStatus'),
         carrierStatusDetail: mapValueOfType<String>(json, r'carrierStatusDetail'),
         trackingHistory: GetOrderResponseTrackingHistory.listFromJson(json[r'trackingHistory']),
         deliveryLocation: mapValueOfType<String>(json, r'deliveryLocation'),
         deliverySignature: mapValueOfType<String>(json, r'deliverySignature'),
-        trackingSubmittedAt: mapDateTime(json, r'trackingSubmittedAt', ''),
+        trackingSubmittedAt: mapDateTime(json, r'trackingSubmittedAt', r''),
         trackingSubmitStatus: mapValueOfType<String>(json, r'trackingSubmitStatus'),
         labelCost: mapValueOfType<String>(json, r'labelCost'),
         costOfGoods: mapValueOfType<String>(json, r'costOfGoods'),
         requestedCarrier: mapValueOfType<String>(json, r'requestedCarrier'),
         requestedService: mapValueOfType<String>(json, r'requestedService'),
-        shipByAt: mapDateTime(json, r'shipByAt', ''),
-        shipByAlertedAt: mapDateTime(json, r'shipByAlertedAt', ''),
-        oversoldBy: json[r'oversoldBy'] == null
-          ? null
-          : num.parse(json[r'oversoldBy'].toString()),
-        lastStatusCheckAt: mapDateTime(json, r'lastStatusCheckAt', ''),
-        lastChatCheckAt: mapDateTime(json, r'lastChatCheckAt', ''),
-        lastTrackingCheckAt: mapDateTime(json, r'lastTrackingCheckAt', ''),
-        isDisputed: mapValueOfType<bool>(json, r'isDisputed'),
+        shipByAt: mapDateTime(json, r'shipByAt', r''),
+        shipByAlertedAt: mapDateTime(json, r'shipByAlertedAt', r''),
+        oversoldBy: num.parse('${json[r'oversoldBy']}'),
+        lastStatusCheckAt: mapDateTime(json, r'lastStatusCheckAt', r''),
+        lastChatCheckAt: mapDateTime(json, r'lastChatCheckAt', r''),
+        lastTrackingCheckAt: mapDateTime(json, r'lastTrackingCheckAt', r''),
+        isDisputed: mapValueOfType<bool>(json, r'isDisputed')!,
         disputeReason: mapValueOfType<String>(json, r'disputeReason'),
         disputePlatformCaseId: mapValueOfType<String>(json, r'disputePlatformCaseId'),
-        disputeResolvedAt: mapDateTime(json, r'disputeResolvedAt', ''),
+        disputeResolvedAt: mapDateTime(json, r'disputeResolvedAt', r''),
         refundAmount: mapValueOfType<String>(json, r'refundAmount'),
         refundReason: mapValueOfType<String>(json, r'refundReason'),
         refundPlatformId: mapValueOfType<String>(json, r'refundPlatformId'),
-        refundedAt: mapDateTime(json, r'refundedAt', ''),
-        cancelledAt: mapDateTime(json, r'cancelledAt', ''),
+        refundedAt: mapDateTime(json, r'refundedAt', r''),
+        cancelledAt: mapDateTime(json, r'cancelledAt', r''),
         cancellationReason: mapValueOfType<String>(json, r'cancellationReason'),
-        arrivalConditionRequestedAt: mapDateTime(json, r'arrivalConditionRequestedAt', ''),
-        arrivalConditionSubmittedAt: mapDateTime(json, r'arrivalConditionSubmittedAt', ''),
-        arrivalConditionDeclinedAt: mapDateTime(json, r'arrivalConditionDeclinedAt', ''),
+        arrivalConditionRequestedAt: mapDateTime(json, r'arrivalConditionRequestedAt', r''),
+        arrivalConditionSubmittedAt: mapDateTime(json, r'arrivalConditionSubmittedAt', r''),
+        arrivalConditionDeclinedAt: mapDateTime(json, r'arrivalConditionDeclinedAt', r''),
         deliveryPhotoUrl: mapValueOfType<String>(json, r'deliveryPhotoUrl'),
         deliveryPhotoSource: mapValueOfType<String>(json, r'deliveryPhotoSource'),
         purchaseOrderRef: mapValueOfType<String>(json, r'purchaseOrderRef'),
-        arrivalConditionPhotos: json[r'arrivalConditionPhotos'] is List
-          ? (json[r'arrivalConditionPhotos'] as List).cast<String>()
-          : null,
+        arrivalConditionPhotos: json[r'arrivalConditionPhotos'] is Iterable
+            ? (json[r'arrivalConditionPhotos'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         buyerEmail: mapValueOfType<String>(json, r'buyerEmail'),
-        fulfillmentMethod: mapValueOfType<String>(json, r'fulfillmentMethod'),
-        platformConfirmedAt: mapDateTime(json, r'platformConfirmedAt', ''),
-        deletedAt: mapDateTime(json, r'deletedAt', ''),
+        fulfillmentMethod: mapValueOfType<String>(json, r'fulfillmentMethod')!,
+        platformConfirmedAt: mapDateTime(json, r'platformConfirmedAt', r''),
+        deletedAt: mapDateTime(json, r'deletedAt', r''),
       );
     }
     return null;
   }
 
-  static List<UpdateOrderResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateOrderResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateOrderResponse>[];
+  static List<UpdateOrderResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateOrderResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateOrderResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateOrderResponse> mapFromJson(dynamic json) {
     final map = <String, UpdateOrderResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateOrderResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateOrderResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateOrderResponse-objects as value to a dart map
-  static Map<String, List<UpdateOrderResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateOrderResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateOrderResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateOrderResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateOrderResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'id',
+    'platform',
+    'createdAt',
+    'updatedAt',
+    'userId',
+    'quantity',
+    'dutiesCents',
+    'salesChannel',
+    'channel',
+    'oversoldBy',
+    'isDisputed',
+    'arrivalConditionPhotos',
+    'fulfillmentMethod',
+  };
 }
 

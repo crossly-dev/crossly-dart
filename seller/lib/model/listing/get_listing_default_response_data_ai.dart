@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetListingDefaultResponseDataAi {
   /// Returns a new [GetListingDefaultResponseDataAi] instance.
   GetListingDefaultResponseDataAi({
-    @required this.tone,
-    @required this.length,
-    @required this.fillOptionalFields,
-    @required this.instructions,
+    required this.tone,
+    required this.length,
+    required this.fillOptionalFields,
+    required this.instructions,
     this.templates = const [],
   });
 
@@ -34,117 +34,157 @@ class GetListingDefaultResponseDataAi {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetListingDefaultResponseDataAi &&
-     other.tone == tone &&
-     other.length == length &&
-     other.fillOptionalFields == fillOptionalFields &&
-     other.instructions == instructions &&
-     other.templates == templates;
+    other.tone == tone &&
+    other.length == length &&
+    other.fillOptionalFields == fillOptionalFields &&
+    other.instructions == instructions &&
+    _deepEquality.equals(other.templates, templates);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (tone == null ? 0 : tone.hashCode) +
-    (length == null ? 0 : length.hashCode) +
-    (fillOptionalFields == null ? 0 : fillOptionalFields.hashCode) +
-    (instructions == null ? 0 : instructions.hashCode) +
-    (templates == null ? 0 : templates.hashCode);
+    // ignore: unnecessary_parenthesis
+    (tone.hashCode) +
+    (length.hashCode) +
+    (fillOptionalFields.hashCode) +
+    (instructions.hashCode) +
+    (templates.hashCode);
 
   @override
   String toString() => 'GetListingDefaultResponseDataAi[tone=$tone, length=$length, fillOptionalFields=$fillOptionalFields, instructions=$instructions, templates=$templates]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'tone'] = tone;
-      json[r'length'] = length;
-      json[r'fillOptionalFields'] = fillOptionalFields;
-      json[r'instructions'] = instructions;
-      json[r'templates'] = templates;
+      json[r'tone'] = this.tone;
+      json[r'length'] = this.length;
+      json[r'fillOptionalFields'] = this.fillOptionalFields;
+      json[r'instructions'] = this.instructions;
+      json[r'templates'] = this.templates;
     return json;
   }
 
   /// Returns a new [GetListingDefaultResponseDataAi] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetListingDefaultResponseDataAi fromJson(dynamic value) {
+  static GetListingDefaultResponseDataAi? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'tone'), 'Required key "GetListingDefaultResponseDataAi[tone]" is missing from JSON.');
+        assert(json[r'tone'] != null, 'Required key "GetListingDefaultResponseDataAi[tone]" has a null value in JSON.');
+        assert(json.containsKey(r'length'), 'Required key "GetListingDefaultResponseDataAi[length]" is missing from JSON.');
+        assert(json[r'length'] != null, 'Required key "GetListingDefaultResponseDataAi[length]" has a null value in JSON.');
+        assert(json.containsKey(r'fillOptionalFields'), 'Required key "GetListingDefaultResponseDataAi[fillOptionalFields]" is missing from JSON.');
+        assert(json[r'fillOptionalFields'] != null, 'Required key "GetListingDefaultResponseDataAi[fillOptionalFields]" has a null value in JSON.');
+        assert(json.containsKey(r'instructions'), 'Required key "GetListingDefaultResponseDataAi[instructions]" is missing from JSON.');
+        assert(json[r'instructions'] != null, 'Required key "GetListingDefaultResponseDataAi[instructions]" has a null value in JSON.');
+        assert(json.containsKey(r'templates'), 'Required key "GetListingDefaultResponseDataAi[templates]" is missing from JSON.');
+        assert(json[r'templates'] != null, 'Required key "GetListingDefaultResponseDataAi[templates]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetListingDefaultResponseDataAi(
-        tone: GetListingDefaultResponseDataAiToneEnum.fromJson(json[r'tone']),
-        length: GetListingDefaultResponseDataAiLengthEnum.fromJson(json[r'length']),
-        fillOptionalFields: mapValueOfType<bool>(json, r'fillOptionalFields'),
-        instructions: GetListingDefaultResponseDataAiInstructions.fromJson(json[r'instructions']),
+        tone: GetListingDefaultResponseDataAiToneEnum.fromJson(json[r'tone'])!,
+        length: GetListingDefaultResponseDataAiLengthEnum.fromJson(json[r'length'])!,
+        fillOptionalFields: mapValueOfType<bool>(json, r'fillOptionalFields')!,
+        instructions: GetListingDefaultResponseDataAiInstructions.fromJson(json[r'instructions'])!,
         templates: GetListingDefaultResponseDataAiTemplates.listFromJson(json[r'templates']),
       );
     }
     return null;
   }
 
-  static List<GetListingDefaultResponseDataAi> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetListingDefaultResponseDataAi.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetListingDefaultResponseDataAi>[];
+  static List<GetListingDefaultResponseDataAi> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetListingDefaultResponseDataAi>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetListingDefaultResponseDataAi.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetListingDefaultResponseDataAi> mapFromJson(dynamic json) {
     final map = <String, GetListingDefaultResponseDataAi>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetListingDefaultResponseDataAi.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetListingDefaultResponseDataAi.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetListingDefaultResponseDataAi-objects as value to a dart map
-  static Map<String, List<GetListingDefaultResponseDataAi>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetListingDefaultResponseDataAi>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetListingDefaultResponseDataAi>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetListingDefaultResponseDataAi.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetListingDefaultResponseDataAi.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'tone',
+    'length',
+    'fillOptionalFields',
+    'instructions',
+    'templates',
+  };
 }
 
 
-class GetListingDefaultResponseDataAiToneEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetListingDefaultResponseDataAiToneEnum._(this.value);
+enum GetListingDefaultResponseDataAiToneEnum {
+  neutral._(r'neutral'),
+  friendly._(r'friendly'),
+  professional._(r'professional'),
+  humorous._(r'humorous'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetListingDefaultResponseDataAiToneEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const neutral = GetListingDefaultResponseDataAiToneEnum._(r'neutral');
-  static const friendly = GetListingDefaultResponseDataAiToneEnum._(r'friendly');
-  static const professional = GetListingDefaultResponseDataAiToneEnum._(r'professional');
-  static const humorous = GetListingDefaultResponseDataAiToneEnum._(r'humorous');
+  /// Returns the instance of [GetListingDefaultResponseDataAiToneEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetListingDefaultResponseDataAiToneEnum? fromJson(dynamic value) => GetListingDefaultResponseDataAiToneEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetListingDefaultResponseDataAiToneEnum].
-  static const values = <GetListingDefaultResponseDataAiToneEnum>[
-    neutral,
-    friendly,
-    professional,
-    humorous,
-  ];
-
-  static GetListingDefaultResponseDataAiToneEnum fromJson(dynamic value) =>
-    GetListingDefaultResponseDataAiToneEnumTypeTransformer().decode(value);
-
-  static List<GetListingDefaultResponseDataAiToneEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetListingDefaultResponseDataAiToneEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetListingDefaultResponseDataAiToneEnum>[];
+  /// Returns a [List] containing instances of [GetListingDefaultResponseDataAiToneEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetListingDefaultResponseDataAiToneEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetListingDefaultResponseDataAiToneEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetListingDefaultResponseDataAiToneEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetListingDefaultResponseDataAiToneEnum] to String,
@@ -154,9 +194,10 @@ class GetListingDefaultResponseDataAiToneEnumTypeTransformer {
 
   const GetListingDefaultResponseDataAiToneEnumTypeTransformer._();
 
-  String encode(GetListingDefaultResponseDataAiToneEnum data) => data.value;
+  String encode(GetListingDefaultResponseDataAiToneEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetListingDefaultResponseDataAiToneEnum.
+  /// Returns the instance of [GetListingDefaultResponseDataAiToneEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -164,15 +205,18 @@ class GetListingDefaultResponseDataAiToneEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetListingDefaultResponseDataAiToneEnum decode(dynamic data, {bool allowNull}) {
+  GetListingDefaultResponseDataAiToneEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetListingDefaultResponseDataAiToneEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'neutral': return GetListingDefaultResponseDataAiToneEnum.neutral;
         case r'friendly': return GetListingDefaultResponseDataAiToneEnum.friendly;
         case r'professional': return GetListingDefaultResponseDataAiToneEnum.professional;
         case r'humorous': return GetListingDefaultResponseDataAiToneEnum.humorous;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -180,40 +224,47 @@ class GetListingDefaultResponseDataAiToneEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetListingDefaultResponseDataAiToneEnumTypeTransformer] instance.
-  static GetListingDefaultResponseDataAiToneEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetListingDefaultResponseDataAiToneEnumTypeTransformer? _instance;
 }
 
 
 
-class GetListingDefaultResponseDataAiLengthEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetListingDefaultResponseDataAiLengthEnum._(this.value);
+enum GetListingDefaultResponseDataAiLengthEnum {
+  standard._(r'standard'),
+  concise._(r'concise'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetListingDefaultResponseDataAiLengthEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const standard = GetListingDefaultResponseDataAiLengthEnum._(r'standard');
-  static const concise = GetListingDefaultResponseDataAiLengthEnum._(r'concise');
+  /// Returns the instance of [GetListingDefaultResponseDataAiLengthEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetListingDefaultResponseDataAiLengthEnum? fromJson(dynamic value) => GetListingDefaultResponseDataAiLengthEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetListingDefaultResponseDataAiLengthEnum].
-  static const values = <GetListingDefaultResponseDataAiLengthEnum>[
-    standard,
-    concise,
-  ];
-
-  static GetListingDefaultResponseDataAiLengthEnum fromJson(dynamic value) =>
-    GetListingDefaultResponseDataAiLengthEnumTypeTransformer().decode(value);
-
-  static List<GetListingDefaultResponseDataAiLengthEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetListingDefaultResponseDataAiLengthEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetListingDefaultResponseDataAiLengthEnum>[];
+  /// Returns a [List] containing instances of [GetListingDefaultResponseDataAiLengthEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetListingDefaultResponseDataAiLengthEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetListingDefaultResponseDataAiLengthEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetListingDefaultResponseDataAiLengthEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetListingDefaultResponseDataAiLengthEnum] to String,
@@ -223,9 +274,10 @@ class GetListingDefaultResponseDataAiLengthEnumTypeTransformer {
 
   const GetListingDefaultResponseDataAiLengthEnumTypeTransformer._();
 
-  String encode(GetListingDefaultResponseDataAiLengthEnum data) => data.value;
+  String encode(GetListingDefaultResponseDataAiLengthEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetListingDefaultResponseDataAiLengthEnum.
+  /// Returns the instance of [GetListingDefaultResponseDataAiLengthEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -233,13 +285,16 @@ class GetListingDefaultResponseDataAiLengthEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetListingDefaultResponseDataAiLengthEnum decode(dynamic data, {bool allowNull}) {
+  GetListingDefaultResponseDataAiLengthEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetListingDefaultResponseDataAiLengthEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'standard': return GetListingDefaultResponseDataAiLengthEnum.standard;
         case r'concise': return GetListingDefaultResponseDataAiLengthEnum.concise;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -247,8 +302,8 @@ class GetListingDefaultResponseDataAiLengthEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetListingDefaultResponseDataAiLengthEnumTypeTransformer] instance.
-  static GetListingDefaultResponseDataAiLengthEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetListingDefaultResponseDataAiLengthEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class OpenClose {
   /// Returns a new [OpenClose] instance.
   OpenClose({
-    @required this.open,
-    @required this.close,
+    required this.open,
+    required this.close,
   });
 
   String open;
@@ -23,69 +23,95 @@ class OpenClose {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is OpenClose &&
-     other.open == open &&
-     other.close == close;
+    other.open == open &&
+    other.close == close;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (open == null ? 0 : open.hashCode) +
-    (close == null ? 0 : close.hashCode);
+    // ignore: unnecessary_parenthesis
+    (open.hashCode) +
+    (close.hashCode);
 
   @override
   String toString() => 'OpenClose[open=$open, close=$close]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'open'] = open;
-      json[r'close'] = close;
+      json[r'open'] = this.open;
+      json[r'close'] = this.close;
     return json;
   }
 
   /// Returns a new [OpenClose] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static OpenClose fromJson(dynamic value) {
+  static OpenClose? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'open'), 'Required key "OpenClose[open]" is missing from JSON.');
+        assert(json[r'open'] != null, 'Required key "OpenClose[open]" has a null value in JSON.');
+        assert(json.containsKey(r'close'), 'Required key "OpenClose[close]" is missing from JSON.');
+        assert(json[r'close'] != null, 'Required key "OpenClose[close]" has a null value in JSON.');
+        return true;
+      }());
+
       return OpenClose(
-        open: mapValueOfType<String>(json, r'open'),
-        close: mapValueOfType<String>(json, r'close'),
+        open: mapValueOfType<String>(json, r'open')!,
+        close: mapValueOfType<String>(json, r'close')!,
       );
     }
     return null;
   }
 
-  static List<OpenClose> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(OpenClose.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <OpenClose>[];
+  static List<OpenClose> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <OpenClose>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = OpenClose.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, OpenClose> mapFromJson(dynamic json) {
     final map = <String, OpenClose>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = OpenClose.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = OpenClose.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of OpenClose-objects as value to a dart map
-  static Map<String, List<OpenClose>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<OpenClose>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<OpenClose>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = OpenClose.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = OpenClose.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'open',
+    'close',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class GetVaultMarketPredictionMarketResponseBook {
   /// Returns a new [GetVaultMarketPredictionMarketResponseBook] instance.
   GetVaultMarketPredictionMarketResponseBook({
-    @required this.mirror,
+    required this.mirror,
     this.bids = const [],
     this.asks = const [],
-    @required this.bestYesBid,
-    @required this.bestYesAsk,
-    @required this.bestNoBid,
+    required this.bestYesBid,
+    required this.bestYesAsk,
+    required this.bestNoBid,
   });
 
   bool mirror;
@@ -35,91 +35,123 @@ class GetVaultMarketPredictionMarketResponseBook {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketPredictionMarketResponseBook &&
-     other.mirror == mirror &&
-     other.bids == bids &&
-     other.asks == asks &&
-     other.bestYesBid == bestYesBid &&
-     other.bestYesAsk == bestYesAsk &&
-     other.bestNoBid == bestNoBid;
+    other.mirror == mirror &&
+    _deepEquality.equals(other.bids, bids) &&
+    _deepEquality.equals(other.asks, asks) &&
+    other.bestYesBid == bestYesBid &&
+    other.bestYesAsk == bestYesAsk &&
+    other.bestNoBid == bestNoBid;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (mirror == null ? 0 : mirror.hashCode) +
-    (bids == null ? 0 : bids.hashCode) +
-    (asks == null ? 0 : asks.hashCode) +
-    (bestYesBid == null ? 0 : bestYesBid.hashCode) +
-    (bestYesAsk == null ? 0 : bestYesAsk.hashCode) +
-    (bestNoBid == null ? 0 : bestNoBid.hashCode);
+    // ignore: unnecessary_parenthesis
+    (mirror.hashCode) +
+    (bids.hashCode) +
+    (asks.hashCode) +
+    (bestYesBid.hashCode) +
+    (bestYesAsk.hashCode) +
+    (bestNoBid.hashCode);
 
   @override
   String toString() => 'GetVaultMarketPredictionMarketResponseBook[mirror=$mirror, bids=$bids, asks=$asks, bestYesBid=$bestYesBid, bestYesAsk=$bestYesAsk, bestNoBid=$bestNoBid]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'mirror'] = mirror;
-      json[r'bids'] = bids;
-      json[r'asks'] = asks;
-      json[r'bestYesBid'] = bestYesBid;
-      json[r'bestYesAsk'] = bestYesAsk;
-      json[r'bestNoBid'] = bestNoBid;
+      json[r'mirror'] = this.mirror;
+      json[r'bids'] = this.bids;
+      json[r'asks'] = this.asks;
+      json[r'bestYesBid'] = this.bestYesBid;
+      json[r'bestYesAsk'] = this.bestYesAsk;
+      json[r'bestNoBid'] = this.bestNoBid;
     return json;
   }
 
   /// Returns a new [GetVaultMarketPredictionMarketResponseBook] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketPredictionMarketResponseBook fromJson(dynamic value) {
+  static GetVaultMarketPredictionMarketResponseBook? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'mirror'), 'Required key "GetVaultMarketPredictionMarketResponseBook[mirror]" is missing from JSON.');
+        assert(json[r'mirror'] != null, 'Required key "GetVaultMarketPredictionMarketResponseBook[mirror]" has a null value in JSON.');
+        assert(json.containsKey(r'bids'), 'Required key "GetVaultMarketPredictionMarketResponseBook[bids]" is missing from JSON.');
+        assert(json[r'bids'] != null, 'Required key "GetVaultMarketPredictionMarketResponseBook[bids]" has a null value in JSON.');
+        assert(json.containsKey(r'asks'), 'Required key "GetVaultMarketPredictionMarketResponseBook[asks]" is missing from JSON.');
+        assert(json[r'asks'] != null, 'Required key "GetVaultMarketPredictionMarketResponseBook[asks]" has a null value in JSON.');
+        assert(json.containsKey(r'bestYesBid'), 'Required key "GetVaultMarketPredictionMarketResponseBook[bestYesBid]" is missing from JSON.');
+        assert(json[r'bestYesBid'] != null, 'Required key "GetVaultMarketPredictionMarketResponseBook[bestYesBid]" has a null value in JSON.');
+        assert(json.containsKey(r'bestYesAsk'), 'Required key "GetVaultMarketPredictionMarketResponseBook[bestYesAsk]" is missing from JSON.');
+        assert(json[r'bestYesAsk'] != null, 'Required key "GetVaultMarketPredictionMarketResponseBook[bestYesAsk]" has a null value in JSON.');
+        assert(json.containsKey(r'bestNoBid'), 'Required key "GetVaultMarketPredictionMarketResponseBook[bestNoBid]" is missing from JSON.');
+        assert(json[r'bestNoBid'] != null, 'Required key "GetVaultMarketPredictionMarketResponseBook[bestNoBid]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketPredictionMarketResponseBook(
-        mirror: mapValueOfType<bool>(json, r'mirror'),
+        mirror: mapValueOfType<bool>(json, r'mirror')!,
         bids: GetVaultMarketPredictionMarketResponseBookBids.listFromJson(json[r'bids']),
         asks: GetVaultMarketPredictionMarketResponseBookBids.listFromJson(json[r'asks']),
-        bestYesBid: json[r'bestYesBid'] == null
-          ? null
-          : num.parse(json[r'bestYesBid'].toString()),
-        bestYesAsk: json[r'bestYesAsk'] == null
-          ? null
-          : num.parse(json[r'bestYesAsk'].toString()),
-        bestNoBid: json[r'bestNoBid'] == null
-          ? null
-          : num.parse(json[r'bestNoBid'].toString()),
+        bestYesBid: num.parse('${json[r'bestYesBid']}'),
+        bestYesAsk: num.parse('${json[r'bestYesAsk']}'),
+        bestNoBid: num.parse('${json[r'bestNoBid']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketPredictionMarketResponseBook> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPredictionMarketResponseBook.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPredictionMarketResponseBook>[];
+  static List<GetVaultMarketPredictionMarketResponseBook> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPredictionMarketResponseBook>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPredictionMarketResponseBook.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketPredictionMarketResponseBook> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketPredictionMarketResponseBook>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketPredictionMarketResponseBook.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketPredictionMarketResponseBook.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketPredictionMarketResponseBook-objects as value to a dart map
-  static Map<String, List<GetVaultMarketPredictionMarketResponseBook>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketPredictionMarketResponseBook>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketPredictionMarketResponseBook>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketPredictionMarketResponseBook.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketPredictionMarketResponseBook.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'mirror',
+    'bids',
+    'asks',
+    'bestYesBid',
+    'bestYesAsk',
+    'bestNoBid',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetSearchResponseTop {
   /// Returns a new [GetSearchResponseTop] instance.
   GetSearchResponseTop({
-    @required this.type,
-    @required this.id,
-    @required this.title,
+    required this.type,
+    required this.id,
+    required this.title,
     this.subtitle,
     this.imageUrl,
     this.platforms = const [],
@@ -23,9 +23,9 @@ class GetSearchResponseTop {
     this.amountCents,
     this.currency,
     this.at,
-    @required this.matched,
-    @required this.href,
-    @required this.score,
+    required this.matched,
+    required this.href,
+    required this.score,
   });
 
   GetSearchResponseTopTypeEnum type;
@@ -35,23 +35,23 @@ class GetSearchResponseTop {
   String title;
 
   /// One line under the title: price · status · platform · date, already formatted by the server.
-  String subtitle;
+  String? subtitle;
 
   /// Thumbnail (signed CDN url) or null.
-  String imageUrl;
+  String? imageUrl;
 
   /// Platform ids this row is on (ebay, poshmark, …) for the small logos.
   List<String> platforms;
 
-  String status;
+  String? status;
 
   /// Money in cents with currency, when the row has a price/total.
-  num amountCents;
+  num? amountCents;
 
-  String currency;
+  String? currency;
 
   /// ISO timestamp the row is \"about\" (sold at, created at, last message at).
-  String at;
+  String? at;
 
   GetSearchResponseTopMatchedEnum matched;
 
@@ -63,177 +63,228 @@ class GetSearchResponseTop {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetSearchResponseTop &&
-     other.type == type &&
-     other.id == id &&
-     other.title == title &&
-     other.subtitle == subtitle &&
-     other.imageUrl == imageUrl &&
-     other.platforms == platforms &&
-     other.status == status &&
-     other.amountCents == amountCents &&
-     other.currency == currency &&
-     other.at == at &&
-     other.matched == matched &&
-     other.href == href &&
-     other.score == score;
+    other.type == type &&
+    other.id == id &&
+    other.title == title &&
+    other.subtitle == subtitle &&
+    other.imageUrl == imageUrl &&
+    _deepEquality.equals(other.platforms, platforms) &&
+    other.status == status &&
+    other.amountCents == amountCents &&
+    other.currency == currency &&
+    other.at == at &&
+    other.matched == matched &&
+    other.href == href &&
+    other.score == score;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (type == null ? 0 : type.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (subtitle == null ? 0 : subtitle.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (platforms == null ? 0 : platforms.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (currency == null ? 0 : currency.hashCode) +
-    (at == null ? 0 : at.hashCode) +
-    (matched == null ? 0 : matched.hashCode) +
-    (href == null ? 0 : href.hashCode) +
-    (score == null ? 0 : score.hashCode);
+    // ignore: unnecessary_parenthesis
+    (type.hashCode) +
+    (id.hashCode) +
+    (title.hashCode) +
+    (subtitle == null ? 0 : subtitle!.hashCode) +
+    (imageUrl == null ? 0 : imageUrl!.hashCode) +
+    (platforms.hashCode) +
+    (status == null ? 0 : status!.hashCode) +
+    (amountCents == null ? 0 : amountCents!.hashCode) +
+    (currency == null ? 0 : currency!.hashCode) +
+    (at == null ? 0 : at!.hashCode) +
+    (matched.hashCode) +
+    (href.hashCode) +
+    (score.hashCode);
 
   @override
   String toString() => 'GetSearchResponseTop[type=$type, id=$id, title=$title, subtitle=$subtitle, imageUrl=$imageUrl, platforms=$platforms, status=$status, amountCents=$amountCents, currency=$currency, at=$at, matched=$matched, href=$href, score=$score]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'type'] = type;
-      json[r'id'] = id;
-      json[r'title'] = title;
-    if (subtitle != null) {
-      json[r'subtitle'] = subtitle;
+      json[r'type'] = this.type;
+      json[r'id'] = this.id;
+      json[r'title'] = this.title;
+    if (this.subtitle != null) {
+      json[r'subtitle'] = this.subtitle;
+    } else {
+      json[r'subtitle'] = null;
     }
-    if (imageUrl != null) {
-      json[r'imageUrl'] = imageUrl;
+    if (this.imageUrl != null) {
+      json[r'imageUrl'] = this.imageUrl;
+    } else {
+      json[r'imageUrl'] = null;
     }
-      json[r'platforms'] = platforms;
-    if (status != null) {
-      json[r'status'] = status;
+      json[r'platforms'] = this.platforms;
+    if (this.status != null) {
+      json[r'status'] = this.status;
+    } else {
+      json[r'status'] = null;
     }
-    if (amountCents != null) {
-      json[r'amountCents'] = amountCents;
+    if (this.amountCents != null) {
+      json[r'amountCents'] = this.amountCents;
+    } else {
+      json[r'amountCents'] = null;
     }
-    if (currency != null) {
-      json[r'currency'] = currency;
+    if (this.currency != null) {
+      json[r'currency'] = this.currency;
+    } else {
+      json[r'currency'] = null;
     }
-    if (at != null) {
-      json[r'at'] = at;
+    if (this.at != null) {
+      json[r'at'] = this.at;
+    } else {
+      json[r'at'] = null;
     }
-      json[r'matched'] = matched;
-      json[r'href'] = href;
-      json[r'score'] = score;
+      json[r'matched'] = this.matched;
+      json[r'href'] = this.href;
+      json[r'score'] = this.score;
     return json;
   }
 
   /// Returns a new [GetSearchResponseTop] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetSearchResponseTop fromJson(dynamic value) {
+  static GetSearchResponseTop? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'type'), 'Required key "GetSearchResponseTop[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "GetSearchResponseTop[type]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "GetSearchResponseTop[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetSearchResponseTop[id]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "GetSearchResponseTop[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "GetSearchResponseTop[title]" has a null value in JSON.');
+        assert(json.containsKey(r'platforms'), 'Required key "GetSearchResponseTop[platforms]" is missing from JSON.');
+        assert(json[r'platforms'] != null, 'Required key "GetSearchResponseTop[platforms]" has a null value in JSON.');
+        assert(json.containsKey(r'matched'), 'Required key "GetSearchResponseTop[matched]" is missing from JSON.');
+        assert(json[r'matched'] != null, 'Required key "GetSearchResponseTop[matched]" has a null value in JSON.');
+        assert(json.containsKey(r'href'), 'Required key "GetSearchResponseTop[href]" is missing from JSON.');
+        assert(json[r'href'] != null, 'Required key "GetSearchResponseTop[href]" has a null value in JSON.');
+        assert(json.containsKey(r'score'), 'Required key "GetSearchResponseTop[score]" is missing from JSON.');
+        assert(json[r'score'] != null, 'Required key "GetSearchResponseTop[score]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetSearchResponseTop(
-        type: GetSearchResponseTopTypeEnum.fromJson(json[r'type']),
-        id: mapValueOfType<String>(json, r'id'),
-        title: mapValueOfType<String>(json, r'title'),
+        type: GetSearchResponseTopTypeEnum.fromJson(json[r'type'])!,
+        id: mapValueOfType<String>(json, r'id')!,
+        title: mapValueOfType<String>(json, r'title')!,
         subtitle: mapValueOfType<String>(json, r'subtitle'),
         imageUrl: mapValueOfType<String>(json, r'imageUrl'),
-        platforms: json[r'platforms'] is List
-          ? (json[r'platforms'] as List).cast<String>()
-          : null,
+        platforms: json[r'platforms'] is Iterable
+            ? (json[r'platforms'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         status: mapValueOfType<String>(json, r'status'),
         amountCents: json[r'amountCents'] == null
-          ? null
-          : num.parse(json[r'amountCents'].toString()),
+            ? null
+            : num.parse('${json[r'amountCents']}'),
         currency: mapValueOfType<String>(json, r'currency'),
         at: mapValueOfType<String>(json, r'at'),
-        matched: GetSearchResponseTopMatchedEnum.fromJson(json[r'matched']),
-        href: mapValueOfType<String>(json, r'href'),
-        score: json[r'score'] == null
-          ? null
-          : num.parse(json[r'score'].toString()),
+        matched: GetSearchResponseTopMatchedEnum.fromJson(json[r'matched'])!,
+        href: mapValueOfType<String>(json, r'href')!,
+        score: num.parse('${json[r'score']}'),
       );
     }
     return null;
   }
 
-  static List<GetSearchResponseTop> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSearchResponseTop.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSearchResponseTop>[];
+  static List<GetSearchResponseTop> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSearchResponseTop>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSearchResponseTop.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetSearchResponseTop> mapFromJson(dynamic json) {
     final map = <String, GetSearchResponseTop>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetSearchResponseTop.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetSearchResponseTop.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetSearchResponseTop-objects as value to a dart map
-  static Map<String, List<GetSearchResponseTop>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetSearchResponseTop>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetSearchResponseTop>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetSearchResponseTop.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetSearchResponseTop.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'type',
+    'id',
+    'title',
+    'platforms',
+    'matched',
+    'href',
+    'score',
+  };
 }
 
 
-class GetSearchResponseTopTypeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetSearchResponseTopTypeEnum._(this.value);
+enum GetSearchResponseTopTypeEnum {
+  sales._(r'sales'),
+  listings._(r'listings'),
+  inventory._(r'inventory'),
+  orders._(r'orders'),
+  offers._(r'offers'),
+  conversations._(r'conversations'),
+  returns._(r'returns'),
+  customers._(r'customers'),
+  shipments._(r'shipments'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSearchResponseTopTypeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sales = GetSearchResponseTopTypeEnum._(r'sales');
-  static const listings = GetSearchResponseTopTypeEnum._(r'listings');
-  static const inventory = GetSearchResponseTopTypeEnum._(r'inventory');
-  static const orders = GetSearchResponseTopTypeEnum._(r'orders');
-  static const offers = GetSearchResponseTopTypeEnum._(r'offers');
-  static const conversations = GetSearchResponseTopTypeEnum._(r'conversations');
-  static const returns = GetSearchResponseTopTypeEnum._(r'returns');
-  static const customers = GetSearchResponseTopTypeEnum._(r'customers');
-  static const shipments = GetSearchResponseTopTypeEnum._(r'shipments');
+  /// Returns the instance of [GetSearchResponseTopTypeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSearchResponseTopTypeEnum? fromJson(dynamic value) => GetSearchResponseTopTypeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSearchResponseTopTypeEnum].
-  static const values = <GetSearchResponseTopTypeEnum>[
-    sales,
-    listings,
-    inventory,
-    orders,
-    offers,
-    conversations,
-    returns,
-    customers,
-    shipments,
-  ];
-
-  static GetSearchResponseTopTypeEnum fromJson(dynamic value) =>
-    GetSearchResponseTopTypeEnumTypeTransformer().decode(value);
-
-  static List<GetSearchResponseTopTypeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSearchResponseTopTypeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSearchResponseTopTypeEnum>[];
+  /// Returns a [List] containing instances of [GetSearchResponseTopTypeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSearchResponseTopTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSearchResponseTopTypeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSearchResponseTopTypeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSearchResponseTopTypeEnum] to String,
@@ -243,9 +294,10 @@ class GetSearchResponseTopTypeEnumTypeTransformer {
 
   const GetSearchResponseTopTypeEnumTypeTransformer._();
 
-  String encode(GetSearchResponseTopTypeEnum data) => data.value;
+  String encode(GetSearchResponseTopTypeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSearchResponseTopTypeEnum.
+  /// Returns the instance of [GetSearchResponseTopTypeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -253,9 +305,12 @@ class GetSearchResponseTopTypeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSearchResponseTopTypeEnum decode(dynamic data, {bool allowNull}) {
+  GetSearchResponseTopTypeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSearchResponseTopTypeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'sales': return GetSearchResponseTopTypeEnum.sales;
         case r'listings': return GetSearchResponseTopTypeEnum.listings;
         case r'inventory': return GetSearchResponseTopTypeEnum.inventory;
@@ -266,7 +321,7 @@ class GetSearchResponseTopTypeEnumTypeTransformer {
         case r'customers': return GetSearchResponseTopTypeEnum.customers;
         case r'shipments': return GetSearchResponseTopTypeEnum.shipments;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -274,60 +329,57 @@ class GetSearchResponseTopTypeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSearchResponseTopTypeEnumTypeTransformer] instance.
-  static GetSearchResponseTopTypeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSearchResponseTopTypeEnumTypeTransformer? _instance;
 }
 
 
 
-class GetSearchResponseTopMatchedEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetSearchResponseTopMatchedEnum._(this.value);
+enum GetSearchResponseTopMatchedEnum {
+  url._(r'url'),
+  id._(r'id'),
+  brand._(r'brand'),
+  email._(r'email'),
+  text._(r'text'),
+  title._(r'title'),
+  sku._(r'sku'),
+  listingId._(r'listing_id'),
+  orderId._(r'order_id'),
+  buyer._(r'buyer'),
+  barcode._(r'barcode'),
+  tracking._(r'tracking'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSearchResponseTopMatchedEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const id = GetSearchResponseTopMatchedEnum._(r'id');
-  static const brand = GetSearchResponseTopMatchedEnum._(r'brand');
-  static const email = GetSearchResponseTopMatchedEnum._(r'email');
-  static const text = GetSearchResponseTopMatchedEnum._(r'text');
-  static const sku = GetSearchResponseTopMatchedEnum._(r'sku');
-  static const listingId = GetSearchResponseTopMatchedEnum._(r'listing_id');
-  static const title = GetSearchResponseTopMatchedEnum._(r'title');
-  static const orderId = GetSearchResponseTopMatchedEnum._(r'order_id');
-  static const url = GetSearchResponseTopMatchedEnum._(r'url');
-  static const buyer = GetSearchResponseTopMatchedEnum._(r'buyer');
-  static const barcode = GetSearchResponseTopMatchedEnum._(r'barcode');
-  static const tracking = GetSearchResponseTopMatchedEnum._(r'tracking');
+  /// Returns the instance of [GetSearchResponseTopMatchedEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSearchResponseTopMatchedEnum? fromJson(dynamic value) => GetSearchResponseTopMatchedEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSearchResponseTopMatchedEnum].
-  static const values = <GetSearchResponseTopMatchedEnum>[
-    id,
-    brand,
-    email,
-    text,
-    sku,
-    listingId,
-    title,
-    orderId,
-    url,
-    buyer,
-    barcode,
-    tracking,
-  ];
-
-  static GetSearchResponseTopMatchedEnum fromJson(dynamic value) =>
-    GetSearchResponseTopMatchedEnumTypeTransformer().decode(value);
-
-  static List<GetSearchResponseTopMatchedEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSearchResponseTopMatchedEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSearchResponseTopMatchedEnum>[];
+  /// Returns a [List] containing instances of [GetSearchResponseTopMatchedEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSearchResponseTopMatchedEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSearchResponseTopMatchedEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSearchResponseTopMatchedEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSearchResponseTopMatchedEnum] to String,
@@ -337,9 +389,10 @@ class GetSearchResponseTopMatchedEnumTypeTransformer {
 
   const GetSearchResponseTopMatchedEnumTypeTransformer._();
 
-  String encode(GetSearchResponseTopMatchedEnum data) => data.value;
+  String encode(GetSearchResponseTopMatchedEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSearchResponseTopMatchedEnum.
+  /// Returns the instance of [GetSearchResponseTopMatchedEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -347,23 +400,26 @@ class GetSearchResponseTopMatchedEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSearchResponseTopMatchedEnum decode(dynamic data, {bool allowNull}) {
+  GetSearchResponseTopMatchedEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSearchResponseTopMatchedEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'url': return GetSearchResponseTopMatchedEnum.url;
         case r'id': return GetSearchResponseTopMatchedEnum.id;
         case r'brand': return GetSearchResponseTopMatchedEnum.brand;
         case r'email': return GetSearchResponseTopMatchedEnum.email;
         case r'text': return GetSearchResponseTopMatchedEnum.text;
+        case r'title': return GetSearchResponseTopMatchedEnum.title;
         case r'sku': return GetSearchResponseTopMatchedEnum.sku;
         case r'listing_id': return GetSearchResponseTopMatchedEnum.listingId;
-        case r'title': return GetSearchResponseTopMatchedEnum.title;
         case r'order_id': return GetSearchResponseTopMatchedEnum.orderId;
-        case r'url': return GetSearchResponseTopMatchedEnum.url;
         case r'buyer': return GetSearchResponseTopMatchedEnum.buyer;
         case r'barcode': return GetSearchResponseTopMatchedEnum.barcode;
         case r'tracking': return GetSearchResponseTopMatchedEnum.tracking;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -371,8 +427,8 @@ class GetSearchResponseTopMatchedEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSearchResponseTopMatchedEnumTypeTransformer] instance.
-  static GetSearchResponseTopMatchedEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSearchResponseTopMatchedEnumTypeTransformer? _instance;
 }
 
 

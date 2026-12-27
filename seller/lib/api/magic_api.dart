@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class MagicApi {
-  MagicApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  MagicApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,24 +23,18 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [String] decisionId (required):
-  Future<Response> createMagicAutoDecisionUndoWithHttpInfo(String decisionId,) async {
-    // Verify required params are set.
-    if (decisionId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: decisionId');
-    }
-
+  Future<Response> createMagicAutoDecisionUndoWithHttpInfo(String decisionId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/auto/decisions/{decisionId}/undo'
       .replaceAll('{decisionId}', decisionId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -51,8 +45,8 @@ class MagicApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -61,19 +55,19 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [String] decisionId (required):
-  Future<CreateMagicAutoDecisionUndoResponse> createMagicAutoDecisionUndo(String decisionId,) async {
-    final response = await createMagicAutoDecisionUndoWithHttpInfo(decisionId,);
+  Future<CreateMagicAutoDecisionUndoResponse?> createMagicAutoDecisionUndo(String decisionId, { Future<void>? abortTrigger, }) async {
+    final response = await createMagicAutoDecisionUndoWithHttpInfo(decisionId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMagicAutoDecisionUndoResponse',) as CreateMagicAutoDecisionUndoResponse;
     
     }
-    return Future<CreateMagicAutoDecisionUndoResponse>.value();
+    return null;
   }
 
   /// Scan one item and match it automatically (drafts only, never publishes).
@@ -83,23 +77,17 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [CreateMagicAutoItemRequest] createMagicAutoItemRequest (required):
-  Future<Response> createMagicAutoItemWithHttpInfo(CreateMagicAutoItemRequest createMagicAutoItemRequest,) async {
-    // Verify required params are set.
-    if (createMagicAutoItemRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMagicAutoItemRequest');
-    }
-
+  Future<Response> createMagicAutoItemWithHttpInfo(CreateMagicAutoItemRequest createMagicAutoItemRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/auto/items';
 
     // ignore: prefer_final_locals
-    Object postBody = createMagicAutoItemRequest;
+    Object? postBody = createMagicAutoItemRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -110,8 +98,8 @@ class MagicApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -120,19 +108,19 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [CreateMagicAutoItemRequest] createMagicAutoItemRequest (required):
-  Future<CreateMagicAutoItemResponse> createMagicAutoItem(CreateMagicAutoItemRequest createMagicAutoItemRequest,) async {
-    final response = await createMagicAutoItemWithHttpInfo(createMagicAutoItemRequest,);
+  Future<CreateMagicAutoItemResponse?> createMagicAutoItem(CreateMagicAutoItemRequest createMagicAutoItemRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createMagicAutoItemWithHttpInfo(createMagicAutoItemRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMagicAutoItemResponse',) as CreateMagicAutoItemResponse;
     
     }
-    return Future<CreateMagicAutoItemResponse>.value();
+    return null;
   }
 
   /// Score a Magic List run automatically; a confident match in auto mode becomes a draft.
@@ -144,24 +132,18 @@ class MagicApi {
   /// * [String] runId (required):
   ///
   /// * [CreateMagicAutoRunRequest] createMagicAutoRunRequest:
-  Future<Response> createMagicAutoRunWithHttpInfo(String runId, { CreateMagicAutoRunRequest createMagicAutoRunRequest, }) async {
-    // Verify required params are set.
-    if (runId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: runId');
-    }
-
+  Future<Response> createMagicAutoRunWithHttpInfo(String runId, { CreateMagicAutoRunRequest? createMagicAutoRunRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/auto/runs/{runId}'
       .replaceAll('{runId}', runId);
 
     // ignore: prefer_final_locals
-    Object postBody = createMagicAutoRunRequest;
+    Object? postBody = createMagicAutoRunRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -172,8 +154,8 @@ class MagicApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -184,19 +166,19 @@ class MagicApi {
   /// * [String] runId (required):
   ///
   /// * [CreateMagicAutoRunRequest] createMagicAutoRunRequest:
-  Future<CreateMagicAutoRunResponse> createMagicAutoRun(String runId, { CreateMagicAutoRunRequest createMagicAutoRunRequest, }) async {
-    final response = await createMagicAutoRunWithHttpInfo(runId,  createMagicAutoRunRequest: createMagicAutoRunRequest, );
+  Future<CreateMagicAutoRunResponse?> createMagicAutoRun(String runId, { CreateMagicAutoRunRequest? createMagicAutoRunRequest, Future<void>? abortTrigger, }) async {
+    final response = await createMagicAutoRunWithHttpInfo(runId, createMagicAutoRunRequest: createMagicAutoRunRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMagicAutoRunResponse',) as CreateMagicAutoRunResponse;
     
     }
-    return Future<CreateMagicAutoRunResponse>.value();
+    return null;
   }
 
   /// Record a seller swipe session (kept and rejected match keys) for a Magic List run.
@@ -208,24 +190,18 @@ class MagicApi {
   /// * [String] runId (required):
   ///
   /// * [CreateMagicAutoRunSwipeRequest] createMagicAutoRunSwipeRequest:
-  Future<Response> createMagicAutoRunSwipeWithHttpInfo(String runId, { CreateMagicAutoRunSwipeRequest createMagicAutoRunSwipeRequest, }) async {
-    // Verify required params are set.
-    if (runId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: runId');
-    }
-
+  Future<Response> createMagicAutoRunSwipeWithHttpInfo(String runId, { CreateMagicAutoRunSwipeRequest? createMagicAutoRunSwipeRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/auto/runs/{runId}/swipes'
       .replaceAll('{runId}', runId);
 
     // ignore: prefer_final_locals
-    Object postBody = createMagicAutoRunSwipeRequest;
+    Object? postBody = createMagicAutoRunSwipeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -236,8 +212,8 @@ class MagicApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -248,45 +224,39 @@ class MagicApi {
   /// * [String] runId (required):
   ///
   /// * [CreateMagicAutoRunSwipeRequest] createMagicAutoRunSwipeRequest:
-  Future<CreateMagicAutoRunSwipeResponse> createMagicAutoRunSwipe(String runId, { CreateMagicAutoRunSwipeRequest createMagicAutoRunSwipeRequest, }) async {
-    final response = await createMagicAutoRunSwipeWithHttpInfo(runId,  createMagicAutoRunSwipeRequest: createMagicAutoRunSwipeRequest, );
+  Future<CreateMagicAutoRunSwipeResponse?> createMagicAutoRunSwipe(String runId, { CreateMagicAutoRunSwipeRequest? createMagicAutoRunSwipeRequest, Future<void>? abortTrigger, }) async {
+    final response = await createMagicAutoRunSwipeWithHttpInfo(runId, createMagicAutoRunSwipeRequest: createMagicAutoRunSwipeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMagicAutoRunSwipeResponse',) as CreateMagicAutoRunSwipeResponse;
     
     }
-    return Future<CreateMagicAutoRunSwipeResponse>.value();
+    return null;
   }
 
-  /// Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
+  /// Run a Magic List scan from photos (imageUrls) or a retail product link (retailUrl: its photos and title stand in for yours; the reply carries retailProduct). Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default. Optional photos ([{ url, role }], role = front | back | tag | label | sole | side | top | box | detail | flaw) says what each photo shows so tags and labels are read for text first; optional condition (new | like_new | good | fair | poor) marks comps of the same condition and puts them first. The reply adds kind, photoSlots, condition and readText, and every topHits entry carries conditionClass, conditionLabel and conditionMatch.
   ///
   /// Note: This method returns the HTTP [Response].
   ///
   /// Parameters:
   ///
   /// * [CreateMagicScanRequest] createMagicScanRequest (required):
-  Future<Response> createMagicScanWithHttpInfo(CreateMagicScanRequest createMagicScanRequest,) async {
-    // Verify required params are set.
-    if (createMagicScanRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMagicScanRequest');
-    }
-
+  Future<Response> createMagicScanWithHttpInfo(CreateMagicScanRequest createMagicScanRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/scan';
 
     // ignore: prefer_final_locals
-    Object postBody = createMagicScanRequest;
+    Object? postBody = createMagicScanRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -297,29 +267,29 @@ class MagicApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
-  /// Run a Magic List image scan. Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default.
+  /// Run a Magic List scan from photos (imageUrls) or a retail product link (retailUrl: its photos and title stand in for yours; the reply carries retailProduct). Optional matchMode (off | auto | review_all) sets this scan's automated matching; omitted = your remembered default. Optional photos ([{ url, role }], role = front | back | tag | label | sole | side | top | box | detail | flaw) says what each photo shows so tags and labels are read for text first; optional condition (new | like_new | good | fair | poor) marks comps of the same condition and puts them first. The reply adds kind, photoSlots, condition and readText, and every topHits entry carries conditionClass, conditionLabel and conditionMatch.
   ///
   /// Parameters:
   ///
   /// * [CreateMagicScanRequest] createMagicScanRequest (required):
-  Future<CreateMagicScanResponse> createMagicScan(CreateMagicScanRequest createMagicScanRequest,) async {
-    final response = await createMagicScanWithHttpInfo(createMagicScanRequest,);
+  Future<CreateMagicScanResponse?> createMagicScan(CreateMagicScanRequest createMagicScanRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createMagicScanWithHttpInfo(createMagicScanRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMagicScanResponse',) as CreateMagicScanResponse;
     
     }
-    return Future<CreateMagicScanResponse>.value();
+    return null;
   }
 
   /// Synthesize a draft from confirmed matches.
@@ -331,27 +301,18 @@ class MagicApi {
   /// * [String] runId (required):
   ///
   /// * [CreateMagicScanSynthesizeRequest] createMagicScanSynthesizeRequest (required):
-  Future<Response> createMagicScanSynthesizeWithHttpInfo(String runId, CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest,) async {
-    // Verify required params are set.
-    if (runId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: runId');
-    }
-    if (createMagicScanSynthesizeRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createMagicScanSynthesizeRequest');
-    }
-
+  Future<Response> createMagicScanSynthesizeWithHttpInfo(String runId, CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/scan/{runId}/synthesize'
       .replaceAll('{runId}', runId);
 
     // ignore: prefer_final_locals
-    Object postBody = createMagicScanSynthesizeRequest;
+    Object? postBody = createMagicScanSynthesizeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -362,8 +323,8 @@ class MagicApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -374,19 +335,19 @@ class MagicApi {
   /// * [String] runId (required):
   ///
   /// * [CreateMagicScanSynthesizeRequest] createMagicScanSynthesizeRequest (required):
-  Future<CreateMagicScanSynthesizeResponse> createMagicScanSynthesize(String runId, CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest,) async {
-    final response = await createMagicScanSynthesizeWithHttpInfo(runId, createMagicScanSynthesizeRequest,);
+  Future<CreateMagicScanSynthesizeResponse?> createMagicScanSynthesize(String runId, CreateMagicScanSynthesizeRequest createMagicScanSynthesizeRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createMagicScanSynthesizeWithHttpInfo(runId, createMagicScanSynthesizeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateMagicScanSynthesizeResponse',) as CreateMagicScanSynthesizeResponse;
     
     }
-    return Future<CreateMagicScanSynthesizeResponse>.value();
+    return null;
   }
 
   /// The seller’s Magic List automated-matching mode.
@@ -394,18 +355,17 @@ class MagicApi {
   /// mode: off (every match is swiped by hand), auto (confident matches become DRAFTS on their own, never published, always undoable) or review_all (Crossly pre-marks its picks; the seller confirms). Default review_all.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getMagicAutoSettingWithHttpInfo() async {
+  Future<Response> getMagicAutoSettingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/auto/settings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -416,27 +376,27 @@ class MagicApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The seller’s Magic List automated-matching mode.
   ///
   /// mode: off (every match is swiped by hand), auto (confident matches become DRAFTS on their own, never published, always undoable) or review_all (Crossly pre-marks its picks; the seller confirms). Default review_all.
-  Future<GetMagicAutoSettingResponse> getMagicAutoSetting() async {
-    final response = await getMagicAutoSettingWithHttpInfo();
+  Future<GetMagicAutoSettingResponse?> getMagicAutoSetting({ Future<void>? abortTrigger, }) async {
+    final response = await getMagicAutoSettingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetMagicAutoSettingResponse',) as GetMagicAutoSettingResponse;
     
     }
-    return Future<GetMagicAutoSettingResponse>.value();
+    return null;
   }
 
   /// Get a synthesized Magic List draft.
@@ -446,24 +406,18 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [String] draftId (required):
-  Future<Response> getMagicDraftWithHttpInfo(String draftId,) async {
-    // Verify required params are set.
-    if (draftId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: draftId');
-    }
-
+  Future<Response> getMagicDraftWithHttpInfo(String draftId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/drafts/{draftId}'
       .replaceAll('{draftId}', draftId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -474,8 +428,8 @@ class MagicApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -484,19 +438,19 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [String] draftId (required):
-  Future<GetMagicDraftResponse> getMagicDraft(String draftId,) async {
-    final response = await getMagicDraftWithHttpInfo(draftId,);
+  Future<GetMagicDraftResponse?> getMagicDraft(String draftId, { Future<void>? abortTrigger, }) async {
+    final response = await getMagicDraftWithHttpInfo(draftId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetMagicDraftResponse',) as GetMagicDraftResponse;
     
     }
-    return Future<GetMagicDraftResponse>.value();
+    return null;
   }
 
   /// Every match decision round (automated and seller) for a Magic List run.
@@ -506,24 +460,18 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [String] runId (required):
-  Future<Response> listMagicAutoRunDecisionsWithHttpInfo(String runId,) async {
-    // Verify required params are set.
-    if (runId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: runId');
-    }
-
+  Future<Response> listMagicAutoRunDecisionsWithHttpInfo(String runId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/auto/runs/{runId}/decisions'
       .replaceAll('{runId}', runId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -534,8 +482,8 @@ class MagicApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -544,36 +492,35 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [String] runId (required):
-  Future<ListMagicAutoRunDecisionsResponse> listMagicAutoRunDecisions(String runId,) async {
-    final response = await listMagicAutoRunDecisionsWithHttpInfo(runId,);
+  Future<ListMagicAutoRunDecisionsResponse?> listMagicAutoRunDecisions(String runId, { Future<void>? abortTrigger, }) async {
+    final response = await listMagicAutoRunDecisionsWithHttpInfo(runId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMagicAutoRunDecisionsResponse',) as ListMagicAutoRunDecisionsResponse;
     
     }
-    return Future<ListMagicAutoRunDecisionsResponse>.value();
+    return null;
   }
 
   /// Recent Magic List scans for this seller.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listMagicRecentWithHttpInfo() async {
+  Future<Response> listMagicRecentWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/recent';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -584,25 +531,25 @@ class MagicApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Recent Magic List scans for this seller.
-  Future<ListMagicRecentResponse> listMagicRecent() async {
-    final response = await listMagicRecentWithHttpInfo();
+  Future<ListMagicRecentResponse?> listMagicRecent({ Future<void>? abortTrigger, }) async {
+    final response = await listMagicRecentWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListMagicRecentResponse',) as ListMagicRecentResponse;
     
     }
-    return Future<ListMagicRecentResponse>.value();
+    return null;
   }
 
   /// Set the Magic List automated-matching mode (off | auto | review_all).
@@ -612,23 +559,17 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [GetMagicAutoSettingResponse] getMagicAutoSettingResponse (required):
-  Future<Response> updateMagicAutoSettingWithHttpInfo(GetMagicAutoSettingResponse getMagicAutoSettingResponse,) async {
-    // Verify required params are set.
-    if (getMagicAutoSettingResponse == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: getMagicAutoSettingResponse');
-    }
-
+  Future<Response> updateMagicAutoSettingWithHttpInfo(GetMagicAutoSettingResponse getMagicAutoSettingResponse, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/magic/auto/settings';
 
     // ignore: prefer_final_locals
-    Object postBody = getMagicAutoSettingResponse;
+    Object? postBody = getMagicAutoSettingResponse;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -639,8 +580,8 @@ class MagicApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -649,18 +590,18 @@ class MagicApi {
   /// Parameters:
   ///
   /// * [GetMagicAutoSettingResponse] getMagicAutoSettingResponse (required):
-  Future<GetMagicAutoSettingResponse> updateMagicAutoSetting(GetMagicAutoSettingResponse getMagicAutoSettingResponse,) async {
-    final response = await updateMagicAutoSettingWithHttpInfo(getMagicAutoSettingResponse,);
+  Future<GetMagicAutoSettingResponse?> updateMagicAutoSetting(GetMagicAutoSettingResponse getMagicAutoSettingResponse, { Future<void>? abortTrigger, }) async {
+    final response = await updateMagicAutoSettingWithHttpInfo(getMagicAutoSettingResponse, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetMagicAutoSettingResponse',) as GetMagicAutoSettingResponse;
     
     }
-    return Future<GetMagicAutoSettingResponse>.value();
+    return null;
   }
 }

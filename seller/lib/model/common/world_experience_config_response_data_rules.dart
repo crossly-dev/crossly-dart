@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,95 +13,126 @@ part of openapi.api;
 class WorldExperienceConfigResponseDataRules {
   /// Returns a new [WorldExperienceConfigResponseDataRules] instance.
   WorldExperienceConfigResponseDataRules({
-    @required this.id,
+    required this.id,
     this.description,
-    @required this.when,
+    required this.when_,
     this.values = const {},
   });
 
   String id;
 
-  String description;
+  String? description;
 
-  ListWorldExperienceExperimentsItemTargeting when;
+  ListWorldExperienceExperimentsItemTargeting when_;
 
   Map<String, Object> values;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is WorldExperienceConfigResponseDataRules &&
-     other.id == id &&
-     other.description == description &&
-     other.when == when &&
-     other.values == values;
+    other.id == id &&
+    other.description == description &&
+    other.when_ == when_ &&
+    _deepEquality.equals(other.values, values);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (when == null ? 0 : when.hashCode) +
-    (values == null ? 0 : values.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (when_.hashCode) +
+    (values.hashCode);
 
   @override
-  String toString() => 'WorldExperienceConfigResponseDataRules[id=$id, description=$description, when=$when, values=$values]';
+  String toString() => 'WorldExperienceConfigResponseDataRules[id=$id, description=$description, when_=$when_, values=$values]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-    if (description != null) {
-      json[r'description'] = description;
+      json[r'id'] = this.id;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-      json[r'when'] = when;
-      json[r'values'] = values;
+      json[r'when'] = this.when_;
+      json[r'values'] = this.values;
     return json;
   }
 
   /// Returns a new [WorldExperienceConfigResponseDataRules] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static WorldExperienceConfigResponseDataRules fromJson(dynamic value) {
+  static WorldExperienceConfigResponseDataRules? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "WorldExperienceConfigResponseDataRules[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "WorldExperienceConfigResponseDataRules[id]" has a null value in JSON.');
+        assert(json.containsKey(r'when'), 'Required key "WorldExperienceConfigResponseDataRules[when]" is missing from JSON.');
+        assert(json[r'when'] != null, 'Required key "WorldExperienceConfigResponseDataRules[when]" has a null value in JSON.');
+        assert(json.containsKey(r'values'), 'Required key "WorldExperienceConfigResponseDataRules[values]" is missing from JSON.');
+        assert(json[r'values'] != null, 'Required key "WorldExperienceConfigResponseDataRules[values]" has a null value in JSON.');
+        return true;
+      }());
+
       return WorldExperienceConfigResponseDataRules(
-        id: mapValueOfType<String>(json, r'id'),
+        id: mapValueOfType<String>(json, r'id')!,
         description: mapValueOfType<String>(json, r'description'),
-        when: ListWorldExperienceExperimentsItemTargeting.fromJson(json[r'when']),
-        values: mapValueOfType<Map<String, Object>>(json, r'values'),
+        when_: ListWorldExperienceExperimentsItemTargeting.fromJson(json[r'when'])!,
+        values: mapCastOfType<String, Object>(json, r'values')!,
       );
     }
     return null;
   }
 
-  static List<WorldExperienceConfigResponseDataRules> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(WorldExperienceConfigResponseDataRules.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <WorldExperienceConfigResponseDataRules>[];
+  static List<WorldExperienceConfigResponseDataRules> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <WorldExperienceConfigResponseDataRules>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = WorldExperienceConfigResponseDataRules.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, WorldExperienceConfigResponseDataRules> mapFromJson(dynamic json) {
     final map = <String, WorldExperienceConfigResponseDataRules>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = WorldExperienceConfigResponseDataRules.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = WorldExperienceConfigResponseDataRules.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of WorldExperienceConfigResponseDataRules-objects as value to a dart map
-  static Map<String, List<WorldExperienceConfigResponseDataRules>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<WorldExperienceConfigResponseDataRules>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<WorldExperienceConfigResponseDataRules>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = WorldExperienceConfigResponseDataRules.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = WorldExperienceConfigResponseDataRules.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'when',
+    'values',
+  };
 }
 

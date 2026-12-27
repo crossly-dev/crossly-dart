@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetIntegrationSupabaseResponseData {
   /// Returns a new [GetIntegrationSupabaseResponseData] instance.
   GetIntegrationSupabaseResponseData({
-    @required this.configured,
-    @required this.status,
+    required this.configured,
+    required this.status,
     this.project,
-    @required this.schema,
+    required this.schema,
     this.schemaVersion,
     this.connectedAt,
     this.lastSyncAt,
@@ -32,93 +32,111 @@ class GetIntegrationSupabaseResponseData {
 
   GetIntegrationSupabaseResponseDataStatusEnum status;
 
-  GetIntegrationSupabaseResponseDataProject project;
+  GetIntegrationSupabaseResponseDataProject? project;
 
   String schema;
 
   /// The `crossly` schema version set up in the project (null before the first setup).
-  num schemaVersion;
+  num? schemaVersion;
 
-  String connectedAt;
+  String? connectedAt;
 
-  String lastSyncAt;
+  String? lastSyncAt;
 
-  String lastFullSyncAt;
+  String? lastFullSyncAt;
 
-  GetIntegrationSupabaseResponseDataLastSyncModeEnum lastSyncMode;
+  GetIntegrationSupabaseResponseDataLastSyncModeEnum? lastSyncMode;
 
-  GetIntegrationSupabaseResponseDataCounts counts;
+  GetIntegrationSupabaseResponseDataCounts? counts;
 
   /// One sanitized line, never upstream text.
-  String lastError;
+  String? lastError;
 
-  String lastErrorAt;
+  String? lastErrorAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetIntegrationSupabaseResponseData &&
-     other.configured == configured &&
-     other.status == status &&
-     other.project == project &&
-     other.schema == schema &&
-     other.schemaVersion == schemaVersion &&
-     other.connectedAt == connectedAt &&
-     other.lastSyncAt == lastSyncAt &&
-     other.lastFullSyncAt == lastFullSyncAt &&
-     other.lastSyncMode == lastSyncMode &&
-     other.counts == counts &&
-     other.lastError == lastError &&
-     other.lastErrorAt == lastErrorAt;
+    other.configured == configured &&
+    other.status == status &&
+    other.project == project &&
+    other.schema == schema &&
+    other.schemaVersion == schemaVersion &&
+    other.connectedAt == connectedAt &&
+    other.lastSyncAt == lastSyncAt &&
+    other.lastFullSyncAt == lastFullSyncAt &&
+    other.lastSyncMode == lastSyncMode &&
+    other.counts == counts &&
+    other.lastError == lastError &&
+    other.lastErrorAt == lastErrorAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (configured == null ? 0 : configured.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (project == null ? 0 : project.hashCode) +
-    (schema == null ? 0 : schema.hashCode) +
-    (schemaVersion == null ? 0 : schemaVersion.hashCode) +
-    (connectedAt == null ? 0 : connectedAt.hashCode) +
-    (lastSyncAt == null ? 0 : lastSyncAt.hashCode) +
-    (lastFullSyncAt == null ? 0 : lastFullSyncAt.hashCode) +
-    (lastSyncMode == null ? 0 : lastSyncMode.hashCode) +
-    (counts == null ? 0 : counts.hashCode) +
-    (lastError == null ? 0 : lastError.hashCode) +
-    (lastErrorAt == null ? 0 : lastErrorAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (configured.hashCode) +
+    (status.hashCode) +
+    (project == null ? 0 : project!.hashCode) +
+    (schema.hashCode) +
+    (schemaVersion == null ? 0 : schemaVersion!.hashCode) +
+    (connectedAt == null ? 0 : connectedAt!.hashCode) +
+    (lastSyncAt == null ? 0 : lastSyncAt!.hashCode) +
+    (lastFullSyncAt == null ? 0 : lastFullSyncAt!.hashCode) +
+    (lastSyncMode == null ? 0 : lastSyncMode!.hashCode) +
+    (counts == null ? 0 : counts!.hashCode) +
+    (lastError == null ? 0 : lastError!.hashCode) +
+    (lastErrorAt == null ? 0 : lastErrorAt!.hashCode);
 
   @override
   String toString() => 'GetIntegrationSupabaseResponseData[configured=$configured, status=$status, project=$project, schema=$schema, schemaVersion=$schemaVersion, connectedAt=$connectedAt, lastSyncAt=$lastSyncAt, lastFullSyncAt=$lastFullSyncAt, lastSyncMode=$lastSyncMode, counts=$counts, lastError=$lastError, lastErrorAt=$lastErrorAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'configured'] = configured;
-      json[r'status'] = status;
-    if (project != null) {
-      json[r'project'] = project;
+      json[r'configured'] = this.configured;
+      json[r'status'] = this.status;
+    if (this.project != null) {
+      json[r'project'] = this.project;
+    } else {
+      json[r'project'] = null;
     }
-      json[r'schema'] = schema;
-    if (schemaVersion != null) {
-      json[r'schemaVersion'] = schemaVersion;
+      json[r'schema'] = this.schema;
+    if (this.schemaVersion != null) {
+      json[r'schemaVersion'] = this.schemaVersion;
+    } else {
+      json[r'schemaVersion'] = null;
     }
-    if (connectedAt != null) {
-      json[r'connectedAt'] = connectedAt;
+    if (this.connectedAt != null) {
+      json[r'connectedAt'] = this.connectedAt;
+    } else {
+      json[r'connectedAt'] = null;
     }
-    if (lastSyncAt != null) {
-      json[r'lastSyncAt'] = lastSyncAt;
+    if (this.lastSyncAt != null) {
+      json[r'lastSyncAt'] = this.lastSyncAt;
+    } else {
+      json[r'lastSyncAt'] = null;
     }
-    if (lastFullSyncAt != null) {
-      json[r'lastFullSyncAt'] = lastFullSyncAt;
+    if (this.lastFullSyncAt != null) {
+      json[r'lastFullSyncAt'] = this.lastFullSyncAt;
+    } else {
+      json[r'lastFullSyncAt'] = null;
     }
-    if (lastSyncMode != null) {
-      json[r'lastSyncMode'] = lastSyncMode;
+    if (this.lastSyncMode != null) {
+      json[r'lastSyncMode'] = this.lastSyncMode;
+    } else {
+      json[r'lastSyncMode'] = null;
     }
-    if (counts != null) {
-      json[r'counts'] = counts;
+    if (this.counts != null) {
+      json[r'counts'] = this.counts;
+    } else {
+      json[r'counts'] = null;
     }
-    if (lastError != null) {
-      json[r'lastError'] = lastError;
+    if (this.lastError != null) {
+      json[r'lastError'] = this.lastError;
+    } else {
+      json[r'lastError'] = null;
     }
-    if (lastErrorAt != null) {
-      json[r'lastErrorAt'] = lastErrorAt;
+    if (this.lastErrorAt != null) {
+      json[r'lastErrorAt'] = this.lastErrorAt;
+    } else {
+      json[r'lastErrorAt'] = null;
     }
     return json;
   }
@@ -126,17 +144,31 @@ class GetIntegrationSupabaseResponseData {
   /// Returns a new [GetIntegrationSupabaseResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetIntegrationSupabaseResponseData fromJson(dynamic value) {
+  static GetIntegrationSupabaseResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'configured'), 'Required key "GetIntegrationSupabaseResponseData[configured]" is missing from JSON.');
+        assert(json[r'configured'] != null, 'Required key "GetIntegrationSupabaseResponseData[configured]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetIntegrationSupabaseResponseData[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetIntegrationSupabaseResponseData[status]" has a null value in JSON.');
+        assert(json.containsKey(r'schema'), 'Required key "GetIntegrationSupabaseResponseData[schema]" is missing from JSON.');
+        assert(json[r'schema'] != null, 'Required key "GetIntegrationSupabaseResponseData[schema]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetIntegrationSupabaseResponseData(
-        configured: mapValueOfType<bool>(json, r'configured'),
-        status: GetIntegrationSupabaseResponseDataStatusEnum.fromJson(json[r'status']),
+        configured: mapValueOfType<bool>(json, r'configured')!,
+        status: GetIntegrationSupabaseResponseDataStatusEnum.fromJson(json[r'status'])!,
         project: GetIntegrationSupabaseResponseDataProject.fromJson(json[r'project']),
-        schema: mapValueOfType<String>(json, r'schema'),
+        schema: mapValueOfType<String>(json, r'schema')!,
         schemaVersion: json[r'schemaVersion'] == null
-          ? null
-          : num.parse(json[r'schemaVersion'].toString()),
+            ? null
+            : num.parse('${json[r'schemaVersion']}'),
         connectedAt: mapValueOfType<String>(json, r'connectedAt'),
         lastSyncAt: mapValueOfType<String>(json, r'lastSyncAt'),
         lastFullSyncAt: mapValueOfType<String>(json, r'lastFullSyncAt'),
@@ -149,72 +181,92 @@ class GetIntegrationSupabaseResponseData {
     return null;
   }
 
-  static List<GetIntegrationSupabaseResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetIntegrationSupabaseResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetIntegrationSupabaseResponseData>[];
+  static List<GetIntegrationSupabaseResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetIntegrationSupabaseResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetIntegrationSupabaseResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetIntegrationSupabaseResponseData> mapFromJson(dynamic json) {
     final map = <String, GetIntegrationSupabaseResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetIntegrationSupabaseResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetIntegrationSupabaseResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetIntegrationSupabaseResponseData-objects as value to a dart map
-  static Map<String, List<GetIntegrationSupabaseResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetIntegrationSupabaseResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetIntegrationSupabaseResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetIntegrationSupabaseResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetIntegrationSupabaseResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'configured',
+    'status',
+    'schema',
+  };
 }
 
 
-class GetIntegrationSupabaseResponseDataStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetIntegrationSupabaseResponseDataStatusEnum._(this.value);
+enum GetIntegrationSupabaseResponseDataStatusEnum {
+  active._(r'active'),
+  revoked._(r'revoked'),
+  notConnected._(r'not_connected'),
+  chooseProject._(r'choose_project'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetIntegrationSupabaseResponseDataStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = GetIntegrationSupabaseResponseDataStatusEnum._(r'active');
-  static const revoked = GetIntegrationSupabaseResponseDataStatusEnum._(r'revoked');
-  static const notConnected = GetIntegrationSupabaseResponseDataStatusEnum._(r'not_connected');
-  static const chooseProject = GetIntegrationSupabaseResponseDataStatusEnum._(r'choose_project');
+  /// Returns the instance of [GetIntegrationSupabaseResponseDataStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetIntegrationSupabaseResponseDataStatusEnum? fromJson(dynamic value) => GetIntegrationSupabaseResponseDataStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetIntegrationSupabaseResponseDataStatusEnum].
-  static const values = <GetIntegrationSupabaseResponseDataStatusEnum>[
-    active,
-    revoked,
-    notConnected,
-    chooseProject,
-  ];
-
-  static GetIntegrationSupabaseResponseDataStatusEnum fromJson(dynamic value) =>
-    GetIntegrationSupabaseResponseDataStatusEnumTypeTransformer().decode(value);
-
-  static List<GetIntegrationSupabaseResponseDataStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetIntegrationSupabaseResponseDataStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetIntegrationSupabaseResponseDataStatusEnum>[];
+  /// Returns a [List] containing instances of [GetIntegrationSupabaseResponseDataStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetIntegrationSupabaseResponseDataStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetIntegrationSupabaseResponseDataStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetIntegrationSupabaseResponseDataStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetIntegrationSupabaseResponseDataStatusEnum] to String,
@@ -224,9 +276,10 @@ class GetIntegrationSupabaseResponseDataStatusEnumTypeTransformer {
 
   const GetIntegrationSupabaseResponseDataStatusEnumTypeTransformer._();
 
-  String encode(GetIntegrationSupabaseResponseDataStatusEnum data) => data.value;
+  String encode(GetIntegrationSupabaseResponseDataStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetIntegrationSupabaseResponseDataStatusEnum.
+  /// Returns the instance of [GetIntegrationSupabaseResponseDataStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -234,15 +287,18 @@ class GetIntegrationSupabaseResponseDataStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetIntegrationSupabaseResponseDataStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetIntegrationSupabaseResponseDataStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetIntegrationSupabaseResponseDataStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return GetIntegrationSupabaseResponseDataStatusEnum.active;
         case r'revoked': return GetIntegrationSupabaseResponseDataStatusEnum.revoked;
         case r'not_connected': return GetIntegrationSupabaseResponseDataStatusEnum.notConnected;
         case r'choose_project': return GetIntegrationSupabaseResponseDataStatusEnum.chooseProject;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -250,40 +306,47 @@ class GetIntegrationSupabaseResponseDataStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetIntegrationSupabaseResponseDataStatusEnumTypeTransformer] instance.
-  static GetIntegrationSupabaseResponseDataStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetIntegrationSupabaseResponseDataStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class GetIntegrationSupabaseResponseDataLastSyncModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetIntegrationSupabaseResponseDataLastSyncModeEnum._(this.value);
+enum GetIntegrationSupabaseResponseDataLastSyncModeEnum {
+  full._(r'full'),
+  incremental._(r'incremental'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetIntegrationSupabaseResponseDataLastSyncModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const full = GetIntegrationSupabaseResponseDataLastSyncModeEnum._(r'full');
-  static const incremental = GetIntegrationSupabaseResponseDataLastSyncModeEnum._(r'incremental');
+  /// Returns the instance of [GetIntegrationSupabaseResponseDataLastSyncModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetIntegrationSupabaseResponseDataLastSyncModeEnum? fromJson(dynamic value) => GetIntegrationSupabaseResponseDataLastSyncModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetIntegrationSupabaseResponseDataLastSyncModeEnum].
-  static const values = <GetIntegrationSupabaseResponseDataLastSyncModeEnum>[
-    full,
-    incremental,
-  ];
-
-  static GetIntegrationSupabaseResponseDataLastSyncModeEnum fromJson(dynamic value) =>
-    GetIntegrationSupabaseResponseDataLastSyncModeEnumTypeTransformer().decode(value);
-
-  static List<GetIntegrationSupabaseResponseDataLastSyncModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetIntegrationSupabaseResponseDataLastSyncModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetIntegrationSupabaseResponseDataLastSyncModeEnum>[];
+  /// Returns a [List] containing instances of [GetIntegrationSupabaseResponseDataLastSyncModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetIntegrationSupabaseResponseDataLastSyncModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetIntegrationSupabaseResponseDataLastSyncModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetIntegrationSupabaseResponseDataLastSyncModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetIntegrationSupabaseResponseDataLastSyncModeEnum] to String,
@@ -293,9 +356,10 @@ class GetIntegrationSupabaseResponseDataLastSyncModeEnumTypeTransformer {
 
   const GetIntegrationSupabaseResponseDataLastSyncModeEnumTypeTransformer._();
 
-  String encode(GetIntegrationSupabaseResponseDataLastSyncModeEnum data) => data.value;
+  String encode(GetIntegrationSupabaseResponseDataLastSyncModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetIntegrationSupabaseResponseDataLastSyncModeEnum.
+  /// Returns the instance of [GetIntegrationSupabaseResponseDataLastSyncModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -303,13 +367,16 @@ class GetIntegrationSupabaseResponseDataLastSyncModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetIntegrationSupabaseResponseDataLastSyncModeEnum decode(dynamic data, {bool allowNull}) {
+  GetIntegrationSupabaseResponseDataLastSyncModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetIntegrationSupabaseResponseDataLastSyncModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'full': return GetIntegrationSupabaseResponseDataLastSyncModeEnum.full;
         case r'incremental': return GetIntegrationSupabaseResponseDataLastSyncModeEnum.incremental;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -317,8 +384,8 @@ class GetIntegrationSupabaseResponseDataLastSyncModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetIntegrationSupabaseResponseDataLastSyncModeEnumTypeTransformer] instance.
-  static GetIntegrationSupabaseResponseDataLastSyncModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetIntegrationSupabaseResponseDataLastSyncModeEnumTypeTransformer? _instance;
 }
 
 

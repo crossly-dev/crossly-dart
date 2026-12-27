@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,21 +13,21 @@ part of openapi.api;
 class ListJobShiftsItem {
   /// Returns a new [ListJobShiftsItem] instance.
   ListJobShiftsItem({
-    @required this.id,
-    @required this.role,
-    @required this.title,
-    @required this.place,
-    @required this.startsAt,
-    @required this.endsAt,
-    @required this.payCents,
-    @required this.rail,
-    @required this.status,
-    @required this.presentSeconds,
-    @required this.requiredSeconds,
-    @required this.claimedByYou,
-    @required this.postedByYou,
+    required this.id,
+    required this.role,
+    required this.title,
+    required this.place,
+    required this.startsAt,
+    required this.endsAt,
+    required this.payCents,
+    required this.rail,
+    required this.status,
+    required this.presentSeconds,
+    required this.requiredSeconds,
+    required this.claimedByYou,
+    required this.postedByYou,
     this.worker,
-    @required this.paid,
+    required this.paid,
   });
 
   String id;
@@ -57,167 +57,232 @@ class ListJobShiftsItem {
 
   bool postedByYou;
 
-  String worker;
+  String? worker;
 
   bool paid;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListJobShiftsItem &&
-     other.id == id &&
-     other.role == role &&
-     other.title == title &&
-     other.place == place &&
-     other.startsAt == startsAt &&
-     other.endsAt == endsAt &&
-     other.payCents == payCents &&
-     other.rail == rail &&
-     other.status == status &&
-     other.presentSeconds == presentSeconds &&
-     other.requiredSeconds == requiredSeconds &&
-     other.claimedByYou == claimedByYou &&
-     other.postedByYou == postedByYou &&
-     other.worker == worker &&
-     other.paid == paid;
+    other.id == id &&
+    other.role == role &&
+    other.title == title &&
+    other.place == place &&
+    other.startsAt == startsAt &&
+    other.endsAt == endsAt &&
+    other.payCents == payCents &&
+    other.rail == rail &&
+    other.status == status &&
+    other.presentSeconds == presentSeconds &&
+    other.requiredSeconds == requiredSeconds &&
+    other.claimedByYou == claimedByYou &&
+    other.postedByYou == postedByYou &&
+    other.worker == worker &&
+    other.paid == paid;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (role == null ? 0 : role.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (place == null ? 0 : place.hashCode) +
-    (startsAt == null ? 0 : startsAt.hashCode) +
-    (endsAt == null ? 0 : endsAt.hashCode) +
-    (payCents == null ? 0 : payCents.hashCode) +
-    (rail == null ? 0 : rail.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (presentSeconds == null ? 0 : presentSeconds.hashCode) +
-    (requiredSeconds == null ? 0 : requiredSeconds.hashCode) +
-    (claimedByYou == null ? 0 : claimedByYou.hashCode) +
-    (postedByYou == null ? 0 : postedByYou.hashCode) +
-    (worker == null ? 0 : worker.hashCode) +
-    (paid == null ? 0 : paid.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (role.hashCode) +
+    (title.hashCode) +
+    (place.hashCode) +
+    (startsAt.hashCode) +
+    (endsAt.hashCode) +
+    (payCents.hashCode) +
+    (rail.hashCode) +
+    (status.hashCode) +
+    (presentSeconds.hashCode) +
+    (requiredSeconds.hashCode) +
+    (claimedByYou.hashCode) +
+    (postedByYou.hashCode) +
+    (worker == null ? 0 : worker!.hashCode) +
+    (paid.hashCode);
 
   @override
   String toString() => 'ListJobShiftsItem[id=$id, role=$role, title=$title, place=$place, startsAt=$startsAt, endsAt=$endsAt, payCents=$payCents, rail=$rail, status=$status, presentSeconds=$presentSeconds, requiredSeconds=$requiredSeconds, claimedByYou=$claimedByYou, postedByYou=$postedByYou, worker=$worker, paid=$paid]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'role'] = role;
-      json[r'title'] = title;
-      json[r'place'] = place;
-      json[r'startsAt'] = startsAt;
-      json[r'endsAt'] = endsAt;
-      json[r'payCents'] = payCents;
-      json[r'rail'] = rail;
-      json[r'status'] = status;
-      json[r'presentSeconds'] = presentSeconds;
-      json[r'requiredSeconds'] = requiredSeconds;
-      json[r'claimedByYou'] = claimedByYou;
-      json[r'postedByYou'] = postedByYou;
-    if (worker != null) {
-      json[r'worker'] = worker;
+      json[r'id'] = this.id;
+      json[r'role'] = this.role;
+      json[r'title'] = this.title;
+      json[r'place'] = this.place;
+      json[r'startsAt'] = this.startsAt;
+      json[r'endsAt'] = this.endsAt;
+      json[r'payCents'] = this.payCents;
+      json[r'rail'] = this.rail;
+      json[r'status'] = this.status;
+      json[r'presentSeconds'] = this.presentSeconds;
+      json[r'requiredSeconds'] = this.requiredSeconds;
+      json[r'claimedByYou'] = this.claimedByYou;
+      json[r'postedByYou'] = this.postedByYou;
+    if (this.worker != null) {
+      json[r'worker'] = this.worker;
+    } else {
+      json[r'worker'] = null;
     }
-      json[r'paid'] = paid;
+      json[r'paid'] = this.paid;
     return json;
   }
 
   /// Returns a new [ListJobShiftsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListJobShiftsItem fromJson(dynamic value) {
+  static ListJobShiftsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListJobShiftsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListJobShiftsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'role'), 'Required key "ListJobShiftsItem[role]" is missing from JSON.');
+        assert(json[r'role'] != null, 'Required key "ListJobShiftsItem[role]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "ListJobShiftsItem[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "ListJobShiftsItem[title]" has a null value in JSON.');
+        assert(json.containsKey(r'place'), 'Required key "ListJobShiftsItem[place]" is missing from JSON.');
+        assert(json[r'place'] != null, 'Required key "ListJobShiftsItem[place]" has a null value in JSON.');
+        assert(json.containsKey(r'startsAt'), 'Required key "ListJobShiftsItem[startsAt]" is missing from JSON.');
+        assert(json[r'startsAt'] != null, 'Required key "ListJobShiftsItem[startsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'endsAt'), 'Required key "ListJobShiftsItem[endsAt]" is missing from JSON.');
+        assert(json[r'endsAt'] != null, 'Required key "ListJobShiftsItem[endsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'payCents'), 'Required key "ListJobShiftsItem[payCents]" is missing from JSON.');
+        assert(json[r'payCents'] != null, 'Required key "ListJobShiftsItem[payCents]" has a null value in JSON.');
+        assert(json.containsKey(r'rail'), 'Required key "ListJobShiftsItem[rail]" is missing from JSON.');
+        assert(json[r'rail'] != null, 'Required key "ListJobShiftsItem[rail]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListJobShiftsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListJobShiftsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'presentSeconds'), 'Required key "ListJobShiftsItem[presentSeconds]" is missing from JSON.');
+        assert(json[r'presentSeconds'] != null, 'Required key "ListJobShiftsItem[presentSeconds]" has a null value in JSON.');
+        assert(json.containsKey(r'requiredSeconds'), 'Required key "ListJobShiftsItem[requiredSeconds]" is missing from JSON.');
+        assert(json[r'requiredSeconds'] != null, 'Required key "ListJobShiftsItem[requiredSeconds]" has a null value in JSON.');
+        assert(json.containsKey(r'claimedByYou'), 'Required key "ListJobShiftsItem[claimedByYou]" is missing from JSON.');
+        assert(json[r'claimedByYou'] != null, 'Required key "ListJobShiftsItem[claimedByYou]" has a null value in JSON.');
+        assert(json.containsKey(r'postedByYou'), 'Required key "ListJobShiftsItem[postedByYou]" is missing from JSON.');
+        assert(json[r'postedByYou'] != null, 'Required key "ListJobShiftsItem[postedByYou]" has a null value in JSON.');
+        assert(json.containsKey(r'paid'), 'Required key "ListJobShiftsItem[paid]" is missing from JSON.');
+        assert(json[r'paid'] != null, 'Required key "ListJobShiftsItem[paid]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListJobShiftsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        role: ListJobShiftsItemRoleEnum.fromJson(json[r'role']),
-        title: mapValueOfType<String>(json, r'title'),
-        place: NameSlug.fromJson(json[r'place']),
-        startsAt: mapValueOfType<String>(json, r'startsAt'),
-        endsAt: mapValueOfType<String>(json, r'endsAt'),
-        payCents: json[r'payCents'] == null
-          ? null
-          : num.parse(json[r'payCents'].toString()),
-        rail: ListJobShiftsItemRailEnum.fromJson(json[r'rail']),
-        status: ListJobShiftsItemStatusEnum.fromJson(json[r'status']),
-        presentSeconds: json[r'presentSeconds'] == null
-          ? null
-          : num.parse(json[r'presentSeconds'].toString()),
-        requiredSeconds: json[r'requiredSeconds'] == null
-          ? null
-          : num.parse(json[r'requiredSeconds'].toString()),
-        claimedByYou: mapValueOfType<bool>(json, r'claimedByYou'),
-        postedByYou: mapValueOfType<bool>(json, r'postedByYou'),
+        id: mapValueOfType<String>(json, r'id')!,
+        role: ListJobShiftsItemRoleEnum.fromJson(json[r'role'])!,
+        title: mapValueOfType<String>(json, r'title')!,
+        place: NameSlug.fromJson(json[r'place'])!,
+        startsAt: mapValueOfType<String>(json, r'startsAt')!,
+        endsAt: mapValueOfType<String>(json, r'endsAt')!,
+        payCents: num.parse('${json[r'payCents']}'),
+        rail: ListJobShiftsItemRailEnum.fromJson(json[r'rail'])!,
+        status: ListJobShiftsItemStatusEnum.fromJson(json[r'status'])!,
+        presentSeconds: num.parse('${json[r'presentSeconds']}'),
+        requiredSeconds: num.parse('${json[r'requiredSeconds']}'),
+        claimedByYou: mapValueOfType<bool>(json, r'claimedByYou')!,
+        postedByYou: mapValueOfType<bool>(json, r'postedByYou')!,
         worker: mapValueOfType<String>(json, r'worker'),
-        paid: mapValueOfType<bool>(json, r'paid'),
+        paid: mapValueOfType<bool>(json, r'paid')!,
       );
     }
     return null;
   }
 
-  static List<ListJobShiftsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListJobShiftsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListJobShiftsItem>[];
+  static List<ListJobShiftsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListJobShiftsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListJobShiftsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListJobShiftsItem> mapFromJson(dynamic json) {
     final map = <String, ListJobShiftsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListJobShiftsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListJobShiftsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListJobShiftsItem-objects as value to a dart map
-  static Map<String, List<ListJobShiftsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListJobShiftsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListJobShiftsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListJobShiftsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListJobShiftsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'role',
+    'title',
+    'place',
+    'startsAt',
+    'endsAt',
+    'payCents',
+    'rail',
+    'status',
+    'presentSeconds',
+    'requiredSeconds',
+    'claimedByYou',
+    'postedByYou',
+    'paid',
+  };
 }
 
 
-class ListJobShiftsItemRoleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListJobShiftsItemRoleEnum._(this.value);
+enum ListJobShiftsItemRoleEnum {
+  shopStaff._(r'shop_staff'),
+  hubHelper._(r'hub_helper'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListJobShiftsItemRoleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const shopStaff = ListJobShiftsItemRoleEnum._(r'shop_staff');
-  static const hubHelper = ListJobShiftsItemRoleEnum._(r'hub_helper');
+  /// Returns the instance of [ListJobShiftsItemRoleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListJobShiftsItemRoleEnum? fromJson(dynamic value) => ListJobShiftsItemRoleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListJobShiftsItemRoleEnum].
-  static const values = <ListJobShiftsItemRoleEnum>[
-    shopStaff,
-    hubHelper,
-  ];
-
-  static ListJobShiftsItemRoleEnum fromJson(dynamic value) =>
-    ListJobShiftsItemRoleEnumTypeTransformer().decode(value);
-
-  static List<ListJobShiftsItemRoleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListJobShiftsItemRoleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListJobShiftsItemRoleEnum>[];
+  /// Returns a [List] containing instances of [ListJobShiftsItemRoleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListJobShiftsItemRoleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListJobShiftsItemRoleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListJobShiftsItemRoleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListJobShiftsItemRoleEnum] to String,
@@ -227,9 +292,10 @@ class ListJobShiftsItemRoleEnumTypeTransformer {
 
   const ListJobShiftsItemRoleEnumTypeTransformer._();
 
-  String encode(ListJobShiftsItemRoleEnum data) => data.value;
+  String encode(ListJobShiftsItemRoleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListJobShiftsItemRoleEnum.
+  /// Returns the instance of [ListJobShiftsItemRoleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -237,13 +303,16 @@ class ListJobShiftsItemRoleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListJobShiftsItemRoleEnum decode(dynamic data, {bool allowNull}) {
+  ListJobShiftsItemRoleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListJobShiftsItemRoleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'shop_staff': return ListJobShiftsItemRoleEnum.shopStaff;
         case r'hub_helper': return ListJobShiftsItemRoleEnum.hubHelper;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -251,40 +320,47 @@ class ListJobShiftsItemRoleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListJobShiftsItemRoleEnumTypeTransformer] instance.
-  static ListJobShiftsItemRoleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListJobShiftsItemRoleEnumTypeTransformer? _instance;
 }
 
 
 
-class ListJobShiftsItemRailEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListJobShiftsItemRailEnum._(this.value);
+enum ListJobShiftsItemRailEnum {
+  cbx._(r'cbx'),
+  bucks._(r'bucks'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListJobShiftsItemRailEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cbx = ListJobShiftsItemRailEnum._(r'cbx');
-  static const bucks = ListJobShiftsItemRailEnum._(r'bucks');
+  /// Returns the instance of [ListJobShiftsItemRailEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListJobShiftsItemRailEnum? fromJson(dynamic value) => ListJobShiftsItemRailEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListJobShiftsItemRailEnum].
-  static const values = <ListJobShiftsItemRailEnum>[
-    cbx,
-    bucks,
-  ];
-
-  static ListJobShiftsItemRailEnum fromJson(dynamic value) =>
-    ListJobShiftsItemRailEnumTypeTransformer().decode(value);
-
-  static List<ListJobShiftsItemRailEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListJobShiftsItemRailEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListJobShiftsItemRailEnum>[];
+  /// Returns a [List] containing instances of [ListJobShiftsItemRailEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListJobShiftsItemRailEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListJobShiftsItemRailEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListJobShiftsItemRailEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListJobShiftsItemRailEnum] to String,
@@ -294,9 +370,10 @@ class ListJobShiftsItemRailEnumTypeTransformer {
 
   const ListJobShiftsItemRailEnumTypeTransformer._();
 
-  String encode(ListJobShiftsItemRailEnum data) => data.value;
+  String encode(ListJobShiftsItemRailEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListJobShiftsItemRailEnum.
+  /// Returns the instance of [ListJobShiftsItemRailEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -304,13 +381,16 @@ class ListJobShiftsItemRailEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListJobShiftsItemRailEnum decode(dynamic data, {bool allowNull}) {
+  ListJobShiftsItemRailEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListJobShiftsItemRailEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cbx': return ListJobShiftsItemRailEnum.cbx;
         case r'bucks': return ListJobShiftsItemRailEnum.bucks;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -318,48 +398,51 @@ class ListJobShiftsItemRailEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListJobShiftsItemRailEnumTypeTransformer] instance.
-  static ListJobShiftsItemRailEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListJobShiftsItemRailEnumTypeTransformer? _instance;
 }
 
 
 
-class ListJobShiftsItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListJobShiftsItemStatusEnum._(this.value);
+enum ListJobShiftsItemStatusEnum {
+  open._(r'open'),
+  cancelled._(r'cancelled'),
+  paid._(r'paid'),
+  claimed._(r'claimed'),
+  worked._(r'worked'),
+  missed._(r'missed'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListJobShiftsItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cancelled = ListJobShiftsItemStatusEnum._(r'cancelled');
-  static const open = ListJobShiftsItemStatusEnum._(r'open');
-  static const paid = ListJobShiftsItemStatusEnum._(r'paid');
-  static const claimed = ListJobShiftsItemStatusEnum._(r'claimed');
-  static const worked = ListJobShiftsItemStatusEnum._(r'worked');
-  static const missed = ListJobShiftsItemStatusEnum._(r'missed');
+  /// Returns the instance of [ListJobShiftsItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListJobShiftsItemStatusEnum? fromJson(dynamic value) => ListJobShiftsItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListJobShiftsItemStatusEnum].
-  static const values = <ListJobShiftsItemStatusEnum>[
-    cancelled,
-    open,
-    paid,
-    claimed,
-    worked,
-    missed,
-  ];
-
-  static ListJobShiftsItemStatusEnum fromJson(dynamic value) =>
-    ListJobShiftsItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListJobShiftsItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListJobShiftsItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListJobShiftsItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListJobShiftsItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListJobShiftsItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListJobShiftsItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListJobShiftsItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListJobShiftsItemStatusEnum] to String,
@@ -369,9 +452,10 @@ class ListJobShiftsItemStatusEnumTypeTransformer {
 
   const ListJobShiftsItemStatusEnumTypeTransformer._();
 
-  String encode(ListJobShiftsItemStatusEnum data) => data.value;
+  String encode(ListJobShiftsItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListJobShiftsItemStatusEnum.
+  /// Returns the instance of [ListJobShiftsItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -379,17 +463,20 @@ class ListJobShiftsItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListJobShiftsItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListJobShiftsItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListJobShiftsItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'cancelled': return ListJobShiftsItemStatusEnum.cancelled;
+      switch (data) {
         case r'open': return ListJobShiftsItemStatusEnum.open;
+        case r'cancelled': return ListJobShiftsItemStatusEnum.cancelled;
         case r'paid': return ListJobShiftsItemStatusEnum.paid;
         case r'claimed': return ListJobShiftsItemStatusEnum.claimed;
         case r'worked': return ListJobShiftsItemStatusEnum.worked;
         case r'missed': return ListJobShiftsItemStatusEnum.missed;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -397,8 +484,8 @@ class ListJobShiftsItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListJobShiftsItemStatusEnumTypeTransformer] instance.
-  static ListJobShiftsItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListJobShiftsItemStatusEnumTypeTransformer? _instance;
 }
 
 

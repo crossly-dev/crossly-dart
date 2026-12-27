@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,50 +11,49 @@
 part of openapi.api;
 
 
-class GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem._(this.value);
+enum GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem {
+  sales._(r'sales'),
+  listings._(r'listings'),
+  accounts._(r'accounts'),
+  automations._(r'automations'),
+  billing._(r'billing'),
+  vault._(r'vault'),
+  business._(r'business'),
+  rentals._(r'rentals'),
+  tax._(r'tax'),
+  growth._(r'growth'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sales = GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem._(r'sales');
-  static const listings = GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem._(r'listings');
-  static const accounts = GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem._(r'accounts');
-  static const automations = GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem._(r'automations');
-  static const billing = GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem._(r'billing');
-  static const vault = GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem._(r'vault');
-  static const business = GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem._(r'business');
-  static const rentals = GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem._(r'rentals');
-  static const tax = GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem._(r'tax');
-  static const growth = GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem._(r'growth');
+  /// Returns the instance of [GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem? fromJson(dynamic value) => GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem].
-  static const values = <GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem>[
-    sales,
-    listings,
-    accounts,
-    automations,
-    billing,
-    vault,
-    business,
-    rentals,
-    tax,
-    growth,
-  ];
-
-  static GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem fromJson(dynamic value) =>
-    GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemTypeTransformer().decode(value);
-
-  static List<GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem>[];
+  /// Returns a [List] containing instances of [GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem] to String,
@@ -64,9 +63,11 @@ class GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemT
 
   const GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemTypeTransformer._();
 
-  String encode(GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem.
+  /// Returns the instance of [GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -74,9 +75,12 @@ class GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemT
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem decode(dynamic data, {bool allowNull}) {
+  GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'sales': return GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem.sales;
         case r'listings': return GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem.listings;
         case r'accounts': return GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem.accounts;
@@ -88,7 +92,7 @@ class GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemT
         case r'tax': return GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem.tax;
         case r'growth': return GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItem.growth;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -96,7 +100,7 @@ class GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemT
     return null;
   }
 
-  /// Singleton [GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemTypeTransformer] instance.
-  static GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetAccountNotificationPreferenceResponseScheduleQuietHoursAllowUrgentItemTypeTransformer? _instance;
 }
 

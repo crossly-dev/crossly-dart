@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetWorldExperiencePlaceCollabOpResponseDataFramesBy {
   /// Returns a new [GetWorldExperiencePlaceCollabOpResponseDataFramesBy] instance.
   GetWorldExperiencePlaceCollabOpResponseDataFramesBy({
-    @required this.userId,
-    @required this.name,
+    required this.userId,
+    required this.name,
   });
 
   String userId;
@@ -23,69 +23,95 @@ class GetWorldExperiencePlaceCollabOpResponseDataFramesBy {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldExperiencePlaceCollabOpResponseDataFramesBy &&
-     other.userId == userId &&
-     other.name == name;
+    other.userId == userId &&
+    other.name == name;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (userId == null ? 0 : userId.hashCode) +
-    (name == null ? 0 : name.hashCode);
+    // ignore: unnecessary_parenthesis
+    (userId.hashCode) +
+    (name.hashCode);
 
   @override
   String toString() => 'GetWorldExperiencePlaceCollabOpResponseDataFramesBy[userId=$userId, name=$name]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'userId'] = userId;
-      json[r'name'] = name;
+      json[r'userId'] = this.userId;
+      json[r'name'] = this.name;
     return json;
   }
 
   /// Returns a new [GetWorldExperiencePlaceCollabOpResponseDataFramesBy] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldExperiencePlaceCollabOpResponseDataFramesBy fromJson(dynamic value) {
+  static GetWorldExperiencePlaceCollabOpResponseDataFramesBy? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'userId'), 'Required key "GetWorldExperiencePlaceCollabOpResponseDataFramesBy[userId]" is missing from JSON.');
+        assert(json[r'userId'] != null, 'Required key "GetWorldExperiencePlaceCollabOpResponseDataFramesBy[userId]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetWorldExperiencePlaceCollabOpResponseDataFramesBy[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetWorldExperiencePlaceCollabOpResponseDataFramesBy[name]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldExperiencePlaceCollabOpResponseDataFramesBy(
-        userId: mapValueOfType<String>(json, r'userId'),
-        name: mapValueOfType<String>(json, r'name'),
+        userId: mapValueOfType<String>(json, r'userId')!,
+        name: mapValueOfType<String>(json, r'name')!,
       );
     }
     return null;
   }
 
-  static List<GetWorldExperiencePlaceCollabOpResponseDataFramesBy> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldExperiencePlaceCollabOpResponseDataFramesBy.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldExperiencePlaceCollabOpResponseDataFramesBy>[];
+  static List<GetWorldExperiencePlaceCollabOpResponseDataFramesBy> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldExperiencePlaceCollabOpResponseDataFramesBy>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldExperiencePlaceCollabOpResponseDataFramesBy.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldExperiencePlaceCollabOpResponseDataFramesBy> mapFromJson(dynamic json) {
     final map = <String, GetWorldExperiencePlaceCollabOpResponseDataFramesBy>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldExperiencePlaceCollabOpResponseDataFramesBy.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldExperiencePlaceCollabOpResponseDataFramesBy.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldExperiencePlaceCollabOpResponseDataFramesBy-objects as value to a dart map
-  static Map<String, List<GetWorldExperiencePlaceCollabOpResponseDataFramesBy>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldExperiencePlaceCollabOpResponseDataFramesBy>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldExperiencePlaceCollabOpResponseDataFramesBy>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldExperiencePlaceCollabOpResponseDataFramesBy.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldExperiencePlaceCollabOpResponseDataFramesBy.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'userId',
+    'name',
+  };
 }
 

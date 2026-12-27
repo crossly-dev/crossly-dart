@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetVaultMarketProofOfReserveResponseMethod {
   /// Returns a new [GetVaultMarketProofOfReserveResponseMethod] instance.
   GetVaultMarketProofOfReserveResponseMethod({
-    @required this.version,
-    @required this.leaf,
-    @required this.node,
-    @required this.ownerCommitment,
-    @required this.hash,
+    required this.version,
+    required this.leaf,
+    required this.node,
+    required this.ownerCommitment,
+    required this.hash,
   });
 
   num version;
@@ -32,83 +32,116 @@ class GetVaultMarketProofOfReserveResponseMethod {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketProofOfReserveResponseMethod &&
-     other.version == version &&
-     other.leaf == leaf &&
-     other.node == node &&
-     other.ownerCommitment == ownerCommitment &&
-     other.hash == hash;
+    other.version == version &&
+    other.leaf == leaf &&
+    other.node == node &&
+    other.ownerCommitment == ownerCommitment &&
+    other.hash == hash;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (version == null ? 0 : version.hashCode) +
-    (leaf == null ? 0 : leaf.hashCode) +
-    (node == null ? 0 : node.hashCode) +
-    (ownerCommitment == null ? 0 : ownerCommitment.hashCode) +
-    (hash == null ? 0 : hash.hashCode);
+    // ignore: unnecessary_parenthesis
+    (version.hashCode) +
+    (leaf.hashCode) +
+    (node.hashCode) +
+    (ownerCommitment.hashCode) +
+    (hash.hashCode);
 
   @override
   String toString() => 'GetVaultMarketProofOfReserveResponseMethod[version=$version, leaf=$leaf, node=$node, ownerCommitment=$ownerCommitment, hash=$hash]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'version'] = version;
-      json[r'leaf'] = leaf;
-      json[r'node'] = node;
-      json[r'ownerCommitment'] = ownerCommitment;
-      json[r'hash'] = hash;
+      json[r'version'] = this.version;
+      json[r'leaf'] = this.leaf;
+      json[r'node'] = this.node;
+      json[r'ownerCommitment'] = this.ownerCommitment;
+      json[r'hash'] = this.hash;
     return json;
   }
 
   /// Returns a new [GetVaultMarketProofOfReserveResponseMethod] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketProofOfReserveResponseMethod fromJson(dynamic value) {
+  static GetVaultMarketProofOfReserveResponseMethod? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'version'), 'Required key "GetVaultMarketProofOfReserveResponseMethod[version]" is missing from JSON.');
+        assert(json[r'version'] != null, 'Required key "GetVaultMarketProofOfReserveResponseMethod[version]" has a null value in JSON.');
+        assert(json.containsKey(r'leaf'), 'Required key "GetVaultMarketProofOfReserveResponseMethod[leaf]" is missing from JSON.');
+        assert(json[r'leaf'] != null, 'Required key "GetVaultMarketProofOfReserveResponseMethod[leaf]" has a null value in JSON.');
+        assert(json.containsKey(r'node'), 'Required key "GetVaultMarketProofOfReserveResponseMethod[node]" is missing from JSON.');
+        assert(json[r'node'] != null, 'Required key "GetVaultMarketProofOfReserveResponseMethod[node]" has a null value in JSON.');
+        assert(json.containsKey(r'ownerCommitment'), 'Required key "GetVaultMarketProofOfReserveResponseMethod[ownerCommitment]" is missing from JSON.');
+        assert(json[r'ownerCommitment'] != null, 'Required key "GetVaultMarketProofOfReserveResponseMethod[ownerCommitment]" has a null value in JSON.');
+        assert(json.containsKey(r'hash'), 'Required key "GetVaultMarketProofOfReserveResponseMethod[hash]" is missing from JSON.');
+        assert(json[r'hash'] != null, 'Required key "GetVaultMarketProofOfReserveResponseMethod[hash]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketProofOfReserveResponseMethod(
-        version: json[r'version'] == null
-          ? null
-          : num.parse(json[r'version'].toString()),
-        leaf: mapValueOfType<String>(json, r'leaf'),
-        node: mapValueOfType<String>(json, r'node'),
-        ownerCommitment: mapValueOfType<String>(json, r'ownerCommitment'),
-        hash: mapValueOfType<String>(json, r'hash'),
+        version: num.parse('${json[r'version']}'),
+        leaf: mapValueOfType<String>(json, r'leaf')!,
+        node: mapValueOfType<String>(json, r'node')!,
+        ownerCommitment: mapValueOfType<String>(json, r'ownerCommitment')!,
+        hash: mapValueOfType<String>(json, r'hash')!,
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketProofOfReserveResponseMethod> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketProofOfReserveResponseMethod.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketProofOfReserveResponseMethod>[];
+  static List<GetVaultMarketProofOfReserveResponseMethod> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketProofOfReserveResponseMethod>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketProofOfReserveResponseMethod.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketProofOfReserveResponseMethod> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketProofOfReserveResponseMethod>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketProofOfReserveResponseMethod.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketProofOfReserveResponseMethod.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketProofOfReserveResponseMethod-objects as value to a dart map
-  static Map<String, List<GetVaultMarketProofOfReserveResponseMethod>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketProofOfReserveResponseMethod>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketProofOfReserveResponseMethod>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketProofOfReserveResponseMethod.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketProofOfReserveResponseMethod.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'version',
+    'leaf',
+    'node',
+    'ownerCommitment',
+    'hash',
+  };
 }
 

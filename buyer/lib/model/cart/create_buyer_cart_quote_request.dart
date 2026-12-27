@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -21,29 +21,35 @@ class CreateBuyerCartQuoteRequest {
   Map<String, Object> shippingServiceBySeller;
 
   /// A gift off a registry (GET /v1/buyer/registry/:token): ships to the registrant, whose address is never returned.
-  String registryToken;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? registryToken;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerCartQuoteRequest &&
-     other.shippingServiceBySeller == shippingServiceBySeller &&
-     other.registryToken == registryToken;
+    _deepEquality.equals(other.shippingServiceBySeller, shippingServiceBySeller) &&
+    other.registryToken == registryToken;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (shippingServiceBySeller == null ? 0 : shippingServiceBySeller.hashCode) +
-    (registryToken == null ? 0 : registryToken.hashCode);
+    // ignore: unnecessary_parenthesis
+    (shippingServiceBySeller.hashCode) +
+    (registryToken == null ? 0 : registryToken!.hashCode);
 
   @override
   String toString() => 'CreateBuyerCartQuoteRequest[shippingServiceBySeller=$shippingServiceBySeller, registryToken=$registryToken]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (shippingServiceBySeller != null) {
-      json[r'shippingServiceBySeller'] = shippingServiceBySeller;
-    }
-    if (registryToken != null) {
-      json[r'registryToken'] = registryToken;
+      json[r'shippingServiceBySeller'] = this.shippingServiceBySeller;
+    if (this.registryToken != null) {
+      json[r'registryToken'] = this.registryToken;
+    } else {
+      json[r'registryToken'] = null;
     }
     return json;
   }
@@ -51,47 +57,67 @@ class CreateBuyerCartQuoteRequest {
   /// Returns a new [CreateBuyerCartQuoteRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerCartQuoteRequest fromJson(dynamic value) {
+  static CreateBuyerCartQuoteRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateBuyerCartQuoteRequest(
-        shippingServiceBySeller: mapValueOfType<Map<String, Object>>(json, r'shippingServiceBySeller'),
+        shippingServiceBySeller: mapCastOfType<String, Object>(json, r'shippingServiceBySeller') ?? const {},
         registryToken: mapValueOfType<String>(json, r'registryToken'),
       );
     }
     return null;
   }
 
-  static List<CreateBuyerCartQuoteRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerCartQuoteRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerCartQuoteRequest>[];
+  static List<CreateBuyerCartQuoteRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerCartQuoteRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerCartQuoteRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerCartQuoteRequest> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerCartQuoteRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerCartQuoteRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerCartQuoteRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerCartQuoteRequest-objects as value to a dart map
-  static Map<String, List<CreateBuyerCartQuoteRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerCartQuoteRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerCartQuoteRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerCartQuoteRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerCartQuoteRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetVaultMarketGradingSignalResponseGraders {
   /// Returns a new [GetVaultMarketGradingSignalResponseGraders] instance.
   GetVaultMarketGradingSignalResponseGraders({
-    @required this.graderSlug,
-    @required this.graderName,
+    required this.graderSlug,
+    required this.graderName,
     this.costCents,
     this.via,
     this.runId,
@@ -26,58 +26,68 @@ class GetVaultMarketGradingSignalResponseGraders {
 
   String graderName;
 
-  num costCents;
+  num? costCents;
 
-  GetVaultMarketGradingSignalResponseGradersViaEnum via;
+  GetVaultMarketGradingSignalResponseGradersViaEnum? via;
 
-  String runId;
+  String? runId;
 
-  String breakEvenGradeKey;
+  String? breakEvenGradeKey;
 
-  bool worthIt;
+  bool? worthIt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketGradingSignalResponseGraders &&
-     other.graderSlug == graderSlug &&
-     other.graderName == graderName &&
-     other.costCents == costCents &&
-     other.via == via &&
-     other.runId == runId &&
-     other.breakEvenGradeKey == breakEvenGradeKey &&
-     other.worthIt == worthIt;
+    other.graderSlug == graderSlug &&
+    other.graderName == graderName &&
+    other.costCents == costCents &&
+    other.via == via &&
+    other.runId == runId &&
+    other.breakEvenGradeKey == breakEvenGradeKey &&
+    other.worthIt == worthIt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (graderSlug == null ? 0 : graderSlug.hashCode) +
-    (graderName == null ? 0 : graderName.hashCode) +
-    (costCents == null ? 0 : costCents.hashCode) +
-    (via == null ? 0 : via.hashCode) +
-    (runId == null ? 0 : runId.hashCode) +
-    (breakEvenGradeKey == null ? 0 : breakEvenGradeKey.hashCode) +
-    (worthIt == null ? 0 : worthIt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (graderSlug.hashCode) +
+    (graderName.hashCode) +
+    (costCents == null ? 0 : costCents!.hashCode) +
+    (via == null ? 0 : via!.hashCode) +
+    (runId == null ? 0 : runId!.hashCode) +
+    (breakEvenGradeKey == null ? 0 : breakEvenGradeKey!.hashCode) +
+    (worthIt == null ? 0 : worthIt!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketGradingSignalResponseGraders[graderSlug=$graderSlug, graderName=$graderName, costCents=$costCents, via=$via, runId=$runId, breakEvenGradeKey=$breakEvenGradeKey, worthIt=$worthIt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'graderSlug'] = graderSlug;
-      json[r'graderName'] = graderName;
-    if (costCents != null) {
-      json[r'costCents'] = costCents;
+      json[r'graderSlug'] = this.graderSlug;
+      json[r'graderName'] = this.graderName;
+    if (this.costCents != null) {
+      json[r'costCents'] = this.costCents;
+    } else {
+      json[r'costCents'] = null;
     }
-    if (via != null) {
-      json[r'via'] = via;
+    if (this.via != null) {
+      json[r'via'] = this.via;
+    } else {
+      json[r'via'] = null;
     }
-    if (runId != null) {
-      json[r'runId'] = runId;
+    if (this.runId != null) {
+      json[r'runId'] = this.runId;
+    } else {
+      json[r'runId'] = null;
     }
-    if (breakEvenGradeKey != null) {
-      json[r'breakEvenGradeKey'] = breakEvenGradeKey;
+    if (this.breakEvenGradeKey != null) {
+      json[r'breakEvenGradeKey'] = this.breakEvenGradeKey;
+    } else {
+      json[r'breakEvenGradeKey'] = null;
     }
-    if (worthIt != null) {
-      json[r'worthIt'] = worthIt;
+    if (this.worthIt != null) {
+      json[r'worthIt'] = this.worthIt;
+    } else {
+      json[r'worthIt'] = null;
     }
     return json;
   }
@@ -85,15 +95,27 @@ class GetVaultMarketGradingSignalResponseGraders {
   /// Returns a new [GetVaultMarketGradingSignalResponseGraders] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketGradingSignalResponseGraders fromJson(dynamic value) {
+  static GetVaultMarketGradingSignalResponseGraders? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'graderSlug'), 'Required key "GetVaultMarketGradingSignalResponseGraders[graderSlug]" is missing from JSON.');
+        assert(json[r'graderSlug'] != null, 'Required key "GetVaultMarketGradingSignalResponseGraders[graderSlug]" has a null value in JSON.');
+        assert(json.containsKey(r'graderName'), 'Required key "GetVaultMarketGradingSignalResponseGraders[graderName]" is missing from JSON.');
+        assert(json[r'graderName'] != null, 'Required key "GetVaultMarketGradingSignalResponseGraders[graderName]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketGradingSignalResponseGraders(
-        graderSlug: mapValueOfType<String>(json, r'graderSlug'),
-        graderName: mapValueOfType<String>(json, r'graderName'),
+        graderSlug: mapValueOfType<String>(json, r'graderSlug')!,
+        graderName: mapValueOfType<String>(json, r'graderName')!,
         costCents: json[r'costCents'] == null
-          ? null
-          : num.parse(json[r'costCents'].toString()),
+            ? null
+            : num.parse('${json[r'costCents']}'),
         via: GetVaultMarketGradingSignalResponseGradersViaEnum.fromJson(json[r'via']),
         runId: mapValueOfType<String>(json, r'runId'),
         breakEvenGradeKey: mapValueOfType<String>(json, r'breakEvenGradeKey'),
@@ -103,68 +125,89 @@ class GetVaultMarketGradingSignalResponseGraders {
     return null;
   }
 
-  static List<GetVaultMarketGradingSignalResponseGraders> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketGradingSignalResponseGraders.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketGradingSignalResponseGraders>[];
+  static List<GetVaultMarketGradingSignalResponseGraders> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketGradingSignalResponseGraders>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketGradingSignalResponseGraders.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketGradingSignalResponseGraders> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketGradingSignalResponseGraders>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketGradingSignalResponseGraders.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketGradingSignalResponseGraders.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketGradingSignalResponseGraders-objects as value to a dart map
-  static Map<String, List<GetVaultMarketGradingSignalResponseGraders>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketGradingSignalResponseGraders>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketGradingSignalResponseGraders>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketGradingSignalResponseGraders.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketGradingSignalResponseGraders.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'graderSlug',
+    'graderName',
+  };
 }
 
 
-class GetVaultMarketGradingSignalResponseGradersViaEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketGradingSignalResponseGradersViaEnum._(this.value);
+enum GetVaultMarketGradingSignalResponseGradersViaEnum {
+  single._(r'single'),
+  run._(r'run'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketGradingSignalResponseGradersViaEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const single = GetVaultMarketGradingSignalResponseGradersViaEnum._(r'single');
-  static const run = GetVaultMarketGradingSignalResponseGradersViaEnum._(r'run');
+  /// Returns the instance of [GetVaultMarketGradingSignalResponseGradersViaEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketGradingSignalResponseGradersViaEnum? fromJson(dynamic value) => GetVaultMarketGradingSignalResponseGradersViaEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketGradingSignalResponseGradersViaEnum].
-  static const values = <GetVaultMarketGradingSignalResponseGradersViaEnum>[
-    single,
-    run,
-  ];
-
-  static GetVaultMarketGradingSignalResponseGradersViaEnum fromJson(dynamic value) =>
-    GetVaultMarketGradingSignalResponseGradersViaEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketGradingSignalResponseGradersViaEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketGradingSignalResponseGradersViaEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketGradingSignalResponseGradersViaEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketGradingSignalResponseGradersViaEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketGradingSignalResponseGradersViaEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketGradingSignalResponseGradersViaEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketGradingSignalResponseGradersViaEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketGradingSignalResponseGradersViaEnum] to String,
@@ -174,9 +217,10 @@ class GetVaultMarketGradingSignalResponseGradersViaEnumTypeTransformer {
 
   const GetVaultMarketGradingSignalResponseGradersViaEnumTypeTransformer._();
 
-  String encode(GetVaultMarketGradingSignalResponseGradersViaEnum data) => data.value;
+  String encode(GetVaultMarketGradingSignalResponseGradersViaEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketGradingSignalResponseGradersViaEnum.
+  /// Returns the instance of [GetVaultMarketGradingSignalResponseGradersViaEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -184,13 +228,16 @@ class GetVaultMarketGradingSignalResponseGradersViaEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketGradingSignalResponseGradersViaEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketGradingSignalResponseGradersViaEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketGradingSignalResponseGradersViaEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'single': return GetVaultMarketGradingSignalResponseGradersViaEnum.single;
         case r'run': return GetVaultMarketGradingSignalResponseGradersViaEnum.run;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -198,8 +245,8 @@ class GetVaultMarketGradingSignalResponseGradersViaEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketGradingSignalResponseGradersViaEnumTypeTransformer] instance.
-  static GetVaultMarketGradingSignalResponseGradersViaEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketGradingSignalResponseGradersViaEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,52 +20,62 @@ class GetSpatialStreetResponseDataDecor {
     this.arch,
   });
 
-  String lamp;
+  String? lamp;
 
-  String banner;
+  String? banner;
 
-  GetSpatialStreetResponseDataDecorBannerColourEnum bannerColour;
+  GetSpatialStreetResponseDataDecorBannerColourEnum? bannerColour;
 
-  String paving;
+  String? paving;
 
-  String arch;
+  String? arch;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetSpatialStreetResponseDataDecor &&
-     other.lamp == lamp &&
-     other.banner == banner &&
-     other.bannerColour == bannerColour &&
-     other.paving == paving &&
-     other.arch == arch;
+    other.lamp == lamp &&
+    other.banner == banner &&
+    other.bannerColour == bannerColour &&
+    other.paving == paving &&
+    other.arch == arch;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (lamp == null ? 0 : lamp.hashCode) +
-    (banner == null ? 0 : banner.hashCode) +
-    (bannerColour == null ? 0 : bannerColour.hashCode) +
-    (paving == null ? 0 : paving.hashCode) +
-    (arch == null ? 0 : arch.hashCode);
+    // ignore: unnecessary_parenthesis
+    (lamp == null ? 0 : lamp!.hashCode) +
+    (banner == null ? 0 : banner!.hashCode) +
+    (bannerColour == null ? 0 : bannerColour!.hashCode) +
+    (paving == null ? 0 : paving!.hashCode) +
+    (arch == null ? 0 : arch!.hashCode);
 
   @override
   String toString() => 'GetSpatialStreetResponseDataDecor[lamp=$lamp, banner=$banner, bannerColour=$bannerColour, paving=$paving, arch=$arch]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (lamp != null) {
-      json[r'lamp'] = lamp;
+    if (this.lamp != null) {
+      json[r'lamp'] = this.lamp;
+    } else {
+      json[r'lamp'] = null;
     }
-    if (banner != null) {
-      json[r'banner'] = banner;
+    if (this.banner != null) {
+      json[r'banner'] = this.banner;
+    } else {
+      json[r'banner'] = null;
     }
-    if (bannerColour != null) {
-      json[r'bannerColour'] = bannerColour;
+    if (this.bannerColour != null) {
+      json[r'bannerColour'] = this.bannerColour;
+    } else {
+      json[r'bannerColour'] = null;
     }
-    if (paving != null) {
-      json[r'paving'] = paving;
+    if (this.paving != null) {
+      json[r'paving'] = this.paving;
+    } else {
+      json[r'paving'] = null;
     }
-    if (arch != null) {
-      json[r'arch'] = arch;
+    if (this.arch != null) {
+      json[r'arch'] = this.arch;
+    } else {
+      json[r'arch'] = null;
     }
     return json;
   }
@@ -73,9 +83,17 @@ class GetSpatialStreetResponseDataDecor {
   /// Returns a new [GetSpatialStreetResponseDataDecor] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetSpatialStreetResponseDataDecor fromJson(dynamic value) {
+  static GetSpatialStreetResponseDataDecor? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetSpatialStreetResponseDataDecor(
         lamp: mapValueOfType<String>(json, r'lamp'),
         banner: mapValueOfType<String>(json, r'banner'),
@@ -87,80 +105,93 @@ class GetSpatialStreetResponseDataDecor {
     return null;
   }
 
-  static List<GetSpatialStreetResponseDataDecor> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialStreetResponseDataDecor.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialStreetResponseDataDecor>[];
+  static List<GetSpatialStreetResponseDataDecor> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialStreetResponseDataDecor>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialStreetResponseDataDecor.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetSpatialStreetResponseDataDecor> mapFromJson(dynamic json) {
     final map = <String, GetSpatialStreetResponseDataDecor>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetSpatialStreetResponseDataDecor.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetSpatialStreetResponseDataDecor.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetSpatialStreetResponseDataDecor-objects as value to a dart map
-  static Map<String, List<GetSpatialStreetResponseDataDecor>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetSpatialStreetResponseDataDecor>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetSpatialStreetResponseDataDecor>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetSpatialStreetResponseDataDecor.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetSpatialStreetResponseDataDecor.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class GetSpatialStreetResponseDataDecorBannerColourEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetSpatialStreetResponseDataDecorBannerColourEnum._(this.value);
+enum GetSpatialStreetResponseDataDecorBannerColourEnum {
+  red._(r'red'),
+  green._(r'green'),
+  teal._(r'teal'),
+  blue._(r'blue'),
+  purple._(r'purple'),
+  cream._(r'cream'),
+  ink._(r'ink'),
+  amber._(r'amber'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSpatialStreetResponseDataDecorBannerColourEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const blue = GetSpatialStreetResponseDataDecorBannerColourEnum._(r'blue');
-  static const green = GetSpatialStreetResponseDataDecorBannerColourEnum._(r'green');
-  static const purple = GetSpatialStreetResponseDataDecorBannerColourEnum._(r'purple');
-  static const red = GetSpatialStreetResponseDataDecorBannerColourEnum._(r'red');
-  static const teal = GetSpatialStreetResponseDataDecorBannerColourEnum._(r'teal');
-  static const cream = GetSpatialStreetResponseDataDecorBannerColourEnum._(r'cream');
-  static const ink = GetSpatialStreetResponseDataDecorBannerColourEnum._(r'ink');
-  static const amber = GetSpatialStreetResponseDataDecorBannerColourEnum._(r'amber');
+  /// Returns the instance of [GetSpatialStreetResponseDataDecorBannerColourEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSpatialStreetResponseDataDecorBannerColourEnum? fromJson(dynamic value) => GetSpatialStreetResponseDataDecorBannerColourEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSpatialStreetResponseDataDecorBannerColourEnum].
-  static const values = <GetSpatialStreetResponseDataDecorBannerColourEnum>[
-    blue,
-    green,
-    purple,
-    red,
-    teal,
-    cream,
-    ink,
-    amber,
-  ];
-
-  static GetSpatialStreetResponseDataDecorBannerColourEnum fromJson(dynamic value) =>
-    GetSpatialStreetResponseDataDecorBannerColourEnumTypeTransformer().decode(value);
-
-  static List<GetSpatialStreetResponseDataDecorBannerColourEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialStreetResponseDataDecorBannerColourEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialStreetResponseDataDecorBannerColourEnum>[];
+  /// Returns a [List] containing instances of [GetSpatialStreetResponseDataDecorBannerColourEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSpatialStreetResponseDataDecorBannerColourEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialStreetResponseDataDecorBannerColourEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialStreetResponseDataDecorBannerColourEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSpatialStreetResponseDataDecorBannerColourEnum] to String,
@@ -170,9 +201,10 @@ class GetSpatialStreetResponseDataDecorBannerColourEnumTypeTransformer {
 
   const GetSpatialStreetResponseDataDecorBannerColourEnumTypeTransformer._();
 
-  String encode(GetSpatialStreetResponseDataDecorBannerColourEnum data) => data.value;
+  String encode(GetSpatialStreetResponseDataDecorBannerColourEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSpatialStreetResponseDataDecorBannerColourEnum.
+  /// Returns the instance of [GetSpatialStreetResponseDataDecorBannerColourEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -180,19 +212,22 @@ class GetSpatialStreetResponseDataDecorBannerColourEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSpatialStreetResponseDataDecorBannerColourEnum decode(dynamic data, {bool allowNull}) {
+  GetSpatialStreetResponseDataDecorBannerColourEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSpatialStreetResponseDataDecorBannerColourEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'blue': return GetSpatialStreetResponseDataDecorBannerColourEnum.blue;
-        case r'green': return GetSpatialStreetResponseDataDecorBannerColourEnum.green;
-        case r'purple': return GetSpatialStreetResponseDataDecorBannerColourEnum.purple;
+      switch (data) {
         case r'red': return GetSpatialStreetResponseDataDecorBannerColourEnum.red;
+        case r'green': return GetSpatialStreetResponseDataDecorBannerColourEnum.green;
         case r'teal': return GetSpatialStreetResponseDataDecorBannerColourEnum.teal;
+        case r'blue': return GetSpatialStreetResponseDataDecorBannerColourEnum.blue;
+        case r'purple': return GetSpatialStreetResponseDataDecorBannerColourEnum.purple;
         case r'cream': return GetSpatialStreetResponseDataDecorBannerColourEnum.cream;
         case r'ink': return GetSpatialStreetResponseDataDecorBannerColourEnum.ink;
         case r'amber': return GetSpatialStreetResponseDataDecorBannerColourEnum.amber;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -200,8 +235,8 @@ class GetSpatialStreetResponseDataDecorBannerColourEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSpatialStreetResponseDataDecorBannerColourEnumTypeTransformer] instance.
-  static GetSpatialStreetResponseDataDecorBannerColourEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSpatialStreetResponseDataDecorBannerColourEnumTypeTransformer? _instance;
 }
 
 

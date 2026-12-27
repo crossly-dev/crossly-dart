@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,7 +14,7 @@ class UpdateSponsoredAdBoostRequest {
   /// Returns a new [UpdateSponsoredAdBoostRequest] instance.
   UpdateSponsoredAdBoostRequest({
     this.platformListingIds = const [],
-    @required this.upliftBps,
+    required this.upliftBps,
   });
 
   List<String> platformListingIds;
@@ -23,73 +23,97 @@ class UpdateSponsoredAdBoostRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateSponsoredAdBoostRequest &&
-     other.platformListingIds == platformListingIds &&
-     other.upliftBps == upliftBps;
+    _deepEquality.equals(other.platformListingIds, platformListingIds) &&
+    other.upliftBps == upliftBps;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platformListingIds == null ? 0 : platformListingIds.hashCode) +
-    (upliftBps == null ? 0 : upliftBps.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platformListingIds.hashCode) +
+    (upliftBps.hashCode);
 
   @override
   String toString() => 'UpdateSponsoredAdBoostRequest[platformListingIds=$platformListingIds, upliftBps=$upliftBps]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platformListingIds'] = platformListingIds;
-      json[r'upliftBps'] = upliftBps;
+      json[r'platformListingIds'] = this.platformListingIds;
+      json[r'upliftBps'] = this.upliftBps;
     return json;
   }
 
   /// Returns a new [UpdateSponsoredAdBoostRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateSponsoredAdBoostRequest fromJson(dynamic value) {
+  static UpdateSponsoredAdBoostRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platformListingIds'), 'Required key "UpdateSponsoredAdBoostRequest[platformListingIds]" is missing from JSON.');
+        assert(json[r'platformListingIds'] != null, 'Required key "UpdateSponsoredAdBoostRequest[platformListingIds]" has a null value in JSON.');
+        assert(json.containsKey(r'upliftBps'), 'Required key "UpdateSponsoredAdBoostRequest[upliftBps]" is missing from JSON.');
+        assert(json[r'upliftBps'] != null, 'Required key "UpdateSponsoredAdBoostRequest[upliftBps]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateSponsoredAdBoostRequest(
-        platformListingIds: json[r'platformListingIds'] is List
-          ? (json[r'platformListingIds'] as List).cast<String>()
-          : null,
-        upliftBps: json[r'upliftBps'] == null
-          ? null
-          : num.parse(json[r'upliftBps'].toString()),
+        platformListingIds: json[r'platformListingIds'] is Iterable
+            ? (json[r'platformListingIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        upliftBps: num.parse('${json[r'upliftBps']}'),
       );
     }
     return null;
   }
 
-  static List<UpdateSponsoredAdBoostRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateSponsoredAdBoostRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateSponsoredAdBoostRequest>[];
+  static List<UpdateSponsoredAdBoostRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateSponsoredAdBoostRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateSponsoredAdBoostRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateSponsoredAdBoostRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateSponsoredAdBoostRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateSponsoredAdBoostRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateSponsoredAdBoostRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateSponsoredAdBoostRequest-objects as value to a dart map
-  static Map<String, List<UpdateSponsoredAdBoostRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateSponsoredAdBoostRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateSponsoredAdBoostRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateSponsoredAdBoostRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateSponsoredAdBoostRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platformListingIds',
+    'upliftBps',
+  };
 }
 

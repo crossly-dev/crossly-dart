@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,33 +13,35 @@ part of openapi.api;
 class CreateSpatialSceneGrantRequest {
   /// Returns a new [CreateSpatialSceneGrantRequest] instance.
   CreateSpatialSceneGrantRequest({
-    @required this.userId,
+    required this.userId,
     this.role,
   });
 
   String userId;
 
-  CreateSpatialSceneGrantRequestRoleEnum role;
+  CreateSpatialSceneGrantRequestRoleEnum? role;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateSpatialSceneGrantRequest &&
-     other.userId == userId &&
-     other.role == role;
+    other.userId == userId &&
+    other.role == role;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (userId == null ? 0 : userId.hashCode) +
-    (role == null ? 0 : role.hashCode);
+    // ignore: unnecessary_parenthesis
+    (userId.hashCode) +
+    (role == null ? 0 : role!.hashCode);
 
   @override
   String toString() => 'CreateSpatialSceneGrantRequest[userId=$userId, role=$role]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'userId'] = userId;
-    if (role != null) {
-      json[r'role'] = role;
+      json[r'userId'] = this.userId;
+    if (this.role != null) {
+      json[r'role'] = this.role;
+    } else {
+      json[r'role'] = null;
     }
     return json;
   }
@@ -47,79 +49,109 @@ class CreateSpatialSceneGrantRequest {
   /// Returns a new [CreateSpatialSceneGrantRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateSpatialSceneGrantRequest fromJson(dynamic value) {
+  static CreateSpatialSceneGrantRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'userId'), 'Required key "CreateSpatialSceneGrantRequest[userId]" is missing from JSON.');
+        assert(json[r'userId'] != null, 'Required key "CreateSpatialSceneGrantRequest[userId]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateSpatialSceneGrantRequest(
-        userId: mapValueOfType<String>(json, r'userId'),
+        userId: mapValueOfType<String>(json, r'userId')!,
         role: CreateSpatialSceneGrantRequestRoleEnum.fromJson(json[r'role']),
       );
     }
     return null;
   }
 
-  static List<CreateSpatialSceneGrantRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSpatialSceneGrantRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSpatialSceneGrantRequest>[];
+  static List<CreateSpatialSceneGrantRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSpatialSceneGrantRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSpatialSceneGrantRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateSpatialSceneGrantRequest> mapFromJson(dynamic json) {
     final map = <String, CreateSpatialSceneGrantRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateSpatialSceneGrantRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateSpatialSceneGrantRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateSpatialSceneGrantRequest-objects as value to a dart map
-  static Map<String, List<CreateSpatialSceneGrantRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateSpatialSceneGrantRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateSpatialSceneGrantRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateSpatialSceneGrantRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateSpatialSceneGrantRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'userId',
+  };
 }
 
 
-class CreateSpatialSceneGrantRequestRoleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateSpatialSceneGrantRequestRoleEnum._(this.value);
+enum CreateSpatialSceneGrantRequestRoleEnum {
+  staff._(r'staff'),
+  visitor._(r'visitor'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateSpatialSceneGrantRequestRoleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const staff = CreateSpatialSceneGrantRequestRoleEnum._(r'staff');
-  static const visitor = CreateSpatialSceneGrantRequestRoleEnum._(r'visitor');
+  /// Returns the instance of [CreateSpatialSceneGrantRequestRoleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateSpatialSceneGrantRequestRoleEnum? fromJson(dynamic value) => CreateSpatialSceneGrantRequestRoleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateSpatialSceneGrantRequestRoleEnum].
-  static const values = <CreateSpatialSceneGrantRequestRoleEnum>[
-    staff,
-    visitor,
-  ];
-
-  static CreateSpatialSceneGrantRequestRoleEnum fromJson(dynamic value) =>
-    CreateSpatialSceneGrantRequestRoleEnumTypeTransformer().decode(value);
-
-  static List<CreateSpatialSceneGrantRequestRoleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSpatialSceneGrantRequestRoleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSpatialSceneGrantRequestRoleEnum>[];
+  /// Returns a [List] containing instances of [CreateSpatialSceneGrantRequestRoleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateSpatialSceneGrantRequestRoleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSpatialSceneGrantRequestRoleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSpatialSceneGrantRequestRoleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateSpatialSceneGrantRequestRoleEnum] to String,
@@ -129,9 +161,10 @@ class CreateSpatialSceneGrantRequestRoleEnumTypeTransformer {
 
   const CreateSpatialSceneGrantRequestRoleEnumTypeTransformer._();
 
-  String encode(CreateSpatialSceneGrantRequestRoleEnum data) => data.value;
+  String encode(CreateSpatialSceneGrantRequestRoleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateSpatialSceneGrantRequestRoleEnum.
+  /// Returns the instance of [CreateSpatialSceneGrantRequestRoleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -139,13 +172,16 @@ class CreateSpatialSceneGrantRequestRoleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateSpatialSceneGrantRequestRoleEnum decode(dynamic data, {bool allowNull}) {
+  CreateSpatialSceneGrantRequestRoleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateSpatialSceneGrantRequestRoleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'staff': return CreateSpatialSceneGrantRequestRoleEnum.staff;
         case r'visitor': return CreateSpatialSceneGrantRequestRoleEnum.visitor;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -153,8 +189,8 @@ class CreateSpatialSceneGrantRequestRoleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateSpatialSceneGrantRequestRoleEnumTypeTransformer] instance.
-  static CreateSpatialSceneGrantRequestRoleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateSpatialSceneGrantRequestRoleEnumTypeTransformer? _instance;
 }
 
 

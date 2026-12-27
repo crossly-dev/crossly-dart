@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateVaultMarketIndexBuyResponseResultsOrder {
   /// Returns a new [CreateVaultMarketIndexBuyResponseResultsOrder] instance.
   CreateVaultMarketIndexBuyResponseResultsOrder({
-    @required this.id,
-    @required this.status,
-    @required this.filledQuantity,
+    required this.id,
+    required this.status,
+    required this.filledQuantity,
   });
 
   String id;
@@ -26,75 +26,102 @@ class CreateVaultMarketIndexBuyResponseResultsOrder {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketIndexBuyResponseResultsOrder &&
-     other.id == id &&
-     other.status == status &&
-     other.filledQuantity == filledQuantity;
+    other.id == id &&
+    other.status == status &&
+    other.filledQuantity == filledQuantity;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (filledQuantity == null ? 0 : filledQuantity.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (status.hashCode) +
+    (filledQuantity.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketIndexBuyResponseResultsOrder[id=$id, status=$status, filledQuantity=$filledQuantity]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'status'] = status;
-      json[r'filledQuantity'] = filledQuantity;
+      json[r'id'] = this.id;
+      json[r'status'] = this.status;
+      json[r'filledQuantity'] = this.filledQuantity;
     return json;
   }
 
   /// Returns a new [CreateVaultMarketIndexBuyResponseResultsOrder] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketIndexBuyResponseResultsOrder fromJson(dynamic value) {
+  static CreateVaultMarketIndexBuyResponseResultsOrder? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "CreateVaultMarketIndexBuyResponseResultsOrder[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateVaultMarketIndexBuyResponseResultsOrder[id]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "CreateVaultMarketIndexBuyResponseResultsOrder[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "CreateVaultMarketIndexBuyResponseResultsOrder[status]" has a null value in JSON.');
+        assert(json.containsKey(r'filledQuantity'), 'Required key "CreateVaultMarketIndexBuyResponseResultsOrder[filledQuantity]" is missing from JSON.');
+        assert(json[r'filledQuantity'] != null, 'Required key "CreateVaultMarketIndexBuyResponseResultsOrder[filledQuantity]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketIndexBuyResponseResultsOrder(
-        id: mapValueOfType<String>(json, r'id'),
-        status: mapValueOfType<String>(json, r'status'),
-        filledQuantity: json[r'filledQuantity'] == null
-          ? null
-          : num.parse(json[r'filledQuantity'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        status: mapValueOfType<String>(json, r'status')!,
+        filledQuantity: num.parse('${json[r'filledQuantity']}'),
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketIndexBuyResponseResultsOrder> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketIndexBuyResponseResultsOrder.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketIndexBuyResponseResultsOrder>[];
+  static List<CreateVaultMarketIndexBuyResponseResultsOrder> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketIndexBuyResponseResultsOrder>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketIndexBuyResponseResultsOrder.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketIndexBuyResponseResultsOrder> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketIndexBuyResponseResultsOrder>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketIndexBuyResponseResultsOrder.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketIndexBuyResponseResultsOrder.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketIndexBuyResponseResultsOrder-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketIndexBuyResponseResultsOrder>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketIndexBuyResponseResultsOrder>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketIndexBuyResponseResultsOrder>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketIndexBuyResponseResultsOrder.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketIndexBuyResponseResultsOrder.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'status',
+    'filledQuantity',
+  };
 }
 

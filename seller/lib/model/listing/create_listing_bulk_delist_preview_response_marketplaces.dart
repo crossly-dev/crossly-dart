@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateListingBulkDelistPreviewResponseMarketplaces {
   /// Returns a new [CreateListingBulkDelistPreviewResponseMarketplaces] instance.
   CreateListingBulkDelistPreviewResponseMarketplaces({
-    @required this.platform,
-    @required this.activeCount,
-    @required this.accountStatus,
+    required this.platform,
+    required this.activeCount,
+    required this.accountStatus,
   });
 
   String platform;
@@ -26,109 +26,142 @@ class CreateListingBulkDelistPreviewResponseMarketplaces {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingBulkDelistPreviewResponseMarketplaces &&
-     other.platform == platform &&
-     other.activeCount == activeCount &&
-     other.accountStatus == accountStatus;
+    other.platform == platform &&
+    other.activeCount == activeCount &&
+    other.accountStatus == accountStatus;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platform == null ? 0 : platform.hashCode) +
-    (activeCount == null ? 0 : activeCount.hashCode) +
-    (accountStatus == null ? 0 : accountStatus.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platform.hashCode) +
+    (activeCount.hashCode) +
+    (accountStatus.hashCode);
 
   @override
   String toString() => 'CreateListingBulkDelistPreviewResponseMarketplaces[platform=$platform, activeCount=$activeCount, accountStatus=$accountStatus]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platform'] = platform;
-      json[r'activeCount'] = activeCount;
-      json[r'accountStatus'] = accountStatus;
+      json[r'platform'] = this.platform;
+      json[r'activeCount'] = this.activeCount;
+      json[r'accountStatus'] = this.accountStatus;
     return json;
   }
 
   /// Returns a new [CreateListingBulkDelistPreviewResponseMarketplaces] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingBulkDelistPreviewResponseMarketplaces fromJson(dynamic value) {
+  static CreateListingBulkDelistPreviewResponseMarketplaces? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platform'), 'Required key "CreateListingBulkDelistPreviewResponseMarketplaces[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "CreateListingBulkDelistPreviewResponseMarketplaces[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'activeCount'), 'Required key "CreateListingBulkDelistPreviewResponseMarketplaces[activeCount]" is missing from JSON.');
+        assert(json[r'activeCount'] != null, 'Required key "CreateListingBulkDelistPreviewResponseMarketplaces[activeCount]" has a null value in JSON.');
+        assert(json.containsKey(r'accountStatus'), 'Required key "CreateListingBulkDelistPreviewResponseMarketplaces[accountStatus]" is missing from JSON.');
+        assert(json[r'accountStatus'] != null, 'Required key "CreateListingBulkDelistPreviewResponseMarketplaces[accountStatus]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateListingBulkDelistPreviewResponseMarketplaces(
-        platform: mapValueOfType<String>(json, r'platform'),
-        activeCount: json[r'activeCount'] == null
-          ? null
-          : num.parse(json[r'activeCount'].toString()),
-        accountStatus: CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum.fromJson(json[r'accountStatus']),
+        platform: mapValueOfType<String>(json, r'platform')!,
+        activeCount: num.parse('${json[r'activeCount']}'),
+        accountStatus: CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum.fromJson(json[r'accountStatus'])!,
       );
     }
     return null;
   }
 
-  static List<CreateListingBulkDelistPreviewResponseMarketplaces> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkDelistPreviewResponseMarketplaces.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkDelistPreviewResponseMarketplaces>[];
+  static List<CreateListingBulkDelistPreviewResponseMarketplaces> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkDelistPreviewResponseMarketplaces>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkDelistPreviewResponseMarketplaces.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingBulkDelistPreviewResponseMarketplaces> mapFromJson(dynamic json) {
     final map = <String, CreateListingBulkDelistPreviewResponseMarketplaces>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingBulkDelistPreviewResponseMarketplaces.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingBulkDelistPreviewResponseMarketplaces.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingBulkDelistPreviewResponseMarketplaces-objects as value to a dart map
-  static Map<String, List<CreateListingBulkDelistPreviewResponseMarketplaces>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingBulkDelistPreviewResponseMarketplaces>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingBulkDelistPreviewResponseMarketplaces>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingBulkDelistPreviewResponseMarketplaces.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingBulkDelistPreviewResponseMarketplaces.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platform',
+    'activeCount',
+    'accountStatus',
+  };
 }
 
 
-class CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum._(this.value);
+enum CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum {
+  unknown._(r'unknown'),
+  active._(r'active'),
+  needsReauth._(r'needs_reauth'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum._(r'active');
-  static const unknown = CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum._(r'unknown');
-  static const needsReauth = CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum._(r'needs_reauth');
+  /// Returns the instance of [CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum? fromJson(dynamic value) => CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum].
-  static const values = <CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum>[
-    active,
-    unknown,
-    needsReauth,
-  ];
-
-  static CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum fromJson(dynamic value) =>
-    CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnumTypeTransformer().decode(value);
-
-  static List<CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum>[];
+  /// Returns a [List] containing instances of [CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum] to String,
@@ -138,9 +171,10 @@ class CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnumTypeTra
 
   const CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnumTypeTransformer._();
 
-  String encode(CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum data) => data.value;
+  String encode(CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum.
+  /// Returns the instance of [CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -148,14 +182,17 @@ class CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnumTypeTra
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'active': return CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum.active;
+      switch (data) {
         case r'unknown': return CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum.unknown;
+        case r'active': return CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum.active;
         case r'needs_reauth': return CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnum.needsReauth;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -163,8 +200,8 @@ class CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnumTypeTra
     return null;
   }
 
-  /// Singleton [CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnumTypeTransformer] instance.
-  static CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingBulkDelistPreviewResponseMarketplacesAccountStatusEnumTypeTransformer? _instance;
 }
 
 

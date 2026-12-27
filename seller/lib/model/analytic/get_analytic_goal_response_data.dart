@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,28 +20,38 @@ class GetAnalyticGoalResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticGoalResponseData &&
-     other.rows == rows;
+    _deepEquality.equals(other.rows, rows);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (rows == null ? 0 : rows.hashCode);
+    // ignore: unnecessary_parenthesis
+    (rows.hashCode);
 
   @override
   String toString() => 'GetAnalyticGoalResponseData[rows=$rows]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'rows'] = rows;
+      json[r'rows'] = this.rows;
     return json;
   }
 
   /// Returns a new [GetAnalyticGoalResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticGoalResponseData fromJson(dynamic value) {
+  static GetAnalyticGoalResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'rows'), 'Required key "GetAnalyticGoalResponseData[rows]" is missing from JSON.');
+        assert(json[r'rows'] != null, 'Required key "GetAnalyticGoalResponseData[rows]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAnalyticGoalResponseData(
         rows: CreateAnalyticGoalResponseData.listFromJson(json[r'rows']),
       );
@@ -49,36 +59,49 @@ class GetAnalyticGoalResponseData {
     return null;
   }
 
-  static List<GetAnalyticGoalResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticGoalResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticGoalResponseData>[];
+  static List<GetAnalyticGoalResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticGoalResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticGoalResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticGoalResponseData> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticGoalResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticGoalResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticGoalResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticGoalResponseData-objects as value to a dart map
-  static Map<String, List<GetAnalyticGoalResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticGoalResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticGoalResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticGoalResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticGoalResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'rows',
+  };
 }
 

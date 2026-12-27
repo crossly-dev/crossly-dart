@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,42 +11,45 @@
 part of openapi.api;
 
 
-class ListBrandingDropsItemConfigWhatKindsItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListBrandingDropsItemConfigWhatKindsItem._(this.value);
+enum ListBrandingDropsItemConfigWhatKindsItem {
+  listings._(r'listings'),
+  bundle._(r'bundle'),
+  newItems._(r'new_items'),
+  mysteryBox._(r'mystery_box'),
+  raffleEntry._(r'raffle_entry'),
+  nftTwin._(r'nft_twin'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListBrandingDropsItemConfigWhatKindsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const listings = ListBrandingDropsItemConfigWhatKindsItem._(r'listings');
-  static const bundle = ListBrandingDropsItemConfigWhatKindsItem._(r'bundle');
-  static const newItems = ListBrandingDropsItemConfigWhatKindsItem._(r'new_items');
-  static const mysteryBox = ListBrandingDropsItemConfigWhatKindsItem._(r'mystery_box');
-  static const raffleEntry = ListBrandingDropsItemConfigWhatKindsItem._(r'raffle_entry');
-  static const nftTwin = ListBrandingDropsItemConfigWhatKindsItem._(r'nft_twin');
+  /// Returns the instance of [ListBrandingDropsItemConfigWhatKindsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListBrandingDropsItemConfigWhatKindsItem? fromJson(dynamic value) => ListBrandingDropsItemConfigWhatKindsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListBrandingDropsItemConfigWhatKindsItem].
-  static const values = <ListBrandingDropsItemConfigWhatKindsItem>[
-    listings,
-    bundle,
-    newItems,
-    mysteryBox,
-    raffleEntry,
-    nftTwin,
-  ];
-
-  static ListBrandingDropsItemConfigWhatKindsItem fromJson(dynamic value) =>
-    ListBrandingDropsItemConfigWhatKindsItemTypeTransformer().decode(value);
-
-  static List<ListBrandingDropsItemConfigWhatKindsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListBrandingDropsItemConfigWhatKindsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListBrandingDropsItemConfigWhatKindsItem>[];
+  /// Returns a [List] containing instances of [ListBrandingDropsItemConfigWhatKindsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListBrandingDropsItemConfigWhatKindsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListBrandingDropsItemConfigWhatKindsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListBrandingDropsItemConfigWhatKindsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListBrandingDropsItemConfigWhatKindsItem] to String,
@@ -56,9 +59,11 @@ class ListBrandingDropsItemConfigWhatKindsItemTypeTransformer {
 
   const ListBrandingDropsItemConfigWhatKindsItemTypeTransformer._();
 
-  String encode(ListBrandingDropsItemConfigWhatKindsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListBrandingDropsItemConfigWhatKindsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListBrandingDropsItemConfigWhatKindsItem.
+  /// Returns the instance of [ListBrandingDropsItemConfigWhatKindsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -66,9 +71,12 @@ class ListBrandingDropsItemConfigWhatKindsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListBrandingDropsItemConfigWhatKindsItem decode(dynamic data, {bool allowNull}) {
+  ListBrandingDropsItemConfigWhatKindsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListBrandingDropsItemConfigWhatKindsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'listings': return ListBrandingDropsItemConfigWhatKindsItem.listings;
         case r'bundle': return ListBrandingDropsItemConfigWhatKindsItem.bundle;
         case r'new_items': return ListBrandingDropsItemConfigWhatKindsItem.newItems;
@@ -76,7 +84,7 @@ class ListBrandingDropsItemConfigWhatKindsItemTypeTransformer {
         case r'raffle_entry': return ListBrandingDropsItemConfigWhatKindsItem.raffleEntry;
         case r'nft_twin': return ListBrandingDropsItemConfigWhatKindsItem.nftTwin;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -84,7 +92,7 @@ class ListBrandingDropsItemConfigWhatKindsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListBrandingDropsItemConfigWhatKindsItemTypeTransformer] instance.
-  static ListBrandingDropsItemConfigWhatKindsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListBrandingDropsItemConfigWhatKindsItemTypeTransformer? _instance;
 }
 

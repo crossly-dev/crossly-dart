@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class TeamApi {
-  TeamApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  TeamApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [TokenObject] tokenObject (required):
-  Future<Response> createTeamAcceptWithHttpInfo(TokenObject tokenObject,) async {
-    // Verify required params are set.
-    if (tokenObject == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: tokenObject');
-    }
-
+  Future<Response> createTeamAcceptWithHttpInfo(TokenObject tokenObject, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/accept';
 
     // ignore: prefer_final_locals
-    Object postBody = tokenObject;
+    Object? postBody = tokenObject;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [TokenObject] tokenObject (required):
-  Future<CreateTeamAcceptResponse> createTeamAccept(TokenObject tokenObject,) async {
-    final response = await createTeamAcceptWithHttpInfo(tokenObject,);
+  Future<CreateTeamAcceptResponse?> createTeamAccept(TokenObject tokenObject, { Future<void>? abortTrigger, }) async {
+    final response = await createTeamAcceptWithHttpInfo(tokenObject, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateTeamAcceptResponse',) as CreateTeamAcceptResponse;
     
     }
-    return Future<CreateTeamAcceptResponse>.value();
+    return null;
   }
 
   /// Invite someone to one or more stores, each with its permissions; returns the one-time accept URL.
@@ -82,23 +76,17 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [CreateTeamInviteRequest] createTeamInviteRequest (required):
-  Future<Response> createTeamInviteWithHttpInfo(CreateTeamInviteRequest createTeamInviteRequest,) async {
-    // Verify required params are set.
-    if (createTeamInviteRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createTeamInviteRequest');
-    }
-
+  Future<Response> createTeamInviteWithHttpInfo(CreateTeamInviteRequest createTeamInviteRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/invites';
 
     // ignore: prefer_final_locals
-    Object postBody = createTeamInviteRequest;
+    Object? postBody = createTeamInviteRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -109,8 +97,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -119,19 +107,19 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [CreateTeamInviteRequest] createTeamInviteRequest (required):
-  Future<CreateTeamInviteResponse> createTeamInvite(CreateTeamInviteRequest createTeamInviteRequest,) async {
-    final response = await createTeamInviteWithHttpInfo(createTeamInviteRequest,);
+  Future<CreateTeamInviteResponse?> createTeamInvite(CreateTeamInviteRequest createTeamInviteRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createTeamInviteWithHttpInfo(createTeamInviteRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateTeamInviteResponse',) as CreateTeamInviteResponse;
     
     }
-    return Future<CreateTeamInviteResponse>.value();
+    return null;
   }
 
   /// Issue a team invitation; returns the one-time accept URL (nothing is emailed).
@@ -141,23 +129,17 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [CreateTeamInvite2Request] createTeamInvite2Request (required):
-  Future<Response> createTeamInvite2WithHttpInfo(CreateTeamInvite2Request createTeamInvite2Request,) async {
-    // Verify required params are set.
-    if (createTeamInvite2Request == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createTeamInvite2Request');
-    }
-
+  Future<Response> createTeamInvite2WithHttpInfo(CreateTeamInvite2Request createTeamInvite2Request, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/invite';
 
     // ignore: prefer_final_locals
-    Object postBody = createTeamInvite2Request;
+    Object? postBody = createTeamInvite2Request;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -168,8 +150,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -178,36 +160,35 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [CreateTeamInvite2Request] createTeamInvite2Request (required):
-  Future<CreateTeamInvite2Response> createTeamInvite2(CreateTeamInvite2Request createTeamInvite2Request,) async {
-    final response = await createTeamInvite2WithHttpInfo(createTeamInvite2Request,);
+  Future<CreateTeamInvite2Response?> createTeamInvite2(CreateTeamInvite2Request createTeamInvite2Request, { Future<void>? abortTrigger, }) async {
+    final response = await createTeamInvite2WithHttpInfo(createTeamInvite2Request, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateTeamInvite2Response',) as CreateTeamInvite2Response;
     
     }
-    return Future<CreateTeamInvite2Response>.value();
+    return null;
   }
 
   /// Leave every team this user is currently a member of.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createTeamLeaveWithHttpInfo() async {
+  Future<Response> createTeamLeaveWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/leave';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -218,25 +199,25 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Leave every team this user is currently a member of.
-  Future<CreateTeamLeaveResponse> createTeamLeave() async {
-    final response = await createTeamLeaveWithHttpInfo();
+  Future<CreateTeamLeaveResponse?> createTeamLeave({ Future<void>? abortTrigger, }) async {
+    final response = await createTeamLeaveWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateTeamLeaveResponse',) as CreateTeamLeaveResponse;
     
     }
-    return Future<CreateTeamLeaveResponse>.value();
+    return null;
   }
 
   /// Add a team member to a store with its permissions.
@@ -248,27 +229,18 @@ class TeamApi {
   /// * [String] id (required):
   ///
   /// * [CreateTeamMemberStoreRequest] createTeamMemberStoreRequest (required):
-  Future<Response> createTeamMemberStoreWithHttpInfo(String id, CreateTeamMemberStoreRequest createTeamMemberStoreRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createTeamMemberStoreRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createTeamMemberStoreRequest');
-    }
-
+  Future<Response> createTeamMemberStoreWithHttpInfo(String id, CreateTeamMemberStoreRequest createTeamMemberStoreRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/members/{id}/stores'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createTeamMemberStoreRequest;
+    Object? postBody = createTeamMemberStoreRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -279,8 +251,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -291,19 +263,19 @@ class TeamApi {
   /// * [String] id (required):
   ///
   /// * [CreateTeamMemberStoreRequest] createTeamMemberStoreRequest (required):
-  Future<TeamMemberStoreResponse> createTeamMemberStore(String id, CreateTeamMemberStoreRequest createTeamMemberStoreRequest,) async {
-    final response = await createTeamMemberStoreWithHttpInfo(id, createTeamMemberStoreRequest,);
+  Future<TeamMemberStoreResponse?> createTeamMemberStore(String id, CreateTeamMemberStoreRequest createTeamMemberStoreRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createTeamMemberStoreWithHttpInfo(id, createTeamMemberStoreRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TeamMemberStoreResponse',) as TeamMemberStoreResponse;
     
     }
-    return Future<TeamMemberStoreResponse>.value();
+    return null;
   }
 
   /// Revoke a pending invite OR an active team member.
@@ -313,23 +285,17 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [CreateTeamRevokeRequest] createTeamRevokeRequest (required):
-  Future<Response> createTeamRevokeWithHttpInfo(CreateTeamRevokeRequest createTeamRevokeRequest,) async {
-    // Verify required params are set.
-    if (createTeamRevokeRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createTeamRevokeRequest');
-    }
-
+  Future<Response> createTeamRevokeWithHttpInfo(CreateTeamRevokeRequest createTeamRevokeRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/revoke';
 
     // ignore: prefer_final_locals
-    Object postBody = createTeamRevokeRequest;
+    Object? postBody = createTeamRevokeRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -340,8 +306,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -350,19 +316,19 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [CreateTeamRevokeRequest] createTeamRevokeRequest (required):
-  Future<CreateTeamRevokeResponse> createTeamRevoke(CreateTeamRevokeRequest createTeamRevokeRequest,) async {
-    final response = await createTeamRevokeWithHttpInfo(createTeamRevokeRequest,);
+  Future<CreateTeamRevokeResponse?> createTeamRevoke(CreateTeamRevokeRequest createTeamRevokeRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createTeamRevokeWithHttpInfo(createTeamRevokeRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateTeamRevokeResponse',) as CreateTeamRevokeResponse;
     
     }
-    return Future<CreateTeamRevokeResponse>.value();
+    return null;
   }
 
   /// Save a custom team role: a name and the store permissions it holds.
@@ -372,23 +338,17 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [CreateTeamRoleRequest] createTeamRoleRequest (required):
-  Future<Response> createTeamRoleWithHttpInfo(CreateTeamRoleRequest createTeamRoleRequest,) async {
-    // Verify required params are set.
-    if (createTeamRoleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createTeamRoleRequest');
-    }
-
+  Future<Response> createTeamRoleWithHttpInfo(CreateTeamRoleRequest createTeamRoleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/roles';
 
     // ignore: prefer_final_locals
-    Object postBody = createTeamRoleRequest;
+    Object? postBody = createTeamRoleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -399,8 +359,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -409,19 +369,19 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [CreateTeamRoleRequest] createTeamRoleRequest (required):
-  Future<CreateTeamRoleResponse> createTeamRole(CreateTeamRoleRequest createTeamRoleRequest,) async {
-    final response = await createTeamRoleWithHttpInfo(createTeamRoleRequest,);
+  Future<CreateTeamRoleResponse?> createTeamRole(CreateTeamRoleRequest createTeamRoleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createTeamRoleWithHttpInfo(createTeamRoleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateTeamRoleResponse',) as CreateTeamRoleResponse;
     
     }
-    return Future<CreateTeamRoleResponse>.value();
+    return null;
   }
 
   /// Remove a team member from one store (their other stores stay).
@@ -433,28 +393,19 @@ class TeamApi {
   /// * [String] id (required):
   ///
   /// * [String] store (required):
-  Future<Response> deleteTeamMemberStoreWithHttpInfo(String id, String store,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (store == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: store');
-    }
-
+  Future<Response> deleteTeamMemberStoreWithHttpInfo(String id, String store, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/members/{id}/stores/{store}'
       .replaceAll('{id}', id)
       .replaceAll('{store}', store);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -465,8 +416,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -477,19 +428,19 @@ class TeamApi {
   /// * [String] id (required):
   ///
   /// * [String] store (required):
-  Future<DeleteLiveClipResponse> deleteTeamMemberStore(String id, String store,) async {
-    final response = await deleteTeamMemberStoreWithHttpInfo(id, store,);
+  Future<DeleteLiveClipResponse?> deleteTeamMemberStore(String id, String store, { Future<void>? abortTrigger, }) async {
+    final response = await deleteTeamMemberStoreWithHttpInfo(id, store, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteLiveClipResponse',) as DeleteLiveClipResponse;
     
     }
-    return Future<DeleteLiveClipResponse>.value();
+    return null;
   }
 
   /// Delete a saved team role; grants following it keep what they hold, as custom grants.
@@ -499,24 +450,18 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteTeamRoleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteTeamRoleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/roles/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -527,8 +472,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -537,36 +482,35 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteTeamRoleResponse> deleteTeamRole(String id,) async {
-    final response = await deleteTeamRoleWithHttpInfo(id,);
+  Future<DeleteTeamRoleResponse?> deleteTeamRole(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteTeamRoleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteTeamRoleResponse',) as DeleteTeamRoleResponse;
     
     }
-    return Future<DeleteTeamRoleResponse>.value();
+    return null;
   }
 
   /// The teammates work can be assigned to (active seats; isMe marks yours).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getAssigneeWithHttpInfo() async {
+  Future<Response> getAssigneeWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/assignees';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -577,42 +521,41 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The teammates work can be assigned to (active seats; isMe marks yours).
-  Future<GetAssigneeResponse> getAssignee() async {
-    final response = await getAssigneeWithHttpInfo();
+  Future<GetAssigneeResponse?> getAssignee({ Future<void>? abortTrigger, }) async {
+    final response = await getAssigneeWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAssigneeResponse',) as GetAssigneeResponse;
     
     }
-    return Future<GetAssigneeResponse>.value();
+    return null;
   }
 
   /// List pending team invitations + active members.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getTeamWithHttpInfo() async {
+  Future<Response> getTeamWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -623,25 +566,25 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List pending team invitations + active members.
-  Future<GetTeamResponse> getTeam() async {
-    final response = await getTeamWithHttpInfo();
+  Future<GetTeamResponse?> getTeam({ Future<void>? abortTrigger, }) async {
+    final response = await getTeamWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTeamResponse',) as GetTeamResponse;
     
     }
-    return Future<GetTeamResponse>.value();
+    return null;
   }
 
   /// Who gets each alert group of a store: the owner, routed teammates, and the teammates' channels.
@@ -651,24 +594,21 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [String] storefrontId:
-  Future<Response> getTeamAlertRoutingWithHttpInfo({ String storefrontId, }) async {
-    // Verify required params are set.
-
+  Future<Response> getTeamAlertRoutingWithHttpInfo({ String? storefrontId, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/alert-routing';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (storefrontId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'storefrontId', storefrontId));
+      queryParams.addAll(_queryParams('', 'storefrontId', storefrontId));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -679,8 +619,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -689,19 +629,19 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [String] storefrontId:
-  Future<GetTeamAlertRoutingResponse> getTeamAlertRouting({ String storefrontId, }) async {
-    final response = await getTeamAlertRoutingWithHttpInfo( storefrontId: storefrontId, );
+  Future<GetTeamAlertRoutingResponse?> getTeamAlertRouting({ String? storefrontId, Future<void>? abortTrigger, }) async {
+    final response = await getTeamAlertRoutingWithHttpInfo(storefrontId: storefrontId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTeamAlertRoutingResponse',) as GetTeamAlertRoutingResponse;
     
     }
-    return Future<GetTeamAlertRoutingResponse>.value();
+    return null;
   }
 
   /// One team member: added, last active and the stores they staff.
@@ -711,24 +651,18 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getTeamMemberWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getTeamMemberWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/members/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -739,8 +673,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -749,19 +683,19 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetTeamMemberResponse> getTeamMember(String id,) async {
-    final response = await getTeamMemberWithHttpInfo(id,);
+  Future<GetTeamMemberResponse?> getTeamMember(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getTeamMemberWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTeamMemberResponse',) as GetTeamMemberResponse;
     
     }
-    return Future<GetTeamMemberResponse>.value();
+    return null;
   }
 
   /// A teammate's access window (end date) and working hours.
@@ -771,24 +705,18 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getTeamMemberGovernanceWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getTeamMemberGovernanceWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/members/{id}/governance'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -799,8 +727,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -809,19 +737,19 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetTeamMemberGovernanceResponse> getTeamMemberGovernance(String id,) async {
-    final response = await getTeamMemberGovernanceWithHttpInfo(id,);
+  Future<GetTeamMemberGovernanceResponse?> getTeamMemberGovernance(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getTeamMemberGovernanceWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTeamMemberGovernanceResponse',) as GetTeamMemberGovernanceResponse;
     
     }
-    return Future<GetTeamMemberGovernanceResponse>.value();
+    return null;
   }
 
   /// A member's permissions and limits in one store (`all` = all current and future stores).
@@ -833,28 +761,19 @@ class TeamApi {
   /// * [String] id (required):
   ///
   /// * [String] store (required):
-  Future<Response> getTeamMemberStoreWithHttpInfo(String id, String store,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (store == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: store');
-    }
-
+  Future<Response> getTeamMemberStoreWithHttpInfo(String id, String store, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/members/{id}/stores/{store}'
       .replaceAll('{id}', id)
       .replaceAll('{store}', store);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -865,8 +784,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -877,19 +796,19 @@ class TeamApi {
   /// * [String] id (required):
   ///
   /// * [String] store (required):
-  Future<TeamMemberStoreResponse> getTeamMemberStore(String id, String store,) async {
-    final response = await getTeamMemberStoreWithHttpInfo(id, store,);
+  Future<TeamMemberStoreResponse?> getTeamMemberStore(String id, String store, { Future<void>? abortTrigger, }) async {
+    final response = await getTeamMemberStoreWithHttpInfo(id, store, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TeamMemberStoreResponse',) as TeamMemberStoreResponse;
     
     }
-    return Future<TeamMemberStoreResponse>.value();
+    return null;
   }
 
   /// One saved team role with the store grants following it.
@@ -899,24 +818,18 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getTeamRoleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getTeamRoleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/roles/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -927,8 +840,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -937,36 +850,35 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetTeamRoleResponse> getTeamRole(String id,) async {
-    final response = await getTeamRoleWithHttpInfo(id,);
+  Future<GetTeamRoleResponse?> getTeamRole(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getTeamRoleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTeamRoleResponse',) as GetTeamRoleResponse;
     
     }
-    return Future<GetTeamRoleResponse>.value();
+    return null;
   }
 
   /// The team's two-step sign-in rule, with which teammates have a second factor.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getTeamSecurityWithHttpInfo() async {
+  Future<Response> getTeamSecurityWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/security';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -977,25 +889,25 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The team's two-step sign-in rule, with which teammates have a second factor.
-  Future<GetTeamSecurityResponse> getTeamSecurity() async {
-    final response = await getTeamSecurityWithHttpInfo();
+  Future<GetTeamSecurityResponse?> getTeamSecurity({ Future<void>? abortTrigger, }) async {
+    final response = await getTeamSecurityWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTeamSecurityResponse',) as GetTeamSecurityResponse;
     
     }
-    return Future<GetTeamSecurityResponse>.value();
+    return null;
   }
 
   /// List team invitations with the stores each adds the person to.
@@ -1015,39 +927,36 @@ class TeamApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<Response> listTeamInvitesWithHttpInfo({ String store, String status, String sort, String q, num page, num pageSize, }) async {
-    // Verify required params are set.
-
+  Future<Response> listTeamInvitesWithHttpInfo({ String? store, String? status, String? sort, String? q, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/invites';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (store != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'store', store));
+      queryParams.addAll(_queryParams('', 'store', store));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (sort != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+      queryParams.addAll(_queryParams('', 'sort', sort));
     }
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (pageSize != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+      queryParams.addAll(_queryParams('', 'pageSize', pageSize));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1058,8 +967,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1078,19 +987,19 @@ class TeamApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<ListTeamInvitesResponse> listTeamInvites({ String store, String status, String sort, String q, num page, num pageSize, }) async {
-    final response = await listTeamInvitesWithHttpInfo( store: store, status: status, sort: sort, q: q, page: page, pageSize: pageSize, );
+  Future<ListTeamInvitesResponse?> listTeamInvites({ String? store, String? status, String? sort, String? q, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
+    final response = await listTeamInvitesWithHttpInfo(store: store, status: status, sort: sort, q: q, page: page, pageSize: pageSize, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListTeamInvitesResponse',) as ListTeamInvitesResponse;
     
     }
-    return Future<ListTeamInvitesResponse>.value();
+    return null;
   }
 
   /// List team members with the stores each staffs (search, store, preset, permission, status, last active).
@@ -1119,48 +1028,45 @@ class TeamApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<Response> listTeamMembersWithHttpInfo({ String store, String role, String permission, String status, String lastActive, String sort, String q, num page, num pageSize, }) async {
-    // Verify required params are set.
-
+  Future<Response> listTeamMembersWithHttpInfo({ String? store, String? role, String? permission, String? status, String? lastActive, String? sort, String? q, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/members';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (store != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'store', store));
+      queryParams.addAll(_queryParams('', 'store', store));
     }
     if (role != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'role', role));
+      queryParams.addAll(_queryParams('', 'role', role));
     }
     if (permission != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'permission', permission));
+      queryParams.addAll(_queryParams('', 'permission', permission));
     }
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (lastActive != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'lastActive', lastActive));
+      queryParams.addAll(_queryParams('', 'lastActive', lastActive));
     }
     if (sort != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+      queryParams.addAll(_queryParams('', 'sort', sort));
     }
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (pageSize != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+      queryParams.addAll(_queryParams('', 'pageSize', pageSize));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1171,8 +1077,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1200,19 +1106,19 @@ class TeamApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<ListTeamMembersResponse> listTeamMembers({ String store, String role, String permission, String status, String lastActive, String sort, String q, num page, num pageSize, }) async {
-    final response = await listTeamMembersWithHttpInfo( store: store, role: role, permission: permission, status: status, lastActive: lastActive, sort: sort, q: q, page: page, pageSize: pageSize, );
+  Future<ListTeamMembersResponse?> listTeamMembers({ String? store, String? role, String? permission, String? status, String? lastActive, String? sort, String? q, num? page, num? pageSize, Future<void>? abortTrigger, }) async {
+    final response = await listTeamMembersWithHttpInfo(store: store, role: role, permission: permission, status: status, lastActive: lastActive, sort: sort, q: q, page: page, pageSize: pageSize, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListTeamMembersResponse',) as ListTeamMembersResponse;
     
     }
-    return Future<ListTeamMembersResponse>.value();
+    return null;
   }
 
   /// List the saved custom team roles, each with how many store grants follow it.
@@ -1224,27 +1130,24 @@ class TeamApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<Response> listTeamRolesWithHttpInfo({ num page, num pageSize, }) async {
-    // Verify required params are set.
-
+  Future<Response> listTeamRolesWithHttpInfo({ num? page, num? pageSize, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/roles';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (pageSize != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'pageSize', pageSize));
+      queryParams.addAll(_queryParams('', 'pageSize', pageSize));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1255,8 +1158,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1267,36 +1170,35 @@ class TeamApi {
   /// * [num] page:
   ///
   /// * [num] pageSize:
-  Future<ListTeamRolesResponse> listTeamRoles({ num page, num pageSize, }) async {
-    final response = await listTeamRolesWithHttpInfo( page: page, pageSize: pageSize, );
+  Future<ListTeamRolesResponse?> listTeamRoles({ num? page, num? pageSize, Future<void>? abortTrigger, }) async {
+    final response = await listTeamRolesWithHttpInfo(page: page, pageSize: pageSize, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListTeamRolesResponse',) as ListTeamRolesResponse;
     
     }
-    return Future<ListTeamRolesResponse>.value();
+    return null;
   }
 
   /// The stores whose team you may see, invite to and manage.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listTeamStoresWithHttpInfo() async {
+  Future<Response> listTeamStoresWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/stores';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1307,25 +1209,25 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The stores whose team you may see, invite to and manage.
-  Future<ListTeamStoresResponse> listTeamStores() async {
-    final response = await listTeamStoresWithHttpInfo();
+  Future<ListTeamStoresResponse?> listTeamStores({ Future<void>? abortTrigger, }) async {
+    final response = await listTeamStoresWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListTeamStoresResponse',) as ListTeamStoresResponse;
     
     }
-    return Future<ListTeamStoresResponse>.value();
+    return null;
   }
 
   /// Update a team member's scopes (owner only).
@@ -1337,27 +1239,18 @@ class TeamApi {
   /// * [String] memberId (required):
   ///
   /// * [UpdateTeamRequest] updateTeamRequest (required):
-  Future<Response> updateTeamWithHttpInfo(String memberId, UpdateTeamRequest updateTeamRequest,) async {
-    // Verify required params are set.
-    if (memberId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: memberId');
-    }
-    if (updateTeamRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateTeamRequest');
-    }
-
+  Future<Response> updateTeamWithHttpInfo(String memberId, UpdateTeamRequest updateTeamRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/{memberId}'
       .replaceAll('{memberId}', memberId);
 
     // ignore: prefer_final_locals
-    Object postBody = updateTeamRequest;
+    Object? postBody = updateTeamRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1368,8 +1261,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1380,19 +1273,19 @@ class TeamApi {
   /// * [String] memberId (required):
   ///
   /// * [UpdateTeamRequest] updateTeamRequest (required):
-  Future<OkResponse> updateTeam(String memberId, UpdateTeamRequest updateTeamRequest,) async {
-    final response = await updateTeamWithHttpInfo(memberId, updateTeamRequest,);
+  Future<OkResponse?> updateTeam(String memberId, UpdateTeamRequest updateTeamRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateTeamWithHttpInfo(memberId, updateTeamRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Set who gets one alert group's alerts in a store (teammates, the owner, channels).
@@ -1402,23 +1295,17 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [UpdateTeamAlertRoutingRequest] updateTeamAlertRoutingRequest (required):
-  Future<Response> updateTeamAlertRoutingWithHttpInfo(UpdateTeamAlertRoutingRequest updateTeamAlertRoutingRequest,) async {
-    // Verify required params are set.
-    if (updateTeamAlertRoutingRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateTeamAlertRoutingRequest');
-    }
-
+  Future<Response> updateTeamAlertRoutingWithHttpInfo(UpdateTeamAlertRoutingRequest updateTeamAlertRoutingRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/alert-routing';
 
     // ignore: prefer_final_locals
-    Object postBody = updateTeamAlertRoutingRequest;
+    Object? postBody = updateTeamAlertRoutingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1429,8 +1316,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1439,19 +1326,19 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [UpdateTeamAlertRoutingRequest] updateTeamAlertRoutingRequest (required):
-  Future<UpdateTeamAlertRoutingResponse> updateTeamAlertRouting(UpdateTeamAlertRoutingRequest updateTeamAlertRoutingRequest,) async {
-    final response = await updateTeamAlertRoutingWithHttpInfo(updateTeamAlertRoutingRequest,);
+  Future<UpdateTeamAlertRoutingResponse?> updateTeamAlertRouting(UpdateTeamAlertRoutingRequest updateTeamAlertRoutingRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateTeamAlertRoutingWithHttpInfo(updateTeamAlertRoutingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateTeamAlertRoutingResponse',) as UpdateTeamAlertRoutingResponse;
     
     }
-    return Future<UpdateTeamAlertRoutingResponse>.value();
+    return null;
   }
 
   /// Set or clear a teammate's access window (end date) and working hours.
@@ -1463,27 +1350,18 @@ class TeamApi {
   /// * [String] id (required):
   ///
   /// * [UpdateTeamMemberGovernanceRequest] updateTeamMemberGovernanceRequest (required):
-  Future<Response> updateTeamMemberGovernanceWithHttpInfo(String id, UpdateTeamMemberGovernanceRequest updateTeamMemberGovernanceRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateTeamMemberGovernanceRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateTeamMemberGovernanceRequest');
-    }
-
+  Future<Response> updateTeamMemberGovernanceWithHttpInfo(String id, UpdateTeamMemberGovernanceRequest updateTeamMemberGovernanceRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/members/{id}/governance'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateTeamMemberGovernanceRequest;
+    Object? postBody = updateTeamMemberGovernanceRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1494,8 +1372,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1506,19 +1384,19 @@ class TeamApi {
   /// * [String] id (required):
   ///
   /// * [UpdateTeamMemberGovernanceRequest] updateTeamMemberGovernanceRequest (required):
-  Future<GetTeamMemberGovernanceResponse> updateTeamMemberGovernance(String id, UpdateTeamMemberGovernanceRequest updateTeamMemberGovernanceRequest,) async {
-    final response = await updateTeamMemberGovernanceWithHttpInfo(id, updateTeamMemberGovernanceRequest,);
+  Future<GetTeamMemberGovernanceResponse?> updateTeamMemberGovernance(String id, UpdateTeamMemberGovernanceRequest updateTeamMemberGovernanceRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateTeamMemberGovernanceWithHttpInfo(id, updateTeamMemberGovernanceRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTeamMemberGovernanceResponse',) as GetTeamMemberGovernanceResponse;
     
     }
-    return Future<GetTeamMemberGovernanceResponse>.value();
+    return null;
   }
 
   /// Set a member's permissions and limits in one store.
@@ -1532,31 +1410,19 @@ class TeamApi {
   /// * [String] store (required):
   ///
   /// * [UpdateTeamMemberStoreRequest] updateTeamMemberStoreRequest (required):
-  Future<Response> updateTeamMemberStoreWithHttpInfo(String id, String store, UpdateTeamMemberStoreRequest updateTeamMemberStoreRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (store == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: store');
-    }
-    if (updateTeamMemberStoreRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateTeamMemberStoreRequest');
-    }
-
+  Future<Response> updateTeamMemberStoreWithHttpInfo(String id, String store, UpdateTeamMemberStoreRequest updateTeamMemberStoreRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/members/{id}/stores/{store}'
       .replaceAll('{id}', id)
       .replaceAll('{store}', store);
 
     // ignore: prefer_final_locals
-    Object postBody = updateTeamMemberStoreRequest;
+    Object? postBody = updateTeamMemberStoreRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1567,8 +1433,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1581,19 +1447,19 @@ class TeamApi {
   /// * [String] store (required):
   ///
   /// * [UpdateTeamMemberStoreRequest] updateTeamMemberStoreRequest (required):
-  Future<TeamMemberStoreResponse> updateTeamMemberStore(String id, String store, UpdateTeamMemberStoreRequest updateTeamMemberStoreRequest,) async {
-    final response = await updateTeamMemberStoreWithHttpInfo(id, store, updateTeamMemberStoreRequest,);
+  Future<TeamMemberStoreResponse?> updateTeamMemberStore(String id, String store, UpdateTeamMemberStoreRequest updateTeamMemberStoreRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateTeamMemberStoreWithHttpInfo(id, store, updateTeamMemberStoreRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'TeamMemberStoreResponse',) as TeamMemberStoreResponse;
     
     }
-    return Future<TeamMemberStoreResponse>.value();
+    return null;
   }
 
   /// Change a saved team role; a permission change reaches every store grant following it.
@@ -1605,27 +1471,18 @@ class TeamApi {
   /// * [String] id (required):
   ///
   /// * [UpdateTeamRoleRequest] updateTeamRoleRequest (required):
-  Future<Response> updateTeamRoleWithHttpInfo(String id, UpdateTeamRoleRequest updateTeamRoleRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateTeamRoleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateTeamRoleRequest');
-    }
-
+  Future<Response> updateTeamRoleWithHttpInfo(String id, UpdateTeamRoleRequest updateTeamRoleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/roles/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateTeamRoleRequest;
+    Object? postBody = updateTeamRoleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1636,8 +1493,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1648,19 +1505,19 @@ class TeamApi {
   /// * [String] id (required):
   ///
   /// * [UpdateTeamRoleRequest] updateTeamRoleRequest (required):
-  Future<CreateTeamRoleResponse> updateTeamRole(String id, UpdateTeamRoleRequest updateTeamRoleRequest,) async {
-    final response = await updateTeamRoleWithHttpInfo(id, updateTeamRoleRequest,);
+  Future<CreateTeamRoleResponse?> updateTeamRole(String id, UpdateTeamRoleRequest updateTeamRoleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateTeamRoleWithHttpInfo(id, updateTeamRoleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateTeamRoleResponse',) as CreateTeamRoleResponse;
     
     }
-    return Future<CreateTeamRoleResponse>.value();
+    return null;
   }
 
   /// Require (or stop requiring) two-step sign-in of every teammate.
@@ -1670,23 +1527,17 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [UpdateTeamSecurityRequest] updateTeamSecurityRequest (required):
-  Future<Response> updateTeamSecurityWithHttpInfo(UpdateTeamSecurityRequest updateTeamSecurityRequest,) async {
-    // Verify required params are set.
-    if (updateTeamSecurityRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateTeamSecurityRequest');
-    }
-
+  Future<Response> updateTeamSecurityWithHttpInfo(UpdateTeamSecurityRequest updateTeamSecurityRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/team/security';
 
     // ignore: prefer_final_locals
-    Object postBody = updateTeamSecurityRequest;
+    Object? postBody = updateTeamSecurityRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1697,8 +1548,8 @@ class TeamApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1707,18 +1558,18 @@ class TeamApi {
   /// Parameters:
   ///
   /// * [UpdateTeamSecurityRequest] updateTeamSecurityRequest (required):
-  Future<GetTeamSecurityResponse> updateTeamSecurity(UpdateTeamSecurityRequest updateTeamSecurityRequest,) async {
-    final response = await updateTeamSecurityWithHttpInfo(updateTeamSecurityRequest,);
+  Future<GetTeamSecurityResponse?> updateTeamSecurity(UpdateTeamSecurityRequest updateTeamSecurityRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateTeamSecurityWithHttpInfo(updateTeamSecurityRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetTeamSecurityResponse',) as GetTeamSecurityResponse;
     
     }
-    return Future<GetTeamSecurityResponse>.value();
+    return null;
   }
 }

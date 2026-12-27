@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class FieldRulesApi {
-  FieldRulesApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  FieldRulesApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class FieldRulesApi {
   /// Parameters:
   ///
   /// * [CreateFieldRuleRequest] createFieldRuleRequest (required):
-  Future<Response> createFieldRuleWithHttpInfo(CreateFieldRuleRequest createFieldRuleRequest,) async {
-    // Verify required params are set.
-    if (createFieldRuleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFieldRuleRequest');
-    }
-
+  Future<Response> createFieldRuleWithHttpInfo(CreateFieldRuleRequest createFieldRuleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/field-rules';
 
     // ignore: prefer_final_locals
-    Object postBody = createFieldRuleRequest;
+    Object? postBody = createFieldRuleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class FieldRulesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class FieldRulesApi {
   /// Parameters:
   ///
   /// * [CreateFieldRuleRequest] createFieldRuleRequest (required):
-  Future<ListFieldRulesItem> createFieldRule(CreateFieldRuleRequest createFieldRuleRequest,) async {
-    final response = await createFieldRuleWithHttpInfo(createFieldRuleRequest,);
+  Future<ListFieldRulesItem?> createFieldRule(CreateFieldRuleRequest createFieldRuleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createFieldRuleWithHttpInfo(createFieldRuleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListFieldRulesItem',) as ListFieldRulesItem;
     
     }
-    return Future<ListFieldRulesItem>.value();
+    return null;
   }
 
   /// Preview field-rule output for a listing on one channel.
@@ -82,23 +76,17 @@ class FieldRulesApi {
   /// Parameters:
   ///
   /// * [CreateFieldRulePreviewRequest] createFieldRulePreviewRequest (required):
-  Future<Response> createFieldRulePreviewWithHttpInfo(CreateFieldRulePreviewRequest createFieldRulePreviewRequest,) async {
-    // Verify required params are set.
-    if (createFieldRulePreviewRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFieldRulePreviewRequest');
-    }
-
+  Future<Response> createFieldRulePreviewWithHttpInfo(CreateFieldRulePreviewRequest createFieldRulePreviewRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/field-rules/preview';
 
     // ignore: prefer_final_locals
-    Object postBody = createFieldRulePreviewRequest;
+    Object? postBody = createFieldRulePreviewRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -109,8 +97,8 @@ class FieldRulesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -119,19 +107,19 @@ class FieldRulesApi {
   /// Parameters:
   ///
   /// * [CreateFieldRulePreviewRequest] createFieldRulePreviewRequest (required):
-  Future<CreateFieldRulePreviewResponse> createFieldRulePreview(CreateFieldRulePreviewRequest createFieldRulePreviewRequest,) async {
-    final response = await createFieldRulePreviewWithHttpInfo(createFieldRulePreviewRequest,);
+  Future<CreateFieldRulePreviewResponse?> createFieldRulePreview(CreateFieldRulePreviewRequest createFieldRulePreviewRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createFieldRulePreviewWithHttpInfo(createFieldRulePreviewRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateFieldRulePreviewResponse',) as CreateFieldRulePreviewResponse;
     
     }
-    return Future<CreateFieldRulePreviewResponse>.value();
+    return null;
   }
 
   /// Set the run order of several field rules.
@@ -141,23 +129,17 @@ class FieldRulesApi {
   /// Parameters:
   ///
   /// * [CreateFieldRuleReorderRequest] createFieldRuleReorderRequest (required):
-  Future<Response> createFieldRuleReorderWithHttpInfo(CreateFieldRuleReorderRequest createFieldRuleReorderRequest,) async {
-    // Verify required params are set.
-    if (createFieldRuleReorderRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createFieldRuleReorderRequest');
-    }
-
+  Future<Response> createFieldRuleReorderWithHttpInfo(CreateFieldRuleReorderRequest createFieldRuleReorderRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/field-rules/reorder';
 
     // ignore: prefer_final_locals
-    Object postBody = createFieldRuleReorderRequest;
+    Object? postBody = createFieldRuleReorderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -168,8 +150,8 @@ class FieldRulesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -178,19 +160,19 @@ class FieldRulesApi {
   /// Parameters:
   ///
   /// * [CreateFieldRuleReorderRequest] createFieldRuleReorderRequest (required):
-  Future<OkResponse> createFieldRuleReorder(CreateFieldRuleReorderRequest createFieldRuleReorderRequest,) async {
-    final response = await createFieldRuleReorderWithHttpInfo(createFieldRuleReorderRequest,);
+  Future<OkResponse?> createFieldRuleReorder(CreateFieldRuleReorderRequest createFieldRuleReorderRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createFieldRuleReorderWithHttpInfo(createFieldRuleReorderRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Delete a field rule.
@@ -200,24 +182,18 @@ class FieldRulesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteFieldRuleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteFieldRuleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/field-rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -228,8 +204,8 @@ class FieldRulesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -238,19 +214,19 @@ class FieldRulesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deleteFieldRule(String id,) async {
-    final response = await deleteFieldRuleWithHttpInfo(id,);
+  Future<OkResponse?> deleteFieldRule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteFieldRuleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Get one field rule.
@@ -260,24 +236,18 @@ class FieldRulesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getFieldRuleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getFieldRuleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/field-rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -288,8 +258,8 @@ class FieldRulesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -298,19 +268,19 @@ class FieldRulesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<ListFieldRulesItem> getFieldRule(String id,) async {
-    final response = await getFieldRuleWithHttpInfo(id,);
+  Future<ListFieldRulesItem?> getFieldRule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getFieldRuleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListFieldRulesItem',) as ListFieldRulesItem;
     
     }
-    return Future<ListFieldRulesItem>.value();
+    return null;
   }
 
   /// List the seller's per-channel field rules.
@@ -320,24 +290,21 @@ class FieldRulesApi {
   /// Parameters:
   ///
   /// * [String] platform:
-  Future<Response> listFieldRulesWithHttpInfo({ String platform, }) async {
-    // Verify required params are set.
-
+  Future<Response> listFieldRulesWithHttpInfo({ String? platform, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/field-rules';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (platform != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+      queryParams.addAll(_queryParams('', 'platform', platform));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -348,8 +315,8 @@ class FieldRulesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -358,19 +325,19 @@ class FieldRulesApi {
   /// Parameters:
   ///
   /// * [String] platform:
-  Future<ListFieldRulesResponse> listFieldRules({ String platform, }) async {
-    final response = await listFieldRulesWithHttpInfo( platform: platform, );
+  Future<ListFieldRulesResponse?> listFieldRules({ String? platform, Future<void>? abortTrigger, }) async {
+    final response = await listFieldRulesWithHttpInfo(platform: platform, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListFieldRulesResponse',) as ListFieldRulesResponse;
     
     }
-    return Future<ListFieldRulesResponse>.value();
+    return null;
   }
 
   /// Update a field rule.
@@ -382,27 +349,18 @@ class FieldRulesApi {
   /// * [String] id (required):
   ///
   /// * [UpdateFieldRuleRequest] updateFieldRuleRequest (required):
-  Future<Response> updateFieldRuleWithHttpInfo(String id, UpdateFieldRuleRequest updateFieldRuleRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateFieldRuleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateFieldRuleRequest');
-    }
-
+  Future<Response> updateFieldRuleWithHttpInfo(String id, UpdateFieldRuleRequest updateFieldRuleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/field-rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateFieldRuleRequest;
+    Object? postBody = updateFieldRuleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -413,8 +371,8 @@ class FieldRulesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -425,18 +383,18 @@ class FieldRulesApi {
   /// * [String] id (required):
   ///
   /// * [UpdateFieldRuleRequest] updateFieldRuleRequest (required):
-  Future<ListFieldRulesItem> updateFieldRule(String id, UpdateFieldRuleRequest updateFieldRuleRequest,) async {
-    final response = await updateFieldRuleWithHttpInfo(id, updateFieldRuleRequest,);
+  Future<ListFieldRulesItem?> updateFieldRule(String id, UpdateFieldRuleRequest updateFieldRuleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateFieldRuleWithHttpInfo(id, updateFieldRuleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListFieldRulesItem',) as ListFieldRulesItem;
     
     }
-    return Future<ListFieldRulesItem>.value();
+    return null;
   }
 }

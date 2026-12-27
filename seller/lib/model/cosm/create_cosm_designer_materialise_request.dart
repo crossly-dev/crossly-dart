@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateCosmDesignerMaterialiseRequest {
   /// Returns a new [CreateCosmDesignerMaterialiseRequest] instance.
   CreateCosmDesignerMaterialiseRequest({
-    @required this.subjectId,
-    @required this.ownershipId,
-    @required this.destinationOwner,
+    required this.subjectId,
+    required this.ownershipId,
+    required this.destinationOwner,
   });
 
   String subjectId;
@@ -27,73 +27,102 @@ class CreateCosmDesignerMaterialiseRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateCosmDesignerMaterialiseRequest &&
-     other.subjectId == subjectId &&
-     other.ownershipId == ownershipId &&
-     other.destinationOwner == destinationOwner;
+    other.subjectId == subjectId &&
+    other.ownershipId == ownershipId &&
+    other.destinationOwner == destinationOwner;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (subjectId == null ? 0 : subjectId.hashCode) +
-    (ownershipId == null ? 0 : ownershipId.hashCode) +
-    (destinationOwner == null ? 0 : destinationOwner.hashCode);
+    // ignore: unnecessary_parenthesis
+    (subjectId.hashCode) +
+    (ownershipId.hashCode) +
+    (destinationOwner.hashCode);
 
   @override
   String toString() => 'CreateCosmDesignerMaterialiseRequest[subjectId=$subjectId, ownershipId=$ownershipId, destinationOwner=$destinationOwner]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'subjectId'] = subjectId;
-      json[r'ownershipId'] = ownershipId;
-      json[r'destinationOwner'] = destinationOwner;
+      json[r'subjectId'] = this.subjectId;
+      json[r'ownershipId'] = this.ownershipId;
+      json[r'destinationOwner'] = this.destinationOwner;
     return json;
   }
 
   /// Returns a new [CreateCosmDesignerMaterialiseRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateCosmDesignerMaterialiseRequest fromJson(dynamic value) {
+  static CreateCosmDesignerMaterialiseRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'subjectId'), 'Required key "CreateCosmDesignerMaterialiseRequest[subjectId]" is missing from JSON.');
+        assert(json[r'subjectId'] != null, 'Required key "CreateCosmDesignerMaterialiseRequest[subjectId]" has a null value in JSON.');
+        assert(json.containsKey(r'ownershipId'), 'Required key "CreateCosmDesignerMaterialiseRequest[ownershipId]" is missing from JSON.');
+        assert(json[r'ownershipId'] != null, 'Required key "CreateCosmDesignerMaterialiseRequest[ownershipId]" has a null value in JSON.');
+        assert(json.containsKey(r'destinationOwner'), 'Required key "CreateCosmDesignerMaterialiseRequest[destinationOwner]" is missing from JSON.');
+        assert(json[r'destinationOwner'] != null, 'Required key "CreateCosmDesignerMaterialiseRequest[destinationOwner]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateCosmDesignerMaterialiseRequest(
-        subjectId: mapValueOfType<String>(json, r'subjectId'),
-        ownershipId: mapValueOfType<String>(json, r'ownershipId'),
-        destinationOwner: mapValueOfType<String>(json, r'destinationOwner'),
+        subjectId: mapValueOfType<String>(json, r'subjectId')!,
+        ownershipId: mapValueOfType<String>(json, r'ownershipId')!,
+        destinationOwner: mapValueOfType<String>(json, r'destinationOwner')!,
       );
     }
     return null;
   }
 
-  static List<CreateCosmDesignerMaterialiseRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateCosmDesignerMaterialiseRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateCosmDesignerMaterialiseRequest>[];
+  static List<CreateCosmDesignerMaterialiseRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateCosmDesignerMaterialiseRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateCosmDesignerMaterialiseRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateCosmDesignerMaterialiseRequest> mapFromJson(dynamic json) {
     final map = <String, CreateCosmDesignerMaterialiseRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateCosmDesignerMaterialiseRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateCosmDesignerMaterialiseRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateCosmDesignerMaterialiseRequest-objects as value to a dart map
-  static Map<String, List<CreateCosmDesignerMaterialiseRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateCosmDesignerMaterialiseRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateCosmDesignerMaterialiseRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateCosmDesignerMaterialiseRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateCosmDesignerMaterialiseRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'subjectId',
+    'ownershipId',
+    'destinationOwner',
+  };
 }
 

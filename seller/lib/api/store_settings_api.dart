@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class StoreSettingsApi {
-  StoreSettingsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  StoreSettingsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,23 +23,17 @@ class StoreSettingsApi {
   /// Parameters:
   ///
   /// * [CreateStoreSettingCopyRequest] createStoreSettingCopyRequest (required):
-  Future<Response> createStoreSettingCopyWithHttpInfo(CreateStoreSettingCopyRequest createStoreSettingCopyRequest,) async {
-    // Verify required params are set.
-    if (createStoreSettingCopyRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createStoreSettingCopyRequest');
-    }
-
+  Future<Response> createStoreSettingCopyWithHttpInfo(CreateStoreSettingCopyRequest createStoreSettingCopyRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/store-settings/copy';
 
     // ignore: prefer_final_locals
-    Object postBody = createStoreSettingCopyRequest;
+    Object? postBody = createStoreSettingCopyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -50,8 +44,8 @@ class StoreSettingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -60,19 +54,19 @@ class StoreSettingsApi {
   /// Parameters:
   ///
   /// * [CreateStoreSettingCopyRequest] createStoreSettingCopyRequest (required):
-  Future<CreateStoreSettingCopyResponse> createStoreSettingCopy(CreateStoreSettingCopyRequest createStoreSettingCopyRequest,) async {
-    final response = await createStoreSettingCopyWithHttpInfo(createStoreSettingCopyRequest,);
+  Future<CreateStoreSettingCopyResponse?> createStoreSettingCopy(CreateStoreSettingCopyRequest createStoreSettingCopyRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createStoreSettingCopyWithHttpInfo(createStoreSettingCopyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateStoreSettingCopyResponse',) as CreateStoreSettingCopyResponse;
     
     }
-    return Future<CreateStoreSettingCopyResponse>.value();
+    return null;
   }
 
   /// Import a settings file (from the export) into one of your stores.
@@ -82,23 +76,17 @@ class StoreSettingsApi {
   /// Parameters:
   ///
   /// * [CreateStoreSettingImportRequest] createStoreSettingImportRequest (required):
-  Future<Response> createStoreSettingImportWithHttpInfo(CreateStoreSettingImportRequest createStoreSettingImportRequest,) async {
-    // Verify required params are set.
-    if (createStoreSettingImportRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createStoreSettingImportRequest');
-    }
-
+  Future<Response> createStoreSettingImportWithHttpInfo(CreateStoreSettingImportRequest createStoreSettingImportRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/store-settings/import';
 
     // ignore: prefer_final_locals
-    Object postBody = createStoreSettingImportRequest;
+    Object? postBody = createStoreSettingImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -109,8 +97,8 @@ class StoreSettingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -119,19 +107,19 @@ class StoreSettingsApi {
   /// Parameters:
   ///
   /// * [CreateStoreSettingImportRequest] createStoreSettingImportRequest (required):
-  Future<CreateStoreSettingImportResponse> createStoreSettingImport(CreateStoreSettingImportRequest createStoreSettingImportRequest,) async {
-    final response = await createStoreSettingImportWithHttpInfo(createStoreSettingImportRequest,);
+  Future<CreateStoreSettingImportResponse?> createStoreSettingImport(CreateStoreSettingImportRequest createStoreSettingImportRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createStoreSettingImportWithHttpInfo(createStoreSettingImportRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateStoreSettingImportResponse',) as CreateStoreSettingImportResponse;
     
     }
-    return Future<CreateStoreSettingImportResponse>.value();
+    return null;
   }
 
   /// Preview importing a settings file into one of your stores: per group, rows to add, overwrite, skip and remove.
@@ -141,23 +129,17 @@ class StoreSettingsApi {
   /// Parameters:
   ///
   /// * [CreateStoreSettingImportRequest] createStoreSettingImportRequest (required):
-  Future<Response> createStoreSettingImportPreviewWithHttpInfo(CreateStoreSettingImportRequest createStoreSettingImportRequest,) async {
-    // Verify required params are set.
-    if (createStoreSettingImportRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createStoreSettingImportRequest');
-    }
-
+  Future<Response> createStoreSettingImportPreviewWithHttpInfo(CreateStoreSettingImportRequest createStoreSettingImportRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/store-settings/import/preview';
 
     // ignore: prefer_final_locals
-    Object postBody = createStoreSettingImportRequest;
+    Object? postBody = createStoreSettingImportRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -168,8 +150,8 @@ class StoreSettingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -178,19 +160,19 @@ class StoreSettingsApi {
   /// Parameters:
   ///
   /// * [CreateStoreSettingImportRequest] createStoreSettingImportRequest (required):
-  Future<CreateStoreSettingImportResponse> createStoreSettingImportPreview(CreateStoreSettingImportRequest createStoreSettingImportRequest,) async {
-    final response = await createStoreSettingImportPreviewWithHttpInfo(createStoreSettingImportRequest,);
+  Future<CreateStoreSettingImportResponse?> createStoreSettingImportPreview(CreateStoreSettingImportRequest createStoreSettingImportRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createStoreSettingImportPreviewWithHttpInfo(createStoreSettingImportRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateStoreSettingImportResponse',) as CreateStoreSettingImportResponse;
     
     }
-    return Future<CreateStoreSettingImportResponse>.value();
+    return null;
   }
 
   /// Preview copying settings from one of your stores to others: per store and group, rows to add, overwrite, skip and remove.
@@ -208,35 +190,26 @@ class StoreSettingsApi {
   ///   Comma-separated groups, or 'all' (default).
   ///
   /// * [String] mode:
-  Future<Response> getStoreSettingCopyPreviewWithHttpInfo(String fromStorefrontId, String toStorefrontIds, { String families, String mode, }) async {
-    // Verify required params are set.
-    if (fromStorefrontId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: fromStorefrontId');
-    }
-    if (toStorefrontIds == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: toStorefrontIds');
-    }
-
+  Future<Response> getStoreSettingCopyPreviewWithHttpInfo(String fromStorefrontId, String toStorefrontIds, { String? families, String? mode, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/store-settings/copy/preview';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'fromStorefrontId', fromStorefrontId));
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'toStorefrontIds', toStorefrontIds));
+      queryParams.addAll(_queryParams('', 'fromStorefrontId', fromStorefrontId));
+      queryParams.addAll(_queryParams('', 'toStorefrontIds', toStorefrontIds));
     if (families != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'families', families));
+      queryParams.addAll(_queryParams('', 'families', families));
     }
     if (mode != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'mode', mode));
+      queryParams.addAll(_queryParams('', 'mode', mode));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -247,8 +220,8 @@ class StoreSettingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -265,19 +238,19 @@ class StoreSettingsApi {
   ///   Comma-separated groups, or 'all' (default).
   ///
   /// * [String] mode:
-  Future<CreateStoreSettingCopyResponse> getStoreSettingCopyPreview(String fromStorefrontId, String toStorefrontIds, { String families, String mode, }) async {
-    final response = await getStoreSettingCopyPreviewWithHttpInfo(fromStorefrontId, toStorefrontIds,  families: families, mode: mode, );
+  Future<CreateStoreSettingCopyResponse?> getStoreSettingCopyPreview(String fromStorefrontId, String toStorefrontIds, { String? families, String? mode, Future<void>? abortTrigger, }) async {
+    final response = await getStoreSettingCopyPreviewWithHttpInfo(fromStorefrontId, toStorefrontIds, families: families, mode: mode, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateStoreSettingCopyResponse',) as CreateStoreSettingCopyResponse;
     
     }
-    return Future<CreateStoreSettingCopyResponse>.value();
+    return null;
   }
 
   /// Export one of your stores’ settings (policies, shipping, listing defaults, product feeds, …) as a JSON file.
@@ -290,28 +263,22 @@ class StoreSettingsApi {
   ///
   /// * [String] families:
   ///   Comma-separated groups, or 'all' (default).
-  Future<Response> getStoreSettingExportWithHttpInfo(String storefrontId, { String families, }) async {
-    // Verify required params are set.
-    if (storefrontId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: storefrontId');
-    }
-
+  Future<Response> getStoreSettingExportWithHttpInfo(String storefrontId, { String? families, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/store-settings/export';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'storefrontId', storefrontId));
+      queryParams.addAll(_queryParams('', 'storefrontId', storefrontId));
     if (families != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'families', families));
+      queryParams.addAll(_queryParams('', 'families', families));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -322,8 +289,8 @@ class StoreSettingsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -335,18 +302,18 @@ class StoreSettingsApi {
   ///
   /// * [String] families:
   ///   Comma-separated groups, or 'all' (default).
-  Future<GetStoreSettingExportResponse> getStoreSettingExport(String storefrontId, { String families, }) async {
-    final response = await getStoreSettingExportWithHttpInfo(storefrontId,  families: families, );
+  Future<GetStoreSettingExportResponse?> getStoreSettingExport(String storefrontId, { String? families, Future<void>? abortTrigger, }) async {
+    final response = await getStoreSettingExportWithHttpInfo(storefrontId, families: families, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetStoreSettingExportResponse',) as GetStoreSettingExportResponse;
     
     }
-    return Future<GetStoreSettingExportResponse>.value();
+    return null;
   }
 }

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateListingBulkUpdatePreviewRequestUpdatesTitle {
   /// Returns a new [CreateListingBulkUpdatePreviewRequestUpdatesTitle] instance.
   CreateListingBulkUpdatePreviewRequestUpdatesTitle({
-    @required this.action,
+    required this.action,
     this.value,
     this.find,
     this.replace,
@@ -21,41 +21,65 @@ class CreateListingBulkUpdatePreviewRequestUpdatesTitle {
 
   CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum action;
 
-  String value;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? value;
 
-  String find;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? find;
 
-  String replace;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? replace;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingBulkUpdatePreviewRequestUpdatesTitle &&
-     other.action == action &&
-     other.value == value &&
-     other.find == find &&
-     other.replace == replace;
+    other.action == action &&
+    other.value == value &&
+    other.find == find &&
+    other.replace == replace;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (action == null ? 0 : action.hashCode) +
-    (value == null ? 0 : value.hashCode) +
-    (find == null ? 0 : find.hashCode) +
-    (replace == null ? 0 : replace.hashCode);
+    // ignore: unnecessary_parenthesis
+    (action.hashCode) +
+    (value == null ? 0 : value!.hashCode) +
+    (find == null ? 0 : find!.hashCode) +
+    (replace == null ? 0 : replace!.hashCode);
 
   @override
   String toString() => 'CreateListingBulkUpdatePreviewRequestUpdatesTitle[action=$action, value=$value, find=$find, replace=$replace]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'action'] = action;
-    if (value != null) {
-      json[r'value'] = value;
+      json[r'action'] = this.action;
+    if (this.value != null) {
+      json[r'value'] = this.value;
+    } else {
+      json[r'value'] = null;
     }
-    if (find != null) {
-      json[r'find'] = find;
+    if (this.find != null) {
+      json[r'find'] = this.find;
+    } else {
+      json[r'find'] = null;
     }
-    if (replace != null) {
-      json[r'replace'] = replace;
+    if (this.replace != null) {
+      json[r'replace'] = this.replace;
+    } else {
+      json[r'replace'] = null;
     }
     return json;
   }
@@ -63,11 +87,21 @@ class CreateListingBulkUpdatePreviewRequestUpdatesTitle {
   /// Returns a new [CreateListingBulkUpdatePreviewRequestUpdatesTitle] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingBulkUpdatePreviewRequestUpdatesTitle fromJson(dynamic value) {
+  static CreateListingBulkUpdatePreviewRequestUpdatesTitle? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'action'), 'Required key "CreateListingBulkUpdatePreviewRequestUpdatesTitle[action]" is missing from JSON.');
+        assert(json[r'action'] != null, 'Required key "CreateListingBulkUpdatePreviewRequestUpdatesTitle[action]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateListingBulkUpdatePreviewRequestUpdatesTitle(
-        action: CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum.fromJson(json[r'action']),
+        action: CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum.fromJson(json[r'action'])!,
         value: mapValueOfType<String>(json, r'value'),
         find: mapValueOfType<String>(json, r'find'),
         replace: mapValueOfType<String>(json, r'replace'),
@@ -76,74 +110,91 @@ class CreateListingBulkUpdatePreviewRequestUpdatesTitle {
     return null;
   }
 
-  static List<CreateListingBulkUpdatePreviewRequestUpdatesTitle> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkUpdatePreviewRequestUpdatesTitle.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkUpdatePreviewRequestUpdatesTitle>[];
+  static List<CreateListingBulkUpdatePreviewRequestUpdatesTitle> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkUpdatePreviewRequestUpdatesTitle>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkUpdatePreviewRequestUpdatesTitle.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingBulkUpdatePreviewRequestUpdatesTitle> mapFromJson(dynamic json) {
     final map = <String, CreateListingBulkUpdatePreviewRequestUpdatesTitle>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingBulkUpdatePreviewRequestUpdatesTitle.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingBulkUpdatePreviewRequestUpdatesTitle.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingBulkUpdatePreviewRequestUpdatesTitle-objects as value to a dart map
-  static Map<String, List<CreateListingBulkUpdatePreviewRequestUpdatesTitle>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingBulkUpdatePreviewRequestUpdatesTitle>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingBulkUpdatePreviewRequestUpdatesTitle>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingBulkUpdatePreviewRequestUpdatesTitle.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingBulkUpdatePreviewRequestUpdatesTitle.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'action',
+  };
 }
 
 
-class CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum._(this.value);
+enum CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum {
+  remove._(r'remove'),
+  set_._(r'set'),
+  insertStart._(r'insert_start'),
+  insertEnd._(r'insert_end'),
+  findReplace._(r'find_replace'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const set_ = CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum._(r'set');
-  static const remove = CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum._(r'remove');
-  static const insertStart = CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum._(r'insert_start');
-  static const insertEnd = CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum._(r'insert_end');
-  static const findReplace = CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum._(r'find_replace');
+  /// Returns the instance of [CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum? fromJson(dynamic value) => CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum].
-  static const values = <CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum>[
-    set_,
-    remove,
-    insertStart,
-    insertEnd,
-    findReplace,
-  ];
-
-  static CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum fromJson(dynamic value) =>
-    CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnumTypeTransformer().decode(value);
-
-  static List<CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum>[];
+  /// Returns a [List] containing instances of [CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum] to String,
@@ -153,9 +204,10 @@ class CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnumTypeTransformer
 
   const CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnumTypeTransformer._();
 
-  String encode(CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum data) => data.value;
+  String encode(CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum.
+  /// Returns the instance of [CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -163,16 +215,19 @@ class CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnumTypeTransformer
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum decode(dynamic data, {bool allowNull}) {
+  CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'set': return CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum.set_;
+      switch (data) {
         case r'remove': return CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum.remove;
+        case r'set': return CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum.set_;
         case r'insert_start': return CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum.insertStart;
         case r'insert_end': return CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum.insertEnd;
         case r'find_replace': return CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnum.findReplace;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -180,8 +235,8 @@ class CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnumTypeTransformer
     return null;
   }
 
-  /// Singleton [CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnumTypeTransformer] instance.
-  static CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingBulkUpdatePreviewRequestUpdatesTitleActionEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,32 +17,48 @@ class CreateBuyerAgentSessionTurnRequest {
     this.imageBase64,
   });
 
-  String text;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? text;
 
   /// \"Find me this\": a photo, base64 (a data: prefix is fine). Clients downscale to ~1024px first.
-  String imageBase64;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? imageBase64;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerAgentSessionTurnRequest &&
-     other.text == text &&
-     other.imageBase64 == imageBase64;
+    other.text == text &&
+    other.imageBase64 == imageBase64;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (text == null ? 0 : text.hashCode) +
-    (imageBase64 == null ? 0 : imageBase64.hashCode);
+    // ignore: unnecessary_parenthesis
+    (text == null ? 0 : text!.hashCode) +
+    (imageBase64 == null ? 0 : imageBase64!.hashCode);
 
   @override
   String toString() => 'CreateBuyerAgentSessionTurnRequest[text=$text, imageBase64=$imageBase64]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (text != null) {
-      json[r'text'] = text;
+    if (this.text != null) {
+      json[r'text'] = this.text;
+    } else {
+      json[r'text'] = null;
     }
-    if (imageBase64 != null) {
-      json[r'imageBase64'] = imageBase64;
+    if (this.imageBase64 != null) {
+      json[r'imageBase64'] = this.imageBase64;
+    } else {
+      json[r'imageBase64'] = null;
     }
     return json;
   }
@@ -50,9 +66,17 @@ class CreateBuyerAgentSessionTurnRequest {
   /// Returns a new [CreateBuyerAgentSessionTurnRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerAgentSessionTurnRequest fromJson(dynamic value) {
+  static CreateBuyerAgentSessionTurnRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateBuyerAgentSessionTurnRequest(
         text: mapValueOfType<String>(json, r'text'),
         imageBase64: mapValueOfType<String>(json, r'imageBase64'),
@@ -61,36 +85,48 @@ class CreateBuyerAgentSessionTurnRequest {
     return null;
   }
 
-  static List<CreateBuyerAgentSessionTurnRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerAgentSessionTurnRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerAgentSessionTurnRequest>[];
+  static List<CreateBuyerAgentSessionTurnRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerAgentSessionTurnRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerAgentSessionTurnRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerAgentSessionTurnRequest> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerAgentSessionTurnRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerAgentSessionTurnRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerAgentSessionTurnRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerAgentSessionTurnRequest-objects as value to a dart map
-  static Map<String, List<CreateBuyerAgentSessionTurnRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerAgentSessionTurnRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerAgentSessionTurnRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerAgentSessionTurnRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerAgentSessionTurnRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

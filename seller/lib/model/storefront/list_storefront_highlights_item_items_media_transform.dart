@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class ListStorefrontHighlightsItemItemsMediaTransform {
   /// Returns a new [ListStorefrontHighlightsItemItemsMediaTransform] instance.
   ListStorefrontHighlightsItemItemsMediaTransform({
-    @required this.scale,
-    @required this.x,
-    @required this.y,
+    required this.scale,
+    required this.x,
+    required this.y,
   });
 
   num scale;
@@ -26,79 +26,102 @@ class ListStorefrontHighlightsItemItemsMediaTransform {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListStorefrontHighlightsItemItemsMediaTransform &&
-     other.scale == scale &&
-     other.x == x &&
-     other.y == y;
+    other.scale == scale &&
+    other.x == x &&
+    other.y == y;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (scale == null ? 0 : scale.hashCode) +
-    (x == null ? 0 : x.hashCode) +
-    (y == null ? 0 : y.hashCode);
+    // ignore: unnecessary_parenthesis
+    (scale.hashCode) +
+    (x.hashCode) +
+    (y.hashCode);
 
   @override
   String toString() => 'ListStorefrontHighlightsItemItemsMediaTransform[scale=$scale, x=$x, y=$y]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'scale'] = scale;
-      json[r'x'] = x;
-      json[r'y'] = y;
+      json[r'scale'] = this.scale;
+      json[r'x'] = this.x;
+      json[r'y'] = this.y;
     return json;
   }
 
   /// Returns a new [ListStorefrontHighlightsItemItemsMediaTransform] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListStorefrontHighlightsItemItemsMediaTransform fromJson(dynamic value) {
+  static ListStorefrontHighlightsItemItemsMediaTransform? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'scale'), 'Required key "ListStorefrontHighlightsItemItemsMediaTransform[scale]" is missing from JSON.');
+        assert(json[r'scale'] != null, 'Required key "ListStorefrontHighlightsItemItemsMediaTransform[scale]" has a null value in JSON.');
+        assert(json.containsKey(r'x'), 'Required key "ListStorefrontHighlightsItemItemsMediaTransform[x]" is missing from JSON.');
+        assert(json[r'x'] != null, 'Required key "ListStorefrontHighlightsItemItemsMediaTransform[x]" has a null value in JSON.');
+        assert(json.containsKey(r'y'), 'Required key "ListStorefrontHighlightsItemItemsMediaTransform[y]" is missing from JSON.');
+        assert(json[r'y'] != null, 'Required key "ListStorefrontHighlightsItemItemsMediaTransform[y]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListStorefrontHighlightsItemItemsMediaTransform(
-        scale: json[r'scale'] == null
-          ? null
-          : num.parse(json[r'scale'].toString()),
-        x: json[r'x'] == null
-          ? null
-          : num.parse(json[r'x'].toString()),
-        y: json[r'y'] == null
-          ? null
-          : num.parse(json[r'y'].toString()),
+        scale: num.parse('${json[r'scale']}'),
+        x: num.parse('${json[r'x']}'),
+        y: num.parse('${json[r'y']}'),
       );
     }
     return null;
   }
 
-  static List<ListStorefrontHighlightsItemItemsMediaTransform> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListStorefrontHighlightsItemItemsMediaTransform.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListStorefrontHighlightsItemItemsMediaTransform>[];
+  static List<ListStorefrontHighlightsItemItemsMediaTransform> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListStorefrontHighlightsItemItemsMediaTransform>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListStorefrontHighlightsItemItemsMediaTransform.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListStorefrontHighlightsItemItemsMediaTransform> mapFromJson(dynamic json) {
     final map = <String, ListStorefrontHighlightsItemItemsMediaTransform>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListStorefrontHighlightsItemItemsMediaTransform.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListStorefrontHighlightsItemItemsMediaTransform.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListStorefrontHighlightsItemItemsMediaTransform-objects as value to a dart map
-  static Map<String, List<ListStorefrontHighlightsItemItemsMediaTransform>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListStorefrontHighlightsItemItemsMediaTransform>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListStorefrontHighlightsItemItemsMediaTransform>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListStorefrontHighlightsItemItemsMediaTransform.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListStorefrontHighlightsItemItemsMediaTransform.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'scale',
+    'x',
+    'y',
+  };
 }
 

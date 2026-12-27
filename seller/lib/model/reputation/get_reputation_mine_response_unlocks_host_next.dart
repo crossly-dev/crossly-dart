@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetReputationMineResponseUnlocksHostNext {
   /// Returns a new [GetReputationMineResponseUnlocksHostNext] instance.
   GetReputationMineResponseUnlocksHostNext({
-    @required this.track,
-    @required this.level,
-    @required this.key,
-    @required this.label,
+    required this.track,
+    required this.level,
+    required this.key,
+    required this.label,
   });
 
   GetReputationMineResponseUnlocksHostNextTrackEnum track;
@@ -29,115 +29,150 @@ class GetReputationMineResponseUnlocksHostNext {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetReputationMineResponseUnlocksHostNext &&
-     other.track == track &&
-     other.level == level &&
-     other.key == key &&
-     other.label == label;
+    other.track == track &&
+    other.level == level &&
+    other.key == key &&
+    other.label == label;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (track == null ? 0 : track.hashCode) +
-    (level == null ? 0 : level.hashCode) +
-    (key == null ? 0 : key.hashCode) +
-    (label == null ? 0 : label.hashCode);
+    // ignore: unnecessary_parenthesis
+    (track.hashCode) +
+    (level.hashCode) +
+    (key.hashCode) +
+    (label.hashCode);
 
   @override
   String toString() => 'GetReputationMineResponseUnlocksHostNext[track=$track, level=$level, key=$key, label=$label]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'track'] = track;
-      json[r'level'] = level;
-      json[r'key'] = key;
-      json[r'label'] = label;
+      json[r'track'] = this.track;
+      json[r'level'] = this.level;
+      json[r'key'] = this.key;
+      json[r'label'] = this.label;
     return json;
   }
 
   /// Returns a new [GetReputationMineResponseUnlocksHostNext] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetReputationMineResponseUnlocksHostNext fromJson(dynamic value) {
+  static GetReputationMineResponseUnlocksHostNext? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'track'), 'Required key "GetReputationMineResponseUnlocksHostNext[track]" is missing from JSON.');
+        assert(json[r'track'] != null, 'Required key "GetReputationMineResponseUnlocksHostNext[track]" has a null value in JSON.');
+        assert(json.containsKey(r'level'), 'Required key "GetReputationMineResponseUnlocksHostNext[level]" is missing from JSON.');
+        assert(json[r'level'] != null, 'Required key "GetReputationMineResponseUnlocksHostNext[level]" has a null value in JSON.');
+        assert(json.containsKey(r'key'), 'Required key "GetReputationMineResponseUnlocksHostNext[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetReputationMineResponseUnlocksHostNext[key]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "GetReputationMineResponseUnlocksHostNext[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "GetReputationMineResponseUnlocksHostNext[label]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetReputationMineResponseUnlocksHostNext(
-        track: GetReputationMineResponseUnlocksHostNextTrackEnum.fromJson(json[r'track']),
-        level: json[r'level'] == null
-          ? null
-          : num.parse(json[r'level'].toString()),
-        key: mapValueOfType<String>(json, r'key'),
-        label: mapValueOfType<String>(json, r'label'),
+        track: GetReputationMineResponseUnlocksHostNextTrackEnum.fromJson(json[r'track'])!,
+        level: num.parse('${json[r'level']}'),
+        key: mapValueOfType<String>(json, r'key')!,
+        label: mapValueOfType<String>(json, r'label')!,
       );
     }
     return null;
   }
 
-  static List<GetReputationMineResponseUnlocksHostNext> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetReputationMineResponseUnlocksHostNext.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetReputationMineResponseUnlocksHostNext>[];
+  static List<GetReputationMineResponseUnlocksHostNext> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetReputationMineResponseUnlocksHostNext>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetReputationMineResponseUnlocksHostNext.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetReputationMineResponseUnlocksHostNext> mapFromJson(dynamic json) {
     final map = <String, GetReputationMineResponseUnlocksHostNext>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetReputationMineResponseUnlocksHostNext.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetReputationMineResponseUnlocksHostNext.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetReputationMineResponseUnlocksHostNext-objects as value to a dart map
-  static Map<String, List<GetReputationMineResponseUnlocksHostNext>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetReputationMineResponseUnlocksHostNext>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetReputationMineResponseUnlocksHostNext>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetReputationMineResponseUnlocksHostNext.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetReputationMineResponseUnlocksHostNext.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'track',
+    'level',
+    'key',
+    'label',
+  };
 }
 
 
-class GetReputationMineResponseUnlocksHostNextTrackEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetReputationMineResponseUnlocksHostNextTrackEnum._(this.value);
+enum GetReputationMineResponseUnlocksHostNextTrackEnum {
+  host._(r'host'),
+  seller._(r'seller'),
+  trader._(r'trader'),
+  collector._(r'collector'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetReputationMineResponseUnlocksHostNextTrackEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const host = GetReputationMineResponseUnlocksHostNextTrackEnum._(r'host');
-  static const seller = GetReputationMineResponseUnlocksHostNextTrackEnum._(r'seller');
-  static const trader = GetReputationMineResponseUnlocksHostNextTrackEnum._(r'trader');
-  static const collector = GetReputationMineResponseUnlocksHostNextTrackEnum._(r'collector');
+  /// Returns the instance of [GetReputationMineResponseUnlocksHostNextTrackEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetReputationMineResponseUnlocksHostNextTrackEnum? fromJson(dynamic value) => GetReputationMineResponseUnlocksHostNextTrackEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetReputationMineResponseUnlocksHostNextTrackEnum].
-  static const values = <GetReputationMineResponseUnlocksHostNextTrackEnum>[
-    host,
-    seller,
-    trader,
-    collector,
-  ];
-
-  static GetReputationMineResponseUnlocksHostNextTrackEnum fromJson(dynamic value) =>
-    GetReputationMineResponseUnlocksHostNextTrackEnumTypeTransformer().decode(value);
-
-  static List<GetReputationMineResponseUnlocksHostNextTrackEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetReputationMineResponseUnlocksHostNextTrackEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetReputationMineResponseUnlocksHostNextTrackEnum>[];
+  /// Returns a [List] containing instances of [GetReputationMineResponseUnlocksHostNextTrackEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetReputationMineResponseUnlocksHostNextTrackEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetReputationMineResponseUnlocksHostNextTrackEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetReputationMineResponseUnlocksHostNextTrackEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetReputationMineResponseUnlocksHostNextTrackEnum] to String,
@@ -147,9 +182,10 @@ class GetReputationMineResponseUnlocksHostNextTrackEnumTypeTransformer {
 
   const GetReputationMineResponseUnlocksHostNextTrackEnumTypeTransformer._();
 
-  String encode(GetReputationMineResponseUnlocksHostNextTrackEnum data) => data.value;
+  String encode(GetReputationMineResponseUnlocksHostNextTrackEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetReputationMineResponseUnlocksHostNextTrackEnum.
+  /// Returns the instance of [GetReputationMineResponseUnlocksHostNextTrackEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -157,15 +193,18 @@ class GetReputationMineResponseUnlocksHostNextTrackEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetReputationMineResponseUnlocksHostNextTrackEnum decode(dynamic data, {bool allowNull}) {
+  GetReputationMineResponseUnlocksHostNextTrackEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetReputationMineResponseUnlocksHostNextTrackEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'host': return GetReputationMineResponseUnlocksHostNextTrackEnum.host;
         case r'seller': return GetReputationMineResponseUnlocksHostNextTrackEnum.seller;
         case r'trader': return GetReputationMineResponseUnlocksHostNextTrackEnum.trader;
         case r'collector': return GetReputationMineResponseUnlocksHostNextTrackEnum.collector;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -173,8 +212,8 @@ class GetReputationMineResponseUnlocksHostNextTrackEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetReputationMineResponseUnlocksHostNextTrackEnumTypeTransformer] instance.
-  static GetReputationMineResponseUnlocksHostNextTrackEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetReputationMineResponseUnlocksHostNextTrackEnumTypeTransformer? _instance;
 }
 
 

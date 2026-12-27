@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,42 +11,45 @@
 part of openapi.api;
 
 
-class GetFundingControlResponseDataEffectiveUsesItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetFundingControlResponseDataEffectiveUsesItem._(this.value);
+enum GetFundingControlResponseDataEffectiveUsesItem {
+  ads._(r'ads'),
+  wholesaleOnCrossly._(r'wholesale_on_crossly'),
+  verifiedWholesaler._(r'verified_wholesaler'),
+  shippingLabels._(r'shipping_labels'),
+  crosslyFees._(r'crossly_fees'),
+  vaultFees._(r'vault_fees'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetFundingControlResponseDataEffectiveUsesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ads = GetFundingControlResponseDataEffectiveUsesItem._(r'ads');
-  static const wholesaleOnCrossly = GetFundingControlResponseDataEffectiveUsesItem._(r'wholesale_on_crossly');
-  static const verifiedWholesaler = GetFundingControlResponseDataEffectiveUsesItem._(r'verified_wholesaler');
-  static const shippingLabels = GetFundingControlResponseDataEffectiveUsesItem._(r'shipping_labels');
-  static const crosslyFees = GetFundingControlResponseDataEffectiveUsesItem._(r'crossly_fees');
-  static const vaultFees = GetFundingControlResponseDataEffectiveUsesItem._(r'vault_fees');
+  /// Returns the instance of [GetFundingControlResponseDataEffectiveUsesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetFundingControlResponseDataEffectiveUsesItem? fromJson(dynamic value) => GetFundingControlResponseDataEffectiveUsesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetFundingControlResponseDataEffectiveUsesItem].
-  static const values = <GetFundingControlResponseDataEffectiveUsesItem>[
-    ads,
-    wholesaleOnCrossly,
-    verifiedWholesaler,
-    shippingLabels,
-    crosslyFees,
-    vaultFees,
-  ];
-
-  static GetFundingControlResponseDataEffectiveUsesItem fromJson(dynamic value) =>
-    GetFundingControlResponseDataEffectiveUsesItemTypeTransformer().decode(value);
-
-  static List<GetFundingControlResponseDataEffectiveUsesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetFundingControlResponseDataEffectiveUsesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetFundingControlResponseDataEffectiveUsesItem>[];
+  /// Returns a [List] containing instances of [GetFundingControlResponseDataEffectiveUsesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetFundingControlResponseDataEffectiveUsesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetFundingControlResponseDataEffectiveUsesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetFundingControlResponseDataEffectiveUsesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetFundingControlResponseDataEffectiveUsesItem] to String,
@@ -56,9 +59,11 @@ class GetFundingControlResponseDataEffectiveUsesItemTypeTransformer {
 
   const GetFundingControlResponseDataEffectiveUsesItemTypeTransformer._();
 
-  String encode(GetFundingControlResponseDataEffectiveUsesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetFundingControlResponseDataEffectiveUsesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetFundingControlResponseDataEffectiveUsesItem.
+  /// Returns the instance of [GetFundingControlResponseDataEffectiveUsesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -66,9 +71,12 @@ class GetFundingControlResponseDataEffectiveUsesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetFundingControlResponseDataEffectiveUsesItem decode(dynamic data, {bool allowNull}) {
+  GetFundingControlResponseDataEffectiveUsesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetFundingControlResponseDataEffectiveUsesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ads': return GetFundingControlResponseDataEffectiveUsesItem.ads;
         case r'wholesale_on_crossly': return GetFundingControlResponseDataEffectiveUsesItem.wholesaleOnCrossly;
         case r'verified_wholesaler': return GetFundingControlResponseDataEffectiveUsesItem.verifiedWholesaler;
@@ -76,7 +84,7 @@ class GetFundingControlResponseDataEffectiveUsesItemTypeTransformer {
         case r'crossly_fees': return GetFundingControlResponseDataEffectiveUsesItem.crosslyFees;
         case r'vault_fees': return GetFundingControlResponseDataEffectiveUsesItem.vaultFees;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -84,7 +92,7 @@ class GetFundingControlResponseDataEffectiveUsesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetFundingControlResponseDataEffectiveUsesItemTypeTransformer] instance.
-  static GetFundingControlResponseDataEffectiveUsesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetFundingControlResponseDataEffectiveUsesItemTypeTransformer? _instance;
 }
 

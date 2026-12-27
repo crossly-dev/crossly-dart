@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,48 +11,48 @@
 part of openapi.api;
 
 
-class GetSearchResponseParsedTypesItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetSearchResponseParsedTypesItem._(this.value);
+enum GetSearchResponseParsedTypesItem {
+  sales._(r'sales'),
+  listings._(r'listings'),
+  inventory._(r'inventory'),
+  orders._(r'orders'),
+  offers._(r'offers'),
+  conversations._(r'conversations'),
+  returns._(r'returns'),
+  customers._(r'customers'),
+  shipments._(r'shipments'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSearchResponseParsedTypesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sales = GetSearchResponseParsedTypesItem._(r'sales');
-  static const listings = GetSearchResponseParsedTypesItem._(r'listings');
-  static const inventory = GetSearchResponseParsedTypesItem._(r'inventory');
-  static const orders = GetSearchResponseParsedTypesItem._(r'orders');
-  static const offers = GetSearchResponseParsedTypesItem._(r'offers');
-  static const conversations = GetSearchResponseParsedTypesItem._(r'conversations');
-  static const returns = GetSearchResponseParsedTypesItem._(r'returns');
-  static const customers = GetSearchResponseParsedTypesItem._(r'customers');
-  static const shipments = GetSearchResponseParsedTypesItem._(r'shipments');
+  /// Returns the instance of [GetSearchResponseParsedTypesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSearchResponseParsedTypesItem? fromJson(dynamic value) => GetSearchResponseParsedTypesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSearchResponseParsedTypesItem].
-  static const values = <GetSearchResponseParsedTypesItem>[
-    sales,
-    listings,
-    inventory,
-    orders,
-    offers,
-    conversations,
-    returns,
-    customers,
-    shipments,
-  ];
-
-  static GetSearchResponseParsedTypesItem fromJson(dynamic value) =>
-    GetSearchResponseParsedTypesItemTypeTransformer().decode(value);
-
-  static List<GetSearchResponseParsedTypesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSearchResponseParsedTypesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSearchResponseParsedTypesItem>[];
+  /// Returns a [List] containing instances of [GetSearchResponseParsedTypesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSearchResponseParsedTypesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSearchResponseParsedTypesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSearchResponseParsedTypesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSearchResponseParsedTypesItem] to String,
@@ -62,9 +62,11 @@ class GetSearchResponseParsedTypesItemTypeTransformer {
 
   const GetSearchResponseParsedTypesItemTypeTransformer._();
 
-  String encode(GetSearchResponseParsedTypesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetSearchResponseParsedTypesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSearchResponseParsedTypesItem.
+  /// Returns the instance of [GetSearchResponseParsedTypesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -72,9 +74,12 @@ class GetSearchResponseParsedTypesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSearchResponseParsedTypesItem decode(dynamic data, {bool allowNull}) {
+  GetSearchResponseParsedTypesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSearchResponseParsedTypesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'sales': return GetSearchResponseParsedTypesItem.sales;
         case r'listings': return GetSearchResponseParsedTypesItem.listings;
         case r'inventory': return GetSearchResponseParsedTypesItem.inventory;
@@ -85,7 +90,7 @@ class GetSearchResponseParsedTypesItemTypeTransformer {
         case r'customers': return GetSearchResponseParsedTypesItem.customers;
         case r'shipments': return GetSearchResponseParsedTypesItem.shipments;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -93,7 +98,7 @@ class GetSearchResponseParsedTypesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSearchResponseParsedTypesItemTypeTransformer] instance.
-  static GetSearchResponseParsedTypesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSearchResponseParsedTypesItemTypeTransformer? _instance;
 }
 

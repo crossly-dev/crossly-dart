@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,106 +13,135 @@ part of openapi.api;
 class CreatePromoRuleStatusRequest {
   /// Returns a new [CreatePromoRuleStatusRequest] instance.
   CreatePromoRuleStatusRequest({
-    @required this.status,
+    required this.status,
   });
 
   CreatePromoRuleStatusRequestStatusEnum status;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreatePromoRuleStatusRequest &&
-     other.status == status;
+    other.status == status;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (status == null ? 0 : status.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status.hashCode);
 
   @override
   String toString() => 'CreatePromoRuleStatusRequest[status=$status]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'status'] = status;
+      json[r'status'] = this.status;
     return json;
   }
 
   /// Returns a new [CreatePromoRuleStatusRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreatePromoRuleStatusRequest fromJson(dynamic value) {
+  static CreatePromoRuleStatusRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "CreatePromoRuleStatusRequest[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "CreatePromoRuleStatusRequest[status]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreatePromoRuleStatusRequest(
-        status: CreatePromoRuleStatusRequestStatusEnum.fromJson(json[r'status']),
+        status: CreatePromoRuleStatusRequestStatusEnum.fromJson(json[r'status'])!,
       );
     }
     return null;
   }
 
-  static List<CreatePromoRuleStatusRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePromoRuleStatusRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePromoRuleStatusRequest>[];
+  static List<CreatePromoRuleStatusRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePromoRuleStatusRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePromoRuleStatusRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreatePromoRuleStatusRequest> mapFromJson(dynamic json) {
     final map = <String, CreatePromoRuleStatusRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreatePromoRuleStatusRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreatePromoRuleStatusRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreatePromoRuleStatusRequest-objects as value to a dart map
-  static Map<String, List<CreatePromoRuleStatusRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreatePromoRuleStatusRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreatePromoRuleStatusRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreatePromoRuleStatusRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreatePromoRuleStatusRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+  };
 }
 
 
-class CreatePromoRuleStatusRequestStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreatePromoRuleStatusRequestStatusEnum._(this.value);
+enum CreatePromoRuleStatusRequestStatusEnum {
+  active._(r'active'),
+  paused._(r'paused'),
+  archived._(r'archived'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreatePromoRuleStatusRequestStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = CreatePromoRuleStatusRequestStatusEnum._(r'active');
-  static const paused = CreatePromoRuleStatusRequestStatusEnum._(r'paused');
-  static const archived = CreatePromoRuleStatusRequestStatusEnum._(r'archived');
+  /// Returns the instance of [CreatePromoRuleStatusRequestStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreatePromoRuleStatusRequestStatusEnum? fromJson(dynamic value) => CreatePromoRuleStatusRequestStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreatePromoRuleStatusRequestStatusEnum].
-  static const values = <CreatePromoRuleStatusRequestStatusEnum>[
-    active,
-    paused,
-    archived,
-  ];
-
-  static CreatePromoRuleStatusRequestStatusEnum fromJson(dynamic value) =>
-    CreatePromoRuleStatusRequestStatusEnumTypeTransformer().decode(value);
-
-  static List<CreatePromoRuleStatusRequestStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePromoRuleStatusRequestStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePromoRuleStatusRequestStatusEnum>[];
+  /// Returns a [List] containing instances of [CreatePromoRuleStatusRequestStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreatePromoRuleStatusRequestStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePromoRuleStatusRequestStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePromoRuleStatusRequestStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreatePromoRuleStatusRequestStatusEnum] to String,
@@ -122,9 +151,10 @@ class CreatePromoRuleStatusRequestStatusEnumTypeTransformer {
 
   const CreatePromoRuleStatusRequestStatusEnumTypeTransformer._();
 
-  String encode(CreatePromoRuleStatusRequestStatusEnum data) => data.value;
+  String encode(CreatePromoRuleStatusRequestStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreatePromoRuleStatusRequestStatusEnum.
+  /// Returns the instance of [CreatePromoRuleStatusRequestStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -132,14 +162,17 @@ class CreatePromoRuleStatusRequestStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreatePromoRuleStatusRequestStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreatePromoRuleStatusRequestStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreatePromoRuleStatusRequestStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return CreatePromoRuleStatusRequestStatusEnum.active;
         case r'paused': return CreatePromoRuleStatusRequestStatusEnum.paused;
         case r'archived': return CreatePromoRuleStatusRequestStatusEnum.archived;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -147,8 +180,8 @@ class CreatePromoRuleStatusRequestStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreatePromoRuleStatusRequestStatusEnumTypeTransformer] instance.
-  static CreatePromoRuleStatusRequestStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreatePromoRuleStatusRequestStatusEnumTypeTransformer? _instance;
 }
 
 

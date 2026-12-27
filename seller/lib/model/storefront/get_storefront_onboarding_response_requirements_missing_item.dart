@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,38 +11,43 @@
 part of openapi.api;
 
 
-class GetStorefrontOnboardingResponseRequirementsMissingItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetStorefrontOnboardingResponseRequirementsMissingItem._(this.value);
+enum GetStorefrontOnboardingResponseRequirementsMissingItem {
+  payouts._(r'payouts'),
+  returnPolicy._(r'return_policy'),
+  shipFrom._(r'ship_from'),
+  shippingPolicy._(r'shipping_policy'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetStorefrontOnboardingResponseRequirementsMissingItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const payouts = GetStorefrontOnboardingResponseRequirementsMissingItem._(r'payouts');
-  static const returnPolicy = GetStorefrontOnboardingResponseRequirementsMissingItem._(r'return_policy');
-  static const shipFrom = GetStorefrontOnboardingResponseRequirementsMissingItem._(r'ship_from');
-  static const shippingPolicy = GetStorefrontOnboardingResponseRequirementsMissingItem._(r'shipping_policy');
+  /// Returns the instance of [GetStorefrontOnboardingResponseRequirementsMissingItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetStorefrontOnboardingResponseRequirementsMissingItem? fromJson(dynamic value) => GetStorefrontOnboardingResponseRequirementsMissingItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetStorefrontOnboardingResponseRequirementsMissingItem].
-  static const values = <GetStorefrontOnboardingResponseRequirementsMissingItem>[
-    payouts,
-    returnPolicy,
-    shipFrom,
-    shippingPolicy,
-  ];
-
-  static GetStorefrontOnboardingResponseRequirementsMissingItem fromJson(dynamic value) =>
-    GetStorefrontOnboardingResponseRequirementsMissingItemTypeTransformer().decode(value);
-
-  static List<GetStorefrontOnboardingResponseRequirementsMissingItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetStorefrontOnboardingResponseRequirementsMissingItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetStorefrontOnboardingResponseRequirementsMissingItem>[];
+  /// Returns a [List] containing instances of [GetStorefrontOnboardingResponseRequirementsMissingItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetStorefrontOnboardingResponseRequirementsMissingItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetStorefrontOnboardingResponseRequirementsMissingItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetStorefrontOnboardingResponseRequirementsMissingItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetStorefrontOnboardingResponseRequirementsMissingItem] to String,
@@ -52,9 +57,11 @@ class GetStorefrontOnboardingResponseRequirementsMissingItemTypeTransformer {
 
   const GetStorefrontOnboardingResponseRequirementsMissingItemTypeTransformer._();
 
-  String encode(GetStorefrontOnboardingResponseRequirementsMissingItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetStorefrontOnboardingResponseRequirementsMissingItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetStorefrontOnboardingResponseRequirementsMissingItem.
+  /// Returns the instance of [GetStorefrontOnboardingResponseRequirementsMissingItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -62,15 +69,18 @@ class GetStorefrontOnboardingResponseRequirementsMissingItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetStorefrontOnboardingResponseRequirementsMissingItem decode(dynamic data, {bool allowNull}) {
+  GetStorefrontOnboardingResponseRequirementsMissingItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetStorefrontOnboardingResponseRequirementsMissingItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'payouts': return GetStorefrontOnboardingResponseRequirementsMissingItem.payouts;
         case r'return_policy': return GetStorefrontOnboardingResponseRequirementsMissingItem.returnPolicy;
         case r'ship_from': return GetStorefrontOnboardingResponseRequirementsMissingItem.shipFrom;
         case r'shipping_policy': return GetStorefrontOnboardingResponseRequirementsMissingItem.shippingPolicy;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -78,7 +88,7 @@ class GetStorefrontOnboardingResponseRequirementsMissingItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetStorefrontOnboardingResponseRequirementsMissingItemTypeTransformer] instance.
-  static GetStorefrontOnboardingResponseRequirementsMissingItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetStorefrontOnboardingResponseRequirementsMissingItemTypeTransformer? _instance;
 }
 

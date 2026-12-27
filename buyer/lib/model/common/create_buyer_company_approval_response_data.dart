@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,117 +13,131 @@ part of openapi.api;
 class CreateBuyerCompanyApprovalResponseData {
   /// Returns a new [CreateBuyerCompanyApprovalResponseData] instance.
   CreateBuyerCompanyApprovalResponseData({
-    @required this.id,
-    @required this.createdAt,
-    this.expiresAt,
-    @required this.status,
+    required this.status,
     this.note,
-    @required this.sellerUserId,
-    @required this.amountCents,
+    required this.id,
+    required this.createdAt,
+    this.expiresAt,
+    required this.amountCents,
+    required this.sellerUserId,
     this.poReference,
     this.decidedAt,
     this.decisionNote,
     this.usedAt,
-    @required this.requesterUserId,
-    @required this.companyId,
+    required this.requesterUserId,
+    required this.companyId,
     this.decidedByUserId,
   });
+
+  String status;
+
+  String? note;
 
   String id;
 
   DateTime createdAt;
 
-  DateTime expiresAt;
-
-  String status;
-
-  String note;
-
-  String sellerUserId;
+  DateTime? expiresAt;
 
   num amountCents;
 
-  String poReference;
+  String sellerUserId;
 
-  DateTime decidedAt;
+  String? poReference;
 
-  String decisionNote;
+  DateTime? decidedAt;
 
-  DateTime usedAt;
+  String? decisionNote;
+
+  DateTime? usedAt;
 
   String requesterUserId;
 
   String companyId;
 
-  String decidedByUserId;
+  String? decidedByUserId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerCompanyApprovalResponseData &&
-     other.id == id &&
-     other.createdAt == createdAt &&
-     other.expiresAt == expiresAt &&
-     other.status == status &&
-     other.note == note &&
-     other.sellerUserId == sellerUserId &&
-     other.amountCents == amountCents &&
-     other.poReference == poReference &&
-     other.decidedAt == decidedAt &&
-     other.decisionNote == decisionNote &&
-     other.usedAt == usedAt &&
-     other.requesterUserId == requesterUserId &&
-     other.companyId == companyId &&
-     other.decidedByUserId == decidedByUserId;
+    other.status == status &&
+    other.note == note &&
+    other.id == id &&
+    other.createdAt == createdAt &&
+    other.expiresAt == expiresAt &&
+    other.amountCents == amountCents &&
+    other.sellerUserId == sellerUserId &&
+    other.poReference == poReference &&
+    other.decidedAt == decidedAt &&
+    other.decisionNote == decisionNote &&
+    other.usedAt == usedAt &&
+    other.requesterUserId == requesterUserId &&
+    other.companyId == companyId &&
+    other.decidedByUserId == decidedByUserId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (poReference == null ? 0 : poReference.hashCode) +
-    (decidedAt == null ? 0 : decidedAt.hashCode) +
-    (decisionNote == null ? 0 : decisionNote.hashCode) +
-    (usedAt == null ? 0 : usedAt.hashCode) +
-    (requesterUserId == null ? 0 : requesterUserId.hashCode) +
-    (companyId == null ? 0 : companyId.hashCode) +
-    (decidedByUserId == null ? 0 : decidedByUserId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status.hashCode) +
+    (note == null ? 0 : note!.hashCode) +
+    (id.hashCode) +
+    (createdAt.hashCode) +
+    (expiresAt == null ? 0 : expiresAt!.hashCode) +
+    (amountCents.hashCode) +
+    (sellerUserId.hashCode) +
+    (poReference == null ? 0 : poReference!.hashCode) +
+    (decidedAt == null ? 0 : decidedAt!.hashCode) +
+    (decisionNote == null ? 0 : decisionNote!.hashCode) +
+    (usedAt == null ? 0 : usedAt!.hashCode) +
+    (requesterUserId.hashCode) +
+    (companyId.hashCode) +
+    (decidedByUserId == null ? 0 : decidedByUserId!.hashCode);
 
   @override
-  String toString() => 'CreateBuyerCompanyApprovalResponseData[id=$id, createdAt=$createdAt, expiresAt=$expiresAt, status=$status, note=$note, sellerUserId=$sellerUserId, amountCents=$amountCents, poReference=$poReference, decidedAt=$decidedAt, decisionNote=$decisionNote, usedAt=$usedAt, requesterUserId=$requesterUserId, companyId=$companyId, decidedByUserId=$decidedByUserId]';
+  String toString() => 'CreateBuyerCompanyApprovalResponseData[status=$status, note=$note, id=$id, createdAt=$createdAt, expiresAt=$expiresAt, amountCents=$amountCents, sellerUserId=$sellerUserId, poReference=$poReference, decidedAt=$decidedAt, decisionNote=$decisionNote, usedAt=$usedAt, requesterUserId=$requesterUserId, companyId=$companyId, decidedByUserId=$decidedByUserId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-    if (expiresAt != null) {
-      json[r'expiresAt'] = expiresAt.toUtc().toIso8601String();
+      json[r'status'] = this.status;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
-      json[r'status'] = status;
-    if (note != null) {
-      json[r'note'] = note;
+      json[r'id'] = this.id;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+    if (this.expiresAt != null) {
+      json[r'expiresAt'] = this.expiresAt!.toUtc().toIso8601String();
+    } else {
+      json[r'expiresAt'] = null;
     }
-      json[r'sellerUserId'] = sellerUserId;
-      json[r'amountCents'] = amountCents;
-    if (poReference != null) {
-      json[r'poReference'] = poReference;
+      json[r'amountCents'] = this.amountCents;
+      json[r'sellerUserId'] = this.sellerUserId;
+    if (this.poReference != null) {
+      json[r'poReference'] = this.poReference;
+    } else {
+      json[r'poReference'] = null;
     }
-    if (decidedAt != null) {
-      json[r'decidedAt'] = decidedAt.toUtc().toIso8601String();
+    if (this.decidedAt != null) {
+      json[r'decidedAt'] = this.decidedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'decidedAt'] = null;
     }
-    if (decisionNote != null) {
-      json[r'decisionNote'] = decisionNote;
+    if (this.decisionNote != null) {
+      json[r'decisionNote'] = this.decisionNote;
+    } else {
+      json[r'decisionNote'] = null;
     }
-    if (usedAt != null) {
-      json[r'usedAt'] = usedAt.toUtc().toIso8601String();
+    if (this.usedAt != null) {
+      json[r'usedAt'] = this.usedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'usedAt'] = null;
     }
-      json[r'requesterUserId'] = requesterUserId;
-      json[r'companyId'] = companyId;
-    if (decidedByUserId != null) {
-      json[r'decidedByUserId'] = decidedByUserId;
+      json[r'requesterUserId'] = this.requesterUserId;
+      json[r'companyId'] = this.companyId;
+    if (this.decidedByUserId != null) {
+      json[r'decidedByUserId'] = this.decidedByUserId;
+    } else {
+      json[r'decidedByUserId'] = null;
     }
     return json;
   }
@@ -131,61 +145,100 @@ class CreateBuyerCompanyApprovalResponseData {
   /// Returns a new [CreateBuyerCompanyApprovalResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerCompanyApprovalResponseData fromJson(dynamic value) {
+  static CreateBuyerCompanyApprovalResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "CreateBuyerCompanyApprovalResponseData[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "CreateBuyerCompanyApprovalResponseData[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "CreateBuyerCompanyApprovalResponseData[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateBuyerCompanyApprovalResponseData[id]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "CreateBuyerCompanyApprovalResponseData[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "CreateBuyerCompanyApprovalResponseData[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'amountCents'), 'Required key "CreateBuyerCompanyApprovalResponseData[amountCents]" is missing from JSON.');
+        assert(json[r'amountCents'] != null, 'Required key "CreateBuyerCompanyApprovalResponseData[amountCents]" has a null value in JSON.');
+        assert(json.containsKey(r'sellerUserId'), 'Required key "CreateBuyerCompanyApprovalResponseData[sellerUserId]" is missing from JSON.');
+        assert(json[r'sellerUserId'] != null, 'Required key "CreateBuyerCompanyApprovalResponseData[sellerUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'requesterUserId'), 'Required key "CreateBuyerCompanyApprovalResponseData[requesterUserId]" is missing from JSON.');
+        assert(json[r'requesterUserId'] != null, 'Required key "CreateBuyerCompanyApprovalResponseData[requesterUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'companyId'), 'Required key "CreateBuyerCompanyApprovalResponseData[companyId]" is missing from JSON.');
+        assert(json[r'companyId'] != null, 'Required key "CreateBuyerCompanyApprovalResponseData[companyId]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateBuyerCompanyApprovalResponseData(
-        id: mapValueOfType<String>(json, r'id'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        expiresAt: mapDateTime(json, r'expiresAt', ''),
-        status: mapValueOfType<String>(json, r'status'),
+        status: mapValueOfType<String>(json, r'status')!,
         note: mapValueOfType<String>(json, r'note'),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
-        amountCents: json[r'amountCents'] == null
-          ? null
-          : num.parse(json[r'amountCents'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
+        expiresAt: mapDateTime(json, r'expiresAt', r''),
+        amountCents: num.parse('${json[r'amountCents']}'),
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId')!,
         poReference: mapValueOfType<String>(json, r'poReference'),
-        decidedAt: mapDateTime(json, r'decidedAt', ''),
+        decidedAt: mapDateTime(json, r'decidedAt', r''),
         decisionNote: mapValueOfType<String>(json, r'decisionNote'),
-        usedAt: mapDateTime(json, r'usedAt', ''),
-        requesterUserId: mapValueOfType<String>(json, r'requesterUserId'),
-        companyId: mapValueOfType<String>(json, r'companyId'),
+        usedAt: mapDateTime(json, r'usedAt', r''),
+        requesterUserId: mapValueOfType<String>(json, r'requesterUserId')!,
+        companyId: mapValueOfType<String>(json, r'companyId')!,
         decidedByUserId: mapValueOfType<String>(json, r'decidedByUserId'),
       );
     }
     return null;
   }
 
-  static List<CreateBuyerCompanyApprovalResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerCompanyApprovalResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerCompanyApprovalResponseData>[];
+  static List<CreateBuyerCompanyApprovalResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerCompanyApprovalResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerCompanyApprovalResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerCompanyApprovalResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerCompanyApprovalResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerCompanyApprovalResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerCompanyApprovalResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerCompanyApprovalResponseData-objects as value to a dart map
-  static Map<String, List<CreateBuyerCompanyApprovalResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerCompanyApprovalResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerCompanyApprovalResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerCompanyApprovalResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerCompanyApprovalResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'id',
+    'createdAt',
+    'amountCents',
+    'sellerUserId',
+    'requesterUserId',
+    'companyId',
+  };
 }
 

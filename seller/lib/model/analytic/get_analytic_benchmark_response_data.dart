@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetAnalyticBenchmarkResponseData {
   /// Returns a new [GetAnalyticBenchmarkResponseData] instance.
   GetAnalyticBenchmarkResponseData({
-    @required this.sharing,
+    required this.sharing,
     this.computedAt,
     this.sizeBand,
-    @required this.minSellers,
-    @required this.windowDays,
+    required this.minSellers,
+    required this.windowDays,
     this.overall,
     this.byPlatform = const [],
     this.byCategory = const [],
@@ -27,15 +27,15 @@ class GetAnalyticBenchmarkResponseData {
   bool sharing;
 
   /// When the nightly job last ran for this seller; null before the first run.
-  String computedAt;
+  String? computedAt;
 
-  GetAnalyticBenchmarkResponseDataSizeBandEnum sizeBand;
+  GetAnalyticBenchmarkResponseDataSizeBandEnum? sizeBand;
 
   num minSellers;
 
   num windowDays;
 
-  GetAnalyticBenchmarkResponseDataOverall overall;
+  GetAnalyticBenchmarkResponseDataOverall? overall;
 
   /// One group per marketplace (category `*`).
   List<GetAnalyticBenchmarkResponseDataByPlatform> byPlatform;
@@ -45,65 +45,85 @@ class GetAnalyticBenchmarkResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticBenchmarkResponseData &&
-     other.sharing == sharing &&
-     other.computedAt == computedAt &&
-     other.sizeBand == sizeBand &&
-     other.minSellers == minSellers &&
-     other.windowDays == windowDays &&
-     other.overall == overall &&
-     other.byPlatform == byPlatform &&
-     other.byCategory == byCategory;
+    other.sharing == sharing &&
+    other.computedAt == computedAt &&
+    other.sizeBand == sizeBand &&
+    other.minSellers == minSellers &&
+    other.windowDays == windowDays &&
+    other.overall == overall &&
+    _deepEquality.equals(other.byPlatform, byPlatform) &&
+    _deepEquality.equals(other.byCategory, byCategory);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (sharing == null ? 0 : sharing.hashCode) +
-    (computedAt == null ? 0 : computedAt.hashCode) +
-    (sizeBand == null ? 0 : sizeBand.hashCode) +
-    (minSellers == null ? 0 : minSellers.hashCode) +
-    (windowDays == null ? 0 : windowDays.hashCode) +
-    (overall == null ? 0 : overall.hashCode) +
-    (byPlatform == null ? 0 : byPlatform.hashCode) +
-    (byCategory == null ? 0 : byCategory.hashCode);
+    // ignore: unnecessary_parenthesis
+    (sharing.hashCode) +
+    (computedAt == null ? 0 : computedAt!.hashCode) +
+    (sizeBand == null ? 0 : sizeBand!.hashCode) +
+    (minSellers.hashCode) +
+    (windowDays.hashCode) +
+    (overall == null ? 0 : overall!.hashCode) +
+    (byPlatform.hashCode) +
+    (byCategory.hashCode);
 
   @override
   String toString() => 'GetAnalyticBenchmarkResponseData[sharing=$sharing, computedAt=$computedAt, sizeBand=$sizeBand, minSellers=$minSellers, windowDays=$windowDays, overall=$overall, byPlatform=$byPlatform, byCategory=$byCategory]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'sharing'] = sharing;
-    if (computedAt != null) {
-      json[r'computedAt'] = computedAt;
+      json[r'sharing'] = this.sharing;
+    if (this.computedAt != null) {
+      json[r'computedAt'] = this.computedAt;
+    } else {
+      json[r'computedAt'] = null;
     }
-    if (sizeBand != null) {
-      json[r'sizeBand'] = sizeBand;
+    if (this.sizeBand != null) {
+      json[r'sizeBand'] = this.sizeBand;
+    } else {
+      json[r'sizeBand'] = null;
     }
-      json[r'minSellers'] = minSellers;
-      json[r'windowDays'] = windowDays;
-    if (overall != null) {
-      json[r'overall'] = overall;
+      json[r'minSellers'] = this.minSellers;
+      json[r'windowDays'] = this.windowDays;
+    if (this.overall != null) {
+      json[r'overall'] = this.overall;
+    } else {
+      json[r'overall'] = null;
     }
-      json[r'byPlatform'] = byPlatform;
-      json[r'byCategory'] = byCategory;
+      json[r'byPlatform'] = this.byPlatform;
+      json[r'byCategory'] = this.byCategory;
     return json;
   }
 
   /// Returns a new [GetAnalyticBenchmarkResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticBenchmarkResponseData fromJson(dynamic value) {
+  static GetAnalyticBenchmarkResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'sharing'), 'Required key "GetAnalyticBenchmarkResponseData[sharing]" is missing from JSON.');
+        assert(json[r'sharing'] != null, 'Required key "GetAnalyticBenchmarkResponseData[sharing]" has a null value in JSON.');
+        assert(json.containsKey(r'minSellers'), 'Required key "GetAnalyticBenchmarkResponseData[minSellers]" is missing from JSON.');
+        assert(json[r'minSellers'] != null, 'Required key "GetAnalyticBenchmarkResponseData[minSellers]" has a null value in JSON.');
+        assert(json.containsKey(r'windowDays'), 'Required key "GetAnalyticBenchmarkResponseData[windowDays]" is missing from JSON.');
+        assert(json[r'windowDays'] != null, 'Required key "GetAnalyticBenchmarkResponseData[windowDays]" has a null value in JSON.');
+        assert(json.containsKey(r'byPlatform'), 'Required key "GetAnalyticBenchmarkResponseData[byPlatform]" is missing from JSON.');
+        assert(json[r'byPlatform'] != null, 'Required key "GetAnalyticBenchmarkResponseData[byPlatform]" has a null value in JSON.');
+        assert(json.containsKey(r'byCategory'), 'Required key "GetAnalyticBenchmarkResponseData[byCategory]" is missing from JSON.');
+        assert(json[r'byCategory'] != null, 'Required key "GetAnalyticBenchmarkResponseData[byCategory]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAnalyticBenchmarkResponseData(
-        sharing: mapValueOfType<bool>(json, r'sharing'),
+        sharing: mapValueOfType<bool>(json, r'sharing')!,
         computedAt: mapValueOfType<String>(json, r'computedAt'),
         sizeBand: GetAnalyticBenchmarkResponseDataSizeBandEnum.fromJson(json[r'sizeBand']),
-        minSellers: json[r'minSellers'] == null
-          ? null
-          : num.parse(json[r'minSellers'].toString()),
-        windowDays: json[r'windowDays'] == null
-          ? null
-          : num.parse(json[r'windowDays'].toString()),
+        minSellers: num.parse('${json[r'minSellers']}'),
+        windowDays: num.parse('${json[r'windowDays']}'),
         overall: GetAnalyticBenchmarkResponseDataOverall.fromJson(json[r'overall']),
         byPlatform: GetAnalyticBenchmarkResponseDataByPlatform.listFromJson(json[r'byPlatform']),
         byCategory: GetAnalyticBenchmarkResponseDataByPlatform.listFromJson(json[r'byCategory']),
@@ -112,72 +132,94 @@ class GetAnalyticBenchmarkResponseData {
     return null;
   }
 
-  static List<GetAnalyticBenchmarkResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticBenchmarkResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticBenchmarkResponseData>[];
+  static List<GetAnalyticBenchmarkResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticBenchmarkResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticBenchmarkResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticBenchmarkResponseData> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticBenchmarkResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticBenchmarkResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticBenchmarkResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticBenchmarkResponseData-objects as value to a dart map
-  static Map<String, List<GetAnalyticBenchmarkResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticBenchmarkResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticBenchmarkResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticBenchmarkResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticBenchmarkResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'sharing',
+    'minSellers',
+    'windowDays',
+    'byPlatform',
+    'byCategory',
+  };
 }
 
 
-class GetAnalyticBenchmarkResponseDataSizeBandEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetAnalyticBenchmarkResponseDataSizeBandEnum._(this.value);
+enum GetAnalyticBenchmarkResponseDataSizeBandEnum {
+  starter._(r'starter'),
+  growing._(r'growing'),
+  established._(r'established'),
+  power._(r'power'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetAnalyticBenchmarkResponseDataSizeBandEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const starter = GetAnalyticBenchmarkResponseDataSizeBandEnum._(r'starter');
-  static const growing = GetAnalyticBenchmarkResponseDataSizeBandEnum._(r'growing');
-  static const established = GetAnalyticBenchmarkResponseDataSizeBandEnum._(r'established');
-  static const power = GetAnalyticBenchmarkResponseDataSizeBandEnum._(r'power');
+  /// Returns the instance of [GetAnalyticBenchmarkResponseDataSizeBandEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetAnalyticBenchmarkResponseDataSizeBandEnum? fromJson(dynamic value) => GetAnalyticBenchmarkResponseDataSizeBandEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetAnalyticBenchmarkResponseDataSizeBandEnum].
-  static const values = <GetAnalyticBenchmarkResponseDataSizeBandEnum>[
-    starter,
-    growing,
-    established,
-    power,
-  ];
-
-  static GetAnalyticBenchmarkResponseDataSizeBandEnum fromJson(dynamic value) =>
-    GetAnalyticBenchmarkResponseDataSizeBandEnumTypeTransformer().decode(value);
-
-  static List<GetAnalyticBenchmarkResponseDataSizeBandEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticBenchmarkResponseDataSizeBandEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticBenchmarkResponseDataSizeBandEnum>[];
+  /// Returns a [List] containing instances of [GetAnalyticBenchmarkResponseDataSizeBandEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetAnalyticBenchmarkResponseDataSizeBandEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticBenchmarkResponseDataSizeBandEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticBenchmarkResponseDataSizeBandEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetAnalyticBenchmarkResponseDataSizeBandEnum] to String,
@@ -187,9 +229,10 @@ class GetAnalyticBenchmarkResponseDataSizeBandEnumTypeTransformer {
 
   const GetAnalyticBenchmarkResponseDataSizeBandEnumTypeTransformer._();
 
-  String encode(GetAnalyticBenchmarkResponseDataSizeBandEnum data) => data.value;
+  String encode(GetAnalyticBenchmarkResponseDataSizeBandEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetAnalyticBenchmarkResponseDataSizeBandEnum.
+  /// Returns the instance of [GetAnalyticBenchmarkResponseDataSizeBandEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -197,15 +240,18 @@ class GetAnalyticBenchmarkResponseDataSizeBandEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetAnalyticBenchmarkResponseDataSizeBandEnum decode(dynamic data, {bool allowNull}) {
+  GetAnalyticBenchmarkResponseDataSizeBandEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetAnalyticBenchmarkResponseDataSizeBandEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'starter': return GetAnalyticBenchmarkResponseDataSizeBandEnum.starter;
         case r'growing': return GetAnalyticBenchmarkResponseDataSizeBandEnum.growing;
         case r'established': return GetAnalyticBenchmarkResponseDataSizeBandEnum.established;
         case r'power': return GetAnalyticBenchmarkResponseDataSizeBandEnum.power;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -213,8 +259,8 @@ class GetAnalyticBenchmarkResponseDataSizeBandEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetAnalyticBenchmarkResponseDataSizeBandEnumTypeTransformer] instance.
-  static GetAnalyticBenchmarkResponseDataSizeBandEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetAnalyticBenchmarkResponseDataSizeBandEnumTypeTransformer? _instance;
 }
 
 

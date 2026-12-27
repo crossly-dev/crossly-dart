@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,50 +11,49 @@
 part of openapi.api;
 
 
-class GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem._(this.value);
+enum GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem {
+  sales._(r'sales'),
+  listings._(r'listings'),
+  accounts._(r'accounts'),
+  automations._(r'automations'),
+  billing._(r'billing'),
+  vault._(r'vault'),
+  business._(r'business'),
+  rentals._(r'rentals'),
+  tax._(r'tax'),
+  growth._(r'growth'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sales = GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem._(r'sales');
-  static const listings = GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem._(r'listings');
-  static const accounts = GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem._(r'accounts');
-  static const automations = GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem._(r'automations');
-  static const billing = GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem._(r'billing');
-  static const vault = GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem._(r'vault');
-  static const business = GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem._(r'business');
-  static const rentals = GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem._(r'rentals');
-  static const tax = GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem._(r'tax');
-  static const growth = GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem._(r'growth');
+  /// Returns the instance of [GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem? fromJson(dynamic value) => GetAccountNotificationPreferenceResponseScheduleDigestGroupsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem].
-  static const values = <GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem>[
-    sales,
-    listings,
-    accounts,
-    automations,
-    billing,
-    vault,
-    business,
-    rentals,
-    tax,
-    growth,
-  ];
-
-  static GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem fromJson(dynamic value) =>
-    GetAccountNotificationPreferenceResponseScheduleDigestGroupsItemTypeTransformer().decode(value);
-
-  static List<GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem>[];
+  /// Returns a [List] containing instances of [GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem] to String,
@@ -64,9 +63,11 @@ class GetAccountNotificationPreferenceResponseScheduleDigestGroupsItemTypeTransf
 
   const GetAccountNotificationPreferenceResponseScheduleDigestGroupsItemTypeTransformer._();
 
-  String encode(GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem.
+  /// Returns the instance of [GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -74,9 +75,12 @@ class GetAccountNotificationPreferenceResponseScheduleDigestGroupsItemTypeTransf
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem decode(dynamic data, {bool allowNull}) {
+  GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'sales': return GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem.sales;
         case r'listings': return GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem.listings;
         case r'accounts': return GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem.accounts;
@@ -88,7 +92,7 @@ class GetAccountNotificationPreferenceResponseScheduleDigestGroupsItemTypeTransf
         case r'tax': return GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem.tax;
         case r'growth': return GetAccountNotificationPreferenceResponseScheduleDigestGroupsItem.growth;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -96,7 +100,7 @@ class GetAccountNotificationPreferenceResponseScheduleDigestGroupsItemTypeTransf
     return null;
   }
 
-  /// Singleton [GetAccountNotificationPreferenceResponseScheduleDigestGroupsItemTypeTransformer] instance.
-  static GetAccountNotificationPreferenceResponseScheduleDigestGroupsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetAccountNotificationPreferenceResponseScheduleDigestGroupsItemTypeTransformer? _instance;
 }
 

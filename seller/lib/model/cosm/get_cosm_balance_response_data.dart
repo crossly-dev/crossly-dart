@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetCosmBalanceResponseData {
   /// Returns a new [GetCosmBalanceResponseData] instance.
   GetCosmBalanceResponseData({
-    @required this.subjectId,
-    @required this.baseUnits,
-    @required this.decimals,
-    @required this.taper,
+    required this.subjectId,
+    required this.baseUnits,
+    required this.decimals,
+    required this.taper,
   });
 
   String subjectId;
@@ -29,79 +29,109 @@ class GetCosmBalanceResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCosmBalanceResponseData &&
-     other.subjectId == subjectId &&
-     other.baseUnits == baseUnits &&
-     other.decimals == decimals &&
-     other.taper == taper;
+    other.subjectId == subjectId &&
+    other.baseUnits == baseUnits &&
+    other.decimals == decimals &&
+    other.taper == taper;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (subjectId == null ? 0 : subjectId.hashCode) +
-    (baseUnits == null ? 0 : baseUnits.hashCode) +
-    (decimals == null ? 0 : decimals.hashCode) +
-    (taper == null ? 0 : taper.hashCode);
+    // ignore: unnecessary_parenthesis
+    (subjectId.hashCode) +
+    (baseUnits.hashCode) +
+    (decimals.hashCode) +
+    (taper.hashCode);
 
   @override
   String toString() => 'GetCosmBalanceResponseData[subjectId=$subjectId, baseUnits=$baseUnits, decimals=$decimals, taper=$taper]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'subjectId'] = subjectId;
-      json[r'baseUnits'] = baseUnits;
-      json[r'decimals'] = decimals;
-      json[r'taper'] = taper;
+      json[r'subjectId'] = this.subjectId;
+      json[r'baseUnits'] = this.baseUnits;
+      json[r'decimals'] = this.decimals;
+      json[r'taper'] = this.taper;
     return json;
   }
 
   /// Returns a new [GetCosmBalanceResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetCosmBalanceResponseData fromJson(dynamic value) {
+  static GetCosmBalanceResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'subjectId'), 'Required key "GetCosmBalanceResponseData[subjectId]" is missing from JSON.');
+        assert(json[r'subjectId'] != null, 'Required key "GetCosmBalanceResponseData[subjectId]" has a null value in JSON.');
+        assert(json.containsKey(r'baseUnits'), 'Required key "GetCosmBalanceResponseData[baseUnits]" is missing from JSON.');
+        assert(json[r'baseUnits'] != null, 'Required key "GetCosmBalanceResponseData[baseUnits]" has a null value in JSON.');
+        assert(json.containsKey(r'decimals'), 'Required key "GetCosmBalanceResponseData[decimals]" is missing from JSON.');
+        assert(json[r'decimals'] != null, 'Required key "GetCosmBalanceResponseData[decimals]" has a null value in JSON.');
+        assert(json.containsKey(r'taper'), 'Required key "GetCosmBalanceResponseData[taper]" is missing from JSON.');
+        assert(json[r'taper'] != null, 'Required key "GetCosmBalanceResponseData[taper]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetCosmBalanceResponseData(
-        subjectId: mapValueOfType<String>(json, r'subjectId'),
-        baseUnits: mapValueOfType<String>(json, r'baseUnits'),
-        decimals: json[r'decimals'] == null
-          ? null
-          : num.parse(json[r'decimals'].toString()),
-        taper: GetCosmBalanceResponseDataTaper.fromJson(json[r'taper']),
+        subjectId: mapValueOfType<String>(json, r'subjectId')!,
+        baseUnits: mapValueOfType<String>(json, r'baseUnits')!,
+        decimals: num.parse('${json[r'decimals']}'),
+        taper: GetCosmBalanceResponseDataTaper.fromJson(json[r'taper'])!,
       );
     }
     return null;
   }
 
-  static List<GetCosmBalanceResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCosmBalanceResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCosmBalanceResponseData>[];
+  static List<GetCosmBalanceResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCosmBalanceResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCosmBalanceResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetCosmBalanceResponseData> mapFromJson(dynamic json) {
     final map = <String, GetCosmBalanceResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetCosmBalanceResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetCosmBalanceResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetCosmBalanceResponseData-objects as value to a dart map
-  static Map<String, List<GetCosmBalanceResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetCosmBalanceResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetCosmBalanceResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetCosmBalanceResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetCosmBalanceResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'subjectId',
+    'baseUnits',
+    'decimals',
+    'taper',
+  };
 }
 

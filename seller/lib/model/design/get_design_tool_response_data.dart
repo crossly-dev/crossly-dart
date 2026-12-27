@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,166 +13,211 @@ part of openapi.api;
 class GetDesignToolResponseData {
   /// Returns a new [GetDesignToolResponseData] instance.
   GetDesignToolResponseData({
-    @required this.connected,
+    required this.connected,
     this.accountLabel,
     this.ready,
     this.id,
     this.connectedAt,
     this.lastUsedAt,
     this.storefrontId,
-    @required this.tool,
+    required this.tool,
   });
 
   bool connected;
 
-  String accountLabel;
+  String? accountLabel;
 
   /// Canva: signed in (has a refresh token), not just the app saved.
-  bool ready;
+  bool? ready;
 
-  String id;
+  String? id;
 
-  DateTime connectedAt;
+  DateTime? connectedAt;
 
-  DateTime lastUsedAt;
+  DateTime? lastUsedAt;
 
-  String storefrontId;
+  String? storefrontId;
 
   GetDesignToolResponseDataToolEnum tool;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetDesignToolResponseData &&
-     other.connected == connected &&
-     other.accountLabel == accountLabel &&
-     other.ready == ready &&
-     other.id == id &&
-     other.connectedAt == connectedAt &&
-     other.lastUsedAt == lastUsedAt &&
-     other.storefrontId == storefrontId &&
-     other.tool == tool;
+    other.connected == connected &&
+    other.accountLabel == accountLabel &&
+    other.ready == ready &&
+    other.id == id &&
+    other.connectedAt == connectedAt &&
+    other.lastUsedAt == lastUsedAt &&
+    other.storefrontId == storefrontId &&
+    other.tool == tool;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (connected == null ? 0 : connected.hashCode) +
-    (accountLabel == null ? 0 : accountLabel.hashCode) +
-    (ready == null ? 0 : ready.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (connectedAt == null ? 0 : connectedAt.hashCode) +
-    (lastUsedAt == null ? 0 : lastUsedAt.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (tool == null ? 0 : tool.hashCode);
+    // ignore: unnecessary_parenthesis
+    (connected.hashCode) +
+    (accountLabel == null ? 0 : accountLabel!.hashCode) +
+    (ready == null ? 0 : ready!.hashCode) +
+    (id == null ? 0 : id!.hashCode) +
+    (connectedAt == null ? 0 : connectedAt!.hashCode) +
+    (lastUsedAt == null ? 0 : lastUsedAt!.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (tool.hashCode);
 
   @override
   String toString() => 'GetDesignToolResponseData[connected=$connected, accountLabel=$accountLabel, ready=$ready, id=$id, connectedAt=$connectedAt, lastUsedAt=$lastUsedAt, storefrontId=$storefrontId, tool=$tool]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'connected'] = connected;
-    if (accountLabel != null) {
-      json[r'accountLabel'] = accountLabel;
+      json[r'connected'] = this.connected;
+    if (this.accountLabel != null) {
+      json[r'accountLabel'] = this.accountLabel;
+    } else {
+      json[r'accountLabel'] = null;
     }
-    if (ready != null) {
-      json[r'ready'] = ready;
+    if (this.ready != null) {
+      json[r'ready'] = this.ready;
+    } else {
+      json[r'ready'] = null;
     }
-    if (id != null) {
-      json[r'id'] = id;
+    if (this.id != null) {
+      json[r'id'] = this.id;
+    } else {
+      json[r'id'] = null;
     }
-    if (connectedAt != null) {
-      json[r'connectedAt'] = connectedAt.toUtc().toIso8601String();
+    if (this.connectedAt != null) {
+      json[r'connectedAt'] = this.connectedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'connectedAt'] = null;
     }
-    if (lastUsedAt != null) {
-      json[r'lastUsedAt'] = lastUsedAt.toUtc().toIso8601String();
+    if (this.lastUsedAt != null) {
+      json[r'lastUsedAt'] = this.lastUsedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'lastUsedAt'] = null;
     }
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-      json[r'tool'] = tool;
+      json[r'tool'] = this.tool;
     return json;
   }
 
   /// Returns a new [GetDesignToolResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetDesignToolResponseData fromJson(dynamic value) {
+  static GetDesignToolResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'connected'), 'Required key "GetDesignToolResponseData[connected]" is missing from JSON.');
+        assert(json[r'connected'] != null, 'Required key "GetDesignToolResponseData[connected]" has a null value in JSON.');
+        assert(json.containsKey(r'tool'), 'Required key "GetDesignToolResponseData[tool]" is missing from JSON.');
+        assert(json[r'tool'] != null, 'Required key "GetDesignToolResponseData[tool]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetDesignToolResponseData(
-        connected: mapValueOfType<bool>(json, r'connected'),
+        connected: mapValueOfType<bool>(json, r'connected')!,
         accountLabel: mapValueOfType<String>(json, r'accountLabel'),
         ready: mapValueOfType<bool>(json, r'ready'),
         id: mapValueOfType<String>(json, r'id'),
-        connectedAt: mapDateTime(json, r'connectedAt', ''),
-        lastUsedAt: mapDateTime(json, r'lastUsedAt', ''),
+        connectedAt: mapDateTime(json, r'connectedAt', r''),
+        lastUsedAt: mapDateTime(json, r'lastUsedAt', r''),
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        tool: GetDesignToolResponseDataToolEnum.fromJson(json[r'tool']),
+        tool: GetDesignToolResponseDataToolEnum.fromJson(json[r'tool'])!,
       );
     }
     return null;
   }
 
-  static List<GetDesignToolResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDesignToolResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDesignToolResponseData>[];
+  static List<GetDesignToolResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDesignToolResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDesignToolResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetDesignToolResponseData> mapFromJson(dynamic json) {
     final map = <String, GetDesignToolResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetDesignToolResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetDesignToolResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetDesignToolResponseData-objects as value to a dart map
-  static Map<String, List<GetDesignToolResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetDesignToolResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetDesignToolResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetDesignToolResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetDesignToolResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'connected',
+    'tool',
+  };
 }
 
 
-class GetDesignToolResponseDataToolEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetDesignToolResponseDataToolEnum._(this.value);
+enum GetDesignToolResponseDataToolEnum {
+  figma._(r'figma'),
+  canva._(r'canva'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetDesignToolResponseDataToolEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const figma = GetDesignToolResponseDataToolEnum._(r'figma');
-  static const canva = GetDesignToolResponseDataToolEnum._(r'canva');
+  /// Returns the instance of [GetDesignToolResponseDataToolEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetDesignToolResponseDataToolEnum? fromJson(dynamic value) => GetDesignToolResponseDataToolEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetDesignToolResponseDataToolEnum].
-  static const values = <GetDesignToolResponseDataToolEnum>[
-    figma,
-    canva,
-  ];
-
-  static GetDesignToolResponseDataToolEnum fromJson(dynamic value) =>
-    GetDesignToolResponseDataToolEnumTypeTransformer().decode(value);
-
-  static List<GetDesignToolResponseDataToolEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDesignToolResponseDataToolEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDesignToolResponseDataToolEnum>[];
+  /// Returns a [List] containing instances of [GetDesignToolResponseDataToolEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetDesignToolResponseDataToolEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDesignToolResponseDataToolEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDesignToolResponseDataToolEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetDesignToolResponseDataToolEnum] to String,
@@ -182,9 +227,10 @@ class GetDesignToolResponseDataToolEnumTypeTransformer {
 
   const GetDesignToolResponseDataToolEnumTypeTransformer._();
 
-  String encode(GetDesignToolResponseDataToolEnum data) => data.value;
+  String encode(GetDesignToolResponseDataToolEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetDesignToolResponseDataToolEnum.
+  /// Returns the instance of [GetDesignToolResponseDataToolEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -192,13 +238,16 @@ class GetDesignToolResponseDataToolEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetDesignToolResponseDataToolEnum decode(dynamic data, {bool allowNull}) {
+  GetDesignToolResponseDataToolEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetDesignToolResponseDataToolEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'figma': return GetDesignToolResponseDataToolEnum.figma;
         case r'canva': return GetDesignToolResponseDataToolEnum.canva;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -206,8 +255,8 @@ class GetDesignToolResponseDataToolEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetDesignToolResponseDataToolEnumTypeTransformer] instance.
-  static GetDesignToolResponseDataToolEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetDesignToolResponseDataToolEnumTypeTransformer? _instance;
 }
 
 

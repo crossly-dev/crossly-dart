@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,129 +13,170 @@ part of openapi.api;
 class GetTeamResponseMembers {
   /// Returns a new [GetTeamResponseMembers] instance.
   GetTeamResponseMembers({
-    @required this.id,
-    @required this.memberUserId,
+    required this.id,
+    required this.memberUserId,
     this.memberEmail,
     this.memberDisplayName,
-    @required this.role,
+    required this.role,
     this.scopes = const [],
     this.revokedAt,
-    @required this.createdAt,
+    required this.createdAt,
   });
 
   String id;
 
   String memberUserId;
 
-  String memberEmail;
+  String? memberEmail;
 
-  String memberDisplayName;
+  String? memberDisplayName;
 
   String role;
 
   List<String> scopes;
 
-  DateTime revokedAt;
+  DateTime? revokedAt;
 
   DateTime createdAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetTeamResponseMembers &&
-     other.id == id &&
-     other.memberUserId == memberUserId &&
-     other.memberEmail == memberEmail &&
-     other.memberDisplayName == memberDisplayName &&
-     other.role == role &&
-     other.scopes == scopes &&
-     other.revokedAt == revokedAt &&
-     other.createdAt == createdAt;
+    other.id == id &&
+    other.memberUserId == memberUserId &&
+    other.memberEmail == memberEmail &&
+    other.memberDisplayName == memberDisplayName &&
+    other.role == role &&
+    _deepEquality.equals(other.scopes, scopes) &&
+    other.revokedAt == revokedAt &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (memberUserId == null ? 0 : memberUserId.hashCode) +
-    (memberEmail == null ? 0 : memberEmail.hashCode) +
-    (memberDisplayName == null ? 0 : memberDisplayName.hashCode) +
-    (role == null ? 0 : role.hashCode) +
-    (scopes == null ? 0 : scopes.hashCode) +
-    (revokedAt == null ? 0 : revokedAt.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (memberUserId.hashCode) +
+    (memberEmail == null ? 0 : memberEmail!.hashCode) +
+    (memberDisplayName == null ? 0 : memberDisplayName!.hashCode) +
+    (role.hashCode) +
+    (scopes.hashCode) +
+    (revokedAt == null ? 0 : revokedAt!.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'GetTeamResponseMembers[id=$id, memberUserId=$memberUserId, memberEmail=$memberEmail, memberDisplayName=$memberDisplayName, role=$role, scopes=$scopes, revokedAt=$revokedAt, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'memberUserId'] = memberUserId;
-    if (memberEmail != null) {
-      json[r'memberEmail'] = memberEmail;
+      json[r'id'] = this.id;
+      json[r'memberUserId'] = this.memberUserId;
+    if (this.memberEmail != null) {
+      json[r'memberEmail'] = this.memberEmail;
+    } else {
+      json[r'memberEmail'] = null;
     }
-    if (memberDisplayName != null) {
-      json[r'memberDisplayName'] = memberDisplayName;
+    if (this.memberDisplayName != null) {
+      json[r'memberDisplayName'] = this.memberDisplayName;
+    } else {
+      json[r'memberDisplayName'] = null;
     }
-      json[r'role'] = role;
-      json[r'scopes'] = scopes;
-    if (revokedAt != null) {
-      json[r'revokedAt'] = revokedAt.toUtc().toIso8601String();
+      json[r'role'] = this.role;
+      json[r'scopes'] = this.scopes;
+    if (this.revokedAt != null) {
+      json[r'revokedAt'] = this.revokedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'revokedAt'] = null;
     }
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
     return json;
   }
 
   /// Returns a new [GetTeamResponseMembers] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetTeamResponseMembers fromJson(dynamic value) {
+  static GetTeamResponseMembers? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetTeamResponseMembers[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetTeamResponseMembers[id]" has a null value in JSON.');
+        assert(json.containsKey(r'memberUserId'), 'Required key "GetTeamResponseMembers[memberUserId]" is missing from JSON.');
+        assert(json[r'memberUserId'] != null, 'Required key "GetTeamResponseMembers[memberUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'role'), 'Required key "GetTeamResponseMembers[role]" is missing from JSON.');
+        assert(json[r'role'] != null, 'Required key "GetTeamResponseMembers[role]" has a null value in JSON.');
+        assert(json.containsKey(r'scopes'), 'Required key "GetTeamResponseMembers[scopes]" is missing from JSON.');
+        assert(json[r'scopes'] != null, 'Required key "GetTeamResponseMembers[scopes]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "GetTeamResponseMembers[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "GetTeamResponseMembers[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetTeamResponseMembers(
-        id: mapValueOfType<String>(json, r'id'),
-        memberUserId: mapValueOfType<String>(json, r'memberUserId'),
+        id: mapValueOfType<String>(json, r'id')!,
+        memberUserId: mapValueOfType<String>(json, r'memberUserId')!,
         memberEmail: mapValueOfType<String>(json, r'memberEmail'),
         memberDisplayName: mapValueOfType<String>(json, r'memberDisplayName'),
-        role: mapValueOfType<String>(json, r'role'),
-        scopes: json[r'scopes'] is List
-          ? (json[r'scopes'] as List).cast<String>()
-          : null,
-        revokedAt: mapDateTime(json, r'revokedAt', ''),
-        createdAt: mapDateTime(json, r'createdAt', ''),
+        role: mapValueOfType<String>(json, r'role')!,
+        scopes: json[r'scopes'] is Iterable
+            ? (json[r'scopes'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        revokedAt: mapDateTime(json, r'revokedAt', r''),
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
       );
     }
     return null;
   }
 
-  static List<GetTeamResponseMembers> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetTeamResponseMembers.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetTeamResponseMembers>[];
+  static List<GetTeamResponseMembers> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetTeamResponseMembers>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetTeamResponseMembers.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetTeamResponseMembers> mapFromJson(dynamic json) {
     final map = <String, GetTeamResponseMembers>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetTeamResponseMembers.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetTeamResponseMembers.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetTeamResponseMembers-objects as value to a dart map
-  static Map<String, List<GetTeamResponseMembers>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetTeamResponseMembers>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetTeamResponseMembers>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetTeamResponseMembers.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetTeamResponseMembers.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'memberUserId',
+    'role',
+    'scopes',
+    'createdAt',
+  };
 }
 

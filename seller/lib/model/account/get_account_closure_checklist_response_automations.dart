@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetAccountClosureChecklistResponseAutomations {
   /// Returns a new [GetAccountClosureChecklistResponseAutomations] instance.
   GetAccountClosureChecklistResponseAutomations({
-    @required this.rules,
-    @required this.workflows,
-    @required this.scheduledPublishes,
+    required this.rules,
+    required this.workflows,
+    required this.scheduledPublishes,
   });
 
   num rules;
@@ -26,79 +26,102 @@ class GetAccountClosureChecklistResponseAutomations {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAccountClosureChecklistResponseAutomations &&
-     other.rules == rules &&
-     other.workflows == workflows &&
-     other.scheduledPublishes == scheduledPublishes;
+    other.rules == rules &&
+    other.workflows == workflows &&
+    other.scheduledPublishes == scheduledPublishes;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (rules == null ? 0 : rules.hashCode) +
-    (workflows == null ? 0 : workflows.hashCode) +
-    (scheduledPublishes == null ? 0 : scheduledPublishes.hashCode);
+    // ignore: unnecessary_parenthesis
+    (rules.hashCode) +
+    (workflows.hashCode) +
+    (scheduledPublishes.hashCode);
 
   @override
   String toString() => 'GetAccountClosureChecklistResponseAutomations[rules=$rules, workflows=$workflows, scheduledPublishes=$scheduledPublishes]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'rules'] = rules;
-      json[r'workflows'] = workflows;
-      json[r'scheduledPublishes'] = scheduledPublishes;
+      json[r'rules'] = this.rules;
+      json[r'workflows'] = this.workflows;
+      json[r'scheduledPublishes'] = this.scheduledPublishes;
     return json;
   }
 
   /// Returns a new [GetAccountClosureChecklistResponseAutomations] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAccountClosureChecklistResponseAutomations fromJson(dynamic value) {
+  static GetAccountClosureChecklistResponseAutomations? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'rules'), 'Required key "GetAccountClosureChecklistResponseAutomations[rules]" is missing from JSON.');
+        assert(json[r'rules'] != null, 'Required key "GetAccountClosureChecklistResponseAutomations[rules]" has a null value in JSON.');
+        assert(json.containsKey(r'workflows'), 'Required key "GetAccountClosureChecklistResponseAutomations[workflows]" is missing from JSON.');
+        assert(json[r'workflows'] != null, 'Required key "GetAccountClosureChecklistResponseAutomations[workflows]" has a null value in JSON.');
+        assert(json.containsKey(r'scheduledPublishes'), 'Required key "GetAccountClosureChecklistResponseAutomations[scheduledPublishes]" is missing from JSON.');
+        assert(json[r'scheduledPublishes'] != null, 'Required key "GetAccountClosureChecklistResponseAutomations[scheduledPublishes]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAccountClosureChecklistResponseAutomations(
-        rules: json[r'rules'] == null
-          ? null
-          : num.parse(json[r'rules'].toString()),
-        workflows: json[r'workflows'] == null
-          ? null
-          : num.parse(json[r'workflows'].toString()),
-        scheduledPublishes: json[r'scheduledPublishes'] == null
-          ? null
-          : num.parse(json[r'scheduledPublishes'].toString()),
+        rules: num.parse('${json[r'rules']}'),
+        workflows: num.parse('${json[r'workflows']}'),
+        scheduledPublishes: num.parse('${json[r'scheduledPublishes']}'),
       );
     }
     return null;
   }
 
-  static List<GetAccountClosureChecklistResponseAutomations> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAccountClosureChecklistResponseAutomations.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAccountClosureChecklistResponseAutomations>[];
+  static List<GetAccountClosureChecklistResponseAutomations> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAccountClosureChecklistResponseAutomations>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAccountClosureChecklistResponseAutomations.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAccountClosureChecklistResponseAutomations> mapFromJson(dynamic json) {
     final map = <String, GetAccountClosureChecklistResponseAutomations>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAccountClosureChecklistResponseAutomations.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAccountClosureChecklistResponseAutomations.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAccountClosureChecklistResponseAutomations-objects as value to a dart map
-  static Map<String, List<GetAccountClosureChecklistResponseAutomations>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAccountClosureChecklistResponseAutomations>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAccountClosureChecklistResponseAutomations>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAccountClosureChecklistResponseAutomations.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAccountClosureChecklistResponseAutomations.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'rules',
+    'workflows',
+    'scheduledPublishes',
+  };
 }
 

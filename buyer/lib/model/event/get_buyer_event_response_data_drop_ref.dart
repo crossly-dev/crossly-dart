@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetBuyerEventResponseDataDropRef {
   /// Returns a new [GetBuyerEventResponseDataDropRef] instance.
   GetBuyerEventResponseDataDropRef({
-    @required this.type,
-    @required this.id,
+    required this.type,
+    required this.id,
   });
 
   GetBuyerEventResponseDataDropRefTypeEnum type;
@@ -23,101 +23,134 @@ class GetBuyerEventResponseDataDropRef {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerEventResponseDataDropRef &&
-     other.type == type &&
-     other.id == id;
+    other.type == type &&
+    other.id == id;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (type == null ? 0 : type.hashCode) +
-    (id == null ? 0 : id.hashCode);
+    // ignore: unnecessary_parenthesis
+    (type.hashCode) +
+    (id.hashCode);
 
   @override
   String toString() => 'GetBuyerEventResponseDataDropRef[type=$type, id=$id]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'type'] = type;
-      json[r'id'] = id;
+      json[r'type'] = this.type;
+      json[r'id'] = this.id;
     return json;
   }
 
   /// Returns a new [GetBuyerEventResponseDataDropRef] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerEventResponseDataDropRef fromJson(dynamic value) {
+  static GetBuyerEventResponseDataDropRef? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'type'), 'Required key "GetBuyerEventResponseDataDropRef[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "GetBuyerEventResponseDataDropRef[type]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "GetBuyerEventResponseDataDropRef[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetBuyerEventResponseDataDropRef[id]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerEventResponseDataDropRef(
-        type: GetBuyerEventResponseDataDropRefTypeEnum.fromJson(json[r'type']),
-        id: mapValueOfType<String>(json, r'id'),
+        type: GetBuyerEventResponseDataDropRefTypeEnum.fromJson(json[r'type'])!,
+        id: mapValueOfType<String>(json, r'id')!,
       );
     }
     return null;
   }
 
-  static List<GetBuyerEventResponseDataDropRef> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerEventResponseDataDropRef.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerEventResponseDataDropRef>[];
+  static List<GetBuyerEventResponseDataDropRef> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerEventResponseDataDropRef>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerEventResponseDataDropRef.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerEventResponseDataDropRef> mapFromJson(dynamic json) {
     final map = <String, GetBuyerEventResponseDataDropRef>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerEventResponseDataDropRef.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerEventResponseDataDropRef.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerEventResponseDataDropRef-objects as value to a dart map
-  static Map<String, List<GetBuyerEventResponseDataDropRef>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerEventResponseDataDropRef>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerEventResponseDataDropRef>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerEventResponseDataDropRef.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerEventResponseDataDropRef.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'type',
+    'id',
+  };
 }
 
 
-class GetBuyerEventResponseDataDropRefTypeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerEventResponseDataDropRefTypeEnum._(this.value);
+enum GetBuyerEventResponseDataDropRefTypeEnum {
+  brand._(r'brand'),
+  line._(r'line'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerEventResponseDataDropRefTypeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const brand = GetBuyerEventResponseDataDropRefTypeEnum._(r'brand');
-  static const line = GetBuyerEventResponseDataDropRefTypeEnum._(r'line');
+  /// Returns the instance of [GetBuyerEventResponseDataDropRefTypeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerEventResponseDataDropRefTypeEnum? fromJson(dynamic value) => GetBuyerEventResponseDataDropRefTypeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerEventResponseDataDropRefTypeEnum].
-  static const values = <GetBuyerEventResponseDataDropRefTypeEnum>[
-    brand,
-    line,
-  ];
-
-  static GetBuyerEventResponseDataDropRefTypeEnum fromJson(dynamic value) =>
-    GetBuyerEventResponseDataDropRefTypeEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerEventResponseDataDropRefTypeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerEventResponseDataDropRefTypeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerEventResponseDataDropRefTypeEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerEventResponseDataDropRefTypeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerEventResponseDataDropRefTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerEventResponseDataDropRefTypeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerEventResponseDataDropRefTypeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerEventResponseDataDropRefTypeEnum] to String,
@@ -127,9 +160,10 @@ class GetBuyerEventResponseDataDropRefTypeEnumTypeTransformer {
 
   const GetBuyerEventResponseDataDropRefTypeEnumTypeTransformer._();
 
-  String encode(GetBuyerEventResponseDataDropRefTypeEnum data) => data.value;
+  String encode(GetBuyerEventResponseDataDropRefTypeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerEventResponseDataDropRefTypeEnum.
+  /// Returns the instance of [GetBuyerEventResponseDataDropRefTypeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -137,13 +171,16 @@ class GetBuyerEventResponseDataDropRefTypeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerEventResponseDataDropRefTypeEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerEventResponseDataDropRefTypeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerEventResponseDataDropRefTypeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'brand': return GetBuyerEventResponseDataDropRefTypeEnum.brand;
         case r'line': return GetBuyerEventResponseDataDropRefTypeEnum.line;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -151,8 +188,8 @@ class GetBuyerEventResponseDataDropRefTypeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetBuyerEventResponseDataDropRefTypeEnumTypeTransformer] instance.
-  static GetBuyerEventResponseDataDropRefTypeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerEventResponseDataDropRefTypeEnumTypeTransformer? _instance;
 }
 
 

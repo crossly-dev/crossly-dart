@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class GetVaultMarketOptionResponseVenue {
   /// Returns a new [GetVaultMarketOptionResponseVenue] instance.
   GetVaultMarketOptionResponseVenue({
-    @required this.mode,
+    required this.mode,
     this.partnerMissing = const [],
     this.selfMissing = const [],
     this.feedMissing = const [],
     this.termsVersion,
-    @required this.practice,
+    required this.practice,
   });
 
   GetVaultMarketOptionResponseVenueModeEnum mode;
@@ -29,133 +29,176 @@ class GetVaultMarketOptionResponseVenue {
 
   List<String> feedMissing;
 
-  String termsVersion;
+  String? termsVersion;
 
   bool practice;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketOptionResponseVenue &&
-     other.mode == mode &&
-     other.partnerMissing == partnerMissing &&
-     other.selfMissing == selfMissing &&
-     other.feedMissing == feedMissing &&
-     other.termsVersion == termsVersion &&
-     other.practice == practice;
+    other.mode == mode &&
+    _deepEquality.equals(other.partnerMissing, partnerMissing) &&
+    _deepEquality.equals(other.selfMissing, selfMissing) &&
+    _deepEquality.equals(other.feedMissing, feedMissing) &&
+    other.termsVersion == termsVersion &&
+    other.practice == practice;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (mode == null ? 0 : mode.hashCode) +
-    (partnerMissing == null ? 0 : partnerMissing.hashCode) +
-    (selfMissing == null ? 0 : selfMissing.hashCode) +
-    (feedMissing == null ? 0 : feedMissing.hashCode) +
-    (termsVersion == null ? 0 : termsVersion.hashCode) +
-    (practice == null ? 0 : practice.hashCode);
+    // ignore: unnecessary_parenthesis
+    (mode.hashCode) +
+    (partnerMissing.hashCode) +
+    (selfMissing.hashCode) +
+    (feedMissing.hashCode) +
+    (termsVersion == null ? 0 : termsVersion!.hashCode) +
+    (practice.hashCode);
 
   @override
   String toString() => 'GetVaultMarketOptionResponseVenue[mode=$mode, partnerMissing=$partnerMissing, selfMissing=$selfMissing, feedMissing=$feedMissing, termsVersion=$termsVersion, practice=$practice]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'mode'] = mode;
-      json[r'partnerMissing'] = partnerMissing;
-      json[r'selfMissing'] = selfMissing;
-      json[r'feedMissing'] = feedMissing;
-    if (termsVersion != null) {
-      json[r'termsVersion'] = termsVersion;
+      json[r'mode'] = this.mode;
+      json[r'partnerMissing'] = this.partnerMissing;
+      json[r'selfMissing'] = this.selfMissing;
+      json[r'feedMissing'] = this.feedMissing;
+    if (this.termsVersion != null) {
+      json[r'termsVersion'] = this.termsVersion;
+    } else {
+      json[r'termsVersion'] = null;
     }
-      json[r'practice'] = practice;
+      json[r'practice'] = this.practice;
     return json;
   }
 
   /// Returns a new [GetVaultMarketOptionResponseVenue] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketOptionResponseVenue fromJson(dynamic value) {
+  static GetVaultMarketOptionResponseVenue? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'mode'), 'Required key "GetVaultMarketOptionResponseVenue[mode]" is missing from JSON.');
+        assert(json[r'mode'] != null, 'Required key "GetVaultMarketOptionResponseVenue[mode]" has a null value in JSON.');
+        assert(json.containsKey(r'partnerMissing'), 'Required key "GetVaultMarketOptionResponseVenue[partnerMissing]" is missing from JSON.');
+        assert(json[r'partnerMissing'] != null, 'Required key "GetVaultMarketOptionResponseVenue[partnerMissing]" has a null value in JSON.');
+        assert(json.containsKey(r'selfMissing'), 'Required key "GetVaultMarketOptionResponseVenue[selfMissing]" is missing from JSON.');
+        assert(json[r'selfMissing'] != null, 'Required key "GetVaultMarketOptionResponseVenue[selfMissing]" has a null value in JSON.');
+        assert(json.containsKey(r'feedMissing'), 'Required key "GetVaultMarketOptionResponseVenue[feedMissing]" is missing from JSON.');
+        assert(json[r'feedMissing'] != null, 'Required key "GetVaultMarketOptionResponseVenue[feedMissing]" has a null value in JSON.');
+        assert(json.containsKey(r'practice'), 'Required key "GetVaultMarketOptionResponseVenue[practice]" is missing from JSON.');
+        assert(json[r'practice'] != null, 'Required key "GetVaultMarketOptionResponseVenue[practice]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketOptionResponseVenue(
-        mode: GetVaultMarketOptionResponseVenueModeEnum.fromJson(json[r'mode']),
-        partnerMissing: json[r'partnerMissing'] is List
-          ? (json[r'partnerMissing'] as List).cast<String>()
-          : null,
-        selfMissing: json[r'selfMissing'] is List
-          ? (json[r'selfMissing'] as List).cast<String>()
-          : null,
-        feedMissing: json[r'feedMissing'] is List
-          ? (json[r'feedMissing'] as List).cast<String>()
-          : null,
+        mode: GetVaultMarketOptionResponseVenueModeEnum.fromJson(json[r'mode'])!,
+        partnerMissing: json[r'partnerMissing'] is Iterable
+            ? (json[r'partnerMissing'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        selfMissing: json[r'selfMissing'] is Iterable
+            ? (json[r'selfMissing'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        feedMissing: json[r'feedMissing'] is Iterable
+            ? (json[r'feedMissing'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         termsVersion: mapValueOfType<String>(json, r'termsVersion'),
-        practice: mapValueOfType<bool>(json, r'practice'),
+        practice: mapValueOfType<bool>(json, r'practice')!,
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketOptionResponseVenue> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketOptionResponseVenue.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketOptionResponseVenue>[];
+  static List<GetVaultMarketOptionResponseVenue> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketOptionResponseVenue>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketOptionResponseVenue.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketOptionResponseVenue> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketOptionResponseVenue>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketOptionResponseVenue.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketOptionResponseVenue.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketOptionResponseVenue-objects as value to a dart map
-  static Map<String, List<GetVaultMarketOptionResponseVenue>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketOptionResponseVenue>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketOptionResponseVenue>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketOptionResponseVenue.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketOptionResponseVenue.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'mode',
+    'partnerMissing',
+    'selfMissing',
+    'feedMissing',
+    'practice',
+  };
 }
 
 
-class GetVaultMarketOptionResponseVenueModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketOptionResponseVenueModeEnum._(this.value);
+enum GetVaultMarketOptionResponseVenueModeEnum {
+  self._(r'self'),
+  partner._(r'partner'),
+  paper._(r'paper'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketOptionResponseVenueModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const self = GetVaultMarketOptionResponseVenueModeEnum._(r'self');
-  static const partner = GetVaultMarketOptionResponseVenueModeEnum._(r'partner');
-  static const paper = GetVaultMarketOptionResponseVenueModeEnum._(r'paper');
+  /// Returns the instance of [GetVaultMarketOptionResponseVenueModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketOptionResponseVenueModeEnum? fromJson(dynamic value) => GetVaultMarketOptionResponseVenueModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketOptionResponseVenueModeEnum].
-  static const values = <GetVaultMarketOptionResponseVenueModeEnum>[
-    self,
-    partner,
-    paper,
-  ];
-
-  static GetVaultMarketOptionResponseVenueModeEnum fromJson(dynamic value) =>
-    GetVaultMarketOptionResponseVenueModeEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketOptionResponseVenueModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketOptionResponseVenueModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketOptionResponseVenueModeEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketOptionResponseVenueModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketOptionResponseVenueModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketOptionResponseVenueModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketOptionResponseVenueModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketOptionResponseVenueModeEnum] to String,
@@ -165,9 +208,10 @@ class GetVaultMarketOptionResponseVenueModeEnumTypeTransformer {
 
   const GetVaultMarketOptionResponseVenueModeEnumTypeTransformer._();
 
-  String encode(GetVaultMarketOptionResponseVenueModeEnum data) => data.value;
+  String encode(GetVaultMarketOptionResponseVenueModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketOptionResponseVenueModeEnum.
+  /// Returns the instance of [GetVaultMarketOptionResponseVenueModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -175,14 +219,17 @@ class GetVaultMarketOptionResponseVenueModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketOptionResponseVenueModeEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketOptionResponseVenueModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketOptionResponseVenueModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'self': return GetVaultMarketOptionResponseVenueModeEnum.self;
         case r'partner': return GetVaultMarketOptionResponseVenueModeEnum.partner;
         case r'paper': return GetVaultMarketOptionResponseVenueModeEnum.paper;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -190,8 +237,8 @@ class GetVaultMarketOptionResponseVenueModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketOptionResponseVenueModeEnumTypeTransformer] instance.
-  static GetVaultMarketOptionResponseVenueModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketOptionResponseVenueModeEnumTypeTransformer? _instance;
 }
 
 

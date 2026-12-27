@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,40 +14,44 @@ class GetVaultMarketDcmOptionsInputResponseForward {
   /// Returns a new [GetVaultMarketDcmOptionsInputResponseForward] instance.
   GetVaultMarketDcmOptionsInputResponseForward({
     this.value,
-    @required this.source_,
+    required this.source_,
     this.symbol,
   });
 
-  num value;
+  num? value;
 
   GetVaultMarketDcmOptionsInputResponseForwardSource_Enum source_;
 
-  String symbol;
+  String? symbol;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketDcmOptionsInputResponseForward &&
-     other.value == value &&
-     other.source_ == source_ &&
-     other.symbol == symbol;
+    other.value == value &&
+    other.source_ == source_ &&
+    other.symbol == symbol;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (value == null ? 0 : value.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (symbol == null ? 0 : symbol.hashCode);
+    // ignore: unnecessary_parenthesis
+    (value == null ? 0 : value!.hashCode) +
+    (source_.hashCode) +
+    (symbol == null ? 0 : symbol!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketDcmOptionsInputResponseForward[value=$value, source_=$source_, symbol=$symbol]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (value != null) {
-      json[r'value'] = value;
+    if (this.value != null) {
+      json[r'value'] = this.value;
+    } else {
+      json[r'value'] = null;
     }
-      json[r'source'] = source_;
-    if (symbol != null) {
-      json[r'symbol'] = symbol;
+      json[r'source'] = this.source_;
+    if (this.symbol != null) {
+      json[r'symbol'] = this.symbol;
+    } else {
+      json[r'symbol'] = null;
     }
     return json;
   }
@@ -55,84 +59,113 @@ class GetVaultMarketDcmOptionsInputResponseForward {
   /// Returns a new [GetVaultMarketDcmOptionsInputResponseForward] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketDcmOptionsInputResponseForward fromJson(dynamic value) {
+  static GetVaultMarketDcmOptionsInputResponseForward? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'source'), 'Required key "GetVaultMarketDcmOptionsInputResponseForward[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "GetVaultMarketDcmOptionsInputResponseForward[source]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketDcmOptionsInputResponseForward(
         value: json[r'value'] == null
-          ? null
-          : num.parse(json[r'value'].toString()),
-        source_: GetVaultMarketDcmOptionsInputResponseForwardSource_Enum.fromJson(json[r'source']),
+            ? null
+            : num.parse('${json[r'value']}'),
+        source_: GetVaultMarketDcmOptionsInputResponseForwardSource_Enum.fromJson(json[r'source'])!,
         symbol: mapValueOfType<String>(json, r'symbol'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketDcmOptionsInputResponseForward> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketDcmOptionsInputResponseForward.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketDcmOptionsInputResponseForward>[];
+  static List<GetVaultMarketDcmOptionsInputResponseForward> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketDcmOptionsInputResponseForward>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketDcmOptionsInputResponseForward.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketDcmOptionsInputResponseForward> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketDcmOptionsInputResponseForward>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketDcmOptionsInputResponseForward.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketDcmOptionsInputResponseForward.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketDcmOptionsInputResponseForward-objects as value to a dart map
-  static Map<String, List<GetVaultMarketDcmOptionsInputResponseForward>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketDcmOptionsInputResponseForward>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketDcmOptionsInputResponseForward>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketDcmOptionsInputResponseForward.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketDcmOptionsInputResponseForward.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'source',
+  };
 }
 
 
-class GetVaultMarketDcmOptionsInputResponseForwardSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketDcmOptionsInputResponseForwardSource_Enum._(this.value);
+enum GetVaultMarketDcmOptionsInputResponseForwardSource_Enum {
+  none._(r'none'),
+  partnerMark._(r'partner_mark'),
+  crosslyClose._(r'crossly_close'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketDcmOptionsInputResponseForwardSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = GetVaultMarketDcmOptionsInputResponseForwardSource_Enum._(r'none');
-  static const partnerMark = GetVaultMarketDcmOptionsInputResponseForwardSource_Enum._(r'partner_mark');
-  static const crosslyClose = GetVaultMarketDcmOptionsInputResponseForwardSource_Enum._(r'crossly_close');
+  /// Returns the instance of [GetVaultMarketDcmOptionsInputResponseForwardSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketDcmOptionsInputResponseForwardSource_Enum? fromJson(dynamic value) => GetVaultMarketDcmOptionsInputResponseForwardSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketDcmOptionsInputResponseForwardSource_Enum].
-  static const values = <GetVaultMarketDcmOptionsInputResponseForwardSource_Enum>[
-    none,
-    partnerMark,
-    crosslyClose,
-  ];
-
-  static GetVaultMarketDcmOptionsInputResponseForwardSource_Enum fromJson(dynamic value) =>
-    GetVaultMarketDcmOptionsInputResponseForwardSource_EnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketDcmOptionsInputResponseForwardSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketDcmOptionsInputResponseForwardSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketDcmOptionsInputResponseForwardSource_Enum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketDcmOptionsInputResponseForwardSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketDcmOptionsInputResponseForwardSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketDcmOptionsInputResponseForwardSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketDcmOptionsInputResponseForwardSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketDcmOptionsInputResponseForwardSource_Enum] to String,
@@ -142,9 +175,10 @@ class GetVaultMarketDcmOptionsInputResponseForwardSource_EnumTypeTransformer {
 
   const GetVaultMarketDcmOptionsInputResponseForwardSource_EnumTypeTransformer._();
 
-  String encode(GetVaultMarketDcmOptionsInputResponseForwardSource_Enum data) => data.value;
+  String encode(GetVaultMarketDcmOptionsInputResponseForwardSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketDcmOptionsInputResponseForwardSource_Enum.
+  /// Returns the instance of [GetVaultMarketDcmOptionsInputResponseForwardSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -152,14 +186,17 @@ class GetVaultMarketDcmOptionsInputResponseForwardSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketDcmOptionsInputResponseForwardSource_Enum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketDcmOptionsInputResponseForwardSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketDcmOptionsInputResponseForwardSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return GetVaultMarketDcmOptionsInputResponseForwardSource_Enum.none;
         case r'partner_mark': return GetVaultMarketDcmOptionsInputResponseForwardSource_Enum.partnerMark;
         case r'crossly_close': return GetVaultMarketDcmOptionsInputResponseForwardSource_Enum.crosslyClose;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -167,8 +204,8 @@ class GetVaultMarketDcmOptionsInputResponseForwardSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketDcmOptionsInputResponseForwardSource_EnumTypeTransformer] instance.
-  static GetVaultMarketDcmOptionsInputResponseForwardSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketDcmOptionsInputResponseForwardSource_EnumTypeTransformer? _instance;
 }
 
 

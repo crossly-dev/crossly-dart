@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class ListGameCouponsItem {
   /// Returns a new [ListGameCouponsItem] instance.
   ListGameCouponsItem({
-    @required this.id,
-    @required this.game,
-    @required this.valueCents,
-    @required this.status,
-    @required this.earnedAt,
-    @required this.expiresAt,
+    required this.id,
+    required this.game,
+    required this.valueCents,
+    required this.status,
+    required this.earnedAt,
+    required this.expiresAt,
     this.paidCents,
   });
 
@@ -35,42 +35,44 @@ class ListGameCouponsItem {
   num expiresAt;
 
   /// Bucks it paid, once redeemed.
-  num paidCents;
+  num? paidCents;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListGameCouponsItem &&
-     other.id == id &&
-     other.game == game &&
-     other.valueCents == valueCents &&
-     other.status == status &&
-     other.earnedAt == earnedAt &&
-     other.expiresAt == expiresAt &&
-     other.paidCents == paidCents;
+    other.id == id &&
+    other.game == game &&
+    other.valueCents == valueCents &&
+    other.status == status &&
+    other.earnedAt == earnedAt &&
+    other.expiresAt == expiresAt &&
+    other.paidCents == paidCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (game == null ? 0 : game.hashCode) +
-    (valueCents == null ? 0 : valueCents.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (earnedAt == null ? 0 : earnedAt.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (paidCents == null ? 0 : paidCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (game.hashCode) +
+    (valueCents.hashCode) +
+    (status.hashCode) +
+    (earnedAt.hashCode) +
+    (expiresAt.hashCode) +
+    (paidCents == null ? 0 : paidCents!.hashCode);
 
   @override
   String toString() => 'ListGameCouponsItem[id=$id, game=$game, valueCents=$valueCents, status=$status, earnedAt=$earnedAt, expiresAt=$expiresAt, paidCents=$paidCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'game'] = game;
-      json[r'valueCents'] = valueCents;
-      json[r'status'] = status;
-      json[r'earnedAt'] = earnedAt;
-      json[r'expiresAt'] = expiresAt;
-    if (paidCents != null) {
-      json[r'paidCents'] = paidCents;
+      json[r'id'] = this.id;
+      json[r'game'] = this.game;
+      json[r'valueCents'] = this.valueCents;
+      json[r'status'] = this.status;
+      json[r'earnedAt'] = this.earnedAt;
+      json[r'expiresAt'] = this.expiresAt;
+    if (this.paidCents != null) {
+      json[r'paidCents'] = this.paidCents;
+    } else {
+      json[r'paidCents'] = null;
     }
     return json;
   }
@@ -78,94 +80,132 @@ class ListGameCouponsItem {
   /// Returns a new [ListGameCouponsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListGameCouponsItem fromJson(dynamic value) {
+  static ListGameCouponsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListGameCouponsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListGameCouponsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'game'), 'Required key "ListGameCouponsItem[game]" is missing from JSON.');
+        assert(json[r'game'] != null, 'Required key "ListGameCouponsItem[game]" has a null value in JSON.');
+        assert(json.containsKey(r'valueCents'), 'Required key "ListGameCouponsItem[valueCents]" is missing from JSON.');
+        assert(json[r'valueCents'] != null, 'Required key "ListGameCouponsItem[valueCents]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListGameCouponsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListGameCouponsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'earnedAt'), 'Required key "ListGameCouponsItem[earnedAt]" is missing from JSON.');
+        assert(json[r'earnedAt'] != null, 'Required key "ListGameCouponsItem[earnedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'expiresAt'), 'Required key "ListGameCouponsItem[expiresAt]" is missing from JSON.');
+        assert(json[r'expiresAt'] != null, 'Required key "ListGameCouponsItem[expiresAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListGameCouponsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        game: mapValueOfType<String>(json, r'game'),
-        valueCents: json[r'valueCents'] == null
-          ? null
-          : num.parse(json[r'valueCents'].toString()),
-        status: ListGameCouponsItemStatusEnum.fromJson(json[r'status']),
-        earnedAt: json[r'earnedAt'] == null
-          ? null
-          : num.parse(json[r'earnedAt'].toString()),
-        expiresAt: json[r'expiresAt'] == null
-          ? null
-          : num.parse(json[r'expiresAt'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        game: mapValueOfType<String>(json, r'game')!,
+        valueCents: num.parse('${json[r'valueCents']}'),
+        status: ListGameCouponsItemStatusEnum.fromJson(json[r'status'])!,
+        earnedAt: num.parse('${json[r'earnedAt']}'),
+        expiresAt: num.parse('${json[r'expiresAt']}'),
         paidCents: json[r'paidCents'] == null
-          ? null
-          : num.parse(json[r'paidCents'].toString()),
+            ? null
+            : num.parse('${json[r'paidCents']}'),
       );
     }
     return null;
   }
 
-  static List<ListGameCouponsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListGameCouponsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListGameCouponsItem>[];
+  static List<ListGameCouponsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListGameCouponsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListGameCouponsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListGameCouponsItem> mapFromJson(dynamic json) {
     final map = <String, ListGameCouponsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListGameCouponsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListGameCouponsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListGameCouponsItem-objects as value to a dart map
-  static Map<String, List<ListGameCouponsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListGameCouponsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListGameCouponsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListGameCouponsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListGameCouponsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'game',
+    'valueCents',
+    'status',
+    'earnedAt',
+    'expiresAt',
+  };
 }
 
 
-class ListGameCouponsItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListGameCouponsItemStatusEnum._(this.value);
+enum ListGameCouponsItemStatusEnum {
+  expired._(r'expired'),
+  live._(r'live'),
+  redeemed._(r'redeemed'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListGameCouponsItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const expired = ListGameCouponsItemStatusEnum._(r'expired');
-  static const live = ListGameCouponsItemStatusEnum._(r'live');
-  static const redeemed = ListGameCouponsItemStatusEnum._(r'redeemed');
+  /// Returns the instance of [ListGameCouponsItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListGameCouponsItemStatusEnum? fromJson(dynamic value) => ListGameCouponsItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListGameCouponsItemStatusEnum].
-  static const values = <ListGameCouponsItemStatusEnum>[
-    expired,
-    live,
-    redeemed,
-  ];
-
-  static ListGameCouponsItemStatusEnum fromJson(dynamic value) =>
-    ListGameCouponsItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListGameCouponsItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListGameCouponsItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListGameCouponsItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListGameCouponsItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListGameCouponsItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListGameCouponsItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListGameCouponsItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListGameCouponsItemStatusEnum] to String,
@@ -175,9 +215,10 @@ class ListGameCouponsItemStatusEnumTypeTransformer {
 
   const ListGameCouponsItemStatusEnumTypeTransformer._();
 
-  String encode(ListGameCouponsItemStatusEnum data) => data.value;
+  String encode(ListGameCouponsItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListGameCouponsItemStatusEnum.
+  /// Returns the instance of [ListGameCouponsItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -185,14 +226,17 @@ class ListGameCouponsItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListGameCouponsItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListGameCouponsItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListGameCouponsItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'expired': return ListGameCouponsItemStatusEnum.expired;
         case r'live': return ListGameCouponsItemStatusEnum.live;
         case r'redeemed': return ListGameCouponsItemStatusEnum.redeemed;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -200,8 +244,8 @@ class ListGameCouponsItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListGameCouponsItemStatusEnumTypeTransformer] instance.
-  static ListGameCouponsItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListGameCouponsItemStatusEnumTypeTransformer? _instance;
 }
 
 

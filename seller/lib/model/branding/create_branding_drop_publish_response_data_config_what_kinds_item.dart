@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,42 +11,45 @@
 part of openapi.api;
 
 
-class CreateBrandingDropPublishResponseDataConfigWhatKindsItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateBrandingDropPublishResponseDataConfigWhatKindsItem._(this.value);
+enum CreateBrandingDropPublishResponseDataConfigWhatKindsItem {
+  listings._(r'listings'),
+  bundle._(r'bundle'),
+  newItems._(r'new_items'),
+  mysteryBox._(r'mystery_box'),
+  raffleEntry._(r'raffle_entry'),
+  nftTwin._(r'nft_twin'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateBrandingDropPublishResponseDataConfigWhatKindsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const listings = CreateBrandingDropPublishResponseDataConfigWhatKindsItem._(r'listings');
-  static const bundle = CreateBrandingDropPublishResponseDataConfigWhatKindsItem._(r'bundle');
-  static const newItems = CreateBrandingDropPublishResponseDataConfigWhatKindsItem._(r'new_items');
-  static const mysteryBox = CreateBrandingDropPublishResponseDataConfigWhatKindsItem._(r'mystery_box');
-  static const raffleEntry = CreateBrandingDropPublishResponseDataConfigWhatKindsItem._(r'raffle_entry');
-  static const nftTwin = CreateBrandingDropPublishResponseDataConfigWhatKindsItem._(r'nft_twin');
+  /// Returns the instance of [CreateBrandingDropPublishResponseDataConfigWhatKindsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateBrandingDropPublishResponseDataConfigWhatKindsItem? fromJson(dynamic value) => CreateBrandingDropPublishResponseDataConfigWhatKindsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateBrandingDropPublishResponseDataConfigWhatKindsItem].
-  static const values = <CreateBrandingDropPublishResponseDataConfigWhatKindsItem>[
-    listings,
-    bundle,
-    newItems,
-    mysteryBox,
-    raffleEntry,
-    nftTwin,
-  ];
-
-  static CreateBrandingDropPublishResponseDataConfigWhatKindsItem fromJson(dynamic value) =>
-    CreateBrandingDropPublishResponseDataConfigWhatKindsItemTypeTransformer().decode(value);
-
-  static List<CreateBrandingDropPublishResponseDataConfigWhatKindsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBrandingDropPublishResponseDataConfigWhatKindsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBrandingDropPublishResponseDataConfigWhatKindsItem>[];
+  /// Returns a [List] containing instances of [CreateBrandingDropPublishResponseDataConfigWhatKindsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateBrandingDropPublishResponseDataConfigWhatKindsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBrandingDropPublishResponseDataConfigWhatKindsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBrandingDropPublishResponseDataConfigWhatKindsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateBrandingDropPublishResponseDataConfigWhatKindsItem] to String,
@@ -56,9 +59,11 @@ class CreateBrandingDropPublishResponseDataConfigWhatKindsItemTypeTransformer {
 
   const CreateBrandingDropPublishResponseDataConfigWhatKindsItemTypeTransformer._();
 
-  String encode(CreateBrandingDropPublishResponseDataConfigWhatKindsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateBrandingDropPublishResponseDataConfigWhatKindsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateBrandingDropPublishResponseDataConfigWhatKindsItem.
+  /// Returns the instance of [CreateBrandingDropPublishResponseDataConfigWhatKindsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -66,9 +71,12 @@ class CreateBrandingDropPublishResponseDataConfigWhatKindsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateBrandingDropPublishResponseDataConfigWhatKindsItem decode(dynamic data, {bool allowNull}) {
+  CreateBrandingDropPublishResponseDataConfigWhatKindsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateBrandingDropPublishResponseDataConfigWhatKindsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'listings': return CreateBrandingDropPublishResponseDataConfigWhatKindsItem.listings;
         case r'bundle': return CreateBrandingDropPublishResponseDataConfigWhatKindsItem.bundle;
         case r'new_items': return CreateBrandingDropPublishResponseDataConfigWhatKindsItem.newItems;
@@ -76,7 +84,7 @@ class CreateBrandingDropPublishResponseDataConfigWhatKindsItemTypeTransformer {
         case r'raffle_entry': return CreateBrandingDropPublishResponseDataConfigWhatKindsItem.raffleEntry;
         case r'nft_twin': return CreateBrandingDropPublishResponseDataConfigWhatKindsItem.nftTwin;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -84,7 +92,7 @@ class CreateBrandingDropPublishResponseDataConfigWhatKindsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateBrandingDropPublishResponseDataConfigWhatKindsItemTypeTransformer] instance.
-  static CreateBrandingDropPublishResponseDataConfigWhatKindsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateBrandingDropPublishResponseDataConfigWhatKindsItemTypeTransformer? _instance;
 }
 

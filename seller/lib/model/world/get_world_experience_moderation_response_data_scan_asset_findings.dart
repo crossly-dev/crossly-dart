@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetWorldExperienceModerationResponseDataScanAssetFindings {
   /// Returns a new [GetWorldExperienceModerationResponseDataScanAssetFindings] instance.
   GetWorldExperienceModerationResponseDataScanAssetFindings({
-    @required this.path,
-    @required this.reason,
+    required this.path,
+    required this.reason,
   });
 
   String path;
@@ -23,69 +23,95 @@ class GetWorldExperienceModerationResponseDataScanAssetFindings {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldExperienceModerationResponseDataScanAssetFindings &&
-     other.path == path &&
-     other.reason == reason;
+    other.path == path &&
+    other.reason == reason;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (path == null ? 0 : path.hashCode) +
-    (reason == null ? 0 : reason.hashCode);
+    // ignore: unnecessary_parenthesis
+    (path.hashCode) +
+    (reason.hashCode);
 
   @override
   String toString() => 'GetWorldExperienceModerationResponseDataScanAssetFindings[path=$path, reason=$reason]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'path'] = path;
-      json[r'reason'] = reason;
+      json[r'path'] = this.path;
+      json[r'reason'] = this.reason;
     return json;
   }
 
   /// Returns a new [GetWorldExperienceModerationResponseDataScanAssetFindings] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldExperienceModerationResponseDataScanAssetFindings fromJson(dynamic value) {
+  static GetWorldExperienceModerationResponseDataScanAssetFindings? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'path'), 'Required key "GetWorldExperienceModerationResponseDataScanAssetFindings[path]" is missing from JSON.');
+        assert(json[r'path'] != null, 'Required key "GetWorldExperienceModerationResponseDataScanAssetFindings[path]" has a null value in JSON.');
+        assert(json.containsKey(r'reason'), 'Required key "GetWorldExperienceModerationResponseDataScanAssetFindings[reason]" is missing from JSON.');
+        assert(json[r'reason'] != null, 'Required key "GetWorldExperienceModerationResponseDataScanAssetFindings[reason]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldExperienceModerationResponseDataScanAssetFindings(
-        path: mapValueOfType<String>(json, r'path'),
-        reason: mapValueOfType<String>(json, r'reason'),
+        path: mapValueOfType<String>(json, r'path')!,
+        reason: mapValueOfType<String>(json, r'reason')!,
       );
     }
     return null;
   }
 
-  static List<GetWorldExperienceModerationResponseDataScanAssetFindings> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldExperienceModerationResponseDataScanAssetFindings.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldExperienceModerationResponseDataScanAssetFindings>[];
+  static List<GetWorldExperienceModerationResponseDataScanAssetFindings> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldExperienceModerationResponseDataScanAssetFindings>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldExperienceModerationResponseDataScanAssetFindings.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldExperienceModerationResponseDataScanAssetFindings> mapFromJson(dynamic json) {
     final map = <String, GetWorldExperienceModerationResponseDataScanAssetFindings>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldExperienceModerationResponseDataScanAssetFindings.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldExperienceModerationResponseDataScanAssetFindings.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldExperienceModerationResponseDataScanAssetFindings-objects as value to a dart map
-  static Map<String, List<GetWorldExperienceModerationResponseDataScanAssetFindings>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldExperienceModerationResponseDataScanAssetFindings>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldExperienceModerationResponseDataScanAssetFindings>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldExperienceModerationResponseDataScanAssetFindings.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldExperienceModerationResponseDataScanAssetFindings.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'path',
+    'reason',
+  };
 }
 

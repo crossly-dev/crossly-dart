@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class OffersApi {
-  OffersApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  OffersApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -26,27 +26,18 @@ class OffersApi {
   ///   Offer UUID.
   ///
   /// * [CreateOfferRespondRequest] createOfferRespondRequest (required):
-  Future<Response> createOfferRespondWithHttpInfo(String id, CreateOfferRespondRequest createOfferRespondRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createOfferRespondRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createOfferRespondRequest');
-    }
-
+  Future<Response> createOfferRespondWithHttpInfo(String id, CreateOfferRespondRequest createOfferRespondRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/offers/{id}/respond'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createOfferRespondRequest;
+    Object? postBody = createOfferRespondRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -57,8 +48,8 @@ class OffersApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -70,19 +61,19 @@ class OffersApi {
   ///   Offer UUID.
   ///
   /// * [CreateOfferRespondRequest] createOfferRespondRequest (required):
-  Future<CreateOfferRespondResponse> createOfferRespond(String id, CreateOfferRespondRequest createOfferRespondRequest,) async {
-    final response = await createOfferRespondWithHttpInfo(id, createOfferRespondRequest,);
+  Future<CreateOfferRespondResponse?> createOfferRespond(String id, CreateOfferRespondRequest createOfferRespondRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createOfferRespondWithHttpInfo(id, createOfferRespondRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOfferRespondResponse',) as CreateOfferRespondResponse;
     
     }
-    return Future<CreateOfferRespondResponse>.value();
+    return null;
   }
 
   /// Make offer rules for a marketplace.
@@ -94,20 +85,17 @@ class OffersApi {
   /// Parameters:
   ///
   /// * [CreateOfferRuleRequest] createOfferRuleRequest:
-  Future<Response> createOfferRuleWithHttpInfo({ CreateOfferRuleRequest createOfferRuleRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createOfferRuleWithHttpInfo({ CreateOfferRuleRequest? createOfferRuleRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/offer-rules';
 
     // ignore: prefer_final_locals
-    Object postBody = createOfferRuleRequest;
+    Object? postBody = createOfferRuleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -118,8 +106,8 @@ class OffersApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -130,19 +118,19 @@ class OffersApi {
   /// Parameters:
   ///
   /// * [CreateOfferRuleRequest] createOfferRuleRequest:
-  Future<CreateOfferRuleResponse> createOfferRule({ CreateOfferRuleRequest createOfferRuleRequest, }) async {
-    final response = await createOfferRuleWithHttpInfo( createOfferRuleRequest: createOfferRuleRequest, );
+  Future<CreateOfferRuleResponse?> createOfferRule({ CreateOfferRuleRequest? createOfferRuleRequest, Future<void>? abortTrigger, }) async {
+    final response = await createOfferRuleWithHttpInfo(createOfferRuleRequest: createOfferRuleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOfferRuleResponse',) as CreateOfferRuleResponse;
     
     }
-    return Future<CreateOfferRuleResponse>.value();
+    return null;
   }
 
   /// Copy offer rules to other marketplaces.
@@ -156,24 +144,18 @@ class OffersApi {
   /// * [String] id (required):
   ///
   /// * [CreateOfferRuleCopyRequest] createOfferRuleCopyRequest:
-  Future<Response> createOfferRuleCopyWithHttpInfo(String id, { CreateOfferRuleCopyRequest createOfferRuleCopyRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createOfferRuleCopyWithHttpInfo(String id, { CreateOfferRuleCopyRequest? createOfferRuleCopyRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/offer-rules/{id}/copy'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createOfferRuleCopyRequest;
+    Object? postBody = createOfferRuleCopyRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -184,8 +166,8 @@ class OffersApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -198,19 +180,76 @@ class OffersApi {
   /// * [String] id (required):
   ///
   /// * [CreateOfferRuleCopyRequest] createOfferRuleCopyRequest:
-  Future<CreateOfferRuleCopyResponse> createOfferRuleCopy(String id, { CreateOfferRuleCopyRequest createOfferRuleCopyRequest, }) async {
-    final response = await createOfferRuleCopyWithHttpInfo(id,  createOfferRuleCopyRequest: createOfferRuleCopyRequest, );
+  Future<CreateOfferRuleCopyResponse?> createOfferRuleCopy(String id, { CreateOfferRuleCopyRequest? createOfferRuleCopyRequest, Future<void>? abortTrigger, }) async {
+    final response = await createOfferRuleCopyWithHttpInfo(id, createOfferRuleCopyRequest: createOfferRuleCopyRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOfferRuleCopyResponse',) as CreateOfferRuleCopyResponse;
     
     }
-    return Future<CreateOfferRuleCopyResponse>.value();
+    return null;
+  }
+
+  /// Run the offer rules now on the open incoming offers: a preview, or with `confirm: true` the answers.
+  ///
+  /// Each open offer (a thread with a pending offer; `conversationIds` narrows it, at most 50 per call) is answered by the seller’s active \"Answer offers automatically\" workflow steps, with the seller’s offer floor and break-even guard. Without `confirm` nothing is sent: `results` says per offer what would happen (`action` accept, counter at `counterCents`, decline, or none with the `reason`). With `confirm: true` the answers go to the marketplaces and `sent` says which went out.
+  ///
+  /// Note: This method returns the HTTP [Response].
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOfferRuleRunNowRequest] createOfferRuleRunNowRequest:
+  Future<Response> createOfferRuleRunNowWithHttpInfo({ CreateOfferRuleRunNowRequest? createOfferRuleRunNowRequest, Future<void>? abortTrigger, }) async {
+    // ignore: prefer_const_declarations
+    final path = r'/v1/offer-rules/run-now';
+
+    // ignore: prefer_final_locals
+    Object? postBody = createOfferRuleRunNowRequest;
+
+    final queryParams = <QueryParam>[];
+    final headerParams = <String, String>{};
+    final formParams = <String, String>{};
+
+    const contentTypes = <String>['application/json'];
+
+
+    return apiClient.invokeAPI(
+      path,
+      'POST',
+      queryParams,
+      postBody,
+      headerParams,
+      formParams,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
+    );
+  }
+
+  /// Run the offer rules now on the open incoming offers: a preview, or with `confirm: true` the answers.
+  ///
+  /// Each open offer (a thread with a pending offer; `conversationIds` narrows it, at most 50 per call) is answered by the seller’s active \"Answer offers automatically\" workflow steps, with the seller’s offer floor and break-even guard. Without `confirm` nothing is sent: `results` says per offer what would happen (`action` accept, counter at `counterCents`, decline, or none with the `reason`). With `confirm: true` the answers go to the marketplaces and `sent` says which went out.
+  ///
+  /// Parameters:
+  ///
+  /// * [CreateOfferRuleRunNowRequest] createOfferRuleRunNowRequest:
+  Future<CreateOfferRuleRunNowResponse?> createOfferRuleRunNow({ CreateOfferRuleRunNowRequest? createOfferRuleRunNowRequest, Future<void>? abortTrigger, }) async {
+    final response = await createOfferRuleRunNowWithHttpInfo(createOfferRuleRunNowRequest: createOfferRuleRunNowRequest, abortTrigger: abortTrigger,);
+    if (response.statusCode >= HttpStatus.badRequest) {
+      throw ApiException(response.statusCode, await _decodeBodyBytes(response));
+    }
+    // When a remote server returns no body with a status of 204, we shall not decode it.
+    // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
+    // FormatException when trying to decode an empty string.
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
+      return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOfferRuleRunNowResponse',) as CreateOfferRuleRunNowResponse;
+    
+    }
+    return null;
   }
 
   /// Remove offer rules. Their past runs stay in the workflow history.
@@ -220,24 +259,18 @@ class OffersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteOfferRuleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteOfferRuleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/offer-rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -248,8 +281,8 @@ class OffersApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -258,19 +291,19 @@ class OffersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteStoryResponse> deleteOfferRule(String id,) async {
-    final response = await deleteOfferRuleWithHttpInfo(id,);
+  Future<DeleteStoryResponse?> deleteOfferRule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteOfferRuleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteStoryResponse',) as DeleteStoryResponse;
     
     }
-    return Future<DeleteStoryResponse>.value();
+    return null;
   }
 
   /// The lowest price an offer may be accepted or countered at for this listing on a platform: grossCents, origin (listing | item | break_even | null), text, and the same as floorCents + floorSource.
@@ -282,29 +315,20 @@ class OffersApi {
   /// * [String] platform (required):
   ///
   /// * [String] id (required):
-  Future<Response> getListingOfferFloorWithHttpInfo(String platform, String id,) async {
-    // Verify required params are set.
-    if (platform == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: platform');
-    }
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getListingOfferFloorWithHttpInfo(String platform, String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/listings/{id}/offer-floor'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+      queryParams.addAll(_queryParams('', 'platform', platform));
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -315,8 +339,8 @@ class OffersApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -327,19 +351,19 @@ class OffersApi {
   /// * [String] platform (required):
   ///
   /// * [String] id (required):
-  Future<GetListingOfferFloorResponse> getListingOfferFloor(String platform, String id,) async {
-    final response = await getListingOfferFloorWithHttpInfo(platform, id,);
+  Future<GetListingOfferFloorResponse?> getListingOfferFloor(String platform, String id, { Future<void>? abortTrigger, }) async {
+    final response = await getListingOfferFloorWithHttpInfo(platform, id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetListingOfferFloorResponse',) as GetListingOfferFloorResponse;
     
     }
-    return Future<GetListingOfferFloorResponse>.value();
+    return null;
   }
 
   /// List buyer offers on your Crossly marketplace listings, including bundles.
@@ -352,27 +376,24 @@ class OffersApi {
   ///   Filter to one status. Omit for all.
   ///
   /// * [int] limit:
-  Future<Response> getOfferWithHttpInfo({ String status, int limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> getOfferWithHttpInfo({ String? status, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/offers';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -383,8 +404,8 @@ class OffersApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -396,19 +417,19 @@ class OffersApi {
   ///   Filter to one status. Omit for all.
   ///
   /// * [int] limit:
-  Future<GetOfferResponse> getOffer({ String status, int limit, }) async {
-    final response = await getOfferWithHttpInfo( status: status, limit: limit, );
+  Future<GetOfferResponse?> getOffer({ String? status, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await getOfferWithHttpInfo(status: status, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetOfferResponse',) as GetOfferResponse;
     
     }
-    return Future<GetOfferResponse>.value();
+    return null;
   }
 
   /// One offer rule set.
@@ -418,24 +439,18 @@ class OffersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getOfferRuleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getOfferRuleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/offer-rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -446,8 +461,8 @@ class OffersApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -456,19 +471,19 @@ class OffersApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetOfferRuleResponse> getOfferRule(String id,) async {
-    final response = await getOfferRuleWithHttpInfo(id,);
+  Future<GetOfferRuleResponse?> getOfferRule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getOfferRuleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetOfferRuleResponse',) as GetOfferRuleResponse;
     
     }
-    return Future<GetOfferRuleResponse>.value();
+    return null;
   }
 
   /// What the offer rules did, newest first: one row per like or watch, with the offer sent or why it was skipped.
@@ -482,27 +497,24 @@ class OffersApi {
   /// * [String] ruleSetId:
   ///
   /// * [num] limit:
-  Future<Response> listOfferRuleActivityWithHttpInfo({ String ruleSetId, num limit, }) async {
-    // Verify required params are set.
-
+  Future<Response> listOfferRuleActivityWithHttpInfo({ String? ruleSetId, num? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/offer-rules/activity';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (ruleSetId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'ruleSetId', ruleSetId));
+      queryParams.addAll(_queryParams('', 'ruleSetId', ruleSetId));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -513,8 +525,8 @@ class OffersApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -527,19 +539,19 @@ class OffersApi {
   /// * [String] ruleSetId:
   ///
   /// * [num] limit:
-  Future<ListOfferRuleActivityResponse> listOfferRuleActivity({ String ruleSetId, num limit, }) async {
-    final response = await listOfferRuleActivityWithHttpInfo( ruleSetId: ruleSetId, limit: limit, );
+  Future<ListOfferRuleActivityResponse?> listOfferRuleActivity({ String? ruleSetId, num? limit, Future<void>? abortTrigger, }) async {
+    final response = await listOfferRuleActivityWithHttpInfo(ruleSetId: ruleSetId, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListOfferRuleActivityResponse',) as ListOfferRuleActivityResponse;
     
     }
-    return Future<ListOfferRuleActivityResponse>.value();
+    return null;
   }
 
   /// List offer rules: one rule set per marketplace with its price bands, exclusions, delay and follow-ups.
@@ -547,18 +559,17 @@ class OffersApi {
   /// `active` is the rule set's workflow switch. `meta.platforms` lists the marketplaces a rule set can be made for, who it offers to there (`likers` or `watchers`), the shortest follow-up gap and the deepest total discount.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listOfferRulesWithHttpInfo() async {
+  Future<Response> listOfferRulesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/offer-rules';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -569,27 +580,27 @@ class OffersApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// List offer rules: one rule set per marketplace with its price bands, exclusions, delay and follow-ups.
   ///
   /// `active` is the rule set's workflow switch. `meta.platforms` lists the marketplaces a rule set can be made for, who it offers to there (`likers` or `watchers`), the shortest follow-up gap and the deepest total discount.
-  Future<ListOfferRulesResponse> listOfferRules() async {
-    final response = await listOfferRulesWithHttpInfo();
+  Future<ListOfferRulesResponse?> listOfferRules({ Future<void>? abortTrigger, }) async {
+    final response = await listOfferRulesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListOfferRulesResponse',) as ListOfferRulesResponse;
     
     }
-    return Future<ListOfferRulesResponse>.value();
+    return null;
   }
 
   /// Change offer rules (name, the whole config) or turn them on / off with `active`.
@@ -601,24 +612,18 @@ class OffersApi {
   /// * [String] id (required):
   ///
   /// * [UpdateOfferRuleRequest] updateOfferRuleRequest:
-  Future<Response> updateOfferRuleWithHttpInfo(String id, { UpdateOfferRuleRequest updateOfferRuleRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> updateOfferRuleWithHttpInfo(String id, { UpdateOfferRuleRequest? updateOfferRuleRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/offer-rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateOfferRuleRequest;
+    Object? postBody = updateOfferRuleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -629,8 +634,8 @@ class OffersApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -641,18 +646,18 @@ class OffersApi {
   /// * [String] id (required):
   ///
   /// * [UpdateOfferRuleRequest] updateOfferRuleRequest:
-  Future<CreateOfferRuleResponse> updateOfferRule(String id, { UpdateOfferRuleRequest updateOfferRuleRequest, }) async {
-    final response = await updateOfferRuleWithHttpInfo(id,  updateOfferRuleRequest: updateOfferRuleRequest, );
+  Future<CreateOfferRuleResponse?> updateOfferRule(String id, { UpdateOfferRuleRequest? updateOfferRuleRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateOfferRuleWithHttpInfo(id, updateOfferRuleRequest: updateOfferRuleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateOfferRuleResponse',) as CreateOfferRuleResponse;
     
     }
-    return Future<CreateOfferRuleResponse>.value();
+    return null;
   }
 }

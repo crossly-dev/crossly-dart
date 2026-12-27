@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetWorldHuntResponseDataKeys {
   /// Returns a new [GetWorldHuntResponseDataKeys] instance.
   GetWorldHuntResponseDataKeys({
-    @required this.key,
-    @required this.name,
-    @required this.colour,
+    required this.key,
+    required this.name,
+    required this.colour,
     this.clue,
     this.heldAt,
   });
@@ -27,41 +27,45 @@ class GetWorldHuntResponseDataKeys {
   String colour;
 
   /// The riddle, once it is yours to read (the next key's and every held key's); null before.
-  String clue;
+  String? clue;
 
   /// When you picked it up (ISO), or null.
-  String heldAt;
+  String? heldAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldHuntResponseDataKeys &&
-     other.key == key &&
-     other.name == name &&
-     other.colour == colour &&
-     other.clue == clue &&
-     other.heldAt == heldAt;
+    other.key == key &&
+    other.name == name &&
+    other.colour == colour &&
+    other.clue == clue &&
+    other.heldAt == heldAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (colour == null ? 0 : colour.hashCode) +
-    (clue == null ? 0 : clue.hashCode) +
-    (heldAt == null ? 0 : heldAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (name.hashCode) +
+    (colour.hashCode) +
+    (clue == null ? 0 : clue!.hashCode) +
+    (heldAt == null ? 0 : heldAt!.hashCode);
 
   @override
   String toString() => 'GetWorldHuntResponseDataKeys[key=$key, name=$name, colour=$colour, clue=$clue, heldAt=$heldAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'name'] = name;
-      json[r'colour'] = colour;
-    if (clue != null) {
-      json[r'clue'] = clue;
+      json[r'key'] = this.key;
+      json[r'name'] = this.name;
+      json[r'colour'] = this.colour;
+    if (this.clue != null) {
+      json[r'clue'] = this.clue;
+    } else {
+      json[r'clue'] = null;
     }
-    if (heldAt != null) {
-      json[r'heldAt'] = heldAt;
+    if (this.heldAt != null) {
+      json[r'heldAt'] = this.heldAt;
+    } else {
+      json[r'heldAt'] = null;
     }
     return json;
   }
@@ -69,13 +73,27 @@ class GetWorldHuntResponseDataKeys {
   /// Returns a new [GetWorldHuntResponseDataKeys] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldHuntResponseDataKeys fromJson(dynamic value) {
+  static GetWorldHuntResponseDataKeys? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "GetWorldHuntResponseDataKeys[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetWorldHuntResponseDataKeys[key]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetWorldHuntResponseDataKeys[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetWorldHuntResponseDataKeys[name]" has a null value in JSON.');
+        assert(json.containsKey(r'colour'), 'Required key "GetWorldHuntResponseDataKeys[colour]" is missing from JSON.');
+        assert(json[r'colour'] != null, 'Required key "GetWorldHuntResponseDataKeys[colour]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldHuntResponseDataKeys(
-        key: GetWorldHuntResponseDataKeysKeyEnum.fromJson(json[r'key']),
-        name: mapValueOfType<String>(json, r'name'),
-        colour: mapValueOfType<String>(json, r'colour'),
+        key: GetWorldHuntResponseDataKeysKeyEnum.fromJson(json[r'key'])!,
+        name: mapValueOfType<String>(json, r'name')!,
+        colour: mapValueOfType<String>(json, r'colour')!,
         clue: mapValueOfType<String>(json, r'clue'),
         heldAt: mapValueOfType<String>(json, r'heldAt'),
       );
@@ -83,70 +101,91 @@ class GetWorldHuntResponseDataKeys {
     return null;
   }
 
-  static List<GetWorldHuntResponseDataKeys> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldHuntResponseDataKeys.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldHuntResponseDataKeys>[];
+  static List<GetWorldHuntResponseDataKeys> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldHuntResponseDataKeys>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldHuntResponseDataKeys.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldHuntResponseDataKeys> mapFromJson(dynamic json) {
     final map = <String, GetWorldHuntResponseDataKeys>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldHuntResponseDataKeys.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldHuntResponseDataKeys.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldHuntResponseDataKeys-objects as value to a dart map
-  static Map<String, List<GetWorldHuntResponseDataKeys>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldHuntResponseDataKeys>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldHuntResponseDataKeys>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldHuntResponseDataKeys.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldHuntResponseDataKeys.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'name',
+    'colour',
+  };
 }
 
 
-class GetWorldHuntResponseDataKeysKeyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldHuntResponseDataKeysKeyEnum._(this.value);
+enum GetWorldHuntResponseDataKeysKeyEnum {
+  copper._(r'copper'),
+  jade._(r'jade'),
+  crystal._(r'crystal'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldHuntResponseDataKeysKeyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const copper = GetWorldHuntResponseDataKeysKeyEnum._(r'copper');
-  static const jade = GetWorldHuntResponseDataKeysKeyEnum._(r'jade');
-  static const crystal = GetWorldHuntResponseDataKeysKeyEnum._(r'crystal');
+  /// Returns the instance of [GetWorldHuntResponseDataKeysKeyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldHuntResponseDataKeysKeyEnum? fromJson(dynamic value) => GetWorldHuntResponseDataKeysKeyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldHuntResponseDataKeysKeyEnum].
-  static const values = <GetWorldHuntResponseDataKeysKeyEnum>[
-    copper,
-    jade,
-    crystal,
-  ];
-
-  static GetWorldHuntResponseDataKeysKeyEnum fromJson(dynamic value) =>
-    GetWorldHuntResponseDataKeysKeyEnumTypeTransformer().decode(value);
-
-  static List<GetWorldHuntResponseDataKeysKeyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldHuntResponseDataKeysKeyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldHuntResponseDataKeysKeyEnum>[];
+  /// Returns a [List] containing instances of [GetWorldHuntResponseDataKeysKeyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldHuntResponseDataKeysKeyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldHuntResponseDataKeysKeyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldHuntResponseDataKeysKeyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldHuntResponseDataKeysKeyEnum] to String,
@@ -156,9 +195,10 @@ class GetWorldHuntResponseDataKeysKeyEnumTypeTransformer {
 
   const GetWorldHuntResponseDataKeysKeyEnumTypeTransformer._();
 
-  String encode(GetWorldHuntResponseDataKeysKeyEnum data) => data.value;
+  String encode(GetWorldHuntResponseDataKeysKeyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldHuntResponseDataKeysKeyEnum.
+  /// Returns the instance of [GetWorldHuntResponseDataKeysKeyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -166,14 +206,17 @@ class GetWorldHuntResponseDataKeysKeyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldHuntResponseDataKeysKeyEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldHuntResponseDataKeysKeyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldHuntResponseDataKeysKeyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'copper': return GetWorldHuntResponseDataKeysKeyEnum.copper;
         case r'jade': return GetWorldHuntResponseDataKeysKeyEnum.jade;
         case r'crystal': return GetWorldHuntResponseDataKeysKeyEnum.crystal;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -181,8 +224,8 @@ class GetWorldHuntResponseDataKeysKeyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldHuntResponseDataKeysKeyEnumTypeTransformer] instance.
-  static GetWorldHuntResponseDataKeysKeyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldHuntResponseDataKeysKeyEnumTypeTransformer? _instance;
 }
 
 

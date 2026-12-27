@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,36 +11,42 @@
 part of openapi.api;
 
 
-class CreateSponsoredAdCampaignRequestTargetDevicesItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateSponsoredAdCampaignRequestTargetDevicesItem._(this.value);
+enum CreateSponsoredAdCampaignRequestTargetDevicesItem {
+  mobile._(r'mobile'),
+  desktop._(r'desktop'),
+  app._(r'app'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateSponsoredAdCampaignRequestTargetDevicesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const mobile = CreateSponsoredAdCampaignRequestTargetDevicesItem._(r'mobile');
-  static const desktop = CreateSponsoredAdCampaignRequestTargetDevicesItem._(r'desktop');
-  static const app = CreateSponsoredAdCampaignRequestTargetDevicesItem._(r'app');
+  /// Returns the instance of [CreateSponsoredAdCampaignRequestTargetDevicesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateSponsoredAdCampaignRequestTargetDevicesItem? fromJson(dynamic value) => CreateSponsoredAdCampaignRequestTargetDevicesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateSponsoredAdCampaignRequestTargetDevicesItem].
-  static const values = <CreateSponsoredAdCampaignRequestTargetDevicesItem>[
-    mobile,
-    desktop,
-    app,
-  ];
-
-  static CreateSponsoredAdCampaignRequestTargetDevicesItem fromJson(dynamic value) =>
-    CreateSponsoredAdCampaignRequestTargetDevicesItemTypeTransformer().decode(value);
-
-  static List<CreateSponsoredAdCampaignRequestTargetDevicesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSponsoredAdCampaignRequestTargetDevicesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSponsoredAdCampaignRequestTargetDevicesItem>[];
+  /// Returns a [List] containing instances of [CreateSponsoredAdCampaignRequestTargetDevicesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateSponsoredAdCampaignRequestTargetDevicesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSponsoredAdCampaignRequestTargetDevicesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSponsoredAdCampaignRequestTargetDevicesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateSponsoredAdCampaignRequestTargetDevicesItem] to String,
@@ -50,9 +56,11 @@ class CreateSponsoredAdCampaignRequestTargetDevicesItemTypeTransformer {
 
   const CreateSponsoredAdCampaignRequestTargetDevicesItemTypeTransformer._();
 
-  String encode(CreateSponsoredAdCampaignRequestTargetDevicesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateSponsoredAdCampaignRequestTargetDevicesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateSponsoredAdCampaignRequestTargetDevicesItem.
+  /// Returns the instance of [CreateSponsoredAdCampaignRequestTargetDevicesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -60,14 +68,17 @@ class CreateSponsoredAdCampaignRequestTargetDevicesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateSponsoredAdCampaignRequestTargetDevicesItem decode(dynamic data, {bool allowNull}) {
+  CreateSponsoredAdCampaignRequestTargetDevicesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateSponsoredAdCampaignRequestTargetDevicesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'mobile': return CreateSponsoredAdCampaignRequestTargetDevicesItem.mobile;
         case r'desktop': return CreateSponsoredAdCampaignRequestTargetDevicesItem.desktop;
         case r'app': return CreateSponsoredAdCampaignRequestTargetDevicesItem.app;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -75,7 +86,7 @@ class CreateSponsoredAdCampaignRequestTargetDevicesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateSponsoredAdCampaignRequestTargetDevicesItemTypeTransformer] instance.
-  static CreateSponsoredAdCampaignRequestTargetDevicesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateSponsoredAdCampaignRequestTargetDevicesItemTypeTransformer? _instance;
 }
 

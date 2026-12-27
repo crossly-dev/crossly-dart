@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,8 +14,8 @@ class GetWorldStreetOwnedResponseDataFund {
   /// Returns a new [GetWorldStreetOwnedResponseDataFund] instance.
   GetWorldStreetOwnedResponseDataFund({
     this.tiers = const [],
-    @required this.windowDays,
-    @required this.cents,
+    required this.windowDays,
+    required this.cents,
     this.unlocked = const [],
     this.next,
   });
@@ -28,36 +28,38 @@ class GetWorldStreetOwnedResponseDataFund {
 
   List<GetWorldStreetOwnedResponseDataFundUnlockedItem> unlocked;
 
-  GetWorldStreetFundResponseDataNext next;
+  GetWorldStreetFundResponseDataNext? next;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldStreetOwnedResponseDataFund &&
-     other.tiers == tiers &&
-     other.windowDays == windowDays &&
-     other.cents == cents &&
-     other.unlocked == unlocked &&
-     other.next == next;
+    _deepEquality.equals(other.tiers, tiers) &&
+    other.windowDays == windowDays &&
+    other.cents == cents &&
+    _deepEquality.equals(other.unlocked, unlocked) &&
+    other.next == next;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (tiers == null ? 0 : tiers.hashCode) +
-    (windowDays == null ? 0 : windowDays.hashCode) +
-    (cents == null ? 0 : cents.hashCode) +
-    (unlocked == null ? 0 : unlocked.hashCode) +
-    (next == null ? 0 : next.hashCode);
+    // ignore: unnecessary_parenthesis
+    (tiers.hashCode) +
+    (windowDays.hashCode) +
+    (cents.hashCode) +
+    (unlocked.hashCode) +
+    (next == null ? 0 : next!.hashCode);
 
   @override
   String toString() => 'GetWorldStreetOwnedResponseDataFund[tiers=$tiers, windowDays=$windowDays, cents=$cents, unlocked=$unlocked, next=$next]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'tiers'] = tiers;
-      json[r'windowDays'] = windowDays;
-      json[r'cents'] = cents;
-      json[r'unlocked'] = unlocked;
-    if (next != null) {
-      json[r'next'] = next;
+      json[r'tiers'] = this.tiers;
+      json[r'windowDays'] = this.windowDays;
+      json[r'cents'] = this.cents;
+      json[r'unlocked'] = this.unlocked;
+    if (this.next != null) {
+      json[r'next'] = this.next;
+    } else {
+      json[r'next'] = null;
     }
     return json;
   }
@@ -65,17 +67,29 @@ class GetWorldStreetOwnedResponseDataFund {
   /// Returns a new [GetWorldStreetOwnedResponseDataFund] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldStreetOwnedResponseDataFund fromJson(dynamic value) {
+  static GetWorldStreetOwnedResponseDataFund? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'tiers'), 'Required key "GetWorldStreetOwnedResponseDataFund[tiers]" is missing from JSON.');
+        assert(json[r'tiers'] != null, 'Required key "GetWorldStreetOwnedResponseDataFund[tiers]" has a null value in JSON.');
+        assert(json.containsKey(r'windowDays'), 'Required key "GetWorldStreetOwnedResponseDataFund[windowDays]" is missing from JSON.');
+        assert(json[r'windowDays'] != null, 'Required key "GetWorldStreetOwnedResponseDataFund[windowDays]" has a null value in JSON.');
+        assert(json.containsKey(r'cents'), 'Required key "GetWorldStreetOwnedResponseDataFund[cents]" is missing from JSON.');
+        assert(json[r'cents'] != null, 'Required key "GetWorldStreetOwnedResponseDataFund[cents]" has a null value in JSON.');
+        assert(json.containsKey(r'unlocked'), 'Required key "GetWorldStreetOwnedResponseDataFund[unlocked]" is missing from JSON.');
+        assert(json[r'unlocked'] != null, 'Required key "GetWorldStreetOwnedResponseDataFund[unlocked]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldStreetOwnedResponseDataFund(
         tiers: GetWorldStreetOwnedResponseDataFundTiers.listFromJson(json[r'tiers']),
-        windowDays: json[r'windowDays'] == null
-          ? null
-          : num.parse(json[r'windowDays'].toString()),
-        cents: json[r'cents'] == null
-          ? null
-          : num.parse(json[r'cents'].toString()),
+        windowDays: num.parse('${json[r'windowDays']}'),
+        cents: num.parse('${json[r'cents']}'),
         unlocked: GetWorldStreetOwnedResponseDataFundUnlockedItem.listFromJson(json[r'unlocked']),
         next: GetWorldStreetFundResponseDataNext.fromJson(json[r'next']),
       );
@@ -83,36 +97,52 @@ class GetWorldStreetOwnedResponseDataFund {
     return null;
   }
 
-  static List<GetWorldStreetOwnedResponseDataFund> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldStreetOwnedResponseDataFund.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldStreetOwnedResponseDataFund>[];
+  static List<GetWorldStreetOwnedResponseDataFund> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldStreetOwnedResponseDataFund>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldStreetOwnedResponseDataFund.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldStreetOwnedResponseDataFund> mapFromJson(dynamic json) {
     final map = <String, GetWorldStreetOwnedResponseDataFund>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldStreetOwnedResponseDataFund.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldStreetOwnedResponseDataFund.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldStreetOwnedResponseDataFund-objects as value to a dart map
-  static Map<String, List<GetWorldStreetOwnedResponseDataFund>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldStreetOwnedResponseDataFund>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldStreetOwnedResponseDataFund>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldStreetOwnedResponseDataFund.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldStreetOwnedResponseDataFund.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'tiers',
+    'windowDays',
+    'cents',
+    'unlocked',
+  };
 }
 

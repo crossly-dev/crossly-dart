@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,42 +13,58 @@ part of openapi.api;
 class CreateOrderCorrectTrackingRequest {
   /// Returns a new [CreateOrderCorrectTrackingRequest] instance.
   CreateOrderCorrectTrackingRequest({
-    @required this.trackingNumber,
+    required this.trackingNumber,
     this.carrier,
     this.confirm,
   });
 
   String trackingNumber;
 
-  String carrier;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? carrier;
 
   /// Act over an acked managing-app command (409 app_command_in_flight asked).
-  bool confirm;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? confirm;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateOrderCorrectTrackingRequest &&
-     other.trackingNumber == trackingNumber &&
-     other.carrier == carrier &&
-     other.confirm == confirm;
+    other.trackingNumber == trackingNumber &&
+    other.carrier == carrier &&
+    other.confirm == confirm;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (trackingNumber == null ? 0 : trackingNumber.hashCode) +
-    (carrier == null ? 0 : carrier.hashCode) +
-    (confirm == null ? 0 : confirm.hashCode);
+    // ignore: unnecessary_parenthesis
+    (trackingNumber.hashCode) +
+    (carrier == null ? 0 : carrier!.hashCode) +
+    (confirm == null ? 0 : confirm!.hashCode);
 
   @override
   String toString() => 'CreateOrderCorrectTrackingRequest[trackingNumber=$trackingNumber, carrier=$carrier, confirm=$confirm]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'trackingNumber'] = trackingNumber;
-    if (carrier != null) {
-      json[r'carrier'] = carrier;
+      json[r'trackingNumber'] = this.trackingNumber;
+    if (this.carrier != null) {
+      json[r'carrier'] = this.carrier;
+    } else {
+      json[r'carrier'] = null;
     }
-    if (confirm != null) {
-      json[r'confirm'] = confirm;
+    if (this.confirm != null) {
+      json[r'confirm'] = this.confirm;
+    } else {
+      json[r'confirm'] = null;
     }
     return json;
   }
@@ -56,11 +72,21 @@ class CreateOrderCorrectTrackingRequest {
   /// Returns a new [CreateOrderCorrectTrackingRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateOrderCorrectTrackingRequest fromJson(dynamic value) {
+  static CreateOrderCorrectTrackingRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'trackingNumber'), 'Required key "CreateOrderCorrectTrackingRequest[trackingNumber]" is missing from JSON.');
+        assert(json[r'trackingNumber'] != null, 'Required key "CreateOrderCorrectTrackingRequest[trackingNumber]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateOrderCorrectTrackingRequest(
-        trackingNumber: mapValueOfType<String>(json, r'trackingNumber'),
+        trackingNumber: mapValueOfType<String>(json, r'trackingNumber')!,
         carrier: mapValueOfType<String>(json, r'carrier'),
         confirm: mapValueOfType<bool>(json, r'confirm'),
       );
@@ -68,36 +94,49 @@ class CreateOrderCorrectTrackingRequest {
     return null;
   }
 
-  static List<CreateOrderCorrectTrackingRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateOrderCorrectTrackingRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateOrderCorrectTrackingRequest>[];
+  static List<CreateOrderCorrectTrackingRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateOrderCorrectTrackingRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateOrderCorrectTrackingRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateOrderCorrectTrackingRequest> mapFromJson(dynamic json) {
     final map = <String, CreateOrderCorrectTrackingRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateOrderCorrectTrackingRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateOrderCorrectTrackingRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateOrderCorrectTrackingRequest-objects as value to a dart map
-  static Map<String, List<CreateOrderCorrectTrackingRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateOrderCorrectTrackingRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateOrderCorrectTrackingRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateOrderCorrectTrackingRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateOrderCorrectTrackingRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'trackingNumber',
+  };
 }
 

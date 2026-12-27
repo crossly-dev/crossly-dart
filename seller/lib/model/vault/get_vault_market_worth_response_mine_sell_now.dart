@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetVaultMarketWorthResponseMineSellNow {
   /// Returns a new [GetVaultMarketWorthResponseMineSellNow] instance.
   GetVaultMarketWorthResponseMineSellNow({
-    @required this.proceedsCents,
-    @required this.units,
+    required this.proceedsCents,
+    required this.units,
     this.lowestCents,
   });
 
@@ -22,30 +22,32 @@ class GetVaultMarketWorthResponseMineSellNow {
 
   num units;
 
-  num lowestCents;
+  num? lowestCents;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketWorthResponseMineSellNow &&
-     other.proceedsCents == proceedsCents &&
-     other.units == units &&
-     other.lowestCents == lowestCents;
+    other.proceedsCents == proceedsCents &&
+    other.units == units &&
+    other.lowestCents == lowestCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (proceedsCents == null ? 0 : proceedsCents.hashCode) +
-    (units == null ? 0 : units.hashCode) +
-    (lowestCents == null ? 0 : lowestCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (proceedsCents.hashCode) +
+    (units.hashCode) +
+    (lowestCents == null ? 0 : lowestCents!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketWorthResponseMineSellNow[proceedsCents=$proceedsCents, units=$units, lowestCents=$lowestCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'proceedsCents'] = proceedsCents;
-      json[r'units'] = units;
-    if (lowestCents != null) {
-      json[r'lowestCents'] = lowestCents;
+      json[r'proceedsCents'] = this.proceedsCents;
+      json[r'units'] = this.units;
+    if (this.lowestCents != null) {
+      json[r'lowestCents'] = this.lowestCents;
+    } else {
+      json[r'lowestCents'] = null;
     }
     return json;
   }
@@ -53,54 +55,76 @@ class GetVaultMarketWorthResponseMineSellNow {
   /// Returns a new [GetVaultMarketWorthResponseMineSellNow] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketWorthResponseMineSellNow fromJson(dynamic value) {
+  static GetVaultMarketWorthResponseMineSellNow? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'proceedsCents'), 'Required key "GetVaultMarketWorthResponseMineSellNow[proceedsCents]" is missing from JSON.');
+        assert(json[r'proceedsCents'] != null, 'Required key "GetVaultMarketWorthResponseMineSellNow[proceedsCents]" has a null value in JSON.');
+        assert(json.containsKey(r'units'), 'Required key "GetVaultMarketWorthResponseMineSellNow[units]" is missing from JSON.');
+        assert(json[r'units'] != null, 'Required key "GetVaultMarketWorthResponseMineSellNow[units]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketWorthResponseMineSellNow(
-        proceedsCents: json[r'proceedsCents'] == null
-          ? null
-          : num.parse(json[r'proceedsCents'].toString()),
-        units: json[r'units'] == null
-          ? null
-          : num.parse(json[r'units'].toString()),
+        proceedsCents: num.parse('${json[r'proceedsCents']}'),
+        units: num.parse('${json[r'units']}'),
         lowestCents: json[r'lowestCents'] == null
-          ? null
-          : num.parse(json[r'lowestCents'].toString()),
+            ? null
+            : num.parse('${json[r'lowestCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketWorthResponseMineSellNow> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketWorthResponseMineSellNow.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketWorthResponseMineSellNow>[];
+  static List<GetVaultMarketWorthResponseMineSellNow> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketWorthResponseMineSellNow>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketWorthResponseMineSellNow.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketWorthResponseMineSellNow> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketWorthResponseMineSellNow>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketWorthResponseMineSellNow.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketWorthResponseMineSellNow.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketWorthResponseMineSellNow-objects as value to a dart map
-  static Map<String, List<GetVaultMarketWorthResponseMineSellNow>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketWorthResponseMineSellNow>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketWorthResponseMineSellNow>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketWorthResponseMineSellNow.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketWorthResponseMineSellNow.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'proceedsCents',
+    'units',
+  };
 }
 

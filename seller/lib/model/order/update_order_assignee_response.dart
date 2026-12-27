@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class UpdateOrderAssigneeResponse {
   /// Returns a new [UpdateOrderAssigneeResponse] instance.
   UpdateOrderAssigneeResponse({
-    @required this.entity,
-    @required this.updated,
+    required this.entity,
+    required this.updated,
     this.notFound = const [],
     this.assignments = const [],
   });
@@ -32,117 +32,152 @@ class UpdateOrderAssigneeResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateOrderAssigneeResponse &&
-     other.entity == entity &&
-     other.updated == updated &&
-     other.notFound == notFound &&
-     other.assignments == assignments;
+    other.entity == entity &&
+    other.updated == updated &&
+    _deepEquality.equals(other.notFound, notFound) &&
+    _deepEquality.equals(other.assignments, assignments);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (entity == null ? 0 : entity.hashCode) +
-    (updated == null ? 0 : updated.hashCode) +
-    (notFound == null ? 0 : notFound.hashCode) +
-    (assignments == null ? 0 : assignments.hashCode);
+    // ignore: unnecessary_parenthesis
+    (entity.hashCode) +
+    (updated.hashCode) +
+    (notFound.hashCode) +
+    (assignments.hashCode);
 
   @override
   String toString() => 'UpdateOrderAssigneeResponse[entity=$entity, updated=$updated, notFound=$notFound, assignments=$assignments]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'entity'] = entity;
-      json[r'updated'] = updated;
-      json[r'notFound'] = notFound;
-      json[r'assignments'] = assignments;
+      json[r'entity'] = this.entity;
+      json[r'updated'] = this.updated;
+      json[r'notFound'] = this.notFound;
+      json[r'assignments'] = this.assignments;
     return json;
   }
 
   /// Returns a new [UpdateOrderAssigneeResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateOrderAssigneeResponse fromJson(dynamic value) {
+  static UpdateOrderAssigneeResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'entity'), 'Required key "UpdateOrderAssigneeResponse[entity]" is missing from JSON.');
+        assert(json[r'entity'] != null, 'Required key "UpdateOrderAssigneeResponse[entity]" has a null value in JSON.');
+        assert(json.containsKey(r'updated'), 'Required key "UpdateOrderAssigneeResponse[updated]" is missing from JSON.');
+        assert(json[r'updated'] != null, 'Required key "UpdateOrderAssigneeResponse[updated]" has a null value in JSON.');
+        assert(json.containsKey(r'notFound'), 'Required key "UpdateOrderAssigneeResponse[notFound]" is missing from JSON.');
+        assert(json[r'notFound'] != null, 'Required key "UpdateOrderAssigneeResponse[notFound]" has a null value in JSON.');
+        assert(json.containsKey(r'assignments'), 'Required key "UpdateOrderAssigneeResponse[assignments]" is missing from JSON.');
+        assert(json[r'assignments'] != null, 'Required key "UpdateOrderAssigneeResponse[assignments]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateOrderAssigneeResponse(
-        entity: UpdateOrderAssigneeResponseEntityEnum.fromJson(json[r'entity']),
-        updated: json[r'updated'] == null
-          ? null
-          : num.parse(json[r'updated'].toString()),
-        notFound: json[r'notFound'] is List
-          ? (json[r'notFound'] as List).cast<String>()
-          : null,
+        entity: UpdateOrderAssigneeResponseEntityEnum.fromJson(json[r'entity'])!,
+        updated: num.parse('${json[r'updated']}'),
+        notFound: json[r'notFound'] is Iterable
+            ? (json[r'notFound'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         assignments: UpdateOrderAssigneeResponseAssignments.listFromJson(json[r'assignments']),
       );
     }
     return null;
   }
 
-  static List<UpdateOrderAssigneeResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateOrderAssigneeResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateOrderAssigneeResponse>[];
+  static List<UpdateOrderAssigneeResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateOrderAssigneeResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateOrderAssigneeResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateOrderAssigneeResponse> mapFromJson(dynamic json) {
     final map = <String, UpdateOrderAssigneeResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateOrderAssigneeResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateOrderAssigneeResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateOrderAssigneeResponse-objects as value to a dart map
-  static Map<String, List<UpdateOrderAssigneeResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateOrderAssigneeResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateOrderAssigneeResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateOrderAssigneeResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateOrderAssigneeResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'entity',
+    'updated',
+    'notFound',
+    'assignments',
+  };
 }
 
 
-class UpdateOrderAssigneeResponseEntityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateOrderAssigneeResponseEntityEnum._(this.value);
+enum UpdateOrderAssigneeResponseEntityEnum {
+  listing._(r'listing'),
+  order._(r'order'),
+  return_._(r'return'),
+  inventoryItem._(r'inventory_item'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateOrderAssigneeResponseEntityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const listing = UpdateOrderAssigneeResponseEntityEnum._(r'listing');
-  static const order = UpdateOrderAssigneeResponseEntityEnum._(r'order');
-  static const return_ = UpdateOrderAssigneeResponseEntityEnum._(r'return');
-  static const inventoryItem = UpdateOrderAssigneeResponseEntityEnum._(r'inventory_item');
+  /// Returns the instance of [UpdateOrderAssigneeResponseEntityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateOrderAssigneeResponseEntityEnum? fromJson(dynamic value) => UpdateOrderAssigneeResponseEntityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateOrderAssigneeResponseEntityEnum].
-  static const values = <UpdateOrderAssigneeResponseEntityEnum>[
-    listing,
-    order,
-    return_,
-    inventoryItem,
-  ];
-
-  static UpdateOrderAssigneeResponseEntityEnum fromJson(dynamic value) =>
-    UpdateOrderAssigneeResponseEntityEnumTypeTransformer().decode(value);
-
-  static List<UpdateOrderAssigneeResponseEntityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateOrderAssigneeResponseEntityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateOrderAssigneeResponseEntityEnum>[];
+  /// Returns a [List] containing instances of [UpdateOrderAssigneeResponseEntityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateOrderAssigneeResponseEntityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateOrderAssigneeResponseEntityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateOrderAssigneeResponseEntityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateOrderAssigneeResponseEntityEnum] to String,
@@ -152,9 +187,10 @@ class UpdateOrderAssigneeResponseEntityEnumTypeTransformer {
 
   const UpdateOrderAssigneeResponseEntityEnumTypeTransformer._();
 
-  String encode(UpdateOrderAssigneeResponseEntityEnum data) => data.value;
+  String encode(UpdateOrderAssigneeResponseEntityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateOrderAssigneeResponseEntityEnum.
+  /// Returns the instance of [UpdateOrderAssigneeResponseEntityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -162,15 +198,18 @@ class UpdateOrderAssigneeResponseEntityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateOrderAssigneeResponseEntityEnum decode(dynamic data, {bool allowNull}) {
+  UpdateOrderAssigneeResponseEntityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateOrderAssigneeResponseEntityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'listing': return UpdateOrderAssigneeResponseEntityEnum.listing;
         case r'order': return UpdateOrderAssigneeResponseEntityEnum.order;
         case r'return': return UpdateOrderAssigneeResponseEntityEnum.return_;
         case r'inventory_item': return UpdateOrderAssigneeResponseEntityEnum.inventoryItem;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -178,8 +217,8 @@ class UpdateOrderAssigneeResponseEntityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateOrderAssigneeResponseEntityEnumTypeTransformer] instance.
-  static UpdateOrderAssigneeResponseEntityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateOrderAssigneeResponseEntityEnumTypeTransformer? _instance;
 }
 
 

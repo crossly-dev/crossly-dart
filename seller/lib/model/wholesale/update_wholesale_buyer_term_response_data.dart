@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,14 +13,14 @@ part of openapi.api;
 class UpdateWholesaleBuyerTermResponseData {
   /// Returns a new [UpdateWholesaleBuyerTermResponseData] instance.
   UpdateWholesaleBuyerTermResponseData({
-    @required this.id,
-    @required this.active,
-    @required this.createdAt,
-    @required this.sellerUserId,
-    @required this.buyerUserId,
-    @required this.netDays,
+    required this.id,
+    required this.active,
+    required this.createdAt,
+    required this.buyerUserId,
+    required this.sellerUserId,
+    required this.netDays,
     this.creditLimitCents,
-    @required this.discountPercentBps,
+    required this.discountPercentBps,
   });
 
   String id;
@@ -29,113 +29,152 @@ class UpdateWholesaleBuyerTermResponseData {
 
   DateTime createdAt;
 
-  String sellerUserId;
-
   String buyerUserId;
+
+  String sellerUserId;
 
   num netDays;
 
-  num creditLimitCents;
+  num? creditLimitCents;
 
   num discountPercentBps;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWholesaleBuyerTermResponseData &&
-     other.id == id &&
-     other.active == active &&
-     other.createdAt == createdAt &&
-     other.sellerUserId == sellerUserId &&
-     other.buyerUserId == buyerUserId &&
-     other.netDays == netDays &&
-     other.creditLimitCents == creditLimitCents &&
-     other.discountPercentBps == discountPercentBps;
+    other.id == id &&
+    other.active == active &&
+    other.createdAt == createdAt &&
+    other.buyerUserId == buyerUserId &&
+    other.sellerUserId == sellerUserId &&
+    other.netDays == netDays &&
+    other.creditLimitCents == creditLimitCents &&
+    other.discountPercentBps == discountPercentBps;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (active == null ? 0 : active.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (buyerUserId == null ? 0 : buyerUserId.hashCode) +
-    (netDays == null ? 0 : netDays.hashCode) +
-    (creditLimitCents == null ? 0 : creditLimitCents.hashCode) +
-    (discountPercentBps == null ? 0 : discountPercentBps.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (active.hashCode) +
+    (createdAt.hashCode) +
+    (buyerUserId.hashCode) +
+    (sellerUserId.hashCode) +
+    (netDays.hashCode) +
+    (creditLimitCents == null ? 0 : creditLimitCents!.hashCode) +
+    (discountPercentBps.hashCode);
 
   @override
-  String toString() => 'UpdateWholesaleBuyerTermResponseData[id=$id, active=$active, createdAt=$createdAt, sellerUserId=$sellerUserId, buyerUserId=$buyerUserId, netDays=$netDays, creditLimitCents=$creditLimitCents, discountPercentBps=$discountPercentBps]';
+  String toString() => 'UpdateWholesaleBuyerTermResponseData[id=$id, active=$active, createdAt=$createdAt, buyerUserId=$buyerUserId, sellerUserId=$sellerUserId, netDays=$netDays, creditLimitCents=$creditLimitCents, discountPercentBps=$discountPercentBps]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'active'] = active;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'sellerUserId'] = sellerUserId;
-      json[r'buyerUserId'] = buyerUserId;
-      json[r'netDays'] = netDays;
-    if (creditLimitCents != null) {
-      json[r'creditLimitCents'] = creditLimitCents;
+      json[r'id'] = this.id;
+      json[r'active'] = this.active;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+      json[r'buyerUserId'] = this.buyerUserId;
+      json[r'sellerUserId'] = this.sellerUserId;
+      json[r'netDays'] = this.netDays;
+    if (this.creditLimitCents != null) {
+      json[r'creditLimitCents'] = this.creditLimitCents;
+    } else {
+      json[r'creditLimitCents'] = null;
     }
-      json[r'discountPercentBps'] = discountPercentBps;
+      json[r'discountPercentBps'] = this.discountPercentBps;
     return json;
   }
 
   /// Returns a new [UpdateWholesaleBuyerTermResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateWholesaleBuyerTermResponseData fromJson(dynamic value) {
+  static UpdateWholesaleBuyerTermResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "UpdateWholesaleBuyerTermResponseData[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "UpdateWholesaleBuyerTermResponseData[id]" has a null value in JSON.');
+        assert(json.containsKey(r'active'), 'Required key "UpdateWholesaleBuyerTermResponseData[active]" is missing from JSON.');
+        assert(json[r'active'] != null, 'Required key "UpdateWholesaleBuyerTermResponseData[active]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "UpdateWholesaleBuyerTermResponseData[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "UpdateWholesaleBuyerTermResponseData[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'buyerUserId'), 'Required key "UpdateWholesaleBuyerTermResponseData[buyerUserId]" is missing from JSON.');
+        assert(json[r'buyerUserId'] != null, 'Required key "UpdateWholesaleBuyerTermResponseData[buyerUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'sellerUserId'), 'Required key "UpdateWholesaleBuyerTermResponseData[sellerUserId]" is missing from JSON.');
+        assert(json[r'sellerUserId'] != null, 'Required key "UpdateWholesaleBuyerTermResponseData[sellerUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'netDays'), 'Required key "UpdateWholesaleBuyerTermResponseData[netDays]" is missing from JSON.');
+        assert(json[r'netDays'] != null, 'Required key "UpdateWholesaleBuyerTermResponseData[netDays]" has a null value in JSON.');
+        assert(json.containsKey(r'discountPercentBps'), 'Required key "UpdateWholesaleBuyerTermResponseData[discountPercentBps]" is missing from JSON.');
+        assert(json[r'discountPercentBps'] != null, 'Required key "UpdateWholesaleBuyerTermResponseData[discountPercentBps]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateWholesaleBuyerTermResponseData(
-        id: mapValueOfType<String>(json, r'id'),
-        active: mapValueOfType<bool>(json, r'active'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
-        buyerUserId: mapValueOfType<String>(json, r'buyerUserId'),
-        netDays: json[r'netDays'] == null
-          ? null
-          : num.parse(json[r'netDays'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        active: mapValueOfType<bool>(json, r'active')!,
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
+        buyerUserId: mapValueOfType<String>(json, r'buyerUserId')!,
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId')!,
+        netDays: num.parse('${json[r'netDays']}'),
         creditLimitCents: json[r'creditLimitCents'] == null
-          ? null
-          : num.parse(json[r'creditLimitCents'].toString()),
-        discountPercentBps: json[r'discountPercentBps'] == null
-          ? null
-          : num.parse(json[r'discountPercentBps'].toString()),
+            ? null
+            : num.parse('${json[r'creditLimitCents']}'),
+        discountPercentBps: num.parse('${json[r'discountPercentBps']}'),
       );
     }
     return null;
   }
 
-  static List<UpdateWholesaleBuyerTermResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWholesaleBuyerTermResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWholesaleBuyerTermResponseData>[];
+  static List<UpdateWholesaleBuyerTermResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWholesaleBuyerTermResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWholesaleBuyerTermResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateWholesaleBuyerTermResponseData> mapFromJson(dynamic json) {
     final map = <String, UpdateWholesaleBuyerTermResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateWholesaleBuyerTermResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateWholesaleBuyerTermResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateWholesaleBuyerTermResponseData-objects as value to a dart map
-  static Map<String, List<UpdateWholesaleBuyerTermResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateWholesaleBuyerTermResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateWholesaleBuyerTermResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateWholesaleBuyerTermResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateWholesaleBuyerTermResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'active',
+    'createdAt',
+    'buyerUserId',
+    'sellerUserId',
+    'netDays',
+    'discountPercentBps',
+  };
 }
 

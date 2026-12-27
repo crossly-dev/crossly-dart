@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class UpdateWorldPropertyPlotPhotoRequest {
   /// Returns a new [UpdateWorldPropertyPlotPhotoRequest] instance.
   UpdateWorldPropertyPlotPhotoRequest({
-    @required this.url,
-    @required this.buildKey,
+    required this.url,
+    required this.buildKey,
     this.source_,
   });
 
@@ -22,30 +22,32 @@ class UpdateWorldPropertyPlotPhotoRequest {
 
   String buildKey;
 
-  UpdateWorldPropertyPlotPhotoRequestSource_Enum source_;
+  UpdateWorldPropertyPlotPhotoRequestSource_Enum? source_;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWorldPropertyPlotPhotoRequest &&
-     other.url == url &&
-     other.buildKey == buildKey &&
-     other.source_ == source_;
+    other.url == url &&
+    other.buildKey == buildKey &&
+    other.source_ == source_;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (url == null ? 0 : url.hashCode) +
-    (buildKey == null ? 0 : buildKey.hashCode) +
-    (source_ == null ? 0 : source_.hashCode);
+    // ignore: unnecessary_parenthesis
+    (url.hashCode) +
+    (buildKey.hashCode) +
+    (source_ == null ? 0 : source_!.hashCode);
 
   @override
   String toString() => 'UpdateWorldPropertyPlotPhotoRequest[url=$url, buildKey=$buildKey, source_=$source_]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'url'] = url;
-      json[r'buildKey'] = buildKey;
-    if (source_ != null) {
-      json[r'source'] = source_;
+      json[r'url'] = this.url;
+      json[r'buildKey'] = this.buildKey;
+    if (this.source_ != null) {
+      json[r'source'] = this.source_;
+    } else {
+      json[r'source'] = null;
     }
     return json;
   }
@@ -53,80 +55,113 @@ class UpdateWorldPropertyPlotPhotoRequest {
   /// Returns a new [UpdateWorldPropertyPlotPhotoRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateWorldPropertyPlotPhotoRequest fromJson(dynamic value) {
+  static UpdateWorldPropertyPlotPhotoRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'url'), 'Required key "UpdateWorldPropertyPlotPhotoRequest[url]" is missing from JSON.');
+        assert(json[r'url'] != null, 'Required key "UpdateWorldPropertyPlotPhotoRequest[url]" has a null value in JSON.');
+        assert(json.containsKey(r'buildKey'), 'Required key "UpdateWorldPropertyPlotPhotoRequest[buildKey]" is missing from JSON.');
+        assert(json[r'buildKey'] != null, 'Required key "UpdateWorldPropertyPlotPhotoRequest[buildKey]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateWorldPropertyPlotPhotoRequest(
-        url: mapValueOfType<String>(json, r'url'),
-        buildKey: mapValueOfType<String>(json, r'buildKey'),
+        url: mapValueOfType<String>(json, r'url')!,
+        buildKey: mapValueOfType<String>(json, r'buildKey')!,
         source_: UpdateWorldPropertyPlotPhotoRequestSource_Enum.fromJson(json[r'source']),
       );
     }
     return null;
   }
 
-  static List<UpdateWorldPropertyPlotPhotoRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldPropertyPlotPhotoRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldPropertyPlotPhotoRequest>[];
+  static List<UpdateWorldPropertyPlotPhotoRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldPropertyPlotPhotoRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldPropertyPlotPhotoRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateWorldPropertyPlotPhotoRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateWorldPropertyPlotPhotoRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateWorldPropertyPlotPhotoRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateWorldPropertyPlotPhotoRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateWorldPropertyPlotPhotoRequest-objects as value to a dart map
-  static Map<String, List<UpdateWorldPropertyPlotPhotoRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateWorldPropertyPlotPhotoRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateWorldPropertyPlotPhotoRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateWorldPropertyPlotPhotoRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateWorldPropertyPlotPhotoRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'url',
+    'buildKey',
+  };
 }
 
 
-class UpdateWorldPropertyPlotPhotoRequestSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateWorldPropertyPlotPhotoRequestSource_Enum._(this.value);
+enum UpdateWorldPropertyPlotPhotoRequestSource_Enum {
+  capture._(r'capture'),
+  render._(r'render'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateWorldPropertyPlotPhotoRequestSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const capture = UpdateWorldPropertyPlotPhotoRequestSource_Enum._(r'capture');
-  static const render = UpdateWorldPropertyPlotPhotoRequestSource_Enum._(r'render');
+  /// Returns the instance of [UpdateWorldPropertyPlotPhotoRequestSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateWorldPropertyPlotPhotoRequestSource_Enum? fromJson(dynamic value) => UpdateWorldPropertyPlotPhotoRequestSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateWorldPropertyPlotPhotoRequestSource_Enum].
-  static const values = <UpdateWorldPropertyPlotPhotoRequestSource_Enum>[
-    capture,
-    render,
-  ];
-
-  static UpdateWorldPropertyPlotPhotoRequestSource_Enum fromJson(dynamic value) =>
-    UpdateWorldPropertyPlotPhotoRequestSource_EnumTypeTransformer().decode(value);
-
-  static List<UpdateWorldPropertyPlotPhotoRequestSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldPropertyPlotPhotoRequestSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldPropertyPlotPhotoRequestSource_Enum>[];
+  /// Returns a [List] containing instances of [UpdateWorldPropertyPlotPhotoRequestSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateWorldPropertyPlotPhotoRequestSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldPropertyPlotPhotoRequestSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldPropertyPlotPhotoRequestSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateWorldPropertyPlotPhotoRequestSource_Enum] to String,
@@ -136,9 +171,10 @@ class UpdateWorldPropertyPlotPhotoRequestSource_EnumTypeTransformer {
 
   const UpdateWorldPropertyPlotPhotoRequestSource_EnumTypeTransformer._();
 
-  String encode(UpdateWorldPropertyPlotPhotoRequestSource_Enum data) => data.value;
+  String encode(UpdateWorldPropertyPlotPhotoRequestSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateWorldPropertyPlotPhotoRequestSource_Enum.
+  /// Returns the instance of [UpdateWorldPropertyPlotPhotoRequestSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -146,13 +182,16 @@ class UpdateWorldPropertyPlotPhotoRequestSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateWorldPropertyPlotPhotoRequestSource_Enum decode(dynamic data, {bool allowNull}) {
+  UpdateWorldPropertyPlotPhotoRequestSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateWorldPropertyPlotPhotoRequestSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'capture': return UpdateWorldPropertyPlotPhotoRequestSource_Enum.capture;
         case r'render': return UpdateWorldPropertyPlotPhotoRequestSource_Enum.render;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -160,8 +199,8 @@ class UpdateWorldPropertyPlotPhotoRequestSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateWorldPropertyPlotPhotoRequestSource_EnumTypeTransformer] instance.
-  static UpdateWorldPropertyPlotPhotoRequestSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateWorldPropertyPlotPhotoRequestSource_EnumTypeTransformer? _instance;
 }
 
 

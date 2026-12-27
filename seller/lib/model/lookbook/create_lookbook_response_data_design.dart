@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateLookbookResponseDataDesign {
   /// Returns a new [CreateLookbookResponseDataDesign] instance.
   CreateLookbookResponseDataDesign({
-    @required this.schema,
-    @required this.size,
+    required this.schema,
+    required this.size,
     this.pages = const [],
     this.brand,
   });
@@ -25,33 +25,35 @@ class CreateLookbookResponseDataDesign {
 
   List<Map<String, Object>> pages;
 
-  CreateLookbookResponseDataDesignBrand brand;
+  CreateLookbookResponseDataDesignBrand? brand;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateLookbookResponseDataDesign &&
-     other.schema == schema &&
-     other.size == size &&
-     other.pages == pages &&
-     other.brand == brand;
+    other.schema == schema &&
+    other.size == size &&
+    _deepEquality.equals(other.pages, pages) &&
+    other.brand == brand;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (schema == null ? 0 : schema.hashCode) +
-    (size == null ? 0 : size.hashCode) +
-    (pages == null ? 0 : pages.hashCode) +
-    (brand == null ? 0 : brand.hashCode);
+    // ignore: unnecessary_parenthesis
+    (schema.hashCode) +
+    (size.hashCode) +
+    (pages.hashCode) +
+    (brand == null ? 0 : brand!.hashCode);
 
   @override
   String toString() => 'CreateLookbookResponseDataDesign[schema=$schema, size=$size, pages=$pages, brand=$brand]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'schema'] = schema;
-      json[r'size'] = size;
-      json[r'pages'] = pages;
-    if (brand != null) {
-      json[r'brand'] = brand;
+      json[r'schema'] = this.schema;
+      json[r'size'] = this.size;
+      json[r'pages'] = this.pages;
+    if (this.brand != null) {
+      json[r'brand'] = this.brand;
+    } else {
+      json[r'brand'] = null;
     }
     return json;
   }
@@ -59,51 +61,78 @@ class CreateLookbookResponseDataDesign {
   /// Returns a new [CreateLookbookResponseDataDesign] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateLookbookResponseDataDesign fromJson(dynamic value) {
+  static CreateLookbookResponseDataDesign? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'schema'), 'Required key "CreateLookbookResponseDataDesign[schema]" is missing from JSON.');
+        assert(json[r'schema'] != null, 'Required key "CreateLookbookResponseDataDesign[schema]" has a null value in JSON.');
+        assert(json.containsKey(r'size'), 'Required key "CreateLookbookResponseDataDesign[size]" is missing from JSON.');
+        assert(json[r'size'] != null, 'Required key "CreateLookbookResponseDataDesign[size]" has a null value in JSON.');
+        assert(json.containsKey(r'pages'), 'Required key "CreateLookbookResponseDataDesign[pages]" is missing from JSON.');
+        assert(json[r'pages'] != null, 'Required key "CreateLookbookResponseDataDesign[pages]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateLookbookResponseDataDesign(
-        schema: json[r'schema'] == null
-          ? null
-          : num.parse(json[r'schema'].toString()),
-        size: WH.fromJson(json[r'size']),
-        pages: json[r'pages'] is List ? (json[r'pages'] as List).cast<Map<String, Object>>() : const [],
+        schema: num.parse('${json[r'schema']}'),
+        size: WH.fromJson(json[r'size'])!,
+        pages: json[r'pages'] is List ? (json[r'pages'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
         brand: CreateLookbookResponseDataDesignBrand.fromJson(json[r'brand']),
       );
     }
     return null;
   }
 
-  static List<CreateLookbookResponseDataDesign> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateLookbookResponseDataDesign.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateLookbookResponseDataDesign>[];
+  static List<CreateLookbookResponseDataDesign> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateLookbookResponseDataDesign>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateLookbookResponseDataDesign.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateLookbookResponseDataDesign> mapFromJson(dynamic json) {
     final map = <String, CreateLookbookResponseDataDesign>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateLookbookResponseDataDesign.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateLookbookResponseDataDesign.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateLookbookResponseDataDesign-objects as value to a dart map
-  static Map<String, List<CreateLookbookResponseDataDesign>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateLookbookResponseDataDesign>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateLookbookResponseDataDesign>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateLookbookResponseDataDesign.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateLookbookResponseDataDesign.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'schema',
+    'size',
+    'pages',
+  };
 }
 

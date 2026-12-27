@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking {
   /// Returns a new [GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking] instance.
   GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking({
-    @required this.id,
-    @required this.guests,
+    required this.id,
+    required this.guests,
   });
 
   String id;
@@ -23,71 +23,95 @@ class GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking &&
-     other.id == id &&
-     other.guests == guests;
+    other.id == id &&
+    other.guests == guests;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (guests == null ? 0 : guests.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (guests.hashCode);
 
   @override
   String toString() => 'GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking[id=$id, guests=$guests]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'guests'] = guests;
+      json[r'id'] = this.id;
+      json[r'guests'] = this.guests;
     return json;
   }
 
   /// Returns a new [GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking fromJson(dynamic value) {
+  static GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking[id]" has a null value in JSON.');
+        assert(json.containsKey(r'guests'), 'Required key "GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking[guests]" is missing from JSON.');
+        assert(json[r'guests'] != null, 'Required key "GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking[guests]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking(
-        id: mapValueOfType<String>(json, r'id'),
-        guests: json[r'guests'] == null
-          ? null
-          : num.parse(json[r'guests'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        guests: num.parse('${json[r'guests']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking>[];
+  static List<GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking-objects as value to a dart map
-  static Map<String, List<GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketShareSeryPerkResponseViewingDaysMyBooking.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'guests',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetListingCsvColumnResponseDataColumns {
   /// Returns a new [GetListingCsvColumnResponseDataColumns] instance.
   GetListingCsvColumnResponseDataColumns({
-    @required this.key,
-    @required this.header,
-    @required this.import_,
+    required this.key,
+    required this.header,
+    required this.import_,
     this.platform,
     this.field,
   });
@@ -28,40 +28,44 @@ class GetListingCsvColumnResponseDataColumns {
   GetListingCsvColumnResponseDataColumnsImport_Enum import_;
 
   /// Set on a platform column.
-  String platform;
+  String? platform;
 
-  GetListingCsvColumnResponseDataColumnsFieldEnum field;
+  GetListingCsvColumnResponseDataColumnsFieldEnum? field;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetListingCsvColumnResponseDataColumns &&
-     other.key == key &&
-     other.header == header &&
-     other.import_ == import_ &&
-     other.platform == platform &&
-     other.field == field;
+    other.key == key &&
+    other.header == header &&
+    other.import_ == import_ &&
+    other.platform == platform &&
+    other.field == field;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (header == null ? 0 : header.hashCode) +
-    (import_ == null ? 0 : import_.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (field == null ? 0 : field.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (header.hashCode) +
+    (import_.hashCode) +
+    (platform == null ? 0 : platform!.hashCode) +
+    (field == null ? 0 : field!.hashCode);
 
   @override
   String toString() => 'GetListingCsvColumnResponseDataColumns[key=$key, header=$header, import_=$import_, platform=$platform, field=$field]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'header'] = header;
-      json[r'import'] = import_;
-    if (platform != null) {
-      json[r'platform'] = platform;
+      json[r'key'] = this.key;
+      json[r'header'] = this.header;
+      json[r'import'] = this.import_;
+    if (this.platform != null) {
+      json[r'platform'] = this.platform;
+    } else {
+      json[r'platform'] = null;
     }
-    if (field != null) {
-      json[r'field'] = field;
+    if (this.field != null) {
+      json[r'field'] = this.field;
+    } else {
+      json[r'field'] = null;
     }
     return json;
   }
@@ -69,13 +73,27 @@ class GetListingCsvColumnResponseDataColumns {
   /// Returns a new [GetListingCsvColumnResponseDataColumns] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetListingCsvColumnResponseDataColumns fromJson(dynamic value) {
+  static GetListingCsvColumnResponseDataColumns? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "GetListingCsvColumnResponseDataColumns[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetListingCsvColumnResponseDataColumns[key]" has a null value in JSON.');
+        assert(json.containsKey(r'header'), 'Required key "GetListingCsvColumnResponseDataColumns[header]" is missing from JSON.');
+        assert(json[r'header'] != null, 'Required key "GetListingCsvColumnResponseDataColumns[header]" has a null value in JSON.');
+        assert(json.containsKey(r'import'), 'Required key "GetListingCsvColumnResponseDataColumns[import]" is missing from JSON.');
+        assert(json[r'import'] != null, 'Required key "GetListingCsvColumnResponseDataColumns[import]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetListingCsvColumnResponseDataColumns(
-        key: mapValueOfType<String>(json, r'key'),
-        header: mapValueOfType<String>(json, r'header'),
-        import_: GetListingCsvColumnResponseDataColumnsImport_Enum.fromJson(json[r'import']),
+        key: mapValueOfType<String>(json, r'key')!,
+        header: mapValueOfType<String>(json, r'header')!,
+        import_: GetListingCsvColumnResponseDataColumnsImport_Enum.fromJson(json[r'import'])!,
         platform: mapValueOfType<String>(json, r'platform'),
         field: GetListingCsvColumnResponseDataColumnsFieldEnum.fromJson(json[r'field']),
       );
@@ -83,72 +101,92 @@ class GetListingCsvColumnResponseDataColumns {
     return null;
   }
 
-  static List<GetListingCsvColumnResponseDataColumns> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetListingCsvColumnResponseDataColumns.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetListingCsvColumnResponseDataColumns>[];
+  static List<GetListingCsvColumnResponseDataColumns> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetListingCsvColumnResponseDataColumns>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetListingCsvColumnResponseDataColumns.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetListingCsvColumnResponseDataColumns> mapFromJson(dynamic json) {
     final map = <String, GetListingCsvColumnResponseDataColumns>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetListingCsvColumnResponseDataColumns.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetListingCsvColumnResponseDataColumns.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetListingCsvColumnResponseDataColumns-objects as value to a dart map
-  static Map<String, List<GetListingCsvColumnResponseDataColumns>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetListingCsvColumnResponseDataColumns>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetListingCsvColumnResponseDataColumns>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetListingCsvColumnResponseDataColumns.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetListingCsvColumnResponseDataColumns.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'header',
+    'import',
+  };
 }
 
 
-class GetListingCsvColumnResponseDataColumnsImport_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const GetListingCsvColumnResponseDataColumnsImport_Enum._(this.value);
+enum GetListingCsvColumnResponseDataColumnsImport_Enum {
+  key._(r'key'),
+  readOnly._(r'read_only'),
+  write._(r'write'),
+  create._(r'create'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetListingCsvColumnResponseDataColumnsImport_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const key = GetListingCsvColumnResponseDataColumnsImport_Enum._(r'key');
-  static const readOnly = GetListingCsvColumnResponseDataColumnsImport_Enum._(r'read_only');
-  static const write = GetListingCsvColumnResponseDataColumnsImport_Enum._(r'write');
-  static const create = GetListingCsvColumnResponseDataColumnsImport_Enum._(r'create');
+  /// Returns the instance of [GetListingCsvColumnResponseDataColumnsImport_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetListingCsvColumnResponseDataColumnsImport_Enum? fromJson(dynamic value) => GetListingCsvColumnResponseDataColumnsImport_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetListingCsvColumnResponseDataColumnsImport_Enum].
-  static const values = <GetListingCsvColumnResponseDataColumnsImport_Enum>[
-    key,
-    readOnly,
-    write,
-    create,
-  ];
-
-  static GetListingCsvColumnResponseDataColumnsImport_Enum fromJson(dynamic value) =>
-    GetListingCsvColumnResponseDataColumnsImport_EnumTypeTransformer().decode(value);
-
-  static List<GetListingCsvColumnResponseDataColumnsImport_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetListingCsvColumnResponseDataColumnsImport_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetListingCsvColumnResponseDataColumnsImport_Enum>[];
+  /// Returns a [List] containing instances of [GetListingCsvColumnResponseDataColumnsImport_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetListingCsvColumnResponseDataColumnsImport_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetListingCsvColumnResponseDataColumnsImport_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetListingCsvColumnResponseDataColumnsImport_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetListingCsvColumnResponseDataColumnsImport_Enum] to String,
@@ -158,9 +196,10 @@ class GetListingCsvColumnResponseDataColumnsImport_EnumTypeTransformer {
 
   const GetListingCsvColumnResponseDataColumnsImport_EnumTypeTransformer._();
 
-  String encode(GetListingCsvColumnResponseDataColumnsImport_Enum data) => data.value;
+  String encode(GetListingCsvColumnResponseDataColumnsImport_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetListingCsvColumnResponseDataColumnsImport_Enum.
+  /// Returns the instance of [GetListingCsvColumnResponseDataColumnsImport_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -168,15 +207,18 @@ class GetListingCsvColumnResponseDataColumnsImport_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetListingCsvColumnResponseDataColumnsImport_Enum decode(dynamic data, {bool allowNull}) {
+  GetListingCsvColumnResponseDataColumnsImport_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetListingCsvColumnResponseDataColumnsImport_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'key': return GetListingCsvColumnResponseDataColumnsImport_Enum.key;
         case r'read_only': return GetListingCsvColumnResponseDataColumnsImport_Enum.readOnly;
         case r'write': return GetListingCsvColumnResponseDataColumnsImport_Enum.write;
         case r'create': return GetListingCsvColumnResponseDataColumnsImport_Enum.create;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -184,44 +226,49 @@ class GetListingCsvColumnResponseDataColumnsImport_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetListingCsvColumnResponseDataColumnsImport_EnumTypeTransformer] instance.
-  static GetListingCsvColumnResponseDataColumnsImport_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetListingCsvColumnResponseDataColumnsImport_EnumTypeTransformer? _instance;
 }
 
 
 
-class GetListingCsvColumnResponseDataColumnsFieldEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetListingCsvColumnResponseDataColumnsFieldEnum._(this.value);
+enum GetListingCsvColumnResponseDataColumnsFieldEnum {
+  url._(r'url'),
+  status._(r'status'),
+  price._(r'price'),
+  listedAt._(r'listed_at'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetListingCsvColumnResponseDataColumnsFieldEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const status = GetListingCsvColumnResponseDataColumnsFieldEnum._(r'status');
-  static const price = GetListingCsvColumnResponseDataColumnsFieldEnum._(r'price');
-  static const listedAt = GetListingCsvColumnResponseDataColumnsFieldEnum._(r'listed_at');
-  static const url = GetListingCsvColumnResponseDataColumnsFieldEnum._(r'url');
+  /// Returns the instance of [GetListingCsvColumnResponseDataColumnsFieldEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetListingCsvColumnResponseDataColumnsFieldEnum? fromJson(dynamic value) => GetListingCsvColumnResponseDataColumnsFieldEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetListingCsvColumnResponseDataColumnsFieldEnum].
-  static const values = <GetListingCsvColumnResponseDataColumnsFieldEnum>[
-    status,
-    price,
-    listedAt,
-    url,
-  ];
-
-  static GetListingCsvColumnResponseDataColumnsFieldEnum fromJson(dynamic value) =>
-    GetListingCsvColumnResponseDataColumnsFieldEnumTypeTransformer().decode(value);
-
-  static List<GetListingCsvColumnResponseDataColumnsFieldEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetListingCsvColumnResponseDataColumnsFieldEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetListingCsvColumnResponseDataColumnsFieldEnum>[];
+  /// Returns a [List] containing instances of [GetListingCsvColumnResponseDataColumnsFieldEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetListingCsvColumnResponseDataColumnsFieldEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetListingCsvColumnResponseDataColumnsFieldEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetListingCsvColumnResponseDataColumnsFieldEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetListingCsvColumnResponseDataColumnsFieldEnum] to String,
@@ -231,9 +278,10 @@ class GetListingCsvColumnResponseDataColumnsFieldEnumTypeTransformer {
 
   const GetListingCsvColumnResponseDataColumnsFieldEnumTypeTransformer._();
 
-  String encode(GetListingCsvColumnResponseDataColumnsFieldEnum data) => data.value;
+  String encode(GetListingCsvColumnResponseDataColumnsFieldEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetListingCsvColumnResponseDataColumnsFieldEnum.
+  /// Returns the instance of [GetListingCsvColumnResponseDataColumnsFieldEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -241,15 +289,18 @@ class GetListingCsvColumnResponseDataColumnsFieldEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetListingCsvColumnResponseDataColumnsFieldEnum decode(dynamic data, {bool allowNull}) {
+  GetListingCsvColumnResponseDataColumnsFieldEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetListingCsvColumnResponseDataColumnsFieldEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'url': return GetListingCsvColumnResponseDataColumnsFieldEnum.url;
         case r'status': return GetListingCsvColumnResponseDataColumnsFieldEnum.status;
         case r'price': return GetListingCsvColumnResponseDataColumnsFieldEnum.price;
         case r'listed_at': return GetListingCsvColumnResponseDataColumnsFieldEnum.listedAt;
-        case r'url': return GetListingCsvColumnResponseDataColumnsFieldEnum.url;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -257,8 +308,8 @@ class GetListingCsvColumnResponseDataColumnsFieldEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetListingCsvColumnResponseDataColumnsFieldEnumTypeTransformer] instance.
-  static GetListingCsvColumnResponseDataColumnsFieldEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetListingCsvColumnResponseDataColumnsFieldEnumTypeTransformer? _instance;
 }
 
 

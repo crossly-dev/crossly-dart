@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetVaultMarketOracleResponseRules {
   /// Returns a new [GetVaultMarketOracleResponseRules] instance.
   GetVaultMarketOracleResponseRules({
-    @required this.minCoverageBps,
-    @required this.minKeys,
-    @required this.maxStaleSec,
-    @required this.maxConfBps,
+    required this.minCoverageBps,
+    required this.minKeys,
+    required this.maxStaleSec,
+    required this.maxConfBps,
   });
 
   num minCoverageBps;
@@ -29,85 +29,109 @@ class GetVaultMarketOracleResponseRules {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketOracleResponseRules &&
-     other.minCoverageBps == minCoverageBps &&
-     other.minKeys == minKeys &&
-     other.maxStaleSec == maxStaleSec &&
-     other.maxConfBps == maxConfBps;
+    other.minCoverageBps == minCoverageBps &&
+    other.minKeys == minKeys &&
+    other.maxStaleSec == maxStaleSec &&
+    other.maxConfBps == maxConfBps;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (minCoverageBps == null ? 0 : minCoverageBps.hashCode) +
-    (minKeys == null ? 0 : minKeys.hashCode) +
-    (maxStaleSec == null ? 0 : maxStaleSec.hashCode) +
-    (maxConfBps == null ? 0 : maxConfBps.hashCode);
+    // ignore: unnecessary_parenthesis
+    (minCoverageBps.hashCode) +
+    (minKeys.hashCode) +
+    (maxStaleSec.hashCode) +
+    (maxConfBps.hashCode);
 
   @override
   String toString() => 'GetVaultMarketOracleResponseRules[minCoverageBps=$minCoverageBps, minKeys=$minKeys, maxStaleSec=$maxStaleSec, maxConfBps=$maxConfBps]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'minCoverageBps'] = minCoverageBps;
-      json[r'minKeys'] = minKeys;
-      json[r'maxStaleSec'] = maxStaleSec;
-      json[r'maxConfBps'] = maxConfBps;
+      json[r'minCoverageBps'] = this.minCoverageBps;
+      json[r'minKeys'] = this.minKeys;
+      json[r'maxStaleSec'] = this.maxStaleSec;
+      json[r'maxConfBps'] = this.maxConfBps;
     return json;
   }
 
   /// Returns a new [GetVaultMarketOracleResponseRules] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketOracleResponseRules fromJson(dynamic value) {
+  static GetVaultMarketOracleResponseRules? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'minCoverageBps'), 'Required key "GetVaultMarketOracleResponseRules[minCoverageBps]" is missing from JSON.');
+        assert(json[r'minCoverageBps'] != null, 'Required key "GetVaultMarketOracleResponseRules[minCoverageBps]" has a null value in JSON.');
+        assert(json.containsKey(r'minKeys'), 'Required key "GetVaultMarketOracleResponseRules[minKeys]" is missing from JSON.');
+        assert(json[r'minKeys'] != null, 'Required key "GetVaultMarketOracleResponseRules[minKeys]" has a null value in JSON.');
+        assert(json.containsKey(r'maxStaleSec'), 'Required key "GetVaultMarketOracleResponseRules[maxStaleSec]" is missing from JSON.');
+        assert(json[r'maxStaleSec'] != null, 'Required key "GetVaultMarketOracleResponseRules[maxStaleSec]" has a null value in JSON.');
+        assert(json.containsKey(r'maxConfBps'), 'Required key "GetVaultMarketOracleResponseRules[maxConfBps]" is missing from JSON.');
+        assert(json[r'maxConfBps'] != null, 'Required key "GetVaultMarketOracleResponseRules[maxConfBps]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketOracleResponseRules(
-        minCoverageBps: json[r'minCoverageBps'] == null
-          ? null
-          : num.parse(json[r'minCoverageBps'].toString()),
-        minKeys: json[r'minKeys'] == null
-          ? null
-          : num.parse(json[r'minKeys'].toString()),
-        maxStaleSec: json[r'maxStaleSec'] == null
-          ? null
-          : num.parse(json[r'maxStaleSec'].toString()),
-        maxConfBps: json[r'maxConfBps'] == null
-          ? null
-          : num.parse(json[r'maxConfBps'].toString()),
+        minCoverageBps: num.parse('${json[r'minCoverageBps']}'),
+        minKeys: num.parse('${json[r'minKeys']}'),
+        maxStaleSec: num.parse('${json[r'maxStaleSec']}'),
+        maxConfBps: num.parse('${json[r'maxConfBps']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketOracleResponseRules> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketOracleResponseRules.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketOracleResponseRules>[];
+  static List<GetVaultMarketOracleResponseRules> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketOracleResponseRules>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketOracleResponseRules.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketOracleResponseRules> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketOracleResponseRules>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketOracleResponseRules.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketOracleResponseRules.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketOracleResponseRules-objects as value to a dart map
-  static Map<String, List<GetVaultMarketOracleResponseRules>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketOracleResponseRules>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketOracleResponseRules>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketOracleResponseRules.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketOracleResponseRules.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'minCoverageBps',
+    'minKeys',
+    'maxStaleSec',
+    'maxConfBps',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos {
   /// Returns a new [GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos] instance.
   GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos({
-    @required this.required_,
-    @required this.windowHours,
+    required this.required_,
+    required this.windowHours,
   });
 
   bool required_;
@@ -23,71 +23,95 @@ class GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos &&
-     other.required_ == required_ &&
-     other.windowHours == windowHours;
+    other.required_ == required_ &&
+    other.windowHours == windowHours;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (required_ == null ? 0 : required_.hashCode) +
-    (windowHours == null ? 0 : windowHours.hashCode);
+    // ignore: unnecessary_parenthesis
+    (required_.hashCode) +
+    (windowHours.hashCode);
 
   @override
   String toString() => 'GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos[required_=$required_, windowHours=$windowHours]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'required'] = required_;
-      json[r'windowHours'] = windowHours;
+      json[r'required'] = this.required_;
+      json[r'windowHours'] = this.windowHours;
     return json;
   }
 
   /// Returns a new [GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos fromJson(dynamic value) {
+  static GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'required'), 'Required key "GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos[required]" is missing from JSON.');
+        assert(json[r'required'] != null, 'Required key "GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos[required]" has a null value in JSON.');
+        assert(json.containsKey(r'windowHours'), 'Required key "GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos[windowHours]" is missing from JSON.');
+        assert(json[r'windowHours'] != null, 'Required key "GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos[windowHours]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos(
-        required_: mapValueOfType<bool>(json, r'required'),
-        windowHours: json[r'windowHours'] == null
-          ? null
-          : num.parse(json[r'windowHours'].toString()),
+        required_: mapValueOfType<bool>(json, r'required')!,
+        windowHours: num.parse('${json[r'windowHours']}'),
       );
     }
     return null;
   }
 
-  static List<GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos>[];
+  static List<GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos> mapFromJson(dynamic json) {
     final map = <String, GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos-objects as value to a dart map
-  static Map<String, List<GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerCatalogListingRentalResponseDataPolicyArrivalPhotos.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'required',
+    'windowHours',
+  };
 }
 

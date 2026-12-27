@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,16 +13,16 @@ part of openapi.api;
 class GetVaultMarketEntityByIdResponseSubaccounts {
   /// Returns a new [GetVaultMarketEntityByIdResponseSubaccounts] instance.
   GetVaultMarketEntityByIdResponseSubaccounts({
-    @required this.id,
-    @required this.accountId,
-    @required this.name,
+    required this.id,
+    required this.accountId,
+    required this.name,
     this.strategyTag,
-    @required this.status,
-    @required this.atCustodian,
-    this.limits,
-    @required this.effectiveLimits,
-    @required this.halted,
-    @required this.createdAt,
+    required this.status,
+    required this.atCustodian,
+    this.limits = const {},
+    required this.effectiveLimits,
+    required this.halted,
+    required this.createdAt,
   });
 
   String id;
@@ -31,13 +31,13 @@ class GetVaultMarketEntityByIdResponseSubaccounts {
 
   String name;
 
-  String strategyTag;
+  String? strategyTag;
 
   String status;
 
   bool atCustodian;
 
-  Map<String, Object> limits;
+  Map<String, Object>? limits;
 
   GetVaultMarketEntityByIdResponseEntityCaps effectiveLimits;
 
@@ -47,105 +47,153 @@ class GetVaultMarketEntityByIdResponseSubaccounts {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketEntityByIdResponseSubaccounts &&
-     other.id == id &&
-     other.accountId == accountId &&
-     other.name == name &&
-     other.strategyTag == strategyTag &&
-     other.status == status &&
-     other.atCustodian == atCustodian &&
-     other.limits == limits &&
-     other.effectiveLimits == effectiveLimits &&
-     other.halted == halted &&
-     other.createdAt == createdAt;
+    other.id == id &&
+    other.accountId == accountId &&
+    other.name == name &&
+    other.strategyTag == strategyTag &&
+    other.status == status &&
+    other.atCustodian == atCustodian &&
+    _deepEquality.equals(other.limits, limits) &&
+    other.effectiveLimits == effectiveLimits &&
+    other.halted == halted &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (accountId == null ? 0 : accountId.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (strategyTag == null ? 0 : strategyTag.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (atCustodian == null ? 0 : atCustodian.hashCode) +
-    (limits == null ? 0 : limits.hashCode) +
-    (effectiveLimits == null ? 0 : effectiveLimits.hashCode) +
-    (halted == null ? 0 : halted.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (accountId.hashCode) +
+    (name.hashCode) +
+    (strategyTag == null ? 0 : strategyTag!.hashCode) +
+    (status.hashCode) +
+    (atCustodian.hashCode) +
+    (limits == null ? 0 : limits!.hashCode) +
+    (effectiveLimits.hashCode) +
+    (halted.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'GetVaultMarketEntityByIdResponseSubaccounts[id=$id, accountId=$accountId, name=$name, strategyTag=$strategyTag, status=$status, atCustodian=$atCustodian, limits=$limits, effectiveLimits=$effectiveLimits, halted=$halted, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'accountId'] = accountId;
-      json[r'name'] = name;
-    if (strategyTag != null) {
-      json[r'strategyTag'] = strategyTag;
+      json[r'id'] = this.id;
+      json[r'accountId'] = this.accountId;
+      json[r'name'] = this.name;
+    if (this.strategyTag != null) {
+      json[r'strategyTag'] = this.strategyTag;
+    } else {
+      json[r'strategyTag'] = null;
     }
-      json[r'status'] = status;
-      json[r'atCustodian'] = atCustodian;
-    if (limits != null) {
-      json[r'limits'] = limits;
+      json[r'status'] = this.status;
+      json[r'atCustodian'] = this.atCustodian;
+    if (this.limits != null) {
+      json[r'limits'] = this.limits;
+    } else {
+      json[r'limits'] = null;
     }
-      json[r'effectiveLimits'] = effectiveLimits;
-      json[r'halted'] = halted;
-      json[r'createdAt'] = createdAt;
+      json[r'effectiveLimits'] = this.effectiveLimits;
+      json[r'halted'] = this.halted;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [GetVaultMarketEntityByIdResponseSubaccounts] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketEntityByIdResponseSubaccounts fromJson(dynamic value) {
+  static GetVaultMarketEntityByIdResponseSubaccounts? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[id]" has a null value in JSON.');
+        assert(json.containsKey(r'accountId'), 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[accountId]" is missing from JSON.');
+        assert(json[r'accountId'] != null, 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[accountId]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[name]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[status]" has a null value in JSON.');
+        assert(json.containsKey(r'atCustodian'), 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[atCustodian]" is missing from JSON.');
+        assert(json[r'atCustodian'] != null, 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[atCustodian]" has a null value in JSON.');
+        assert(json.containsKey(r'effectiveLimits'), 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[effectiveLimits]" is missing from JSON.');
+        assert(json[r'effectiveLimits'] != null, 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[effectiveLimits]" has a null value in JSON.');
+        assert(json.containsKey(r'halted'), 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[halted]" is missing from JSON.');
+        assert(json[r'halted'] != null, 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[halted]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "GetVaultMarketEntityByIdResponseSubaccounts[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketEntityByIdResponseSubaccounts(
-        id: mapValueOfType<String>(json, r'id'),
-        accountId: mapValueOfType<String>(json, r'accountId'),
-        name: mapValueOfType<String>(json, r'name'),
+        id: mapValueOfType<String>(json, r'id')!,
+        accountId: mapValueOfType<String>(json, r'accountId')!,
+        name: mapValueOfType<String>(json, r'name')!,
         strategyTag: mapValueOfType<String>(json, r'strategyTag'),
-        status: mapValueOfType<String>(json, r'status'),
-        atCustodian: mapValueOfType<bool>(json, r'atCustodian'),
-        limits: mapValueOfType<Map<String, Object>>(json, r'limits'),
-        effectiveLimits: GetVaultMarketEntityByIdResponseEntityCaps.fromJson(json[r'effectiveLimits']),
-        halted: mapValueOfType<bool>(json, r'halted'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        status: mapValueOfType<String>(json, r'status')!,
+        atCustodian: mapValueOfType<bool>(json, r'atCustodian')!,
+        limits: mapCastOfType<String, Object>(json, r'limits') ?? const {},
+        effectiveLimits: GetVaultMarketEntityByIdResponseEntityCaps.fromJson(json[r'effectiveLimits'])!,
+        halted: mapValueOfType<bool>(json, r'halted')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketEntityByIdResponseSubaccounts> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketEntityByIdResponseSubaccounts.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketEntityByIdResponseSubaccounts>[];
+  static List<GetVaultMarketEntityByIdResponseSubaccounts> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketEntityByIdResponseSubaccounts>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketEntityByIdResponseSubaccounts.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketEntityByIdResponseSubaccounts> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketEntityByIdResponseSubaccounts>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketEntityByIdResponseSubaccounts.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketEntityByIdResponseSubaccounts.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketEntityByIdResponseSubaccounts-objects as value to a dart map
-  static Map<String, List<GetVaultMarketEntityByIdResponseSubaccounts>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketEntityByIdResponseSubaccounts>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketEntityByIdResponseSubaccounts>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketEntityByIdResponseSubaccounts.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketEntityByIdResponseSubaccounts.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'accountId',
+    'name',
+    'status',
+    'atCustodian',
+    'effectiveLimits',
+    'halted',
+    'createdAt',
+  };
 }
 

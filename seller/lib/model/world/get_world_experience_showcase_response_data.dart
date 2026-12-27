@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -23,31 +23,43 @@ class GetWorldExperienceShowcaseResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldExperienceShowcaseResponseData &&
-     other.showcase == showcase &&
-     other.candidates == candidates;
+    _deepEquality.equals(other.showcase, showcase) &&
+    _deepEquality.equals(other.candidates, candidates);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (showcase == null ? 0 : showcase.hashCode) +
-    (candidates == null ? 0 : candidates.hashCode);
+    // ignore: unnecessary_parenthesis
+    (showcase.hashCode) +
+    (candidates.hashCode);
 
   @override
   String toString() => 'GetWorldExperienceShowcaseResponseData[showcase=$showcase, candidates=$candidates]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'showcase'] = showcase;
-      json[r'candidates'] = candidates;
+      json[r'showcase'] = this.showcase;
+      json[r'candidates'] = this.candidates;
     return json;
   }
 
   /// Returns a new [GetWorldExperienceShowcaseResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldExperienceShowcaseResponseData fromJson(dynamic value) {
+  static GetWorldExperienceShowcaseResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'showcase'), 'Required key "GetWorldExperienceShowcaseResponseData[showcase]" is missing from JSON.');
+        assert(json[r'showcase'] != null, 'Required key "GetWorldExperienceShowcaseResponseData[showcase]" has a null value in JSON.');
+        assert(json.containsKey(r'candidates'), 'Required key "GetWorldExperienceShowcaseResponseData[candidates]" is missing from JSON.');
+        assert(json[r'candidates'] != null, 'Required key "GetWorldExperienceShowcaseResponseData[candidates]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldExperienceShowcaseResponseData(
         showcase: GetWorldExperienceShowcaseResponseDataShowcase.listFromJson(json[r'showcase']),
         candidates: GetWorldExperienceShowcaseResponseDataShowcase.listFromJson(json[r'candidates']),
@@ -56,36 +68,50 @@ class GetWorldExperienceShowcaseResponseData {
     return null;
   }
 
-  static List<GetWorldExperienceShowcaseResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldExperienceShowcaseResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldExperienceShowcaseResponseData>[];
+  static List<GetWorldExperienceShowcaseResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldExperienceShowcaseResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldExperienceShowcaseResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldExperienceShowcaseResponseData> mapFromJson(dynamic json) {
     final map = <String, GetWorldExperienceShowcaseResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldExperienceShowcaseResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldExperienceShowcaseResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldExperienceShowcaseResponseData-objects as value to a dart map
-  static Map<String, List<GetWorldExperienceShowcaseResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldExperienceShowcaseResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldExperienceShowcaseResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldExperienceShowcaseResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldExperienceShowcaseResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'showcase',
+    'candidates',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,74 +13,95 @@ part of openapi.api;
 class GetWorldExperienceDataUsageResponseDataMessaging {
   /// Returns a new [GetWorldExperienceDataUsageResponseDataMessaging] instance.
   GetWorldExperienceDataUsageResponseDataMessaging({
-    @required this.publishesPerMinute,
+    required this.publishesPerMinute,
   });
 
   num publishesPerMinute;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldExperienceDataUsageResponseDataMessaging &&
-     other.publishesPerMinute == publishesPerMinute;
+    other.publishesPerMinute == publishesPerMinute;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (publishesPerMinute == null ? 0 : publishesPerMinute.hashCode);
+    // ignore: unnecessary_parenthesis
+    (publishesPerMinute.hashCode);
 
   @override
   String toString() => 'GetWorldExperienceDataUsageResponseDataMessaging[publishesPerMinute=$publishesPerMinute]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'publishesPerMinute'] = publishesPerMinute;
+      json[r'publishesPerMinute'] = this.publishesPerMinute;
     return json;
   }
 
   /// Returns a new [GetWorldExperienceDataUsageResponseDataMessaging] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldExperienceDataUsageResponseDataMessaging fromJson(dynamic value) {
+  static GetWorldExperienceDataUsageResponseDataMessaging? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'publishesPerMinute'), 'Required key "GetWorldExperienceDataUsageResponseDataMessaging[publishesPerMinute]" is missing from JSON.');
+        assert(json[r'publishesPerMinute'] != null, 'Required key "GetWorldExperienceDataUsageResponseDataMessaging[publishesPerMinute]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldExperienceDataUsageResponseDataMessaging(
-        publishesPerMinute: json[r'publishesPerMinute'] == null
-          ? null
-          : num.parse(json[r'publishesPerMinute'].toString()),
+        publishesPerMinute: num.parse('${json[r'publishesPerMinute']}'),
       );
     }
     return null;
   }
 
-  static List<GetWorldExperienceDataUsageResponseDataMessaging> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldExperienceDataUsageResponseDataMessaging.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldExperienceDataUsageResponseDataMessaging>[];
+  static List<GetWorldExperienceDataUsageResponseDataMessaging> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldExperienceDataUsageResponseDataMessaging>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldExperienceDataUsageResponseDataMessaging.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldExperienceDataUsageResponseDataMessaging> mapFromJson(dynamic json) {
     final map = <String, GetWorldExperienceDataUsageResponseDataMessaging>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldExperienceDataUsageResponseDataMessaging.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldExperienceDataUsageResponseDataMessaging.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldExperienceDataUsageResponseDataMessaging-objects as value to a dart map
-  static Map<String, List<GetWorldExperienceDataUsageResponseDataMessaging>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldExperienceDataUsageResponseDataMessaging>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldExperienceDataUsageResponseDataMessaging>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldExperienceDataUsageResponseDataMessaging.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldExperienceDataUsageResponseDataMessaging.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'publishesPerMinute',
+  };
 }
 

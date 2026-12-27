@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,14 +13,14 @@ part of openapi.api;
 class ListBuyerLoyaltyItem {
   /// Returns a new [ListBuyerLoyaltyItem] instance.
   ListBuyerLoyaltyItem({
-    @required this.clubId,
-    @required this.sellerUserId,
-    @required this.sellerName,
-    this.store,
-    @required this.name,
+    required this.clubId,
+    required this.sellerUserId,
+    required this.sellerName,
+    this.store = const {},
+    required this.name,
     this.description,
-    @required this.qualification,
-    @required this.joinMode,
+    required this.qualification,
+    required this.joinMode,
     this.tiers = const [],
     this.member,
   });
@@ -31,11 +31,11 @@ class ListBuyerLoyaltyItem {
 
   String sellerName;
 
-  Map<String, Object> store;
+  Map<String, Object>? store;
 
   String name;
 
-  String description;
+  String? description;
 
   ListBuyerLoyaltyItemQualificationEnum qualification;
 
@@ -43,55 +43,61 @@ class ListBuyerLoyaltyItem {
 
   List<GetBuyerSellerLoyaltyResponseDataMemberNextTier> tiers;
 
-  GetBuyerSellerLoyaltyResponseDataMember member;
+  GetBuyerSellerLoyaltyResponseDataMember? member;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListBuyerLoyaltyItem &&
-     other.clubId == clubId &&
-     other.sellerUserId == sellerUserId &&
-     other.sellerName == sellerName &&
-     other.store == store &&
-     other.name == name &&
-     other.description == description &&
-     other.qualification == qualification &&
-     other.joinMode == joinMode &&
-     other.tiers == tiers &&
-     other.member == member;
+    other.clubId == clubId &&
+    other.sellerUserId == sellerUserId &&
+    other.sellerName == sellerName &&
+    _deepEquality.equals(other.store, store) &&
+    other.name == name &&
+    other.description == description &&
+    other.qualification == qualification &&
+    other.joinMode == joinMode &&
+    _deepEquality.equals(other.tiers, tiers) &&
+    other.member == member;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (clubId == null ? 0 : clubId.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (sellerName == null ? 0 : sellerName.hashCode) +
-    (store == null ? 0 : store.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (qualification == null ? 0 : qualification.hashCode) +
-    (joinMode == null ? 0 : joinMode.hashCode) +
-    (tiers == null ? 0 : tiers.hashCode) +
-    (member == null ? 0 : member.hashCode);
+    // ignore: unnecessary_parenthesis
+    (clubId.hashCode) +
+    (sellerUserId.hashCode) +
+    (sellerName.hashCode) +
+    (store == null ? 0 : store!.hashCode) +
+    (name.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (qualification.hashCode) +
+    (joinMode.hashCode) +
+    (tiers.hashCode) +
+    (member == null ? 0 : member!.hashCode);
 
   @override
   String toString() => 'ListBuyerLoyaltyItem[clubId=$clubId, sellerUserId=$sellerUserId, sellerName=$sellerName, store=$store, name=$name, description=$description, qualification=$qualification, joinMode=$joinMode, tiers=$tiers, member=$member]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'clubId'] = clubId;
-      json[r'sellerUserId'] = sellerUserId;
-      json[r'sellerName'] = sellerName;
-    if (store != null) {
-      json[r'store'] = store;
+      json[r'clubId'] = this.clubId;
+      json[r'sellerUserId'] = this.sellerUserId;
+      json[r'sellerName'] = this.sellerName;
+    if (this.store != null) {
+      json[r'store'] = this.store;
+    } else {
+      json[r'store'] = null;
     }
-      json[r'name'] = name;
-    if (description != null) {
-      json[r'description'] = description;
+      json[r'name'] = this.name;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-      json[r'qualification'] = qualification;
-      json[r'joinMode'] = joinMode;
-      json[r'tiers'] = tiers;
-    if (member != null) {
-      json[r'member'] = member;
+      json[r'qualification'] = this.qualification;
+      json[r'joinMode'] = this.joinMode;
+      json[r'tiers'] = this.tiers;
+    if (this.member != null) {
+      json[r'member'] = this.member;
+    } else {
+      json[r'member'] = null;
     }
     return json;
   }
@@ -99,18 +105,40 @@ class ListBuyerLoyaltyItem {
   /// Returns a new [ListBuyerLoyaltyItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListBuyerLoyaltyItem fromJson(dynamic value) {
+  static ListBuyerLoyaltyItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'clubId'), 'Required key "ListBuyerLoyaltyItem[clubId]" is missing from JSON.');
+        assert(json[r'clubId'] != null, 'Required key "ListBuyerLoyaltyItem[clubId]" has a null value in JSON.');
+        assert(json.containsKey(r'sellerUserId'), 'Required key "ListBuyerLoyaltyItem[sellerUserId]" is missing from JSON.');
+        assert(json[r'sellerUserId'] != null, 'Required key "ListBuyerLoyaltyItem[sellerUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'sellerName'), 'Required key "ListBuyerLoyaltyItem[sellerName]" is missing from JSON.');
+        assert(json[r'sellerName'] != null, 'Required key "ListBuyerLoyaltyItem[sellerName]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListBuyerLoyaltyItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListBuyerLoyaltyItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'qualification'), 'Required key "ListBuyerLoyaltyItem[qualification]" is missing from JSON.');
+        assert(json[r'qualification'] != null, 'Required key "ListBuyerLoyaltyItem[qualification]" has a null value in JSON.');
+        assert(json.containsKey(r'joinMode'), 'Required key "ListBuyerLoyaltyItem[joinMode]" is missing from JSON.');
+        assert(json[r'joinMode'] != null, 'Required key "ListBuyerLoyaltyItem[joinMode]" has a null value in JSON.');
+        assert(json.containsKey(r'tiers'), 'Required key "ListBuyerLoyaltyItem[tiers]" is missing from JSON.');
+        assert(json[r'tiers'] != null, 'Required key "ListBuyerLoyaltyItem[tiers]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListBuyerLoyaltyItem(
-        clubId: mapValueOfType<String>(json, r'clubId'),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
-        sellerName: mapValueOfType<String>(json, r'sellerName'),
-        store: mapValueOfType<Map<String, Object>>(json, r'store'),
-        name: mapValueOfType<String>(json, r'name'),
+        clubId: mapValueOfType<String>(json, r'clubId')!,
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId')!,
+        sellerName: mapValueOfType<String>(json, r'sellerName')!,
+        store: mapCastOfType<String, Object>(json, r'store') ?? const {},
+        name: mapValueOfType<String>(json, r'name')!,
         description: mapValueOfType<String>(json, r'description'),
-        qualification: ListBuyerLoyaltyItemQualificationEnum.fromJson(json[r'qualification']),
-        joinMode: mapValueOfType<String>(json, r'joinMode'),
+        qualification: ListBuyerLoyaltyItemQualificationEnum.fromJson(json[r'qualification'])!,
+        joinMode: mapValueOfType<String>(json, r'joinMode')!,
         tiers: GetBuyerSellerLoyaltyResponseDataMemberNextTier.listFromJson(json[r'tiers']),
         member: GetBuyerSellerLoyaltyResponseDataMember.fromJson(json[r'member']),
       );
@@ -118,70 +146,95 @@ class ListBuyerLoyaltyItem {
     return null;
   }
 
-  static List<ListBuyerLoyaltyItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListBuyerLoyaltyItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListBuyerLoyaltyItem>[];
+  static List<ListBuyerLoyaltyItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListBuyerLoyaltyItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListBuyerLoyaltyItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListBuyerLoyaltyItem> mapFromJson(dynamic json) {
     final map = <String, ListBuyerLoyaltyItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListBuyerLoyaltyItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListBuyerLoyaltyItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListBuyerLoyaltyItem-objects as value to a dart map
-  static Map<String, List<ListBuyerLoyaltyItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListBuyerLoyaltyItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListBuyerLoyaltyItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListBuyerLoyaltyItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListBuyerLoyaltyItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'clubId',
+    'sellerUserId',
+    'sellerName',
+    'name',
+    'qualification',
+    'joinMode',
+    'tiers',
+  };
 }
 
 
-class ListBuyerLoyaltyItemQualificationEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListBuyerLoyaltyItemQualificationEnum._(this.value);
+enum ListBuyerLoyaltyItemQualificationEnum {
+  orders._(r'orders'),
+  points._(r'points'),
+  spend._(r'spend'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListBuyerLoyaltyItemQualificationEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const orders = ListBuyerLoyaltyItemQualificationEnum._(r'orders');
-  static const points = ListBuyerLoyaltyItemQualificationEnum._(r'points');
-  static const spend = ListBuyerLoyaltyItemQualificationEnum._(r'spend');
+  /// Returns the instance of [ListBuyerLoyaltyItemQualificationEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListBuyerLoyaltyItemQualificationEnum? fromJson(dynamic value) => ListBuyerLoyaltyItemQualificationEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListBuyerLoyaltyItemQualificationEnum].
-  static const values = <ListBuyerLoyaltyItemQualificationEnum>[
-    orders,
-    points,
-    spend,
-  ];
-
-  static ListBuyerLoyaltyItemQualificationEnum fromJson(dynamic value) =>
-    ListBuyerLoyaltyItemQualificationEnumTypeTransformer().decode(value);
-
-  static List<ListBuyerLoyaltyItemQualificationEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListBuyerLoyaltyItemQualificationEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListBuyerLoyaltyItemQualificationEnum>[];
+  /// Returns a [List] containing instances of [ListBuyerLoyaltyItemQualificationEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListBuyerLoyaltyItemQualificationEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListBuyerLoyaltyItemQualificationEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListBuyerLoyaltyItemQualificationEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListBuyerLoyaltyItemQualificationEnum] to String,
@@ -191,9 +244,10 @@ class ListBuyerLoyaltyItemQualificationEnumTypeTransformer {
 
   const ListBuyerLoyaltyItemQualificationEnumTypeTransformer._();
 
-  String encode(ListBuyerLoyaltyItemQualificationEnum data) => data.value;
+  String encode(ListBuyerLoyaltyItemQualificationEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListBuyerLoyaltyItemQualificationEnum.
+  /// Returns the instance of [ListBuyerLoyaltyItemQualificationEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -201,14 +255,17 @@ class ListBuyerLoyaltyItemQualificationEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListBuyerLoyaltyItemQualificationEnum decode(dynamic data, {bool allowNull}) {
+  ListBuyerLoyaltyItemQualificationEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListBuyerLoyaltyItemQualificationEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'orders': return ListBuyerLoyaltyItemQualificationEnum.orders;
         case r'points': return ListBuyerLoyaltyItemQualificationEnum.points;
         case r'spend': return ListBuyerLoyaltyItemQualificationEnum.spend;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -216,8 +273,8 @@ class ListBuyerLoyaltyItemQualificationEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListBuyerLoyaltyItemQualificationEnumTypeTransformer] instance.
-  static ListBuyerLoyaltyItemQualificationEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListBuyerLoyaltyItemQualificationEnumTypeTransformer? _instance;
 }
 
 

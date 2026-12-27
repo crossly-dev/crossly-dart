@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,19 +14,19 @@ class GetVaultMarketShareInvestorResponseInvestorOfferings {
   /// Returns a new [GetVaultMarketShareInvestorResponseInvestorOfferings] instance.
   GetVaultMarketShareInvestorResponseInvestorOfferings({
     this.limitCents,
-    @required this.usedCents,
+    required this.usedCents,
     this.headroomCents,
-    @required this.source_,
-    @required this.seriesId,
-    @required this.code,
+    required this.source_,
+    required this.seriesId,
+    required this.code,
   });
 
   /// Null = no limit (accredited).
-  num limitCents;
+  num? limitCents;
 
   num usedCents;
 
-  num headroomCents;
+  num? headroomCents;
 
   GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum source_;
 
@@ -36,129 +36,169 @@ class GetVaultMarketShareInvestorResponseInvestorOfferings {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketShareInvestorResponseInvestorOfferings &&
-     other.limitCents == limitCents &&
-     other.usedCents == usedCents &&
-     other.headroomCents == headroomCents &&
-     other.source_ == source_ &&
-     other.seriesId == seriesId &&
-     other.code == code;
+    other.limitCents == limitCents &&
+    other.usedCents == usedCents &&
+    other.headroomCents == headroomCents &&
+    other.source_ == source_ &&
+    other.seriesId == seriesId &&
+    other.code == code;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (limitCents == null ? 0 : limitCents.hashCode) +
-    (usedCents == null ? 0 : usedCents.hashCode) +
-    (headroomCents == null ? 0 : headroomCents.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (seriesId == null ? 0 : seriesId.hashCode) +
-    (code == null ? 0 : code.hashCode);
+    // ignore: unnecessary_parenthesis
+    (limitCents == null ? 0 : limitCents!.hashCode) +
+    (usedCents.hashCode) +
+    (headroomCents == null ? 0 : headroomCents!.hashCode) +
+    (source_.hashCode) +
+    (seriesId.hashCode) +
+    (code.hashCode);
 
   @override
   String toString() => 'GetVaultMarketShareInvestorResponseInvestorOfferings[limitCents=$limitCents, usedCents=$usedCents, headroomCents=$headroomCents, source_=$source_, seriesId=$seriesId, code=$code]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (limitCents != null) {
-      json[r'limitCents'] = limitCents;
+    if (this.limitCents != null) {
+      json[r'limitCents'] = this.limitCents;
+    } else {
+      json[r'limitCents'] = null;
     }
-      json[r'usedCents'] = usedCents;
-    if (headroomCents != null) {
-      json[r'headroomCents'] = headroomCents;
+      json[r'usedCents'] = this.usedCents;
+    if (this.headroomCents != null) {
+      json[r'headroomCents'] = this.headroomCents;
+    } else {
+      json[r'headroomCents'] = null;
     }
-      json[r'source'] = source_;
-      json[r'seriesId'] = seriesId;
-      json[r'code'] = code;
+      json[r'source'] = this.source_;
+      json[r'seriesId'] = this.seriesId;
+      json[r'code'] = this.code;
     return json;
   }
 
   /// Returns a new [GetVaultMarketShareInvestorResponseInvestorOfferings] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketShareInvestorResponseInvestorOfferings fromJson(dynamic value) {
+  static GetVaultMarketShareInvestorResponseInvestorOfferings? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'usedCents'), 'Required key "GetVaultMarketShareInvestorResponseInvestorOfferings[usedCents]" is missing from JSON.');
+        assert(json[r'usedCents'] != null, 'Required key "GetVaultMarketShareInvestorResponseInvestorOfferings[usedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "GetVaultMarketShareInvestorResponseInvestorOfferings[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "GetVaultMarketShareInvestorResponseInvestorOfferings[source]" has a null value in JSON.');
+        assert(json.containsKey(r'seriesId'), 'Required key "GetVaultMarketShareInvestorResponseInvestorOfferings[seriesId]" is missing from JSON.');
+        assert(json[r'seriesId'] != null, 'Required key "GetVaultMarketShareInvestorResponseInvestorOfferings[seriesId]" has a null value in JSON.');
+        assert(json.containsKey(r'code'), 'Required key "GetVaultMarketShareInvestorResponseInvestorOfferings[code]" is missing from JSON.');
+        assert(json[r'code'] != null, 'Required key "GetVaultMarketShareInvestorResponseInvestorOfferings[code]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketShareInvestorResponseInvestorOfferings(
         limitCents: json[r'limitCents'] == null
-          ? null
-          : num.parse(json[r'limitCents'].toString()),
-        usedCents: json[r'usedCents'] == null
-          ? null
-          : num.parse(json[r'usedCents'].toString()),
+            ? null
+            : num.parse('${json[r'limitCents']}'),
+        usedCents: num.parse('${json[r'usedCents']}'),
         headroomCents: json[r'headroomCents'] == null
-          ? null
-          : num.parse(json[r'headroomCents'].toString()),
-        source_: GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum.fromJson(json[r'source']),
-        seriesId: mapValueOfType<String>(json, r'seriesId'),
-        code: mapValueOfType<String>(json, r'code'),
+            ? null
+            : num.parse('${json[r'headroomCents']}'),
+        source_: GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum.fromJson(json[r'source'])!,
+        seriesId: mapValueOfType<String>(json, r'seriesId')!,
+        code: mapValueOfType<String>(json, r'code')!,
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketShareInvestorResponseInvestorOfferings> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketShareInvestorResponseInvestorOfferings.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketShareInvestorResponseInvestorOfferings>[];
+  static List<GetVaultMarketShareInvestorResponseInvestorOfferings> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketShareInvestorResponseInvestorOfferings>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketShareInvestorResponseInvestorOfferings.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketShareInvestorResponseInvestorOfferings> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketShareInvestorResponseInvestorOfferings>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketShareInvestorResponseInvestorOfferings.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketShareInvestorResponseInvestorOfferings.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketShareInvestorResponseInvestorOfferings-objects as value to a dart map
-  static Map<String, List<GetVaultMarketShareInvestorResponseInvestorOfferings>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketShareInvestorResponseInvestorOfferings>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketShareInvestorResponseInvestorOfferings>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketShareInvestorResponseInvestorOfferings.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketShareInvestorResponseInvestorOfferings.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'usedCents',
+    'source',
+    'seriesId',
+    'code',
+  };
 }
 
 
-class GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum._(this.value);
+enum GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum {
+  accredited._(r'accredited'),
+  brokerDealer._(r'broker_dealer'),
+  attestation._(r'attestation'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const accredited = GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum._(r'accredited');
-  static const brokerDealer = GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum._(r'broker_dealer');
-  static const attestation = GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum._(r'attestation');
+  /// Returns the instance of [GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum? fromJson(dynamic value) => GetVaultMarketShareInvestorResponseInvestorOfferingsSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum].
-  static const values = <GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum>[
-    accredited,
-    brokerDealer,
-    attestation,
-  ];
-
-  static GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum fromJson(dynamic value) =>
-    GetVaultMarketShareInvestorResponseInvestorOfferingsSource_EnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum] to String,
@@ -168,9 +208,10 @@ class GetVaultMarketShareInvestorResponseInvestorOfferingsSource_EnumTypeTransfo
 
   const GetVaultMarketShareInvestorResponseInvestorOfferingsSource_EnumTypeTransformer._();
 
-  String encode(GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum data) => data.value;
+  String encode(GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum.
+  /// Returns the instance of [GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -178,14 +219,17 @@ class GetVaultMarketShareInvestorResponseInvestorOfferingsSource_EnumTypeTransfo
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'accredited': return GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum.accredited;
         case r'broker_dealer': return GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum.brokerDealer;
         case r'attestation': return GetVaultMarketShareInvestorResponseInvestorOfferingsSource_Enum.attestation;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -193,8 +237,8 @@ class GetVaultMarketShareInvestorResponseInvestorOfferingsSource_EnumTypeTransfo
     return null;
   }
 
-  /// Singleton [GetVaultMarketShareInvestorResponseInvestorOfferingsSource_EnumTypeTransformer] instance.
-  static GetVaultMarketShareInvestorResponseInvestorOfferingsSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketShareInvestorResponseInvestorOfferingsSource_EnumTypeTransformer? _instance;
 }
 
 

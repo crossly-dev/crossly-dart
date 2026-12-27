@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,40 +11,44 @@
 part of openapi.api;
 
 
-class UpdateVaultMarketPartnerMeRequestServicesItem {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateVaultMarketPartnerMeRequestServicesItem._(this.value);
+enum UpdateVaultMarketPartnerMeRequestServicesItem {
+  consignment._(r'consignment'),
+  photography._(r'photography'),
+  authentication._(r'authentication'),
+  walkIn._(r'walk_in'),
+  gradingPrep._(r'grading_prep'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateVaultMarketPartnerMeRequestServicesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const consignment = UpdateVaultMarketPartnerMeRequestServicesItem._(r'consignment');
-  static const photography = UpdateVaultMarketPartnerMeRequestServicesItem._(r'photography');
-  static const authentication = UpdateVaultMarketPartnerMeRequestServicesItem._(r'authentication');
-  static const walkIn = UpdateVaultMarketPartnerMeRequestServicesItem._(r'walk_in');
-  static const gradingPrep = UpdateVaultMarketPartnerMeRequestServicesItem._(r'grading_prep');
+  /// Returns the instance of [UpdateVaultMarketPartnerMeRequestServicesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateVaultMarketPartnerMeRequestServicesItem? fromJson(dynamic value) => UpdateVaultMarketPartnerMeRequestServicesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateVaultMarketPartnerMeRequestServicesItem].
-  static const values = <UpdateVaultMarketPartnerMeRequestServicesItem>[
-    consignment,
-    photography,
-    authentication,
-    walkIn,
-    gradingPrep,
-  ];
-
-  static UpdateVaultMarketPartnerMeRequestServicesItem fromJson(dynamic value) =>
-    UpdateVaultMarketPartnerMeRequestServicesItemTypeTransformer().decode(value);
-
-  static List<UpdateVaultMarketPartnerMeRequestServicesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateVaultMarketPartnerMeRequestServicesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateVaultMarketPartnerMeRequestServicesItem>[];
+  /// Returns a [List] containing instances of [UpdateVaultMarketPartnerMeRequestServicesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateVaultMarketPartnerMeRequestServicesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateVaultMarketPartnerMeRequestServicesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateVaultMarketPartnerMeRequestServicesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateVaultMarketPartnerMeRequestServicesItem] to String,
@@ -54,9 +58,11 @@ class UpdateVaultMarketPartnerMeRequestServicesItemTypeTransformer {
 
   const UpdateVaultMarketPartnerMeRequestServicesItemTypeTransformer._();
 
-  String encode(UpdateVaultMarketPartnerMeRequestServicesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(UpdateVaultMarketPartnerMeRequestServicesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateVaultMarketPartnerMeRequestServicesItem.
+  /// Returns the instance of [UpdateVaultMarketPartnerMeRequestServicesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -64,16 +70,19 @@ class UpdateVaultMarketPartnerMeRequestServicesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateVaultMarketPartnerMeRequestServicesItem decode(dynamic data, {bool allowNull}) {
+  UpdateVaultMarketPartnerMeRequestServicesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateVaultMarketPartnerMeRequestServicesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'consignment': return UpdateVaultMarketPartnerMeRequestServicesItem.consignment;
         case r'photography': return UpdateVaultMarketPartnerMeRequestServicesItem.photography;
         case r'authentication': return UpdateVaultMarketPartnerMeRequestServicesItem.authentication;
         case r'walk_in': return UpdateVaultMarketPartnerMeRequestServicesItem.walkIn;
         case r'grading_prep': return UpdateVaultMarketPartnerMeRequestServicesItem.gradingPrep;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -81,7 +90,7 @@ class UpdateVaultMarketPartnerMeRequestServicesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateVaultMarketPartnerMeRequestServicesItemTypeTransformer] instance.
-  static UpdateVaultMarketPartnerMeRequestServicesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateVaultMarketPartnerMeRequestServicesItemTypeTransformer? _instance;
 }
 

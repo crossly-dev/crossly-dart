@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetBookTransactionResponseData {
   /// Returns a new [GetBookTransactionResponseData] instance.
   GetBookTransactionResponseData({
-    @required this.page,
-    @required this.range,
-    @required this.totals,
+    required this.page,
+    required this.range,
+    required this.totals,
     this.rows = const [],
   });
 
@@ -29,77 +29,109 @@ class GetBookTransactionResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBookTransactionResponseData &&
-     other.page == page &&
-     other.range == range &&
-     other.totals == totals &&
-     other.rows == rows;
+    other.page == page &&
+    other.range == range &&
+    other.totals == totals &&
+    _deepEquality.equals(other.rows, rows);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (page == null ? 0 : page.hashCode) +
-    (range == null ? 0 : range.hashCode) +
-    (totals == null ? 0 : totals.hashCode) +
-    (rows == null ? 0 : rows.hashCode);
+    // ignore: unnecessary_parenthesis
+    (page.hashCode) +
+    (range.hashCode) +
+    (totals.hashCode) +
+    (rows.hashCode);
 
   @override
   String toString() => 'GetBookTransactionResponseData[page=$page, range=$range, totals=$totals, rows=$rows]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'page'] = page;
-      json[r'range'] = range;
-      json[r'totals'] = totals;
-      json[r'rows'] = rows;
+      json[r'page'] = this.page;
+      json[r'range'] = this.range;
+      json[r'totals'] = this.totals;
+      json[r'rows'] = this.rows;
     return json;
   }
 
   /// Returns a new [GetBookTransactionResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBookTransactionResponseData fromJson(dynamic value) {
+  static GetBookTransactionResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'page'), 'Required key "GetBookTransactionResponseData[page]" is missing from JSON.');
+        assert(json[r'page'] != null, 'Required key "GetBookTransactionResponseData[page]" has a null value in JSON.');
+        assert(json.containsKey(r'range'), 'Required key "GetBookTransactionResponseData[range]" is missing from JSON.');
+        assert(json[r'range'] != null, 'Required key "GetBookTransactionResponseData[range]" has a null value in JSON.');
+        assert(json.containsKey(r'totals'), 'Required key "GetBookTransactionResponseData[totals]" is missing from JSON.');
+        assert(json[r'totals'] != null, 'Required key "GetBookTransactionResponseData[totals]" has a null value in JSON.');
+        assert(json.containsKey(r'rows'), 'Required key "GetBookTransactionResponseData[rows]" is missing from JSON.');
+        assert(json[r'rows'] != null, 'Required key "GetBookTransactionResponseData[rows]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBookTransactionResponseData(
-        page: GetAnalyticExperimentResponseDataPage.fromJson(json[r'page']),
-        range: GetBookExpenseResponseDataRange.fromJson(json[r'range']),
-        totals: GetBookTransactionResponseDataTotals.fromJson(json[r'totals']),
+        page: GetAnalyticExperimentResponseDataPage.fromJson(json[r'page'])!,
+        range: GetBookExpenseResponseDataRange.fromJson(json[r'range'])!,
+        totals: GetBookTransactionResponseDataTotals.fromJson(json[r'totals'])!,
         rows: GetBookTransactionResponseDataRows.listFromJson(json[r'rows']),
       );
     }
     return null;
   }
 
-  static List<GetBookTransactionResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBookTransactionResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBookTransactionResponseData>[];
+  static List<GetBookTransactionResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBookTransactionResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBookTransactionResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBookTransactionResponseData> mapFromJson(dynamic json) {
     final map = <String, GetBookTransactionResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBookTransactionResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBookTransactionResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBookTransactionResponseData-objects as value to a dart map
-  static Map<String, List<GetBookTransactionResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBookTransactionResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBookTransactionResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBookTransactionResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBookTransactionResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'page',
+    'range',
+    'totals',
+    'rows',
+  };
 }
 

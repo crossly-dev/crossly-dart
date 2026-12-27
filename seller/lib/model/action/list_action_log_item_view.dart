@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,28 +13,28 @@ part of openapi.api;
 class ListActionLogItemView {
   /// Returns a new [ListActionLogItemView] instance.
   ListActionLogItemView({
-    @required this.key,
-    @required this.area,
-    @required this.areaLabel,
-    @required this.title,
+    required this.key,
+    required this.area,
+    required this.areaLabel,
+    required this.title,
     this.subtitle,
     this.thumbUrl,
     this.subjectLink,
-    @required this.sentence,
-    @required this.status,
-    @required this.statusLabel,
-    @required this.tone,
-    @required this.icon,
+    required this.sentence,
+    required this.status,
+    required this.statusLabel,
+    required this.tone,
+    required this.icon,
     this.platform,
-    @required this.by,
-    @required this.at,
+    required this.by,
+    required this.at,
     this.fields = const [],
     this.failure,
-    this.steps,
+    this.steps = const [],
     this.children,
-    this.notes,
+    this.notes = const [],
     this.technical = const [],
-    @required this.internal,
+    required this.internal,
   });
 
   /// Canonical registry key (`listing.delist`), or `unknown.<category>.<action>` for an unregistered action.
@@ -48,11 +48,11 @@ class ListActionLogItemView {
   String title;
 
   /// The item title, when the event has one.
-  String subtitle;
+  String? subtitle;
 
-  String thumbUrl;
+  String? thumbUrl;
 
-  ListActionLogItemViewSubjectLink subjectLink;
+  ListActionLogItemViewSubjectLink? subjectLink;
 
   /// One full sentence with the item (\"Delisted Nike Air Max 90 from Mercari because it sold on eBay\").
   String sentence;
@@ -66,7 +66,7 @@ class ListActionLogItemView {
   /// Watchtower/lucide-style icon name (`[a-z0-9-]`, ≤ 32).
   String icon;
 
-  ListActionLogItemViewPlatform platform;
+  ListActionLogItemViewPlatform? platform;
 
   ListActionLogItemViewBy by;
 
@@ -75,14 +75,14 @@ class ListActionLogItemView {
 
   List<ListActionLogItemViewFields> fields;
 
-  ListActionLogItemViewFailure failure;
+  ListActionLogItemViewFailure? failure;
 
-  List<ListActionLogItemViewSteps> steps;
+  List<ListActionLogItemViewSteps>? steps;
 
-  ListActionLogItemViewChildren children;
+  ListActionLogItemViewChildren? children;
 
   /// Muted notes under the details (\"Some details for this action weren't kept.\").
-  List<String> notes;
+  List<String>? notes;
 
   /// Behind \"Technical details (for support)\": ids, codes, hosts, latency.
   List<ListActionLogItemViewTechnical> technical;
@@ -92,229 +92,299 @@ class ListActionLogItemView {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListActionLogItemView &&
-     other.key == key &&
-     other.area == area &&
-     other.areaLabel == areaLabel &&
-     other.title == title &&
-     other.subtitle == subtitle &&
-     other.thumbUrl == thumbUrl &&
-     other.subjectLink == subjectLink &&
-     other.sentence == sentence &&
-     other.status == status &&
-     other.statusLabel == statusLabel &&
-     other.tone == tone &&
-     other.icon == icon &&
-     other.platform == platform &&
-     other.by == by &&
-     other.at == at &&
-     other.fields == fields &&
-     other.failure == failure &&
-     other.steps == steps &&
-     other.children == children &&
-     other.notes == notes &&
-     other.technical == technical &&
-     other.internal == internal;
+    other.key == key &&
+    other.area == area &&
+    other.areaLabel == areaLabel &&
+    other.title == title &&
+    other.subtitle == subtitle &&
+    other.thumbUrl == thumbUrl &&
+    other.subjectLink == subjectLink &&
+    other.sentence == sentence &&
+    other.status == status &&
+    other.statusLabel == statusLabel &&
+    other.tone == tone &&
+    other.icon == icon &&
+    other.platform == platform &&
+    other.by == by &&
+    other.at == at &&
+    _deepEquality.equals(other.fields, fields) &&
+    other.failure == failure &&
+    _deepEquality.equals(other.steps, steps) &&
+    other.children == children &&
+    _deepEquality.equals(other.notes, notes) &&
+    _deepEquality.equals(other.technical, technical) &&
+    other.internal == internal;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (area == null ? 0 : area.hashCode) +
-    (areaLabel == null ? 0 : areaLabel.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (subtitle == null ? 0 : subtitle.hashCode) +
-    (thumbUrl == null ? 0 : thumbUrl.hashCode) +
-    (subjectLink == null ? 0 : subjectLink.hashCode) +
-    (sentence == null ? 0 : sentence.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (statusLabel == null ? 0 : statusLabel.hashCode) +
-    (tone == null ? 0 : tone.hashCode) +
-    (icon == null ? 0 : icon.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (by == null ? 0 : by.hashCode) +
-    (at == null ? 0 : at.hashCode) +
-    (fields == null ? 0 : fields.hashCode) +
-    (failure == null ? 0 : failure.hashCode) +
-    (steps == null ? 0 : steps.hashCode) +
-    (children == null ? 0 : children.hashCode) +
-    (notes == null ? 0 : notes.hashCode) +
-    (technical == null ? 0 : technical.hashCode) +
-    (internal == null ? 0 : internal.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (area.hashCode) +
+    (areaLabel.hashCode) +
+    (title.hashCode) +
+    (subtitle == null ? 0 : subtitle!.hashCode) +
+    (thumbUrl == null ? 0 : thumbUrl!.hashCode) +
+    (subjectLink == null ? 0 : subjectLink!.hashCode) +
+    (sentence.hashCode) +
+    (status.hashCode) +
+    (statusLabel.hashCode) +
+    (tone.hashCode) +
+    (icon.hashCode) +
+    (platform == null ? 0 : platform!.hashCode) +
+    (by.hashCode) +
+    (at.hashCode) +
+    (fields.hashCode) +
+    (failure == null ? 0 : failure!.hashCode) +
+    (steps == null ? 0 : steps!.hashCode) +
+    (children == null ? 0 : children!.hashCode) +
+    (notes == null ? 0 : notes!.hashCode) +
+    (technical.hashCode) +
+    (internal.hashCode);
 
   @override
   String toString() => 'ListActionLogItemView[key=$key, area=$area, areaLabel=$areaLabel, title=$title, subtitle=$subtitle, thumbUrl=$thumbUrl, subjectLink=$subjectLink, sentence=$sentence, status=$status, statusLabel=$statusLabel, tone=$tone, icon=$icon, platform=$platform, by=$by, at=$at, fields=$fields, failure=$failure, steps=$steps, children=$children, notes=$notes, technical=$technical, internal=$internal]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'area'] = area;
-      json[r'areaLabel'] = areaLabel;
-      json[r'title'] = title;
-    if (subtitle != null) {
-      json[r'subtitle'] = subtitle;
+      json[r'key'] = this.key;
+      json[r'area'] = this.area;
+      json[r'areaLabel'] = this.areaLabel;
+      json[r'title'] = this.title;
+    if (this.subtitle != null) {
+      json[r'subtitle'] = this.subtitle;
+    } else {
+      json[r'subtitle'] = null;
     }
-    if (thumbUrl != null) {
-      json[r'thumbUrl'] = thumbUrl;
+    if (this.thumbUrl != null) {
+      json[r'thumbUrl'] = this.thumbUrl;
+    } else {
+      json[r'thumbUrl'] = null;
     }
-    if (subjectLink != null) {
-      json[r'subjectLink'] = subjectLink;
+    if (this.subjectLink != null) {
+      json[r'subjectLink'] = this.subjectLink;
+    } else {
+      json[r'subjectLink'] = null;
     }
-      json[r'sentence'] = sentence;
-      json[r'status'] = status;
-      json[r'statusLabel'] = statusLabel;
-      json[r'tone'] = tone;
-      json[r'icon'] = icon;
-    if (platform != null) {
-      json[r'platform'] = platform;
+      json[r'sentence'] = this.sentence;
+      json[r'status'] = this.status;
+      json[r'statusLabel'] = this.statusLabel;
+      json[r'tone'] = this.tone;
+      json[r'icon'] = this.icon;
+    if (this.platform != null) {
+      json[r'platform'] = this.platform;
+    } else {
+      json[r'platform'] = null;
     }
-      json[r'by'] = by;
-      json[r'at'] = at;
-      json[r'fields'] = fields;
-    if (failure != null) {
-      json[r'failure'] = failure;
+      json[r'by'] = this.by;
+      json[r'at'] = this.at;
+      json[r'fields'] = this.fields;
+    if (this.failure != null) {
+      json[r'failure'] = this.failure;
+    } else {
+      json[r'failure'] = null;
     }
-    if (steps != null) {
-      json[r'steps'] = steps;
+    if (this.steps != null) {
+      json[r'steps'] = this.steps;
+    } else {
+      json[r'steps'] = null;
     }
-    if (children != null) {
-      json[r'children'] = children;
+    if (this.children != null) {
+      json[r'children'] = this.children;
+    } else {
+      json[r'children'] = null;
     }
-    if (notes != null) {
-      json[r'notes'] = notes;
+    if (this.notes != null) {
+      json[r'notes'] = this.notes;
+    } else {
+      json[r'notes'] = null;
     }
-      json[r'technical'] = technical;
-      json[r'internal'] = internal;
+      json[r'technical'] = this.technical;
+      json[r'internal'] = this.internal;
     return json;
   }
 
   /// Returns a new [ListActionLogItemView] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListActionLogItemView fromJson(dynamic value) {
+  static ListActionLogItemView? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "ListActionLogItemView[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "ListActionLogItemView[key]" has a null value in JSON.');
+        assert(json.containsKey(r'area'), 'Required key "ListActionLogItemView[area]" is missing from JSON.');
+        assert(json[r'area'] != null, 'Required key "ListActionLogItemView[area]" has a null value in JSON.');
+        assert(json.containsKey(r'areaLabel'), 'Required key "ListActionLogItemView[areaLabel]" is missing from JSON.');
+        assert(json[r'areaLabel'] != null, 'Required key "ListActionLogItemView[areaLabel]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "ListActionLogItemView[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "ListActionLogItemView[title]" has a null value in JSON.');
+        assert(json.containsKey(r'sentence'), 'Required key "ListActionLogItemView[sentence]" is missing from JSON.');
+        assert(json[r'sentence'] != null, 'Required key "ListActionLogItemView[sentence]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListActionLogItemView[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListActionLogItemView[status]" has a null value in JSON.');
+        assert(json.containsKey(r'statusLabel'), 'Required key "ListActionLogItemView[statusLabel]" is missing from JSON.');
+        assert(json[r'statusLabel'] != null, 'Required key "ListActionLogItemView[statusLabel]" has a null value in JSON.');
+        assert(json.containsKey(r'tone'), 'Required key "ListActionLogItemView[tone]" is missing from JSON.');
+        assert(json[r'tone'] != null, 'Required key "ListActionLogItemView[tone]" has a null value in JSON.');
+        assert(json.containsKey(r'icon'), 'Required key "ListActionLogItemView[icon]" is missing from JSON.');
+        assert(json[r'icon'] != null, 'Required key "ListActionLogItemView[icon]" has a null value in JSON.');
+        assert(json.containsKey(r'by'), 'Required key "ListActionLogItemView[by]" is missing from JSON.');
+        assert(json[r'by'] != null, 'Required key "ListActionLogItemView[by]" has a null value in JSON.');
+        assert(json.containsKey(r'at'), 'Required key "ListActionLogItemView[at]" is missing from JSON.');
+        assert(json[r'at'] != null, 'Required key "ListActionLogItemView[at]" has a null value in JSON.');
+        assert(json.containsKey(r'fields'), 'Required key "ListActionLogItemView[fields]" is missing from JSON.');
+        assert(json[r'fields'] != null, 'Required key "ListActionLogItemView[fields]" has a null value in JSON.');
+        assert(json.containsKey(r'technical'), 'Required key "ListActionLogItemView[technical]" is missing from JSON.');
+        assert(json[r'technical'] != null, 'Required key "ListActionLogItemView[technical]" has a null value in JSON.');
+        assert(json.containsKey(r'internal'), 'Required key "ListActionLogItemView[internal]" is missing from JSON.');
+        assert(json[r'internal'] != null, 'Required key "ListActionLogItemView[internal]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListActionLogItemView(
-        key: mapValueOfType<String>(json, r'key'),
-        area: ListActionLogItemViewAreaEnum.fromJson(json[r'area']),
-        areaLabel: mapValueOfType<String>(json, r'areaLabel'),
-        title: mapValueOfType<String>(json, r'title'),
+        key: mapValueOfType<String>(json, r'key')!,
+        area: ListActionLogItemViewAreaEnum.fromJson(json[r'area'])!,
+        areaLabel: mapValueOfType<String>(json, r'areaLabel')!,
+        title: mapValueOfType<String>(json, r'title')!,
         subtitle: mapValueOfType<String>(json, r'subtitle'),
         thumbUrl: mapValueOfType<String>(json, r'thumbUrl'),
         subjectLink: ListActionLogItemViewSubjectLink.fromJson(json[r'subjectLink']),
-        sentence: mapValueOfType<String>(json, r'sentence'),
-        status: ListActionLogItemViewStatusEnum.fromJson(json[r'status']),
-        statusLabel: ListActionLogItemViewStatusLabelEnum.fromJson(json[r'statusLabel']),
-        tone: ListActionLogItemViewToneEnum.fromJson(json[r'tone']),
-        icon: mapValueOfType<String>(json, r'icon'),
+        sentence: mapValueOfType<String>(json, r'sentence')!,
+        status: ListActionLogItemViewStatusEnum.fromJson(json[r'status'])!,
+        statusLabel: ListActionLogItemViewStatusLabelEnum.fromJson(json[r'statusLabel'])!,
+        tone: ListActionLogItemViewToneEnum.fromJson(json[r'tone'])!,
+        icon: mapValueOfType<String>(json, r'icon')!,
         platform: ListActionLogItemViewPlatform.fromJson(json[r'platform']),
-        by: ListActionLogItemViewBy.fromJson(json[r'by']),
-        at: mapValueOfType<String>(json, r'at'),
+        by: ListActionLogItemViewBy.fromJson(json[r'by'])!,
+        at: mapValueOfType<String>(json, r'at')!,
         fields: ListActionLogItemViewFields.listFromJson(json[r'fields']),
         failure: ListActionLogItemViewFailure.fromJson(json[r'failure']),
         steps: ListActionLogItemViewSteps.listFromJson(json[r'steps']),
         children: ListActionLogItemViewChildren.fromJson(json[r'children']),
-        notes: json[r'notes'] is List
-          ? (json[r'notes'] as List).cast<String>()
-          : null,
+        notes: json[r'notes'] is Iterable
+            ? (json[r'notes'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         technical: ListActionLogItemViewTechnical.listFromJson(json[r'technical']),
-        internal: mapValueOfType<bool>(json, r'internal'),
+        internal: mapValueOfType<bool>(json, r'internal')!,
       );
     }
     return null;
   }
 
-  static List<ListActionLogItemView> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListActionLogItemView.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListActionLogItemView>[];
+  static List<ListActionLogItemView> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListActionLogItemView>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListActionLogItemView.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListActionLogItemView> mapFromJson(dynamic json) {
     final map = <String, ListActionLogItemView>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListActionLogItemView.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListActionLogItemView.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListActionLogItemView-objects as value to a dart map
-  static Map<String, List<ListActionLogItemView>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListActionLogItemView>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListActionLogItemView>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListActionLogItemView.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListActionLogItemView.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'area',
+    'areaLabel',
+    'title',
+    'sentence',
+    'status',
+    'statusLabel',
+    'tone',
+    'icon',
+    'by',
+    'at',
+    'fields',
+    'technical',
+    'internal',
+  };
 }
 
 
-class ListActionLogItemViewAreaEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListActionLogItemViewAreaEnum._(this.value);
+enum ListActionLogItemViewAreaEnum {
+  settings._(r'settings'),
+  listings._(r'listings'),
+  automations._(r'automations'),
+  billing._(r'billing'),
+  business._(r'business'),
+  internal._(r'internal'),
+  inventory._(r'inventory'),
+  orders._(r'orders'),
+  shipping._(r'shipping'),
+  messages._(r'messages'),
+  connections._(r'connections'),
+  account._(r'account'),
+  emails._(r'emails'),
+  shopping._(r'shopping'),
+  trading._(r'trading'),
+  worlds._(r'worlds'),
+  wallet._(r'wallet'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListActionLogItemViewAreaEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const settings = ListActionLogItemViewAreaEnum._(r'settings');
-  static const listings = ListActionLogItemViewAreaEnum._(r'listings');
-  static const automations = ListActionLogItemViewAreaEnum._(r'automations');
-  static const billing = ListActionLogItemViewAreaEnum._(r'billing');
-  static const business = ListActionLogItemViewAreaEnum._(r'business');
-  static const internal = ListActionLogItemViewAreaEnum._(r'internal');
-  static const inventory = ListActionLogItemViewAreaEnum._(r'inventory');
-  static const orders = ListActionLogItemViewAreaEnum._(r'orders');
-  static const shipping = ListActionLogItemViewAreaEnum._(r'shipping');
-  static const messages = ListActionLogItemViewAreaEnum._(r'messages');
-  static const connections = ListActionLogItemViewAreaEnum._(r'connections');
-  static const account = ListActionLogItemViewAreaEnum._(r'account');
-  static const emails = ListActionLogItemViewAreaEnum._(r'emails');
-  static const shopping = ListActionLogItemViewAreaEnum._(r'shopping');
-  static const trading = ListActionLogItemViewAreaEnum._(r'trading');
-  static const worlds = ListActionLogItemViewAreaEnum._(r'worlds');
-  static const wallet = ListActionLogItemViewAreaEnum._(r'wallet');
+  /// Returns the instance of [ListActionLogItemViewAreaEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListActionLogItemViewAreaEnum? fromJson(dynamic value) => ListActionLogItemViewAreaEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListActionLogItemViewAreaEnum].
-  static const values = <ListActionLogItemViewAreaEnum>[
-    settings,
-    listings,
-    automations,
-    billing,
-    business,
-    internal,
-    inventory,
-    orders,
-    shipping,
-    messages,
-    connections,
-    account,
-    emails,
-    shopping,
-    trading,
-    worlds,
-    wallet,
-  ];
-
-  static ListActionLogItemViewAreaEnum fromJson(dynamic value) =>
-    ListActionLogItemViewAreaEnumTypeTransformer().decode(value);
-
-  static List<ListActionLogItemViewAreaEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListActionLogItemViewAreaEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListActionLogItemViewAreaEnum>[];
+  /// Returns a [List] containing instances of [ListActionLogItemViewAreaEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListActionLogItemViewAreaEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListActionLogItemViewAreaEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListActionLogItemViewAreaEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListActionLogItemViewAreaEnum] to String,
@@ -324,9 +394,10 @@ class ListActionLogItemViewAreaEnumTypeTransformer {
 
   const ListActionLogItemViewAreaEnumTypeTransformer._();
 
-  String encode(ListActionLogItemViewAreaEnum data) => data.value;
+  String encode(ListActionLogItemViewAreaEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListActionLogItemViewAreaEnum.
+  /// Returns the instance of [ListActionLogItemViewAreaEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -334,9 +405,12 @@ class ListActionLogItemViewAreaEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListActionLogItemViewAreaEnum decode(dynamic data, {bool allowNull}) {
+  ListActionLogItemViewAreaEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListActionLogItemViewAreaEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'settings': return ListActionLogItemViewAreaEnum.settings;
         case r'listings': return ListActionLogItemViewAreaEnum.listings;
         case r'automations': return ListActionLogItemViewAreaEnum.automations;
@@ -355,7 +429,7 @@ class ListActionLogItemViewAreaEnumTypeTransformer {
         case r'worlds': return ListActionLogItemViewAreaEnum.worlds;
         case r'wallet': return ListActionLogItemViewAreaEnum.wallet;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -363,46 +437,50 @@ class ListActionLogItemViewAreaEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListActionLogItemViewAreaEnumTypeTransformer] instance.
-  static ListActionLogItemViewAreaEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListActionLogItemViewAreaEnumTypeTransformer? _instance;
 }
 
 
 
-class ListActionLogItemViewStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListActionLogItemViewStatusEnum._(this.value);
+enum ListActionLogItemViewStatusEnum {
+  partial._(r'partial'),
+  pending._(r'pending'),
+  success._(r'success'),
+  failure._(r'failure'),
+  skipped._(r'skipped'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListActionLogItemViewStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const partial = ListActionLogItemViewStatusEnum._(r'partial');
-  static const pending = ListActionLogItemViewStatusEnum._(r'pending');
-  static const success = ListActionLogItemViewStatusEnum._(r'success');
-  static const failure = ListActionLogItemViewStatusEnum._(r'failure');
-  static const skipped = ListActionLogItemViewStatusEnum._(r'skipped');
+  /// Returns the instance of [ListActionLogItemViewStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListActionLogItemViewStatusEnum? fromJson(dynamic value) => ListActionLogItemViewStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListActionLogItemViewStatusEnum].
-  static const values = <ListActionLogItemViewStatusEnum>[
-    partial,
-    pending,
-    success,
-    failure,
-    skipped,
-  ];
-
-  static ListActionLogItemViewStatusEnum fromJson(dynamic value) =>
-    ListActionLogItemViewStatusEnumTypeTransformer().decode(value);
-
-  static List<ListActionLogItemViewStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListActionLogItemViewStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListActionLogItemViewStatusEnum>[];
+  /// Returns a [List] containing instances of [ListActionLogItemViewStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListActionLogItemViewStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListActionLogItemViewStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListActionLogItemViewStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListActionLogItemViewStatusEnum] to String,
@@ -412,9 +490,10 @@ class ListActionLogItemViewStatusEnumTypeTransformer {
 
   const ListActionLogItemViewStatusEnumTypeTransformer._();
 
-  String encode(ListActionLogItemViewStatusEnum data) => data.value;
+  String encode(ListActionLogItemViewStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListActionLogItemViewStatusEnum.
+  /// Returns the instance of [ListActionLogItemViewStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -422,16 +501,19 @@ class ListActionLogItemViewStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListActionLogItemViewStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListActionLogItemViewStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListActionLogItemViewStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'partial': return ListActionLogItemViewStatusEnum.partial;
         case r'pending': return ListActionLogItemViewStatusEnum.pending;
         case r'success': return ListActionLogItemViewStatusEnum.success;
         case r'failure': return ListActionLogItemViewStatusEnum.failure;
         case r'skipped': return ListActionLogItemViewStatusEnum.skipped;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -439,46 +521,50 @@ class ListActionLogItemViewStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListActionLogItemViewStatusEnumTypeTransformer] instance.
-  static ListActionLogItemViewStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListActionLogItemViewStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class ListActionLogItemViewStatusLabelEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListActionLogItemViewStatusLabelEnum._(this.value);
+enum ListActionLogItemViewStatusLabelEnum {
+  done._(r'Done'),
+  running._(r'Running'),
+  partlyDone._(r'Partly done'),
+  failed._(r'Failed'),
+  skipped._(r'Skipped'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListActionLogItemViewStatusLabelEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const done = ListActionLogItemViewStatusLabelEnum._(r'Done');
-  static const running = ListActionLogItemViewStatusLabelEnum._(r'Running');
-  static const partlyDone = ListActionLogItemViewStatusLabelEnum._(r'Partly done');
-  static const failed = ListActionLogItemViewStatusLabelEnum._(r'Failed');
-  static const skipped = ListActionLogItemViewStatusLabelEnum._(r'Skipped');
+  /// Returns the instance of [ListActionLogItemViewStatusLabelEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListActionLogItemViewStatusLabelEnum? fromJson(dynamic value) => ListActionLogItemViewStatusLabelEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListActionLogItemViewStatusLabelEnum].
-  static const values = <ListActionLogItemViewStatusLabelEnum>[
-    done,
-    running,
-    partlyDone,
-    failed,
-    skipped,
-  ];
-
-  static ListActionLogItemViewStatusLabelEnum fromJson(dynamic value) =>
-    ListActionLogItemViewStatusLabelEnumTypeTransformer().decode(value);
-
-  static List<ListActionLogItemViewStatusLabelEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListActionLogItemViewStatusLabelEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListActionLogItemViewStatusLabelEnum>[];
+  /// Returns a [List] containing instances of [ListActionLogItemViewStatusLabelEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListActionLogItemViewStatusLabelEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListActionLogItemViewStatusLabelEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListActionLogItemViewStatusLabelEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListActionLogItemViewStatusLabelEnum] to String,
@@ -488,9 +574,10 @@ class ListActionLogItemViewStatusLabelEnumTypeTransformer {
 
   const ListActionLogItemViewStatusLabelEnumTypeTransformer._();
 
-  String encode(ListActionLogItemViewStatusLabelEnum data) => data.value;
+  String encode(ListActionLogItemViewStatusLabelEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListActionLogItemViewStatusLabelEnum.
+  /// Returns the instance of [ListActionLogItemViewStatusLabelEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -498,16 +585,19 @@ class ListActionLogItemViewStatusLabelEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListActionLogItemViewStatusLabelEnum decode(dynamic data, {bool allowNull}) {
+  ListActionLogItemViewStatusLabelEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListActionLogItemViewStatusLabelEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'Done': return ListActionLogItemViewStatusLabelEnum.done;
         case r'Running': return ListActionLogItemViewStatusLabelEnum.running;
         case r'Partly done': return ListActionLogItemViewStatusLabelEnum.partlyDone;
         case r'Failed': return ListActionLogItemViewStatusLabelEnum.failed;
         case r'Skipped': return ListActionLogItemViewStatusLabelEnum.skipped;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -515,46 +605,50 @@ class ListActionLogItemViewStatusLabelEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListActionLogItemViewStatusLabelEnumTypeTransformer] instance.
-  static ListActionLogItemViewStatusLabelEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListActionLogItemViewStatusLabelEnumTypeTransformer? _instance;
 }
 
 
 
-class ListActionLogItemViewToneEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListActionLogItemViewToneEnum._(this.value);
+enum ListActionLogItemViewToneEnum {
+  warning._(r'warning'),
+  info._(r'info'),
+  success._(r'success'),
+  neutral._(r'neutral'),
+  danger._(r'danger'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListActionLogItemViewToneEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const success = ListActionLogItemViewToneEnum._(r'success');
-  static const neutral = ListActionLogItemViewToneEnum._(r'neutral');
-  static const info = ListActionLogItemViewToneEnum._(r'info');
-  static const warning = ListActionLogItemViewToneEnum._(r'warning');
-  static const danger = ListActionLogItemViewToneEnum._(r'danger');
+  /// Returns the instance of [ListActionLogItemViewToneEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListActionLogItemViewToneEnum? fromJson(dynamic value) => ListActionLogItemViewToneEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListActionLogItemViewToneEnum].
-  static const values = <ListActionLogItemViewToneEnum>[
-    success,
-    neutral,
-    info,
-    warning,
-    danger,
-  ];
-
-  static ListActionLogItemViewToneEnum fromJson(dynamic value) =>
-    ListActionLogItemViewToneEnumTypeTransformer().decode(value);
-
-  static List<ListActionLogItemViewToneEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListActionLogItemViewToneEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListActionLogItemViewToneEnum>[];
+  /// Returns a [List] containing instances of [ListActionLogItemViewToneEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListActionLogItemViewToneEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListActionLogItemViewToneEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListActionLogItemViewToneEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListActionLogItemViewToneEnum] to String,
@@ -564,9 +658,10 @@ class ListActionLogItemViewToneEnumTypeTransformer {
 
   const ListActionLogItemViewToneEnumTypeTransformer._();
 
-  String encode(ListActionLogItemViewToneEnum data) => data.value;
+  String encode(ListActionLogItemViewToneEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListActionLogItemViewToneEnum.
+  /// Returns the instance of [ListActionLogItemViewToneEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -574,16 +669,19 @@ class ListActionLogItemViewToneEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListActionLogItemViewToneEnum decode(dynamic data, {bool allowNull}) {
+  ListActionLogItemViewToneEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListActionLogItemViewToneEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'warning': return ListActionLogItemViewToneEnum.warning;
+        case r'info': return ListActionLogItemViewToneEnum.info;
         case r'success': return ListActionLogItemViewToneEnum.success;
         case r'neutral': return ListActionLogItemViewToneEnum.neutral;
-        case r'info': return ListActionLogItemViewToneEnum.info;
-        case r'warning': return ListActionLogItemViewToneEnum.warning;
         case r'danger': return ListActionLogItemViewToneEnum.danger;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -591,8 +689,8 @@ class ListActionLogItemViewToneEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListActionLogItemViewToneEnumTypeTransformer] instance.
-  static ListActionLogItemViewToneEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListActionLogItemViewToneEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class GetVaultMarketIndexMethodologyResponseDailyMinPriced {
   /// Returns a new [GetVaultMarketIndexMethodologyResponseDailyMinPriced] instance.
   GetVaultMarketIndexMethodologyResponseDailyMinPriced({
-    @required this.custom,
-    @required this.brand,
-    @required this.category,
-    @required this.segment,
-    @required this.curated,
-    @required this.composite,
+    required this.custom,
+    required this.brand,
+    required this.category,
+    required this.segment,
+    required this.curated,
+    required this.composite,
   });
 
   num custom;
@@ -35,97 +35,123 @@ class GetVaultMarketIndexMethodologyResponseDailyMinPriced {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketIndexMethodologyResponseDailyMinPriced &&
-     other.custom == custom &&
-     other.brand == brand &&
-     other.category == category &&
-     other.segment == segment &&
-     other.curated == curated &&
-     other.composite == composite;
+    other.custom == custom &&
+    other.brand == brand &&
+    other.category == category &&
+    other.segment == segment &&
+    other.curated == curated &&
+    other.composite == composite;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (custom == null ? 0 : custom.hashCode) +
-    (brand == null ? 0 : brand.hashCode) +
-    (category == null ? 0 : category.hashCode) +
-    (segment == null ? 0 : segment.hashCode) +
-    (curated == null ? 0 : curated.hashCode) +
-    (composite == null ? 0 : composite.hashCode);
+    // ignore: unnecessary_parenthesis
+    (custom.hashCode) +
+    (brand.hashCode) +
+    (category.hashCode) +
+    (segment.hashCode) +
+    (curated.hashCode) +
+    (composite.hashCode);
 
   @override
   String toString() => 'GetVaultMarketIndexMethodologyResponseDailyMinPriced[custom=$custom, brand=$brand, category=$category, segment=$segment, curated=$curated, composite=$composite]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'custom'] = custom;
-      json[r'brand'] = brand;
-      json[r'category'] = category;
-      json[r'segment'] = segment;
-      json[r'curated'] = curated;
-      json[r'composite'] = composite;
+      json[r'custom'] = this.custom;
+      json[r'brand'] = this.brand;
+      json[r'category'] = this.category;
+      json[r'segment'] = this.segment;
+      json[r'curated'] = this.curated;
+      json[r'composite'] = this.composite;
     return json;
   }
 
   /// Returns a new [GetVaultMarketIndexMethodologyResponseDailyMinPriced] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketIndexMethodologyResponseDailyMinPriced fromJson(dynamic value) {
+  static GetVaultMarketIndexMethodologyResponseDailyMinPriced? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'custom'), 'Required key "GetVaultMarketIndexMethodologyResponseDailyMinPriced[custom]" is missing from JSON.');
+        assert(json[r'custom'] != null, 'Required key "GetVaultMarketIndexMethodologyResponseDailyMinPriced[custom]" has a null value in JSON.');
+        assert(json.containsKey(r'brand'), 'Required key "GetVaultMarketIndexMethodologyResponseDailyMinPriced[brand]" is missing from JSON.');
+        assert(json[r'brand'] != null, 'Required key "GetVaultMarketIndexMethodologyResponseDailyMinPriced[brand]" has a null value in JSON.');
+        assert(json.containsKey(r'category'), 'Required key "GetVaultMarketIndexMethodologyResponseDailyMinPriced[category]" is missing from JSON.');
+        assert(json[r'category'] != null, 'Required key "GetVaultMarketIndexMethodologyResponseDailyMinPriced[category]" has a null value in JSON.');
+        assert(json.containsKey(r'segment'), 'Required key "GetVaultMarketIndexMethodologyResponseDailyMinPriced[segment]" is missing from JSON.');
+        assert(json[r'segment'] != null, 'Required key "GetVaultMarketIndexMethodologyResponseDailyMinPriced[segment]" has a null value in JSON.');
+        assert(json.containsKey(r'curated'), 'Required key "GetVaultMarketIndexMethodologyResponseDailyMinPriced[curated]" is missing from JSON.');
+        assert(json[r'curated'] != null, 'Required key "GetVaultMarketIndexMethodologyResponseDailyMinPriced[curated]" has a null value in JSON.');
+        assert(json.containsKey(r'composite'), 'Required key "GetVaultMarketIndexMethodologyResponseDailyMinPriced[composite]" is missing from JSON.');
+        assert(json[r'composite'] != null, 'Required key "GetVaultMarketIndexMethodologyResponseDailyMinPriced[composite]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketIndexMethodologyResponseDailyMinPriced(
-        custom: json[r'custom'] == null
-          ? null
-          : num.parse(json[r'custom'].toString()),
-        brand: json[r'brand'] == null
-          ? null
-          : num.parse(json[r'brand'].toString()),
-        category: json[r'category'] == null
-          ? null
-          : num.parse(json[r'category'].toString()),
-        segment: json[r'segment'] == null
-          ? null
-          : num.parse(json[r'segment'].toString()),
-        curated: json[r'curated'] == null
-          ? null
-          : num.parse(json[r'curated'].toString()),
-        composite: json[r'composite'] == null
-          ? null
-          : num.parse(json[r'composite'].toString()),
+        custom: num.parse('${json[r'custom']}'),
+        brand: num.parse('${json[r'brand']}'),
+        category: num.parse('${json[r'category']}'),
+        segment: num.parse('${json[r'segment']}'),
+        curated: num.parse('${json[r'curated']}'),
+        composite: num.parse('${json[r'composite']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketIndexMethodologyResponseDailyMinPriced> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketIndexMethodologyResponseDailyMinPriced.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketIndexMethodologyResponseDailyMinPriced>[];
+  static List<GetVaultMarketIndexMethodologyResponseDailyMinPriced> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketIndexMethodologyResponseDailyMinPriced>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketIndexMethodologyResponseDailyMinPriced.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketIndexMethodologyResponseDailyMinPriced> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketIndexMethodologyResponseDailyMinPriced>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketIndexMethodologyResponseDailyMinPriced.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketIndexMethodologyResponseDailyMinPriced.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketIndexMethodologyResponseDailyMinPriced-objects as value to a dart map
-  static Map<String, List<GetVaultMarketIndexMethodologyResponseDailyMinPriced>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketIndexMethodologyResponseDailyMinPriced>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketIndexMethodologyResponseDailyMinPriced>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketIndexMethodologyResponseDailyMinPriced.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketIndexMethodologyResponseDailyMinPriced.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'custom',
+    'brand',
+    'category',
+    'segment',
+    'curated',
+    'composite',
+  };
 }
 

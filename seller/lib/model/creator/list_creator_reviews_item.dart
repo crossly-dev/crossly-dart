@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,14 +13,14 @@ part of openapi.api;
 class ListCreatorReviewsItem {
   /// Returns a new [ListCreatorReviewsItem] instance.
   ListCreatorReviewsItem({
-    @required this.kind,
-    @required this.reviewId,
-    @required this.subjectId,
-    @required this.subjectName,
+    required this.kind,
+    required this.reviewId,
+    required this.subjectId,
+    required this.subjectName,
     this.version,
-    @required this.state,
+    required this.state,
     this.note,
-    @required this.submittedAt,
+    required this.submittedAt,
     this.decidedAt,
   });
 
@@ -33,60 +33,66 @@ class ListCreatorReviewsItem {
 
   String subjectName;
 
-  String version;
+  String? version;
 
   ListCreatorReviewsItemStateEnum state;
 
-  String note;
+  String? note;
 
   String submittedAt;
 
-  String decidedAt;
+  String? decidedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListCreatorReviewsItem &&
-     other.kind == kind &&
-     other.reviewId == reviewId &&
-     other.subjectId == subjectId &&
-     other.subjectName == subjectName &&
-     other.version == version &&
-     other.state == state &&
-     other.note == note &&
-     other.submittedAt == submittedAt &&
-     other.decidedAt == decidedAt;
+    other.kind == kind &&
+    other.reviewId == reviewId &&
+    other.subjectId == subjectId &&
+    other.subjectName == subjectName &&
+    other.version == version &&
+    other.state == state &&
+    other.note == note &&
+    other.submittedAt == submittedAt &&
+    other.decidedAt == decidedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (reviewId == null ? 0 : reviewId.hashCode) +
-    (subjectId == null ? 0 : subjectId.hashCode) +
-    (subjectName == null ? 0 : subjectName.hashCode) +
-    (version == null ? 0 : version.hashCode) +
-    (state == null ? 0 : state.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (submittedAt == null ? 0 : submittedAt.hashCode) +
-    (decidedAt == null ? 0 : decidedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (reviewId.hashCode) +
+    (subjectId.hashCode) +
+    (subjectName.hashCode) +
+    (version == null ? 0 : version!.hashCode) +
+    (state.hashCode) +
+    (note == null ? 0 : note!.hashCode) +
+    (submittedAt.hashCode) +
+    (decidedAt == null ? 0 : decidedAt!.hashCode);
 
   @override
   String toString() => 'ListCreatorReviewsItem[kind=$kind, reviewId=$reviewId, subjectId=$subjectId, subjectName=$subjectName, version=$version, state=$state, note=$note, submittedAt=$submittedAt, decidedAt=$decidedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'reviewId'] = reviewId;
-      json[r'subjectId'] = subjectId;
-      json[r'subjectName'] = subjectName;
-    if (version != null) {
-      json[r'version'] = version;
+      json[r'kind'] = this.kind;
+      json[r'reviewId'] = this.reviewId;
+      json[r'subjectId'] = this.subjectId;
+      json[r'subjectName'] = this.subjectName;
+    if (this.version != null) {
+      json[r'version'] = this.version;
+    } else {
+      json[r'version'] = null;
     }
-      json[r'state'] = state;
-    if (note != null) {
-      json[r'note'] = note;
+      json[r'state'] = this.state;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
-      json[r'submittedAt'] = submittedAt;
-    if (decidedAt != null) {
-      json[r'decidedAt'] = decidedAt;
+      json[r'submittedAt'] = this.submittedAt;
+    if (this.decidedAt != null) {
+      json[r'decidedAt'] = this.decidedAt;
+    } else {
+      json[r'decidedAt'] = null;
     }
     return json;
   }
@@ -94,98 +100,137 @@ class ListCreatorReviewsItem {
   /// Returns a new [ListCreatorReviewsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListCreatorReviewsItem fromJson(dynamic value) {
+  static ListCreatorReviewsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "ListCreatorReviewsItem[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "ListCreatorReviewsItem[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'reviewId'), 'Required key "ListCreatorReviewsItem[reviewId]" is missing from JSON.');
+        assert(json[r'reviewId'] != null, 'Required key "ListCreatorReviewsItem[reviewId]" has a null value in JSON.');
+        assert(json.containsKey(r'subjectId'), 'Required key "ListCreatorReviewsItem[subjectId]" is missing from JSON.');
+        assert(json[r'subjectId'] != null, 'Required key "ListCreatorReviewsItem[subjectId]" has a null value in JSON.');
+        assert(json.containsKey(r'subjectName'), 'Required key "ListCreatorReviewsItem[subjectName]" is missing from JSON.');
+        assert(json[r'subjectName'] != null, 'Required key "ListCreatorReviewsItem[subjectName]" has a null value in JSON.');
+        assert(json.containsKey(r'state'), 'Required key "ListCreatorReviewsItem[state]" is missing from JSON.');
+        assert(json[r'state'] != null, 'Required key "ListCreatorReviewsItem[state]" has a null value in JSON.');
+        assert(json.containsKey(r'submittedAt'), 'Required key "ListCreatorReviewsItem[submittedAt]" is missing from JSON.');
+        assert(json[r'submittedAt'] != null, 'Required key "ListCreatorReviewsItem[submittedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListCreatorReviewsItem(
-        kind: ListCreatorReviewsItemKindEnum.fromJson(json[r'kind']),
-        reviewId: mapValueOfType<String>(json, r'reviewId'),
-        subjectId: mapValueOfType<String>(json, r'subjectId'),
-        subjectName: mapValueOfType<String>(json, r'subjectName'),
+        kind: ListCreatorReviewsItemKindEnum.fromJson(json[r'kind'])!,
+        reviewId: mapValueOfType<String>(json, r'reviewId')!,
+        subjectId: mapValueOfType<String>(json, r'subjectId')!,
+        subjectName: mapValueOfType<String>(json, r'subjectName')!,
         version: mapValueOfType<String>(json, r'version'),
-        state: ListCreatorReviewsItemStateEnum.fromJson(json[r'state']),
+        state: ListCreatorReviewsItemStateEnum.fromJson(json[r'state'])!,
         note: mapValueOfType<String>(json, r'note'),
-        submittedAt: mapValueOfType<String>(json, r'submittedAt'),
+        submittedAt: mapValueOfType<String>(json, r'submittedAt')!,
         decidedAt: mapValueOfType<String>(json, r'decidedAt'),
       );
     }
     return null;
   }
 
-  static List<ListCreatorReviewsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorReviewsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorReviewsItem>[];
+  static List<ListCreatorReviewsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorReviewsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorReviewsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListCreatorReviewsItem> mapFromJson(dynamic json) {
     final map = <String, ListCreatorReviewsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListCreatorReviewsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListCreatorReviewsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListCreatorReviewsItem-objects as value to a dart map
-  static Map<String, List<ListCreatorReviewsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListCreatorReviewsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListCreatorReviewsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListCreatorReviewsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListCreatorReviewsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'reviewId',
+    'subjectId',
+    'subjectName',
+    'state',
+    'submittedAt',
+  };
 }
 
 
-class ListCreatorReviewsItemKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListCreatorReviewsItemKindEnum._(this.value);
+enum ListCreatorReviewsItemKindEnum {
+  item._(r'item'),
+  model._(r'model'),
+  interactive._(r'interactive'),
+  classicGame._(r'classic_game'),
+  cardGame._(r'card_game'),
+  toolbox._(r'toolbox'),
+  notification._(r'notification'),
+  gameMedia._(r'game_media'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListCreatorReviewsItemKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const item = ListCreatorReviewsItemKindEnum._(r'item');
-  static const model = ListCreatorReviewsItemKindEnum._(r'model');
-  static const interactive = ListCreatorReviewsItemKindEnum._(r'interactive');
-  static const classicGame = ListCreatorReviewsItemKindEnum._(r'classic_game');
-  static const cardGame = ListCreatorReviewsItemKindEnum._(r'card_game');
-  static const toolbox = ListCreatorReviewsItemKindEnum._(r'toolbox');
-  static const notification = ListCreatorReviewsItemKindEnum._(r'notification');
-  static const gameMedia = ListCreatorReviewsItemKindEnum._(r'game_media');
+  /// Returns the instance of [ListCreatorReviewsItemKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListCreatorReviewsItemKindEnum? fromJson(dynamic value) => ListCreatorReviewsItemKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListCreatorReviewsItemKindEnum].
-  static const values = <ListCreatorReviewsItemKindEnum>[
-    item,
-    model,
-    interactive,
-    classicGame,
-    cardGame,
-    toolbox,
-    notification,
-    gameMedia,
-  ];
-
-  static ListCreatorReviewsItemKindEnum fromJson(dynamic value) =>
-    ListCreatorReviewsItemKindEnumTypeTransformer().decode(value);
-
-  static List<ListCreatorReviewsItemKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorReviewsItemKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorReviewsItemKindEnum>[];
+  /// Returns a [List] containing instances of [ListCreatorReviewsItemKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListCreatorReviewsItemKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorReviewsItemKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorReviewsItemKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListCreatorReviewsItemKindEnum] to String,
@@ -195,9 +240,10 @@ class ListCreatorReviewsItemKindEnumTypeTransformer {
 
   const ListCreatorReviewsItemKindEnumTypeTransformer._();
 
-  String encode(ListCreatorReviewsItemKindEnum data) => data.value;
+  String encode(ListCreatorReviewsItemKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListCreatorReviewsItemKindEnum.
+  /// Returns the instance of [ListCreatorReviewsItemKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -205,9 +251,12 @@ class ListCreatorReviewsItemKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListCreatorReviewsItemKindEnum decode(dynamic data, {bool allowNull}) {
+  ListCreatorReviewsItemKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListCreatorReviewsItemKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'item': return ListCreatorReviewsItemKindEnum.item;
         case r'model': return ListCreatorReviewsItemKindEnum.model;
         case r'interactive': return ListCreatorReviewsItemKindEnum.interactive;
@@ -217,7 +266,7 @@ class ListCreatorReviewsItemKindEnumTypeTransformer {
         case r'notification': return ListCreatorReviewsItemKindEnum.notification;
         case r'game_media': return ListCreatorReviewsItemKindEnum.gameMedia;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -225,46 +274,50 @@ class ListCreatorReviewsItemKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListCreatorReviewsItemKindEnumTypeTransformer] instance.
-  static ListCreatorReviewsItemKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListCreatorReviewsItemKindEnumTypeTransformer? _instance;
 }
 
 
 
-class ListCreatorReviewsItemStateEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListCreatorReviewsItemStateEnum._(this.value);
+enum ListCreatorReviewsItemStateEnum {
+  approved._(r'approved'),
+  rejected._(r'rejected'),
+  inReview._(r'in_review'),
+  withdrawn._(r'withdrawn'),
+  superseded._(r'superseded'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListCreatorReviewsItemStateEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const superseded = ListCreatorReviewsItemStateEnum._(r'superseded');
-  static const inReview = ListCreatorReviewsItemStateEnum._(r'in_review');
-  static const rejected = ListCreatorReviewsItemStateEnum._(r'rejected');
-  static const approved = ListCreatorReviewsItemStateEnum._(r'approved');
-  static const withdrawn = ListCreatorReviewsItemStateEnum._(r'withdrawn');
+  /// Returns the instance of [ListCreatorReviewsItemStateEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListCreatorReviewsItemStateEnum? fromJson(dynamic value) => ListCreatorReviewsItemStateEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListCreatorReviewsItemStateEnum].
-  static const values = <ListCreatorReviewsItemStateEnum>[
-    superseded,
-    inReview,
-    rejected,
-    approved,
-    withdrawn,
-  ];
-
-  static ListCreatorReviewsItemStateEnum fromJson(dynamic value) =>
-    ListCreatorReviewsItemStateEnumTypeTransformer().decode(value);
-
-  static List<ListCreatorReviewsItemStateEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorReviewsItemStateEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorReviewsItemStateEnum>[];
+  /// Returns a [List] containing instances of [ListCreatorReviewsItemStateEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListCreatorReviewsItemStateEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorReviewsItemStateEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorReviewsItemStateEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListCreatorReviewsItemStateEnum] to String,
@@ -274,9 +327,10 @@ class ListCreatorReviewsItemStateEnumTypeTransformer {
 
   const ListCreatorReviewsItemStateEnumTypeTransformer._();
 
-  String encode(ListCreatorReviewsItemStateEnum data) => data.value;
+  String encode(ListCreatorReviewsItemStateEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListCreatorReviewsItemStateEnum.
+  /// Returns the instance of [ListCreatorReviewsItemStateEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -284,16 +338,19 @@ class ListCreatorReviewsItemStateEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListCreatorReviewsItemStateEnum decode(dynamic data, {bool allowNull}) {
+  ListCreatorReviewsItemStateEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListCreatorReviewsItemStateEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'superseded': return ListCreatorReviewsItemStateEnum.superseded;
-        case r'in_review': return ListCreatorReviewsItemStateEnum.inReview;
-        case r'rejected': return ListCreatorReviewsItemStateEnum.rejected;
+      switch (data) {
         case r'approved': return ListCreatorReviewsItemStateEnum.approved;
+        case r'rejected': return ListCreatorReviewsItemStateEnum.rejected;
+        case r'in_review': return ListCreatorReviewsItemStateEnum.inReview;
         case r'withdrawn': return ListCreatorReviewsItemStateEnum.withdrawn;
+        case r'superseded': return ListCreatorReviewsItemStateEnum.superseded;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -301,8 +358,8 @@ class ListCreatorReviewsItemStateEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListCreatorReviewsItemStateEnumTypeTransformer] instance.
-  static ListCreatorReviewsItemStateEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListCreatorReviewsItemStateEnumTypeTransformer? _instance;
 }
 
 

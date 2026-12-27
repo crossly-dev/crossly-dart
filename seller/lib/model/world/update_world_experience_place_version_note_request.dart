@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class UpdateWorldExperiencePlaceVersionNoteRequest {
   /// Returns a new [UpdateWorldExperiencePlaceVersionNoteRequest] instance.
   UpdateWorldExperiencePlaceVersionNoteRequest({
-    @required this.notes,
+    required this.notes,
   });
 
   String notes;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWorldExperiencePlaceVersionNoteRequest &&
-     other.notes == notes;
+    other.notes == notes;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (notes == null ? 0 : notes.hashCode);
+    // ignore: unnecessary_parenthesis
+    (notes.hashCode);
 
   @override
   String toString() => 'UpdateWorldExperiencePlaceVersionNoteRequest[notes=$notes]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'notes'] = notes;
+      json[r'notes'] = this.notes;
     return json;
   }
 
   /// Returns a new [UpdateWorldExperiencePlaceVersionNoteRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateWorldExperiencePlaceVersionNoteRequest fromJson(dynamic value) {
+  static UpdateWorldExperiencePlaceVersionNoteRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'notes'), 'Required key "UpdateWorldExperiencePlaceVersionNoteRequest[notes]" is missing from JSON.');
+        assert(json[r'notes'] != null, 'Required key "UpdateWorldExperiencePlaceVersionNoteRequest[notes]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateWorldExperiencePlaceVersionNoteRequest(
-        notes: mapValueOfType<String>(json, r'notes'),
+        notes: mapValueOfType<String>(json, r'notes')!,
       );
     }
     return null;
   }
 
-  static List<UpdateWorldExperiencePlaceVersionNoteRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldExperiencePlaceVersionNoteRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldExperiencePlaceVersionNoteRequest>[];
+  static List<UpdateWorldExperiencePlaceVersionNoteRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldExperiencePlaceVersionNoteRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldExperiencePlaceVersionNoteRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateWorldExperiencePlaceVersionNoteRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateWorldExperiencePlaceVersionNoteRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateWorldExperiencePlaceVersionNoteRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateWorldExperiencePlaceVersionNoteRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateWorldExperiencePlaceVersionNoteRequest-objects as value to a dart map
-  static Map<String, List<UpdateWorldExperiencePlaceVersionNoteRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateWorldExperiencePlaceVersionNoteRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateWorldExperiencePlaceVersionNoteRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateWorldExperiencePlaceVersionNoteRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateWorldExperiencePlaceVersionNoteRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'notes',
+  };
 }
 

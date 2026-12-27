@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class ListWorldCapabilityDeclarationsItemDeclarationCollection {
   /// Returns a new [ListWorldCapabilityDeclarationsItemDeclarationCollection] instance.
   ListWorldCapabilityDeclarationsItemDeclarationCollection({
-    @required this.chain,
-    @required this.address,
+    required this.chain,
+    required this.address,
   });
 
   ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum chain;
@@ -23,111 +23,139 @@ class ListWorldCapabilityDeclarationsItemDeclarationCollection {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldCapabilityDeclarationsItemDeclarationCollection &&
-     other.chain == chain &&
-     other.address == address;
+    other.chain == chain &&
+    other.address == address;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (chain == null ? 0 : chain.hashCode) +
-    (address == null ? 0 : address.hashCode);
+    // ignore: unnecessary_parenthesis
+    (chain.hashCode) +
+    (address.hashCode);
 
   @override
   String toString() => 'ListWorldCapabilityDeclarationsItemDeclarationCollection[chain=$chain, address=$address]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'chain'] = chain;
-      json[r'address'] = address;
+      json[r'chain'] = this.chain;
+      json[r'address'] = this.address;
     return json;
   }
 
   /// Returns a new [ListWorldCapabilityDeclarationsItemDeclarationCollection] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldCapabilityDeclarationsItemDeclarationCollection fromJson(dynamic value) {
+  static ListWorldCapabilityDeclarationsItemDeclarationCollection? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'chain'), 'Required key "ListWorldCapabilityDeclarationsItemDeclarationCollection[chain]" is missing from JSON.');
+        assert(json[r'chain'] != null, 'Required key "ListWorldCapabilityDeclarationsItemDeclarationCollection[chain]" has a null value in JSON.');
+        assert(json.containsKey(r'address'), 'Required key "ListWorldCapabilityDeclarationsItemDeclarationCollection[address]" is missing from JSON.');
+        assert(json[r'address'] != null, 'Required key "ListWorldCapabilityDeclarationsItemDeclarationCollection[address]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorldCapabilityDeclarationsItemDeclarationCollection(
-        chain: ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum.fromJson(json[r'chain']),
-        address: mapValueOfType<String>(json, r'address'),
+        chain: ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum.fromJson(json[r'chain'])!,
+        address: mapValueOfType<String>(json, r'address')!,
       );
     }
     return null;
   }
 
-  static List<ListWorldCapabilityDeclarationsItemDeclarationCollection> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldCapabilityDeclarationsItemDeclarationCollection.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldCapabilityDeclarationsItemDeclarationCollection>[];
+  static List<ListWorldCapabilityDeclarationsItemDeclarationCollection> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldCapabilityDeclarationsItemDeclarationCollection>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldCapabilityDeclarationsItemDeclarationCollection.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldCapabilityDeclarationsItemDeclarationCollection> mapFromJson(dynamic json) {
     final map = <String, ListWorldCapabilityDeclarationsItemDeclarationCollection>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldCapabilityDeclarationsItemDeclarationCollection.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldCapabilityDeclarationsItemDeclarationCollection.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldCapabilityDeclarationsItemDeclarationCollection-objects as value to a dart map
-  static Map<String, List<ListWorldCapabilityDeclarationsItemDeclarationCollection>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldCapabilityDeclarationsItemDeclarationCollection>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldCapabilityDeclarationsItemDeclarationCollection>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldCapabilityDeclarationsItemDeclarationCollection.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldCapabilityDeclarationsItemDeclarationCollection.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'chain',
+    'address',
+  };
 }
 
 
-class ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum._(this.value);
+enum ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum {
+  ethereum._(r'ethereum'),
+  base_._(r'base'),
+  polygon._(r'polygon'),
+  arbitrum._(r'arbitrum'),
+  optimism._(r'optimism'),
+  solana._(r'solana'),
+  cosm._(r'cosm'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ethereum = ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum._(r'ethereum');
-  static const base = ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum._(r'base');
-  static const polygon = ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum._(r'polygon');
-  static const arbitrum = ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum._(r'arbitrum');
-  static const optimism = ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum._(r'optimism');
-  static const solana = ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum._(r'solana');
-  static const cosm = ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum._(r'cosm');
+  /// Returns the instance of [ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum? fromJson(dynamic value) => ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum].
-  static const values = <ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum>[
-    ethereum,
-    base,
-    polygon,
-    arbitrum,
-    optimism,
-    solana,
-    cosm,
-  ];
-
-  static ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum fromJson(dynamic value) =>
-    ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnumTypeTransformer().decode(value);
-
-  static List<ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum>[];
+  /// Returns a [List] containing instances of [ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum] to String,
@@ -137,9 +165,10 @@ class ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnumTypeTrans
 
   const ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnumTypeTransformer._();
 
-  String encode(ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum data) => data.value;
+  String encode(ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum.
+  /// Returns the instance of [ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -147,18 +176,21 @@ class ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnumTypeTrans
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum decode(dynamic data, {bool allowNull}) {
+  ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ethereum': return ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum.ethereum;
-        case r'base': return ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum.base;
+        case r'base': return ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum.base_;
         case r'polygon': return ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum.polygon;
         case r'arbitrum': return ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum.arbitrum;
         case r'optimism': return ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum.optimism;
         case r'solana': return ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum.solana;
         case r'cosm': return ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnum.cosm;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -166,8 +198,8 @@ class ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnumTypeTrans
     return null;
   }
 
-  /// Singleton [ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnumTypeTransformer] instance.
-  static ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWorldCapabilityDeclarationsItemDeclarationCollectionChainEnumTypeTransformer? _instance;
 }
 
 

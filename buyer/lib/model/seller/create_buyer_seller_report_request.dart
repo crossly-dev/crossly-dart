@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateBuyerSellerReportRequest {
   /// Returns a new [CreateBuyerSellerReportRequest] instance.
   CreateBuyerSellerReportRequest({
-    @required this.reason,
+    required this.reason,
     this.details,
     this.purchaseId,
   });
@@ -22,35 +22,51 @@ class CreateBuyerSellerReportRequest {
   CreateBuyerSellerReportRequestReasonEnum reason;
 
   /// Anything that helps the review.
-  String details;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? details;
 
   /// Your order from this seller, if any.
-  String purchaseId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? purchaseId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBuyerSellerReportRequest &&
-     other.reason == reason &&
-     other.details == details &&
-     other.purchaseId == purchaseId;
+    other.reason == reason &&
+    other.details == details &&
+    other.purchaseId == purchaseId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (reason == null ? 0 : reason.hashCode) +
-    (details == null ? 0 : details.hashCode) +
-    (purchaseId == null ? 0 : purchaseId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (reason.hashCode) +
+    (details == null ? 0 : details!.hashCode) +
+    (purchaseId == null ? 0 : purchaseId!.hashCode);
 
   @override
   String toString() => 'CreateBuyerSellerReportRequest[reason=$reason, details=$details, purchaseId=$purchaseId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'reason'] = reason;
-    if (details != null) {
-      json[r'details'] = details;
+      json[r'reason'] = this.reason;
+    if (this.details != null) {
+      json[r'details'] = this.details;
+    } else {
+      json[r'details'] = null;
     }
-    if (purchaseId != null) {
-      json[r'purchaseId'] = purchaseId;
+    if (this.purchaseId != null) {
+      json[r'purchaseId'] = this.purchaseId;
+    } else {
+      json[r'purchaseId'] = null;
     }
     return json;
   }
@@ -58,11 +74,21 @@ class CreateBuyerSellerReportRequest {
   /// Returns a new [CreateBuyerSellerReportRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBuyerSellerReportRequest fromJson(dynamic value) {
+  static CreateBuyerSellerReportRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'reason'), 'Required key "CreateBuyerSellerReportRequest[reason]" is missing from JSON.');
+        assert(json[r'reason'] != null, 'Required key "CreateBuyerSellerReportRequest[reason]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateBuyerSellerReportRequest(
-        reason: CreateBuyerSellerReportRequestReasonEnum.fromJson(json[r'reason']),
+        reason: CreateBuyerSellerReportRequestReasonEnum.fromJson(json[r'reason'])!,
         details: mapValueOfType<String>(json, r'details'),
         purchaseId: mapValueOfType<String>(json, r'purchaseId'),
       );
@@ -70,78 +96,93 @@ class CreateBuyerSellerReportRequest {
     return null;
   }
 
-  static List<CreateBuyerSellerReportRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerSellerReportRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerSellerReportRequest>[];
+  static List<CreateBuyerSellerReportRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerSellerReportRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerSellerReportRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBuyerSellerReportRequest> mapFromJson(dynamic json) {
     final map = <String, CreateBuyerSellerReportRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBuyerSellerReportRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBuyerSellerReportRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBuyerSellerReportRequest-objects as value to a dart map
-  static Map<String, List<CreateBuyerSellerReportRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBuyerSellerReportRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBuyerSellerReportRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBuyerSellerReportRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBuyerSellerReportRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'reason',
+  };
 }
 
 /// What the seller did.
-class CreateBuyerSellerReportRequestReasonEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateBuyerSellerReportRequestReasonEnum._(this.value);
+enum CreateBuyerSellerReportRequestReasonEnum {
+  scam._(r'scam'),
+  offPlatform._(r'off_platform'),
+  notShipped._(r'not_shipped'),
+  counterfeit._(r'counterfeit'),
+  harassment._(r'harassment'),
+  feeAvoidance._(r'fee_avoidance'),
+  other._(r'other'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateBuyerSellerReportRequestReasonEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const scam = CreateBuyerSellerReportRequestReasonEnum._(r'scam');
-  static const offPlatform = CreateBuyerSellerReportRequestReasonEnum._(r'off_platform');
-  static const notShipped = CreateBuyerSellerReportRequestReasonEnum._(r'not_shipped');
-  static const counterfeit = CreateBuyerSellerReportRequestReasonEnum._(r'counterfeit');
-  static const harassment = CreateBuyerSellerReportRequestReasonEnum._(r'harassment');
-  static const feeAvoidance = CreateBuyerSellerReportRequestReasonEnum._(r'fee_avoidance');
-  static const other = CreateBuyerSellerReportRequestReasonEnum._(r'other');
+  /// Returns the instance of [CreateBuyerSellerReportRequestReasonEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateBuyerSellerReportRequestReasonEnum? fromJson(dynamic value) => CreateBuyerSellerReportRequestReasonEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateBuyerSellerReportRequestReasonEnum].
-  static const values = <CreateBuyerSellerReportRequestReasonEnum>[
-    scam,
-    offPlatform,
-    notShipped,
-    counterfeit,
-    harassment,
-    feeAvoidance,
-    other,
-  ];
-
-  static CreateBuyerSellerReportRequestReasonEnum fromJson(dynamic value) =>
-    CreateBuyerSellerReportRequestReasonEnumTypeTransformer().decode(value);
-
-  static List<CreateBuyerSellerReportRequestReasonEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBuyerSellerReportRequestReasonEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBuyerSellerReportRequestReasonEnum>[];
+  /// Returns a [List] containing instances of [CreateBuyerSellerReportRequestReasonEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateBuyerSellerReportRequestReasonEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBuyerSellerReportRequestReasonEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBuyerSellerReportRequestReasonEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateBuyerSellerReportRequestReasonEnum] to String,
@@ -151,9 +192,10 @@ class CreateBuyerSellerReportRequestReasonEnumTypeTransformer {
 
   const CreateBuyerSellerReportRequestReasonEnumTypeTransformer._();
 
-  String encode(CreateBuyerSellerReportRequestReasonEnum data) => data.value;
+  String encode(CreateBuyerSellerReportRequestReasonEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateBuyerSellerReportRequestReasonEnum.
+  /// Returns the instance of [CreateBuyerSellerReportRequestReasonEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -161,9 +203,12 @@ class CreateBuyerSellerReportRequestReasonEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateBuyerSellerReportRequestReasonEnum decode(dynamic data, {bool allowNull}) {
+  CreateBuyerSellerReportRequestReasonEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateBuyerSellerReportRequestReasonEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'scam': return CreateBuyerSellerReportRequestReasonEnum.scam;
         case r'off_platform': return CreateBuyerSellerReportRequestReasonEnum.offPlatform;
         case r'not_shipped': return CreateBuyerSellerReportRequestReasonEnum.notShipped;
@@ -172,7 +217,7 @@ class CreateBuyerSellerReportRequestReasonEnumTypeTransformer {
         case r'fee_avoidance': return CreateBuyerSellerReportRequestReasonEnum.feeAvoidance;
         case r'other': return CreateBuyerSellerReportRequestReasonEnum.other;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -180,8 +225,8 @@ class CreateBuyerSellerReportRequestReasonEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateBuyerSellerReportRequestReasonEnumTypeTransformer] instance.
-  static CreateBuyerSellerReportRequestReasonEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateBuyerSellerReportRequestReasonEnumTypeTransformer? _instance;
 }
 
 

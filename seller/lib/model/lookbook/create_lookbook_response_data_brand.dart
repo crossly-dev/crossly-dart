@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -15,51 +15,55 @@ class CreateLookbookResponseDataBrand {
   CreateLookbookResponseDataBrand({
     this.colors = const [],
     this.logoUrl,
-    @required this.headingFont,
-    @required this.bodyFont,
+    required this.headingFont,
+    required this.bodyFont,
     this.shopName,
   });
 
   List<String> colors;
 
-  String logoUrl;
+  String? logoUrl;
 
   CreateLookbookResponseDataBrandHeadingFontEnum headingFont;
 
   CreateLookbookResponseDataBrandBodyFontEnum bodyFont;
 
-  String shopName;
+  String? shopName;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateLookbookResponseDataBrand &&
-     other.colors == colors &&
-     other.logoUrl == logoUrl &&
-     other.headingFont == headingFont &&
-     other.bodyFont == bodyFont &&
-     other.shopName == shopName;
+    _deepEquality.equals(other.colors, colors) &&
+    other.logoUrl == logoUrl &&
+    other.headingFont == headingFont &&
+    other.bodyFont == bodyFont &&
+    other.shopName == shopName;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (colors == null ? 0 : colors.hashCode) +
-    (logoUrl == null ? 0 : logoUrl.hashCode) +
-    (headingFont == null ? 0 : headingFont.hashCode) +
-    (bodyFont == null ? 0 : bodyFont.hashCode) +
-    (shopName == null ? 0 : shopName.hashCode);
+    // ignore: unnecessary_parenthesis
+    (colors.hashCode) +
+    (logoUrl == null ? 0 : logoUrl!.hashCode) +
+    (headingFont.hashCode) +
+    (bodyFont.hashCode) +
+    (shopName == null ? 0 : shopName!.hashCode);
 
   @override
   String toString() => 'CreateLookbookResponseDataBrand[colors=$colors, logoUrl=$logoUrl, headingFont=$headingFont, bodyFont=$bodyFont, shopName=$shopName]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'colors'] = colors;
-    if (logoUrl != null) {
-      json[r'logoUrl'] = logoUrl;
+      json[r'colors'] = this.colors;
+    if (this.logoUrl != null) {
+      json[r'logoUrl'] = this.logoUrl;
+    } else {
+      json[r'logoUrl'] = null;
     }
-      json[r'headingFont'] = headingFont;
-      json[r'bodyFont'] = bodyFont;
-    if (shopName != null) {
-      json[r'shopName'] = shopName;
+      json[r'headingFont'] = this.headingFont;
+      json[r'bodyFont'] = this.bodyFont;
+    if (this.shopName != null) {
+      json[r'shopName'] = this.shopName;
+    } else {
+      json[r'shopName'] = null;
     }
     return json;
   }
@@ -67,104 +71,130 @@ class CreateLookbookResponseDataBrand {
   /// Returns a new [CreateLookbookResponseDataBrand] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateLookbookResponseDataBrand fromJson(dynamic value) {
+  static CreateLookbookResponseDataBrand? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'colors'), 'Required key "CreateLookbookResponseDataBrand[colors]" is missing from JSON.');
+        assert(json[r'colors'] != null, 'Required key "CreateLookbookResponseDataBrand[colors]" has a null value in JSON.');
+        assert(json.containsKey(r'headingFont'), 'Required key "CreateLookbookResponseDataBrand[headingFont]" is missing from JSON.');
+        assert(json[r'headingFont'] != null, 'Required key "CreateLookbookResponseDataBrand[headingFont]" has a null value in JSON.');
+        assert(json.containsKey(r'bodyFont'), 'Required key "CreateLookbookResponseDataBrand[bodyFont]" is missing from JSON.');
+        assert(json[r'bodyFont'] != null, 'Required key "CreateLookbookResponseDataBrand[bodyFont]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateLookbookResponseDataBrand(
-        colors: json[r'colors'] is List
-          ? (json[r'colors'] as List).cast<String>()
-          : null,
+        colors: json[r'colors'] is Iterable
+            ? (json[r'colors'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         logoUrl: mapValueOfType<String>(json, r'logoUrl'),
-        headingFont: CreateLookbookResponseDataBrandHeadingFontEnum.fromJson(json[r'headingFont']),
-        bodyFont: CreateLookbookResponseDataBrandBodyFontEnum.fromJson(json[r'bodyFont']),
+        headingFont: CreateLookbookResponseDataBrandHeadingFontEnum.fromJson(json[r'headingFont'])!,
+        bodyFont: CreateLookbookResponseDataBrandBodyFontEnum.fromJson(json[r'bodyFont'])!,
         shopName: mapValueOfType<String>(json, r'shopName'),
       );
     }
     return null;
   }
 
-  static List<CreateLookbookResponseDataBrand> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateLookbookResponseDataBrand.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateLookbookResponseDataBrand>[];
+  static List<CreateLookbookResponseDataBrand> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateLookbookResponseDataBrand>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateLookbookResponseDataBrand.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateLookbookResponseDataBrand> mapFromJson(dynamic json) {
     final map = <String, CreateLookbookResponseDataBrand>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateLookbookResponseDataBrand.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateLookbookResponseDataBrand.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateLookbookResponseDataBrand-objects as value to a dart map
-  static Map<String, List<CreateLookbookResponseDataBrand>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateLookbookResponseDataBrand>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateLookbookResponseDataBrand>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateLookbookResponseDataBrand.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateLookbookResponseDataBrand.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'colors',
+    'headingFont',
+    'bodyFont',
+  };
 }
 
 
-class CreateLookbookResponseDataBrandHeadingFontEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateLookbookResponseDataBrandHeadingFontEnum._(this.value);
+enum CreateLookbookResponseDataBrandHeadingFontEnum {
+  system._(r'system'),
+  inter._(r'inter'),
+  spaceGrotesk._(r'space-grotesk'),
+  playfair._(r'playfair'),
+  cormorant._(r'cormorant'),
+  archivoBlack._(r'archivo-black'),
+  dmSerif._(r'dm-serif'),
+  syne._(r'syne'),
+  bebas._(r'bebas'),
+  caveat._(r'caveat'),
+  mono._(r'mono'),
+  serif._(r'serif'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateLookbookResponseDataBrandHeadingFontEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const system = CreateLookbookResponseDataBrandHeadingFontEnum._(r'system');
-  static const inter = CreateLookbookResponseDataBrandHeadingFontEnum._(r'inter');
-  static const spaceGrotesk = CreateLookbookResponseDataBrandHeadingFontEnum._(r'space-grotesk');
-  static const playfair = CreateLookbookResponseDataBrandHeadingFontEnum._(r'playfair');
-  static const cormorant = CreateLookbookResponseDataBrandHeadingFontEnum._(r'cormorant');
-  static const archivoBlack = CreateLookbookResponseDataBrandHeadingFontEnum._(r'archivo-black');
-  static const dmSerif = CreateLookbookResponseDataBrandHeadingFontEnum._(r'dm-serif');
-  static const syne = CreateLookbookResponseDataBrandHeadingFontEnum._(r'syne');
-  static const bebas = CreateLookbookResponseDataBrandHeadingFontEnum._(r'bebas');
-  static const caveat = CreateLookbookResponseDataBrandHeadingFontEnum._(r'caveat');
-  static const mono = CreateLookbookResponseDataBrandHeadingFontEnum._(r'mono');
-  static const serif = CreateLookbookResponseDataBrandHeadingFontEnum._(r'serif');
+  /// Returns the instance of [CreateLookbookResponseDataBrandHeadingFontEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateLookbookResponseDataBrandHeadingFontEnum? fromJson(dynamic value) => CreateLookbookResponseDataBrandHeadingFontEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateLookbookResponseDataBrandHeadingFontEnum].
-  static const values = <CreateLookbookResponseDataBrandHeadingFontEnum>[
-    system,
-    inter,
-    spaceGrotesk,
-    playfair,
-    cormorant,
-    archivoBlack,
-    dmSerif,
-    syne,
-    bebas,
-    caveat,
-    mono,
-    serif,
-  ];
-
-  static CreateLookbookResponseDataBrandHeadingFontEnum fromJson(dynamic value) =>
-    CreateLookbookResponseDataBrandHeadingFontEnumTypeTransformer().decode(value);
-
-  static List<CreateLookbookResponseDataBrandHeadingFontEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateLookbookResponseDataBrandHeadingFontEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateLookbookResponseDataBrandHeadingFontEnum>[];
+  /// Returns a [List] containing instances of [CreateLookbookResponseDataBrandHeadingFontEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateLookbookResponseDataBrandHeadingFontEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateLookbookResponseDataBrandHeadingFontEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateLookbookResponseDataBrandHeadingFontEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateLookbookResponseDataBrandHeadingFontEnum] to String,
@@ -174,9 +204,10 @@ class CreateLookbookResponseDataBrandHeadingFontEnumTypeTransformer {
 
   const CreateLookbookResponseDataBrandHeadingFontEnumTypeTransformer._();
 
-  String encode(CreateLookbookResponseDataBrandHeadingFontEnum data) => data.value;
+  String encode(CreateLookbookResponseDataBrandHeadingFontEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateLookbookResponseDataBrandHeadingFontEnum.
+  /// Returns the instance of [CreateLookbookResponseDataBrandHeadingFontEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -184,9 +215,12 @@ class CreateLookbookResponseDataBrandHeadingFontEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateLookbookResponseDataBrandHeadingFontEnum decode(dynamic data, {bool allowNull}) {
+  CreateLookbookResponseDataBrandHeadingFontEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateLookbookResponseDataBrandHeadingFontEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'system': return CreateLookbookResponseDataBrandHeadingFontEnum.system;
         case r'inter': return CreateLookbookResponseDataBrandHeadingFontEnum.inter;
         case r'space-grotesk': return CreateLookbookResponseDataBrandHeadingFontEnum.spaceGrotesk;
@@ -200,7 +234,7 @@ class CreateLookbookResponseDataBrandHeadingFontEnumTypeTransformer {
         case r'mono': return CreateLookbookResponseDataBrandHeadingFontEnum.mono;
         case r'serif': return CreateLookbookResponseDataBrandHeadingFontEnum.serif;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -208,60 +242,57 @@ class CreateLookbookResponseDataBrandHeadingFontEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateLookbookResponseDataBrandHeadingFontEnumTypeTransformer] instance.
-  static CreateLookbookResponseDataBrandHeadingFontEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateLookbookResponseDataBrandHeadingFontEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateLookbookResponseDataBrandBodyFontEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateLookbookResponseDataBrandBodyFontEnum._(this.value);
+enum CreateLookbookResponseDataBrandBodyFontEnum {
+  system._(r'system'),
+  inter._(r'inter'),
+  spaceGrotesk._(r'space-grotesk'),
+  playfair._(r'playfair'),
+  cormorant._(r'cormorant'),
+  archivoBlack._(r'archivo-black'),
+  dmSerif._(r'dm-serif'),
+  syne._(r'syne'),
+  bebas._(r'bebas'),
+  caveat._(r'caveat'),
+  mono._(r'mono'),
+  serif._(r'serif'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateLookbookResponseDataBrandBodyFontEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const system = CreateLookbookResponseDataBrandBodyFontEnum._(r'system');
-  static const inter = CreateLookbookResponseDataBrandBodyFontEnum._(r'inter');
-  static const spaceGrotesk = CreateLookbookResponseDataBrandBodyFontEnum._(r'space-grotesk');
-  static const playfair = CreateLookbookResponseDataBrandBodyFontEnum._(r'playfair');
-  static const cormorant = CreateLookbookResponseDataBrandBodyFontEnum._(r'cormorant');
-  static const archivoBlack = CreateLookbookResponseDataBrandBodyFontEnum._(r'archivo-black');
-  static const dmSerif = CreateLookbookResponseDataBrandBodyFontEnum._(r'dm-serif');
-  static const syne = CreateLookbookResponseDataBrandBodyFontEnum._(r'syne');
-  static const bebas = CreateLookbookResponseDataBrandBodyFontEnum._(r'bebas');
-  static const caveat = CreateLookbookResponseDataBrandBodyFontEnum._(r'caveat');
-  static const mono = CreateLookbookResponseDataBrandBodyFontEnum._(r'mono');
-  static const serif = CreateLookbookResponseDataBrandBodyFontEnum._(r'serif');
+  /// Returns the instance of [CreateLookbookResponseDataBrandBodyFontEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateLookbookResponseDataBrandBodyFontEnum? fromJson(dynamic value) => CreateLookbookResponseDataBrandBodyFontEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateLookbookResponseDataBrandBodyFontEnum].
-  static const values = <CreateLookbookResponseDataBrandBodyFontEnum>[
-    system,
-    inter,
-    spaceGrotesk,
-    playfair,
-    cormorant,
-    archivoBlack,
-    dmSerif,
-    syne,
-    bebas,
-    caveat,
-    mono,
-    serif,
-  ];
-
-  static CreateLookbookResponseDataBrandBodyFontEnum fromJson(dynamic value) =>
-    CreateLookbookResponseDataBrandBodyFontEnumTypeTransformer().decode(value);
-
-  static List<CreateLookbookResponseDataBrandBodyFontEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateLookbookResponseDataBrandBodyFontEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateLookbookResponseDataBrandBodyFontEnum>[];
+  /// Returns a [List] containing instances of [CreateLookbookResponseDataBrandBodyFontEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateLookbookResponseDataBrandBodyFontEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateLookbookResponseDataBrandBodyFontEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateLookbookResponseDataBrandBodyFontEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateLookbookResponseDataBrandBodyFontEnum] to String,
@@ -271,9 +302,10 @@ class CreateLookbookResponseDataBrandBodyFontEnumTypeTransformer {
 
   const CreateLookbookResponseDataBrandBodyFontEnumTypeTransformer._();
 
-  String encode(CreateLookbookResponseDataBrandBodyFontEnum data) => data.value;
+  String encode(CreateLookbookResponseDataBrandBodyFontEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateLookbookResponseDataBrandBodyFontEnum.
+  /// Returns the instance of [CreateLookbookResponseDataBrandBodyFontEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -281,9 +313,12 @@ class CreateLookbookResponseDataBrandBodyFontEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateLookbookResponseDataBrandBodyFontEnum decode(dynamic data, {bool allowNull}) {
+  CreateLookbookResponseDataBrandBodyFontEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateLookbookResponseDataBrandBodyFontEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'system': return CreateLookbookResponseDataBrandBodyFontEnum.system;
         case r'inter': return CreateLookbookResponseDataBrandBodyFontEnum.inter;
         case r'space-grotesk': return CreateLookbookResponseDataBrandBodyFontEnum.spaceGrotesk;
@@ -297,7 +332,7 @@ class CreateLookbookResponseDataBrandBodyFontEnumTypeTransformer {
         case r'mono': return CreateLookbookResponseDataBrandBodyFontEnum.mono;
         case r'serif': return CreateLookbookResponseDataBrandBodyFontEnum.serif;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -305,8 +340,8 @@ class CreateLookbookResponseDataBrandBodyFontEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateLookbookResponseDataBrandBodyFontEnumTypeTransformer] instance.
-  static CreateLookbookResponseDataBrandBodyFontEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateLookbookResponseDataBrandBodyFontEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreateSponsoredAdBillingTopupLinkResponseData {
   /// Returns a new [CreateSponsoredAdBillingTopupLinkResponseData] instance.
   CreateSponsoredAdBillingTopupLinkResponseData({
-    @required this.topupId,
+    required this.topupId,
     this.clientSecret,
     this.paymentIntentId,
     this.url,
@@ -22,48 +22,74 @@ class CreateSponsoredAdBillingTopupLinkResponseData {
 
   String topupId;
 
-  String clientSecret;
+  String? clientSecret;
 
-  String paymentIntentId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? paymentIntentId;
 
-  String url;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? url;
 
-  String checkoutSessionId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? checkoutSessionId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateSponsoredAdBillingTopupLinkResponseData &&
-     other.topupId == topupId &&
-     other.clientSecret == clientSecret &&
-     other.paymentIntentId == paymentIntentId &&
-     other.url == url &&
-     other.checkoutSessionId == checkoutSessionId;
+    other.topupId == topupId &&
+    other.clientSecret == clientSecret &&
+    other.paymentIntentId == paymentIntentId &&
+    other.url == url &&
+    other.checkoutSessionId == checkoutSessionId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (topupId == null ? 0 : topupId.hashCode) +
-    (clientSecret == null ? 0 : clientSecret.hashCode) +
-    (paymentIntentId == null ? 0 : paymentIntentId.hashCode) +
-    (url == null ? 0 : url.hashCode) +
-    (checkoutSessionId == null ? 0 : checkoutSessionId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (topupId.hashCode) +
+    (clientSecret == null ? 0 : clientSecret!.hashCode) +
+    (paymentIntentId == null ? 0 : paymentIntentId!.hashCode) +
+    (url == null ? 0 : url!.hashCode) +
+    (checkoutSessionId == null ? 0 : checkoutSessionId!.hashCode);
 
   @override
   String toString() => 'CreateSponsoredAdBillingTopupLinkResponseData[topupId=$topupId, clientSecret=$clientSecret, paymentIntentId=$paymentIntentId, url=$url, checkoutSessionId=$checkoutSessionId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'topupId'] = topupId;
-    if (clientSecret != null) {
-      json[r'clientSecret'] = clientSecret;
+      json[r'topupId'] = this.topupId;
+    if (this.clientSecret != null) {
+      json[r'clientSecret'] = this.clientSecret;
+    } else {
+      json[r'clientSecret'] = null;
     }
-    if (paymentIntentId != null) {
-      json[r'paymentIntentId'] = paymentIntentId;
+    if (this.paymentIntentId != null) {
+      json[r'paymentIntentId'] = this.paymentIntentId;
+    } else {
+      json[r'paymentIntentId'] = null;
     }
-    if (url != null) {
-      json[r'url'] = url;
+    if (this.url != null) {
+      json[r'url'] = this.url;
+    } else {
+      json[r'url'] = null;
     }
-    if (checkoutSessionId != null) {
-      json[r'checkoutSessionId'] = checkoutSessionId;
+    if (this.checkoutSessionId != null) {
+      json[r'checkoutSessionId'] = this.checkoutSessionId;
+    } else {
+      json[r'checkoutSessionId'] = null;
     }
     return json;
   }
@@ -71,11 +97,21 @@ class CreateSponsoredAdBillingTopupLinkResponseData {
   /// Returns a new [CreateSponsoredAdBillingTopupLinkResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateSponsoredAdBillingTopupLinkResponseData fromJson(dynamic value) {
+  static CreateSponsoredAdBillingTopupLinkResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'topupId'), 'Required key "CreateSponsoredAdBillingTopupLinkResponseData[topupId]" is missing from JSON.');
+        assert(json[r'topupId'] != null, 'Required key "CreateSponsoredAdBillingTopupLinkResponseData[topupId]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateSponsoredAdBillingTopupLinkResponseData(
-        topupId: mapValueOfType<String>(json, r'topupId'),
+        topupId: mapValueOfType<String>(json, r'topupId')!,
         clientSecret: mapValueOfType<String>(json, r'clientSecret'),
         paymentIntentId: mapValueOfType<String>(json, r'paymentIntentId'),
         url: mapValueOfType<String>(json, r'url'),
@@ -85,36 +121,49 @@ class CreateSponsoredAdBillingTopupLinkResponseData {
     return null;
   }
 
-  static List<CreateSponsoredAdBillingTopupLinkResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSponsoredAdBillingTopupLinkResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSponsoredAdBillingTopupLinkResponseData>[];
+  static List<CreateSponsoredAdBillingTopupLinkResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSponsoredAdBillingTopupLinkResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSponsoredAdBillingTopupLinkResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateSponsoredAdBillingTopupLinkResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateSponsoredAdBillingTopupLinkResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateSponsoredAdBillingTopupLinkResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateSponsoredAdBillingTopupLinkResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateSponsoredAdBillingTopupLinkResponseData-objects as value to a dart map
-  static Map<String, List<CreateSponsoredAdBillingTopupLinkResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateSponsoredAdBillingTopupLinkResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateSponsoredAdBillingTopupLinkResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateSponsoredAdBillingTopupLinkResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateSponsoredAdBillingTopupLinkResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'topupId',
+  };
 }
 

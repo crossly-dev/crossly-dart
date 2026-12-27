@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetPublicCreatorRewardReconciliationResponseDataTotals {
   /// Returns a new [GetPublicCreatorRewardReconciliationResponseDataTotals] instance.
   GetPublicCreatorRewardReconciliationResponseDataTotals({
-    @required this.months,
-    @required this.fundedCents,
-    @required this.paidCents,
-    @required this.carriedOverCents,
-    @required this.allReconciled,
+    required this.months,
+    required this.fundedCents,
+    required this.paidCents,
+    required this.carriedOverCents,
+    required this.allReconciled,
   });
 
   num months;
@@ -32,89 +32,116 @@ class GetPublicCreatorRewardReconciliationResponseDataTotals {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetPublicCreatorRewardReconciliationResponseDataTotals &&
-     other.months == months &&
-     other.fundedCents == fundedCents &&
-     other.paidCents == paidCents &&
-     other.carriedOverCents == carriedOverCents &&
-     other.allReconciled == allReconciled;
+    other.months == months &&
+    other.fundedCents == fundedCents &&
+    other.paidCents == paidCents &&
+    other.carriedOverCents == carriedOverCents &&
+    other.allReconciled == allReconciled;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (months == null ? 0 : months.hashCode) +
-    (fundedCents == null ? 0 : fundedCents.hashCode) +
-    (paidCents == null ? 0 : paidCents.hashCode) +
-    (carriedOverCents == null ? 0 : carriedOverCents.hashCode) +
-    (allReconciled == null ? 0 : allReconciled.hashCode);
+    // ignore: unnecessary_parenthesis
+    (months.hashCode) +
+    (fundedCents.hashCode) +
+    (paidCents.hashCode) +
+    (carriedOverCents.hashCode) +
+    (allReconciled.hashCode);
 
   @override
   String toString() => 'GetPublicCreatorRewardReconciliationResponseDataTotals[months=$months, fundedCents=$fundedCents, paidCents=$paidCents, carriedOverCents=$carriedOverCents, allReconciled=$allReconciled]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'months'] = months;
-      json[r'fundedCents'] = fundedCents;
-      json[r'paidCents'] = paidCents;
-      json[r'carriedOverCents'] = carriedOverCents;
-      json[r'allReconciled'] = allReconciled;
+      json[r'months'] = this.months;
+      json[r'fundedCents'] = this.fundedCents;
+      json[r'paidCents'] = this.paidCents;
+      json[r'carriedOverCents'] = this.carriedOverCents;
+      json[r'allReconciled'] = this.allReconciled;
     return json;
   }
 
   /// Returns a new [GetPublicCreatorRewardReconciliationResponseDataTotals] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetPublicCreatorRewardReconciliationResponseDataTotals fromJson(dynamic value) {
+  static GetPublicCreatorRewardReconciliationResponseDataTotals? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'months'), 'Required key "GetPublicCreatorRewardReconciliationResponseDataTotals[months]" is missing from JSON.');
+        assert(json[r'months'] != null, 'Required key "GetPublicCreatorRewardReconciliationResponseDataTotals[months]" has a null value in JSON.');
+        assert(json.containsKey(r'fundedCents'), 'Required key "GetPublicCreatorRewardReconciliationResponseDataTotals[fundedCents]" is missing from JSON.');
+        assert(json[r'fundedCents'] != null, 'Required key "GetPublicCreatorRewardReconciliationResponseDataTotals[fundedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'paidCents'), 'Required key "GetPublicCreatorRewardReconciliationResponseDataTotals[paidCents]" is missing from JSON.');
+        assert(json[r'paidCents'] != null, 'Required key "GetPublicCreatorRewardReconciliationResponseDataTotals[paidCents]" has a null value in JSON.');
+        assert(json.containsKey(r'carriedOverCents'), 'Required key "GetPublicCreatorRewardReconciliationResponseDataTotals[carriedOverCents]" is missing from JSON.');
+        assert(json[r'carriedOverCents'] != null, 'Required key "GetPublicCreatorRewardReconciliationResponseDataTotals[carriedOverCents]" has a null value in JSON.');
+        assert(json.containsKey(r'allReconciled'), 'Required key "GetPublicCreatorRewardReconciliationResponseDataTotals[allReconciled]" is missing from JSON.');
+        assert(json[r'allReconciled'] != null, 'Required key "GetPublicCreatorRewardReconciliationResponseDataTotals[allReconciled]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetPublicCreatorRewardReconciliationResponseDataTotals(
-        months: json[r'months'] == null
-          ? null
-          : num.parse(json[r'months'].toString()),
-        fundedCents: json[r'fundedCents'] == null
-          ? null
-          : num.parse(json[r'fundedCents'].toString()),
-        paidCents: json[r'paidCents'] == null
-          ? null
-          : num.parse(json[r'paidCents'].toString()),
-        carriedOverCents: json[r'carriedOverCents'] == null
-          ? null
-          : num.parse(json[r'carriedOverCents'].toString()),
-        allReconciled: mapValueOfType<bool>(json, r'allReconciled'),
+        months: num.parse('${json[r'months']}'),
+        fundedCents: num.parse('${json[r'fundedCents']}'),
+        paidCents: num.parse('${json[r'paidCents']}'),
+        carriedOverCents: num.parse('${json[r'carriedOverCents']}'),
+        allReconciled: mapValueOfType<bool>(json, r'allReconciled')!,
       );
     }
     return null;
   }
 
-  static List<GetPublicCreatorRewardReconciliationResponseDataTotals> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetPublicCreatorRewardReconciliationResponseDataTotals.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetPublicCreatorRewardReconciliationResponseDataTotals>[];
+  static List<GetPublicCreatorRewardReconciliationResponseDataTotals> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetPublicCreatorRewardReconciliationResponseDataTotals>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetPublicCreatorRewardReconciliationResponseDataTotals.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetPublicCreatorRewardReconciliationResponseDataTotals> mapFromJson(dynamic json) {
     final map = <String, GetPublicCreatorRewardReconciliationResponseDataTotals>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetPublicCreatorRewardReconciliationResponseDataTotals.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetPublicCreatorRewardReconciliationResponseDataTotals.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetPublicCreatorRewardReconciliationResponseDataTotals-objects as value to a dart map
-  static Map<String, List<GetPublicCreatorRewardReconciliationResponseDataTotals>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetPublicCreatorRewardReconciliationResponseDataTotals>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetPublicCreatorRewardReconciliationResponseDataTotals>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetPublicCreatorRewardReconciliationResponseDataTotals.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetPublicCreatorRewardReconciliationResponseDataTotals.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'months',
+    'fundedCents',
+    'paidCents',
+    'carriedOverCents',
+    'allReconciled',
+  };
 }
 

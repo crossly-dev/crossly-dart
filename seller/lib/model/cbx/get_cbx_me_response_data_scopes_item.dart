@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,40 +11,44 @@
 part of openapi.api;
 
 
-class GetCbxMeResponseDataScopesItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetCbxMeResponseDataScopesItem._(this.value);
+enum GetCbxMeResponseDataScopesItem {
+  read._(r'read'),
+  spend._(r'spend'),
+  campaign._(r'campaign'),
+  accrue._(r'accrue'),
+  treasury._(r'treasury'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetCbxMeResponseDataScopesItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const read = GetCbxMeResponseDataScopesItem._(r'read');
-  static const spend = GetCbxMeResponseDataScopesItem._(r'spend');
-  static const campaign = GetCbxMeResponseDataScopesItem._(r'campaign');
-  static const accrue = GetCbxMeResponseDataScopesItem._(r'accrue');
-  static const treasury = GetCbxMeResponseDataScopesItem._(r'treasury');
+  /// Returns the instance of [GetCbxMeResponseDataScopesItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetCbxMeResponseDataScopesItem? fromJson(dynamic value) => GetCbxMeResponseDataScopesItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetCbxMeResponseDataScopesItem].
-  static const values = <GetCbxMeResponseDataScopesItem>[
-    read,
-    spend,
-    campaign,
-    accrue,
-    treasury,
-  ];
-
-  static GetCbxMeResponseDataScopesItem fromJson(dynamic value) =>
-    GetCbxMeResponseDataScopesItemTypeTransformer().decode(value);
-
-  static List<GetCbxMeResponseDataScopesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCbxMeResponseDataScopesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCbxMeResponseDataScopesItem>[];
+  /// Returns a [List] containing instances of [GetCbxMeResponseDataScopesItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetCbxMeResponseDataScopesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCbxMeResponseDataScopesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCbxMeResponseDataScopesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetCbxMeResponseDataScopesItem] to String,
@@ -54,9 +58,11 @@ class GetCbxMeResponseDataScopesItemTypeTransformer {
 
   const GetCbxMeResponseDataScopesItemTypeTransformer._();
 
-  String encode(GetCbxMeResponseDataScopesItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetCbxMeResponseDataScopesItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetCbxMeResponseDataScopesItem.
+  /// Returns the instance of [GetCbxMeResponseDataScopesItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -64,16 +70,19 @@ class GetCbxMeResponseDataScopesItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetCbxMeResponseDataScopesItem decode(dynamic data, {bool allowNull}) {
+  GetCbxMeResponseDataScopesItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetCbxMeResponseDataScopesItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'read': return GetCbxMeResponseDataScopesItem.read;
         case r'spend': return GetCbxMeResponseDataScopesItem.spend;
         case r'campaign': return GetCbxMeResponseDataScopesItem.campaign;
         case r'accrue': return GetCbxMeResponseDataScopesItem.accrue;
         case r'treasury': return GetCbxMeResponseDataScopesItem.treasury;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -81,7 +90,7 @@ class GetCbxMeResponseDataScopesItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetCbxMeResponseDataScopesItemTypeTransformer] instance.
-  static GetCbxMeResponseDataScopesItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetCbxMeResponseDataScopesItemTypeTransformer? _instance;
 }
 

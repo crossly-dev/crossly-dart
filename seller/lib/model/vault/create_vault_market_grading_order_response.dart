@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateVaultMarketGradingOrderResponse {
   /// Returns a new [CreateVaultMarketGradingOrderResponse] instance.
   CreateVaultMarketGradingOrderResponse({
-    @required this.id,
-    @required this.number,
+    required this.id,
+    required this.number,
   });
 
   String id;
@@ -23,69 +23,95 @@ class CreateVaultMarketGradingOrderResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketGradingOrderResponse &&
-     other.id == id &&
-     other.number == number;
+    other.id == id &&
+    other.number == number;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (number == null ? 0 : number.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (number.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketGradingOrderResponse[id=$id, number=$number]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'number'] = number;
+      json[r'id'] = this.id;
+      json[r'number'] = this.number;
     return json;
   }
 
   /// Returns a new [CreateVaultMarketGradingOrderResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketGradingOrderResponse fromJson(dynamic value) {
+  static CreateVaultMarketGradingOrderResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "CreateVaultMarketGradingOrderResponse[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateVaultMarketGradingOrderResponse[id]" has a null value in JSON.');
+        assert(json.containsKey(r'number'), 'Required key "CreateVaultMarketGradingOrderResponse[number]" is missing from JSON.');
+        assert(json[r'number'] != null, 'Required key "CreateVaultMarketGradingOrderResponse[number]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketGradingOrderResponse(
-        id: mapValueOfType<String>(json, r'id'),
-        number: mapValueOfType<String>(json, r'number'),
+        id: mapValueOfType<String>(json, r'id')!,
+        number: mapValueOfType<String>(json, r'number')!,
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketGradingOrderResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketGradingOrderResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketGradingOrderResponse>[];
+  static List<CreateVaultMarketGradingOrderResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketGradingOrderResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketGradingOrderResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketGradingOrderResponse> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketGradingOrderResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketGradingOrderResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketGradingOrderResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketGradingOrderResponse-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketGradingOrderResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketGradingOrderResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketGradingOrderResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketGradingOrderResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketGradingOrderResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'number',
+  };
 }
 

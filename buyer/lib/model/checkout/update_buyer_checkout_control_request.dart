@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class UpdateBuyerCheckoutControlRequest {
   /// Returns a new [UpdateBuyerCheckoutControlRequest] instance.
   UpdateBuyerCheckoutControlRequest({
-    @required this.enabled,
-    @required this.dailyLimitCents,
-    @required this.perOrderLimitCents,
-    @required this.maxUnitsPerListingPerDay,
+    required this.enabled,
+    required this.dailyLimitCents,
+    required this.perOrderLimitCents,
+    required this.maxUnitsPerListingPerDay,
   });
 
   bool enabled;
@@ -29,83 +29,109 @@ class UpdateBuyerCheckoutControlRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateBuyerCheckoutControlRequest &&
-     other.enabled == enabled &&
-     other.dailyLimitCents == dailyLimitCents &&
-     other.perOrderLimitCents == perOrderLimitCents &&
-     other.maxUnitsPerListingPerDay == maxUnitsPerListingPerDay;
+    other.enabled == enabled &&
+    other.dailyLimitCents == dailyLimitCents &&
+    other.perOrderLimitCents == perOrderLimitCents &&
+    other.maxUnitsPerListingPerDay == maxUnitsPerListingPerDay;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (enabled == null ? 0 : enabled.hashCode) +
-    (dailyLimitCents == null ? 0 : dailyLimitCents.hashCode) +
-    (perOrderLimitCents == null ? 0 : perOrderLimitCents.hashCode) +
-    (maxUnitsPerListingPerDay == null ? 0 : maxUnitsPerListingPerDay.hashCode);
+    // ignore: unnecessary_parenthesis
+    (enabled.hashCode) +
+    (dailyLimitCents.hashCode) +
+    (perOrderLimitCents.hashCode) +
+    (maxUnitsPerListingPerDay.hashCode);
 
   @override
   String toString() => 'UpdateBuyerCheckoutControlRequest[enabled=$enabled, dailyLimitCents=$dailyLimitCents, perOrderLimitCents=$perOrderLimitCents, maxUnitsPerListingPerDay=$maxUnitsPerListingPerDay]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'enabled'] = enabled;
-      json[r'dailyLimitCents'] = dailyLimitCents;
-      json[r'perOrderLimitCents'] = perOrderLimitCents;
-      json[r'maxUnitsPerListingPerDay'] = maxUnitsPerListingPerDay;
+      json[r'enabled'] = this.enabled;
+      json[r'dailyLimitCents'] = this.dailyLimitCents;
+      json[r'perOrderLimitCents'] = this.perOrderLimitCents;
+      json[r'maxUnitsPerListingPerDay'] = this.maxUnitsPerListingPerDay;
     return json;
   }
 
   /// Returns a new [UpdateBuyerCheckoutControlRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateBuyerCheckoutControlRequest fromJson(dynamic value) {
+  static UpdateBuyerCheckoutControlRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'enabled'), 'Required key "UpdateBuyerCheckoutControlRequest[enabled]" is missing from JSON.');
+        assert(json[r'enabled'] != null, 'Required key "UpdateBuyerCheckoutControlRequest[enabled]" has a null value in JSON.');
+        assert(json.containsKey(r'dailyLimitCents'), 'Required key "UpdateBuyerCheckoutControlRequest[dailyLimitCents]" is missing from JSON.');
+        assert(json[r'dailyLimitCents'] != null, 'Required key "UpdateBuyerCheckoutControlRequest[dailyLimitCents]" has a null value in JSON.');
+        assert(json.containsKey(r'perOrderLimitCents'), 'Required key "UpdateBuyerCheckoutControlRequest[perOrderLimitCents]" is missing from JSON.');
+        assert(json[r'perOrderLimitCents'] != null, 'Required key "UpdateBuyerCheckoutControlRequest[perOrderLimitCents]" has a null value in JSON.');
+        assert(json.containsKey(r'maxUnitsPerListingPerDay'), 'Required key "UpdateBuyerCheckoutControlRequest[maxUnitsPerListingPerDay]" is missing from JSON.');
+        assert(json[r'maxUnitsPerListingPerDay'] != null, 'Required key "UpdateBuyerCheckoutControlRequest[maxUnitsPerListingPerDay]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateBuyerCheckoutControlRequest(
-        enabled: mapValueOfType<bool>(json, r'enabled'),
-        dailyLimitCents: json[r'dailyLimitCents'] == null
-          ? null
-          : num.parse(json[r'dailyLimitCents'].toString()),
-        perOrderLimitCents: json[r'perOrderLimitCents'] == null
-          ? null
-          : num.parse(json[r'perOrderLimitCents'].toString()),
-        maxUnitsPerListingPerDay: json[r'maxUnitsPerListingPerDay'] == null
-          ? null
-          : num.parse(json[r'maxUnitsPerListingPerDay'].toString()),
+        enabled: mapValueOfType<bool>(json, r'enabled')!,
+        dailyLimitCents: num.parse('${json[r'dailyLimitCents']}'),
+        perOrderLimitCents: num.parse('${json[r'perOrderLimitCents']}'),
+        maxUnitsPerListingPerDay: num.parse('${json[r'maxUnitsPerListingPerDay']}'),
       );
     }
     return null;
   }
 
-  static List<UpdateBuyerCheckoutControlRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateBuyerCheckoutControlRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateBuyerCheckoutControlRequest>[];
+  static List<UpdateBuyerCheckoutControlRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateBuyerCheckoutControlRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateBuyerCheckoutControlRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateBuyerCheckoutControlRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateBuyerCheckoutControlRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateBuyerCheckoutControlRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateBuyerCheckoutControlRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateBuyerCheckoutControlRequest-objects as value to a dart map
-  static Map<String, List<UpdateBuyerCheckoutControlRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateBuyerCheckoutControlRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateBuyerCheckoutControlRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateBuyerCheckoutControlRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateBuyerCheckoutControlRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'enabled',
+    'dailyLimitCents',
+    'perOrderLimitCents',
+    'maxUnitsPerListingPerDay',
+  };
 }
 

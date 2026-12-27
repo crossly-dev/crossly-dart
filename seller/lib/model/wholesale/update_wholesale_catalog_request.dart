@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -39,185 +39,277 @@ class UpdateWholesaleCatalogRequest {
     this.visibility,
   });
 
-  num minOrderQuantity;
+  num? minOrderQuantity;
 
-  num casePack;
+  num? casePack;
 
-  String restockEta;
+  String? restockEta;
 
-  num leadTimeDays;
+  num? leadTimeDays;
 
-  bool verifiedOnly;
+  bool? verifiedOnly;
 
-  UpdateWholesaleCatalogRequestPriceVisibilityEnum priceVisibility;
+  UpdateWholesaleCatalogRequestPriceVisibilityEnum? priceVisibility;
 
-  String returnPresetId;
+  String? returnPresetId;
 
-  String paymentPresetId;
+  String? paymentPresetId;
 
-  String shippingPresetId;
+  String? shippingPresetId;
 
-  num maxPerOrder;
+  num? maxPerOrder;
 
-  UpdateWholesaleCatalogRequestBackorderEnum backorder;
+  UpdateWholesaleCatalogRequestBackorderEnum? backorder;
 
-  String name;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? name;
 
-  String slug;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? slug;
 
-  String description;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? description;
 
-  UpdateWholesaleCatalogRequestAutoApproveEnum autoApprove;
+  UpdateWholesaleCatalogRequestAutoApproveEnum? autoApprove;
 
-  bool requiresBusinessVerification;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? requiresBusinessVerification;
 
-  String coverImageUrl;
+  String? coverImageUrl;
 
-  bool listed;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? listed;
 
   List<String> directoryCategories;
 
-  String shipsFromRegion;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? shipsFromRegion;
 
-  String directoryBlurb;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? directoryBlurb;
 
-  bool active;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? active;
 
-  num minOrderCents;
+  num? minOrderCents;
 
-  UpdateWholesaleCatalogRequestVisibilityEnum visibility;
+  UpdateWholesaleCatalogRequestVisibilityEnum? visibility;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWholesaleCatalogRequest &&
-     other.minOrderQuantity == minOrderQuantity &&
-     other.casePack == casePack &&
-     other.restockEta == restockEta &&
-     other.leadTimeDays == leadTimeDays &&
-     other.verifiedOnly == verifiedOnly &&
-     other.priceVisibility == priceVisibility &&
-     other.returnPresetId == returnPresetId &&
-     other.paymentPresetId == paymentPresetId &&
-     other.shippingPresetId == shippingPresetId &&
-     other.maxPerOrder == maxPerOrder &&
-     other.backorder == backorder &&
-     other.name == name &&
-     other.slug == slug &&
-     other.description == description &&
-     other.autoApprove == autoApprove &&
-     other.requiresBusinessVerification == requiresBusinessVerification &&
-     other.coverImageUrl == coverImageUrl &&
-     other.listed == listed &&
-     other.directoryCategories == directoryCategories &&
-     other.shipsFromRegion == shipsFromRegion &&
-     other.directoryBlurb == directoryBlurb &&
-     other.active == active &&
-     other.minOrderCents == minOrderCents &&
-     other.visibility == visibility;
+    other.minOrderQuantity == minOrderQuantity &&
+    other.casePack == casePack &&
+    other.restockEta == restockEta &&
+    other.leadTimeDays == leadTimeDays &&
+    other.verifiedOnly == verifiedOnly &&
+    other.priceVisibility == priceVisibility &&
+    other.returnPresetId == returnPresetId &&
+    other.paymentPresetId == paymentPresetId &&
+    other.shippingPresetId == shippingPresetId &&
+    other.maxPerOrder == maxPerOrder &&
+    other.backorder == backorder &&
+    other.name == name &&
+    other.slug == slug &&
+    other.description == description &&
+    other.autoApprove == autoApprove &&
+    other.requiresBusinessVerification == requiresBusinessVerification &&
+    other.coverImageUrl == coverImageUrl &&
+    other.listed == listed &&
+    _deepEquality.equals(other.directoryCategories, directoryCategories) &&
+    other.shipsFromRegion == shipsFromRegion &&
+    other.directoryBlurb == directoryBlurb &&
+    other.active == active &&
+    other.minOrderCents == minOrderCents &&
+    other.visibility == visibility;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (minOrderQuantity == null ? 0 : minOrderQuantity.hashCode) +
-    (casePack == null ? 0 : casePack.hashCode) +
-    (restockEta == null ? 0 : restockEta.hashCode) +
-    (leadTimeDays == null ? 0 : leadTimeDays.hashCode) +
-    (verifiedOnly == null ? 0 : verifiedOnly.hashCode) +
-    (priceVisibility == null ? 0 : priceVisibility.hashCode) +
-    (returnPresetId == null ? 0 : returnPresetId.hashCode) +
-    (paymentPresetId == null ? 0 : paymentPresetId.hashCode) +
-    (shippingPresetId == null ? 0 : shippingPresetId.hashCode) +
-    (maxPerOrder == null ? 0 : maxPerOrder.hashCode) +
-    (backorder == null ? 0 : backorder.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (autoApprove == null ? 0 : autoApprove.hashCode) +
-    (requiresBusinessVerification == null ? 0 : requiresBusinessVerification.hashCode) +
-    (coverImageUrl == null ? 0 : coverImageUrl.hashCode) +
-    (listed == null ? 0 : listed.hashCode) +
-    (directoryCategories == null ? 0 : directoryCategories.hashCode) +
-    (shipsFromRegion == null ? 0 : shipsFromRegion.hashCode) +
-    (directoryBlurb == null ? 0 : directoryBlurb.hashCode) +
-    (active == null ? 0 : active.hashCode) +
-    (minOrderCents == null ? 0 : minOrderCents.hashCode) +
-    (visibility == null ? 0 : visibility.hashCode);
+    // ignore: unnecessary_parenthesis
+    (minOrderQuantity == null ? 0 : minOrderQuantity!.hashCode) +
+    (casePack == null ? 0 : casePack!.hashCode) +
+    (restockEta == null ? 0 : restockEta!.hashCode) +
+    (leadTimeDays == null ? 0 : leadTimeDays!.hashCode) +
+    (verifiedOnly == null ? 0 : verifiedOnly!.hashCode) +
+    (priceVisibility == null ? 0 : priceVisibility!.hashCode) +
+    (returnPresetId == null ? 0 : returnPresetId!.hashCode) +
+    (paymentPresetId == null ? 0 : paymentPresetId!.hashCode) +
+    (shippingPresetId == null ? 0 : shippingPresetId!.hashCode) +
+    (maxPerOrder == null ? 0 : maxPerOrder!.hashCode) +
+    (backorder == null ? 0 : backorder!.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (slug == null ? 0 : slug!.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (autoApprove == null ? 0 : autoApprove!.hashCode) +
+    (requiresBusinessVerification == null ? 0 : requiresBusinessVerification!.hashCode) +
+    (coverImageUrl == null ? 0 : coverImageUrl!.hashCode) +
+    (listed == null ? 0 : listed!.hashCode) +
+    (directoryCategories.hashCode) +
+    (shipsFromRegion == null ? 0 : shipsFromRegion!.hashCode) +
+    (directoryBlurb == null ? 0 : directoryBlurb!.hashCode) +
+    (active == null ? 0 : active!.hashCode) +
+    (minOrderCents == null ? 0 : minOrderCents!.hashCode) +
+    (visibility == null ? 0 : visibility!.hashCode);
 
   @override
   String toString() => 'UpdateWholesaleCatalogRequest[minOrderQuantity=$minOrderQuantity, casePack=$casePack, restockEta=$restockEta, leadTimeDays=$leadTimeDays, verifiedOnly=$verifiedOnly, priceVisibility=$priceVisibility, returnPresetId=$returnPresetId, paymentPresetId=$paymentPresetId, shippingPresetId=$shippingPresetId, maxPerOrder=$maxPerOrder, backorder=$backorder, name=$name, slug=$slug, description=$description, autoApprove=$autoApprove, requiresBusinessVerification=$requiresBusinessVerification, coverImageUrl=$coverImageUrl, listed=$listed, directoryCategories=$directoryCategories, shipsFromRegion=$shipsFromRegion, directoryBlurb=$directoryBlurb, active=$active, minOrderCents=$minOrderCents, visibility=$visibility]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (minOrderQuantity != null) {
-      json[r'minOrderQuantity'] = minOrderQuantity;
+    if (this.minOrderQuantity != null) {
+      json[r'minOrderQuantity'] = this.minOrderQuantity;
+    } else {
+      json[r'minOrderQuantity'] = null;
     }
-    if (casePack != null) {
-      json[r'casePack'] = casePack;
+    if (this.casePack != null) {
+      json[r'casePack'] = this.casePack;
+    } else {
+      json[r'casePack'] = null;
     }
-    if (restockEta != null) {
-      json[r'restockEta'] = restockEta;
+    if (this.restockEta != null) {
+      json[r'restockEta'] = this.restockEta;
+    } else {
+      json[r'restockEta'] = null;
     }
-    if (leadTimeDays != null) {
-      json[r'leadTimeDays'] = leadTimeDays;
+    if (this.leadTimeDays != null) {
+      json[r'leadTimeDays'] = this.leadTimeDays;
+    } else {
+      json[r'leadTimeDays'] = null;
     }
-    if (verifiedOnly != null) {
-      json[r'verifiedOnly'] = verifiedOnly;
+    if (this.verifiedOnly != null) {
+      json[r'verifiedOnly'] = this.verifiedOnly;
+    } else {
+      json[r'verifiedOnly'] = null;
     }
-    if (priceVisibility != null) {
-      json[r'priceVisibility'] = priceVisibility;
+    if (this.priceVisibility != null) {
+      json[r'priceVisibility'] = this.priceVisibility;
+    } else {
+      json[r'priceVisibility'] = null;
     }
-    if (returnPresetId != null) {
-      json[r'returnPresetId'] = returnPresetId;
+    if (this.returnPresetId != null) {
+      json[r'returnPresetId'] = this.returnPresetId;
+    } else {
+      json[r'returnPresetId'] = null;
     }
-    if (paymentPresetId != null) {
-      json[r'paymentPresetId'] = paymentPresetId;
+    if (this.paymentPresetId != null) {
+      json[r'paymentPresetId'] = this.paymentPresetId;
+    } else {
+      json[r'paymentPresetId'] = null;
     }
-    if (shippingPresetId != null) {
-      json[r'shippingPresetId'] = shippingPresetId;
+    if (this.shippingPresetId != null) {
+      json[r'shippingPresetId'] = this.shippingPresetId;
+    } else {
+      json[r'shippingPresetId'] = null;
     }
-    if (maxPerOrder != null) {
-      json[r'maxPerOrder'] = maxPerOrder;
+    if (this.maxPerOrder != null) {
+      json[r'maxPerOrder'] = this.maxPerOrder;
+    } else {
+      json[r'maxPerOrder'] = null;
     }
-    if (backorder != null) {
-      json[r'backorder'] = backorder;
+    if (this.backorder != null) {
+      json[r'backorder'] = this.backorder;
+    } else {
+      json[r'backorder'] = null;
     }
-    if (name != null) {
-      json[r'name'] = name;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (slug != null) {
-      json[r'slug'] = slug;
+    if (this.slug != null) {
+      json[r'slug'] = this.slug;
+    } else {
+      json[r'slug'] = null;
     }
-    if (description != null) {
-      json[r'description'] = description;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (autoApprove != null) {
-      json[r'autoApprove'] = autoApprove;
+    if (this.autoApprove != null) {
+      json[r'autoApprove'] = this.autoApprove;
+    } else {
+      json[r'autoApprove'] = null;
     }
-    if (requiresBusinessVerification != null) {
-      json[r'requiresBusinessVerification'] = requiresBusinessVerification;
+    if (this.requiresBusinessVerification != null) {
+      json[r'requiresBusinessVerification'] = this.requiresBusinessVerification;
+    } else {
+      json[r'requiresBusinessVerification'] = null;
     }
-    if (coverImageUrl != null) {
-      json[r'coverImageUrl'] = coverImageUrl;
+    if (this.coverImageUrl != null) {
+      json[r'coverImageUrl'] = this.coverImageUrl;
+    } else {
+      json[r'coverImageUrl'] = null;
     }
-    if (listed != null) {
-      json[r'listed'] = listed;
+    if (this.listed != null) {
+      json[r'listed'] = this.listed;
+    } else {
+      json[r'listed'] = null;
     }
-    if (directoryCategories != null) {
-      json[r'directoryCategories'] = directoryCategories;
+      json[r'directoryCategories'] = this.directoryCategories;
+    if (this.shipsFromRegion != null) {
+      json[r'shipsFromRegion'] = this.shipsFromRegion;
+    } else {
+      json[r'shipsFromRegion'] = null;
     }
-    if (shipsFromRegion != null) {
-      json[r'shipsFromRegion'] = shipsFromRegion;
+    if (this.directoryBlurb != null) {
+      json[r'directoryBlurb'] = this.directoryBlurb;
+    } else {
+      json[r'directoryBlurb'] = null;
     }
-    if (directoryBlurb != null) {
-      json[r'directoryBlurb'] = directoryBlurb;
+    if (this.active != null) {
+      json[r'active'] = this.active;
+    } else {
+      json[r'active'] = null;
     }
-    if (active != null) {
-      json[r'active'] = active;
+    if (this.minOrderCents != null) {
+      json[r'minOrderCents'] = this.minOrderCents;
+    } else {
+      json[r'minOrderCents'] = null;
     }
-    if (minOrderCents != null) {
-      json[r'minOrderCents'] = minOrderCents;
-    }
-    if (visibility != null) {
-      json[r'visibility'] = visibility;
+    if (this.visibility != null) {
+      json[r'visibility'] = this.visibility;
+    } else {
+      json[r'visibility'] = null;
     }
     return json;
   }
@@ -225,28 +317,36 @@ class UpdateWholesaleCatalogRequest {
   /// Returns a new [UpdateWholesaleCatalogRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateWholesaleCatalogRequest fromJson(dynamic value) {
+  static UpdateWholesaleCatalogRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateWholesaleCatalogRequest(
         minOrderQuantity: json[r'minOrderQuantity'] == null
-          ? null
-          : num.parse(json[r'minOrderQuantity'].toString()),
+            ? null
+            : num.parse('${json[r'minOrderQuantity']}'),
         casePack: json[r'casePack'] == null
-          ? null
-          : num.parse(json[r'casePack'].toString()),
+            ? null
+            : num.parse('${json[r'casePack']}'),
         restockEta: mapValueOfType<String>(json, r'restockEta'),
         leadTimeDays: json[r'leadTimeDays'] == null
-          ? null
-          : num.parse(json[r'leadTimeDays'].toString()),
+            ? null
+            : num.parse('${json[r'leadTimeDays']}'),
         verifiedOnly: mapValueOfType<bool>(json, r'verifiedOnly'),
         priceVisibility: UpdateWholesaleCatalogRequestPriceVisibilityEnum.fromJson(json[r'priceVisibility']),
         returnPresetId: mapValueOfType<String>(json, r'returnPresetId'),
         paymentPresetId: mapValueOfType<String>(json, r'paymentPresetId'),
         shippingPresetId: mapValueOfType<String>(json, r'shippingPresetId'),
         maxPerOrder: json[r'maxPerOrder'] == null
-          ? null
-          : num.parse(json[r'maxPerOrder'].toString()),
+            ? null
+            : num.parse('${json[r'maxPerOrder']}'),
         backorder: UpdateWholesaleCatalogRequestBackorderEnum.fromJson(json[r'backorder']),
         name: mapValueOfType<String>(json, r'name'),
         slug: mapValueOfType<String>(json, r'slug'),
@@ -255,83 +355,102 @@ class UpdateWholesaleCatalogRequest {
         requiresBusinessVerification: mapValueOfType<bool>(json, r'requiresBusinessVerification'),
         coverImageUrl: mapValueOfType<String>(json, r'coverImageUrl'),
         listed: mapValueOfType<bool>(json, r'listed'),
-        directoryCategories: json[r'directoryCategories'] is List
-          ? (json[r'directoryCategories'] as List).cast<String>()
-          : null,
+        directoryCategories: json[r'directoryCategories'] is Iterable
+            ? (json[r'directoryCategories'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         shipsFromRegion: mapValueOfType<String>(json, r'shipsFromRegion'),
         directoryBlurb: mapValueOfType<String>(json, r'directoryBlurb'),
         active: mapValueOfType<bool>(json, r'active'),
         minOrderCents: json[r'minOrderCents'] == null
-          ? null
-          : num.parse(json[r'minOrderCents'].toString()),
+            ? null
+            : num.parse('${json[r'minOrderCents']}'),
         visibility: UpdateWholesaleCatalogRequestVisibilityEnum.fromJson(json[r'visibility']),
       );
     }
     return null;
   }
 
-  static List<UpdateWholesaleCatalogRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWholesaleCatalogRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWholesaleCatalogRequest>[];
+  static List<UpdateWholesaleCatalogRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWholesaleCatalogRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWholesaleCatalogRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateWholesaleCatalogRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateWholesaleCatalogRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateWholesaleCatalogRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateWholesaleCatalogRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateWholesaleCatalogRequest-objects as value to a dart map
-  static Map<String, List<UpdateWholesaleCatalogRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateWholesaleCatalogRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateWholesaleCatalogRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateWholesaleCatalogRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateWholesaleCatalogRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class UpdateWholesaleCatalogRequestPriceVisibilityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateWholesaleCatalogRequestPriceVisibilityEnum._(this.value);
+enum UpdateWholesaleCatalogRequestPriceVisibilityEnum {
+  approved._(r'approved'),
+  everyone._(r'everyone'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateWholesaleCatalogRequestPriceVisibilityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const approved = UpdateWholesaleCatalogRequestPriceVisibilityEnum._(r'approved');
-  static const everyone = UpdateWholesaleCatalogRequestPriceVisibilityEnum._(r'everyone');
+  /// Returns the instance of [UpdateWholesaleCatalogRequestPriceVisibilityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateWholesaleCatalogRequestPriceVisibilityEnum? fromJson(dynamic value) => UpdateWholesaleCatalogRequestPriceVisibilityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateWholesaleCatalogRequestPriceVisibilityEnum].
-  static const values = <UpdateWholesaleCatalogRequestPriceVisibilityEnum>[
-    approved,
-    everyone,
-  ];
-
-  static UpdateWholesaleCatalogRequestPriceVisibilityEnum fromJson(dynamic value) =>
-    UpdateWholesaleCatalogRequestPriceVisibilityEnumTypeTransformer().decode(value);
-
-  static List<UpdateWholesaleCatalogRequestPriceVisibilityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWholesaleCatalogRequestPriceVisibilityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWholesaleCatalogRequestPriceVisibilityEnum>[];
+  /// Returns a [List] containing instances of [UpdateWholesaleCatalogRequestPriceVisibilityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateWholesaleCatalogRequestPriceVisibilityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWholesaleCatalogRequestPriceVisibilityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWholesaleCatalogRequestPriceVisibilityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateWholesaleCatalogRequestPriceVisibilityEnum] to String,
@@ -341,9 +460,10 @@ class UpdateWholesaleCatalogRequestPriceVisibilityEnumTypeTransformer {
 
   const UpdateWholesaleCatalogRequestPriceVisibilityEnumTypeTransformer._();
 
-  String encode(UpdateWholesaleCatalogRequestPriceVisibilityEnum data) => data.value;
+  String encode(UpdateWholesaleCatalogRequestPriceVisibilityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateWholesaleCatalogRequestPriceVisibilityEnum.
+  /// Returns the instance of [UpdateWholesaleCatalogRequestPriceVisibilityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -351,13 +471,16 @@ class UpdateWholesaleCatalogRequestPriceVisibilityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateWholesaleCatalogRequestPriceVisibilityEnum decode(dynamic data, {bool allowNull}) {
+  UpdateWholesaleCatalogRequestPriceVisibilityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateWholesaleCatalogRequestPriceVisibilityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'approved': return UpdateWholesaleCatalogRequestPriceVisibilityEnum.approved;
         case r'everyone': return UpdateWholesaleCatalogRequestPriceVisibilityEnum.everyone;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -365,42 +488,48 @@ class UpdateWholesaleCatalogRequestPriceVisibilityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateWholesaleCatalogRequestPriceVisibilityEnumTypeTransformer] instance.
-  static UpdateWholesaleCatalogRequestPriceVisibilityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateWholesaleCatalogRequestPriceVisibilityEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateWholesaleCatalogRequestBackorderEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateWholesaleCatalogRequestBackorderEnum._(this.value);
+enum UpdateWholesaleCatalogRequestBackorderEnum {
+  allow._(r'allow'),
+  no._(r'no'),
+  preorder._(r'preorder'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateWholesaleCatalogRequestBackorderEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const allow = UpdateWholesaleCatalogRequestBackorderEnum._(r'allow');
-  static const no = UpdateWholesaleCatalogRequestBackorderEnum._(r'no');
-  static const preorder = UpdateWholesaleCatalogRequestBackorderEnum._(r'preorder');
+  /// Returns the instance of [UpdateWholesaleCatalogRequestBackorderEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateWholesaleCatalogRequestBackorderEnum? fromJson(dynamic value) => UpdateWholesaleCatalogRequestBackorderEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateWholesaleCatalogRequestBackorderEnum].
-  static const values = <UpdateWholesaleCatalogRequestBackorderEnum>[
-    allow,
-    no,
-    preorder,
-  ];
-
-  static UpdateWholesaleCatalogRequestBackorderEnum fromJson(dynamic value) =>
-    UpdateWholesaleCatalogRequestBackorderEnumTypeTransformer().decode(value);
-
-  static List<UpdateWholesaleCatalogRequestBackorderEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWholesaleCatalogRequestBackorderEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWholesaleCatalogRequestBackorderEnum>[];
+  /// Returns a [List] containing instances of [UpdateWholesaleCatalogRequestBackorderEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateWholesaleCatalogRequestBackorderEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWholesaleCatalogRequestBackorderEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWholesaleCatalogRequestBackorderEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateWholesaleCatalogRequestBackorderEnum] to String,
@@ -410,9 +539,10 @@ class UpdateWholesaleCatalogRequestBackorderEnumTypeTransformer {
 
   const UpdateWholesaleCatalogRequestBackorderEnumTypeTransformer._();
 
-  String encode(UpdateWholesaleCatalogRequestBackorderEnum data) => data.value;
+  String encode(UpdateWholesaleCatalogRequestBackorderEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateWholesaleCatalogRequestBackorderEnum.
+  /// Returns the instance of [UpdateWholesaleCatalogRequestBackorderEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -420,14 +550,17 @@ class UpdateWholesaleCatalogRequestBackorderEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateWholesaleCatalogRequestBackorderEnum decode(dynamic data, {bool allowNull}) {
+  UpdateWholesaleCatalogRequestBackorderEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateWholesaleCatalogRequestBackorderEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'allow': return UpdateWholesaleCatalogRequestBackorderEnum.allow;
         case r'no': return UpdateWholesaleCatalogRequestBackorderEnum.no;
         case r'preorder': return UpdateWholesaleCatalogRequestBackorderEnum.preorder;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -435,42 +568,48 @@ class UpdateWholesaleCatalogRequestBackorderEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateWholesaleCatalogRequestBackorderEnumTypeTransformer] instance.
-  static UpdateWholesaleCatalogRequestBackorderEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateWholesaleCatalogRequestBackorderEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateWholesaleCatalogRequestAutoApproveEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateWholesaleCatalogRequestAutoApproveEnum._(this.value);
+enum UpdateWholesaleCatalogRequestAutoApproveEnum {
+  all._(r'all'),
+  never._(r'never'),
+  verified._(r'verified'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateWholesaleCatalogRequestAutoApproveEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const all = UpdateWholesaleCatalogRequestAutoApproveEnum._(r'all');
-  static const never = UpdateWholesaleCatalogRequestAutoApproveEnum._(r'never');
-  static const verified = UpdateWholesaleCatalogRequestAutoApproveEnum._(r'verified');
+  /// Returns the instance of [UpdateWholesaleCatalogRequestAutoApproveEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateWholesaleCatalogRequestAutoApproveEnum? fromJson(dynamic value) => UpdateWholesaleCatalogRequestAutoApproveEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateWholesaleCatalogRequestAutoApproveEnum].
-  static const values = <UpdateWholesaleCatalogRequestAutoApproveEnum>[
-    all,
-    never,
-    verified,
-  ];
-
-  static UpdateWholesaleCatalogRequestAutoApproveEnum fromJson(dynamic value) =>
-    UpdateWholesaleCatalogRequestAutoApproveEnumTypeTransformer().decode(value);
-
-  static List<UpdateWholesaleCatalogRequestAutoApproveEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWholesaleCatalogRequestAutoApproveEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWholesaleCatalogRequestAutoApproveEnum>[];
+  /// Returns a [List] containing instances of [UpdateWholesaleCatalogRequestAutoApproveEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateWholesaleCatalogRequestAutoApproveEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWholesaleCatalogRequestAutoApproveEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWholesaleCatalogRequestAutoApproveEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateWholesaleCatalogRequestAutoApproveEnum] to String,
@@ -480,9 +619,10 @@ class UpdateWholesaleCatalogRequestAutoApproveEnumTypeTransformer {
 
   const UpdateWholesaleCatalogRequestAutoApproveEnumTypeTransformer._();
 
-  String encode(UpdateWholesaleCatalogRequestAutoApproveEnum data) => data.value;
+  String encode(UpdateWholesaleCatalogRequestAutoApproveEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateWholesaleCatalogRequestAutoApproveEnum.
+  /// Returns the instance of [UpdateWholesaleCatalogRequestAutoApproveEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -490,14 +630,17 @@ class UpdateWholesaleCatalogRequestAutoApproveEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateWholesaleCatalogRequestAutoApproveEnum decode(dynamic data, {bool allowNull}) {
+  UpdateWholesaleCatalogRequestAutoApproveEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateWholesaleCatalogRequestAutoApproveEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'all': return UpdateWholesaleCatalogRequestAutoApproveEnum.all;
         case r'never': return UpdateWholesaleCatalogRequestAutoApproveEnum.never;
         case r'verified': return UpdateWholesaleCatalogRequestAutoApproveEnum.verified;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -505,48 +648,51 @@ class UpdateWholesaleCatalogRequestAutoApproveEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateWholesaleCatalogRequestAutoApproveEnumTypeTransformer] instance.
-  static UpdateWholesaleCatalogRequestAutoApproveEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateWholesaleCatalogRequestAutoApproveEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateWholesaleCatalogRequestVisibilityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateWholesaleCatalogRequestVisibilityEnum._(this.value);
+enum UpdateWholesaleCatalogRequestVisibilityEnum {
+  link._(r'link'),
+  private._(r'private'),
+  public._(r'public'),
+  invite._(r'invite'),
+  publicPricesPrivate._(r'public_prices_private'),
+  privateDiscoverable._(r'private_discoverable'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateWholesaleCatalogRequestVisibilityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const link = UpdateWholesaleCatalogRequestVisibilityEnum._(r'link');
-  static const private = UpdateWholesaleCatalogRequestVisibilityEnum._(r'private');
-  static const public = UpdateWholesaleCatalogRequestVisibilityEnum._(r'public');
-  static const invite = UpdateWholesaleCatalogRequestVisibilityEnum._(r'invite');
-  static const publicPricesPrivate = UpdateWholesaleCatalogRequestVisibilityEnum._(r'public_prices_private');
-  static const privateDiscoverable = UpdateWholesaleCatalogRequestVisibilityEnum._(r'private_discoverable');
+  /// Returns the instance of [UpdateWholesaleCatalogRequestVisibilityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateWholesaleCatalogRequestVisibilityEnum? fromJson(dynamic value) => UpdateWholesaleCatalogRequestVisibilityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateWholesaleCatalogRequestVisibilityEnum].
-  static const values = <UpdateWholesaleCatalogRequestVisibilityEnum>[
-    link,
-    private,
-    public,
-    invite,
-    publicPricesPrivate,
-    privateDiscoverable,
-  ];
-
-  static UpdateWholesaleCatalogRequestVisibilityEnum fromJson(dynamic value) =>
-    UpdateWholesaleCatalogRequestVisibilityEnumTypeTransformer().decode(value);
-
-  static List<UpdateWholesaleCatalogRequestVisibilityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWholesaleCatalogRequestVisibilityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWholesaleCatalogRequestVisibilityEnum>[];
+  /// Returns a [List] containing instances of [UpdateWholesaleCatalogRequestVisibilityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateWholesaleCatalogRequestVisibilityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWholesaleCatalogRequestVisibilityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWholesaleCatalogRequestVisibilityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateWholesaleCatalogRequestVisibilityEnum] to String,
@@ -556,9 +702,10 @@ class UpdateWholesaleCatalogRequestVisibilityEnumTypeTransformer {
 
   const UpdateWholesaleCatalogRequestVisibilityEnumTypeTransformer._();
 
-  String encode(UpdateWholesaleCatalogRequestVisibilityEnum data) => data.value;
+  String encode(UpdateWholesaleCatalogRequestVisibilityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateWholesaleCatalogRequestVisibilityEnum.
+  /// Returns the instance of [UpdateWholesaleCatalogRequestVisibilityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -566,9 +713,12 @@ class UpdateWholesaleCatalogRequestVisibilityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateWholesaleCatalogRequestVisibilityEnum decode(dynamic data, {bool allowNull}) {
+  UpdateWholesaleCatalogRequestVisibilityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateWholesaleCatalogRequestVisibilityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'link': return UpdateWholesaleCatalogRequestVisibilityEnum.link;
         case r'private': return UpdateWholesaleCatalogRequestVisibilityEnum.private;
         case r'public': return UpdateWholesaleCatalogRequestVisibilityEnum.public;
@@ -576,7 +726,7 @@ class UpdateWholesaleCatalogRequestVisibilityEnumTypeTransformer {
         case r'public_prices_private': return UpdateWholesaleCatalogRequestVisibilityEnum.publicPricesPrivate;
         case r'private_discoverable': return UpdateWholesaleCatalogRequestVisibilityEnum.privateDiscoverable;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -584,8 +734,8 @@ class UpdateWholesaleCatalogRequestVisibilityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateWholesaleCatalogRequestVisibilityEnumTypeTransformer] instance.
-  static UpdateWholesaleCatalogRequestVisibilityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateWholesaleCatalogRequestVisibilityEnumTypeTransformer? _instance;
 }
 
 

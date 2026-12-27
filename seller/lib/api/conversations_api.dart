@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class ConversationsApi {
-  ConversationsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  ConversationsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,27 +25,18 @@ class ConversationsApi {
   /// * [String] id (required):
   ///
   /// * [CreateConversationMessageRequest] createConversationMessageRequest (required):
-  Future<Response> createConversationMessageWithHttpInfo(String id, CreateConversationMessageRequest createConversationMessageRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (createConversationMessageRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: createConversationMessageRequest');
-    }
-
+  Future<Response> createConversationMessageWithHttpInfo(String id, CreateConversationMessageRequest createConversationMessageRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/conversations/{id}/messages'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createConversationMessageRequest;
+    Object? postBody = createConversationMessageRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -56,8 +47,8 @@ class ConversationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -68,19 +59,19 @@ class ConversationsApi {
   /// * [String] id (required):
   ///
   /// * [CreateConversationMessageRequest] createConversationMessageRequest (required):
-  Future<CreateConversationMessageResponse> createConversationMessage(String id, CreateConversationMessageRequest createConversationMessageRequest,) async {
-    final response = await createConversationMessageWithHttpInfo(id, createConversationMessageRequest,);
+  Future<CreateConversationMessageResponse?> createConversationMessage(String id, CreateConversationMessageRequest createConversationMessageRequest, { Future<void>? abortTrigger, }) async {
+    final response = await createConversationMessageWithHttpInfo(id, createConversationMessageRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateConversationMessageResponse',) as CreateConversationMessageResponse;
     
     }
-    return Future<CreateConversationMessageResponse>.value();
+    return null;
   }
 
   /// A conversation's messages, oldest first. sender is buyer | seller; a reply you sent shows deliveryStatus sending → sent | failed. since (ISO 8601): only messages sent at or after it.
@@ -96,34 +87,28 @@ class ConversationsApi {
   /// * [int] limit:
   ///
   /// * [DateTime] since:
-  Future<Response> listConversationMessagesWithHttpInfo(String id, { int page, int limit, DateTime since, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listConversationMessagesWithHttpInfo(String id, { int? page, int? limit, DateTime? since, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/conversations/{id}/messages'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (since != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'since', since));
+      queryParams.addAll(_queryParams('', 'since', since));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -134,8 +119,8 @@ class ConversationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -150,19 +135,19 @@ class ConversationsApi {
   /// * [int] limit:
   ///
   /// * [DateTime] since:
-  Future<ListConversationMessagesResponse> listConversationMessages(String id, { int page, int limit, DateTime since, }) async {
-    final response = await listConversationMessagesWithHttpInfo(id,  page: page, limit: limit, since: since, );
+  Future<ListConversationMessagesResponse?> listConversationMessages(String id, { int? page, int? limit, DateTime? since, Future<void>? abortTrigger, }) async {
+    final response = await listConversationMessagesWithHttpInfo(id, page: page, limit: limit, since: since, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListConversationMessagesResponse',) as ListConversationMessagesResponse;
     
     }
-    return Future<ListConversationMessagesResponse>.value();
+    return null;
   }
 
   /// List buyer conversations, newest activity first. orderId: the conversation(s) about that order (same platform, its listing, its buyer). listingId: about that listing. updatedSince (ISO 8601): only threads with activity at or after it, for polling. search: contains-match on the buyer username or the subject (case-insensitive). Pair with the message.received webhook.
@@ -185,42 +170,39 @@ class ConversationsApi {
   ///
   /// * [String] search:
   ///   Contains-match (case-insensitive) on the buyer username or the thread subject.
-  Future<Response> listConversationsWithHttpInfo({ int page, int limit, String orderId, String listingId, String platform, DateTime updatedSince, String search, }) async {
-    // Verify required params are set.
-
+  Future<Response> listConversationsWithHttpInfo({ int? page, int? limit, String? orderId, String? listingId, String? platform, DateTime? updatedSince, String? search, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/conversations';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (page != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'page', page));
+      queryParams.addAll(_queryParams('', 'page', page));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (orderId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'orderId', orderId));
+      queryParams.addAll(_queryParams('', 'orderId', orderId));
     }
     if (listingId != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'listingId', listingId));
+      queryParams.addAll(_queryParams('', 'listingId', listingId));
     }
     if (platform != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+      queryParams.addAll(_queryParams('', 'platform', platform));
     }
     if (updatedSince != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'updatedSince', updatedSince));
+      queryParams.addAll(_queryParams('', 'updatedSince', updatedSince));
     }
     if (search != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'search', search));
+      queryParams.addAll(_queryParams('', 'search', search));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -231,8 +213,8 @@ class ConversationsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -254,18 +236,18 @@ class ConversationsApi {
   ///
   /// * [String] search:
   ///   Contains-match (case-insensitive) on the buyer username or the thread subject.
-  Future<ListConversationsResponse> listConversations({ int page, int limit, String orderId, String listingId, String platform, DateTime updatedSince, String search, }) async {
-    final response = await listConversationsWithHttpInfo( page: page, limit: limit, orderId: orderId, listingId: listingId, platform: platform, updatedSince: updatedSince, search: search, );
+  Future<ListConversationsResponse?> listConversations({ int? page, int? limit, String? orderId, String? listingId, String? platform, DateTime? updatedSince, String? search, Future<void>? abortTrigger, }) async {
+    final response = await listConversationsWithHttpInfo(page: page, limit: limit, orderId: orderId, listingId: listingId, platform: platform, updatedSince: updatedSince, search: search, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListConversationsResponse',) as ListConversationsResponse;
     
     }
-    return Future<ListConversationsResponse>.value();
+    return null;
   }
 }

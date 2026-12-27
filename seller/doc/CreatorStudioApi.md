@@ -825,7 +825,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorReviewHide**
-> CreatorReviewResponse createCreatorReviewHide(reviewId, reasonRequest2)
+> CreatorReviewResponse createCreatorReviewHide(reviewId, reasonRequest)
 
 Hide a buyer review from your public page (it is kept, and its rating still counts).
 
@@ -841,10 +841,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CreatorStudioApi();
 final reviewId = reviewId_example; // String | 
-final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
+final reasonRequest = ReasonRequest(); // ReasonRequest | 
 
 try {
-    final result = api_instance.createCreatorReviewHide(reviewId, reasonRequest2);
+    final result = api_instance.createCreatorReviewHide(reviewId, reasonRequest);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->createCreatorReviewHide: $e\n');
@@ -856,7 +856,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **String**|  | 
- **reasonRequest2** | **ReasonRequest2**|  | [optional] 
+ **reasonRequest** | **ReasonRequest**|  | [optional] 
 
 ### Return type
 
@@ -923,7 +923,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 # **createCreatorReviewReport**
-> CreatorReviewResponse createCreatorReviewReport(reviewId, reasonRequest)
+> CreatorReviewResponse createCreatorReviewReport(reviewId, reasonRequest2)
 
 Report a buyer review to Crossly (abuse, spam, not a real buyer).
 
@@ -939,10 +939,10 @@ import 'package:crossly/api.dart';
 
 final api_instance = CreatorStudioApi();
 final reviewId = reviewId_example; // String | 
-final reasonRequest = ReasonRequest(); // ReasonRequest | 
+final reasonRequest2 = ReasonRequest2(); // ReasonRequest2 | 
 
 try {
-    final result = api_instance.createCreatorReviewReport(reviewId, reasonRequest);
+    final result = api_instance.createCreatorReviewReport(reviewId, reasonRequest2);
     print(result);
 } catch (e) {
     print('Exception when calling CreatorStudioApi->createCreatorReviewReport: $e\n');
@@ -954,7 +954,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **reviewId** | **String**|  | 
- **reasonRequest** | **ReasonRequest**|  | [optional] 
+ **reasonRequest2** | **ReasonRequest2**|  | [optional] 
 
 ### Return type
 

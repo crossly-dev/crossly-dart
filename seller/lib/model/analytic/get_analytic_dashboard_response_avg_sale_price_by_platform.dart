@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetAnalyticDashboardResponseAvgSalePriceByPlatform {
   /// Returns a new [GetAnalyticDashboardResponseAvgSalePriceByPlatform] instance.
   GetAnalyticDashboardResponseAvgSalePriceByPlatform({
-    @required this.platform,
-    @required this.avgPrice,
-    @required this.count,
+    required this.platform,
+    required this.avgPrice,
+    required this.count,
   });
 
   String platform;
@@ -26,77 +26,102 @@ class GetAnalyticDashboardResponseAvgSalePriceByPlatform {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetAnalyticDashboardResponseAvgSalePriceByPlatform &&
-     other.platform == platform &&
-     other.avgPrice == avgPrice &&
-     other.count == count;
+    other.platform == platform &&
+    other.avgPrice == avgPrice &&
+    other.count == count;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platform == null ? 0 : platform.hashCode) +
-    (avgPrice == null ? 0 : avgPrice.hashCode) +
-    (count == null ? 0 : count.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platform.hashCode) +
+    (avgPrice.hashCode) +
+    (count.hashCode);
 
   @override
   String toString() => 'GetAnalyticDashboardResponseAvgSalePriceByPlatform[platform=$platform, avgPrice=$avgPrice, count=$count]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platform'] = platform;
-      json[r'avgPrice'] = avgPrice;
-      json[r'count'] = count;
+      json[r'platform'] = this.platform;
+      json[r'avgPrice'] = this.avgPrice;
+      json[r'count'] = this.count;
     return json;
   }
 
   /// Returns a new [GetAnalyticDashboardResponseAvgSalePriceByPlatform] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetAnalyticDashboardResponseAvgSalePriceByPlatform fromJson(dynamic value) {
+  static GetAnalyticDashboardResponseAvgSalePriceByPlatform? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platform'), 'Required key "GetAnalyticDashboardResponseAvgSalePriceByPlatform[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "GetAnalyticDashboardResponseAvgSalePriceByPlatform[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'avgPrice'), 'Required key "GetAnalyticDashboardResponseAvgSalePriceByPlatform[avgPrice]" is missing from JSON.');
+        assert(json[r'avgPrice'] != null, 'Required key "GetAnalyticDashboardResponseAvgSalePriceByPlatform[avgPrice]" has a null value in JSON.');
+        assert(json.containsKey(r'count'), 'Required key "GetAnalyticDashboardResponseAvgSalePriceByPlatform[count]" is missing from JSON.');
+        assert(json[r'count'] != null, 'Required key "GetAnalyticDashboardResponseAvgSalePriceByPlatform[count]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetAnalyticDashboardResponseAvgSalePriceByPlatform(
-        platform: mapValueOfType<String>(json, r'platform'),
-        avgPrice: json[r'avgPrice'] == null
-          ? null
-          : num.parse(json[r'avgPrice'].toString()),
-        count: json[r'count'] == null
-          ? null
-          : num.parse(json[r'count'].toString()),
+        platform: mapValueOfType<String>(json, r'platform')!,
+        avgPrice: num.parse('${json[r'avgPrice']}'),
+        count: num.parse('${json[r'count']}'),
       );
     }
     return null;
   }
 
-  static List<GetAnalyticDashboardResponseAvgSalePriceByPlatform> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetAnalyticDashboardResponseAvgSalePriceByPlatform.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetAnalyticDashboardResponseAvgSalePriceByPlatform>[];
+  static List<GetAnalyticDashboardResponseAvgSalePriceByPlatform> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetAnalyticDashboardResponseAvgSalePriceByPlatform>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetAnalyticDashboardResponseAvgSalePriceByPlatform.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetAnalyticDashboardResponseAvgSalePriceByPlatform> mapFromJson(dynamic json) {
     final map = <String, GetAnalyticDashboardResponseAvgSalePriceByPlatform>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetAnalyticDashboardResponseAvgSalePriceByPlatform.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetAnalyticDashboardResponseAvgSalePriceByPlatform.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetAnalyticDashboardResponseAvgSalePriceByPlatform-objects as value to a dart map
-  static Map<String, List<GetAnalyticDashboardResponseAvgSalePriceByPlatform>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetAnalyticDashboardResponseAvgSalePriceByPlatform>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetAnalyticDashboardResponseAvgSalePriceByPlatform>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetAnalyticDashboardResponseAvgSalePriceByPlatform.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetAnalyticDashboardResponseAvgSalePriceByPlatform.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platform',
+    'avgPrice',
+    'count',
+  };
 }
 

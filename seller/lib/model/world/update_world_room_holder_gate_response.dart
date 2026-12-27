@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -16,24 +16,26 @@ class UpdateWorldRoomHolderGateResponse {
     this.gate,
   });
 
-  UpdateWorldRoomHolderGateResponseGate gate;
+  UpdateWorldRoomHolderGateResponseGate? gate;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateWorldRoomHolderGateResponse &&
-     other.gate == gate;
+    other.gate == gate;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (gate == null ? 0 : gate.hashCode);
+    // ignore: unnecessary_parenthesis
+    (gate == null ? 0 : gate!.hashCode);
 
   @override
   String toString() => 'UpdateWorldRoomHolderGateResponse[gate=$gate]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (gate != null) {
-      json[r'gate'] = gate;
+    if (this.gate != null) {
+      json[r'gate'] = this.gate;
+    } else {
+      json[r'gate'] = null;
     }
     return json;
   }
@@ -41,9 +43,17 @@ class UpdateWorldRoomHolderGateResponse {
   /// Returns a new [UpdateWorldRoomHolderGateResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateWorldRoomHolderGateResponse fromJson(dynamic value) {
+  static UpdateWorldRoomHolderGateResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateWorldRoomHolderGateResponse(
         gate: UpdateWorldRoomHolderGateResponseGate.fromJson(json[r'gate']),
       );
@@ -51,36 +61,48 @@ class UpdateWorldRoomHolderGateResponse {
     return null;
   }
 
-  static List<UpdateWorldRoomHolderGateResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldRoomHolderGateResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldRoomHolderGateResponse>[];
+  static List<UpdateWorldRoomHolderGateResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldRoomHolderGateResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldRoomHolderGateResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateWorldRoomHolderGateResponse> mapFromJson(dynamic json) {
     final map = <String, UpdateWorldRoomHolderGateResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateWorldRoomHolderGateResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateWorldRoomHolderGateResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateWorldRoomHolderGateResponse-objects as value to a dart map
-  static Map<String, List<UpdateWorldRoomHolderGateResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateWorldRoomHolderGateResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateWorldRoomHolderGateResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateWorldRoomHolderGateResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateWorldRoomHolderGateResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

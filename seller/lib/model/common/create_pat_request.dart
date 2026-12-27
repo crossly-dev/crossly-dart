@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class CreatePatRequest {
   /// Returns a new [CreatePatRequest] instance.
   CreatePatRequest({
-    @required this.name,
+    required this.name,
     this.scopes = const [],
     this.environment,
     this.expiresAt,
@@ -23,39 +23,43 @@ class CreatePatRequest {
 
   List<String> scopes;
 
-  /// Omitted → this server's own environment (live on production, test in the sandbox; lib/crossly-env.ts).
-  CreatePatRequestEnvironmentEnum environment;
+  /// Omitted → live. `test` on a live account is 403 credential_environment_mismatch: a test token is minted for a sandbox seller from the developer sandbox (lib/crossly-env.ts).
+  CreatePatRequestEnvironmentEnum? environment;
 
   /// Optional expiry in ISO format. NULL = never expires (until revoked).
-  String expiresAt;
+  String? expiresAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreatePatRequest &&
-     other.name == name &&
-     other.scopes == scopes &&
-     other.environment == environment &&
-     other.expiresAt == expiresAt;
+    other.name == name &&
+    _deepEquality.equals(other.scopes, scopes) &&
+    other.environment == environment &&
+    other.expiresAt == expiresAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (scopes == null ? 0 : scopes.hashCode) +
-    (environment == null ? 0 : environment.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name.hashCode) +
+    (scopes.hashCode) +
+    (environment == null ? 0 : environment!.hashCode) +
+    (expiresAt == null ? 0 : expiresAt!.hashCode);
 
   @override
   String toString() => 'CreatePatRequest[name=$name, scopes=$scopes, environment=$environment, expiresAt=$expiresAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'name'] = name;
-      json[r'scopes'] = scopes;
-    if (environment != null) {
-      json[r'environment'] = environment;
+      json[r'name'] = this.name;
+      json[r'scopes'] = this.scopes;
+    if (this.environment != null) {
+      json[r'environment'] = this.environment;
+    } else {
+      json[r'environment'] = null;
     }
-    if (expiresAt != null) {
-      json[r'expiresAt'] = expiresAt;
+    if (this.expiresAt != null) {
+      json[r'expiresAt'] = this.expiresAt;
+    } else {
+      json[r'expiresAt'] = null;
     }
     return json;
   }
@@ -63,14 +67,26 @@ class CreatePatRequest {
   /// Returns a new [CreatePatRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreatePatRequest fromJson(dynamic value) {
+  static CreatePatRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'name'), 'Required key "CreatePatRequest[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreatePatRequest[name]" has a null value in JSON.');
+        assert(json.containsKey(r'scopes'), 'Required key "CreatePatRequest[scopes]" is missing from JSON.');
+        assert(json[r'scopes'] != null, 'Required key "CreatePatRequest[scopes]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreatePatRequest(
-        name: mapValueOfType<String>(json, r'name'),
-        scopes: json[r'scopes'] is List
-          ? (json[r'scopes'] as List).cast<String>()
-          : null,
+        name: mapValueOfType<String>(json, r'name')!,
+        scopes: json[r'scopes'] is Iterable
+            ? (json[r'scopes'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         environment: CreatePatRequestEnvironmentEnum.fromJson(json[r'environment']),
         expiresAt: mapValueOfType<String>(json, r'expiresAt'),
       );
@@ -78,68 +94,89 @@ class CreatePatRequest {
     return null;
   }
 
-  static List<CreatePatRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePatRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePatRequest>[];
+  static List<CreatePatRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePatRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePatRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreatePatRequest> mapFromJson(dynamic json) {
     final map = <String, CreatePatRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreatePatRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreatePatRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreatePatRequest-objects as value to a dart map
-  static Map<String, List<CreatePatRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreatePatRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreatePatRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreatePatRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreatePatRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'name',
+    'scopes',
+  };
 }
 
-/// Omitted → this server's own environment (live on production, test in the sandbox; lib/crossly-env.ts).
-class CreatePatRequestEnvironmentEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreatePatRequestEnvironmentEnum._(this.value);
+/// Omitted → live. `test` on a live account is 403 credential_environment_mismatch: a test token is minted for a sandbox seller from the developer sandbox (lib/crossly-env.ts).
+enum CreatePatRequestEnvironmentEnum {
+  live._(r'live'),
+  test._(r'test'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreatePatRequestEnvironmentEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const live = CreatePatRequestEnvironmentEnum._(r'live');
-  static const test = CreatePatRequestEnvironmentEnum._(r'test');
+  /// Returns the instance of [CreatePatRequestEnvironmentEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreatePatRequestEnvironmentEnum? fromJson(dynamic value) => CreatePatRequestEnvironmentEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreatePatRequestEnvironmentEnum].
-  static const values = <CreatePatRequestEnvironmentEnum>[
-    live,
-    test,
-  ];
-
-  static CreatePatRequestEnvironmentEnum fromJson(dynamic value) =>
-    CreatePatRequestEnvironmentEnumTypeTransformer().decode(value);
-
-  static List<CreatePatRequestEnvironmentEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePatRequestEnvironmentEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePatRequestEnvironmentEnum>[];
+  /// Returns a [List] containing instances of [CreatePatRequestEnvironmentEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreatePatRequestEnvironmentEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePatRequestEnvironmentEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePatRequestEnvironmentEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreatePatRequestEnvironmentEnum] to String,
@@ -149,9 +186,10 @@ class CreatePatRequestEnvironmentEnumTypeTransformer {
 
   const CreatePatRequestEnvironmentEnumTypeTransformer._();
 
-  String encode(CreatePatRequestEnvironmentEnum data) => data.value;
+  String encode(CreatePatRequestEnvironmentEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreatePatRequestEnvironmentEnum.
+  /// Returns the instance of [CreatePatRequestEnvironmentEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -159,13 +197,16 @@ class CreatePatRequestEnvironmentEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreatePatRequestEnvironmentEnum decode(dynamic data, {bool allowNull}) {
+  CreatePatRequestEnvironmentEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreatePatRequestEnvironmentEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'live': return CreatePatRequestEnvironmentEnum.live;
         case r'test': return CreatePatRequestEnvironmentEnum.test;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -173,8 +214,8 @@ class CreatePatRequestEnvironmentEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreatePatRequestEnvironmentEnumTypeTransformer] instance.
-  static CreatePatRequestEnvironmentEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreatePatRequestEnvironmentEnumTypeTransformer? _instance;
 }
 
 

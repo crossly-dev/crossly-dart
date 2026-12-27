@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -22,42 +22,66 @@ class CreateOrderBulkMessageRequest {
   List<String> orderIds;
 
   /// The message as typed; {buyer} {item} {price} {tracking} are filled per order.
-  String body;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? body;
 
   /// A saved reply (canned response) id instead of a body.
-  String templateId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? templateId;
 
-  String subject;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? subject;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateOrderBulkMessageRequest &&
-     other.orderIds == orderIds &&
-     other.body == body &&
-     other.templateId == templateId &&
-     other.subject == subject;
+    _deepEquality.equals(other.orderIds, orderIds) &&
+    other.body == body &&
+    other.templateId == templateId &&
+    other.subject == subject;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (orderIds == null ? 0 : orderIds.hashCode) +
-    (body == null ? 0 : body.hashCode) +
-    (templateId == null ? 0 : templateId.hashCode) +
-    (subject == null ? 0 : subject.hashCode);
+    // ignore: unnecessary_parenthesis
+    (orderIds.hashCode) +
+    (body == null ? 0 : body!.hashCode) +
+    (templateId == null ? 0 : templateId!.hashCode) +
+    (subject == null ? 0 : subject!.hashCode);
 
   @override
   String toString() => 'CreateOrderBulkMessageRequest[orderIds=$orderIds, body=$body, templateId=$templateId, subject=$subject]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'orderIds'] = orderIds;
-    if (body != null) {
-      json[r'body'] = body;
+      json[r'orderIds'] = this.orderIds;
+    if (this.body != null) {
+      json[r'body'] = this.body;
+    } else {
+      json[r'body'] = null;
     }
-    if (templateId != null) {
-      json[r'templateId'] = templateId;
+    if (this.templateId != null) {
+      json[r'templateId'] = this.templateId;
+    } else {
+      json[r'templateId'] = null;
     }
-    if (subject != null) {
-      json[r'subject'] = subject;
+    if (this.subject != null) {
+      json[r'subject'] = this.subject;
+    } else {
+      json[r'subject'] = null;
     }
     return json;
   }
@@ -65,13 +89,23 @@ class CreateOrderBulkMessageRequest {
   /// Returns a new [CreateOrderBulkMessageRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateOrderBulkMessageRequest fromJson(dynamic value) {
+  static CreateOrderBulkMessageRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'orderIds'), 'Required key "CreateOrderBulkMessageRequest[orderIds]" is missing from JSON.');
+        assert(json[r'orderIds'] != null, 'Required key "CreateOrderBulkMessageRequest[orderIds]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateOrderBulkMessageRequest(
-        orderIds: json[r'orderIds'] is List
-          ? (json[r'orderIds'] as List).cast<String>()
-          : null,
+        orderIds: json[r'orderIds'] is Iterable
+            ? (json[r'orderIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         body: mapValueOfType<String>(json, r'body'),
         templateId: mapValueOfType<String>(json, r'templateId'),
         subject: mapValueOfType<String>(json, r'subject'),
@@ -80,36 +114,49 @@ class CreateOrderBulkMessageRequest {
     return null;
   }
 
-  static List<CreateOrderBulkMessageRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateOrderBulkMessageRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateOrderBulkMessageRequest>[];
+  static List<CreateOrderBulkMessageRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateOrderBulkMessageRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateOrderBulkMessageRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateOrderBulkMessageRequest> mapFromJson(dynamic json) {
     final map = <String, CreateOrderBulkMessageRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateOrderBulkMessageRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateOrderBulkMessageRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateOrderBulkMessageRequest-objects as value to a dart map
-  static Map<String, List<CreateOrderBulkMessageRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateOrderBulkMessageRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateOrderBulkMessageRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateOrderBulkMessageRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateOrderBulkMessageRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'orderIds',
+  };
 }
 

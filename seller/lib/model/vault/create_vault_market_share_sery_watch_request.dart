@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,33 +13,35 @@ part of openapi.api;
 class CreateVaultMarketShareSeryWatchRequest {
   /// Returns a new [CreateVaultMarketShareSeryWatchRequest] instance.
   CreateVaultMarketShareSeryWatchRequest({
-    @required this.kind,
+    required this.kind,
     this.shares,
   });
 
   CreateVaultMarketShareSeryWatchRequestKindEnum kind;
 
-  num shares;
+  num? shares;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketShareSeryWatchRequest &&
-     other.kind == kind &&
-     other.shares == shares;
+    other.kind == kind &&
+    other.shares == shares;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (shares == null ? 0 : shares.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (shares == null ? 0 : shares!.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketShareSeryWatchRequest[kind=$kind, shares=$shares]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-    if (shares != null) {
-      json[r'shares'] = shares;
+      json[r'kind'] = this.kind;
+    if (this.shares != null) {
+      json[r'shares'] = this.shares;
+    } else {
+      json[r'shares'] = null;
     }
     return json;
   }
@@ -47,81 +49,111 @@ class CreateVaultMarketShareSeryWatchRequest {
   /// Returns a new [CreateVaultMarketShareSeryWatchRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketShareSeryWatchRequest fromJson(dynamic value) {
+  static CreateVaultMarketShareSeryWatchRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "CreateVaultMarketShareSeryWatchRequest[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreateVaultMarketShareSeryWatchRequest[kind]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketShareSeryWatchRequest(
-        kind: CreateVaultMarketShareSeryWatchRequestKindEnum.fromJson(json[r'kind']),
+        kind: CreateVaultMarketShareSeryWatchRequestKindEnum.fromJson(json[r'kind'])!,
         shares: json[r'shares'] == null
-          ? null
-          : num.parse(json[r'shares'].toString()),
+            ? null
+            : num.parse('${json[r'shares']}'),
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketShareSeryWatchRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketShareSeryWatchRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketShareSeryWatchRequest>[];
+  static List<CreateVaultMarketShareSeryWatchRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketShareSeryWatchRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketShareSeryWatchRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketShareSeryWatchRequest> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketShareSeryWatchRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketShareSeryWatchRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketShareSeryWatchRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketShareSeryWatchRequest-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketShareSeryWatchRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketShareSeryWatchRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketShareSeryWatchRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketShareSeryWatchRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketShareSeryWatchRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+  };
 }
 
 
-class CreateVaultMarketShareSeryWatchRequestKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketShareSeryWatchRequestKindEnum._(this.value);
+enum CreateVaultMarketShareSeryWatchRequestKindEnum {
+  notify._(r'notify'),
+  waitlist._(r'waitlist'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketShareSeryWatchRequestKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const notify = CreateVaultMarketShareSeryWatchRequestKindEnum._(r'notify');
-  static const waitlist = CreateVaultMarketShareSeryWatchRequestKindEnum._(r'waitlist');
+  /// Returns the instance of [CreateVaultMarketShareSeryWatchRequestKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketShareSeryWatchRequestKindEnum? fromJson(dynamic value) => CreateVaultMarketShareSeryWatchRequestKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketShareSeryWatchRequestKindEnum].
-  static const values = <CreateVaultMarketShareSeryWatchRequestKindEnum>[
-    notify,
-    waitlist,
-  ];
-
-  static CreateVaultMarketShareSeryWatchRequestKindEnum fromJson(dynamic value) =>
-    CreateVaultMarketShareSeryWatchRequestKindEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketShareSeryWatchRequestKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketShareSeryWatchRequestKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketShareSeryWatchRequestKindEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketShareSeryWatchRequestKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketShareSeryWatchRequestKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketShareSeryWatchRequestKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketShareSeryWatchRequestKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketShareSeryWatchRequestKindEnum] to String,
@@ -131,9 +163,10 @@ class CreateVaultMarketShareSeryWatchRequestKindEnumTypeTransformer {
 
   const CreateVaultMarketShareSeryWatchRequestKindEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketShareSeryWatchRequestKindEnum data) => data.value;
+  String encode(CreateVaultMarketShareSeryWatchRequestKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketShareSeryWatchRequestKindEnum.
+  /// Returns the instance of [CreateVaultMarketShareSeryWatchRequestKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -141,13 +174,16 @@ class CreateVaultMarketShareSeryWatchRequestKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketShareSeryWatchRequestKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketShareSeryWatchRequestKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketShareSeryWatchRequestKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'notify': return CreateVaultMarketShareSeryWatchRequestKindEnum.notify;
         case r'waitlist': return CreateVaultMarketShareSeryWatchRequestKindEnum.waitlist;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -155,8 +191,8 @@ class CreateVaultMarketShareSeryWatchRequestKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketShareSeryWatchRequestKindEnumTypeTransformer] instance.
-  static CreateVaultMarketShareSeryWatchRequestKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketShareSeryWatchRequestKindEnumTypeTransformer? _instance;
 }
 
 

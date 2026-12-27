@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class GetWorldExperiencePlaceStudioScriptResponseData {
   /// Returns a new [GetWorldExperiencePlaceStudioScriptResponseData] instance.
   GetWorldExperiencePlaceStudioScriptResponseData({
-    @required this.seq,
-    @required this.path,
-    @required this.nodeId,
-    @required this.class_,
-    @required this.context,
-    @required this.source_,
+    required this.seq,
+    required this.path,
+    required this.nodeId,
+    required this.class_,
+    required this.context,
+    required this.source_,
     this.lint = const [],
     this.draft,
   });
@@ -37,45 +37,47 @@ class GetWorldExperiencePlaceStudioScriptResponseData {
 
   List<CreateWorldExperiencePlaceStudioScriptCommitResponseDataLint> lint;
 
-  GetWorldExperiencePlaceStudioScriptResponseDataDraft draft;
+  GetWorldExperiencePlaceStudioScriptResponseDataDraft? draft;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldExperiencePlaceStudioScriptResponseData &&
-     other.seq == seq &&
-     other.path == path &&
-     other.nodeId == nodeId &&
-     other.class_ == class_ &&
-     other.context == context &&
-     other.source_ == source_ &&
-     other.lint == lint &&
-     other.draft == draft;
+    other.seq == seq &&
+    other.path == path &&
+    other.nodeId == nodeId &&
+    other.class_ == class_ &&
+    other.context == context &&
+    other.source_ == source_ &&
+    _deepEquality.equals(other.lint, lint) &&
+    other.draft == draft;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (seq == null ? 0 : seq.hashCode) +
-    (path == null ? 0 : path.hashCode) +
-    (nodeId == null ? 0 : nodeId.hashCode) +
-    (class_ == null ? 0 : class_.hashCode) +
-    (context == null ? 0 : context.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (lint == null ? 0 : lint.hashCode) +
-    (draft == null ? 0 : draft.hashCode);
+    // ignore: unnecessary_parenthesis
+    (seq.hashCode) +
+    (path.hashCode) +
+    (nodeId.hashCode) +
+    (class_.hashCode) +
+    (context.hashCode) +
+    (source_.hashCode) +
+    (lint.hashCode) +
+    (draft == null ? 0 : draft!.hashCode);
 
   @override
   String toString() => 'GetWorldExperiencePlaceStudioScriptResponseData[seq=$seq, path=$path, nodeId=$nodeId, class_=$class_, context=$context, source_=$source_, lint=$lint, draft=$draft]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'seq'] = seq;
-      json[r'path'] = path;
-      json[r'nodeId'] = nodeId;
-      json[r'class'] = class_;
-      json[r'context'] = context;
-      json[r'source'] = source_;
-      json[r'lint'] = lint;
-    if (draft != null) {
-      json[r'draft'] = draft;
+      json[r'seq'] = this.seq;
+      json[r'path'] = this.path;
+      json[r'nodeId'] = this.nodeId;
+      json[r'class'] = this.class_;
+      json[r'context'] = this.context;
+      json[r'source'] = this.source_;
+      json[r'lint'] = this.lint;
+    if (this.draft != null) {
+      json[r'draft'] = this.draft;
+    } else {
+      json[r'draft'] = null;
     }
     return json;
   }
@@ -83,18 +85,38 @@ class GetWorldExperiencePlaceStudioScriptResponseData {
   /// Returns a new [GetWorldExperiencePlaceStudioScriptResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldExperiencePlaceStudioScriptResponseData fromJson(dynamic value) {
+  static GetWorldExperiencePlaceStudioScriptResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'seq'), 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[seq]" is missing from JSON.');
+        assert(json[r'seq'] != null, 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[seq]" has a null value in JSON.');
+        assert(json.containsKey(r'path'), 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[path]" is missing from JSON.');
+        assert(json[r'path'] != null, 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[path]" has a null value in JSON.');
+        assert(json.containsKey(r'nodeId'), 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[nodeId]" is missing from JSON.');
+        assert(json[r'nodeId'] != null, 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[nodeId]" has a null value in JSON.');
+        assert(json.containsKey(r'class'), 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[class]" is missing from JSON.');
+        assert(json[r'class'] != null, 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[class]" has a null value in JSON.');
+        assert(json.containsKey(r'context'), 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[context]" is missing from JSON.');
+        assert(json[r'context'] != null, 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[context]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[source]" has a null value in JSON.');
+        assert(json.containsKey(r'lint'), 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[lint]" is missing from JSON.');
+        assert(json[r'lint'] != null, 'Required key "GetWorldExperiencePlaceStudioScriptResponseData[lint]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldExperiencePlaceStudioScriptResponseData(
-        seq: json[r'seq'] == null
-          ? null
-          : num.parse(json[r'seq'].toString()),
-        path: mapValueOfType<String>(json, r'path'),
-        nodeId: mapValueOfType<String>(json, r'nodeId'),
-        class_: mapValueOfType<String>(json, r'class'),
-        context: GetWorldExperiencePlaceStudioScriptResponseDataContextEnum.fromJson(json[r'context']),
-        source_: mapValueOfType<String>(json, r'source'),
+        seq: num.parse('${json[r'seq']}'),
+        path: mapValueOfType<String>(json, r'path')!,
+        nodeId: mapValueOfType<String>(json, r'nodeId')!,
+        class_: mapValueOfType<String>(json, r'class')!,
+        context: GetWorldExperiencePlaceStudioScriptResponseDataContextEnum.fromJson(json[r'context'])!,
+        source_: mapValueOfType<String>(json, r'source')!,
         lint: CreateWorldExperiencePlaceStudioScriptCommitResponseDataLint.listFromJson(json[r'lint']),
         draft: GetWorldExperiencePlaceStudioScriptResponseDataDraft.fromJson(json[r'draft']),
       );
@@ -102,70 +124,95 @@ class GetWorldExperiencePlaceStudioScriptResponseData {
     return null;
   }
 
-  static List<GetWorldExperiencePlaceStudioScriptResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldExperiencePlaceStudioScriptResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldExperiencePlaceStudioScriptResponseData>[];
+  static List<GetWorldExperiencePlaceStudioScriptResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldExperiencePlaceStudioScriptResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldExperiencePlaceStudioScriptResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldExperiencePlaceStudioScriptResponseData> mapFromJson(dynamic json) {
     final map = <String, GetWorldExperiencePlaceStudioScriptResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldExperiencePlaceStudioScriptResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldExperiencePlaceStudioScriptResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldExperiencePlaceStudioScriptResponseData-objects as value to a dart map
-  static Map<String, List<GetWorldExperiencePlaceStudioScriptResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldExperiencePlaceStudioScriptResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldExperiencePlaceStudioScriptResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldExperiencePlaceStudioScriptResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldExperiencePlaceStudioScriptResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'seq',
+    'path',
+    'nodeId',
+    'class',
+    'context',
+    'source',
+    'lint',
+  };
 }
 
 
-class GetWorldExperiencePlaceStudioScriptResponseDataContextEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldExperiencePlaceStudioScriptResponseDataContextEnum._(this.value);
+enum GetWorldExperiencePlaceStudioScriptResponseDataContextEnum {
+  server._(r'server'),
+  client._(r'client'),
+  module._(r'module'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldExperiencePlaceStudioScriptResponseDataContextEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const server = GetWorldExperiencePlaceStudioScriptResponseDataContextEnum._(r'server');
-  static const client = GetWorldExperiencePlaceStudioScriptResponseDataContextEnum._(r'client');
-  static const module = GetWorldExperiencePlaceStudioScriptResponseDataContextEnum._(r'module');
+  /// Returns the instance of [GetWorldExperiencePlaceStudioScriptResponseDataContextEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldExperiencePlaceStudioScriptResponseDataContextEnum? fromJson(dynamic value) => GetWorldExperiencePlaceStudioScriptResponseDataContextEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldExperiencePlaceStudioScriptResponseDataContextEnum].
-  static const values = <GetWorldExperiencePlaceStudioScriptResponseDataContextEnum>[
-    server,
-    client,
-    module,
-  ];
-
-  static GetWorldExperiencePlaceStudioScriptResponseDataContextEnum fromJson(dynamic value) =>
-    GetWorldExperiencePlaceStudioScriptResponseDataContextEnumTypeTransformer().decode(value);
-
-  static List<GetWorldExperiencePlaceStudioScriptResponseDataContextEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldExperiencePlaceStudioScriptResponseDataContextEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldExperiencePlaceStudioScriptResponseDataContextEnum>[];
+  /// Returns a [List] containing instances of [GetWorldExperiencePlaceStudioScriptResponseDataContextEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldExperiencePlaceStudioScriptResponseDataContextEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldExperiencePlaceStudioScriptResponseDataContextEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldExperiencePlaceStudioScriptResponseDataContextEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldExperiencePlaceStudioScriptResponseDataContextEnum] to String,
@@ -175,9 +222,10 @@ class GetWorldExperiencePlaceStudioScriptResponseDataContextEnumTypeTransformer 
 
   const GetWorldExperiencePlaceStudioScriptResponseDataContextEnumTypeTransformer._();
 
-  String encode(GetWorldExperiencePlaceStudioScriptResponseDataContextEnum data) => data.value;
+  String encode(GetWorldExperiencePlaceStudioScriptResponseDataContextEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldExperiencePlaceStudioScriptResponseDataContextEnum.
+  /// Returns the instance of [GetWorldExperiencePlaceStudioScriptResponseDataContextEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -185,14 +233,17 @@ class GetWorldExperiencePlaceStudioScriptResponseDataContextEnumTypeTransformer 
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldExperiencePlaceStudioScriptResponseDataContextEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldExperiencePlaceStudioScriptResponseDataContextEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldExperiencePlaceStudioScriptResponseDataContextEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'server': return GetWorldExperiencePlaceStudioScriptResponseDataContextEnum.server;
         case r'client': return GetWorldExperiencePlaceStudioScriptResponseDataContextEnum.client;
         case r'module': return GetWorldExperiencePlaceStudioScriptResponseDataContextEnum.module;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -200,8 +251,8 @@ class GetWorldExperiencePlaceStudioScriptResponseDataContextEnumTypeTransformer 
     return null;
   }
 
-  /// Singleton [GetWorldExperiencePlaceStudioScriptResponseDataContextEnumTypeTransformer] instance.
-  static GetWorldExperiencePlaceStudioScriptResponseDataContextEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldExperiencePlaceStudioScriptResponseDataContextEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetSpatialPartyResponsePartyMembers {
   /// Returns a new [GetSpatialPartyResponsePartyMembers] instance.
   GetSpatialPartyResponsePartyMembers({
-    @required this.userId,
-    @required this.name,
-    @required this.role,
-    @required this.joinedAt,
+    required this.userId,
+    required this.name,
+    required this.role,
+    required this.joinedAt,
     this.place,
     this.placeName,
     this.copy,
@@ -31,51 +31,57 @@ class GetSpatialPartyResponsePartyMembers {
   String joinedAt;
 
   /// The PLACE they are in right now (base slug), or null when not in the world. Party-only.
-  String place;
+  String? place;
 
-  String placeName;
+  String? placeName;
 
   /// Which copy of that place (1 = the place itself).
-  num copy;
+  num? copy;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetSpatialPartyResponsePartyMembers &&
-     other.userId == userId &&
-     other.name == name &&
-     other.role == role &&
-     other.joinedAt == joinedAt &&
-     other.place == place &&
-     other.placeName == placeName &&
-     other.copy == copy;
+    other.userId == userId &&
+    other.name == name &&
+    other.role == role &&
+    other.joinedAt == joinedAt &&
+    other.place == place &&
+    other.placeName == placeName &&
+    other.copy == copy;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (userId == null ? 0 : userId.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (role == null ? 0 : role.hashCode) +
-    (joinedAt == null ? 0 : joinedAt.hashCode) +
-    (place == null ? 0 : place.hashCode) +
-    (placeName == null ? 0 : placeName.hashCode) +
-    (copy == null ? 0 : copy.hashCode);
+    // ignore: unnecessary_parenthesis
+    (userId.hashCode) +
+    (name.hashCode) +
+    (role.hashCode) +
+    (joinedAt.hashCode) +
+    (place == null ? 0 : place!.hashCode) +
+    (placeName == null ? 0 : placeName!.hashCode) +
+    (copy == null ? 0 : copy!.hashCode);
 
   @override
   String toString() => 'GetSpatialPartyResponsePartyMembers[userId=$userId, name=$name, role=$role, joinedAt=$joinedAt, place=$place, placeName=$placeName, copy=$copy]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'userId'] = userId;
-      json[r'name'] = name;
-      json[r'role'] = role;
-      json[r'joinedAt'] = joinedAt;
-    if (place != null) {
-      json[r'place'] = place;
+      json[r'userId'] = this.userId;
+      json[r'name'] = this.name;
+      json[r'role'] = this.role;
+      json[r'joinedAt'] = this.joinedAt;
+    if (this.place != null) {
+      json[r'place'] = this.place;
+    } else {
+      json[r'place'] = null;
     }
-    if (placeName != null) {
-      json[r'placeName'] = placeName;
+    if (this.placeName != null) {
+      json[r'placeName'] = this.placeName;
+    } else {
+      json[r'placeName'] = null;
     }
-    if (copy != null) {
-      json[r'copy'] = copy;
+    if (this.copy != null) {
+      json[r'copy'] = this.copy;
+    } else {
+      json[r'copy'] = null;
     }
     return json;
   }
@@ -83,86 +89,125 @@ class GetSpatialPartyResponsePartyMembers {
   /// Returns a new [GetSpatialPartyResponsePartyMembers] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetSpatialPartyResponsePartyMembers fromJson(dynamic value) {
+  static GetSpatialPartyResponsePartyMembers? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'userId'), 'Required key "GetSpatialPartyResponsePartyMembers[userId]" is missing from JSON.');
+        assert(json[r'userId'] != null, 'Required key "GetSpatialPartyResponsePartyMembers[userId]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetSpatialPartyResponsePartyMembers[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetSpatialPartyResponsePartyMembers[name]" has a null value in JSON.');
+        assert(json.containsKey(r'role'), 'Required key "GetSpatialPartyResponsePartyMembers[role]" is missing from JSON.');
+        assert(json[r'role'] != null, 'Required key "GetSpatialPartyResponsePartyMembers[role]" has a null value in JSON.');
+        assert(json.containsKey(r'joinedAt'), 'Required key "GetSpatialPartyResponsePartyMembers[joinedAt]" is missing from JSON.');
+        assert(json[r'joinedAt'] != null, 'Required key "GetSpatialPartyResponsePartyMembers[joinedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetSpatialPartyResponsePartyMembers(
-        userId: mapValueOfType<String>(json, r'userId'),
-        name: mapValueOfType<String>(json, r'name'),
-        role: GetSpatialPartyResponsePartyMembersRoleEnum.fromJson(json[r'role']),
-        joinedAt: mapValueOfType<String>(json, r'joinedAt'),
+        userId: mapValueOfType<String>(json, r'userId')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        role: GetSpatialPartyResponsePartyMembersRoleEnum.fromJson(json[r'role'])!,
+        joinedAt: mapValueOfType<String>(json, r'joinedAt')!,
         place: mapValueOfType<String>(json, r'place'),
         placeName: mapValueOfType<String>(json, r'placeName'),
         copy: json[r'copy'] == null
-          ? null
-          : num.parse(json[r'copy'].toString()),
+            ? null
+            : num.parse('${json[r'copy']}'),
       );
     }
     return null;
   }
 
-  static List<GetSpatialPartyResponsePartyMembers> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialPartyResponsePartyMembers.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialPartyResponsePartyMembers>[];
+  static List<GetSpatialPartyResponsePartyMembers> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialPartyResponsePartyMembers>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialPartyResponsePartyMembers.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetSpatialPartyResponsePartyMembers> mapFromJson(dynamic json) {
     final map = <String, GetSpatialPartyResponsePartyMembers>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetSpatialPartyResponsePartyMembers.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetSpatialPartyResponsePartyMembers.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetSpatialPartyResponsePartyMembers-objects as value to a dart map
-  static Map<String, List<GetSpatialPartyResponsePartyMembers>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetSpatialPartyResponsePartyMembers>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetSpatialPartyResponsePartyMembers>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetSpatialPartyResponsePartyMembers.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetSpatialPartyResponsePartyMembers.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'userId',
+    'name',
+    'role',
+    'joinedAt',
+  };
 }
 
 
-class GetSpatialPartyResponsePartyMembersRoleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetSpatialPartyResponsePartyMembersRoleEnum._(this.value);
+enum GetSpatialPartyResponsePartyMembersRoleEnum {
+  member._(r'member'),
+  leader._(r'leader'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSpatialPartyResponsePartyMembersRoleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const member = GetSpatialPartyResponsePartyMembersRoleEnum._(r'member');
-  static const leader = GetSpatialPartyResponsePartyMembersRoleEnum._(r'leader');
+  /// Returns the instance of [GetSpatialPartyResponsePartyMembersRoleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSpatialPartyResponsePartyMembersRoleEnum? fromJson(dynamic value) => GetSpatialPartyResponsePartyMembersRoleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSpatialPartyResponsePartyMembersRoleEnum].
-  static const values = <GetSpatialPartyResponsePartyMembersRoleEnum>[
-    member,
-    leader,
-  ];
-
-  static GetSpatialPartyResponsePartyMembersRoleEnum fromJson(dynamic value) =>
-    GetSpatialPartyResponsePartyMembersRoleEnumTypeTransformer().decode(value);
-
-  static List<GetSpatialPartyResponsePartyMembersRoleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialPartyResponsePartyMembersRoleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialPartyResponsePartyMembersRoleEnum>[];
+  /// Returns a [List] containing instances of [GetSpatialPartyResponsePartyMembersRoleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSpatialPartyResponsePartyMembersRoleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialPartyResponsePartyMembersRoleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialPartyResponsePartyMembersRoleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSpatialPartyResponsePartyMembersRoleEnum] to String,
@@ -172,9 +217,10 @@ class GetSpatialPartyResponsePartyMembersRoleEnumTypeTransformer {
 
   const GetSpatialPartyResponsePartyMembersRoleEnumTypeTransformer._();
 
-  String encode(GetSpatialPartyResponsePartyMembersRoleEnum data) => data.value;
+  String encode(GetSpatialPartyResponsePartyMembersRoleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSpatialPartyResponsePartyMembersRoleEnum.
+  /// Returns the instance of [GetSpatialPartyResponsePartyMembersRoleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -182,13 +228,16 @@ class GetSpatialPartyResponsePartyMembersRoleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSpatialPartyResponsePartyMembersRoleEnum decode(dynamic data, {bool allowNull}) {
+  GetSpatialPartyResponsePartyMembersRoleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSpatialPartyResponsePartyMembersRoleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'member': return GetSpatialPartyResponsePartyMembersRoleEnum.member;
         case r'leader': return GetSpatialPartyResponsePartyMembersRoleEnum.leader;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -196,8 +245,8 @@ class GetSpatialPartyResponsePartyMembersRoleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSpatialPartyResponsePartyMembersRoleEnumTypeTransformer] instance.
-  static GetSpatialPartyResponsePartyMembersRoleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSpatialPartyResponsePartyMembersRoleEnumTypeTransformer? _instance;
 }
 
 

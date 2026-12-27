@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetProfileResponseDataDraftSocials {
   /// Returns a new [GetProfileResponseDataDraftSocials] instance.
   GetProfileResponseDataDraftSocials({
-    @required this.id,
-    @required this.kind,
-    @required this.handle,
+    required this.id,
+    required this.kind,
+    required this.handle,
     this.href,
   });
 
@@ -28,33 +28,35 @@ class GetProfileResponseDataDraftSocials {
   String handle;
 
   /// Where it links; null for a Discord username (copy only).
-  String href;
+  String? href;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetProfileResponseDataDraftSocials &&
-     other.id == id &&
-     other.kind == kind &&
-     other.handle == handle &&
-     other.href == href;
+    other.id == id &&
+    other.kind == kind &&
+    other.handle == handle &&
+    other.href == href;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (handle == null ? 0 : handle.hashCode) +
-    (href == null ? 0 : href.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (kind.hashCode) +
+    (handle.hashCode) +
+    (href == null ? 0 : href!.hashCode);
 
   @override
   String toString() => 'GetProfileResponseDataDraftSocials[id=$id, kind=$kind, handle=$handle, href=$href]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'kind'] = kind;
-      json[r'handle'] = handle;
-    if (href != null) {
-      json[r'href'] = href;
+      json[r'id'] = this.id;
+      json[r'kind'] = this.kind;
+      json[r'handle'] = this.handle;
+    if (this.href != null) {
+      json[r'href'] = this.href;
+    } else {
+      json[r'href'] = null;
     }
     return json;
   }
@@ -62,109 +64,131 @@ class GetProfileResponseDataDraftSocials {
   /// Returns a new [GetProfileResponseDataDraftSocials] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetProfileResponseDataDraftSocials fromJson(dynamic value) {
+  static GetProfileResponseDataDraftSocials? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetProfileResponseDataDraftSocials[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetProfileResponseDataDraftSocials[id]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "GetProfileResponseDataDraftSocials[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetProfileResponseDataDraftSocials[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'handle'), 'Required key "GetProfileResponseDataDraftSocials[handle]" is missing from JSON.');
+        assert(json[r'handle'] != null, 'Required key "GetProfileResponseDataDraftSocials[handle]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetProfileResponseDataDraftSocials(
-        id: mapValueOfType<String>(json, r'id'),
-        kind: GetProfileResponseDataDraftSocialsKindEnum.fromJson(json[r'kind']),
-        handle: mapValueOfType<String>(json, r'handle'),
+        id: mapValueOfType<String>(json, r'id')!,
+        kind: GetProfileResponseDataDraftSocialsKindEnum.fromJson(json[r'kind'])!,
+        handle: mapValueOfType<String>(json, r'handle')!,
         href: mapValueOfType<String>(json, r'href'),
       );
     }
     return null;
   }
 
-  static List<GetProfileResponseDataDraftSocials> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetProfileResponseDataDraftSocials.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetProfileResponseDataDraftSocials>[];
+  static List<GetProfileResponseDataDraftSocials> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetProfileResponseDataDraftSocials>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetProfileResponseDataDraftSocials.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetProfileResponseDataDraftSocials> mapFromJson(dynamic json) {
     final map = <String, GetProfileResponseDataDraftSocials>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetProfileResponseDataDraftSocials.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetProfileResponseDataDraftSocials.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetProfileResponseDataDraftSocials-objects as value to a dart map
-  static Map<String, List<GetProfileResponseDataDraftSocials>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetProfileResponseDataDraftSocials>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetProfileResponseDataDraftSocials>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetProfileResponseDataDraftSocials.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetProfileResponseDataDraftSocials.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'kind',
+    'handle',
+  };
 }
 
 
-class GetProfileResponseDataDraftSocialsKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetProfileResponseDataDraftSocialsKindEnum._(this.value);
+enum GetProfileResponseDataDraftSocialsKindEnum {
+  website._(r'website'),
+  x._(r'x'),
+  facebook._(r'facebook'),
+  whatnot._(r'whatnot'),
+  instagram._(r'instagram'),
+  tiktok._(r'tiktok'),
+  youtube._(r'youtube'),
+  discordUser._(r'discord_user'),
+  discordServer._(r'discord_server'),
+  twitch._(r'twitch'),
+  ebayStore._(r'ebay_store'),
+  threads._(r'threads'),
+  bluesky._(r'bluesky'),
+  reddit._(r'reddit'),
+  telegram._(r'telegram'),
+  linktree._(r'linktree'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetProfileResponseDataDraftSocialsKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const facebook = GetProfileResponseDataDraftSocialsKindEnum._(r'facebook');
-  static const whatnot = GetProfileResponseDataDraftSocialsKindEnum._(r'whatnot');
-  static const website = GetProfileResponseDataDraftSocialsKindEnum._(r'website');
-  static const x = GetProfileResponseDataDraftSocialsKindEnum._(r'x');
-  static const telegram = GetProfileResponseDataDraftSocialsKindEnum._(r'telegram');
-  static const instagram = GetProfileResponseDataDraftSocialsKindEnum._(r'instagram');
-  static const tiktok = GetProfileResponseDataDraftSocialsKindEnum._(r'tiktok');
-  static const youtube = GetProfileResponseDataDraftSocialsKindEnum._(r'youtube');
-  static const discordUser = GetProfileResponseDataDraftSocialsKindEnum._(r'discord_user');
-  static const discordServer = GetProfileResponseDataDraftSocialsKindEnum._(r'discord_server');
-  static const twitch = GetProfileResponseDataDraftSocialsKindEnum._(r'twitch');
-  static const ebayStore = GetProfileResponseDataDraftSocialsKindEnum._(r'ebay_store');
-  static const threads = GetProfileResponseDataDraftSocialsKindEnum._(r'threads');
-  static const bluesky = GetProfileResponseDataDraftSocialsKindEnum._(r'bluesky');
-  static const reddit = GetProfileResponseDataDraftSocialsKindEnum._(r'reddit');
-  static const linktree = GetProfileResponseDataDraftSocialsKindEnum._(r'linktree');
+  /// Returns the instance of [GetProfileResponseDataDraftSocialsKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetProfileResponseDataDraftSocialsKindEnum? fromJson(dynamic value) => GetProfileResponseDataDraftSocialsKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetProfileResponseDataDraftSocialsKindEnum].
-  static const values = <GetProfileResponseDataDraftSocialsKindEnum>[
-    facebook,
-    whatnot,
-    website,
-    x,
-    telegram,
-    instagram,
-    tiktok,
-    youtube,
-    discordUser,
-    discordServer,
-    twitch,
-    ebayStore,
-    threads,
-    bluesky,
-    reddit,
-    linktree,
-  ];
-
-  static GetProfileResponseDataDraftSocialsKindEnum fromJson(dynamic value) =>
-    GetProfileResponseDataDraftSocialsKindEnumTypeTransformer().decode(value);
-
-  static List<GetProfileResponseDataDraftSocialsKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetProfileResponseDataDraftSocialsKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetProfileResponseDataDraftSocialsKindEnum>[];
+  /// Returns a [List] containing instances of [GetProfileResponseDataDraftSocialsKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetProfileResponseDataDraftSocialsKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetProfileResponseDataDraftSocialsKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetProfileResponseDataDraftSocialsKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetProfileResponseDataDraftSocialsKindEnum] to String,
@@ -174,9 +198,10 @@ class GetProfileResponseDataDraftSocialsKindEnumTypeTransformer {
 
   const GetProfileResponseDataDraftSocialsKindEnumTypeTransformer._();
 
-  String encode(GetProfileResponseDataDraftSocialsKindEnum data) => data.value;
+  String encode(GetProfileResponseDataDraftSocialsKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetProfileResponseDataDraftSocialsKindEnum.
+  /// Returns the instance of [GetProfileResponseDataDraftSocialsKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -184,14 +209,16 @@ class GetProfileResponseDataDraftSocialsKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetProfileResponseDataDraftSocialsKindEnum decode(dynamic data, {bool allowNull}) {
+  GetProfileResponseDataDraftSocialsKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetProfileResponseDataDraftSocialsKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'facebook': return GetProfileResponseDataDraftSocialsKindEnum.facebook;
-        case r'whatnot': return GetProfileResponseDataDraftSocialsKindEnum.whatnot;
+      switch (data) {
         case r'website': return GetProfileResponseDataDraftSocialsKindEnum.website;
         case r'x': return GetProfileResponseDataDraftSocialsKindEnum.x;
-        case r'telegram': return GetProfileResponseDataDraftSocialsKindEnum.telegram;
+        case r'facebook': return GetProfileResponseDataDraftSocialsKindEnum.facebook;
+        case r'whatnot': return GetProfileResponseDataDraftSocialsKindEnum.whatnot;
         case r'instagram': return GetProfileResponseDataDraftSocialsKindEnum.instagram;
         case r'tiktok': return GetProfileResponseDataDraftSocialsKindEnum.tiktok;
         case r'youtube': return GetProfileResponseDataDraftSocialsKindEnum.youtube;
@@ -202,9 +229,10 @@ class GetProfileResponseDataDraftSocialsKindEnumTypeTransformer {
         case r'threads': return GetProfileResponseDataDraftSocialsKindEnum.threads;
         case r'bluesky': return GetProfileResponseDataDraftSocialsKindEnum.bluesky;
         case r'reddit': return GetProfileResponseDataDraftSocialsKindEnum.reddit;
+        case r'telegram': return GetProfileResponseDataDraftSocialsKindEnum.telegram;
         case r'linktree': return GetProfileResponseDataDraftSocialsKindEnum.linktree;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -212,8 +240,8 @@ class GetProfileResponseDataDraftSocialsKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetProfileResponseDataDraftSocialsKindEnumTypeTransformer] instance.
-  static GetProfileResponseDataDraftSocialsKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetProfileResponseDataDraftSocialsKindEnumTypeTransformer? _instance;
 }
 
 

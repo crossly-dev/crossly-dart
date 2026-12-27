@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class AppsApi {
-  AppsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  AppsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,24 +23,18 @@ class AppsApi {
   /// Parameters:
   ///
   /// * [String] clientId (required):
-  Future<Response> getAppWithHttpInfo(String clientId,) async {
-    // Verify required params are set.
-    if (clientId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: clientId');
-    }
-
+  Future<Response> getAppWithHttpInfo(String clientId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/apps/{clientId}'
       .replaceAll('{clientId}', clientId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -51,8 +45,8 @@ class AppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -61,19 +55,19 @@ class AppsApi {
   /// Parameters:
   ///
   /// * [String] clientId (required):
-  Future<ListAppsItem> getApp(String clientId,) async {
-    final response = await getAppWithHttpInfo(clientId,);
+  Future<ListAppsItem?> getApp(String clientId, { Future<void>? abortTrigger, }) async {
+    final response = await getAppWithHttpInfo(clientId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListAppsItem',) as ListAppsItem;
     
     }
-    return Future<ListAppsItem>.value();
+    return null;
   }
 
   /// Your store's OAuth app's revenue-share earnings: summary (with the store they pay out to) + ledger. The app's store owner, or a teammate with apps:read on it.
@@ -83,24 +77,18 @@ class AppsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getAppEarningWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getAppEarningWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/apps/{id}/earnings'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -111,8 +99,8 @@ class AppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -121,19 +109,19 @@ class AppsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetAppEarningResponse> getAppEarning(String id,) async {
-    final response = await getAppEarningWithHttpInfo(id,);
+  Future<GetAppEarningResponse?> getAppEarning(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getAppEarningWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAppEarningResponse',) as GetAppEarningResponse;
     
     }
-    return Future<GetAppEarningResponse>.value();
+    return null;
   }
 
   /// Your OAuth app's listing allowance (read-only): whether staff let sellers list above their plan through it, its limitMode (separate pool or shared with the plan), limitPeriod (total or monthly), the per-seller limit and the platform scope. Owner only.
@@ -143,24 +131,18 @@ class AppsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getAppListingAllowanceWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getAppListingAllowanceWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/apps/{id}/listing-allowance'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -171,8 +153,8 @@ class AppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -181,19 +163,19 @@ class AppsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetAppListingAllowanceResponse> getAppListingAllowance(String id,) async {
-    final response = await getAppListingAllowanceWithHttpInfo(id,);
+  Future<GetAppListingAllowanceResponse?> getAppListingAllowance(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getAppListingAllowanceWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetAppListingAllowanceResponse',) as GetAppListingAllowanceResponse;
     
     }
-    return Future<GetAppListingAllowanceResponse>.value();
+    return null;
   }
 
   /// Browse the public Crossly app directories: seller apps, buyer apps or both (search, category, sort, featured, paging).
@@ -215,42 +197,39 @@ class AppsApi {
   /// * [int] limit:
   ///
   /// * [String] cursor:
-  Future<Response> listAppsWithHttpInfo({ String directory, String sort, String featured, String category, String q, int limit, String cursor, }) async {
-    // Verify required params are set.
-
+  Future<Response> listAppsWithHttpInfo({ String? directory, String? sort, String? featured, String? category, String? q, int? limit, String? cursor, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/apps';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (directory != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'directory', directory));
+      queryParams.addAll(_queryParams('', 'directory', directory));
     }
     if (sort != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'sort', sort));
+      queryParams.addAll(_queryParams('', 'sort', sort));
     }
     if (featured != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'featured', featured));
+      queryParams.addAll(_queryParams('', 'featured', featured));
     }
     if (category != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'category', category));
+      queryParams.addAll(_queryParams('', 'category', category));
     }
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (cursor != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'cursor', cursor));
+      queryParams.addAll(_queryParams('', 'cursor', cursor));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -261,8 +240,8 @@ class AppsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -283,18 +262,18 @@ class AppsApi {
   /// * [int] limit:
   ///
   /// * [String] cursor:
-  Future<ListAppsResponse> listApps({ String directory, String sort, String featured, String category, String q, int limit, String cursor, }) async {
-    final response = await listAppsWithHttpInfo( directory: directory, sort: sort, featured: featured, category: category, q: q, limit: limit, cursor: cursor, );
+  Future<ListAppsResponse?> listApps({ String? directory, String? sort, String? featured, String? category, String? q, int? limit, String? cursor, Future<void>? abortTrigger, }) async {
+    final response = await listAppsWithHttpInfo(directory: directory, sort: sort, featured: featured, category: category, q: q, limit: limit, cursor: cursor, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListAppsResponse',) as ListAppsResponse;
     
     }
-    return Future<ListAppsResponse>.value();
+    return null;
   }
 }

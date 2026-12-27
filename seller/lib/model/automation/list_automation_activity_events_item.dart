@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class ListAutomationActivityEventsItem {
   /// Returns a new [ListAutomationActivityEventsItem] instance.
   ListAutomationActivityEventsItem({
-    @required this.id,
-    @required this.at,
+    required this.id,
+    required this.at,
     this.platform,
-    @required this.action,
-    @required this.status,
-    @required this.count,
+    required this.action,
+    required this.status,
+    required this.count,
     this.listingId,
     this.listingTitle,
     this.target,
@@ -35,7 +35,7 @@ class ListAutomationActivityEventsItem {
   /// ISO time the step ran.
   String at;
 
-  String platform;
+  String? platform;
 
   ListAutomationActivityEventsItemActionEnum action;
 
@@ -43,101 +43,121 @@ class ListAutomationActivityEventsItem {
 
   num count;
 
-  String listingId;
+  String? listingId;
 
-  String listingTitle;
+  String? listingTitle;
 
   /// Who was followed / unfollowed (a marketplace username).
-  String target;
+  String? target;
 
-  String reason;
+  String? reason;
 
-  String reasonLabel;
+  String? reasonLabel;
 
-  String error;
+  String? error;
 
-  String workflowId;
+  String? workflowId;
 
-  String workflowName;
+  String? workflowName;
 
-  String runId;
+  String? runId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListAutomationActivityEventsItem &&
-     other.id == id &&
-     other.at == at &&
-     other.platform == platform &&
-     other.action == action &&
-     other.status == status &&
-     other.count == count &&
-     other.listingId == listingId &&
-     other.listingTitle == listingTitle &&
-     other.target == target &&
-     other.reason == reason &&
-     other.reasonLabel == reasonLabel &&
-     other.error == error &&
-     other.workflowId == workflowId &&
-     other.workflowName == workflowName &&
-     other.runId == runId;
+    other.id == id &&
+    other.at == at &&
+    other.platform == platform &&
+    other.action == action &&
+    other.status == status &&
+    other.count == count &&
+    other.listingId == listingId &&
+    other.listingTitle == listingTitle &&
+    other.target == target &&
+    other.reason == reason &&
+    other.reasonLabel == reasonLabel &&
+    other.error == error &&
+    other.workflowId == workflowId &&
+    other.workflowName == workflowName &&
+    other.runId == runId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (at == null ? 0 : at.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (action == null ? 0 : action.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (count == null ? 0 : count.hashCode) +
-    (listingId == null ? 0 : listingId.hashCode) +
-    (listingTitle == null ? 0 : listingTitle.hashCode) +
-    (target == null ? 0 : target.hashCode) +
-    (reason == null ? 0 : reason.hashCode) +
-    (reasonLabel == null ? 0 : reasonLabel.hashCode) +
-    (error == null ? 0 : error.hashCode) +
-    (workflowId == null ? 0 : workflowId.hashCode) +
-    (workflowName == null ? 0 : workflowName.hashCode) +
-    (runId == null ? 0 : runId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (at.hashCode) +
+    (platform == null ? 0 : platform!.hashCode) +
+    (action.hashCode) +
+    (status.hashCode) +
+    (count.hashCode) +
+    (listingId == null ? 0 : listingId!.hashCode) +
+    (listingTitle == null ? 0 : listingTitle!.hashCode) +
+    (target == null ? 0 : target!.hashCode) +
+    (reason == null ? 0 : reason!.hashCode) +
+    (reasonLabel == null ? 0 : reasonLabel!.hashCode) +
+    (error == null ? 0 : error!.hashCode) +
+    (workflowId == null ? 0 : workflowId!.hashCode) +
+    (workflowName == null ? 0 : workflowName!.hashCode) +
+    (runId == null ? 0 : runId!.hashCode);
 
   @override
   String toString() => 'ListAutomationActivityEventsItem[id=$id, at=$at, platform=$platform, action=$action, status=$status, count=$count, listingId=$listingId, listingTitle=$listingTitle, target=$target, reason=$reason, reasonLabel=$reasonLabel, error=$error, workflowId=$workflowId, workflowName=$workflowName, runId=$runId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'at'] = at;
-    if (platform != null) {
-      json[r'platform'] = platform;
+      json[r'id'] = this.id;
+      json[r'at'] = this.at;
+    if (this.platform != null) {
+      json[r'platform'] = this.platform;
+    } else {
+      json[r'platform'] = null;
     }
-      json[r'action'] = action;
-      json[r'status'] = status;
-      json[r'count'] = count;
-    if (listingId != null) {
-      json[r'listingId'] = listingId;
+      json[r'action'] = this.action;
+      json[r'status'] = this.status;
+      json[r'count'] = this.count;
+    if (this.listingId != null) {
+      json[r'listingId'] = this.listingId;
+    } else {
+      json[r'listingId'] = null;
     }
-    if (listingTitle != null) {
-      json[r'listingTitle'] = listingTitle;
+    if (this.listingTitle != null) {
+      json[r'listingTitle'] = this.listingTitle;
+    } else {
+      json[r'listingTitle'] = null;
     }
-    if (target != null) {
-      json[r'target'] = target;
+    if (this.target != null) {
+      json[r'target'] = this.target;
+    } else {
+      json[r'target'] = null;
     }
-    if (reason != null) {
-      json[r'reason'] = reason;
+    if (this.reason != null) {
+      json[r'reason'] = this.reason;
+    } else {
+      json[r'reason'] = null;
     }
-    if (reasonLabel != null) {
-      json[r'reasonLabel'] = reasonLabel;
+    if (this.reasonLabel != null) {
+      json[r'reasonLabel'] = this.reasonLabel;
+    } else {
+      json[r'reasonLabel'] = null;
     }
-    if (error != null) {
-      json[r'error'] = error;
+    if (this.error != null) {
+      json[r'error'] = this.error;
+    } else {
+      json[r'error'] = null;
     }
-    if (workflowId != null) {
-      json[r'workflowId'] = workflowId;
+    if (this.workflowId != null) {
+      json[r'workflowId'] = this.workflowId;
+    } else {
+      json[r'workflowId'] = null;
     }
-    if (workflowName != null) {
-      json[r'workflowName'] = workflowName;
+    if (this.workflowName != null) {
+      json[r'workflowName'] = this.workflowName;
+    } else {
+      json[r'workflowName'] = null;
     }
-    if (runId != null) {
-      json[r'runId'] = runId;
+    if (this.runId != null) {
+      json[r'runId'] = this.runId;
+    } else {
+      json[r'runId'] = null;
     }
     return json;
   }
@@ -145,18 +165,34 @@ class ListAutomationActivityEventsItem {
   /// Returns a new [ListAutomationActivityEventsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListAutomationActivityEventsItem fromJson(dynamic value) {
+  static ListAutomationActivityEventsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListAutomationActivityEventsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListAutomationActivityEventsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'at'), 'Required key "ListAutomationActivityEventsItem[at]" is missing from JSON.');
+        assert(json[r'at'] != null, 'Required key "ListAutomationActivityEventsItem[at]" has a null value in JSON.');
+        assert(json.containsKey(r'action'), 'Required key "ListAutomationActivityEventsItem[action]" is missing from JSON.');
+        assert(json[r'action'] != null, 'Required key "ListAutomationActivityEventsItem[action]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListAutomationActivityEventsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListAutomationActivityEventsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'count'), 'Required key "ListAutomationActivityEventsItem[count]" is missing from JSON.');
+        assert(json[r'count'] != null, 'Required key "ListAutomationActivityEventsItem[count]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListAutomationActivityEventsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        at: mapValueOfType<String>(json, r'at'),
+        id: mapValueOfType<String>(json, r'id')!,
+        at: mapValueOfType<String>(json, r'at')!,
         platform: mapValueOfType<String>(json, r'platform'),
-        action: ListAutomationActivityEventsItemActionEnum.fromJson(json[r'action']),
-        status: ListAutomationActivityEventsItemStatusEnum.fromJson(json[r'status']),
-        count: json[r'count'] == null
-          ? null
-          : num.parse(json[r'count'].toString()),
+        action: ListAutomationActivityEventsItemActionEnum.fromJson(json[r'action'])!,
+        status: ListAutomationActivityEventsItemStatusEnum.fromJson(json[r'status'])!,
+        count: num.parse('${json[r'count']}'),
         listingId: mapValueOfType<String>(json, r'listingId'),
         listingTitle: mapValueOfType<String>(json, r'listingTitle'),
         target: mapValueOfType<String>(json, r'target'),
@@ -171,80 +207,98 @@ class ListAutomationActivityEventsItem {
     return null;
   }
 
-  static List<ListAutomationActivityEventsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListAutomationActivityEventsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListAutomationActivityEventsItem>[];
+  static List<ListAutomationActivityEventsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListAutomationActivityEventsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListAutomationActivityEventsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListAutomationActivityEventsItem> mapFromJson(dynamic json) {
     final map = <String, ListAutomationActivityEventsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListAutomationActivityEventsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListAutomationActivityEventsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListAutomationActivityEventsItem-objects as value to a dart map
-  static Map<String, List<ListAutomationActivityEventsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListAutomationActivityEventsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListAutomationActivityEventsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListAutomationActivityEventsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListAutomationActivityEventsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'at',
+    'action',
+    'status',
+    'count',
+  };
 }
 
 
-class ListAutomationActivityEventsItemActionEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListAutomationActivityEventsItemActionEnum._(this.value);
+enum ListAutomationActivityEventsItemActionEnum {
+  relist._(r'relist'),
+  bump._(r'bump'),
+  offerSent._(r'offer_sent'),
+  selfShare._(r'self_share'),
+  communityShare._(r'community_share'),
+  partyShare._(r'party_share'),
+  follow._(r'follow'),
+  unfollow._(r'unfollow'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListAutomationActivityEventsItemActionEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const relist = ListAutomationActivityEventsItemActionEnum._(r'relist');
-  static const bump = ListAutomationActivityEventsItemActionEnum._(r'bump');
-  static const offerSent = ListAutomationActivityEventsItemActionEnum._(r'offer_sent');
-  static const selfShare = ListAutomationActivityEventsItemActionEnum._(r'self_share');
-  static const communityShare = ListAutomationActivityEventsItemActionEnum._(r'community_share');
-  static const partyShare = ListAutomationActivityEventsItemActionEnum._(r'party_share');
-  static const follow = ListAutomationActivityEventsItemActionEnum._(r'follow');
-  static const unfollow = ListAutomationActivityEventsItemActionEnum._(r'unfollow');
+  /// Returns the instance of [ListAutomationActivityEventsItemActionEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListAutomationActivityEventsItemActionEnum? fromJson(dynamic value) => ListAutomationActivityEventsItemActionEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListAutomationActivityEventsItemActionEnum].
-  static const values = <ListAutomationActivityEventsItemActionEnum>[
-    relist,
-    bump,
-    offerSent,
-    selfShare,
-    communityShare,
-    partyShare,
-    follow,
-    unfollow,
-  ];
-
-  static ListAutomationActivityEventsItemActionEnum fromJson(dynamic value) =>
-    ListAutomationActivityEventsItemActionEnumTypeTransformer().decode(value);
-
-  static List<ListAutomationActivityEventsItemActionEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListAutomationActivityEventsItemActionEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListAutomationActivityEventsItemActionEnum>[];
+  /// Returns a [List] containing instances of [ListAutomationActivityEventsItemActionEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListAutomationActivityEventsItemActionEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListAutomationActivityEventsItemActionEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListAutomationActivityEventsItemActionEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListAutomationActivityEventsItemActionEnum] to String,
@@ -254,9 +308,10 @@ class ListAutomationActivityEventsItemActionEnumTypeTransformer {
 
   const ListAutomationActivityEventsItemActionEnumTypeTransformer._();
 
-  String encode(ListAutomationActivityEventsItemActionEnum data) => data.value;
+  String encode(ListAutomationActivityEventsItemActionEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListAutomationActivityEventsItemActionEnum.
+  /// Returns the instance of [ListAutomationActivityEventsItemActionEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -264,9 +319,12 @@ class ListAutomationActivityEventsItemActionEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListAutomationActivityEventsItemActionEnum decode(dynamic data, {bool allowNull}) {
+  ListAutomationActivityEventsItemActionEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListAutomationActivityEventsItemActionEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'relist': return ListAutomationActivityEventsItemActionEnum.relist;
         case r'bump': return ListAutomationActivityEventsItemActionEnum.bump;
         case r'offer_sent': return ListAutomationActivityEventsItemActionEnum.offerSent;
@@ -276,7 +334,7 @@ class ListAutomationActivityEventsItemActionEnumTypeTransformer {
         case r'follow': return ListAutomationActivityEventsItemActionEnum.follow;
         case r'unfollow': return ListAutomationActivityEventsItemActionEnum.unfollow;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -284,42 +342,48 @@ class ListAutomationActivityEventsItemActionEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListAutomationActivityEventsItemActionEnumTypeTransformer] instance.
-  static ListAutomationActivityEventsItemActionEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListAutomationActivityEventsItemActionEnumTypeTransformer? _instance;
 }
 
 
 
-class ListAutomationActivityEventsItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListAutomationActivityEventsItemStatusEnum._(this.value);
+enum ListAutomationActivityEventsItemStatusEnum {
+  skipped._(r'skipped'),
+  failed._(r'failed'),
+  done._(r'done'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListAutomationActivityEventsItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const skipped = ListAutomationActivityEventsItemStatusEnum._(r'skipped');
-  static const failed = ListAutomationActivityEventsItemStatusEnum._(r'failed');
-  static const done = ListAutomationActivityEventsItemStatusEnum._(r'done');
+  /// Returns the instance of [ListAutomationActivityEventsItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListAutomationActivityEventsItemStatusEnum? fromJson(dynamic value) => ListAutomationActivityEventsItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListAutomationActivityEventsItemStatusEnum].
-  static const values = <ListAutomationActivityEventsItemStatusEnum>[
-    skipped,
-    failed,
-    done,
-  ];
-
-  static ListAutomationActivityEventsItemStatusEnum fromJson(dynamic value) =>
-    ListAutomationActivityEventsItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListAutomationActivityEventsItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListAutomationActivityEventsItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListAutomationActivityEventsItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListAutomationActivityEventsItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListAutomationActivityEventsItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListAutomationActivityEventsItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListAutomationActivityEventsItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListAutomationActivityEventsItemStatusEnum] to String,
@@ -329,9 +393,10 @@ class ListAutomationActivityEventsItemStatusEnumTypeTransformer {
 
   const ListAutomationActivityEventsItemStatusEnumTypeTransformer._();
 
-  String encode(ListAutomationActivityEventsItemStatusEnum data) => data.value;
+  String encode(ListAutomationActivityEventsItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListAutomationActivityEventsItemStatusEnum.
+  /// Returns the instance of [ListAutomationActivityEventsItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -339,14 +404,17 @@ class ListAutomationActivityEventsItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListAutomationActivityEventsItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListAutomationActivityEventsItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListAutomationActivityEventsItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'skipped': return ListAutomationActivityEventsItemStatusEnum.skipped;
         case r'failed': return ListAutomationActivityEventsItemStatusEnum.failed;
         case r'done': return ListAutomationActivityEventsItemStatusEnum.done;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -354,8 +422,8 @@ class ListAutomationActivityEventsItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListAutomationActivityEventsItemStatusEnumTypeTransformer] instance.
-  static ListAutomationActivityEventsItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListAutomationActivityEventsItemStatusEnumTypeTransformer? _instance;
 }
 
 

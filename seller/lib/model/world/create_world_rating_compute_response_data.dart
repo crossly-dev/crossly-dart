@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -18,11 +18,11 @@ class CreateWorldRatingComputeResponseData {
     this.refused = const [],
     this.descriptors = const [],
     this.notices = const [],
-    @required this.answers,
+    required this.answers,
   });
 
   /// null = the answers include something never allowed on Crossly (see `refused`).
-  CreateWorldRatingComputeResponseDataRatingEnum rating;
+  CreateWorldRatingComputeResponseDataRatingEnum? rating;
 
   /// Why the rating is what it is (each answer that raised it).
   List<String> reasons;
@@ -40,129 +40,172 @@ class CreateWorldRatingComputeResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldRatingComputeResponseData &&
-     other.rating == rating &&
-     other.reasons == reasons &&
-     other.refused == refused &&
-     other.descriptors == descriptors &&
-     other.notices == notices &&
-     other.answers == answers;
+    other.rating == rating &&
+    _deepEquality.equals(other.reasons, reasons) &&
+    _deepEquality.equals(other.refused, refused) &&
+    _deepEquality.equals(other.descriptors, descriptors) &&
+    _deepEquality.equals(other.notices, notices) &&
+    other.answers == answers;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (rating == null ? 0 : rating.hashCode) +
-    (reasons == null ? 0 : reasons.hashCode) +
-    (refused == null ? 0 : refused.hashCode) +
-    (descriptors == null ? 0 : descriptors.hashCode) +
-    (notices == null ? 0 : notices.hashCode) +
-    (answers == null ? 0 : answers.hashCode);
+    // ignore: unnecessary_parenthesis
+    (rating == null ? 0 : rating!.hashCode) +
+    (reasons.hashCode) +
+    (refused.hashCode) +
+    (descriptors.hashCode) +
+    (notices.hashCode) +
+    (answers.hashCode);
 
   @override
   String toString() => 'CreateWorldRatingComputeResponseData[rating=$rating, reasons=$reasons, refused=$refused, descriptors=$descriptors, notices=$notices, answers=$answers]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (rating != null) {
-      json[r'rating'] = rating;
+    if (this.rating != null) {
+      json[r'rating'] = this.rating;
+    } else {
+      json[r'rating'] = null;
     }
-      json[r'reasons'] = reasons;
-      json[r'refused'] = refused;
-      json[r'descriptors'] = descriptors;
-      json[r'notices'] = notices;
-      json[r'answers'] = answers;
+      json[r'reasons'] = this.reasons;
+      json[r'refused'] = this.refused;
+      json[r'descriptors'] = this.descriptors;
+      json[r'notices'] = this.notices;
+      json[r'answers'] = this.answers;
     return json;
   }
 
   /// Returns a new [CreateWorldRatingComputeResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldRatingComputeResponseData fromJson(dynamic value) {
+  static CreateWorldRatingComputeResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'reasons'), 'Required key "CreateWorldRatingComputeResponseData[reasons]" is missing from JSON.');
+        assert(json[r'reasons'] != null, 'Required key "CreateWorldRatingComputeResponseData[reasons]" has a null value in JSON.');
+        assert(json.containsKey(r'refused'), 'Required key "CreateWorldRatingComputeResponseData[refused]" is missing from JSON.');
+        assert(json[r'refused'] != null, 'Required key "CreateWorldRatingComputeResponseData[refused]" has a null value in JSON.');
+        assert(json.containsKey(r'descriptors'), 'Required key "CreateWorldRatingComputeResponseData[descriptors]" is missing from JSON.');
+        assert(json[r'descriptors'] != null, 'Required key "CreateWorldRatingComputeResponseData[descriptors]" has a null value in JSON.');
+        assert(json.containsKey(r'notices'), 'Required key "CreateWorldRatingComputeResponseData[notices]" is missing from JSON.');
+        assert(json[r'notices'] != null, 'Required key "CreateWorldRatingComputeResponseData[notices]" has a null value in JSON.');
+        assert(json.containsKey(r'answers'), 'Required key "CreateWorldRatingComputeResponseData[answers]" is missing from JSON.');
+        assert(json[r'answers'] != null, 'Required key "CreateWorldRatingComputeResponseData[answers]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldRatingComputeResponseData(
         rating: CreateWorldRatingComputeResponseDataRatingEnum.fromJson(json[r'rating']),
-        reasons: json[r'reasons'] is List
-          ? (json[r'reasons'] as List).cast<String>()
-          : null,
-        refused: json[r'refused'] is List
-          ? (json[r'refused'] as List).cast<String>()
-          : null,
-        descriptors: json[r'descriptors'] is List
-          ? (json[r'descriptors'] as List).cast<String>()
-          : null,
-        notices: json[r'notices'] is List
-          ? (json[r'notices'] as List).cast<String>()
-          : null,
-        answers: CreateWorldRatingComputeResponseDataAnswers.fromJson(json[r'answers']),
+        reasons: json[r'reasons'] is Iterable
+            ? (json[r'reasons'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        refused: json[r'refused'] is Iterable
+            ? (json[r'refused'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        descriptors: json[r'descriptors'] is Iterable
+            ? (json[r'descriptors'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        notices: json[r'notices'] is Iterable
+            ? (json[r'notices'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        answers: CreateWorldRatingComputeResponseDataAnswers.fromJson(json[r'answers'])!,
       );
     }
     return null;
   }
 
-  static List<CreateWorldRatingComputeResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldRatingComputeResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldRatingComputeResponseData>[];
+  static List<CreateWorldRatingComputeResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldRatingComputeResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldRatingComputeResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldRatingComputeResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateWorldRatingComputeResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldRatingComputeResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldRatingComputeResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldRatingComputeResponseData-objects as value to a dart map
-  static Map<String, List<CreateWorldRatingComputeResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldRatingComputeResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldRatingComputeResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldRatingComputeResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldRatingComputeResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'reasons',
+    'refused',
+    'descriptors',
+    'notices',
+    'answers',
+  };
 }
 
 /// null = the answers include something never allowed on Crossly (see `refused`).
-class CreateWorldRatingComputeResponseDataRatingEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldRatingComputeResponseDataRatingEnum._(this.value);
+enum CreateWorldRatingComputeResponseDataRatingEnum {
+  everyone._(r'everyone'),
+  teen._(r'teen'),
+  mature._(r'mature'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldRatingComputeResponseDataRatingEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const everyone = CreateWorldRatingComputeResponseDataRatingEnum._(r'everyone');
-  static const teen = CreateWorldRatingComputeResponseDataRatingEnum._(r'teen');
-  static const mature = CreateWorldRatingComputeResponseDataRatingEnum._(r'mature');
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataRatingEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldRatingComputeResponseDataRatingEnum? fromJson(dynamic value) => CreateWorldRatingComputeResponseDataRatingEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldRatingComputeResponseDataRatingEnum].
-  static const values = <CreateWorldRatingComputeResponseDataRatingEnum>[
-    everyone,
-    teen,
-    mature,
-  ];
-
-  static CreateWorldRatingComputeResponseDataRatingEnum fromJson(dynamic value) =>
-    CreateWorldRatingComputeResponseDataRatingEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldRatingComputeResponseDataRatingEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldRatingComputeResponseDataRatingEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldRatingComputeResponseDataRatingEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldRatingComputeResponseDataRatingEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldRatingComputeResponseDataRatingEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldRatingComputeResponseDataRatingEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldRatingComputeResponseDataRatingEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldRatingComputeResponseDataRatingEnum] to String,
@@ -172,9 +215,10 @@ class CreateWorldRatingComputeResponseDataRatingEnumTypeTransformer {
 
   const CreateWorldRatingComputeResponseDataRatingEnumTypeTransformer._();
 
-  String encode(CreateWorldRatingComputeResponseDataRatingEnum data) => data.value;
+  String encode(CreateWorldRatingComputeResponseDataRatingEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldRatingComputeResponseDataRatingEnum.
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataRatingEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -182,14 +226,17 @@ class CreateWorldRatingComputeResponseDataRatingEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldRatingComputeResponseDataRatingEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldRatingComputeResponseDataRatingEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldRatingComputeResponseDataRatingEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'everyone': return CreateWorldRatingComputeResponseDataRatingEnum.everyone;
         case r'teen': return CreateWorldRatingComputeResponseDataRatingEnum.teen;
         case r'mature': return CreateWorldRatingComputeResponseDataRatingEnum.mature;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -197,8 +244,8 @@ class CreateWorldRatingComputeResponseDataRatingEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldRatingComputeResponseDataRatingEnumTypeTransformer] instance.
-  static CreateWorldRatingComputeResponseDataRatingEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldRatingComputeResponseDataRatingEnumTypeTransformer? _instance;
 }
 
 

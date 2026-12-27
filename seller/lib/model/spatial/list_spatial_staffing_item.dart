@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,13 +14,13 @@ class ListSpatialStaffingItem {
   /// Returns a new [ListSpatialStaffingItem] instance.
   ListSpatialStaffingItem({
     this.wagePaidThrough,
-    @required this.sceneId,
-    @required this.name,
-    @required this.kind,
+    required this.sceneId,
+    required this.name,
+    required this.kind,
     this.wageWeeklyCents,
   });
 
-  String wagePaidThrough;
+  String? wagePaidThrough;
 
   String sceneId;
 
@@ -28,38 +28,42 @@ class ListSpatialStaffingItem {
 
   String kind;
 
-  num wageWeeklyCents;
+  num? wageWeeklyCents;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListSpatialStaffingItem &&
-     other.wagePaidThrough == wagePaidThrough &&
-     other.sceneId == sceneId &&
-     other.name == name &&
-     other.kind == kind &&
-     other.wageWeeklyCents == wageWeeklyCents;
+    other.wagePaidThrough == wagePaidThrough &&
+    other.sceneId == sceneId &&
+    other.name == name &&
+    other.kind == kind &&
+    other.wageWeeklyCents == wageWeeklyCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (wagePaidThrough == null ? 0 : wagePaidThrough.hashCode) +
-    (sceneId == null ? 0 : sceneId.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (wageWeeklyCents == null ? 0 : wageWeeklyCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (wagePaidThrough == null ? 0 : wagePaidThrough!.hashCode) +
+    (sceneId.hashCode) +
+    (name.hashCode) +
+    (kind.hashCode) +
+    (wageWeeklyCents == null ? 0 : wageWeeklyCents!.hashCode);
 
   @override
   String toString() => 'ListSpatialStaffingItem[wagePaidThrough=$wagePaidThrough, sceneId=$sceneId, name=$name, kind=$kind, wageWeeklyCents=$wageWeeklyCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (wagePaidThrough != null) {
-      json[r'wagePaidThrough'] = wagePaidThrough;
+    if (this.wagePaidThrough != null) {
+      json[r'wagePaidThrough'] = this.wagePaidThrough;
+    } else {
+      json[r'wagePaidThrough'] = null;
     }
-      json[r'sceneId'] = sceneId;
-      json[r'name'] = name;
-      json[r'kind'] = kind;
-    if (wageWeeklyCents != null) {
-      json[r'wageWeeklyCents'] = wageWeeklyCents;
+      json[r'sceneId'] = this.sceneId;
+      json[r'name'] = this.name;
+      json[r'kind'] = this.kind;
+    if (this.wageWeeklyCents != null) {
+      json[r'wageWeeklyCents'] = this.wageWeeklyCents;
+    } else {
+      json[r'wageWeeklyCents'] = null;
     }
     return json;
   }
@@ -67,52 +71,81 @@ class ListSpatialStaffingItem {
   /// Returns a new [ListSpatialStaffingItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListSpatialStaffingItem fromJson(dynamic value) {
+  static ListSpatialStaffingItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'sceneId'), 'Required key "ListSpatialStaffingItem[sceneId]" is missing from JSON.');
+        assert(json[r'sceneId'] != null, 'Required key "ListSpatialStaffingItem[sceneId]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListSpatialStaffingItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListSpatialStaffingItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "ListSpatialStaffingItem[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "ListSpatialStaffingItem[kind]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListSpatialStaffingItem(
         wagePaidThrough: mapValueOfType<String>(json, r'wagePaidThrough'),
-        sceneId: mapValueOfType<String>(json, r'sceneId'),
-        name: mapValueOfType<String>(json, r'name'),
-        kind: mapValueOfType<String>(json, r'kind'),
+        sceneId: mapValueOfType<String>(json, r'sceneId')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        kind: mapValueOfType<String>(json, r'kind')!,
         wageWeeklyCents: json[r'wageWeeklyCents'] == null
-          ? null
-          : num.parse(json[r'wageWeeklyCents'].toString()),
+            ? null
+            : num.parse('${json[r'wageWeeklyCents']}'),
       );
     }
     return null;
   }
 
-  static List<ListSpatialStaffingItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListSpatialStaffingItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListSpatialStaffingItem>[];
+  static List<ListSpatialStaffingItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListSpatialStaffingItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListSpatialStaffingItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListSpatialStaffingItem> mapFromJson(dynamic json) {
     final map = <String, ListSpatialStaffingItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListSpatialStaffingItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListSpatialStaffingItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListSpatialStaffingItem-objects as value to a dart map
-  static Map<String, List<ListSpatialStaffingItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListSpatialStaffingItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListSpatialStaffingItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListSpatialStaffingItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListSpatialStaffingItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'sceneId',
+    'name',
+    'kind',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateVaultMarketIndexComplaintResponse {
   /// Returns a new [CreateVaultMarketIndexComplaintResponse] instance.
   CreateVaultMarketIndexComplaintResponse({
-    @required this.id,
-    @required this.status,
-    @required this.createdAt,
+    required this.id,
+    required this.status,
+    required this.createdAt,
   });
 
   String id;
@@ -26,107 +26,142 @@ class CreateVaultMarketIndexComplaintResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketIndexComplaintResponse &&
-     other.id == id &&
-     other.status == status &&
-     other.createdAt == createdAt;
+    other.id == id &&
+    other.status == status &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (status.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketIndexComplaintResponse[id=$id, status=$status, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'status'] = status;
-      json[r'createdAt'] = createdAt;
+      json[r'id'] = this.id;
+      json[r'status'] = this.status;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [CreateVaultMarketIndexComplaintResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketIndexComplaintResponse fromJson(dynamic value) {
+  static CreateVaultMarketIndexComplaintResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "CreateVaultMarketIndexComplaintResponse[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateVaultMarketIndexComplaintResponse[id]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "CreateVaultMarketIndexComplaintResponse[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "CreateVaultMarketIndexComplaintResponse[status]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "CreateVaultMarketIndexComplaintResponse[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "CreateVaultMarketIndexComplaintResponse[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketIndexComplaintResponse(
-        id: mapValueOfType<String>(json, r'id'),
-        status: CreateVaultMarketIndexComplaintResponseStatusEnum.fromJson(json[r'status']),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        id: mapValueOfType<String>(json, r'id')!,
+        status: CreateVaultMarketIndexComplaintResponseStatusEnum.fromJson(json[r'status'])!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<CreateVaultMarketIndexComplaintResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketIndexComplaintResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketIndexComplaintResponse>[];
+  static List<CreateVaultMarketIndexComplaintResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketIndexComplaintResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketIndexComplaintResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketIndexComplaintResponse> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketIndexComplaintResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketIndexComplaintResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketIndexComplaintResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketIndexComplaintResponse-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketIndexComplaintResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketIndexComplaintResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketIndexComplaintResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketIndexComplaintResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketIndexComplaintResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'status',
+    'createdAt',
+  };
 }
 
 
-class CreateVaultMarketIndexComplaintResponseStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketIndexComplaintResponseStatusEnum._(this.value);
+enum CreateVaultMarketIndexComplaintResponseStatusEnum {
+  open._(r'open'),
+  closed._(r'closed'),
+  answered._(r'answered'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketIndexComplaintResponseStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const open = CreateVaultMarketIndexComplaintResponseStatusEnum._(r'open');
-  static const closed = CreateVaultMarketIndexComplaintResponseStatusEnum._(r'closed');
-  static const answered = CreateVaultMarketIndexComplaintResponseStatusEnum._(r'answered');
+  /// Returns the instance of [CreateVaultMarketIndexComplaintResponseStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketIndexComplaintResponseStatusEnum? fromJson(dynamic value) => CreateVaultMarketIndexComplaintResponseStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketIndexComplaintResponseStatusEnum].
-  static const values = <CreateVaultMarketIndexComplaintResponseStatusEnum>[
-    open,
-    closed,
-    answered,
-  ];
-
-  static CreateVaultMarketIndexComplaintResponseStatusEnum fromJson(dynamic value) =>
-    CreateVaultMarketIndexComplaintResponseStatusEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketIndexComplaintResponseStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketIndexComplaintResponseStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketIndexComplaintResponseStatusEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketIndexComplaintResponseStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketIndexComplaintResponseStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketIndexComplaintResponseStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketIndexComplaintResponseStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketIndexComplaintResponseStatusEnum] to String,
@@ -136,9 +171,10 @@ class CreateVaultMarketIndexComplaintResponseStatusEnumTypeTransformer {
 
   const CreateVaultMarketIndexComplaintResponseStatusEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketIndexComplaintResponseStatusEnum data) => data.value;
+  String encode(CreateVaultMarketIndexComplaintResponseStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketIndexComplaintResponseStatusEnum.
+  /// Returns the instance of [CreateVaultMarketIndexComplaintResponseStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -146,14 +182,17 @@ class CreateVaultMarketIndexComplaintResponseStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketIndexComplaintResponseStatusEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketIndexComplaintResponseStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketIndexComplaintResponseStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'open': return CreateVaultMarketIndexComplaintResponseStatusEnum.open;
         case r'closed': return CreateVaultMarketIndexComplaintResponseStatusEnum.closed;
         case r'answered': return CreateVaultMarketIndexComplaintResponseStatusEnum.answered;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -161,8 +200,8 @@ class CreateVaultMarketIndexComplaintResponseStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketIndexComplaintResponseStatusEnumTypeTransformer] instance.
-  static CreateVaultMarketIndexComplaintResponseStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketIndexComplaintResponseStatusEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateWorldSpaceRoleRequest {
   /// Returns a new [CreateWorldSpaceRoleRequest] instance.
   CreateWorldSpaceRoleRequest({
-    @required this.userId,
-    @required this.role,
+    required this.userId,
+    required this.role,
   });
 
   String userId;
@@ -23,101 +23,134 @@ class CreateWorldSpaceRoleRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldSpaceRoleRequest &&
-     other.userId == userId &&
-     other.role == role;
+    other.userId == userId &&
+    other.role == role;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (userId == null ? 0 : userId.hashCode) +
-    (role == null ? 0 : role.hashCode);
+    // ignore: unnecessary_parenthesis
+    (userId.hashCode) +
+    (role.hashCode);
 
   @override
   String toString() => 'CreateWorldSpaceRoleRequest[userId=$userId, role=$role]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'userId'] = userId;
-      json[r'role'] = role;
+      json[r'userId'] = this.userId;
+      json[r'role'] = this.role;
     return json;
   }
 
   /// Returns a new [CreateWorldSpaceRoleRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldSpaceRoleRequest fromJson(dynamic value) {
+  static CreateWorldSpaceRoleRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'userId'), 'Required key "CreateWorldSpaceRoleRequest[userId]" is missing from JSON.');
+        assert(json[r'userId'] != null, 'Required key "CreateWorldSpaceRoleRequest[userId]" has a null value in JSON.');
+        assert(json.containsKey(r'role'), 'Required key "CreateWorldSpaceRoleRequest[role]" is missing from JSON.');
+        assert(json[r'role'] != null, 'Required key "CreateWorldSpaceRoleRequest[role]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldSpaceRoleRequest(
-        userId: mapValueOfType<String>(json, r'userId'),
-        role: CreateWorldSpaceRoleRequestRoleEnum.fromJson(json[r'role']),
+        userId: mapValueOfType<String>(json, r'userId')!,
+        role: CreateWorldSpaceRoleRequestRoleEnum.fromJson(json[r'role'])!,
       );
     }
     return null;
   }
 
-  static List<CreateWorldSpaceRoleRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldSpaceRoleRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldSpaceRoleRequest>[];
+  static List<CreateWorldSpaceRoleRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldSpaceRoleRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldSpaceRoleRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldSpaceRoleRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWorldSpaceRoleRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldSpaceRoleRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldSpaceRoleRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldSpaceRoleRequest-objects as value to a dart map
-  static Map<String, List<CreateWorldSpaceRoleRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldSpaceRoleRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldSpaceRoleRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldSpaceRoleRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldSpaceRoleRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'userId',
+    'role',
+  };
 }
 
 
-class CreateWorldSpaceRoleRequestRoleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldSpaceRoleRequestRoleEnum._(this.value);
+enum CreateWorldSpaceRoleRequestRoleEnum {
+  member._(r'member'),
+  cohost._(r'cohost'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldSpaceRoleRequestRoleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const member = CreateWorldSpaceRoleRequestRoleEnum._(r'member');
-  static const cohost = CreateWorldSpaceRoleRequestRoleEnum._(r'cohost');
+  /// Returns the instance of [CreateWorldSpaceRoleRequestRoleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldSpaceRoleRequestRoleEnum? fromJson(dynamic value) => CreateWorldSpaceRoleRequestRoleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldSpaceRoleRequestRoleEnum].
-  static const values = <CreateWorldSpaceRoleRequestRoleEnum>[
-    member,
-    cohost,
-  ];
-
-  static CreateWorldSpaceRoleRequestRoleEnum fromJson(dynamic value) =>
-    CreateWorldSpaceRoleRequestRoleEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldSpaceRoleRequestRoleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldSpaceRoleRequestRoleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldSpaceRoleRequestRoleEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldSpaceRoleRequestRoleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldSpaceRoleRequestRoleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldSpaceRoleRequestRoleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldSpaceRoleRequestRoleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldSpaceRoleRequestRoleEnum] to String,
@@ -127,9 +160,10 @@ class CreateWorldSpaceRoleRequestRoleEnumTypeTransformer {
 
   const CreateWorldSpaceRoleRequestRoleEnumTypeTransformer._();
 
-  String encode(CreateWorldSpaceRoleRequestRoleEnum data) => data.value;
+  String encode(CreateWorldSpaceRoleRequestRoleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldSpaceRoleRequestRoleEnum.
+  /// Returns the instance of [CreateWorldSpaceRoleRequestRoleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -137,13 +171,16 @@ class CreateWorldSpaceRoleRequestRoleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldSpaceRoleRequestRoleEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldSpaceRoleRequestRoleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldSpaceRoleRequestRoleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'member': return CreateWorldSpaceRoleRequestRoleEnum.member;
         case r'cohost': return CreateWorldSpaceRoleRequestRoleEnum.cohost;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -151,8 +188,8 @@ class CreateWorldSpaceRoleRequestRoleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldSpaceRoleRequestRoleEnumTypeTransformer] instance.
-  static CreateWorldSpaceRoleRequestRoleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldSpaceRoleRequestRoleEnumTypeTransformer? _instance;
 }
 
 

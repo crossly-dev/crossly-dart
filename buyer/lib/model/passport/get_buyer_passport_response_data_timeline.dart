@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetBuyerPassportResponseDataTimeline {
   /// Returns a new [GetBuyerPassportResponseDataTimeline] instance.
   GetBuyerPassportResponseDataTimeline({
-    @required this.kind,
-    @required this.at,
+    required this.kind,
+    required this.at,
     this.channel,
   });
 
@@ -22,30 +22,32 @@ class GetBuyerPassportResponseDataTimeline {
 
   String at;
 
-  String channel;
+  String? channel;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerPassportResponseDataTimeline &&
-     other.kind == kind &&
-     other.at == at &&
-     other.channel == channel;
+    other.kind == kind &&
+    other.at == at &&
+    other.channel == channel;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (at == null ? 0 : at.hashCode) +
-    (channel == null ? 0 : channel.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (at.hashCode) +
+    (channel == null ? 0 : channel!.hashCode);
 
   @override
   String toString() => 'GetBuyerPassportResponseDataTimeline[kind=$kind, at=$at, channel=$channel]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'at'] = at;
-    if (channel != null) {
-      json[r'channel'] = channel;
+      json[r'kind'] = this.kind;
+      json[r'at'] = this.at;
+    if (this.channel != null) {
+      json[r'channel'] = this.channel;
+    } else {
+      json[r'channel'] = null;
     }
     return json;
   }
@@ -53,48 +55,74 @@ class GetBuyerPassportResponseDataTimeline {
   /// Returns a new [GetBuyerPassportResponseDataTimeline] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerPassportResponseDataTimeline fromJson(dynamic value) {
+  static GetBuyerPassportResponseDataTimeline? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "GetBuyerPassportResponseDataTimeline[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetBuyerPassportResponseDataTimeline[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'at'), 'Required key "GetBuyerPassportResponseDataTimeline[at]" is missing from JSON.');
+        assert(json[r'at'] != null, 'Required key "GetBuyerPassportResponseDataTimeline[at]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerPassportResponseDataTimeline(
-        kind: mapValueOfType<String>(json, r'kind'),
-        at: mapValueOfType<String>(json, r'at'),
+        kind: mapValueOfType<String>(json, r'kind')!,
+        at: mapValueOfType<String>(json, r'at')!,
         channel: mapValueOfType<String>(json, r'channel'),
       );
     }
     return null;
   }
 
-  static List<GetBuyerPassportResponseDataTimeline> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerPassportResponseDataTimeline.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerPassportResponseDataTimeline>[];
+  static List<GetBuyerPassportResponseDataTimeline> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerPassportResponseDataTimeline>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerPassportResponseDataTimeline.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerPassportResponseDataTimeline> mapFromJson(dynamic json) {
     final map = <String, GetBuyerPassportResponseDataTimeline>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerPassportResponseDataTimeline.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerPassportResponseDataTimeline.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerPassportResponseDataTimeline-objects as value to a dart map
-  static Map<String, List<GetBuyerPassportResponseDataTimeline>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerPassportResponseDataTimeline>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerPassportResponseDataTimeline>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerPassportResponseDataTimeline.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerPassportResponseDataTimeline.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'at',
+  };
 }
 

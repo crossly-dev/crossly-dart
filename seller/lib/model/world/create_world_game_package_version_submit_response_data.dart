@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class CreateWorldGamePackageVersionSubmitResponseData {
   /// Returns a new [CreateWorldGamePackageVersionSubmitResponseData] instance.
   CreateWorldGamePackageVersionSubmitResponseData({
-    @required this.semver,
-    @required this.state,
-    @required this.designVersion,
+    required this.semver,
+    required this.state,
+    required this.designVersion,
   });
 
   String semver;
@@ -26,115 +26,145 @@ class CreateWorldGamePackageVersionSubmitResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldGamePackageVersionSubmitResponseData &&
-     other.semver == semver &&
-     other.state == state &&
-     other.designVersion == designVersion;
+    other.semver == semver &&
+    other.state == state &&
+    other.designVersion == designVersion;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (semver == null ? 0 : semver.hashCode) +
-    (state == null ? 0 : state.hashCode) +
-    (designVersion == null ? 0 : designVersion.hashCode);
+    // ignore: unnecessary_parenthesis
+    (semver.hashCode) +
+    (state.hashCode) +
+    (designVersion.hashCode);
 
   @override
   String toString() => 'CreateWorldGamePackageVersionSubmitResponseData[semver=$semver, state=$state, designVersion=$designVersion]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'semver'] = semver;
-      json[r'state'] = state;
-      json[r'designVersion'] = designVersion;
+      json[r'semver'] = this.semver;
+      json[r'state'] = this.state;
+      json[r'designVersion'] = this.designVersion;
     return json;
   }
 
   /// Returns a new [CreateWorldGamePackageVersionSubmitResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldGamePackageVersionSubmitResponseData fromJson(dynamic value) {
+  static CreateWorldGamePackageVersionSubmitResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'semver'), 'Required key "CreateWorldGamePackageVersionSubmitResponseData[semver]" is missing from JSON.');
+        assert(json[r'semver'] != null, 'Required key "CreateWorldGamePackageVersionSubmitResponseData[semver]" has a null value in JSON.');
+        assert(json.containsKey(r'state'), 'Required key "CreateWorldGamePackageVersionSubmitResponseData[state]" is missing from JSON.');
+        assert(json[r'state'] != null, 'Required key "CreateWorldGamePackageVersionSubmitResponseData[state]" has a null value in JSON.');
+        assert(json.containsKey(r'designVersion'), 'Required key "CreateWorldGamePackageVersionSubmitResponseData[designVersion]" is missing from JSON.');
+        assert(json[r'designVersion'] != null, 'Required key "CreateWorldGamePackageVersionSubmitResponseData[designVersion]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldGamePackageVersionSubmitResponseData(
-        semver: mapValueOfType<String>(json, r'semver'),
-        state: CreateWorldGamePackageVersionSubmitResponseDataStateEnum.fromJson(json[r'state']),
-        designVersion: json[r'designVersion'] == null
-          ? null
-          : num.parse(json[r'designVersion'].toString()),
+        semver: mapValueOfType<String>(json, r'semver')!,
+        state: CreateWorldGamePackageVersionSubmitResponseDataStateEnum.fromJson(json[r'state'])!,
+        designVersion: num.parse('${json[r'designVersion']}'),
       );
     }
     return null;
   }
 
-  static List<CreateWorldGamePackageVersionSubmitResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldGamePackageVersionSubmitResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldGamePackageVersionSubmitResponseData>[];
+  static List<CreateWorldGamePackageVersionSubmitResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldGamePackageVersionSubmitResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldGamePackageVersionSubmitResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldGamePackageVersionSubmitResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateWorldGamePackageVersionSubmitResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldGamePackageVersionSubmitResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldGamePackageVersionSubmitResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldGamePackageVersionSubmitResponseData-objects as value to a dart map
-  static Map<String, List<CreateWorldGamePackageVersionSubmitResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldGamePackageVersionSubmitResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldGamePackageVersionSubmitResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldGamePackageVersionSubmitResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldGamePackageVersionSubmitResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'semver',
+    'state',
+    'designVersion',
+  };
 }
 
 
-class CreateWorldGamePackageVersionSubmitResponseDataStateEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(this.value);
+enum CreateWorldGamePackageVersionSubmitResponseDataStateEnum {
+  draft._(r'draft'),
+  pending._(r'pending'),
+  cancelled._(r'cancelled'),
+  approved._(r'approved'),
+  rejected._(r'rejected'),
+  withdrawn._(r'withdrawn'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const draft = CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(r'draft');
-  static const pending = CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(r'pending');
-  static const cancelled = CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(r'cancelled');
-  static const rejected = CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(r'rejected');
-  static const approved = CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(r'approved');
-  static const withdrawn = CreateWorldGamePackageVersionSubmitResponseDataStateEnum._(r'withdrawn');
+  /// Returns the instance of [CreateWorldGamePackageVersionSubmitResponseDataStateEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldGamePackageVersionSubmitResponseDataStateEnum? fromJson(dynamic value) => CreateWorldGamePackageVersionSubmitResponseDataStateEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldGamePackageVersionSubmitResponseDataStateEnum].
-  static const values = <CreateWorldGamePackageVersionSubmitResponseDataStateEnum>[
-    draft,
-    pending,
-    cancelled,
-    rejected,
-    approved,
-    withdrawn,
-  ];
-
-  static CreateWorldGamePackageVersionSubmitResponseDataStateEnum fromJson(dynamic value) =>
-    CreateWorldGamePackageVersionSubmitResponseDataStateEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldGamePackageVersionSubmitResponseDataStateEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldGamePackageVersionSubmitResponseDataStateEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldGamePackageVersionSubmitResponseDataStateEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldGamePackageVersionSubmitResponseDataStateEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldGamePackageVersionSubmitResponseDataStateEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldGamePackageVersionSubmitResponseDataStateEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldGamePackageVersionSubmitResponseDataStateEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldGamePackageVersionSubmitResponseDataStateEnum] to String,
@@ -144,9 +174,10 @@ class CreateWorldGamePackageVersionSubmitResponseDataStateEnumTypeTransformer {
 
   const CreateWorldGamePackageVersionSubmitResponseDataStateEnumTypeTransformer._();
 
-  String encode(CreateWorldGamePackageVersionSubmitResponseDataStateEnum data) => data.value;
+  String encode(CreateWorldGamePackageVersionSubmitResponseDataStateEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldGamePackageVersionSubmitResponseDataStateEnum.
+  /// Returns the instance of [CreateWorldGamePackageVersionSubmitResponseDataStateEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -154,17 +185,20 @@ class CreateWorldGamePackageVersionSubmitResponseDataStateEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldGamePackageVersionSubmitResponseDataStateEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldGamePackageVersionSubmitResponseDataStateEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldGamePackageVersionSubmitResponseDataStateEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'draft': return CreateWorldGamePackageVersionSubmitResponseDataStateEnum.draft;
         case r'pending': return CreateWorldGamePackageVersionSubmitResponseDataStateEnum.pending;
         case r'cancelled': return CreateWorldGamePackageVersionSubmitResponseDataStateEnum.cancelled;
-        case r'rejected': return CreateWorldGamePackageVersionSubmitResponseDataStateEnum.rejected;
         case r'approved': return CreateWorldGamePackageVersionSubmitResponseDataStateEnum.approved;
+        case r'rejected': return CreateWorldGamePackageVersionSubmitResponseDataStateEnum.rejected;
         case r'withdrawn': return CreateWorldGamePackageVersionSubmitResponseDataStateEnum.withdrawn;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -172,8 +206,8 @@ class CreateWorldGamePackageVersionSubmitResponseDataStateEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldGamePackageVersionSubmitResponseDataStateEnumTypeTransformer] instance.
-  static CreateWorldGamePackageVersionSubmitResponseDataStateEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldGamePackageVersionSubmitResponseDataStateEnumTypeTransformer? _instance;
 }
 
 

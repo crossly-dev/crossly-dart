@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateAutomationRuleValidateRecipeResponseResults {
   /// Returns a new [CreateAutomationRuleValidateRecipeResponseResults] instance.
   CreateAutomationRuleValidateRecipeResponseResults({
-    @required this.name,
-    @required this.valid,
+    required this.name,
+    required this.valid,
     this.errors = const [],
   });
 
@@ -26,73 +26,102 @@ class CreateAutomationRuleValidateRecipeResponseResults {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateAutomationRuleValidateRecipeResponseResults &&
-     other.name == name &&
-     other.valid == valid &&
-     other.errors == errors;
+    other.name == name &&
+    other.valid == valid &&
+    _deepEquality.equals(other.errors, errors);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (valid == null ? 0 : valid.hashCode) +
-    (errors == null ? 0 : errors.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name.hashCode) +
+    (valid.hashCode) +
+    (errors.hashCode);
 
   @override
   String toString() => 'CreateAutomationRuleValidateRecipeResponseResults[name=$name, valid=$valid, errors=$errors]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'name'] = name;
-      json[r'valid'] = valid;
-      json[r'errors'] = errors;
+      json[r'name'] = this.name;
+      json[r'valid'] = this.valid;
+      json[r'errors'] = this.errors;
     return json;
   }
 
   /// Returns a new [CreateAutomationRuleValidateRecipeResponseResults] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateAutomationRuleValidateRecipeResponseResults fromJson(dynamic value) {
+  static CreateAutomationRuleValidateRecipeResponseResults? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'name'), 'Required key "CreateAutomationRuleValidateRecipeResponseResults[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreateAutomationRuleValidateRecipeResponseResults[name]" has a null value in JSON.');
+        assert(json.containsKey(r'valid'), 'Required key "CreateAutomationRuleValidateRecipeResponseResults[valid]" is missing from JSON.');
+        assert(json[r'valid'] != null, 'Required key "CreateAutomationRuleValidateRecipeResponseResults[valid]" has a null value in JSON.');
+        assert(json.containsKey(r'errors'), 'Required key "CreateAutomationRuleValidateRecipeResponseResults[errors]" is missing from JSON.');
+        assert(json[r'errors'] != null, 'Required key "CreateAutomationRuleValidateRecipeResponseResults[errors]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateAutomationRuleValidateRecipeResponseResults(
-        name: mapValueOfType<String>(json, r'name'),
-        valid: mapValueOfType<bool>(json, r'valid'),
-        errors: json[r'errors'] is List ? (json[r'errors'] as List).cast<Map<String, Object>>() : const [],
+        name: mapValueOfType<String>(json, r'name')!,
+        valid: mapValueOfType<bool>(json, r'valid')!,
+        errors: json[r'errors'] is List ? (json[r'errors'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
       );
     }
     return null;
   }
 
-  static List<CreateAutomationRuleValidateRecipeResponseResults> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateAutomationRuleValidateRecipeResponseResults.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateAutomationRuleValidateRecipeResponseResults>[];
+  static List<CreateAutomationRuleValidateRecipeResponseResults> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateAutomationRuleValidateRecipeResponseResults>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateAutomationRuleValidateRecipeResponseResults.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateAutomationRuleValidateRecipeResponseResults> mapFromJson(dynamic json) {
     final map = <String, CreateAutomationRuleValidateRecipeResponseResults>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateAutomationRuleValidateRecipeResponseResults.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateAutomationRuleValidateRecipeResponseResults.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateAutomationRuleValidateRecipeResponseResults-objects as value to a dart map
-  static Map<String, List<CreateAutomationRuleValidateRecipeResponseResults>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateAutomationRuleValidateRecipeResponseResults>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateAutomationRuleValidateRecipeResponseResults>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateAutomationRuleValidateRecipeResponseResults.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateAutomationRuleValidateRecipeResponseResults.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'name',
+    'valid',
+    'errors',
+  };
 }
 

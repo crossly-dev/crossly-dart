@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetWorldAttendantResponseDataAttendantPersonality {
   /// Returns a new [GetWorldAttendantResponseDataAttendantPersonality] instance.
   GetWorldAttendantResponseDataAttendantPersonality({
-    @required this.tone,
-    @required this.verbosity,
-    @required this.greeting,
+    required this.tone,
+    required this.verbosity,
+    required this.greeting,
     this.catchphrases = const [],
   });
 
@@ -29,117 +29,153 @@ class GetWorldAttendantResponseDataAttendantPersonality {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldAttendantResponseDataAttendantPersonality &&
-     other.tone == tone &&
-     other.verbosity == verbosity &&
-     other.greeting == greeting &&
-     other.catchphrases == catchphrases;
+    other.tone == tone &&
+    other.verbosity == verbosity &&
+    other.greeting == greeting &&
+    _deepEquality.equals(other.catchphrases, catchphrases);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (tone == null ? 0 : tone.hashCode) +
-    (verbosity == null ? 0 : verbosity.hashCode) +
-    (greeting == null ? 0 : greeting.hashCode) +
-    (catchphrases == null ? 0 : catchphrases.hashCode);
+    // ignore: unnecessary_parenthesis
+    (tone.hashCode) +
+    (verbosity.hashCode) +
+    (greeting.hashCode) +
+    (catchphrases.hashCode);
 
   @override
   String toString() => 'GetWorldAttendantResponseDataAttendantPersonality[tone=$tone, verbosity=$verbosity, greeting=$greeting, catchphrases=$catchphrases]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'tone'] = tone;
-      json[r'verbosity'] = verbosity;
-      json[r'greeting'] = greeting;
-      json[r'catchphrases'] = catchphrases;
+      json[r'tone'] = this.tone;
+      json[r'verbosity'] = this.verbosity;
+      json[r'greeting'] = this.greeting;
+      json[r'catchphrases'] = this.catchphrases;
     return json;
   }
 
   /// Returns a new [GetWorldAttendantResponseDataAttendantPersonality] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldAttendantResponseDataAttendantPersonality fromJson(dynamic value) {
+  static GetWorldAttendantResponseDataAttendantPersonality? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'tone'), 'Required key "GetWorldAttendantResponseDataAttendantPersonality[tone]" is missing from JSON.');
+        assert(json[r'tone'] != null, 'Required key "GetWorldAttendantResponseDataAttendantPersonality[tone]" has a null value in JSON.');
+        assert(json.containsKey(r'verbosity'), 'Required key "GetWorldAttendantResponseDataAttendantPersonality[verbosity]" is missing from JSON.');
+        assert(json[r'verbosity'] != null, 'Required key "GetWorldAttendantResponseDataAttendantPersonality[verbosity]" has a null value in JSON.');
+        assert(json.containsKey(r'greeting'), 'Required key "GetWorldAttendantResponseDataAttendantPersonality[greeting]" is missing from JSON.');
+        assert(json[r'greeting'] != null, 'Required key "GetWorldAttendantResponseDataAttendantPersonality[greeting]" has a null value in JSON.');
+        assert(json.containsKey(r'catchphrases'), 'Required key "GetWorldAttendantResponseDataAttendantPersonality[catchphrases]" is missing from JSON.');
+        assert(json[r'catchphrases'] != null, 'Required key "GetWorldAttendantResponseDataAttendantPersonality[catchphrases]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldAttendantResponseDataAttendantPersonality(
-        tone: GetWorldAttendantResponseDataAttendantPersonalityToneEnum.fromJson(json[r'tone']),
-        verbosity: GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum.fromJson(json[r'verbosity']),
-        greeting: mapValueOfType<String>(json, r'greeting'),
-        catchphrases: json[r'catchphrases'] is List
-          ? (json[r'catchphrases'] as List).cast<String>()
-          : null,
+        tone: GetWorldAttendantResponseDataAttendantPersonalityToneEnum.fromJson(json[r'tone'])!,
+        verbosity: GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum.fromJson(json[r'verbosity'])!,
+        greeting: mapValueOfType<String>(json, r'greeting')!,
+        catchphrases: json[r'catchphrases'] is Iterable
+            ? (json[r'catchphrases'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<GetWorldAttendantResponseDataAttendantPersonality> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAttendantResponseDataAttendantPersonality.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAttendantResponseDataAttendantPersonality>[];
+  static List<GetWorldAttendantResponseDataAttendantPersonality> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAttendantResponseDataAttendantPersonality>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAttendantResponseDataAttendantPersonality.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldAttendantResponseDataAttendantPersonality> mapFromJson(dynamic json) {
     final map = <String, GetWorldAttendantResponseDataAttendantPersonality>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldAttendantResponseDataAttendantPersonality.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldAttendantResponseDataAttendantPersonality.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldAttendantResponseDataAttendantPersonality-objects as value to a dart map
-  static Map<String, List<GetWorldAttendantResponseDataAttendantPersonality>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldAttendantResponseDataAttendantPersonality>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldAttendantResponseDataAttendantPersonality>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldAttendantResponseDataAttendantPersonality.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldAttendantResponseDataAttendantPersonality.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'tone',
+    'verbosity',
+    'greeting',
+    'catchphrases',
+  };
 }
 
 
-class GetWorldAttendantResponseDataAttendantPersonalityToneEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldAttendantResponseDataAttendantPersonalityToneEnum._(this.value);
+enum GetWorldAttendantResponseDataAttendantPersonalityToneEnum {
+  friendly._(r'friendly'),
+  playful._(r'playful'),
+  formal._(r'formal'),
+  expert._(r'expert'),
+  calm._(r'calm'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldAttendantResponseDataAttendantPersonalityToneEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const friendly = GetWorldAttendantResponseDataAttendantPersonalityToneEnum._(r'friendly');
-  static const playful = GetWorldAttendantResponseDataAttendantPersonalityToneEnum._(r'playful');
-  static const formal = GetWorldAttendantResponseDataAttendantPersonalityToneEnum._(r'formal');
-  static const expert = GetWorldAttendantResponseDataAttendantPersonalityToneEnum._(r'expert');
-  static const calm = GetWorldAttendantResponseDataAttendantPersonalityToneEnum._(r'calm');
+  /// Returns the instance of [GetWorldAttendantResponseDataAttendantPersonalityToneEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldAttendantResponseDataAttendantPersonalityToneEnum? fromJson(dynamic value) => GetWorldAttendantResponseDataAttendantPersonalityToneEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldAttendantResponseDataAttendantPersonalityToneEnum].
-  static const values = <GetWorldAttendantResponseDataAttendantPersonalityToneEnum>[
-    friendly,
-    playful,
-    formal,
-    expert,
-    calm,
-  ];
-
-  static GetWorldAttendantResponseDataAttendantPersonalityToneEnum fromJson(dynamic value) =>
-    GetWorldAttendantResponseDataAttendantPersonalityToneEnumTypeTransformer().decode(value);
-
-  static List<GetWorldAttendantResponseDataAttendantPersonalityToneEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAttendantResponseDataAttendantPersonalityToneEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAttendantResponseDataAttendantPersonalityToneEnum>[];
+  /// Returns a [List] containing instances of [GetWorldAttendantResponseDataAttendantPersonalityToneEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldAttendantResponseDataAttendantPersonalityToneEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAttendantResponseDataAttendantPersonalityToneEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAttendantResponseDataAttendantPersonalityToneEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldAttendantResponseDataAttendantPersonalityToneEnum] to String,
@@ -149,9 +185,10 @@ class GetWorldAttendantResponseDataAttendantPersonalityToneEnumTypeTransformer {
 
   const GetWorldAttendantResponseDataAttendantPersonalityToneEnumTypeTransformer._();
 
-  String encode(GetWorldAttendantResponseDataAttendantPersonalityToneEnum data) => data.value;
+  String encode(GetWorldAttendantResponseDataAttendantPersonalityToneEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldAttendantResponseDataAttendantPersonalityToneEnum.
+  /// Returns the instance of [GetWorldAttendantResponseDataAttendantPersonalityToneEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -159,16 +196,19 @@ class GetWorldAttendantResponseDataAttendantPersonalityToneEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldAttendantResponseDataAttendantPersonalityToneEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldAttendantResponseDataAttendantPersonalityToneEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldAttendantResponseDataAttendantPersonalityToneEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'friendly': return GetWorldAttendantResponseDataAttendantPersonalityToneEnum.friendly;
         case r'playful': return GetWorldAttendantResponseDataAttendantPersonalityToneEnum.playful;
         case r'formal': return GetWorldAttendantResponseDataAttendantPersonalityToneEnum.formal;
         case r'expert': return GetWorldAttendantResponseDataAttendantPersonalityToneEnum.expert;
         case r'calm': return GetWorldAttendantResponseDataAttendantPersonalityToneEnum.calm;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -176,42 +216,48 @@ class GetWorldAttendantResponseDataAttendantPersonalityToneEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldAttendantResponseDataAttendantPersonalityToneEnumTypeTransformer] instance.
-  static GetWorldAttendantResponseDataAttendantPersonalityToneEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldAttendantResponseDataAttendantPersonalityToneEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum._(this.value);
+enum GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum {
+  brief._(r'brief'),
+  normal._(r'normal'),
+  detailed._(r'detailed'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const brief = GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum._(r'brief');
-  static const normal = GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum._(r'normal');
-  static const detailed = GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum._(r'detailed');
+  /// Returns the instance of [GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum? fromJson(dynamic value) => GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum].
-  static const values = <GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum>[
-    brief,
-    normal,
-    detailed,
-  ];
-
-  static GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum fromJson(dynamic value) =>
-    GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnumTypeTransformer().decode(value);
-
-  static List<GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum>[];
+  /// Returns a [List] containing instances of [GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum] to String,
@@ -221,9 +267,10 @@ class GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnumTypeTransfor
 
   const GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnumTypeTransformer._();
 
-  String encode(GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum data) => data.value;
+  String encode(GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum.
+  /// Returns the instance of [GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -231,14 +278,17 @@ class GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnumTypeTransfor
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'brief': return GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum.brief;
         case r'normal': return GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum.normal;
         case r'detailed': return GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnum.detailed;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -246,8 +296,8 @@ class GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnumTypeTransfor
     return null;
   }
 
-  /// Singleton [GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnumTypeTransformer] instance.
-  static GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldAttendantResponseDataAttendantPersonalityVerbosityEnumTypeTransformer? _instance;
 }
 
 

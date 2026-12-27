@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetSellerShareTargetResponseDataStats {
   /// Returns a new [GetSellerShareTargetResponseDataStats] instance.
   GetSellerShareTargetResponseDataStats({
-    @required this.pageUrl,
-    @required this.imageUrl,
-    @required this.key,
-    @required this.text,
-    @required this.verified,
+    required this.pageUrl,
+    required this.imageUrl,
+    required this.key,
+    required this.text,
+    required this.verified,
     this.label,
   });
 
@@ -32,39 +32,41 @@ class GetSellerShareTargetResponseDataStats {
 
   bool verified;
 
-  String label;
+  String? label;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetSellerShareTargetResponseDataStats &&
-     other.pageUrl == pageUrl &&
-     other.imageUrl == imageUrl &&
-     other.key == key &&
-     other.text == text &&
-     other.verified == verified &&
-     other.label == label;
+    other.pageUrl == pageUrl &&
+    other.imageUrl == imageUrl &&
+    other.key == key &&
+    other.text == text &&
+    other.verified == verified &&
+    other.label == label;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (pageUrl == null ? 0 : pageUrl.hashCode) +
-    (imageUrl == null ? 0 : imageUrl.hashCode) +
-    (key == null ? 0 : key.hashCode) +
-    (text == null ? 0 : text.hashCode) +
-    (verified == null ? 0 : verified.hashCode) +
-    (label == null ? 0 : label.hashCode);
+    // ignore: unnecessary_parenthesis
+    (pageUrl.hashCode) +
+    (imageUrl.hashCode) +
+    (key.hashCode) +
+    (text.hashCode) +
+    (verified.hashCode) +
+    (label == null ? 0 : label!.hashCode);
 
   @override
   String toString() => 'GetSellerShareTargetResponseDataStats[pageUrl=$pageUrl, imageUrl=$imageUrl, key=$key, text=$text, verified=$verified, label=$label]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'pageUrl'] = pageUrl;
-      json[r'imageUrl'] = imageUrl;
-      json[r'key'] = key;
-      json[r'text'] = text;
-      json[r'verified'] = verified;
-    if (label != null) {
-      json[r'label'] = label;
+      json[r'pageUrl'] = this.pageUrl;
+      json[r'imageUrl'] = this.imageUrl;
+      json[r'key'] = this.key;
+      json[r'text'] = this.text;
+      json[r'verified'] = this.verified;
+    if (this.label != null) {
+      json[r'label'] = this.label;
+    } else {
+      json[r'label'] = null;
     }
     return json;
   }
@@ -72,137 +74,152 @@ class GetSellerShareTargetResponseDataStats {
   /// Returns a new [GetSellerShareTargetResponseDataStats] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetSellerShareTargetResponseDataStats fromJson(dynamic value) {
+  static GetSellerShareTargetResponseDataStats? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'pageUrl'), 'Required key "GetSellerShareTargetResponseDataStats[pageUrl]" is missing from JSON.');
+        assert(json[r'pageUrl'] != null, 'Required key "GetSellerShareTargetResponseDataStats[pageUrl]" has a null value in JSON.');
+        assert(json.containsKey(r'imageUrl'), 'Required key "GetSellerShareTargetResponseDataStats[imageUrl]" is missing from JSON.');
+        assert(json[r'imageUrl'] != null, 'Required key "GetSellerShareTargetResponseDataStats[imageUrl]" has a null value in JSON.');
+        assert(json.containsKey(r'key'), 'Required key "GetSellerShareTargetResponseDataStats[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetSellerShareTargetResponseDataStats[key]" has a null value in JSON.');
+        assert(json.containsKey(r'text'), 'Required key "GetSellerShareTargetResponseDataStats[text]" is missing from JSON.');
+        assert(json[r'text'] != null, 'Required key "GetSellerShareTargetResponseDataStats[text]" has a null value in JSON.');
+        assert(json.containsKey(r'verified'), 'Required key "GetSellerShareTargetResponseDataStats[verified]" is missing from JSON.');
+        assert(json[r'verified'] != null, 'Required key "GetSellerShareTargetResponseDataStats[verified]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetSellerShareTargetResponseDataStats(
-        pageUrl: mapValueOfType<String>(json, r'pageUrl'),
-        imageUrl: mapValueOfType<String>(json, r'imageUrl'),
-        key: GetSellerShareTargetResponseDataStatsKeyEnum.fromJson(json[r'key']),
-        text: mapValueOfType<String>(json, r'text'),
-        verified: mapValueOfType<bool>(json, r'verified'),
+        pageUrl: mapValueOfType<String>(json, r'pageUrl')!,
+        imageUrl: mapValueOfType<String>(json, r'imageUrl')!,
+        key: GetSellerShareTargetResponseDataStatsKeyEnum.fromJson(json[r'key'])!,
+        text: mapValueOfType<String>(json, r'text')!,
+        verified: mapValueOfType<bool>(json, r'verified')!,
         label: mapValueOfType<String>(json, r'label'),
       );
     }
     return null;
   }
 
-  static List<GetSellerShareTargetResponseDataStats> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSellerShareTargetResponseDataStats.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSellerShareTargetResponseDataStats>[];
+  static List<GetSellerShareTargetResponseDataStats> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSellerShareTargetResponseDataStats>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSellerShareTargetResponseDataStats.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetSellerShareTargetResponseDataStats> mapFromJson(dynamic json) {
     final map = <String, GetSellerShareTargetResponseDataStats>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetSellerShareTargetResponseDataStats.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetSellerShareTargetResponseDataStats.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetSellerShareTargetResponseDataStats-objects as value to a dart map
-  static Map<String, List<GetSellerShareTargetResponseDataStats>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetSellerShareTargetResponseDataStats>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetSellerShareTargetResponseDataStats>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetSellerShareTargetResponseDataStats.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetSellerShareTargetResponseDataStats.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'pageUrl',
+    'imageUrl',
+    'key',
+    'text',
+    'verified',
+  };
 }
 
 
-class GetSellerShareTargetResponseDataStatsKeyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetSellerShareTargetResponseDataStatsKeyEnum._(this.value);
+enum GetSellerShareTargetResponseDataStatsKeyEnum {
+  orders._(r'orders'),
+  netProfit._(r'net_profit'),
+  rating._(r'rating'),
+  gmv._(r'gmv'),
+  itemsSold._(r'items_sold'),
+  avgSalePrice._(r'avg_sale_price'),
+  bestSale._(r'best_sale'),
+  bestMonth._(r'best_month'),
+  sellThroughRate._(r'sell_through_rate'),
+  medianDaysToSale._(r'median_days_to_sale'),
+  repeatBuyers._(r'repeat_buyers'),
+  repeatBuyerRate._(r'repeat_buyer_rate'),
+  feedbackCount._(r'feedback_count'),
+  topCategories._(r'top_categories'),
+  topBrands._(r'top_brands'),
+  platformSplit._(r'platform_split'),
+  marketplaces._(r'marketplaces'),
+  salesStreakCurrent._(r'sales_streak_current'),
+  salesStreakLongest._(r'sales_streak_longest'),
+  activeListings._(r'active_listings'),
+  vaultValue._(r'vault_value'),
+  vaultItems._(r'vault_items'),
+  gradedItems._(r'graded_items'),
+  wholesaleGmv._(r'wholesale_gmv'),
+  countriesShipped._(r'countries_shipped'),
+  followers._(r'followers'),
+  responseTime._(r'response_time'),
+  memberSince._(r'member_since'),
+  yearsSelling._(r'years_selling'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetSellerShareTargetResponseDataStatsKeyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const orders = GetSellerShareTargetResponseDataStatsKeyEnum._(r'orders');
-  static const netProfit = GetSellerShareTargetResponseDataStatsKeyEnum._(r'net_profit');
-  static const rating = GetSellerShareTargetResponseDataStatsKeyEnum._(r'rating');
-  static const gmv = GetSellerShareTargetResponseDataStatsKeyEnum._(r'gmv');
-  static const itemsSold = GetSellerShareTargetResponseDataStatsKeyEnum._(r'items_sold');
-  static const avgSalePrice = GetSellerShareTargetResponseDataStatsKeyEnum._(r'avg_sale_price');
-  static const bestSale = GetSellerShareTargetResponseDataStatsKeyEnum._(r'best_sale');
-  static const bestMonth = GetSellerShareTargetResponseDataStatsKeyEnum._(r'best_month');
-  static const sellThroughRate = GetSellerShareTargetResponseDataStatsKeyEnum._(r'sell_through_rate');
-  static const medianDaysToSale = GetSellerShareTargetResponseDataStatsKeyEnum._(r'median_days_to_sale');
-  static const repeatBuyers = GetSellerShareTargetResponseDataStatsKeyEnum._(r'repeat_buyers');
-  static const repeatBuyerRate = GetSellerShareTargetResponseDataStatsKeyEnum._(r'repeat_buyer_rate');
-  static const feedbackCount = GetSellerShareTargetResponseDataStatsKeyEnum._(r'feedback_count');
-  static const topCategories = GetSellerShareTargetResponseDataStatsKeyEnum._(r'top_categories');
-  static const topBrands = GetSellerShareTargetResponseDataStatsKeyEnum._(r'top_brands');
-  static const platformSplit = GetSellerShareTargetResponseDataStatsKeyEnum._(r'platform_split');
-  static const marketplaces = GetSellerShareTargetResponseDataStatsKeyEnum._(r'marketplaces');
-  static const salesStreakCurrent = GetSellerShareTargetResponseDataStatsKeyEnum._(r'sales_streak_current');
-  static const salesStreakLongest = GetSellerShareTargetResponseDataStatsKeyEnum._(r'sales_streak_longest');
-  static const activeListings = GetSellerShareTargetResponseDataStatsKeyEnum._(r'active_listings');
-  static const vaultValue = GetSellerShareTargetResponseDataStatsKeyEnum._(r'vault_value');
-  static const vaultItems = GetSellerShareTargetResponseDataStatsKeyEnum._(r'vault_items');
-  static const gradedItems = GetSellerShareTargetResponseDataStatsKeyEnum._(r'graded_items');
-  static const wholesaleGmv = GetSellerShareTargetResponseDataStatsKeyEnum._(r'wholesale_gmv');
-  static const countriesShipped = GetSellerShareTargetResponseDataStatsKeyEnum._(r'countries_shipped');
-  static const followers = GetSellerShareTargetResponseDataStatsKeyEnum._(r'followers');
-  static const responseTime = GetSellerShareTargetResponseDataStatsKeyEnum._(r'response_time');
-  static const memberSince = GetSellerShareTargetResponseDataStatsKeyEnum._(r'member_since');
-  static const yearsSelling = GetSellerShareTargetResponseDataStatsKeyEnum._(r'years_selling');
+  /// Returns the instance of [GetSellerShareTargetResponseDataStatsKeyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetSellerShareTargetResponseDataStatsKeyEnum? fromJson(dynamic value) => GetSellerShareTargetResponseDataStatsKeyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetSellerShareTargetResponseDataStatsKeyEnum].
-  static const values = <GetSellerShareTargetResponseDataStatsKeyEnum>[
-    orders,
-    netProfit,
-    rating,
-    gmv,
-    itemsSold,
-    avgSalePrice,
-    bestSale,
-    bestMonth,
-    sellThroughRate,
-    medianDaysToSale,
-    repeatBuyers,
-    repeatBuyerRate,
-    feedbackCount,
-    topCategories,
-    topBrands,
-    platformSplit,
-    marketplaces,
-    salesStreakCurrent,
-    salesStreakLongest,
-    activeListings,
-    vaultValue,
-    vaultItems,
-    gradedItems,
-    wholesaleGmv,
-    countriesShipped,
-    followers,
-    responseTime,
-    memberSince,
-    yearsSelling,
-  ];
-
-  static GetSellerShareTargetResponseDataStatsKeyEnum fromJson(dynamic value) =>
-    GetSellerShareTargetResponseDataStatsKeyEnumTypeTransformer().decode(value);
-
-  static List<GetSellerShareTargetResponseDataStatsKeyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSellerShareTargetResponseDataStatsKeyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSellerShareTargetResponseDataStatsKeyEnum>[];
+  /// Returns a [List] containing instances of [GetSellerShareTargetResponseDataStatsKeyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetSellerShareTargetResponseDataStatsKeyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSellerShareTargetResponseDataStatsKeyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSellerShareTargetResponseDataStatsKeyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetSellerShareTargetResponseDataStatsKeyEnum] to String,
@@ -212,9 +229,10 @@ class GetSellerShareTargetResponseDataStatsKeyEnumTypeTransformer {
 
   const GetSellerShareTargetResponseDataStatsKeyEnumTypeTransformer._();
 
-  String encode(GetSellerShareTargetResponseDataStatsKeyEnum data) => data.value;
+  String encode(GetSellerShareTargetResponseDataStatsKeyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetSellerShareTargetResponseDataStatsKeyEnum.
+  /// Returns the instance of [GetSellerShareTargetResponseDataStatsKeyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -222,9 +240,12 @@ class GetSellerShareTargetResponseDataStatsKeyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetSellerShareTargetResponseDataStatsKeyEnum decode(dynamic data, {bool allowNull}) {
+  GetSellerShareTargetResponseDataStatsKeyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetSellerShareTargetResponseDataStatsKeyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'orders': return GetSellerShareTargetResponseDataStatsKeyEnum.orders;
         case r'net_profit': return GetSellerShareTargetResponseDataStatsKeyEnum.netProfit;
         case r'rating': return GetSellerShareTargetResponseDataStatsKeyEnum.rating;
@@ -255,7 +276,7 @@ class GetSellerShareTargetResponseDataStatsKeyEnumTypeTransformer {
         case r'member_since': return GetSellerShareTargetResponseDataStatsKeyEnum.memberSince;
         case r'years_selling': return GetSellerShareTargetResponseDataStatsKeyEnum.yearsSelling;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -263,8 +284,8 @@ class GetSellerShareTargetResponseDataStatsKeyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetSellerShareTargetResponseDataStatsKeyEnumTypeTransformer] instance.
-  static GetSellerShareTargetResponseDataStatsKeyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetSellerShareTargetResponseDataStatsKeyEnumTypeTransformer? _instance;
 }
 
 

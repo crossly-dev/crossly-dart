@@ -11,6 +11,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**createAccount**](AccountsApi.md#createaccount) | **POST** /v1/accounts | Connect a new platform account (kicks off OAuth or extension handshake).
 [**createConnectionCardnexusApiKey**](AccountsApi.md#createconnectioncardnexusapikey) | **POST** /v1/connections/cardnexus/api-key | Connect CardNexus with a personal API key (validated live before it is stored).
+[**createConnectionEbayBusinessPolicyTurnOn**](AccountsApi.md#createconnectionebaybusinesspolicyturnon) | **POST** /v1/connections/{accountId}/ebay-business-policies/turn-on | Turn on eBay Business Policies for an eBay account: opts it in (eBay can take up to 24 h), then Crossly sets up shipping, return and payment policies and publishes the listings that were waiting. Already on: no change.
 [**createConnectionEmailCheck**](AccountsApi.md#createconnectionemailcheck) | **POST** /v1/connections/email/{id}/check | Check an email connection now: sign in to it live (IMAP login, or a working Gmail / Outlook token) and, when that works and it is not paused, scan it straight away. data.ok false carries a plain reason.
 [**createConnectionEmailImap**](AccountsApi.md#createconnectionemailimap) | **POST** /v1/connections/email/imap | Add an IMAP mailbox. The sign-in is verified before it is saved; most providers need an app password. watchedPlatforms picks the marketplaces it is read for (null = all).
 [**createConnectionEmailImapTest**](AccountsApi.md#createconnectionemailimaptest) | **POST** /v1/connections/email/imap/test | Check IMAP credentials without saving them. A failure is a 400 with a plain reason.
@@ -29,6 +30,7 @@ Method | HTTP request | Description
 [**deleteConnectionEmailImap**](AccountsApi.md#deleteconnectionemailimap) | **DELETE** /v1/connections/email/imap/{id} | Disconnect an email connection.
 [**deleteConnectionOwnApp**](AccountsApi.md#deleteconnectionownapp) | **DELETE** /v1/connections/own-apps/{platform} | Remove your own developer app for a marketplace; the connections it authorized are switched off.
 [**getChannelAccountHistoryImport**](AccountsApi.md#getchannelaccounthistoryimport) | **GET** /v1/channel-accounts/{accountId}/history-import | Get one platform account's order-history import window (how far back its past sales and active listings import): days null = All time, 0 = None, N = the last N days; chosen=false = never chosen.
+[**getConnectionEbayBusinessPolicy**](AccountsApi.md#getconnectionebaybusinesspolicy) | **GET** /v1/connections/{accountId}/ebay-business-policies | Whether an eBay account uses Business Policies (off, turning_on, on), and the publishes waiting for them.
 [**getConnectionEmail**](AccountsApi.md#getconnectionemail) | **GET** /v1/connections/email/{id} | One email connection: health, last scan, the marketplaces it watches and its 7-day counts.
 [**getConnectionExtensionOnline**](AccountsApi.md#getconnectionextensiononline) | **GET** /v1/connections/extension-online | Check if the browser extension is online.
 [**getConnectionPolicyManagementOption**](AccountsApi.md#getconnectionpolicymanagementoption) | **GET** /v1/connections/policy-management/{connectionId}/options/{source} | List the live options a marketplace policy field offers (e.g. Allegro delivery methods).
@@ -143,6 +145,53 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: application/json
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **createConnectionEbayBusinessPolicyTurnOn**
+> GetConnectionEbayBusinessPolicyResponse createConnectionEbayBusinessPolicyTurnOn(accountId)
+
+Turn on eBay Business Policies for an eBay account: opts it in (eBay can take up to 24 h), then Crossly sets up shipping, return and payment policies and publishes the listings that were waiting. Already on: no change.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AccountsApi();
+final accountId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | The eBay OAuth connection id (GET /v1/connections).
+
+try {
+    final result = api_instance.createConnectionEbayBusinessPolicyTurnOn(accountId);
+    print(result);
+} catch (e) {
+    print('Exception when calling AccountsApi->createConnectionEbayBusinessPolicyTurnOn: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **accountId** | **String**| The eBay OAuth connection id (GET /v1/connections). | 
+
+### Return type
+
+**GetConnectionEbayBusinessPolicyResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
  - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
@@ -985,6 +1034,53 @@ Name | Type | Description  | Notes
 ### Return type
 
 **GetChannelAccountHistoryImportResponse**
+
+### Authorization
+
+[PersonalAccessToken](../README.md#PersonalAccessToken)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+# **getConnectionEbayBusinessPolicy**
+> GetConnectionEbayBusinessPolicyResponse getConnectionEbayBusinessPolicy(accountId)
+
+Whether an eBay account uses Business Policies (off, turning_on, on), and the publishes waiting for them.
+
+### Example
+```dart
+import 'package:crossly/api.dart';
+// TODO Configure HTTP Bearer authorization: PersonalAccessToken
+// Case 1. Use String Token
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken('YOUR_ACCESS_TOKEN');
+// Case 2. Use Function which generate token.
+// String yourTokenGeneratorFunction() { ... }
+//defaultApiClient.getAuthentication<HttpBearerAuth>('PersonalAccessToken').setAccessToken(yourTokenGeneratorFunction);
+
+final api_instance = AccountsApi();
+final accountId = 38400000-8cf0-11bd-b23e-10b96e4ef00d; // String | The eBay OAuth connection id (GET /v1/connections).
+
+try {
+    final result = api_instance.getConnectionEbayBusinessPolicy(accountId);
+    print(result);
+} catch (e) {
+    print('Exception when calling AccountsApi->getConnectionEbayBusinessPolicy: $e\n');
+}
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **accountId** | **String**| The eBay OAuth connection id (GET /v1/connections). | 
+
+### Return type
+
+**GetConnectionEbayBusinessPolicyResponse**
 
 ### Authorization
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class GetWorldVenueQuoteResponseVenue {
   /// Returns a new [GetWorldVenueQuoteResponseVenue] instance.
   GetWorldVenueQuoteResponseVenue({
-    @required this.id,
-    @required this.slug,
-    @required this.name,
-    @required this.building,
-    @required this.size,
-    @required this.widthM,
-    @required this.depthM,
-    @required this.maxBooths,
-    @required this.dayCents,
+    required this.id,
+    required this.slug,
+    required this.name,
+    required this.building,
+    required this.size,
+    required this.widthM,
+    required this.depthM,
+    required this.maxBooths,
+    required this.dayCents,
   });
 
   String id;
@@ -44,141 +44,185 @@ class GetWorldVenueQuoteResponseVenue {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldVenueQuoteResponseVenue &&
-     other.id == id &&
-     other.slug == slug &&
-     other.name == name &&
-     other.building == building &&
-     other.size == size &&
-     other.widthM == widthM &&
-     other.depthM == depthM &&
-     other.maxBooths == maxBooths &&
-     other.dayCents == dayCents;
+    other.id == id &&
+    other.slug == slug &&
+    other.name == name &&
+    other.building == building &&
+    other.size == size &&
+    other.widthM == widthM &&
+    other.depthM == depthM &&
+    other.maxBooths == maxBooths &&
+    other.dayCents == dayCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (slug == null ? 0 : slug.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (building == null ? 0 : building.hashCode) +
-    (size == null ? 0 : size.hashCode) +
-    (widthM == null ? 0 : widthM.hashCode) +
-    (depthM == null ? 0 : depthM.hashCode) +
-    (maxBooths == null ? 0 : maxBooths.hashCode) +
-    (dayCents == null ? 0 : dayCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (slug.hashCode) +
+    (name.hashCode) +
+    (building.hashCode) +
+    (size.hashCode) +
+    (widthM.hashCode) +
+    (depthM.hashCode) +
+    (maxBooths.hashCode) +
+    (dayCents.hashCode);
 
   @override
   String toString() => 'GetWorldVenueQuoteResponseVenue[id=$id, slug=$slug, name=$name, building=$building, size=$size, widthM=$widthM, depthM=$depthM, maxBooths=$maxBooths, dayCents=$dayCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'slug'] = slug;
-      json[r'name'] = name;
-      json[r'building'] = building;
-      json[r'size'] = size;
-      json[r'widthM'] = widthM;
-      json[r'depthM'] = depthM;
-      json[r'maxBooths'] = maxBooths;
-      json[r'dayCents'] = dayCents;
+      json[r'id'] = this.id;
+      json[r'slug'] = this.slug;
+      json[r'name'] = this.name;
+      json[r'building'] = this.building;
+      json[r'size'] = this.size;
+      json[r'widthM'] = this.widthM;
+      json[r'depthM'] = this.depthM;
+      json[r'maxBooths'] = this.maxBooths;
+      json[r'dayCents'] = this.dayCents;
     return json;
   }
 
   /// Returns a new [GetWorldVenueQuoteResponseVenue] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldVenueQuoteResponseVenue fromJson(dynamic value) {
+  static GetWorldVenueQuoteResponseVenue? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetWorldVenueQuoteResponseVenue[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetWorldVenueQuoteResponseVenue[id]" has a null value in JSON.');
+        assert(json.containsKey(r'slug'), 'Required key "GetWorldVenueQuoteResponseVenue[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "GetWorldVenueQuoteResponseVenue[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetWorldVenueQuoteResponseVenue[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetWorldVenueQuoteResponseVenue[name]" has a null value in JSON.');
+        assert(json.containsKey(r'building'), 'Required key "GetWorldVenueQuoteResponseVenue[building]" is missing from JSON.');
+        assert(json[r'building'] != null, 'Required key "GetWorldVenueQuoteResponseVenue[building]" has a null value in JSON.');
+        assert(json.containsKey(r'size'), 'Required key "GetWorldVenueQuoteResponseVenue[size]" is missing from JSON.');
+        assert(json[r'size'] != null, 'Required key "GetWorldVenueQuoteResponseVenue[size]" has a null value in JSON.');
+        assert(json.containsKey(r'widthM'), 'Required key "GetWorldVenueQuoteResponseVenue[widthM]" is missing from JSON.');
+        assert(json[r'widthM'] != null, 'Required key "GetWorldVenueQuoteResponseVenue[widthM]" has a null value in JSON.');
+        assert(json.containsKey(r'depthM'), 'Required key "GetWorldVenueQuoteResponseVenue[depthM]" is missing from JSON.');
+        assert(json[r'depthM'] != null, 'Required key "GetWorldVenueQuoteResponseVenue[depthM]" has a null value in JSON.');
+        assert(json.containsKey(r'maxBooths'), 'Required key "GetWorldVenueQuoteResponseVenue[maxBooths]" is missing from JSON.');
+        assert(json[r'maxBooths'] != null, 'Required key "GetWorldVenueQuoteResponseVenue[maxBooths]" has a null value in JSON.');
+        assert(json.containsKey(r'dayCents'), 'Required key "GetWorldVenueQuoteResponseVenue[dayCents]" is missing from JSON.');
+        assert(json[r'dayCents'] != null, 'Required key "GetWorldVenueQuoteResponseVenue[dayCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldVenueQuoteResponseVenue(
-        id: mapValueOfType<String>(json, r'id'),
-        slug: mapValueOfType<String>(json, r'slug'),
-        name: mapValueOfType<String>(json, r'name'),
-        building: mapValueOfType<String>(json, r'building'),
-        size: GetWorldVenueQuoteResponseVenueSizeEnum.fromJson(json[r'size']),
-        widthM: json[r'widthM'] == null
-          ? null
-          : num.parse(json[r'widthM'].toString()),
-        depthM: json[r'depthM'] == null
-          ? null
-          : num.parse(json[r'depthM'].toString()),
-        maxBooths: json[r'maxBooths'] == null
-          ? null
-          : num.parse(json[r'maxBooths'].toString()),
-        dayCents: json[r'dayCents'] == null
-          ? null
-          : num.parse(json[r'dayCents'].toString()),
+        id: mapValueOfType<String>(json, r'id')!,
+        slug: mapValueOfType<String>(json, r'slug')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        building: mapValueOfType<String>(json, r'building')!,
+        size: GetWorldVenueQuoteResponseVenueSizeEnum.fromJson(json[r'size'])!,
+        widthM: num.parse('${json[r'widthM']}'),
+        depthM: num.parse('${json[r'depthM']}'),
+        maxBooths: num.parse('${json[r'maxBooths']}'),
+        dayCents: num.parse('${json[r'dayCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetWorldVenueQuoteResponseVenue> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldVenueQuoteResponseVenue.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldVenueQuoteResponseVenue>[];
+  static List<GetWorldVenueQuoteResponseVenue> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldVenueQuoteResponseVenue>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldVenueQuoteResponseVenue.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldVenueQuoteResponseVenue> mapFromJson(dynamic json) {
     final map = <String, GetWorldVenueQuoteResponseVenue>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldVenueQuoteResponseVenue.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldVenueQuoteResponseVenue.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldVenueQuoteResponseVenue-objects as value to a dart map
-  static Map<String, List<GetWorldVenueQuoteResponseVenue>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldVenueQuoteResponseVenue>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldVenueQuoteResponseVenue>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldVenueQuoteResponseVenue.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldVenueQuoteResponseVenue.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'slug',
+    'name',
+    'building',
+    'size',
+    'widthM',
+    'depthM',
+    'maxBooths',
+    'dayCents',
+  };
 }
 
 
-class GetWorldVenueQuoteResponseVenueSizeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldVenueQuoteResponseVenueSizeEnum._(this.value);
+enum GetWorldVenueQuoteResponseVenueSizeEnum {
+  hallS._(r'hall_s'),
+  hallM._(r'hall_m'),
+  hallL._(r'hall_l'),
+  fullFloor._(r'full_floor'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldVenueQuoteResponseVenueSizeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const hallS = GetWorldVenueQuoteResponseVenueSizeEnum._(r'hall_s');
-  static const hallM = GetWorldVenueQuoteResponseVenueSizeEnum._(r'hall_m');
-  static const hallL = GetWorldVenueQuoteResponseVenueSizeEnum._(r'hall_l');
-  static const fullFloor = GetWorldVenueQuoteResponseVenueSizeEnum._(r'full_floor');
+  /// Returns the instance of [GetWorldVenueQuoteResponseVenueSizeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldVenueQuoteResponseVenueSizeEnum? fromJson(dynamic value) => GetWorldVenueQuoteResponseVenueSizeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldVenueQuoteResponseVenueSizeEnum].
-  static const values = <GetWorldVenueQuoteResponseVenueSizeEnum>[
-    hallS,
-    hallM,
-    hallL,
-    fullFloor,
-  ];
-
-  static GetWorldVenueQuoteResponseVenueSizeEnum fromJson(dynamic value) =>
-    GetWorldVenueQuoteResponseVenueSizeEnumTypeTransformer().decode(value);
-
-  static List<GetWorldVenueQuoteResponseVenueSizeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldVenueQuoteResponseVenueSizeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldVenueQuoteResponseVenueSizeEnum>[];
+  /// Returns a [List] containing instances of [GetWorldVenueQuoteResponseVenueSizeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldVenueQuoteResponseVenueSizeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldVenueQuoteResponseVenueSizeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldVenueQuoteResponseVenueSizeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldVenueQuoteResponseVenueSizeEnum] to String,
@@ -188,9 +232,10 @@ class GetWorldVenueQuoteResponseVenueSizeEnumTypeTransformer {
 
   const GetWorldVenueQuoteResponseVenueSizeEnumTypeTransformer._();
 
-  String encode(GetWorldVenueQuoteResponseVenueSizeEnum data) => data.value;
+  String encode(GetWorldVenueQuoteResponseVenueSizeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldVenueQuoteResponseVenueSizeEnum.
+  /// Returns the instance of [GetWorldVenueQuoteResponseVenueSizeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -198,15 +243,18 @@ class GetWorldVenueQuoteResponseVenueSizeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldVenueQuoteResponseVenueSizeEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldVenueQuoteResponseVenueSizeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldVenueQuoteResponseVenueSizeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'hall_s': return GetWorldVenueQuoteResponseVenueSizeEnum.hallS;
         case r'hall_m': return GetWorldVenueQuoteResponseVenueSizeEnum.hallM;
         case r'hall_l': return GetWorldVenueQuoteResponseVenueSizeEnum.hallL;
         case r'full_floor': return GetWorldVenueQuoteResponseVenueSizeEnum.fullFloor;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -214,8 +262,8 @@ class GetWorldVenueQuoteResponseVenueSizeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldVenueQuoteResponseVenueSizeEnumTypeTransformer] instance.
-  static GetWorldVenueQuoteResponseVenueSizeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldVenueQuoteResponseVenueSizeEnumTypeTransformer? _instance;
 }
 
 

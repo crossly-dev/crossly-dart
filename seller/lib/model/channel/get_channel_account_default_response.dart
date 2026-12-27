@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,13 +14,13 @@ class GetChannelAccountDefaultResponse {
   /// Returns a new [GetChannelAccountDefaultResponse] instance.
   GetChannelAccountDefaultResponse({
     this.storefrontId,
-    @required this.stockPush,
-    @required this.isDefault,
+    required this.stockPush,
+    required this.isDefault,
     this.updatedAt,
   });
 
   /// The store these defaults belong to (null = a seller with no store yet).
-  String storefrontId;
+  String? storefrontId;
 
   /// What a manual stock edit does on accounts without their own choice.
   GetChannelAccountDefaultResponseStockPushEnum stockPush;
@@ -28,35 +28,39 @@ class GetChannelAccountDefaultResponse {
   /// No row: the built-in default ('ask').
   bool isDefault;
 
-  DateTime updatedAt;
+  DateTime? updatedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetChannelAccountDefaultResponse &&
-     other.storefrontId == storefrontId &&
-     other.stockPush == stockPush &&
-     other.isDefault == isDefault &&
-     other.updatedAt == updatedAt;
+    other.storefrontId == storefrontId &&
+    other.stockPush == stockPush &&
+    other.isDefault == isDefault &&
+    other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (stockPush == null ? 0 : stockPush.hashCode) +
-    (isDefault == null ? 0 : isDefault.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (stockPush.hashCode) +
+    (isDefault.hashCode) +
+    (updatedAt == null ? 0 : updatedAt!.hashCode);
 
   @override
   String toString() => 'GetChannelAccountDefaultResponse[storefrontId=$storefrontId, stockPush=$stockPush, isDefault=$isDefault, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-      json[r'stockPush'] = stockPush;
-      json[r'isDefault'] = isDefault;
-    if (updatedAt != null) {
-      json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
+      json[r'stockPush'] = this.stockPush;
+      json[r'isDefault'] = this.isDefault;
+    if (this.updatedAt != null) {
+      json[r'updatedAt'] = this.updatedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'updatedAt'] = null;
     }
     return json;
   }
@@ -64,83 +68,115 @@ class GetChannelAccountDefaultResponse {
   /// Returns a new [GetChannelAccountDefaultResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetChannelAccountDefaultResponse fromJson(dynamic value) {
+  static GetChannelAccountDefaultResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'stockPush'), 'Required key "GetChannelAccountDefaultResponse[stockPush]" is missing from JSON.');
+        assert(json[r'stockPush'] != null, 'Required key "GetChannelAccountDefaultResponse[stockPush]" has a null value in JSON.');
+        assert(json.containsKey(r'isDefault'), 'Required key "GetChannelAccountDefaultResponse[isDefault]" is missing from JSON.');
+        assert(json[r'isDefault'] != null, 'Required key "GetChannelAccountDefaultResponse[isDefault]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetChannelAccountDefaultResponse(
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        stockPush: GetChannelAccountDefaultResponseStockPushEnum.fromJson(json[r'stockPush']),
-        isDefault: mapValueOfType<bool>(json, r'isDefault'),
-        updatedAt: mapDateTime(json, r'updatedAt', ''),
+        stockPush: GetChannelAccountDefaultResponseStockPushEnum.fromJson(json[r'stockPush'])!,
+        isDefault: mapValueOfType<bool>(json, r'isDefault')!,
+        updatedAt: mapDateTime(json, r'updatedAt', r''),
       );
     }
     return null;
   }
 
-  static List<GetChannelAccountDefaultResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetChannelAccountDefaultResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetChannelAccountDefaultResponse>[];
+  static List<GetChannelAccountDefaultResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetChannelAccountDefaultResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetChannelAccountDefaultResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetChannelAccountDefaultResponse> mapFromJson(dynamic json) {
     final map = <String, GetChannelAccountDefaultResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetChannelAccountDefaultResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetChannelAccountDefaultResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetChannelAccountDefaultResponse-objects as value to a dart map
-  static Map<String, List<GetChannelAccountDefaultResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetChannelAccountDefaultResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetChannelAccountDefaultResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetChannelAccountDefaultResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetChannelAccountDefaultResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'stockPush',
+    'isDefault',
+  };
 }
 
 /// What a manual stock edit does on accounts without their own choice.
-class GetChannelAccountDefaultResponseStockPushEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetChannelAccountDefaultResponseStockPushEnum._(this.value);
+enum GetChannelAccountDefaultResponseStockPushEnum {
+  always._(r'always'),
+  never._(r'never'),
+  ask._(r'ask'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetChannelAccountDefaultResponseStockPushEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const always = GetChannelAccountDefaultResponseStockPushEnum._(r'always');
-  static const never = GetChannelAccountDefaultResponseStockPushEnum._(r'never');
-  static const ask = GetChannelAccountDefaultResponseStockPushEnum._(r'ask');
+  /// Returns the instance of [GetChannelAccountDefaultResponseStockPushEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetChannelAccountDefaultResponseStockPushEnum? fromJson(dynamic value) => GetChannelAccountDefaultResponseStockPushEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetChannelAccountDefaultResponseStockPushEnum].
-  static const values = <GetChannelAccountDefaultResponseStockPushEnum>[
-    always,
-    never,
-    ask,
-  ];
-
-  static GetChannelAccountDefaultResponseStockPushEnum fromJson(dynamic value) =>
-    GetChannelAccountDefaultResponseStockPushEnumTypeTransformer().decode(value);
-
-  static List<GetChannelAccountDefaultResponseStockPushEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetChannelAccountDefaultResponseStockPushEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetChannelAccountDefaultResponseStockPushEnum>[];
+  /// Returns a [List] containing instances of [GetChannelAccountDefaultResponseStockPushEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetChannelAccountDefaultResponseStockPushEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetChannelAccountDefaultResponseStockPushEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetChannelAccountDefaultResponseStockPushEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetChannelAccountDefaultResponseStockPushEnum] to String,
@@ -150,9 +186,10 @@ class GetChannelAccountDefaultResponseStockPushEnumTypeTransformer {
 
   const GetChannelAccountDefaultResponseStockPushEnumTypeTransformer._();
 
-  String encode(GetChannelAccountDefaultResponseStockPushEnum data) => data.value;
+  String encode(GetChannelAccountDefaultResponseStockPushEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetChannelAccountDefaultResponseStockPushEnum.
+  /// Returns the instance of [GetChannelAccountDefaultResponseStockPushEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -160,14 +197,17 @@ class GetChannelAccountDefaultResponseStockPushEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetChannelAccountDefaultResponseStockPushEnum decode(dynamic data, {bool allowNull}) {
+  GetChannelAccountDefaultResponseStockPushEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetChannelAccountDefaultResponseStockPushEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'always': return GetChannelAccountDefaultResponseStockPushEnum.always;
         case r'never': return GetChannelAccountDefaultResponseStockPushEnum.never;
         case r'ask': return GetChannelAccountDefaultResponseStockPushEnum.ask;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -175,8 +215,8 @@ class GetChannelAccountDefaultResponseStockPushEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetChannelAccountDefaultResponseStockPushEnumTypeTransformer] instance.
-  static GetChannelAccountDefaultResponseStockPushEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetChannelAccountDefaultResponseStockPushEnumTypeTransformer? _instance;
 }
 
 

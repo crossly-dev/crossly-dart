@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,134 +11,91 @@
 part of openapi.api;
 
 
-class UpdateWorldEmoteWheelResponseDataWheelItem {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateWorldEmoteWheelResponseDataWheelItem._(this.value);
+enum UpdateWorldEmoteWheelResponseDataWheelItem {
+  phone._(r'phone'),
+  spin._(r'spin'),
+  wave._(r'wave'),
+  point._(r'point'),
+  clap._(r'clap'),
+  cheer._(r'cheer'),
+  hype._(r'hype'),
+  shrug._(r'shrug'),
+  nod._(r'nod'),
+  sit._(r'sit'),
+  lean._(r'lean'),
+  reach._(r'reach'),
+  dance._(r'dance'),
+  bow._(r'bow'),
+  thumbs._(r'thumbs'),
+  loupe._(r'loupe'),
+  boxSpin._(r'box_spin'),
+  flex._(r'flex'),
+  hug._(r'hug'),
+  highFive._(r'high_five'),
+  handshake._(r'handshake'),
+  facepalm._(r'facepalm'),
+  think._(r'think'),
+  laugh._(r'laugh'),
+  sigh._(r'sigh'),
+  no._(r'no'),
+  fistPump._(r'fist_pump'),
+  victory._(r'victory'),
+  yawn._(r'yawn'),
+  salute._(r'salute'),
+  bigWave._(r'big_wave'),
+  beckon._(r'beckon'),
+  shush._(r'shush'),
+  kiss._(r'kiss'),
+  peace._(r'peace'),
+  heart._(r'heart'),
+  sway._(r'sway'),
+  vibe._(r'vibe'),
+  airGuitar._(r'air_guitar'),
+  robot._(r'robot'),
+  disco._(r'disco'),
+  gavel._(r'gavel'),
+  haggle._(r'haggle'),
+  armsCrossed._(r'arms_crossed'),
+  handsOnHips._(r'hands_on_hips'),
+  kneel._(r'kneel'),
+  fistBump._(r'fist_bump'),
+  danceOff._(r'dance_off'),
+  showoff._(r'showoff'),
+  momentColonHandshake._(r'moment:handshake'),
+  momentColonUnbox._(r'moment:unbox'),
+  momentColonSlabFlip._(r'moment:slab_flip'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateWorldEmoteWheelResponseDataWheelItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const phone = UpdateWorldEmoteWheelResponseDataWheelItem._(r'phone');
-  static const spin = UpdateWorldEmoteWheelResponseDataWheelItem._(r'spin');
-  static const wave = UpdateWorldEmoteWheelResponseDataWheelItem._(r'wave');
-  static const point = UpdateWorldEmoteWheelResponseDataWheelItem._(r'point');
-  static const clap = UpdateWorldEmoteWheelResponseDataWheelItem._(r'clap');
-  static const cheer = UpdateWorldEmoteWheelResponseDataWheelItem._(r'cheer');
-  static const hype = UpdateWorldEmoteWheelResponseDataWheelItem._(r'hype');
-  static const shrug = UpdateWorldEmoteWheelResponseDataWheelItem._(r'shrug');
-  static const nod = UpdateWorldEmoteWheelResponseDataWheelItem._(r'nod');
-  static const sit = UpdateWorldEmoteWheelResponseDataWheelItem._(r'sit');
-  static const lean = UpdateWorldEmoteWheelResponseDataWheelItem._(r'lean');
-  static const reach = UpdateWorldEmoteWheelResponseDataWheelItem._(r'reach');
-  static const dance = UpdateWorldEmoteWheelResponseDataWheelItem._(r'dance');
-  static const bow = UpdateWorldEmoteWheelResponseDataWheelItem._(r'bow');
-  static const thumbs = UpdateWorldEmoteWheelResponseDataWheelItem._(r'thumbs');
-  static const loupe = UpdateWorldEmoteWheelResponseDataWheelItem._(r'loupe');
-  static const boxSpin = UpdateWorldEmoteWheelResponseDataWheelItem._(r'box_spin');
-  static const flex = UpdateWorldEmoteWheelResponseDataWheelItem._(r'flex');
-  static const hug = UpdateWorldEmoteWheelResponseDataWheelItem._(r'hug');
-  static const highFive = UpdateWorldEmoteWheelResponseDataWheelItem._(r'high_five');
-  static const handshake = UpdateWorldEmoteWheelResponseDataWheelItem._(r'handshake');
-  static const facepalm = UpdateWorldEmoteWheelResponseDataWheelItem._(r'facepalm');
-  static const think = UpdateWorldEmoteWheelResponseDataWheelItem._(r'think');
-  static const laugh = UpdateWorldEmoteWheelResponseDataWheelItem._(r'laugh');
-  static const sigh = UpdateWorldEmoteWheelResponseDataWheelItem._(r'sigh');
-  static const no = UpdateWorldEmoteWheelResponseDataWheelItem._(r'no');
-  static const fistPump = UpdateWorldEmoteWheelResponseDataWheelItem._(r'fist_pump');
-  static const victory = UpdateWorldEmoteWheelResponseDataWheelItem._(r'victory');
-  static const yawn = UpdateWorldEmoteWheelResponseDataWheelItem._(r'yawn');
-  static const salute = UpdateWorldEmoteWheelResponseDataWheelItem._(r'salute');
-  static const bigWave = UpdateWorldEmoteWheelResponseDataWheelItem._(r'big_wave');
-  static const beckon = UpdateWorldEmoteWheelResponseDataWheelItem._(r'beckon');
-  static const shush = UpdateWorldEmoteWheelResponseDataWheelItem._(r'shush');
-  static const kiss = UpdateWorldEmoteWheelResponseDataWheelItem._(r'kiss');
-  static const peace = UpdateWorldEmoteWheelResponseDataWheelItem._(r'peace');
-  static const heart = UpdateWorldEmoteWheelResponseDataWheelItem._(r'heart');
-  static const sway = UpdateWorldEmoteWheelResponseDataWheelItem._(r'sway');
-  static const vibe = UpdateWorldEmoteWheelResponseDataWheelItem._(r'vibe');
-  static const airGuitar = UpdateWorldEmoteWheelResponseDataWheelItem._(r'air_guitar');
-  static const robot = UpdateWorldEmoteWheelResponseDataWheelItem._(r'robot');
-  static const disco = UpdateWorldEmoteWheelResponseDataWheelItem._(r'disco');
-  static const gavel = UpdateWorldEmoteWheelResponseDataWheelItem._(r'gavel');
-  static const haggle = UpdateWorldEmoteWheelResponseDataWheelItem._(r'haggle');
-  static const armsCrossed = UpdateWorldEmoteWheelResponseDataWheelItem._(r'arms_crossed');
-  static const handsOnHips = UpdateWorldEmoteWheelResponseDataWheelItem._(r'hands_on_hips');
-  static const kneel = UpdateWorldEmoteWheelResponseDataWheelItem._(r'kneel');
-  static const fistBump = UpdateWorldEmoteWheelResponseDataWheelItem._(r'fist_bump');
-  static const danceOff = UpdateWorldEmoteWheelResponseDataWheelItem._(r'dance_off');
-  static const showoff = UpdateWorldEmoteWheelResponseDataWheelItem._(r'showoff');
-  static const momentColonHandshake = UpdateWorldEmoteWheelResponseDataWheelItem._(r'moment:handshake');
-  static const momentColonUnbox = UpdateWorldEmoteWheelResponseDataWheelItem._(r'moment:unbox');
-  static const momentColonSlabFlip = UpdateWorldEmoteWheelResponseDataWheelItem._(r'moment:slab_flip');
+  /// Returns the instance of [UpdateWorldEmoteWheelResponseDataWheelItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateWorldEmoteWheelResponseDataWheelItem? fromJson(dynamic value) => UpdateWorldEmoteWheelResponseDataWheelItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateWorldEmoteWheelResponseDataWheelItem].
-  static const values = <UpdateWorldEmoteWheelResponseDataWheelItem>[
-    phone,
-    spin,
-    wave,
-    point,
-    clap,
-    cheer,
-    hype,
-    shrug,
-    nod,
-    sit,
-    lean,
-    reach,
-    dance,
-    bow,
-    thumbs,
-    loupe,
-    boxSpin,
-    flex,
-    hug,
-    highFive,
-    handshake,
-    facepalm,
-    think,
-    laugh,
-    sigh,
-    no,
-    fistPump,
-    victory,
-    yawn,
-    salute,
-    bigWave,
-    beckon,
-    shush,
-    kiss,
-    peace,
-    heart,
-    sway,
-    vibe,
-    airGuitar,
-    robot,
-    disco,
-    gavel,
-    haggle,
-    armsCrossed,
-    handsOnHips,
-    kneel,
-    fistBump,
-    danceOff,
-    showoff,
-    momentColonHandshake,
-    momentColonUnbox,
-    momentColonSlabFlip,
-  ];
-
-  static UpdateWorldEmoteWheelResponseDataWheelItem fromJson(dynamic value) =>
-    UpdateWorldEmoteWheelResponseDataWheelItemTypeTransformer().decode(value);
-
-  static List<UpdateWorldEmoteWheelResponseDataWheelItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateWorldEmoteWheelResponseDataWheelItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateWorldEmoteWheelResponseDataWheelItem>[];
+  /// Returns a [List] containing instances of [UpdateWorldEmoteWheelResponseDataWheelItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateWorldEmoteWheelResponseDataWheelItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateWorldEmoteWheelResponseDataWheelItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateWorldEmoteWheelResponseDataWheelItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateWorldEmoteWheelResponseDataWheelItem] to String,
@@ -148,9 +105,11 @@ class UpdateWorldEmoteWheelResponseDataWheelItemTypeTransformer {
 
   const UpdateWorldEmoteWheelResponseDataWheelItemTypeTransformer._();
 
-  String encode(UpdateWorldEmoteWheelResponseDataWheelItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(UpdateWorldEmoteWheelResponseDataWheelItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateWorldEmoteWheelResponseDataWheelItem.
+  /// Returns the instance of [UpdateWorldEmoteWheelResponseDataWheelItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -158,9 +117,12 @@ class UpdateWorldEmoteWheelResponseDataWheelItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateWorldEmoteWheelResponseDataWheelItem decode(dynamic data, {bool allowNull}) {
+  UpdateWorldEmoteWheelResponseDataWheelItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateWorldEmoteWheelResponseDataWheelItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'phone': return UpdateWorldEmoteWheelResponseDataWheelItem.phone;
         case r'spin': return UpdateWorldEmoteWheelResponseDataWheelItem.spin;
         case r'wave': return UpdateWorldEmoteWheelResponseDataWheelItem.wave;
@@ -214,7 +176,7 @@ class UpdateWorldEmoteWheelResponseDataWheelItemTypeTransformer {
         case r'moment:unbox': return UpdateWorldEmoteWheelResponseDataWheelItem.momentColonUnbox;
         case r'moment:slab_flip': return UpdateWorldEmoteWheelResponseDataWheelItem.momentColonSlabFlip;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -222,7 +184,7 @@ class UpdateWorldEmoteWheelResponseDataWheelItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateWorldEmoteWheelResponseDataWheelItemTypeTransformer] instance.
-  static UpdateWorldEmoteWheelResponseDataWheelItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateWorldEmoteWheelResponseDataWheelItemTypeTransformer? _instance;
 }
 

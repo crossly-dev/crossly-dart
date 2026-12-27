@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,42 +11,45 @@
 part of openapi.api;
 
 
-class CreateWorldAvatarEquipResponseDataLoadoutSlotsItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldAvatarEquipResponseDataLoadoutSlotsItem._(this.value);
+enum CreateWorldAvatarEquipResponseDataLoadoutSlotsItem {
+  avatarHead._(r'avatar_head'),
+  avatarBody._(r'avatar_body'),
+  avatarOuter._(r'avatar_outer'),
+  avatarLegs._(r'avatar_legs'),
+  avatarFeet._(r'avatar_feet'),
+  avatarBack._(r'avatar_back'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldAvatarEquipResponseDataLoadoutSlotsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const head = CreateWorldAvatarEquipResponseDataLoadoutSlotsItem._(r'avatar_head');
-  static const body = CreateWorldAvatarEquipResponseDataLoadoutSlotsItem._(r'avatar_body');
-  static const outer = CreateWorldAvatarEquipResponseDataLoadoutSlotsItem._(r'avatar_outer');
-  static const legs = CreateWorldAvatarEquipResponseDataLoadoutSlotsItem._(r'avatar_legs');
-  static const feet = CreateWorldAvatarEquipResponseDataLoadoutSlotsItem._(r'avatar_feet');
-  static const back = CreateWorldAvatarEquipResponseDataLoadoutSlotsItem._(r'avatar_back');
+  /// Returns the instance of [CreateWorldAvatarEquipResponseDataLoadoutSlotsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldAvatarEquipResponseDataLoadoutSlotsItem? fromJson(dynamic value) => CreateWorldAvatarEquipResponseDataLoadoutSlotsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldAvatarEquipResponseDataLoadoutSlotsItem].
-  static const values = <CreateWorldAvatarEquipResponseDataLoadoutSlotsItem>[
-    head,
-    body,
-    outer,
-    legs,
-    feet,
-    back,
-  ];
-
-  static CreateWorldAvatarEquipResponseDataLoadoutSlotsItem fromJson(dynamic value) =>
-    CreateWorldAvatarEquipResponseDataLoadoutSlotsItemTypeTransformer().decode(value);
-
-  static List<CreateWorldAvatarEquipResponseDataLoadoutSlotsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldAvatarEquipResponseDataLoadoutSlotsItem>[];
+  /// Returns a [List] containing instances of [CreateWorldAvatarEquipResponseDataLoadoutSlotsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldAvatarEquipResponseDataLoadoutSlotsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldAvatarEquipResponseDataLoadoutSlotsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldAvatarEquipResponseDataLoadoutSlotsItem] to String,
@@ -56,9 +59,11 @@ class CreateWorldAvatarEquipResponseDataLoadoutSlotsItemTypeTransformer {
 
   const CreateWorldAvatarEquipResponseDataLoadoutSlotsItemTypeTransformer._();
 
-  String encode(CreateWorldAvatarEquipResponseDataLoadoutSlotsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateWorldAvatarEquipResponseDataLoadoutSlotsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.
+  /// Returns the instance of [CreateWorldAvatarEquipResponseDataLoadoutSlotsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -66,17 +71,20 @@ class CreateWorldAvatarEquipResponseDataLoadoutSlotsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldAvatarEquipResponseDataLoadoutSlotsItem decode(dynamic data, {bool allowNull}) {
+  CreateWorldAvatarEquipResponseDataLoadoutSlotsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldAvatarEquipResponseDataLoadoutSlotsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'avatar_head': return CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.head;
-        case r'avatar_body': return CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.body;
-        case r'avatar_outer': return CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.outer;
-        case r'avatar_legs': return CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.legs;
-        case r'avatar_feet': return CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.feet;
-        case r'avatar_back': return CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.back;
+      switch (data) {
+        case r'avatar_head': return CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.avatarHead;
+        case r'avatar_body': return CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.avatarBody;
+        case r'avatar_outer': return CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.avatarOuter;
+        case r'avatar_legs': return CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.avatarLegs;
+        case r'avatar_feet': return CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.avatarFeet;
+        case r'avatar_back': return CreateWorldAvatarEquipResponseDataLoadoutSlotsItem.avatarBack;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -84,7 +92,7 @@ class CreateWorldAvatarEquipResponseDataLoadoutSlotsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldAvatarEquipResponseDataLoadoutSlotsItemTypeTransformer] instance.
-  static CreateWorldAvatarEquipResponseDataLoadoutSlotsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldAvatarEquipResponseDataLoadoutSlotsItemTypeTransformer? _instance;
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,46 +11,47 @@
 part of openapi.api;
 
 
-class GetVaultMarketLearnByConceptResponseRelatedItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketLearnByConceptResponseRelatedItem._(this.value);
+enum GetVaultMarketLearnByConceptResponseRelatedItem {
+  lending._(r'lending'),
+  instantExit._(r'instant-exit'),
+  shorts._(r'shorts'),
+  liens._(r'liens'),
+  auctions._(r'auctions'),
+  indexes._(r'indexes'),
+  marks._(r'marks'),
+  vaultShares._(r'vault-shares'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketLearnByConceptResponseRelatedItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const lending = GetVaultMarketLearnByConceptResponseRelatedItem._(r'lending');
-  static const instantExit = GetVaultMarketLearnByConceptResponseRelatedItem._(r'instant-exit');
-  static const shorts = GetVaultMarketLearnByConceptResponseRelatedItem._(r'shorts');
-  static const liens = GetVaultMarketLearnByConceptResponseRelatedItem._(r'liens');
-  static const auctions = GetVaultMarketLearnByConceptResponseRelatedItem._(r'auctions');
-  static const indexes = GetVaultMarketLearnByConceptResponseRelatedItem._(r'indexes');
-  static const marks = GetVaultMarketLearnByConceptResponseRelatedItem._(r'marks');
-  static const vaultShares = GetVaultMarketLearnByConceptResponseRelatedItem._(r'vault-shares');
+  /// Returns the instance of [GetVaultMarketLearnByConceptResponseRelatedItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketLearnByConceptResponseRelatedItem? fromJson(dynamic value) => GetVaultMarketLearnByConceptResponseRelatedItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketLearnByConceptResponseRelatedItem].
-  static const values = <GetVaultMarketLearnByConceptResponseRelatedItem>[
-    lending,
-    instantExit,
-    shorts,
-    liens,
-    auctions,
-    indexes,
-    marks,
-    vaultShares,
-  ];
-
-  static GetVaultMarketLearnByConceptResponseRelatedItem fromJson(dynamic value) =>
-    GetVaultMarketLearnByConceptResponseRelatedItemTypeTransformer().decode(value);
-
-  static List<GetVaultMarketLearnByConceptResponseRelatedItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketLearnByConceptResponseRelatedItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketLearnByConceptResponseRelatedItem>[];
+  /// Returns a [List] containing instances of [GetVaultMarketLearnByConceptResponseRelatedItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketLearnByConceptResponseRelatedItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketLearnByConceptResponseRelatedItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketLearnByConceptResponseRelatedItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketLearnByConceptResponseRelatedItem] to String,
@@ -60,9 +61,11 @@ class GetVaultMarketLearnByConceptResponseRelatedItemTypeTransformer {
 
   const GetVaultMarketLearnByConceptResponseRelatedItemTypeTransformer._();
 
-  String encode(GetVaultMarketLearnByConceptResponseRelatedItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetVaultMarketLearnByConceptResponseRelatedItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketLearnByConceptResponseRelatedItem.
+  /// Returns the instance of [GetVaultMarketLearnByConceptResponseRelatedItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -70,9 +73,12 @@ class GetVaultMarketLearnByConceptResponseRelatedItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketLearnByConceptResponseRelatedItem decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketLearnByConceptResponseRelatedItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketLearnByConceptResponseRelatedItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'lending': return GetVaultMarketLearnByConceptResponseRelatedItem.lending;
         case r'instant-exit': return GetVaultMarketLearnByConceptResponseRelatedItem.instantExit;
         case r'shorts': return GetVaultMarketLearnByConceptResponseRelatedItem.shorts;
@@ -82,7 +88,7 @@ class GetVaultMarketLearnByConceptResponseRelatedItemTypeTransformer {
         case r'marks': return GetVaultMarketLearnByConceptResponseRelatedItem.marks;
         case r'vault-shares': return GetVaultMarketLearnByConceptResponseRelatedItem.vaultShares;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -90,7 +96,7 @@ class GetVaultMarketLearnByConceptResponseRelatedItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketLearnByConceptResponseRelatedItemTypeTransformer] instance.
-  static GetVaultMarketLearnByConceptResponseRelatedItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketLearnByConceptResponseRelatedItemTypeTransformer? _instance;
 }
 

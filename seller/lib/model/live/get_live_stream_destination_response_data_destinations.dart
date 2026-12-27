@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,20 +13,20 @@ part of openapi.api;
 class GetLiveStreamDestinationResponseDataDestinations {
   /// Returns a new [GetLiveStreamDestinationResponseDataDestinations] instance.
   GetLiveStreamDestinationResponseDataDestinations({
-    @required this.on_,
-    @required this.status,
+    required this.on_,
+    required this.status,
     this.error,
-    @required this.id,
-    @required this.storefrontId,
-    @required this.platform,
-    @required this.label,
-    @required this.rtmpUrl,
-    @required this.streamKeyHint,
-    @required this.enabled,
+    required this.id,
+    required this.storefrontId,
+    required this.platform,
+    required this.label,
+    required this.rtmpUrl,
+    required this.streamKeyHint,
+    required this.enabled,
     this.lastTestedAt,
     this.lastTestOk,
     this.lastTestError,
-    @required this.createdAt,
+    required this.createdAt,
   });
 
   /// Sending this show there.
@@ -34,7 +34,7 @@ class GetLiveStreamDestinationResponseDataDestinations {
 
   GetLiveStreamDestinationResponseDataDestinationsStatusEnum status;
 
-  String error;
+  String? error;
 
   String id;
 
@@ -51,177 +51,237 @@ class GetLiveStreamDestinationResponseDataDestinations {
 
   bool enabled;
 
-  String lastTestedAt;
+  String? lastTestedAt;
 
-  bool lastTestOk;
+  bool? lastTestOk;
 
-  String lastTestError;
+  String? lastTestError;
 
   String createdAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetLiveStreamDestinationResponseDataDestinations &&
-     other.on_ == on_ &&
-     other.status == status &&
-     other.error == error &&
-     other.id == id &&
-     other.storefrontId == storefrontId &&
-     other.platform == platform &&
-     other.label == label &&
-     other.rtmpUrl == rtmpUrl &&
-     other.streamKeyHint == streamKeyHint &&
-     other.enabled == enabled &&
-     other.lastTestedAt == lastTestedAt &&
-     other.lastTestOk == lastTestOk &&
-     other.lastTestError == lastTestError &&
-     other.createdAt == createdAt;
+    other.on_ == on_ &&
+    other.status == status &&
+    other.error == error &&
+    other.id == id &&
+    other.storefrontId == storefrontId &&
+    other.platform == platform &&
+    other.label == label &&
+    other.rtmpUrl == rtmpUrl &&
+    other.streamKeyHint == streamKeyHint &&
+    other.enabled == enabled &&
+    other.lastTestedAt == lastTestedAt &&
+    other.lastTestOk == lastTestOk &&
+    other.lastTestError == lastTestError &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (on_ == null ? 0 : on_.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (error == null ? 0 : error.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (rtmpUrl == null ? 0 : rtmpUrl.hashCode) +
-    (streamKeyHint == null ? 0 : streamKeyHint.hashCode) +
-    (enabled == null ? 0 : enabled.hashCode) +
-    (lastTestedAt == null ? 0 : lastTestedAt.hashCode) +
-    (lastTestOk == null ? 0 : lastTestOk.hashCode) +
-    (lastTestError == null ? 0 : lastTestError.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (on_.hashCode) +
+    (status.hashCode) +
+    (error == null ? 0 : error!.hashCode) +
+    (id.hashCode) +
+    (storefrontId.hashCode) +
+    (platform.hashCode) +
+    (label.hashCode) +
+    (rtmpUrl.hashCode) +
+    (streamKeyHint.hashCode) +
+    (enabled.hashCode) +
+    (lastTestedAt == null ? 0 : lastTestedAt!.hashCode) +
+    (lastTestOk == null ? 0 : lastTestOk!.hashCode) +
+    (lastTestError == null ? 0 : lastTestError!.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'GetLiveStreamDestinationResponseDataDestinations[on_=$on_, status=$status, error=$error, id=$id, storefrontId=$storefrontId, platform=$platform, label=$label, rtmpUrl=$rtmpUrl, streamKeyHint=$streamKeyHint, enabled=$enabled, lastTestedAt=$lastTestedAt, lastTestOk=$lastTestOk, lastTestError=$lastTestError, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'on'] = on_;
-      json[r'status'] = status;
-    if (error != null) {
-      json[r'error'] = error;
+      json[r'on'] = this.on_;
+      json[r'status'] = this.status;
+    if (this.error != null) {
+      json[r'error'] = this.error;
+    } else {
+      json[r'error'] = null;
     }
-      json[r'id'] = id;
-      json[r'storefrontId'] = storefrontId;
-      json[r'platform'] = platform;
-      json[r'label'] = label;
-      json[r'rtmpUrl'] = rtmpUrl;
-      json[r'streamKeyHint'] = streamKeyHint;
-      json[r'enabled'] = enabled;
-    if (lastTestedAt != null) {
-      json[r'lastTestedAt'] = lastTestedAt;
+      json[r'id'] = this.id;
+      json[r'storefrontId'] = this.storefrontId;
+      json[r'platform'] = this.platform;
+      json[r'label'] = this.label;
+      json[r'rtmpUrl'] = this.rtmpUrl;
+      json[r'streamKeyHint'] = this.streamKeyHint;
+      json[r'enabled'] = this.enabled;
+    if (this.lastTestedAt != null) {
+      json[r'lastTestedAt'] = this.lastTestedAt;
+    } else {
+      json[r'lastTestedAt'] = null;
     }
-    if (lastTestOk != null) {
-      json[r'lastTestOk'] = lastTestOk;
+    if (this.lastTestOk != null) {
+      json[r'lastTestOk'] = this.lastTestOk;
+    } else {
+      json[r'lastTestOk'] = null;
     }
-    if (lastTestError != null) {
-      json[r'lastTestError'] = lastTestError;
+    if (this.lastTestError != null) {
+      json[r'lastTestError'] = this.lastTestError;
+    } else {
+      json[r'lastTestError'] = null;
     }
-      json[r'createdAt'] = createdAt;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [GetLiveStreamDestinationResponseDataDestinations] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetLiveStreamDestinationResponseDataDestinations fromJson(dynamic value) {
+  static GetLiveStreamDestinationResponseDataDestinations? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'on'), 'Required key "GetLiveStreamDestinationResponseDataDestinations[on]" is missing from JSON.');
+        assert(json[r'on'] != null, 'Required key "GetLiveStreamDestinationResponseDataDestinations[on]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetLiveStreamDestinationResponseDataDestinations[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetLiveStreamDestinationResponseDataDestinations[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "GetLiveStreamDestinationResponseDataDestinations[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetLiveStreamDestinationResponseDataDestinations[id]" has a null value in JSON.');
+        assert(json.containsKey(r'storefrontId'), 'Required key "GetLiveStreamDestinationResponseDataDestinations[storefrontId]" is missing from JSON.');
+        assert(json[r'storefrontId'] != null, 'Required key "GetLiveStreamDestinationResponseDataDestinations[storefrontId]" has a null value in JSON.');
+        assert(json.containsKey(r'platform'), 'Required key "GetLiveStreamDestinationResponseDataDestinations[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "GetLiveStreamDestinationResponseDataDestinations[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "GetLiveStreamDestinationResponseDataDestinations[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "GetLiveStreamDestinationResponseDataDestinations[label]" has a null value in JSON.');
+        assert(json.containsKey(r'rtmpUrl'), 'Required key "GetLiveStreamDestinationResponseDataDestinations[rtmpUrl]" is missing from JSON.');
+        assert(json[r'rtmpUrl'] != null, 'Required key "GetLiveStreamDestinationResponseDataDestinations[rtmpUrl]" has a null value in JSON.');
+        assert(json.containsKey(r'streamKeyHint'), 'Required key "GetLiveStreamDestinationResponseDataDestinations[streamKeyHint]" is missing from JSON.');
+        assert(json[r'streamKeyHint'] != null, 'Required key "GetLiveStreamDestinationResponseDataDestinations[streamKeyHint]" has a null value in JSON.');
+        assert(json.containsKey(r'enabled'), 'Required key "GetLiveStreamDestinationResponseDataDestinations[enabled]" is missing from JSON.');
+        assert(json[r'enabled'] != null, 'Required key "GetLiveStreamDestinationResponseDataDestinations[enabled]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "GetLiveStreamDestinationResponseDataDestinations[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "GetLiveStreamDestinationResponseDataDestinations[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetLiveStreamDestinationResponseDataDestinations(
-        on_: mapValueOfType<bool>(json, r'on'),
-        status: GetLiveStreamDestinationResponseDataDestinationsStatusEnum.fromJson(json[r'status']),
+        on_: mapValueOfType<bool>(json, r'on')!,
+        status: GetLiveStreamDestinationResponseDataDestinationsStatusEnum.fromJson(json[r'status'])!,
         error: mapValueOfType<String>(json, r'error'),
-        id: mapValueOfType<String>(json, r'id'),
-        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        platform: mapValueOfType<String>(json, r'platform'),
-        label: mapValueOfType<String>(json, r'label'),
-        rtmpUrl: mapValueOfType<String>(json, r'rtmpUrl'),
-        streamKeyHint: mapValueOfType<String>(json, r'streamKeyHint'),
-        enabled: mapValueOfType<bool>(json, r'enabled'),
+        id: mapValueOfType<String>(json, r'id')!,
+        storefrontId: mapValueOfType<String>(json, r'storefrontId')!,
+        platform: mapValueOfType<String>(json, r'platform')!,
+        label: mapValueOfType<String>(json, r'label')!,
+        rtmpUrl: mapValueOfType<String>(json, r'rtmpUrl')!,
+        streamKeyHint: mapValueOfType<String>(json, r'streamKeyHint')!,
+        enabled: mapValueOfType<bool>(json, r'enabled')!,
         lastTestedAt: mapValueOfType<String>(json, r'lastTestedAt'),
         lastTestOk: mapValueOfType<bool>(json, r'lastTestOk'),
         lastTestError: mapValueOfType<String>(json, r'lastTestError'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<GetLiveStreamDestinationResponseDataDestinations> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetLiveStreamDestinationResponseDataDestinations.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetLiveStreamDestinationResponseDataDestinations>[];
+  static List<GetLiveStreamDestinationResponseDataDestinations> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetLiveStreamDestinationResponseDataDestinations>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetLiveStreamDestinationResponseDataDestinations.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetLiveStreamDestinationResponseDataDestinations> mapFromJson(dynamic json) {
     final map = <String, GetLiveStreamDestinationResponseDataDestinations>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetLiveStreamDestinationResponseDataDestinations.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetLiveStreamDestinationResponseDataDestinations.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetLiveStreamDestinationResponseDataDestinations-objects as value to a dart map
-  static Map<String, List<GetLiveStreamDestinationResponseDataDestinations>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetLiveStreamDestinationResponseDataDestinations>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetLiveStreamDestinationResponseDataDestinations>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetLiveStreamDestinationResponseDataDestinations.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetLiveStreamDestinationResponseDataDestinations.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'on',
+    'status',
+    'id',
+    'storefrontId',
+    'platform',
+    'label',
+    'rtmpUrl',
+    'streamKeyHint',
+    'enabled',
+    'createdAt',
+  };
 }
 
 
-class GetLiveStreamDestinationResponseDataDestinationsStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetLiveStreamDestinationResponseDataDestinationsStatusEnum._(this.value);
+enum GetLiveStreamDestinationResponseDataDestinationsStatusEnum {
+  error._(r'error'),
+  off._(r'off'),
+  live._(r'live'),
+  pending._(r'pending'),
+  ended._(r'ended'),
+  unsupported._(r'unsupported'),
+  waiting._(r'waiting'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetLiveStreamDestinationResponseDataDestinationsStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const off = GetLiveStreamDestinationResponseDataDestinationsStatusEnum._(r'off');
-  static const live = GetLiveStreamDestinationResponseDataDestinationsStatusEnum._(r'live');
-  static const pending = GetLiveStreamDestinationResponseDataDestinationsStatusEnum._(r'pending');
-  static const error = GetLiveStreamDestinationResponseDataDestinationsStatusEnum._(r'error');
-  static const ended = GetLiveStreamDestinationResponseDataDestinationsStatusEnum._(r'ended');
-  static const unsupported = GetLiveStreamDestinationResponseDataDestinationsStatusEnum._(r'unsupported');
-  static const waiting = GetLiveStreamDestinationResponseDataDestinationsStatusEnum._(r'waiting');
+  /// Returns the instance of [GetLiveStreamDestinationResponseDataDestinationsStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetLiveStreamDestinationResponseDataDestinationsStatusEnum? fromJson(dynamic value) => GetLiveStreamDestinationResponseDataDestinationsStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetLiveStreamDestinationResponseDataDestinationsStatusEnum].
-  static const values = <GetLiveStreamDestinationResponseDataDestinationsStatusEnum>[
-    off,
-    live,
-    pending,
-    error,
-    ended,
-    unsupported,
-    waiting,
-  ];
-
-  static GetLiveStreamDestinationResponseDataDestinationsStatusEnum fromJson(dynamic value) =>
-    GetLiveStreamDestinationResponseDataDestinationsStatusEnumTypeTransformer().decode(value);
-
-  static List<GetLiveStreamDestinationResponseDataDestinationsStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetLiveStreamDestinationResponseDataDestinationsStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetLiveStreamDestinationResponseDataDestinationsStatusEnum>[];
+  /// Returns a [List] containing instances of [GetLiveStreamDestinationResponseDataDestinationsStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetLiveStreamDestinationResponseDataDestinationsStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetLiveStreamDestinationResponseDataDestinationsStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetLiveStreamDestinationResponseDataDestinationsStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetLiveStreamDestinationResponseDataDestinationsStatusEnum] to String,
@@ -231,9 +291,10 @@ class GetLiveStreamDestinationResponseDataDestinationsStatusEnumTypeTransformer 
 
   const GetLiveStreamDestinationResponseDataDestinationsStatusEnumTypeTransformer._();
 
-  String encode(GetLiveStreamDestinationResponseDataDestinationsStatusEnum data) => data.value;
+  String encode(GetLiveStreamDestinationResponseDataDestinationsStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetLiveStreamDestinationResponseDataDestinationsStatusEnum.
+  /// Returns the instance of [GetLiveStreamDestinationResponseDataDestinationsStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -241,18 +302,21 @@ class GetLiveStreamDestinationResponseDataDestinationsStatusEnumTypeTransformer 
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetLiveStreamDestinationResponseDataDestinationsStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetLiveStreamDestinationResponseDataDestinationsStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetLiveStreamDestinationResponseDataDestinationsStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'error': return GetLiveStreamDestinationResponseDataDestinationsStatusEnum.error;
         case r'off': return GetLiveStreamDestinationResponseDataDestinationsStatusEnum.off;
         case r'live': return GetLiveStreamDestinationResponseDataDestinationsStatusEnum.live;
         case r'pending': return GetLiveStreamDestinationResponseDataDestinationsStatusEnum.pending;
-        case r'error': return GetLiveStreamDestinationResponseDataDestinationsStatusEnum.error;
         case r'ended': return GetLiveStreamDestinationResponseDataDestinationsStatusEnum.ended;
         case r'unsupported': return GetLiveStreamDestinationResponseDataDestinationsStatusEnum.unsupported;
         case r'waiting': return GetLiveStreamDestinationResponseDataDestinationsStatusEnum.waiting;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -260,8 +324,8 @@ class GetLiveStreamDestinationResponseDataDestinationsStatusEnumTypeTransformer 
     return null;
   }
 
-  /// Singleton [GetLiveStreamDestinationResponseDataDestinationsStatusEnumTypeTransformer] instance.
-  static GetLiveStreamDestinationResponseDataDestinationsStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetLiveStreamDestinationResponseDataDestinationsStatusEnumTypeTransformer? _instance;
 }
 
 

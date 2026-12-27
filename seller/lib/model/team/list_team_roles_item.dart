@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,21 +13,21 @@ part of openapi.api;
 class ListTeamRolesItem {
   /// Returns a new [ListTeamRolesItem] instance.
   ListTeamRolesItem({
-    @required this.id,
-    @required this.name,
+    required this.id,
+    required this.name,
     this.description,
     this.permissions = const [],
-    @required this.followers,
-    @required this.summary,
-    @required this.createdAt,
-    @required this.updatedAt,
+    required this.followers,
+    required this.summary,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
   String id;
 
   String name;
 
-  String description;
+  String? description;
 
   List<String> permissions;
 
@@ -42,99 +42,140 @@ class ListTeamRolesItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListTeamRolesItem &&
-     other.id == id &&
-     other.name == name &&
-     other.description == description &&
-     other.permissions == permissions &&
-     other.followers == followers &&
-     other.summary == summary &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt;
+    other.id == id &&
+    other.name == name &&
+    other.description == description &&
+    _deepEquality.equals(other.permissions, permissions) &&
+    other.followers == followers &&
+    other.summary == summary &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (permissions == null ? 0 : permissions.hashCode) +
-    (followers == null ? 0 : followers.hashCode) +
-    (summary == null ? 0 : summary.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (name.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (permissions.hashCode) +
+    (followers.hashCode) +
+    (summary.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode);
 
   @override
   String toString() => 'ListTeamRolesItem[id=$id, name=$name, description=$description, permissions=$permissions, followers=$followers, summary=$summary, createdAt=$createdAt, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'name'] = name;
-    if (description != null) {
-      json[r'description'] = description;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-      json[r'permissions'] = permissions;
-      json[r'followers'] = followers;
-      json[r'summary'] = summary;
-      json[r'createdAt'] = createdAt;
-      json[r'updatedAt'] = updatedAt;
+      json[r'permissions'] = this.permissions;
+      json[r'followers'] = this.followers;
+      json[r'summary'] = this.summary;
+      json[r'createdAt'] = this.createdAt;
+      json[r'updatedAt'] = this.updatedAt;
     return json;
   }
 
   /// Returns a new [ListTeamRolesItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListTeamRolesItem fromJson(dynamic value) {
+  static ListTeamRolesItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListTeamRolesItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListTeamRolesItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "ListTeamRolesItem[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "ListTeamRolesItem[name]" has a null value in JSON.');
+        assert(json.containsKey(r'permissions'), 'Required key "ListTeamRolesItem[permissions]" is missing from JSON.');
+        assert(json[r'permissions'] != null, 'Required key "ListTeamRolesItem[permissions]" has a null value in JSON.');
+        assert(json.containsKey(r'followers'), 'Required key "ListTeamRolesItem[followers]" is missing from JSON.');
+        assert(json[r'followers'] != null, 'Required key "ListTeamRolesItem[followers]" has a null value in JSON.');
+        assert(json.containsKey(r'summary'), 'Required key "ListTeamRolesItem[summary]" is missing from JSON.');
+        assert(json[r'summary'] != null, 'Required key "ListTeamRolesItem[summary]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListTeamRolesItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListTeamRolesItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "ListTeamRolesItem[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "ListTeamRolesItem[updatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListTeamRolesItem(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
         description: mapValueOfType<String>(json, r'description'),
-        permissions: json[r'permissions'] is List
-          ? (json[r'permissions'] as List).cast<String>()
-          : null,
-        followers: json[r'followers'] == null
-          ? null
-          : num.parse(json[r'followers'].toString()),
-        summary: mapValueOfType<String>(json, r'summary'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        permissions: json[r'permissions'] is Iterable
+            ? (json[r'permissions'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        followers: num.parse('${json[r'followers']}'),
+        summary: mapValueOfType<String>(json, r'summary')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
       );
     }
     return null;
   }
 
-  static List<ListTeamRolesItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListTeamRolesItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListTeamRolesItem>[];
+  static List<ListTeamRolesItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListTeamRolesItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListTeamRolesItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListTeamRolesItem> mapFromJson(dynamic json) {
     final map = <String, ListTeamRolesItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListTeamRolesItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListTeamRolesItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListTeamRolesItem-objects as value to a dart map
-  static Map<String, List<ListTeamRolesItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListTeamRolesItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListTeamRolesItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListTeamRolesItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListTeamRolesItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'name',
+    'permissions',
+    'followers',
+    'summary',
+    'createdAt',
+    'updatedAt',
+  };
 }
 

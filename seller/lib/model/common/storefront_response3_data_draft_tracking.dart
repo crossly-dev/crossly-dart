@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -19,27 +19,27 @@ class StorefrontResponse3DataDraftTracking {
     this.pinterestTagId,
     this.googleAdsId,
     this.googleAdsConversionLabel,
-    @required this.consentMode,
-    @required this.consentCopy,
+    required this.consentMode,
+    required this.consentCopy,
   });
 
   /// Google Analytics 4 measurement ID, `G-XXXXXXX`.
-  String ga4Id;
+  String? ga4Id;
 
   /// Meta (Facebook) pixel ID, digits.
-  String metaPixelId;
+  String? metaPixelId;
 
   /// TikTok pixel ID, upper-case letters and digits.
-  String tiktokPixelId;
+  String? tiktokPixelId;
 
   /// Pinterest tag ID, digits.
-  String pinterestTagId;
+  String? pinterestTagId;
 
   /// Google Ads tag, `AW-123456789`.
-  String googleAdsId;
+  String? googleAdsId;
 
   /// Google Ads purchase conversion label (the part after the slash in `AW-…/label`).
-  String googleAdsConversionLabel;
+  String? googleAdsConversionLabel;
 
   StorefrontResponse3DataDraftTrackingConsentModeEnum consentMode;
 
@@ -47,61 +47,85 @@ class StorefrontResponse3DataDraftTracking {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is StorefrontResponse3DataDraftTracking &&
-     other.ga4Id == ga4Id &&
-     other.metaPixelId == metaPixelId &&
-     other.tiktokPixelId == tiktokPixelId &&
-     other.pinterestTagId == pinterestTagId &&
-     other.googleAdsId == googleAdsId &&
-     other.googleAdsConversionLabel == googleAdsConversionLabel &&
-     other.consentMode == consentMode &&
-     other.consentCopy == consentCopy;
+    other.ga4Id == ga4Id &&
+    other.metaPixelId == metaPixelId &&
+    other.tiktokPixelId == tiktokPixelId &&
+    other.pinterestTagId == pinterestTagId &&
+    other.googleAdsId == googleAdsId &&
+    other.googleAdsConversionLabel == googleAdsConversionLabel &&
+    other.consentMode == consentMode &&
+    other.consentCopy == consentCopy;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (ga4Id == null ? 0 : ga4Id.hashCode) +
-    (metaPixelId == null ? 0 : metaPixelId.hashCode) +
-    (tiktokPixelId == null ? 0 : tiktokPixelId.hashCode) +
-    (pinterestTagId == null ? 0 : pinterestTagId.hashCode) +
-    (googleAdsId == null ? 0 : googleAdsId.hashCode) +
-    (googleAdsConversionLabel == null ? 0 : googleAdsConversionLabel.hashCode) +
-    (consentMode == null ? 0 : consentMode.hashCode) +
-    (consentCopy == null ? 0 : consentCopy.hashCode);
+    // ignore: unnecessary_parenthesis
+    (ga4Id == null ? 0 : ga4Id!.hashCode) +
+    (metaPixelId == null ? 0 : metaPixelId!.hashCode) +
+    (tiktokPixelId == null ? 0 : tiktokPixelId!.hashCode) +
+    (pinterestTagId == null ? 0 : pinterestTagId!.hashCode) +
+    (googleAdsId == null ? 0 : googleAdsId!.hashCode) +
+    (googleAdsConversionLabel == null ? 0 : googleAdsConversionLabel!.hashCode) +
+    (consentMode.hashCode) +
+    (consentCopy.hashCode);
 
   @override
   String toString() => 'StorefrontResponse3DataDraftTracking[ga4Id=$ga4Id, metaPixelId=$metaPixelId, tiktokPixelId=$tiktokPixelId, pinterestTagId=$pinterestTagId, googleAdsId=$googleAdsId, googleAdsConversionLabel=$googleAdsConversionLabel, consentMode=$consentMode, consentCopy=$consentCopy]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (ga4Id != null) {
-      json[r'ga4Id'] = ga4Id;
+    if (this.ga4Id != null) {
+      json[r'ga4Id'] = this.ga4Id;
+    } else {
+      json[r'ga4Id'] = null;
     }
-    if (metaPixelId != null) {
-      json[r'metaPixelId'] = metaPixelId;
+    if (this.metaPixelId != null) {
+      json[r'metaPixelId'] = this.metaPixelId;
+    } else {
+      json[r'metaPixelId'] = null;
     }
-    if (tiktokPixelId != null) {
-      json[r'tiktokPixelId'] = tiktokPixelId;
+    if (this.tiktokPixelId != null) {
+      json[r'tiktokPixelId'] = this.tiktokPixelId;
+    } else {
+      json[r'tiktokPixelId'] = null;
     }
-    if (pinterestTagId != null) {
-      json[r'pinterestTagId'] = pinterestTagId;
+    if (this.pinterestTagId != null) {
+      json[r'pinterestTagId'] = this.pinterestTagId;
+    } else {
+      json[r'pinterestTagId'] = null;
     }
-    if (googleAdsId != null) {
-      json[r'googleAdsId'] = googleAdsId;
+    if (this.googleAdsId != null) {
+      json[r'googleAdsId'] = this.googleAdsId;
+    } else {
+      json[r'googleAdsId'] = null;
     }
-    if (googleAdsConversionLabel != null) {
-      json[r'googleAdsConversionLabel'] = googleAdsConversionLabel;
+    if (this.googleAdsConversionLabel != null) {
+      json[r'googleAdsConversionLabel'] = this.googleAdsConversionLabel;
+    } else {
+      json[r'googleAdsConversionLabel'] = null;
     }
-      json[r'consentMode'] = consentMode;
-      json[r'consentCopy'] = consentCopy;
+      json[r'consentMode'] = this.consentMode;
+      json[r'consentCopy'] = this.consentCopy;
     return json;
   }
 
   /// Returns a new [StorefrontResponse3DataDraftTracking] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static StorefrontResponse3DataDraftTracking fromJson(dynamic value) {
+  static StorefrontResponse3DataDraftTracking? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'consentMode'), 'Required key "StorefrontResponse3DataDraftTracking[consentMode]" is missing from JSON.');
+        assert(json[r'consentMode'] != null, 'Required key "StorefrontResponse3DataDraftTracking[consentMode]" has a null value in JSON.');
+        assert(json.containsKey(r'consentCopy'), 'Required key "StorefrontResponse3DataDraftTracking[consentCopy]" is missing from JSON.');
+        assert(json[r'consentCopy'] != null, 'Required key "StorefrontResponse3DataDraftTracking[consentCopy]" has a null value in JSON.');
+        return true;
+      }());
+
       return StorefrontResponse3DataDraftTracking(
         ga4Id: mapValueOfType<String>(json, r'ga4Id'),
         metaPixelId: mapValueOfType<String>(json, r'metaPixelId'),
@@ -109,75 +133,96 @@ class StorefrontResponse3DataDraftTracking {
         pinterestTagId: mapValueOfType<String>(json, r'pinterestTagId'),
         googleAdsId: mapValueOfType<String>(json, r'googleAdsId'),
         googleAdsConversionLabel: mapValueOfType<String>(json, r'googleAdsConversionLabel'),
-        consentMode: StorefrontResponse3DataDraftTrackingConsentModeEnum.fromJson(json[r'consentMode']),
-        consentCopy: StorefrontResponse3DataDraftTrackingConsentCopy.fromJson(json[r'consentCopy']),
+        consentMode: StorefrontResponse3DataDraftTrackingConsentModeEnum.fromJson(json[r'consentMode'])!,
+        consentCopy: StorefrontResponse3DataDraftTrackingConsentCopy.fromJson(json[r'consentCopy'])!,
       );
     }
     return null;
   }
 
-  static List<StorefrontResponse3DataDraftTracking> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(StorefrontResponse3DataDraftTracking.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <StorefrontResponse3DataDraftTracking>[];
+  static List<StorefrontResponse3DataDraftTracking> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <StorefrontResponse3DataDraftTracking>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = StorefrontResponse3DataDraftTracking.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, StorefrontResponse3DataDraftTracking> mapFromJson(dynamic json) {
     final map = <String, StorefrontResponse3DataDraftTracking>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = StorefrontResponse3DataDraftTracking.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = StorefrontResponse3DataDraftTracking.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of StorefrontResponse3DataDraftTracking-objects as value to a dart map
-  static Map<String, List<StorefrontResponse3DataDraftTracking>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<StorefrontResponse3DataDraftTracking>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<StorefrontResponse3DataDraftTracking>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = StorefrontResponse3DataDraftTracking.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = StorefrontResponse3DataDraftTracking.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'consentMode',
+    'consentCopy',
+  };
 }
 
 
-class StorefrontResponse3DataDraftTrackingConsentModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const StorefrontResponse3DataDraftTrackingConsentModeEnum._(this.value);
+enum StorefrontResponse3DataDraftTrackingConsentModeEnum {
+  off._(r'off'),
+  banner._(r'banner'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const StorefrontResponse3DataDraftTrackingConsentModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const off = StorefrontResponse3DataDraftTrackingConsentModeEnum._(r'off');
-  static const banner = StorefrontResponse3DataDraftTrackingConsentModeEnum._(r'banner');
+  /// Returns the instance of [StorefrontResponse3DataDraftTrackingConsentModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static StorefrontResponse3DataDraftTrackingConsentModeEnum? fromJson(dynamic value) => StorefrontResponse3DataDraftTrackingConsentModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][StorefrontResponse3DataDraftTrackingConsentModeEnum].
-  static const values = <StorefrontResponse3DataDraftTrackingConsentModeEnum>[
-    off,
-    banner,
-  ];
-
-  static StorefrontResponse3DataDraftTrackingConsentModeEnum fromJson(dynamic value) =>
-    StorefrontResponse3DataDraftTrackingConsentModeEnumTypeTransformer().decode(value);
-
-  static List<StorefrontResponse3DataDraftTrackingConsentModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(StorefrontResponse3DataDraftTrackingConsentModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <StorefrontResponse3DataDraftTrackingConsentModeEnum>[];
+  /// Returns a [List] containing instances of [StorefrontResponse3DataDraftTrackingConsentModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<StorefrontResponse3DataDraftTrackingConsentModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <StorefrontResponse3DataDraftTrackingConsentModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = StorefrontResponse3DataDraftTrackingConsentModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [StorefrontResponse3DataDraftTrackingConsentModeEnum] to String,
@@ -187,9 +232,10 @@ class StorefrontResponse3DataDraftTrackingConsentModeEnumTypeTransformer {
 
   const StorefrontResponse3DataDraftTrackingConsentModeEnumTypeTransformer._();
 
-  String encode(StorefrontResponse3DataDraftTrackingConsentModeEnum data) => data.value;
+  String encode(StorefrontResponse3DataDraftTrackingConsentModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a StorefrontResponse3DataDraftTrackingConsentModeEnum.
+  /// Returns the instance of [StorefrontResponse3DataDraftTrackingConsentModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -197,13 +243,16 @@ class StorefrontResponse3DataDraftTrackingConsentModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  StorefrontResponse3DataDraftTrackingConsentModeEnum decode(dynamic data, {bool allowNull}) {
+  StorefrontResponse3DataDraftTrackingConsentModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is StorefrontResponse3DataDraftTrackingConsentModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'off': return StorefrontResponse3DataDraftTrackingConsentModeEnum.off;
         case r'banner': return StorefrontResponse3DataDraftTrackingConsentModeEnum.banner;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -211,8 +260,8 @@ class StorefrontResponse3DataDraftTrackingConsentModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [StorefrontResponse3DataDraftTrackingConsentModeEnumTypeTransformer] instance.
-  static StorefrontResponse3DataDraftTrackingConsentModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static StorefrontResponse3DataDraftTrackingConsentModeEnumTypeTransformer? _instance;
 }
 
 

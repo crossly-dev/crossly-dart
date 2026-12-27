@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class GetWeb3BalanceResponseDataConnected {
   /// Returns a new [GetWeb3BalanceResponseDataConnected] instance.
   GetWeb3BalanceResponseDataConnected({
-    @required this.headroomBaseUnits,
+    required this.headroomBaseUnits,
   });
 
   String headroomBaseUnits;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWeb3BalanceResponseDataConnected &&
-     other.headroomBaseUnits == headroomBaseUnits;
+    other.headroomBaseUnits == headroomBaseUnits;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (headroomBaseUnits == null ? 0 : headroomBaseUnits.hashCode);
+    // ignore: unnecessary_parenthesis
+    (headroomBaseUnits.hashCode);
 
   @override
   String toString() => 'GetWeb3BalanceResponseDataConnected[headroomBaseUnits=$headroomBaseUnits]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'headroomBaseUnits'] = headroomBaseUnits;
+      json[r'headroomBaseUnits'] = this.headroomBaseUnits;
     return json;
   }
 
   /// Returns a new [GetWeb3BalanceResponseDataConnected] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWeb3BalanceResponseDataConnected fromJson(dynamic value) {
+  static GetWeb3BalanceResponseDataConnected? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'headroomBaseUnits'), 'Required key "GetWeb3BalanceResponseDataConnected[headroomBaseUnits]" is missing from JSON.');
+        assert(json[r'headroomBaseUnits'] != null, 'Required key "GetWeb3BalanceResponseDataConnected[headroomBaseUnits]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWeb3BalanceResponseDataConnected(
-        headroomBaseUnits: mapValueOfType<String>(json, r'headroomBaseUnits'),
+        headroomBaseUnits: mapValueOfType<String>(json, r'headroomBaseUnits')!,
       );
     }
     return null;
   }
 
-  static List<GetWeb3BalanceResponseDataConnected> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3BalanceResponseDataConnected.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3BalanceResponseDataConnected>[];
+  static List<GetWeb3BalanceResponseDataConnected> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3BalanceResponseDataConnected>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3BalanceResponseDataConnected.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWeb3BalanceResponseDataConnected> mapFromJson(dynamic json) {
     final map = <String, GetWeb3BalanceResponseDataConnected>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWeb3BalanceResponseDataConnected.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWeb3BalanceResponseDataConnected.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWeb3BalanceResponseDataConnected-objects as value to a dart map
-  static Map<String, List<GetWeb3BalanceResponseDataConnected>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWeb3BalanceResponseDataConnected>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWeb3BalanceResponseDataConnected>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWeb3BalanceResponseDataConnected.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWeb3BalanceResponseDataConnected.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'headroomBaseUnits',
+  };
 }
 

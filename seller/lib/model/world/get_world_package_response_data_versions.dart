@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,14 +13,14 @@ part of openapi.api;
 class GetWorldPackageResponseDataVersions {
   /// Returns a new [GetWorldPackageResponseDataVersions] instance.
   GetWorldPackageResponseDataVersions({
-    @required this.number,
-    @required this.notes,
-    @required this.contentHash,
-    @required this.sha256,
-    @required this.bytes,
-    @required this.nodeCount,
-    @required this.hasScripts,
-    @required this.createdAt,
+    required this.number,
+    required this.notes,
+    required this.contentHash,
+    required this.sha256,
+    required this.bytes,
+    required this.nodeCount,
+    required this.hasScripts,
+    required this.createdAt,
   });
 
   num number;
@@ -41,99 +41,137 @@ class GetWorldPackageResponseDataVersions {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldPackageResponseDataVersions &&
-     other.number == number &&
-     other.notes == notes &&
-     other.contentHash == contentHash &&
-     other.sha256 == sha256 &&
-     other.bytes == bytes &&
-     other.nodeCount == nodeCount &&
-     other.hasScripts == hasScripts &&
-     other.createdAt == createdAt;
+    other.number == number &&
+    other.notes == notes &&
+    other.contentHash == contentHash &&
+    other.sha256 == sha256 &&
+    other.bytes == bytes &&
+    other.nodeCount == nodeCount &&
+    other.hasScripts == hasScripts &&
+    other.createdAt == createdAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (number == null ? 0 : number.hashCode) +
-    (notes == null ? 0 : notes.hashCode) +
-    (contentHash == null ? 0 : contentHash.hashCode) +
-    (sha256 == null ? 0 : sha256.hashCode) +
-    (bytes == null ? 0 : bytes.hashCode) +
-    (nodeCount == null ? 0 : nodeCount.hashCode) +
-    (hasScripts == null ? 0 : hasScripts.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (number.hashCode) +
+    (notes.hashCode) +
+    (contentHash.hashCode) +
+    (sha256.hashCode) +
+    (bytes.hashCode) +
+    (nodeCount.hashCode) +
+    (hasScripts.hashCode) +
+    (createdAt.hashCode);
 
   @override
   String toString() => 'GetWorldPackageResponseDataVersions[number=$number, notes=$notes, contentHash=$contentHash, sha256=$sha256, bytes=$bytes, nodeCount=$nodeCount, hasScripts=$hasScripts, createdAt=$createdAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'number'] = number;
-      json[r'notes'] = notes;
-      json[r'contentHash'] = contentHash;
-      json[r'sha256'] = sha256;
-      json[r'bytes'] = bytes;
-      json[r'nodeCount'] = nodeCount;
-      json[r'hasScripts'] = hasScripts;
-      json[r'createdAt'] = createdAt;
+      json[r'number'] = this.number;
+      json[r'notes'] = this.notes;
+      json[r'contentHash'] = this.contentHash;
+      json[r'sha256'] = this.sha256;
+      json[r'bytes'] = this.bytes;
+      json[r'nodeCount'] = this.nodeCount;
+      json[r'hasScripts'] = this.hasScripts;
+      json[r'createdAt'] = this.createdAt;
     return json;
   }
 
   /// Returns a new [GetWorldPackageResponseDataVersions] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldPackageResponseDataVersions fromJson(dynamic value) {
+  static GetWorldPackageResponseDataVersions? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'number'), 'Required key "GetWorldPackageResponseDataVersions[number]" is missing from JSON.');
+        assert(json[r'number'] != null, 'Required key "GetWorldPackageResponseDataVersions[number]" has a null value in JSON.');
+        assert(json.containsKey(r'notes'), 'Required key "GetWorldPackageResponseDataVersions[notes]" is missing from JSON.');
+        assert(json[r'notes'] != null, 'Required key "GetWorldPackageResponseDataVersions[notes]" has a null value in JSON.');
+        assert(json.containsKey(r'contentHash'), 'Required key "GetWorldPackageResponseDataVersions[contentHash]" is missing from JSON.');
+        assert(json[r'contentHash'] != null, 'Required key "GetWorldPackageResponseDataVersions[contentHash]" has a null value in JSON.');
+        assert(json.containsKey(r'sha256'), 'Required key "GetWorldPackageResponseDataVersions[sha256]" is missing from JSON.');
+        assert(json[r'sha256'] != null, 'Required key "GetWorldPackageResponseDataVersions[sha256]" has a null value in JSON.');
+        assert(json.containsKey(r'bytes'), 'Required key "GetWorldPackageResponseDataVersions[bytes]" is missing from JSON.');
+        assert(json[r'bytes'] != null, 'Required key "GetWorldPackageResponseDataVersions[bytes]" has a null value in JSON.');
+        assert(json.containsKey(r'nodeCount'), 'Required key "GetWorldPackageResponseDataVersions[nodeCount]" is missing from JSON.');
+        assert(json[r'nodeCount'] != null, 'Required key "GetWorldPackageResponseDataVersions[nodeCount]" has a null value in JSON.');
+        assert(json.containsKey(r'hasScripts'), 'Required key "GetWorldPackageResponseDataVersions[hasScripts]" is missing from JSON.');
+        assert(json[r'hasScripts'] != null, 'Required key "GetWorldPackageResponseDataVersions[hasScripts]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "GetWorldPackageResponseDataVersions[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "GetWorldPackageResponseDataVersions[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldPackageResponseDataVersions(
-        number: json[r'number'] == null
-          ? null
-          : num.parse(json[r'number'].toString()),
-        notes: mapValueOfType<String>(json, r'notes'),
-        contentHash: mapValueOfType<String>(json, r'contentHash'),
-        sha256: mapValueOfType<String>(json, r'sha256'),
-        bytes: json[r'bytes'] == null
-          ? null
-          : num.parse(json[r'bytes'].toString()),
-        nodeCount: json[r'nodeCount'] == null
-          ? null
-          : num.parse(json[r'nodeCount'].toString()),
-        hasScripts: mapValueOfType<bool>(json, r'hasScripts'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        number: num.parse('${json[r'number']}'),
+        notes: mapValueOfType<String>(json, r'notes')!,
+        contentHash: mapValueOfType<String>(json, r'contentHash')!,
+        sha256: mapValueOfType<String>(json, r'sha256')!,
+        bytes: num.parse('${json[r'bytes']}'),
+        nodeCount: num.parse('${json[r'nodeCount']}'),
+        hasScripts: mapValueOfType<bool>(json, r'hasScripts')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
       );
     }
     return null;
   }
 
-  static List<GetWorldPackageResponseDataVersions> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldPackageResponseDataVersions.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldPackageResponseDataVersions>[];
+  static List<GetWorldPackageResponseDataVersions> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldPackageResponseDataVersions>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldPackageResponseDataVersions.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldPackageResponseDataVersions> mapFromJson(dynamic json) {
     final map = <String, GetWorldPackageResponseDataVersions>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldPackageResponseDataVersions.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldPackageResponseDataVersions.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldPackageResponseDataVersions-objects as value to a dart map
-  static Map<String, List<GetWorldPackageResponseDataVersions>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldPackageResponseDataVersions>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldPackageResponseDataVersions>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldPackageResponseDataVersions.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldPackageResponseDataVersions.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'number',
+    'notes',
+    'contentHash',
+    'sha256',
+    'bytes',
+    'nodeCount',
+    'hasScripts',
+    'createdAt',
+  };
 }
 

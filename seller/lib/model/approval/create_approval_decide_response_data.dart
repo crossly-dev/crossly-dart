@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,19 +13,19 @@ part of openapi.api;
 class CreateApprovalDecideResponseData {
   /// Returns a new [CreateApprovalDecideResponseData] instance.
   CreateApprovalDecideResponseData({
-    @required this.id,
-    @required this.title,
+    required this.id,
+    required this.title,
     this.body,
-    @required this.subject,
+    required this.subject,
     this.proposed,
-    @required this.state,
+    required this.state,
     this.outcome,
-    @required this.sourceStatus,
-    @required this.createdAt,
+    required this.sourceStatus,
+    required this.createdAt,
     this.decidedAt,
     this.expiresAt,
-    @required this.href,
-    @required this.kind,
+    required this.href,
+    required this.kind,
     this.workflow,
     this.reprice,
     this.detectedEvent,
@@ -35,113 +35,147 @@ class CreateApprovalDecideResponseData {
 
   String title;
 
-  String body;
+  String? body;
 
   CreateApprovalDecideResponseDataOneOfSubject subject;
 
-  CreateApprovalDecideResponseDataOneOfProposed proposed;
+  CreateApprovalDecideResponseDataOneOfProposed? proposed;
 
   CreateApprovalDecideResponseDataStateEnum state;
 
   /// Null while pending.
-  CreateApprovalDecideResponseDataOutcomeEnum outcome;
+  CreateApprovalDecideResponseDataOutcomeEnum? outcome;
 
   /// The source's own status word (pending, approved, skipped, asked, dismissed, …).
   String sourceStatus;
 
   String createdAt;
 
-  String decidedAt;
+  String? decidedAt;
 
   /// When it stops being decidable (a workflow timeout, a reprice proposal's 3-day TTL); null = never on its own.
-  String expiresAt;
+  String? expiresAt;
 
   /// The web path that opens it in the queue (the push / email deep link).
   String href;
 
   String kind;
 
-  ListWorkflowApprovalsItem workflow;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  ListWorkflowApprovalsItem? workflow;
 
-  CreateApprovalDecideResponseDataOneOf1Reprice reprice;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateApprovalDecideResponseDataOneOf1Reprice? reprice;
 
-  CreateApprovalDecideResponseDataOneOf2DetectedEvent detectedEvent;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  CreateApprovalDecideResponseDataOneOf2DetectedEvent? detectedEvent;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateApprovalDecideResponseData &&
-     other.id == id &&
-     other.title == title &&
-     other.body == body &&
-     other.subject == subject &&
-     other.proposed == proposed &&
-     other.state == state &&
-     other.outcome == outcome &&
-     other.sourceStatus == sourceStatus &&
-     other.createdAt == createdAt &&
-     other.decidedAt == decidedAt &&
-     other.expiresAt == expiresAt &&
-     other.href == href &&
-     other.kind == kind &&
-     other.workflow == workflow &&
-     other.reprice == reprice &&
-     other.detectedEvent == detectedEvent;
+    other.id == id &&
+    other.title == title &&
+    other.body == body &&
+    other.subject == subject &&
+    other.proposed == proposed &&
+    other.state == state &&
+    other.outcome == outcome &&
+    other.sourceStatus == sourceStatus &&
+    other.createdAt == createdAt &&
+    other.decidedAt == decidedAt &&
+    other.expiresAt == expiresAt &&
+    other.href == href &&
+    other.kind == kind &&
+    other.workflow == workflow &&
+    other.reprice == reprice &&
+    other.detectedEvent == detectedEvent;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (body == null ? 0 : body.hashCode) +
-    (subject == null ? 0 : subject.hashCode) +
-    (proposed == null ? 0 : proposed.hashCode) +
-    (state == null ? 0 : state.hashCode) +
-    (outcome == null ? 0 : outcome.hashCode) +
-    (sourceStatus == null ? 0 : sourceStatus.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (decidedAt == null ? 0 : decidedAt.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (href == null ? 0 : href.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (workflow == null ? 0 : workflow.hashCode) +
-    (reprice == null ? 0 : reprice.hashCode) +
-    (detectedEvent == null ? 0 : detectedEvent.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (title.hashCode) +
+    (body == null ? 0 : body!.hashCode) +
+    (subject.hashCode) +
+    (proposed == null ? 0 : proposed!.hashCode) +
+    (state.hashCode) +
+    (outcome == null ? 0 : outcome!.hashCode) +
+    (sourceStatus.hashCode) +
+    (createdAt.hashCode) +
+    (decidedAt == null ? 0 : decidedAt!.hashCode) +
+    (expiresAt == null ? 0 : expiresAt!.hashCode) +
+    (href.hashCode) +
+    (kind.hashCode) +
+    (workflow == null ? 0 : workflow!.hashCode) +
+    (reprice == null ? 0 : reprice!.hashCode) +
+    (detectedEvent == null ? 0 : detectedEvent!.hashCode);
 
   @override
   String toString() => 'CreateApprovalDecideResponseData[id=$id, title=$title, body=$body, subject=$subject, proposed=$proposed, state=$state, outcome=$outcome, sourceStatus=$sourceStatus, createdAt=$createdAt, decidedAt=$decidedAt, expiresAt=$expiresAt, href=$href, kind=$kind, workflow=$workflow, reprice=$reprice, detectedEvent=$detectedEvent]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'title'] = title;
-    if (body != null) {
-      json[r'body'] = body;
+      json[r'id'] = this.id;
+      json[r'title'] = this.title;
+    if (this.body != null) {
+      json[r'body'] = this.body;
+    } else {
+      json[r'body'] = null;
     }
-      json[r'subject'] = subject;
-    if (proposed != null) {
-      json[r'proposed'] = proposed;
+      json[r'subject'] = this.subject;
+    if (this.proposed != null) {
+      json[r'proposed'] = this.proposed;
+    } else {
+      json[r'proposed'] = null;
     }
-      json[r'state'] = state;
-    if (outcome != null) {
-      json[r'outcome'] = outcome;
+      json[r'state'] = this.state;
+    if (this.outcome != null) {
+      json[r'outcome'] = this.outcome;
+    } else {
+      json[r'outcome'] = null;
     }
-      json[r'sourceStatus'] = sourceStatus;
-      json[r'createdAt'] = createdAt;
-    if (decidedAt != null) {
-      json[r'decidedAt'] = decidedAt;
+      json[r'sourceStatus'] = this.sourceStatus;
+      json[r'createdAt'] = this.createdAt;
+    if (this.decidedAt != null) {
+      json[r'decidedAt'] = this.decidedAt;
+    } else {
+      json[r'decidedAt'] = null;
     }
-    if (expiresAt != null) {
-      json[r'expiresAt'] = expiresAt;
+    if (this.expiresAt != null) {
+      json[r'expiresAt'] = this.expiresAt;
+    } else {
+      json[r'expiresAt'] = null;
     }
-      json[r'href'] = href;
-      json[r'kind'] = kind;
-    if (workflow != null) {
-      json[r'workflow'] = workflow;
+      json[r'href'] = this.href;
+      json[r'kind'] = this.kind;
+    if (this.workflow != null) {
+      json[r'workflow'] = this.workflow;
+    } else {
+      json[r'workflow'] = null;
     }
-    if (reprice != null) {
-      json[r'reprice'] = reprice;
+    if (this.reprice != null) {
+      json[r'reprice'] = this.reprice;
+    } else {
+      json[r'reprice'] = null;
     }
-    if (detectedEvent != null) {
-      json[r'detectedEvent'] = detectedEvent;
+    if (this.detectedEvent != null) {
+      json[r'detectedEvent'] = this.detectedEvent;
+    } else {
+      json[r'detectedEvent'] = null;
     }
     return json;
   }
@@ -149,23 +183,47 @@ class CreateApprovalDecideResponseData {
   /// Returns a new [CreateApprovalDecideResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateApprovalDecideResponseData fromJson(dynamic value) {
+  static CreateApprovalDecideResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "CreateApprovalDecideResponseData[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateApprovalDecideResponseData[id]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "CreateApprovalDecideResponseData[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "CreateApprovalDecideResponseData[title]" has a null value in JSON.');
+        assert(json.containsKey(r'subject'), 'Required key "CreateApprovalDecideResponseData[subject]" is missing from JSON.');
+        assert(json[r'subject'] != null, 'Required key "CreateApprovalDecideResponseData[subject]" has a null value in JSON.');
+        assert(json.containsKey(r'state'), 'Required key "CreateApprovalDecideResponseData[state]" is missing from JSON.');
+        assert(json[r'state'] != null, 'Required key "CreateApprovalDecideResponseData[state]" has a null value in JSON.');
+        assert(json.containsKey(r'sourceStatus'), 'Required key "CreateApprovalDecideResponseData[sourceStatus]" is missing from JSON.');
+        assert(json[r'sourceStatus'] != null, 'Required key "CreateApprovalDecideResponseData[sourceStatus]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "CreateApprovalDecideResponseData[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "CreateApprovalDecideResponseData[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'href'), 'Required key "CreateApprovalDecideResponseData[href]" is missing from JSON.');
+        assert(json[r'href'] != null, 'Required key "CreateApprovalDecideResponseData[href]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "CreateApprovalDecideResponseData[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreateApprovalDecideResponseData[kind]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateApprovalDecideResponseData(
-        id: mapValueOfType<String>(json, r'id'),
-        title: mapValueOfType<String>(json, r'title'),
+        id: mapValueOfType<String>(json, r'id')!,
+        title: mapValueOfType<String>(json, r'title')!,
         body: mapValueOfType<String>(json, r'body'),
-        subject: CreateApprovalDecideResponseDataOneOfSubject.fromJson(json[r'subject']),
+        subject: CreateApprovalDecideResponseDataOneOfSubject.fromJson(json[r'subject'])!,
         proposed: CreateApprovalDecideResponseDataOneOfProposed.fromJson(json[r'proposed']),
-        state: CreateApprovalDecideResponseDataStateEnum.fromJson(json[r'state']),
+        state: CreateApprovalDecideResponseDataStateEnum.fromJson(json[r'state'])!,
         outcome: CreateApprovalDecideResponseDataOutcomeEnum.fromJson(json[r'outcome']),
-        sourceStatus: mapValueOfType<String>(json, r'sourceStatus'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        sourceStatus: mapValueOfType<String>(json, r'sourceStatus')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
         decidedAt: mapValueOfType<String>(json, r'decidedAt'),
         expiresAt: mapValueOfType<String>(json, r'expiresAt'),
-        href: mapValueOfType<String>(json, r'href'),
-        kind: mapValueOfType<String>(json, r'kind'),
+        href: mapValueOfType<String>(json, r'href')!,
+        kind: mapValueOfType<String>(json, r'kind')!,
         workflow: ListWorkflowApprovalsItem.fromJson(json[r'workflow']),
         reprice: CreateApprovalDecideResponseDataOneOf1Reprice.fromJson(json[r'reprice']),
         detectedEvent: CreateApprovalDecideResponseDataOneOf2DetectedEvent.fromJson(json[r'detectedEvent']),
@@ -174,68 +232,95 @@ class CreateApprovalDecideResponseData {
     return null;
   }
 
-  static List<CreateApprovalDecideResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateApprovalDecideResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateApprovalDecideResponseData>[];
+  static List<CreateApprovalDecideResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateApprovalDecideResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateApprovalDecideResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateApprovalDecideResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateApprovalDecideResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateApprovalDecideResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateApprovalDecideResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateApprovalDecideResponseData-objects as value to a dart map
-  static Map<String, List<CreateApprovalDecideResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateApprovalDecideResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateApprovalDecideResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateApprovalDecideResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateApprovalDecideResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'title',
+    'subject',
+    'state',
+    'sourceStatus',
+    'createdAt',
+    'href',
+    'kind',
+  };
 }
 
 
-class CreateApprovalDecideResponseDataStateEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateApprovalDecideResponseDataStateEnum._(this.value);
+enum CreateApprovalDecideResponseDataStateEnum {
+  pending._(r'pending'),
+  decided._(r'decided'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateApprovalDecideResponseDataStateEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const pending = CreateApprovalDecideResponseDataStateEnum._(r'pending');
-  static const decided = CreateApprovalDecideResponseDataStateEnum._(r'decided');
+  /// Returns the instance of [CreateApprovalDecideResponseDataStateEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateApprovalDecideResponseDataStateEnum? fromJson(dynamic value) => CreateApprovalDecideResponseDataStateEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateApprovalDecideResponseDataStateEnum].
-  static const values = <CreateApprovalDecideResponseDataStateEnum>[
-    pending,
-    decided,
-  ];
-
-  static CreateApprovalDecideResponseDataStateEnum fromJson(dynamic value) =>
-    CreateApprovalDecideResponseDataStateEnumTypeTransformer().decode(value);
-
-  static List<CreateApprovalDecideResponseDataStateEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateApprovalDecideResponseDataStateEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateApprovalDecideResponseDataStateEnum>[];
+  /// Returns a [List] containing instances of [CreateApprovalDecideResponseDataStateEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateApprovalDecideResponseDataStateEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateApprovalDecideResponseDataStateEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateApprovalDecideResponseDataStateEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateApprovalDecideResponseDataStateEnum] to String,
@@ -245,9 +330,10 @@ class CreateApprovalDecideResponseDataStateEnumTypeTransformer {
 
   const CreateApprovalDecideResponseDataStateEnumTypeTransformer._();
 
-  String encode(CreateApprovalDecideResponseDataStateEnum data) => data.value;
+  String encode(CreateApprovalDecideResponseDataStateEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateApprovalDecideResponseDataStateEnum.
+  /// Returns the instance of [CreateApprovalDecideResponseDataStateEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -255,13 +341,16 @@ class CreateApprovalDecideResponseDataStateEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateApprovalDecideResponseDataStateEnum decode(dynamic data, {bool allowNull}) {
+  CreateApprovalDecideResponseDataStateEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateApprovalDecideResponseDataStateEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'pending': return CreateApprovalDecideResponseDataStateEnum.pending;
         case r'decided': return CreateApprovalDecideResponseDataStateEnum.decided;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -269,42 +358,48 @@ class CreateApprovalDecideResponseDataStateEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateApprovalDecideResponseDataStateEnumTypeTransformer] instance.
-  static CreateApprovalDecideResponseDataStateEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateApprovalDecideResponseDataStateEnumTypeTransformer? _instance;
 }
 
 
 /// Null while pending.
-class CreateApprovalDecideResponseDataOutcomeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateApprovalDecideResponseDataOutcomeEnum._(this.value);
+enum CreateApprovalDecideResponseDataOutcomeEnum {
+  expired._(r'expired'),
+  approved._(r'approved'),
+  rejected._(r'rejected'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateApprovalDecideResponseDataOutcomeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const expired = CreateApprovalDecideResponseDataOutcomeEnum._(r'expired');
-  static const rejected = CreateApprovalDecideResponseDataOutcomeEnum._(r'rejected');
-  static const approved = CreateApprovalDecideResponseDataOutcomeEnum._(r'approved');
+  /// Returns the instance of [CreateApprovalDecideResponseDataOutcomeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateApprovalDecideResponseDataOutcomeEnum? fromJson(dynamic value) => CreateApprovalDecideResponseDataOutcomeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateApprovalDecideResponseDataOutcomeEnum].
-  static const values = <CreateApprovalDecideResponseDataOutcomeEnum>[
-    expired,
-    rejected,
-    approved,
-  ];
-
-  static CreateApprovalDecideResponseDataOutcomeEnum fromJson(dynamic value) =>
-    CreateApprovalDecideResponseDataOutcomeEnumTypeTransformer().decode(value);
-
-  static List<CreateApprovalDecideResponseDataOutcomeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateApprovalDecideResponseDataOutcomeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateApprovalDecideResponseDataOutcomeEnum>[];
+  /// Returns a [List] containing instances of [CreateApprovalDecideResponseDataOutcomeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateApprovalDecideResponseDataOutcomeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateApprovalDecideResponseDataOutcomeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateApprovalDecideResponseDataOutcomeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateApprovalDecideResponseDataOutcomeEnum] to String,
@@ -314,9 +409,10 @@ class CreateApprovalDecideResponseDataOutcomeEnumTypeTransformer {
 
   const CreateApprovalDecideResponseDataOutcomeEnumTypeTransformer._();
 
-  String encode(CreateApprovalDecideResponseDataOutcomeEnum data) => data.value;
+  String encode(CreateApprovalDecideResponseDataOutcomeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateApprovalDecideResponseDataOutcomeEnum.
+  /// Returns the instance of [CreateApprovalDecideResponseDataOutcomeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -324,14 +420,17 @@ class CreateApprovalDecideResponseDataOutcomeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateApprovalDecideResponseDataOutcomeEnum decode(dynamic data, {bool allowNull}) {
+  CreateApprovalDecideResponseDataOutcomeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateApprovalDecideResponseDataOutcomeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'expired': return CreateApprovalDecideResponseDataOutcomeEnum.expired;
-        case r'rejected': return CreateApprovalDecideResponseDataOutcomeEnum.rejected;
         case r'approved': return CreateApprovalDecideResponseDataOutcomeEnum.approved;
+        case r'rejected': return CreateApprovalDecideResponseDataOutcomeEnum.rejected;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -339,8 +438,8 @@ class CreateApprovalDecideResponseDataOutcomeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateApprovalDecideResponseDataOutcomeEnumTypeTransformer] instance.
-  static CreateApprovalDecideResponseDataOutcomeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateApprovalDecideResponseDataOutcomeEnumTypeTransformer? _instance;
 }
 
 

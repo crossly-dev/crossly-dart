@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateVaultReceiptTokenConfirmResponse {
   /// Returns a new [CreateVaultReceiptTokenConfirmResponse] instance.
   CreateVaultReceiptTokenConfirmResponse({
-    @required this.token,
-    @required this.confirmed,
+    required this.token,
+    required this.confirmed,
   });
 
   CreateVaultReceiptTokenConfirmResponseToken token;
@@ -23,69 +23,95 @@ class CreateVaultReceiptTokenConfirmResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultReceiptTokenConfirmResponse &&
-     other.token == token &&
-     other.confirmed == confirmed;
+    other.token == token &&
+    other.confirmed == confirmed;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (token == null ? 0 : token.hashCode) +
-    (confirmed == null ? 0 : confirmed.hashCode);
+    // ignore: unnecessary_parenthesis
+    (token.hashCode) +
+    (confirmed.hashCode);
 
   @override
   String toString() => 'CreateVaultReceiptTokenConfirmResponse[token=$token, confirmed=$confirmed]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'token'] = token;
-      json[r'confirmed'] = confirmed;
+      json[r'token'] = this.token;
+      json[r'confirmed'] = this.confirmed;
     return json;
   }
 
   /// Returns a new [CreateVaultReceiptTokenConfirmResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultReceiptTokenConfirmResponse fromJson(dynamic value) {
+  static CreateVaultReceiptTokenConfirmResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'token'), 'Required key "CreateVaultReceiptTokenConfirmResponse[token]" is missing from JSON.');
+        assert(json[r'token'] != null, 'Required key "CreateVaultReceiptTokenConfirmResponse[token]" has a null value in JSON.');
+        assert(json.containsKey(r'confirmed'), 'Required key "CreateVaultReceiptTokenConfirmResponse[confirmed]" is missing from JSON.');
+        assert(json[r'confirmed'] != null, 'Required key "CreateVaultReceiptTokenConfirmResponse[confirmed]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultReceiptTokenConfirmResponse(
-        token: CreateVaultReceiptTokenConfirmResponseToken.fromJson(json[r'token']),
-        confirmed: mapValueOfType<bool>(json, r'confirmed'),
+        token: CreateVaultReceiptTokenConfirmResponseToken.fromJson(json[r'token'])!,
+        confirmed: mapValueOfType<bool>(json, r'confirmed')!,
       );
     }
     return null;
   }
 
-  static List<CreateVaultReceiptTokenConfirmResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultReceiptTokenConfirmResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultReceiptTokenConfirmResponse>[];
+  static List<CreateVaultReceiptTokenConfirmResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultReceiptTokenConfirmResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultReceiptTokenConfirmResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultReceiptTokenConfirmResponse> mapFromJson(dynamic json) {
     final map = <String, CreateVaultReceiptTokenConfirmResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultReceiptTokenConfirmResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultReceiptTokenConfirmResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultReceiptTokenConfirmResponse-objects as value to a dart map
-  static Map<String, List<CreateVaultReceiptTokenConfirmResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultReceiptTokenConfirmResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultReceiptTokenConfirmResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultReceiptTokenConfirmResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultReceiptTokenConfirmResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'token',
+    'confirmed',
+  };
 }
 

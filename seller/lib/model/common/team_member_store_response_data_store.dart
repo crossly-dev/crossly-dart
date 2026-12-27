@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,88 +13,116 @@ part of openapi.api;
 class TeamMemberStoreResponseDataStore {
   /// Returns a new [TeamMemberStoreResponseDataStore] instance.
   TeamMemberStoreResponseDataStore({
-    @required this.key,
+    required this.key,
     this.storefrontId,
-    @required this.name,
+    required this.name,
   });
 
   String key;
 
-  String storefrontId;
+  String? storefrontId;
 
   String name;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is TeamMemberStoreResponseDataStore &&
-     other.key == key &&
-     other.storefrontId == storefrontId &&
-     other.name == name;
+    other.key == key &&
+    other.storefrontId == storefrontId &&
+    other.name == name;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (name == null ? 0 : name.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (name.hashCode);
 
   @override
   String toString() => 'TeamMemberStoreResponseDataStore[key=$key, storefrontId=$storefrontId, name=$name]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+      json[r'key'] = this.key;
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-      json[r'name'] = name;
+      json[r'name'] = this.name;
     return json;
   }
 
   /// Returns a new [TeamMemberStoreResponseDataStore] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static TeamMemberStoreResponseDataStore fromJson(dynamic value) {
+  static TeamMemberStoreResponseDataStore? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "TeamMemberStoreResponseDataStore[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "TeamMemberStoreResponseDataStore[key]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "TeamMemberStoreResponseDataStore[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "TeamMemberStoreResponseDataStore[name]" has a null value in JSON.');
+        return true;
+      }());
+
       return TeamMemberStoreResponseDataStore(
-        key: mapValueOfType<String>(json, r'key'),
+        key: mapValueOfType<String>(json, r'key')!,
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        name: mapValueOfType<String>(json, r'name'),
+        name: mapValueOfType<String>(json, r'name')!,
       );
     }
     return null;
   }
 
-  static List<TeamMemberStoreResponseDataStore> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(TeamMemberStoreResponseDataStore.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <TeamMemberStoreResponseDataStore>[];
+  static List<TeamMemberStoreResponseDataStore> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <TeamMemberStoreResponseDataStore>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = TeamMemberStoreResponseDataStore.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, TeamMemberStoreResponseDataStore> mapFromJson(dynamic json) {
     final map = <String, TeamMemberStoreResponseDataStore>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = TeamMemberStoreResponseDataStore.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = TeamMemberStoreResponseDataStore.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of TeamMemberStoreResponseDataStore-objects as value to a dart map
-  static Map<String, List<TeamMemberStoreResponseDataStore>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<TeamMemberStoreResponseDataStore>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<TeamMemberStoreResponseDataStore>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = TeamMemberStoreResponseDataStore.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = TeamMemberStoreResponseDataStore.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'name',
+  };
 }
 

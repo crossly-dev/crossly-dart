@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,14 +14,14 @@ class GetWorldMarketResponseDataSale {
   /// Returns a new [GetWorldMarketResponseDataSale] instance.
   GetWorldMarketResponseDataSale({
     this.listingId,
-    @required this.priceCents,
-    @required this.per,
-    @required this.seller,
+    required this.priceCents,
+    required this.per,
+    required this.seller,
     this.upkeepWeeklyCents,
   });
 
   /// deed listing id, lease id, street listing id, or null for Crossly's vacant plot.
-  String listingId;
+  String? listingId;
 
   num priceCents;
 
@@ -30,38 +30,42 @@ class GetWorldMarketResponseDataSale {
   GetWorldMarketResponseDataSaleSellerEnum seller;
 
   /// Plot maintenance after a purchase / a street's weekly upkeep, cents a week.
-  num upkeepWeeklyCents;
+  num? upkeepWeeklyCents;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldMarketResponseDataSale &&
-     other.listingId == listingId &&
-     other.priceCents == priceCents &&
-     other.per == per &&
-     other.seller == seller &&
-     other.upkeepWeeklyCents == upkeepWeeklyCents;
+    other.listingId == listingId &&
+    other.priceCents == priceCents &&
+    other.per == per &&
+    other.seller == seller &&
+    other.upkeepWeeklyCents == upkeepWeeklyCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (listingId == null ? 0 : listingId.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (per == null ? 0 : per.hashCode) +
-    (seller == null ? 0 : seller.hashCode) +
-    (upkeepWeeklyCents == null ? 0 : upkeepWeeklyCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (listingId == null ? 0 : listingId!.hashCode) +
+    (priceCents.hashCode) +
+    (per.hashCode) +
+    (seller.hashCode) +
+    (upkeepWeeklyCents == null ? 0 : upkeepWeeklyCents!.hashCode);
 
   @override
   String toString() => 'GetWorldMarketResponseDataSale[listingId=$listingId, priceCents=$priceCents, per=$per, seller=$seller, upkeepWeeklyCents=$upkeepWeeklyCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (listingId != null) {
-      json[r'listingId'] = listingId;
+    if (this.listingId != null) {
+      json[r'listingId'] = this.listingId;
+    } else {
+      json[r'listingId'] = null;
     }
-      json[r'priceCents'] = priceCents;
-      json[r'per'] = per;
-      json[r'seller'] = seller;
-    if (upkeepWeeklyCents != null) {
-      json[r'upkeepWeeklyCents'] = upkeepWeeklyCents;
+      json[r'priceCents'] = this.priceCents;
+      json[r'per'] = this.per;
+      json[r'seller'] = this.seller;
+    if (this.upkeepWeeklyCents != null) {
+      json[r'upkeepWeeklyCents'] = this.upkeepWeeklyCents;
+    } else {
+      json[r'upkeepWeeklyCents'] = null;
     }
     return json;
   }
@@ -69,86 +73,120 @@ class GetWorldMarketResponseDataSale {
   /// Returns a new [GetWorldMarketResponseDataSale] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldMarketResponseDataSale fromJson(dynamic value) {
+  static GetWorldMarketResponseDataSale? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'priceCents'), 'Required key "GetWorldMarketResponseDataSale[priceCents]" is missing from JSON.');
+        assert(json[r'priceCents'] != null, 'Required key "GetWorldMarketResponseDataSale[priceCents]" has a null value in JSON.');
+        assert(json.containsKey(r'per'), 'Required key "GetWorldMarketResponseDataSale[per]" is missing from JSON.');
+        assert(json[r'per'] != null, 'Required key "GetWorldMarketResponseDataSale[per]" has a null value in JSON.');
+        assert(json.containsKey(r'seller'), 'Required key "GetWorldMarketResponseDataSale[seller]" is missing from JSON.');
+        assert(json[r'seller'] != null, 'Required key "GetWorldMarketResponseDataSale[seller]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldMarketResponseDataSale(
         listingId: mapValueOfType<String>(json, r'listingId'),
-        priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
-        per: GetWorldMarketResponseDataSalePerEnum.fromJson(json[r'per']),
-        seller: GetWorldMarketResponseDataSaleSellerEnum.fromJson(json[r'seller']),
+        priceCents: num.parse('${json[r'priceCents']}'),
+        per: GetWorldMarketResponseDataSalePerEnum.fromJson(json[r'per'])!,
+        seller: GetWorldMarketResponseDataSaleSellerEnum.fromJson(json[r'seller'])!,
         upkeepWeeklyCents: json[r'upkeepWeeklyCents'] == null
-          ? null
-          : num.parse(json[r'upkeepWeeklyCents'].toString()),
+            ? null
+            : num.parse('${json[r'upkeepWeeklyCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetWorldMarketResponseDataSale> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldMarketResponseDataSale.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldMarketResponseDataSale>[];
+  static List<GetWorldMarketResponseDataSale> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldMarketResponseDataSale>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldMarketResponseDataSale.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldMarketResponseDataSale> mapFromJson(dynamic json) {
     final map = <String, GetWorldMarketResponseDataSale>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldMarketResponseDataSale.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldMarketResponseDataSale.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldMarketResponseDataSale-objects as value to a dart map
-  static Map<String, List<GetWorldMarketResponseDataSale>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldMarketResponseDataSale>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldMarketResponseDataSale>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldMarketResponseDataSale.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldMarketResponseDataSale.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'priceCents',
+    'per',
+    'seller',
+  };
 }
 
 
-class GetWorldMarketResponseDataSalePerEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldMarketResponseDataSalePerEnum._(this.value);
+enum GetWorldMarketResponseDataSalePerEnum {
+  week._(r'week'),
+  once._(r'once'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldMarketResponseDataSalePerEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const week = GetWorldMarketResponseDataSalePerEnum._(r'week');
-  static const once = GetWorldMarketResponseDataSalePerEnum._(r'once');
+  /// Returns the instance of [GetWorldMarketResponseDataSalePerEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldMarketResponseDataSalePerEnum? fromJson(dynamic value) => GetWorldMarketResponseDataSalePerEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldMarketResponseDataSalePerEnum].
-  static const values = <GetWorldMarketResponseDataSalePerEnum>[
-    week,
-    once,
-  ];
-
-  static GetWorldMarketResponseDataSalePerEnum fromJson(dynamic value) =>
-    GetWorldMarketResponseDataSalePerEnumTypeTransformer().decode(value);
-
-  static List<GetWorldMarketResponseDataSalePerEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldMarketResponseDataSalePerEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldMarketResponseDataSalePerEnum>[];
+  /// Returns a [List] containing instances of [GetWorldMarketResponseDataSalePerEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldMarketResponseDataSalePerEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldMarketResponseDataSalePerEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldMarketResponseDataSalePerEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldMarketResponseDataSalePerEnum] to String,
@@ -158,9 +196,10 @@ class GetWorldMarketResponseDataSalePerEnumTypeTransformer {
 
   const GetWorldMarketResponseDataSalePerEnumTypeTransformer._();
 
-  String encode(GetWorldMarketResponseDataSalePerEnum data) => data.value;
+  String encode(GetWorldMarketResponseDataSalePerEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldMarketResponseDataSalePerEnum.
+  /// Returns the instance of [GetWorldMarketResponseDataSalePerEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -168,13 +207,16 @@ class GetWorldMarketResponseDataSalePerEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldMarketResponseDataSalePerEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldMarketResponseDataSalePerEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldMarketResponseDataSalePerEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'week': return GetWorldMarketResponseDataSalePerEnum.week;
         case r'once': return GetWorldMarketResponseDataSalePerEnum.once;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -182,40 +224,47 @@ class GetWorldMarketResponseDataSalePerEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldMarketResponseDataSalePerEnumTypeTransformer] instance.
-  static GetWorldMarketResponseDataSalePerEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldMarketResponseDataSalePerEnumTypeTransformer? _instance;
 }
 
 
 
-class GetWorldMarketResponseDataSaleSellerEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldMarketResponseDataSaleSellerEnum._(this.value);
+enum GetWorldMarketResponseDataSaleSellerEnum {
+  crossly._(r'crossly'),
+  owner._(r'owner'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldMarketResponseDataSaleSellerEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const crossly = GetWorldMarketResponseDataSaleSellerEnum._(r'crossly');
-  static const owner = GetWorldMarketResponseDataSaleSellerEnum._(r'owner');
+  /// Returns the instance of [GetWorldMarketResponseDataSaleSellerEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldMarketResponseDataSaleSellerEnum? fromJson(dynamic value) => GetWorldMarketResponseDataSaleSellerEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldMarketResponseDataSaleSellerEnum].
-  static const values = <GetWorldMarketResponseDataSaleSellerEnum>[
-    crossly,
-    owner,
-  ];
-
-  static GetWorldMarketResponseDataSaleSellerEnum fromJson(dynamic value) =>
-    GetWorldMarketResponseDataSaleSellerEnumTypeTransformer().decode(value);
-
-  static List<GetWorldMarketResponseDataSaleSellerEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldMarketResponseDataSaleSellerEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldMarketResponseDataSaleSellerEnum>[];
+  /// Returns a [List] containing instances of [GetWorldMarketResponseDataSaleSellerEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldMarketResponseDataSaleSellerEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldMarketResponseDataSaleSellerEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldMarketResponseDataSaleSellerEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldMarketResponseDataSaleSellerEnum] to String,
@@ -225,9 +274,10 @@ class GetWorldMarketResponseDataSaleSellerEnumTypeTransformer {
 
   const GetWorldMarketResponseDataSaleSellerEnumTypeTransformer._();
 
-  String encode(GetWorldMarketResponseDataSaleSellerEnum data) => data.value;
+  String encode(GetWorldMarketResponseDataSaleSellerEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldMarketResponseDataSaleSellerEnum.
+  /// Returns the instance of [GetWorldMarketResponseDataSaleSellerEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -235,13 +285,16 @@ class GetWorldMarketResponseDataSaleSellerEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldMarketResponseDataSaleSellerEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldMarketResponseDataSaleSellerEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldMarketResponseDataSaleSellerEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'crossly': return GetWorldMarketResponseDataSaleSellerEnum.crossly;
         case r'owner': return GetWorldMarketResponseDataSaleSellerEnum.owner;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -249,8 +302,8 @@ class GetWorldMarketResponseDataSaleSellerEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldMarketResponseDataSaleSellerEnumTypeTransformer] instance.
-  static GetWorldMarketResponseDataSaleSellerEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldMarketResponseDataSaleSellerEnumTypeTransformer? _instance;
 }
 
 

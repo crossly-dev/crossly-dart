@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class GetHomeResponseLayoutRef {
   /// Returns a new [GetHomeResponseLayoutRef] instance.
   GetHomeResponseLayoutRef({
-    @required this.kind,
-    @required this.id,
+    required this.kind,
+    required this.id,
   });
 
   GetHomeResponseLayoutRefKindEnum kind;
@@ -23,111 +23,139 @@ class GetHomeResponseLayoutRef {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetHomeResponseLayoutRef &&
-     other.kind == kind &&
-     other.id == id;
+    other.kind == kind &&
+    other.id == id;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (id == null ? 0 : id.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (id.hashCode);
 
   @override
   String toString() => 'GetHomeResponseLayoutRef[kind=$kind, id=$id]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-      json[r'id'] = id;
+      json[r'kind'] = this.kind;
+      json[r'id'] = this.id;
     return json;
   }
 
   /// Returns a new [GetHomeResponseLayoutRef] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetHomeResponseLayoutRef fromJson(dynamic value) {
+  static GetHomeResponseLayoutRef? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "GetHomeResponseLayoutRef[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetHomeResponseLayoutRef[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "GetHomeResponseLayoutRef[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetHomeResponseLayoutRef[id]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetHomeResponseLayoutRef(
-        kind: GetHomeResponseLayoutRefKindEnum.fromJson(json[r'kind']),
-        id: mapValueOfType<String>(json, r'id'),
+        kind: GetHomeResponseLayoutRefKindEnum.fromJson(json[r'kind'])!,
+        id: mapValueOfType<String>(json, r'id')!,
       );
     }
     return null;
   }
 
-  static List<GetHomeResponseLayoutRef> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetHomeResponseLayoutRef.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetHomeResponseLayoutRef>[];
+  static List<GetHomeResponseLayoutRef> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetHomeResponseLayoutRef>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetHomeResponseLayoutRef.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetHomeResponseLayoutRef> mapFromJson(dynamic json) {
     final map = <String, GetHomeResponseLayoutRef>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetHomeResponseLayoutRef.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetHomeResponseLayoutRef.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetHomeResponseLayoutRef-objects as value to a dart map
-  static Map<String, List<GetHomeResponseLayoutRef>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetHomeResponseLayoutRef>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetHomeResponseLayoutRef>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetHomeResponseLayoutRef.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetHomeResponseLayoutRef.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'id',
+  };
 }
 
 
-class GetHomeResponseLayoutRefKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetHomeResponseLayoutRefKindEnum._(this.value);
+enum GetHomeResponseLayoutRefKindEnum {
+  vault._(r'vault'),
+  token._(r'token'),
+  inventory._(r'inventory'),
+  portal._(r'portal'),
+  purchase._(r'purchase'),
+  nft._(r'nft'),
+  portfolio._(r'portfolio'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetHomeResponseLayoutRefKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const vault = GetHomeResponseLayoutRefKindEnum._(r'vault');
-  static const token = GetHomeResponseLayoutRefKindEnum._(r'token');
-  static const inventory = GetHomeResponseLayoutRefKindEnum._(r'inventory');
-  static const portal = GetHomeResponseLayoutRefKindEnum._(r'portal');
-  static const purchase = GetHomeResponseLayoutRefKindEnum._(r'purchase');
-  static const nft = GetHomeResponseLayoutRefKindEnum._(r'nft');
-  static const portfolio = GetHomeResponseLayoutRefKindEnum._(r'portfolio');
+  /// Returns the instance of [GetHomeResponseLayoutRefKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetHomeResponseLayoutRefKindEnum? fromJson(dynamic value) => GetHomeResponseLayoutRefKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetHomeResponseLayoutRefKindEnum].
-  static const values = <GetHomeResponseLayoutRefKindEnum>[
-    vault,
-    token,
-    inventory,
-    portal,
-    purchase,
-    nft,
-    portfolio,
-  ];
-
-  static GetHomeResponseLayoutRefKindEnum fromJson(dynamic value) =>
-    GetHomeResponseLayoutRefKindEnumTypeTransformer().decode(value);
-
-  static List<GetHomeResponseLayoutRefKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetHomeResponseLayoutRefKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetHomeResponseLayoutRefKindEnum>[];
+  /// Returns a [List] containing instances of [GetHomeResponseLayoutRefKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetHomeResponseLayoutRefKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetHomeResponseLayoutRefKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetHomeResponseLayoutRefKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetHomeResponseLayoutRefKindEnum] to String,
@@ -137,9 +165,10 @@ class GetHomeResponseLayoutRefKindEnumTypeTransformer {
 
   const GetHomeResponseLayoutRefKindEnumTypeTransformer._();
 
-  String encode(GetHomeResponseLayoutRefKindEnum data) => data.value;
+  String encode(GetHomeResponseLayoutRefKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetHomeResponseLayoutRefKindEnum.
+  /// Returns the instance of [GetHomeResponseLayoutRefKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -147,9 +176,12 @@ class GetHomeResponseLayoutRefKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetHomeResponseLayoutRefKindEnum decode(dynamic data, {bool allowNull}) {
+  GetHomeResponseLayoutRefKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetHomeResponseLayoutRefKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'vault': return GetHomeResponseLayoutRefKindEnum.vault;
         case r'token': return GetHomeResponseLayoutRefKindEnum.token;
         case r'inventory': return GetHomeResponseLayoutRefKindEnum.inventory;
@@ -158,7 +190,7 @@ class GetHomeResponseLayoutRefKindEnumTypeTransformer {
         case r'nft': return GetHomeResponseLayoutRefKindEnum.nft;
         case r'portfolio': return GetHomeResponseLayoutRefKindEnum.portfolio;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -166,8 +198,8 @@ class GetHomeResponseLayoutRefKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetHomeResponseLayoutRefKindEnumTypeTransformer] instance.
-  static GetHomeResponseLayoutRefKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetHomeResponseLayoutRefKindEnumTypeTransformer? _instance;
 }
 
 

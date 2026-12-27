@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,130 +13,160 @@ part of openapi.api;
 class GetDiscountOfferRuleResponseDataWorkflows {
   /// Returns a new [GetDiscountOfferRuleResponseDataWorkflows] instance.
   GetDiscountOfferRuleResponseDataWorkflows({
-    @required this.platform,
+    required this.platform,
     this.workflowId,
-    @required this.active,
+    required this.active,
   });
 
   GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum platform;
 
-  String workflowId;
+  String? workflowId;
 
   bool active;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetDiscountOfferRuleResponseDataWorkflows &&
-     other.platform == platform &&
-     other.workflowId == workflowId &&
-     other.active == active;
+    other.platform == platform &&
+    other.workflowId == workflowId &&
+    other.active == active;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (platform == null ? 0 : platform.hashCode) +
-    (workflowId == null ? 0 : workflowId.hashCode) +
-    (active == null ? 0 : active.hashCode);
+    // ignore: unnecessary_parenthesis
+    (platform.hashCode) +
+    (workflowId == null ? 0 : workflowId!.hashCode) +
+    (active.hashCode);
 
   @override
   String toString() => 'GetDiscountOfferRuleResponseDataWorkflows[platform=$platform, workflowId=$workflowId, active=$active]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'platform'] = platform;
-    if (workflowId != null) {
-      json[r'workflowId'] = workflowId;
+      json[r'platform'] = this.platform;
+    if (this.workflowId != null) {
+      json[r'workflowId'] = this.workflowId;
+    } else {
+      json[r'workflowId'] = null;
     }
-      json[r'active'] = active;
+      json[r'active'] = this.active;
     return json;
   }
 
   /// Returns a new [GetDiscountOfferRuleResponseDataWorkflows] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetDiscountOfferRuleResponseDataWorkflows fromJson(dynamic value) {
+  static GetDiscountOfferRuleResponseDataWorkflows? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'platform'), 'Required key "GetDiscountOfferRuleResponseDataWorkflows[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "GetDiscountOfferRuleResponseDataWorkflows[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'active'), 'Required key "GetDiscountOfferRuleResponseDataWorkflows[active]" is missing from JSON.');
+        assert(json[r'active'] != null, 'Required key "GetDiscountOfferRuleResponseDataWorkflows[active]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetDiscountOfferRuleResponseDataWorkflows(
-        platform: GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum.fromJson(json[r'platform']),
+        platform: GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum.fromJson(json[r'platform'])!,
         workflowId: mapValueOfType<String>(json, r'workflowId'),
-        active: mapValueOfType<bool>(json, r'active'),
+        active: mapValueOfType<bool>(json, r'active')!,
       );
     }
     return null;
   }
 
-  static List<GetDiscountOfferRuleResponseDataWorkflows> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDiscountOfferRuleResponseDataWorkflows.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDiscountOfferRuleResponseDataWorkflows>[];
+  static List<GetDiscountOfferRuleResponseDataWorkflows> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDiscountOfferRuleResponseDataWorkflows>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDiscountOfferRuleResponseDataWorkflows.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetDiscountOfferRuleResponseDataWorkflows> mapFromJson(dynamic json) {
     final map = <String, GetDiscountOfferRuleResponseDataWorkflows>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetDiscountOfferRuleResponseDataWorkflows.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetDiscountOfferRuleResponseDataWorkflows.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetDiscountOfferRuleResponseDataWorkflows-objects as value to a dart map
-  static Map<String, List<GetDiscountOfferRuleResponseDataWorkflows>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetDiscountOfferRuleResponseDataWorkflows>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetDiscountOfferRuleResponseDataWorkflows>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetDiscountOfferRuleResponseDataWorkflows.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetDiscountOfferRuleResponseDataWorkflows.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'platform',
+    'active',
+  };
 }
 
 
-class GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum._(this.value);
+enum GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum {
+  ebay._(r'ebay'),
+  crossly._(r'crossly'),
+  poshmark._(r'poshmark'),
+  mercari._(r'mercari'),
+  depop._(r'depop'),
+  grailed._(r'grailed'),
+  vestiaire._(r'vestiaire'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ebay = GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum._(r'ebay');
-  static const poshmark = GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum._(r'poshmark');
-  static const mercari = GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum._(r'mercari');
-  static const depop = GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum._(r'depop');
-  static const grailed = GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum._(r'grailed');
-  static const vestiaire = GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum._(r'vestiaire');
-  static const crossly = GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum._(r'crossly');
+  /// Returns the instance of [GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum? fromJson(dynamic value) => GetDiscountOfferRuleResponseDataWorkflowsPlatformEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum].
-  static const values = <GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum>[
-    ebay,
-    poshmark,
-    mercari,
-    depop,
-    grailed,
-    vestiaire,
-    crossly,
-  ];
-
-  static GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum fromJson(dynamic value) =>
-    GetDiscountOfferRuleResponseDataWorkflowsPlatformEnumTypeTransformer().decode(value);
-
-  static List<GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum>[];
+  /// Returns a [List] containing instances of [GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum] to String,
@@ -146,9 +176,10 @@ class GetDiscountOfferRuleResponseDataWorkflowsPlatformEnumTypeTransformer {
 
   const GetDiscountOfferRuleResponseDataWorkflowsPlatformEnumTypeTransformer._();
 
-  String encode(GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum data) => data.value;
+  String encode(GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum.
+  /// Returns the instance of [GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -156,18 +187,21 @@ class GetDiscountOfferRuleResponseDataWorkflowsPlatformEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum decode(dynamic data, {bool allowNull}) {
+  GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ebay': return GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum.ebay;
+        case r'crossly': return GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum.crossly;
         case r'poshmark': return GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum.poshmark;
         case r'mercari': return GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum.mercari;
         case r'depop': return GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum.depop;
         case r'grailed': return GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum.grailed;
         case r'vestiaire': return GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum.vestiaire;
-        case r'crossly': return GetDiscountOfferRuleResponseDataWorkflowsPlatformEnum.crossly;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -175,8 +209,8 @@ class GetDiscountOfferRuleResponseDataWorkflowsPlatformEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetDiscountOfferRuleResponseDataWorkflowsPlatformEnumTypeTransformer] instance.
-  static GetDiscountOfferRuleResponseDataWorkflowsPlatformEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetDiscountOfferRuleResponseDataWorkflowsPlatformEnumTypeTransformer? _instance;
 }
 
 

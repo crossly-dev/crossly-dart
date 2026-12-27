@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateOrderBulkMarkCompletedResponse {
   /// Returns a new [CreateOrderBulkMarkCompletedResponse] instance.
   CreateOrderBulkMarkCompletedResponse({
-    @required this.updated,
-    @required this.skipped,
+    required this.updated,
+    required this.skipped,
     this.results = const [],
   });
 
@@ -26,77 +26,102 @@ class CreateOrderBulkMarkCompletedResponse {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateOrderBulkMarkCompletedResponse &&
-     other.updated == updated &&
-     other.skipped == skipped &&
-     other.results == results;
+    other.updated == updated &&
+    other.skipped == skipped &&
+    _deepEquality.equals(other.results, results);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (updated == null ? 0 : updated.hashCode) +
-    (skipped == null ? 0 : skipped.hashCode) +
-    (results == null ? 0 : results.hashCode);
+    // ignore: unnecessary_parenthesis
+    (updated.hashCode) +
+    (skipped.hashCode) +
+    (results.hashCode);
 
   @override
   String toString() => 'CreateOrderBulkMarkCompletedResponse[updated=$updated, skipped=$skipped, results=$results]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'updated'] = updated;
-      json[r'skipped'] = skipped;
-      json[r'results'] = results;
+      json[r'updated'] = this.updated;
+      json[r'skipped'] = this.skipped;
+      json[r'results'] = this.results;
     return json;
   }
 
   /// Returns a new [CreateOrderBulkMarkCompletedResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateOrderBulkMarkCompletedResponse fromJson(dynamic value) {
+  static CreateOrderBulkMarkCompletedResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'updated'), 'Required key "CreateOrderBulkMarkCompletedResponse[updated]" is missing from JSON.');
+        assert(json[r'updated'] != null, 'Required key "CreateOrderBulkMarkCompletedResponse[updated]" has a null value in JSON.');
+        assert(json.containsKey(r'skipped'), 'Required key "CreateOrderBulkMarkCompletedResponse[skipped]" is missing from JSON.');
+        assert(json[r'skipped'] != null, 'Required key "CreateOrderBulkMarkCompletedResponse[skipped]" has a null value in JSON.');
+        assert(json.containsKey(r'results'), 'Required key "CreateOrderBulkMarkCompletedResponse[results]" is missing from JSON.');
+        assert(json[r'results'] != null, 'Required key "CreateOrderBulkMarkCompletedResponse[results]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateOrderBulkMarkCompletedResponse(
-        updated: json[r'updated'] == null
-          ? null
-          : num.parse(json[r'updated'].toString()),
-        skipped: json[r'skipped'] == null
-          ? null
-          : num.parse(json[r'skipped'].toString()),
+        updated: num.parse('${json[r'updated']}'),
+        skipped: num.parse('${json[r'skipped']}'),
         results: CreateOrderBulkMarkCompletedResponseResults.listFromJson(json[r'results']),
       );
     }
     return null;
   }
 
-  static List<CreateOrderBulkMarkCompletedResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateOrderBulkMarkCompletedResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateOrderBulkMarkCompletedResponse>[];
+  static List<CreateOrderBulkMarkCompletedResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateOrderBulkMarkCompletedResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateOrderBulkMarkCompletedResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateOrderBulkMarkCompletedResponse> mapFromJson(dynamic json) {
     final map = <String, CreateOrderBulkMarkCompletedResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateOrderBulkMarkCompletedResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateOrderBulkMarkCompletedResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateOrderBulkMarkCompletedResponse-objects as value to a dart map
-  static Map<String, List<CreateOrderBulkMarkCompletedResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateOrderBulkMarkCompletedResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateOrderBulkMarkCompletedResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateOrderBulkMarkCompletedResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateOrderBulkMarkCompletedResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'updated',
+    'skipped',
+    'results',
+  };
 }
 

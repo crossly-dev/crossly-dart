@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -23,69 +23,95 @@ class GetWeb3BrowseResponseTop {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWeb3BrowseResponseTop &&
-     other.categories == categories &&
-     other.chains == chains;
+    _deepEquality.equals(other.categories, categories) &&
+    _deepEquality.equals(other.chains, chains);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (categories == null ? 0 : categories.hashCode) +
-    (chains == null ? 0 : chains.hashCode);
+    // ignore: unnecessary_parenthesis
+    (categories.hashCode) +
+    (chains.hashCode);
 
   @override
   String toString() => 'GetWeb3BrowseResponseTop[categories=$categories, chains=$chains]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'categories'] = categories;
-      json[r'chains'] = chains;
+      json[r'categories'] = this.categories;
+      json[r'chains'] = this.chains;
     return json;
   }
 
   /// Returns a new [GetWeb3BrowseResponseTop] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWeb3BrowseResponseTop fromJson(dynamic value) {
+  static GetWeb3BrowseResponseTop? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'categories'), 'Required key "GetWeb3BrowseResponseTop[categories]" is missing from JSON.');
+        assert(json[r'categories'] != null, 'Required key "GetWeb3BrowseResponseTop[categories]" has a null value in JSON.');
+        assert(json.containsKey(r'chains'), 'Required key "GetWeb3BrowseResponseTop[chains]" is missing from JSON.');
+        assert(json[r'chains'] != null, 'Required key "GetWeb3BrowseResponseTop[chains]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWeb3BrowseResponseTop(
-        categories: mapValueOfType<Map<String, Object>>(json, r'categories'),
-        chains: mapValueOfType<Map<String, Object>>(json, r'chains'),
+        categories: mapCastOfType<String, Object>(json, r'categories')!,
+        chains: mapCastOfType<String, Object>(json, r'chains')!,
       );
     }
     return null;
   }
 
-  static List<GetWeb3BrowseResponseTop> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWeb3BrowseResponseTop.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWeb3BrowseResponseTop>[];
+  static List<GetWeb3BrowseResponseTop> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWeb3BrowseResponseTop>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWeb3BrowseResponseTop.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWeb3BrowseResponseTop> mapFromJson(dynamic json) {
     final map = <String, GetWeb3BrowseResponseTop>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWeb3BrowseResponseTop.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWeb3BrowseResponseTop.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWeb3BrowseResponseTop-objects as value to a dart map
-  static Map<String, List<GetWeb3BrowseResponseTop>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWeb3BrowseResponseTop>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWeb3BrowseResponseTop>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWeb3BrowseResponseTop.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWeb3BrowseResponseTop.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'categories',
+    'chains',
+  };
 }
 

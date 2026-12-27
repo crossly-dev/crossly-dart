@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,59 +13,59 @@ part of openapi.api;
 class ListWorldJobBoardItem {
   /// Returns a new [ListWorldJobBoardItem] instance.
   ListWorldJobBoardItem({
-    @required this.employer,
+    required this.employer,
     this.nextShift,
-    @required this.openSeats,
+    required this.openSeats,
     this.myApplication,
-    @required this.id,
-    @required this.createdAt,
     this.description,
-    @required this.status,
+    required this.status,
+    required this.id,
+    required this.createdAt,
     this.storefrontId,
-    @required this.role,
-    @required this.title,
-    @required this.endsAt,
-    @required this.visibility,
-    @required this.target,
-    @required this.startsAt,
-    @required this.timezone,
-    @required this.recurrence,
-    @required this.checkIn,
+    required this.title,
+    required this.target,
+    required this.role,
+    required this.endsAt,
+    required this.visibility,
+    required this.startsAt,
+    required this.timezone,
+    required this.recurrence,
+    required this.checkIn,
     this.breaks,
-    @required this.pay,
-    @required this.noShow,
+    required this.pay,
+    required this.noShow,
     this.minWorkerRep,
     this.requiredBadges = const [],
-    @required this.maxStaff,
+    required this.maxStaff,
   });
 
   ListWorldJobBoardItemEmployer employer;
 
-  GetWorldWorkMineResponseDataOpenJobsNextShift nextShift;
+  GetWorldWorkMineResponseDataOpenJobsNextShift? nextShift;
 
   num openSeats;
 
-  GetWorldWorkMineResponseDataOpenJobsMyApplication myApplication;
+  GetWorldWorkMineResponseDataOpenJobsMyApplication? myApplication;
+
+  String? description;
+
+  ListWorldJobBoardItemStatusEnum status;
 
   String id;
 
   String createdAt;
 
-  String description;
-
-  ListWorldJobBoardItemStatusEnum status;
-
-  String storefrontId;
-
-  String role;
+  String? storefrontId;
 
   String title;
+
+  WorldStaffPostingResponseDataTarget target;
+
+  String role;
 
   String endsAt;
 
   ListWorldJobBoardItemVisibilityEnum visibility;
-
-  WorldStaffPostingResponseDataTarget target;
 
   String startsAt;
 
@@ -75,13 +75,13 @@ class ListWorldJobBoardItem {
 
   WorldStaffPostingResponseDataCheckIn checkIn;
 
-  WorldStaffPostingResponseDataBreaks breaks;
+  WorldStaffPostingResponseDataBreaks? breaks;
 
   WorldStaffPostingResponseDataPay pay;
 
   PenaltyRepStrikesToBlock noShow;
 
-  num minWorkerRep;
+  num? minWorkerRep;
 
   List<String> requiredBadges;
 
@@ -89,211 +89,299 @@ class ListWorldJobBoardItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWorldJobBoardItem &&
-     other.employer == employer &&
-     other.nextShift == nextShift &&
-     other.openSeats == openSeats &&
-     other.myApplication == myApplication &&
-     other.id == id &&
-     other.createdAt == createdAt &&
-     other.description == description &&
-     other.status == status &&
-     other.storefrontId == storefrontId &&
-     other.role == role &&
-     other.title == title &&
-     other.endsAt == endsAt &&
-     other.visibility == visibility &&
-     other.target == target &&
-     other.startsAt == startsAt &&
-     other.timezone == timezone &&
-     other.recurrence == recurrence &&
-     other.checkIn == checkIn &&
-     other.breaks == breaks &&
-     other.pay == pay &&
-     other.noShow == noShow &&
-     other.minWorkerRep == minWorkerRep &&
-     other.requiredBadges == requiredBadges &&
-     other.maxStaff == maxStaff;
+    other.employer == employer &&
+    other.nextShift == nextShift &&
+    other.openSeats == openSeats &&
+    other.myApplication == myApplication &&
+    other.description == description &&
+    other.status == status &&
+    other.id == id &&
+    other.createdAt == createdAt &&
+    other.storefrontId == storefrontId &&
+    other.title == title &&
+    other.target == target &&
+    other.role == role &&
+    other.endsAt == endsAt &&
+    other.visibility == visibility &&
+    other.startsAt == startsAt &&
+    other.timezone == timezone &&
+    other.recurrence == recurrence &&
+    other.checkIn == checkIn &&
+    other.breaks == breaks &&
+    other.pay == pay &&
+    other.noShow == noShow &&
+    other.minWorkerRep == minWorkerRep &&
+    _deepEquality.equals(other.requiredBadges, requiredBadges) &&
+    other.maxStaff == maxStaff;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (employer == null ? 0 : employer.hashCode) +
-    (nextShift == null ? 0 : nextShift.hashCode) +
-    (openSeats == null ? 0 : openSeats.hashCode) +
-    (myApplication == null ? 0 : myApplication.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (role == null ? 0 : role.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (endsAt == null ? 0 : endsAt.hashCode) +
-    (visibility == null ? 0 : visibility.hashCode) +
-    (target == null ? 0 : target.hashCode) +
-    (startsAt == null ? 0 : startsAt.hashCode) +
-    (timezone == null ? 0 : timezone.hashCode) +
-    (recurrence == null ? 0 : recurrence.hashCode) +
-    (checkIn == null ? 0 : checkIn.hashCode) +
-    (breaks == null ? 0 : breaks.hashCode) +
-    (pay == null ? 0 : pay.hashCode) +
-    (noShow == null ? 0 : noShow.hashCode) +
-    (minWorkerRep == null ? 0 : minWorkerRep.hashCode) +
-    (requiredBadges == null ? 0 : requiredBadges.hashCode) +
-    (maxStaff == null ? 0 : maxStaff.hashCode);
+    // ignore: unnecessary_parenthesis
+    (employer.hashCode) +
+    (nextShift == null ? 0 : nextShift!.hashCode) +
+    (openSeats.hashCode) +
+    (myApplication == null ? 0 : myApplication!.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (status.hashCode) +
+    (id.hashCode) +
+    (createdAt.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (title.hashCode) +
+    (target.hashCode) +
+    (role.hashCode) +
+    (endsAt.hashCode) +
+    (visibility.hashCode) +
+    (startsAt.hashCode) +
+    (timezone.hashCode) +
+    (recurrence.hashCode) +
+    (checkIn.hashCode) +
+    (breaks == null ? 0 : breaks!.hashCode) +
+    (pay.hashCode) +
+    (noShow.hashCode) +
+    (minWorkerRep == null ? 0 : minWorkerRep!.hashCode) +
+    (requiredBadges.hashCode) +
+    (maxStaff.hashCode);
 
   @override
-  String toString() => 'ListWorldJobBoardItem[employer=$employer, nextShift=$nextShift, openSeats=$openSeats, myApplication=$myApplication, id=$id, createdAt=$createdAt, description=$description, status=$status, storefrontId=$storefrontId, role=$role, title=$title, endsAt=$endsAt, visibility=$visibility, target=$target, startsAt=$startsAt, timezone=$timezone, recurrence=$recurrence, checkIn=$checkIn, breaks=$breaks, pay=$pay, noShow=$noShow, minWorkerRep=$minWorkerRep, requiredBadges=$requiredBadges, maxStaff=$maxStaff]';
+  String toString() => 'ListWorldJobBoardItem[employer=$employer, nextShift=$nextShift, openSeats=$openSeats, myApplication=$myApplication, description=$description, status=$status, id=$id, createdAt=$createdAt, storefrontId=$storefrontId, title=$title, target=$target, role=$role, endsAt=$endsAt, visibility=$visibility, startsAt=$startsAt, timezone=$timezone, recurrence=$recurrence, checkIn=$checkIn, breaks=$breaks, pay=$pay, noShow=$noShow, minWorkerRep=$minWorkerRep, requiredBadges=$requiredBadges, maxStaff=$maxStaff]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'employer'] = employer;
-    if (nextShift != null) {
-      json[r'nextShift'] = nextShift;
+      json[r'employer'] = this.employer;
+    if (this.nextShift != null) {
+      json[r'nextShift'] = this.nextShift;
+    } else {
+      json[r'nextShift'] = null;
     }
-      json[r'openSeats'] = openSeats;
-    if (myApplication != null) {
-      json[r'myApplication'] = myApplication;
+      json[r'openSeats'] = this.openSeats;
+    if (this.myApplication != null) {
+      json[r'myApplication'] = this.myApplication;
+    } else {
+      json[r'myApplication'] = null;
     }
-      json[r'id'] = id;
-      json[r'createdAt'] = createdAt;
-    if (description != null) {
-      json[r'description'] = description;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-      json[r'status'] = status;
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+      json[r'status'] = this.status;
+      json[r'id'] = this.id;
+      json[r'createdAt'] = this.createdAt;
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-      json[r'role'] = role;
-      json[r'title'] = title;
-      json[r'endsAt'] = endsAt;
-      json[r'visibility'] = visibility;
-      json[r'target'] = target;
-      json[r'startsAt'] = startsAt;
-      json[r'timezone'] = timezone;
-      json[r'recurrence'] = recurrence;
-      json[r'checkIn'] = checkIn;
-    if (breaks != null) {
-      json[r'breaks'] = breaks;
+      json[r'title'] = this.title;
+      json[r'target'] = this.target;
+      json[r'role'] = this.role;
+      json[r'endsAt'] = this.endsAt;
+      json[r'visibility'] = this.visibility;
+      json[r'startsAt'] = this.startsAt;
+      json[r'timezone'] = this.timezone;
+      json[r'recurrence'] = this.recurrence;
+      json[r'checkIn'] = this.checkIn;
+    if (this.breaks != null) {
+      json[r'breaks'] = this.breaks;
+    } else {
+      json[r'breaks'] = null;
     }
-      json[r'pay'] = pay;
-      json[r'noShow'] = noShow;
-    if (minWorkerRep != null) {
-      json[r'minWorkerRep'] = minWorkerRep;
+      json[r'pay'] = this.pay;
+      json[r'noShow'] = this.noShow;
+    if (this.minWorkerRep != null) {
+      json[r'minWorkerRep'] = this.minWorkerRep;
+    } else {
+      json[r'minWorkerRep'] = null;
     }
-      json[r'requiredBadges'] = requiredBadges;
-      json[r'maxStaff'] = maxStaff;
+      json[r'requiredBadges'] = this.requiredBadges;
+      json[r'maxStaff'] = this.maxStaff;
     return json;
   }
 
   /// Returns a new [ListWorldJobBoardItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWorldJobBoardItem fromJson(dynamic value) {
+  static ListWorldJobBoardItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'employer'), 'Required key "ListWorldJobBoardItem[employer]" is missing from JSON.');
+        assert(json[r'employer'] != null, 'Required key "ListWorldJobBoardItem[employer]" has a null value in JSON.');
+        assert(json.containsKey(r'openSeats'), 'Required key "ListWorldJobBoardItem[openSeats]" is missing from JSON.');
+        assert(json[r'openSeats'] != null, 'Required key "ListWorldJobBoardItem[openSeats]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListWorldJobBoardItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListWorldJobBoardItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "ListWorldJobBoardItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListWorldJobBoardItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListWorldJobBoardItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListWorldJobBoardItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "ListWorldJobBoardItem[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "ListWorldJobBoardItem[title]" has a null value in JSON.');
+        assert(json.containsKey(r'target'), 'Required key "ListWorldJobBoardItem[target]" is missing from JSON.');
+        assert(json[r'target'] != null, 'Required key "ListWorldJobBoardItem[target]" has a null value in JSON.');
+        assert(json.containsKey(r'role'), 'Required key "ListWorldJobBoardItem[role]" is missing from JSON.');
+        assert(json[r'role'] != null, 'Required key "ListWorldJobBoardItem[role]" has a null value in JSON.');
+        assert(json.containsKey(r'endsAt'), 'Required key "ListWorldJobBoardItem[endsAt]" is missing from JSON.');
+        assert(json[r'endsAt'] != null, 'Required key "ListWorldJobBoardItem[endsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'visibility'), 'Required key "ListWorldJobBoardItem[visibility]" is missing from JSON.');
+        assert(json[r'visibility'] != null, 'Required key "ListWorldJobBoardItem[visibility]" has a null value in JSON.');
+        assert(json.containsKey(r'startsAt'), 'Required key "ListWorldJobBoardItem[startsAt]" is missing from JSON.');
+        assert(json[r'startsAt'] != null, 'Required key "ListWorldJobBoardItem[startsAt]" has a null value in JSON.');
+        assert(json.containsKey(r'timezone'), 'Required key "ListWorldJobBoardItem[timezone]" is missing from JSON.');
+        assert(json[r'timezone'] != null, 'Required key "ListWorldJobBoardItem[timezone]" has a null value in JSON.');
+        assert(json.containsKey(r'recurrence'), 'Required key "ListWorldJobBoardItem[recurrence]" is missing from JSON.');
+        assert(json[r'recurrence'] != null, 'Required key "ListWorldJobBoardItem[recurrence]" has a null value in JSON.');
+        assert(json.containsKey(r'checkIn'), 'Required key "ListWorldJobBoardItem[checkIn]" is missing from JSON.');
+        assert(json[r'checkIn'] != null, 'Required key "ListWorldJobBoardItem[checkIn]" has a null value in JSON.');
+        assert(json.containsKey(r'pay'), 'Required key "ListWorldJobBoardItem[pay]" is missing from JSON.');
+        assert(json[r'pay'] != null, 'Required key "ListWorldJobBoardItem[pay]" has a null value in JSON.');
+        assert(json.containsKey(r'noShow'), 'Required key "ListWorldJobBoardItem[noShow]" is missing from JSON.');
+        assert(json[r'noShow'] != null, 'Required key "ListWorldJobBoardItem[noShow]" has a null value in JSON.');
+        assert(json.containsKey(r'requiredBadges'), 'Required key "ListWorldJobBoardItem[requiredBadges]" is missing from JSON.');
+        assert(json[r'requiredBadges'] != null, 'Required key "ListWorldJobBoardItem[requiredBadges]" has a null value in JSON.');
+        assert(json.containsKey(r'maxStaff'), 'Required key "ListWorldJobBoardItem[maxStaff]" is missing from JSON.');
+        assert(json[r'maxStaff'] != null, 'Required key "ListWorldJobBoardItem[maxStaff]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWorldJobBoardItem(
-        employer: ListWorldJobBoardItemEmployer.fromJson(json[r'employer']),
+        employer: ListWorldJobBoardItemEmployer.fromJson(json[r'employer'])!,
         nextShift: GetWorldWorkMineResponseDataOpenJobsNextShift.fromJson(json[r'nextShift']),
-        openSeats: json[r'openSeats'] == null
-          ? null
-          : num.parse(json[r'openSeats'].toString()),
+        openSeats: num.parse('${json[r'openSeats']}'),
         myApplication: GetWorldWorkMineResponseDataOpenJobsMyApplication.fromJson(json[r'myApplication']),
-        id: mapValueOfType<String>(json, r'id'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
         description: mapValueOfType<String>(json, r'description'),
-        status: ListWorldJobBoardItemStatusEnum.fromJson(json[r'status']),
+        status: ListWorldJobBoardItemStatusEnum.fromJson(json[r'status'])!,
+        id: mapValueOfType<String>(json, r'id')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        role: mapValueOfType<String>(json, r'role'),
-        title: mapValueOfType<String>(json, r'title'),
-        endsAt: mapValueOfType<String>(json, r'endsAt'),
-        visibility: ListWorldJobBoardItemVisibilityEnum.fromJson(json[r'visibility']),
-        target: WorldStaffPostingResponseDataTarget.fromJson(json[r'target']),
-        startsAt: mapValueOfType<String>(json, r'startsAt'),
-        timezone: mapValueOfType<String>(json, r'timezone'),
-        recurrence: WorldStaffPostingResponseDataRecurrence.fromJson(json[r'recurrence']),
-        checkIn: WorldStaffPostingResponseDataCheckIn.fromJson(json[r'checkIn']),
+        title: mapValueOfType<String>(json, r'title')!,
+        target: WorldStaffPostingResponseDataTarget.fromJson(json[r'target'])!,
+        role: mapValueOfType<String>(json, r'role')!,
+        endsAt: mapValueOfType<String>(json, r'endsAt')!,
+        visibility: ListWorldJobBoardItemVisibilityEnum.fromJson(json[r'visibility'])!,
+        startsAt: mapValueOfType<String>(json, r'startsAt')!,
+        timezone: mapValueOfType<String>(json, r'timezone')!,
+        recurrence: WorldStaffPostingResponseDataRecurrence.fromJson(json[r'recurrence'])!,
+        checkIn: WorldStaffPostingResponseDataCheckIn.fromJson(json[r'checkIn'])!,
         breaks: WorldStaffPostingResponseDataBreaks.fromJson(json[r'breaks']),
-        pay: WorldStaffPostingResponseDataPay.fromJson(json[r'pay']),
-        noShow: PenaltyRepStrikesToBlock.fromJson(json[r'noShow']),
+        pay: WorldStaffPostingResponseDataPay.fromJson(json[r'pay'])!,
+        noShow: PenaltyRepStrikesToBlock.fromJson(json[r'noShow'])!,
         minWorkerRep: json[r'minWorkerRep'] == null
-          ? null
-          : num.parse(json[r'minWorkerRep'].toString()),
-        requiredBadges: json[r'requiredBadges'] is List
-          ? (json[r'requiredBadges'] as List).cast<String>()
-          : null,
-        maxStaff: json[r'maxStaff'] == null
-          ? null
-          : num.parse(json[r'maxStaff'].toString()),
+            ? null
+            : num.parse('${json[r'minWorkerRep']}'),
+        requiredBadges: json[r'requiredBadges'] is Iterable
+            ? (json[r'requiredBadges'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        maxStaff: num.parse('${json[r'maxStaff']}'),
       );
     }
     return null;
   }
 
-  static List<ListWorldJobBoardItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldJobBoardItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldJobBoardItem>[];
+  static List<ListWorldJobBoardItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldJobBoardItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldJobBoardItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWorldJobBoardItem> mapFromJson(dynamic json) {
     final map = <String, ListWorldJobBoardItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWorldJobBoardItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWorldJobBoardItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWorldJobBoardItem-objects as value to a dart map
-  static Map<String, List<ListWorldJobBoardItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWorldJobBoardItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWorldJobBoardItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWorldJobBoardItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWorldJobBoardItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'employer',
+    'openSeats',
+    'status',
+    'id',
+    'createdAt',
+    'title',
+    'target',
+    'role',
+    'endsAt',
+    'visibility',
+    'startsAt',
+    'timezone',
+    'recurrence',
+    'checkIn',
+    'pay',
+    'noShow',
+    'requiredBadges',
+    'maxStaff',
+  };
 }
 
 
-class ListWorldJobBoardItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWorldJobBoardItemStatusEnum._(this.value);
+enum ListWorldJobBoardItemStatusEnum {
+  paused._(r'paused'),
+  open._(r'open'),
+  closed._(r'closed'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWorldJobBoardItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const paused = ListWorldJobBoardItemStatusEnum._(r'paused');
-  static const open = ListWorldJobBoardItemStatusEnum._(r'open');
-  static const closed = ListWorldJobBoardItemStatusEnum._(r'closed');
+  /// Returns the instance of [ListWorldJobBoardItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWorldJobBoardItemStatusEnum? fromJson(dynamic value) => ListWorldJobBoardItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWorldJobBoardItemStatusEnum].
-  static const values = <ListWorldJobBoardItemStatusEnum>[
-    paused,
-    open,
-    closed,
-  ];
-
-  static ListWorldJobBoardItemStatusEnum fromJson(dynamic value) =>
-    ListWorldJobBoardItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListWorldJobBoardItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldJobBoardItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldJobBoardItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListWorldJobBoardItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWorldJobBoardItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldJobBoardItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldJobBoardItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWorldJobBoardItemStatusEnum] to String,
@@ -303,9 +391,10 @@ class ListWorldJobBoardItemStatusEnumTypeTransformer {
 
   const ListWorldJobBoardItemStatusEnumTypeTransformer._();
 
-  String encode(ListWorldJobBoardItemStatusEnum data) => data.value;
+  String encode(ListWorldJobBoardItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWorldJobBoardItemStatusEnum.
+  /// Returns the instance of [ListWorldJobBoardItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -313,14 +402,17 @@ class ListWorldJobBoardItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWorldJobBoardItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListWorldJobBoardItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWorldJobBoardItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'paused': return ListWorldJobBoardItemStatusEnum.paused;
         case r'open': return ListWorldJobBoardItemStatusEnum.open;
         case r'closed': return ListWorldJobBoardItemStatusEnum.closed;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -328,40 +420,47 @@ class ListWorldJobBoardItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWorldJobBoardItemStatusEnumTypeTransformer] instance.
-  static ListWorldJobBoardItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWorldJobBoardItemStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class ListWorldJobBoardItemVisibilityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWorldJobBoardItemVisibilityEnum._(this.value);
+enum ListWorldJobBoardItemVisibilityEnum {
+  private._(r'private'),
+  public._(r'public'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWorldJobBoardItemVisibilityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const private = ListWorldJobBoardItemVisibilityEnum._(r'private');
-  static const public = ListWorldJobBoardItemVisibilityEnum._(r'public');
+  /// Returns the instance of [ListWorldJobBoardItemVisibilityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWorldJobBoardItemVisibilityEnum? fromJson(dynamic value) => ListWorldJobBoardItemVisibilityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWorldJobBoardItemVisibilityEnum].
-  static const values = <ListWorldJobBoardItemVisibilityEnum>[
-    private,
-    public,
-  ];
-
-  static ListWorldJobBoardItemVisibilityEnum fromJson(dynamic value) =>
-    ListWorldJobBoardItemVisibilityEnumTypeTransformer().decode(value);
-
-  static List<ListWorldJobBoardItemVisibilityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWorldJobBoardItemVisibilityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWorldJobBoardItemVisibilityEnum>[];
+  /// Returns a [List] containing instances of [ListWorldJobBoardItemVisibilityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWorldJobBoardItemVisibilityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWorldJobBoardItemVisibilityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWorldJobBoardItemVisibilityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWorldJobBoardItemVisibilityEnum] to String,
@@ -371,9 +470,10 @@ class ListWorldJobBoardItemVisibilityEnumTypeTransformer {
 
   const ListWorldJobBoardItemVisibilityEnumTypeTransformer._();
 
-  String encode(ListWorldJobBoardItemVisibilityEnum data) => data.value;
+  String encode(ListWorldJobBoardItemVisibilityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWorldJobBoardItemVisibilityEnum.
+  /// Returns the instance of [ListWorldJobBoardItemVisibilityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -381,13 +481,16 @@ class ListWorldJobBoardItemVisibilityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWorldJobBoardItemVisibilityEnum decode(dynamic data, {bool allowNull}) {
+  ListWorldJobBoardItemVisibilityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWorldJobBoardItemVisibilityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'private': return ListWorldJobBoardItemVisibilityEnum.private;
         case r'public': return ListWorldJobBoardItemVisibilityEnum.public;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -395,8 +498,8 @@ class ListWorldJobBoardItemVisibilityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWorldJobBoardItemVisibilityEnumTypeTransformer] instance.
-  static ListWorldJobBoardItemVisibilityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWorldJobBoardItemVisibilityEnumTypeTransformer? _instance;
 }
 
 

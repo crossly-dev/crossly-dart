@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class GetVaultMarketUnitStoryResponseEvents {
   /// Returns a new [GetVaultMarketUnitStoryResponseEvents] instance.
   GetVaultMarketUnitStoryResponseEvents({
-    @required this.id,
-    @required this.at,
-    @required this.kind,
-    @required this.group,
-    @required this.title,
+    required this.id,
+    required this.at,
+    required this.kind,
+    required this.group,
+    required this.title,
     this.detail,
     this.priceCents,
     this.from,
@@ -38,83 +38,97 @@ class GetVaultMarketUnitStoryResponseEvents {
 
   String title;
 
-  String detail;
+  String? detail;
 
   /// A sale's price (cents). Only sales carry one.
-  num priceCents;
+  num? priceCents;
 
-  GetVaultMarketUnitStoryResponseEventsFrom from;
+  GetVaultMarketUnitStoryResponseEventsFrom? from;
 
-  GetVaultMarketUnitStoryResponseEventsFrom to;
+  GetVaultMarketUnitStoryResponseEventsFrom? to;
 
-  GetVaultMarketUnitStoryResponseEventsChain chain;
+  GetVaultMarketUnitStoryResponseEventsChain? chain;
 
-  GetVaultMarketUnitStoryResponseEventsEvidence evidence;
+  GetVaultMarketUnitStoryResponseEventsEvidence? evidence;
 
   /// A page about this event, for the holder only (their loan, their token).
-  String href;
+  String? href;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketUnitStoryResponseEvents &&
-     other.id == id &&
-     other.at == at &&
-     other.kind == kind &&
-     other.group == group &&
-     other.title == title &&
-     other.detail == detail &&
-     other.priceCents == priceCents &&
-     other.from == from &&
-     other.to == to &&
-     other.chain == chain &&
-     other.evidence == evidence &&
-     other.href == href;
+    other.id == id &&
+    other.at == at &&
+    other.kind == kind &&
+    other.group == group &&
+    other.title == title &&
+    other.detail == detail &&
+    other.priceCents == priceCents &&
+    other.from == from &&
+    other.to == to &&
+    other.chain == chain &&
+    other.evidence == evidence &&
+    other.href == href;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (at == null ? 0 : at.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (group == null ? 0 : group.hashCode) +
-    (title == null ? 0 : title.hashCode) +
-    (detail == null ? 0 : detail.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (from == null ? 0 : from.hashCode) +
-    (to == null ? 0 : to.hashCode) +
-    (chain == null ? 0 : chain.hashCode) +
-    (evidence == null ? 0 : evidence.hashCode) +
-    (href == null ? 0 : href.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (at.hashCode) +
+    (kind.hashCode) +
+    (group.hashCode) +
+    (title.hashCode) +
+    (detail == null ? 0 : detail!.hashCode) +
+    (priceCents == null ? 0 : priceCents!.hashCode) +
+    (from == null ? 0 : from!.hashCode) +
+    (to == null ? 0 : to!.hashCode) +
+    (chain == null ? 0 : chain!.hashCode) +
+    (evidence == null ? 0 : evidence!.hashCode) +
+    (href == null ? 0 : href!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketUnitStoryResponseEvents[id=$id, at=$at, kind=$kind, group=$group, title=$title, detail=$detail, priceCents=$priceCents, from=$from, to=$to, chain=$chain, evidence=$evidence, href=$href]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'at'] = at;
-      json[r'kind'] = kind;
-      json[r'group'] = group;
-      json[r'title'] = title;
-    if (detail != null) {
-      json[r'detail'] = detail;
+      json[r'id'] = this.id;
+      json[r'at'] = this.at;
+      json[r'kind'] = this.kind;
+      json[r'group'] = this.group;
+      json[r'title'] = this.title;
+    if (this.detail != null) {
+      json[r'detail'] = this.detail;
+    } else {
+      json[r'detail'] = null;
     }
-    if (priceCents != null) {
-      json[r'priceCents'] = priceCents;
+    if (this.priceCents != null) {
+      json[r'priceCents'] = this.priceCents;
+    } else {
+      json[r'priceCents'] = null;
     }
-    if (from != null) {
-      json[r'from'] = from;
+    if (this.from != null) {
+      json[r'from'] = this.from;
+    } else {
+      json[r'from'] = null;
     }
-    if (to != null) {
-      json[r'to'] = to;
+    if (this.to != null) {
+      json[r'to'] = this.to;
+    } else {
+      json[r'to'] = null;
     }
-    if (chain != null) {
-      json[r'chain'] = chain;
+    if (this.chain != null) {
+      json[r'chain'] = this.chain;
+    } else {
+      json[r'chain'] = null;
     }
-    if (evidence != null) {
-      json[r'evidence'] = evidence;
+    if (this.evidence != null) {
+      json[r'evidence'] = this.evidence;
+    } else {
+      json[r'evidence'] = null;
     }
-    if (href != null) {
-      json[r'href'] = href;
+    if (this.href != null) {
+      json[r'href'] = this.href;
+    } else {
+      json[r'href'] = null;
     }
     return json;
   }
@@ -122,19 +136,37 @@ class GetVaultMarketUnitStoryResponseEvents {
   /// Returns a new [GetVaultMarketUnitStoryResponseEvents] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketUnitStoryResponseEvents fromJson(dynamic value) {
+  static GetVaultMarketUnitStoryResponseEvents? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetVaultMarketUnitStoryResponseEvents[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetVaultMarketUnitStoryResponseEvents[id]" has a null value in JSON.');
+        assert(json.containsKey(r'at'), 'Required key "GetVaultMarketUnitStoryResponseEvents[at]" is missing from JSON.');
+        assert(json[r'at'] != null, 'Required key "GetVaultMarketUnitStoryResponseEvents[at]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "GetVaultMarketUnitStoryResponseEvents[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetVaultMarketUnitStoryResponseEvents[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'group'), 'Required key "GetVaultMarketUnitStoryResponseEvents[group]" is missing from JSON.');
+        assert(json[r'group'] != null, 'Required key "GetVaultMarketUnitStoryResponseEvents[group]" has a null value in JSON.');
+        assert(json.containsKey(r'title'), 'Required key "GetVaultMarketUnitStoryResponseEvents[title]" is missing from JSON.');
+        assert(json[r'title'] != null, 'Required key "GetVaultMarketUnitStoryResponseEvents[title]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketUnitStoryResponseEvents(
-        id: mapValueOfType<String>(json, r'id'),
-        at: mapValueOfType<String>(json, r'at'),
-        kind: GetVaultMarketUnitStoryResponseEventsKindEnum.fromJson(json[r'kind']),
-        group: GetVaultMarketUnitStoryResponseEventsGroupEnum.fromJson(json[r'group']),
-        title: mapValueOfType<String>(json, r'title'),
+        id: mapValueOfType<String>(json, r'id')!,
+        at: mapValueOfType<String>(json, r'at')!,
+        kind: GetVaultMarketUnitStoryResponseEventsKindEnum.fromJson(json[r'kind'])!,
+        group: GetVaultMarketUnitStoryResponseEventsGroupEnum.fromJson(json[r'group'])!,
+        title: mapValueOfType<String>(json, r'title')!,
         detail: mapValueOfType<String>(json, r'detail'),
         priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
+            ? null
+            : num.parse('${json[r'priceCents']}'),
         from: GetVaultMarketUnitStoryResponseEventsFrom.fromJson(json[r'from']),
         to: GetVaultMarketUnitStoryResponseEventsFrom.fromJson(json[r'to']),
         chain: GetVaultMarketUnitStoryResponseEventsChain.fromJson(json[r'chain']),
@@ -145,108 +177,112 @@ class GetVaultMarketUnitStoryResponseEvents {
     return null;
   }
 
-  static List<GetVaultMarketUnitStoryResponseEvents> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketUnitStoryResponseEvents.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketUnitStoryResponseEvents>[];
+  static List<GetVaultMarketUnitStoryResponseEvents> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketUnitStoryResponseEvents>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketUnitStoryResponseEvents.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketUnitStoryResponseEvents> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketUnitStoryResponseEvents>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketUnitStoryResponseEvents.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketUnitStoryResponseEvents.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketUnitStoryResponseEvents-objects as value to a dart map
-  static Map<String, List<GetVaultMarketUnitStoryResponseEvents>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketUnitStoryResponseEvents>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketUnitStoryResponseEvents>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketUnitStoryResponseEvents.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketUnitStoryResponseEvents.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'at',
+    'kind',
+    'group',
+    'title',
+  };
 }
 
 
-class GetVaultMarketUnitStoryResponseEventsKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketUnitStoryResponseEventsKindEnum._(this.value);
+enum GetVaultMarketUnitStoryResponseEventsKindEnum {
+  graded._(r'graded'),
+  sale._(r'sale'),
+  receipt._(r'receipt'),
+  received._(r'received'),
+  evidence._(r'evidence'),
+  released._(r'released'),
+  transfer._(r'transfer'),
+  pledged._(r'pledged'),
+  lent._(r'lent'),
+  foreclosed._(r'foreclosed'),
+  recalled._(r'recalled'),
+  sentIn._(r'sent_in'),
+  vaultedFromGrading._(r'vaulted_from_grading'),
+  boughtIn._(r'bought_in'),
+  gradingSent._(r'grading_sent'),
+  gradingReturned._(r'grading_returned'),
+  loanReturned._(r'loan_returned'),
+  hallOnShow._(r'hall_on_show'),
+  hallEnded._(r'hall_ended'),
+  tokenExported._(r'token_exported'),
+  tokenRedeemed._(r'token_redeemed'),
+  shippedOut._(r'shipped_out'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketUnitStoryResponseEventsKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const sale = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'sale');
-  static const receipt = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'receipt');
-  static const received = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'received');
-  static const evidence = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'evidence');
-  static const released = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'released');
-  static const graded = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'graded');
-  static const transfer = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'transfer');
-  static const pledged = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'pledged');
-  static const lent = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'lent');
-  static const foreclosed = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'foreclosed');
-  static const recalled = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'recalled');
-  static const sentIn = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'sent_in');
-  static const vaultedFromGrading = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'vaulted_from_grading');
-  static const boughtIn = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'bought_in');
-  static const gradingSent = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'grading_sent');
-  static const gradingReturned = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'grading_returned');
-  static const loanReturned = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'loan_returned');
-  static const hallOnShow = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'hall_on_show');
-  static const hallEnded = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'hall_ended');
-  static const tokenExported = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'token_exported');
-  static const tokenRedeemed = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'token_redeemed');
-  static const shippedOut = GetVaultMarketUnitStoryResponseEventsKindEnum._(r'shipped_out');
+  /// Returns the instance of [GetVaultMarketUnitStoryResponseEventsKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketUnitStoryResponseEventsKindEnum? fromJson(dynamic value) => GetVaultMarketUnitStoryResponseEventsKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketUnitStoryResponseEventsKindEnum].
-  static const values = <GetVaultMarketUnitStoryResponseEventsKindEnum>[
-    sale,
-    receipt,
-    received,
-    evidence,
-    released,
-    graded,
-    transfer,
-    pledged,
-    lent,
-    foreclosed,
-    recalled,
-    sentIn,
-    vaultedFromGrading,
-    boughtIn,
-    gradingSent,
-    gradingReturned,
-    loanReturned,
-    hallOnShow,
-    hallEnded,
-    tokenExported,
-    tokenRedeemed,
-    shippedOut,
-  ];
-
-  static GetVaultMarketUnitStoryResponseEventsKindEnum fromJson(dynamic value) =>
-    GetVaultMarketUnitStoryResponseEventsKindEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketUnitStoryResponseEventsKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketUnitStoryResponseEventsKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketUnitStoryResponseEventsKindEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketUnitStoryResponseEventsKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketUnitStoryResponseEventsKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketUnitStoryResponseEventsKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketUnitStoryResponseEventsKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketUnitStoryResponseEventsKindEnum] to String,
@@ -256,9 +292,10 @@ class GetVaultMarketUnitStoryResponseEventsKindEnumTypeTransformer {
 
   const GetVaultMarketUnitStoryResponseEventsKindEnumTypeTransformer._();
 
-  String encode(GetVaultMarketUnitStoryResponseEventsKindEnum data) => data.value;
+  String encode(GetVaultMarketUnitStoryResponseEventsKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketUnitStoryResponseEventsKindEnum.
+  /// Returns the instance of [GetVaultMarketUnitStoryResponseEventsKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -266,15 +303,18 @@ class GetVaultMarketUnitStoryResponseEventsKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketUnitStoryResponseEventsKindEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketUnitStoryResponseEventsKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketUnitStoryResponseEventsKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'graded': return GetVaultMarketUnitStoryResponseEventsKindEnum.graded;
         case r'sale': return GetVaultMarketUnitStoryResponseEventsKindEnum.sale;
         case r'receipt': return GetVaultMarketUnitStoryResponseEventsKindEnum.receipt;
         case r'received': return GetVaultMarketUnitStoryResponseEventsKindEnum.received;
         case r'evidence': return GetVaultMarketUnitStoryResponseEventsKindEnum.evidence;
         case r'released': return GetVaultMarketUnitStoryResponseEventsKindEnum.released;
-        case r'graded': return GetVaultMarketUnitStoryResponseEventsKindEnum.graded;
         case r'transfer': return GetVaultMarketUnitStoryResponseEventsKindEnum.transfer;
         case r'pledged': return GetVaultMarketUnitStoryResponseEventsKindEnum.pledged;
         case r'lent': return GetVaultMarketUnitStoryResponseEventsKindEnum.lent;
@@ -292,7 +332,7 @@ class GetVaultMarketUnitStoryResponseEventsKindEnumTypeTransformer {
         case r'token_redeemed': return GetVaultMarketUnitStoryResponseEventsKindEnum.tokenRedeemed;
         case r'shipped_out': return GetVaultMarketUnitStoryResponseEventsKindEnum.shippedOut;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -300,52 +340,53 @@ class GetVaultMarketUnitStoryResponseEventsKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketUnitStoryResponseEventsKindEnumTypeTransformer] instance.
-  static GetVaultMarketUnitStoryResponseEventsKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketUnitStoryResponseEventsKindEnumTypeTransformer? _instance;
 }
 
 
 
-class GetVaultMarketUnitStoryResponseEventsGroupEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketUnitStoryResponseEventsGroupEnum._(this.value);
+enum GetVaultMarketUnitStoryResponseEventsGroupEnum {
+  token._(r'token'),
+  grade._(r'grade'),
+  receipt._(r'receipt'),
+  owner._(r'owner'),
+  hall._(r'hall'),
+  intake._(r'intake'),
+  custody._(r'custody'),
+  loan._(r'loan'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketUnitStoryResponseEventsGroupEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const token = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'token');
-  static const grade = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'grade');
-  static const receipt = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'receipt');
-  static const owner = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'owner');
-  static const hall = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'hall');
-  static const intake = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'intake');
-  static const custody = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'custody');
-  static const loan = GetVaultMarketUnitStoryResponseEventsGroupEnum._(r'loan');
+  /// Returns the instance of [GetVaultMarketUnitStoryResponseEventsGroupEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketUnitStoryResponseEventsGroupEnum? fromJson(dynamic value) => GetVaultMarketUnitStoryResponseEventsGroupEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketUnitStoryResponseEventsGroupEnum].
-  static const values = <GetVaultMarketUnitStoryResponseEventsGroupEnum>[
-    token,
-    grade,
-    receipt,
-    owner,
-    hall,
-    intake,
-    custody,
-    loan,
-  ];
-
-  static GetVaultMarketUnitStoryResponseEventsGroupEnum fromJson(dynamic value) =>
-    GetVaultMarketUnitStoryResponseEventsGroupEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketUnitStoryResponseEventsGroupEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketUnitStoryResponseEventsGroupEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketUnitStoryResponseEventsGroupEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketUnitStoryResponseEventsGroupEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketUnitStoryResponseEventsGroupEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketUnitStoryResponseEventsGroupEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketUnitStoryResponseEventsGroupEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketUnitStoryResponseEventsGroupEnum] to String,
@@ -355,9 +396,10 @@ class GetVaultMarketUnitStoryResponseEventsGroupEnumTypeTransformer {
 
   const GetVaultMarketUnitStoryResponseEventsGroupEnumTypeTransformer._();
 
-  String encode(GetVaultMarketUnitStoryResponseEventsGroupEnum data) => data.value;
+  String encode(GetVaultMarketUnitStoryResponseEventsGroupEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketUnitStoryResponseEventsGroupEnum.
+  /// Returns the instance of [GetVaultMarketUnitStoryResponseEventsGroupEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -365,9 +407,12 @@ class GetVaultMarketUnitStoryResponseEventsGroupEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketUnitStoryResponseEventsGroupEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketUnitStoryResponseEventsGroupEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketUnitStoryResponseEventsGroupEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'token': return GetVaultMarketUnitStoryResponseEventsGroupEnum.token;
         case r'grade': return GetVaultMarketUnitStoryResponseEventsGroupEnum.grade;
         case r'receipt': return GetVaultMarketUnitStoryResponseEventsGroupEnum.receipt;
@@ -377,7 +422,7 @@ class GetVaultMarketUnitStoryResponseEventsGroupEnumTypeTransformer {
         case r'custody': return GetVaultMarketUnitStoryResponseEventsGroupEnum.custody;
         case r'loan': return GetVaultMarketUnitStoryResponseEventsGroupEnum.loan;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -385,8 +430,8 @@ class GetVaultMarketUnitStoryResponseEventsGroupEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketUnitStoryResponseEventsGroupEnumTypeTransformer] instance.
-  static GetVaultMarketUnitStoryResponseEventsGroupEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketUnitStoryResponseEventsGroupEnumTypeTransformer? _instance;
 }
 
 

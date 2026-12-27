@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetImportSiteResponseDataSites {
   /// Returns a new [GetImportSiteResponseDataSites] instance.
   GetImportSiteResponseDataSites({
-    @required this.marketplaceId,
-    @required this.name,
-    @required this.domain,
-    @required this.count,
+    required this.marketplaceId,
+    required this.name,
+    required this.domain,
+    required this.count,
   });
 
   String marketplaceId;
@@ -30,79 +30,109 @@ class GetImportSiteResponseDataSites {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetImportSiteResponseDataSites &&
-     other.marketplaceId == marketplaceId &&
-     other.name == name &&
-     other.domain == domain &&
-     other.count == count;
+    other.marketplaceId == marketplaceId &&
+    other.name == name &&
+    other.domain == domain &&
+    other.count == count;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (marketplaceId == null ? 0 : marketplaceId.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (domain == null ? 0 : domain.hashCode) +
-    (count == null ? 0 : count.hashCode);
+    // ignore: unnecessary_parenthesis
+    (marketplaceId.hashCode) +
+    (name.hashCode) +
+    (domain.hashCode) +
+    (count.hashCode);
 
   @override
   String toString() => 'GetImportSiteResponseDataSites[marketplaceId=$marketplaceId, name=$name, domain=$domain, count=$count]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'marketplaceId'] = marketplaceId;
-      json[r'name'] = name;
-      json[r'domain'] = domain;
-      json[r'count'] = count;
+      json[r'marketplaceId'] = this.marketplaceId;
+      json[r'name'] = this.name;
+      json[r'domain'] = this.domain;
+      json[r'count'] = this.count;
     return json;
   }
 
   /// Returns a new [GetImportSiteResponseDataSites] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetImportSiteResponseDataSites fromJson(dynamic value) {
+  static GetImportSiteResponseDataSites? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'marketplaceId'), 'Required key "GetImportSiteResponseDataSites[marketplaceId]" is missing from JSON.');
+        assert(json[r'marketplaceId'] != null, 'Required key "GetImportSiteResponseDataSites[marketplaceId]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "GetImportSiteResponseDataSites[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "GetImportSiteResponseDataSites[name]" has a null value in JSON.');
+        assert(json.containsKey(r'domain'), 'Required key "GetImportSiteResponseDataSites[domain]" is missing from JSON.');
+        assert(json[r'domain'] != null, 'Required key "GetImportSiteResponseDataSites[domain]" has a null value in JSON.');
+        assert(json.containsKey(r'count'), 'Required key "GetImportSiteResponseDataSites[count]" is missing from JSON.');
+        assert(json[r'count'] != null, 'Required key "GetImportSiteResponseDataSites[count]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetImportSiteResponseDataSites(
-        marketplaceId: mapValueOfType<String>(json, r'marketplaceId'),
-        name: mapValueOfType<String>(json, r'name'),
-        domain: mapValueOfType<String>(json, r'domain'),
-        count: json[r'count'] == null
-          ? null
-          : num.parse(json[r'count'].toString()),
+        marketplaceId: mapValueOfType<String>(json, r'marketplaceId')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        domain: mapValueOfType<String>(json, r'domain')!,
+        count: num.parse('${json[r'count']}'),
       );
     }
     return null;
   }
 
-  static List<GetImportSiteResponseDataSites> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetImportSiteResponseDataSites.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetImportSiteResponseDataSites>[];
+  static List<GetImportSiteResponseDataSites> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetImportSiteResponseDataSites>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetImportSiteResponseDataSites.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetImportSiteResponseDataSites> mapFromJson(dynamic json) {
     final map = <String, GetImportSiteResponseDataSites>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetImportSiteResponseDataSites.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetImportSiteResponseDataSites.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetImportSiteResponseDataSites-objects as value to a dart map
-  static Map<String, List<GetImportSiteResponseDataSites>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetImportSiteResponseDataSites>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetImportSiteResponseDataSites>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetImportSiteResponseDataSites.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetImportSiteResponseDataSites.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'marketplaceId',
+    'name',
+    'domain',
+    'count',
+  };
 }
 

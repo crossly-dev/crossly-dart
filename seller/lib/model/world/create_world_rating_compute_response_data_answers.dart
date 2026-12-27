@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,23 +14,23 @@ class CreateWorldRatingComputeResponseDataAnswers {
   /// Returns a new [CreateWorldRatingComputeResponseDataAnswers] instance.
   CreateWorldRatingComputeResponseDataAnswers({
     this.version,
-    @required this.violence,
-    @required this.blood,
-    @required this.fear,
-    @required this.crudeHumour,
-    @required this.language,
-    @required this.romance,
-    @required this.nudity,
-    @required this.substances,
-    @required this.simulatedGambling,
-    @required this.realMoneyGambling,
-    @required this.userInteraction,
-    @required this.purchases,
-    @required this.randomItems,
+    required this.violence,
+    required this.blood,
+    required this.fear,
+    required this.crudeHumour,
+    required this.language,
+    required this.romance,
+    required this.nudity,
+    required this.substances,
+    required this.simulatedGambling,
+    required this.realMoneyGambling,
+    required this.userInteraction,
+    required this.purchases,
+    required this.randomItems,
   });
 
   /// Present (2) on every answer set written since Mature; absent = version 1.
-  num version;
+  num? version;
 
   CreateWorldRatingComputeResponseDataAnswersViolenceEnum violence;
 
@@ -71,159 +71,224 @@ class CreateWorldRatingComputeResponseDataAnswers {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldRatingComputeResponseDataAnswers &&
-     other.version == version &&
-     other.violence == violence &&
-     other.blood == blood &&
-     other.fear == fear &&
-     other.crudeHumour == crudeHumour &&
-     other.language == language &&
-     other.romance == romance &&
-     other.nudity == nudity &&
-     other.substances == substances &&
-     other.simulatedGambling == simulatedGambling &&
-     other.realMoneyGambling == realMoneyGambling &&
-     other.userInteraction == userInteraction &&
-     other.purchases == purchases &&
-     other.randomItems == randomItems;
+    other.version == version &&
+    other.violence == violence &&
+    other.blood == blood &&
+    other.fear == fear &&
+    other.crudeHumour == crudeHumour &&
+    other.language == language &&
+    other.romance == romance &&
+    other.nudity == nudity &&
+    other.substances == substances &&
+    other.simulatedGambling == simulatedGambling &&
+    other.realMoneyGambling == realMoneyGambling &&
+    other.userInteraction == userInteraction &&
+    other.purchases == purchases &&
+    other.randomItems == randomItems;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (version == null ? 0 : version.hashCode) +
-    (violence == null ? 0 : violence.hashCode) +
-    (blood == null ? 0 : blood.hashCode) +
-    (fear == null ? 0 : fear.hashCode) +
-    (crudeHumour == null ? 0 : crudeHumour.hashCode) +
-    (language == null ? 0 : language.hashCode) +
-    (romance == null ? 0 : romance.hashCode) +
-    (nudity == null ? 0 : nudity.hashCode) +
-    (substances == null ? 0 : substances.hashCode) +
-    (simulatedGambling == null ? 0 : simulatedGambling.hashCode) +
-    (realMoneyGambling == null ? 0 : realMoneyGambling.hashCode) +
-    (userInteraction == null ? 0 : userInteraction.hashCode) +
-    (purchases == null ? 0 : purchases.hashCode) +
-    (randomItems == null ? 0 : randomItems.hashCode);
+    // ignore: unnecessary_parenthesis
+    (version == null ? 0 : version!.hashCode) +
+    (violence.hashCode) +
+    (blood.hashCode) +
+    (fear.hashCode) +
+    (crudeHumour.hashCode) +
+    (language.hashCode) +
+    (romance.hashCode) +
+    (nudity.hashCode) +
+    (substances.hashCode) +
+    (simulatedGambling.hashCode) +
+    (realMoneyGambling.hashCode) +
+    (userInteraction.hashCode) +
+    (purchases.hashCode) +
+    (randomItems.hashCode);
 
   @override
   String toString() => 'CreateWorldRatingComputeResponseDataAnswers[version=$version, violence=$violence, blood=$blood, fear=$fear, crudeHumour=$crudeHumour, language=$language, romance=$romance, nudity=$nudity, substances=$substances, simulatedGambling=$simulatedGambling, realMoneyGambling=$realMoneyGambling, userInteraction=$userInteraction, purchases=$purchases, randomItems=$randomItems]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (version != null) {
-      json[r'version'] = version;
+    if (this.version != null) {
+      json[r'version'] = this.version;
+    } else {
+      json[r'version'] = null;
     }
-      json[r'violence'] = violence;
-      json[r'blood'] = blood;
-      json[r'fear'] = fear;
-      json[r'crudeHumour'] = crudeHumour;
-      json[r'language'] = language;
-      json[r'romance'] = romance;
-      json[r'nudity'] = nudity;
-      json[r'substances'] = substances;
-      json[r'simulatedGambling'] = simulatedGambling;
-      json[r'realMoneyGambling'] = realMoneyGambling;
-      json[r'userInteraction'] = userInteraction;
-      json[r'purchases'] = purchases;
-      json[r'randomItems'] = randomItems;
+      json[r'violence'] = this.violence;
+      json[r'blood'] = this.blood;
+      json[r'fear'] = this.fear;
+      json[r'crudeHumour'] = this.crudeHumour;
+      json[r'language'] = this.language;
+      json[r'romance'] = this.romance;
+      json[r'nudity'] = this.nudity;
+      json[r'substances'] = this.substances;
+      json[r'simulatedGambling'] = this.simulatedGambling;
+      json[r'realMoneyGambling'] = this.realMoneyGambling;
+      json[r'userInteraction'] = this.userInteraction;
+      json[r'purchases'] = this.purchases;
+      json[r'randomItems'] = this.randomItems;
     return json;
   }
 
   /// Returns a new [CreateWorldRatingComputeResponseDataAnswers] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldRatingComputeResponseDataAnswers fromJson(dynamic value) {
+  static CreateWorldRatingComputeResponseDataAnswers? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'violence'), 'Required key "CreateWorldRatingComputeResponseDataAnswers[violence]" is missing from JSON.');
+        assert(json[r'violence'] != null, 'Required key "CreateWorldRatingComputeResponseDataAnswers[violence]" has a null value in JSON.');
+        assert(json.containsKey(r'blood'), 'Required key "CreateWorldRatingComputeResponseDataAnswers[blood]" is missing from JSON.');
+        assert(json[r'blood'] != null, 'Required key "CreateWorldRatingComputeResponseDataAnswers[blood]" has a null value in JSON.');
+        assert(json.containsKey(r'fear'), 'Required key "CreateWorldRatingComputeResponseDataAnswers[fear]" is missing from JSON.');
+        assert(json[r'fear'] != null, 'Required key "CreateWorldRatingComputeResponseDataAnswers[fear]" has a null value in JSON.');
+        assert(json.containsKey(r'crudeHumour'), 'Required key "CreateWorldRatingComputeResponseDataAnswers[crudeHumour]" is missing from JSON.');
+        assert(json[r'crudeHumour'] != null, 'Required key "CreateWorldRatingComputeResponseDataAnswers[crudeHumour]" has a null value in JSON.');
+        assert(json.containsKey(r'language'), 'Required key "CreateWorldRatingComputeResponseDataAnswers[language]" is missing from JSON.');
+        assert(json[r'language'] != null, 'Required key "CreateWorldRatingComputeResponseDataAnswers[language]" has a null value in JSON.');
+        assert(json.containsKey(r'romance'), 'Required key "CreateWorldRatingComputeResponseDataAnswers[romance]" is missing from JSON.');
+        assert(json[r'romance'] != null, 'Required key "CreateWorldRatingComputeResponseDataAnswers[romance]" has a null value in JSON.');
+        assert(json.containsKey(r'nudity'), 'Required key "CreateWorldRatingComputeResponseDataAnswers[nudity]" is missing from JSON.');
+        assert(json[r'nudity'] != null, 'Required key "CreateWorldRatingComputeResponseDataAnswers[nudity]" has a null value in JSON.');
+        assert(json.containsKey(r'substances'), 'Required key "CreateWorldRatingComputeResponseDataAnswers[substances]" is missing from JSON.');
+        assert(json[r'substances'] != null, 'Required key "CreateWorldRatingComputeResponseDataAnswers[substances]" has a null value in JSON.');
+        assert(json.containsKey(r'simulatedGambling'), 'Required key "CreateWorldRatingComputeResponseDataAnswers[simulatedGambling]" is missing from JSON.');
+        assert(json[r'simulatedGambling'] != null, 'Required key "CreateWorldRatingComputeResponseDataAnswers[simulatedGambling]" has a null value in JSON.');
+        assert(json.containsKey(r'realMoneyGambling'), 'Required key "CreateWorldRatingComputeResponseDataAnswers[realMoneyGambling]" is missing from JSON.');
+        assert(json[r'realMoneyGambling'] != null, 'Required key "CreateWorldRatingComputeResponseDataAnswers[realMoneyGambling]" has a null value in JSON.');
+        assert(json.containsKey(r'userInteraction'), 'Required key "CreateWorldRatingComputeResponseDataAnswers[userInteraction]" is missing from JSON.');
+        assert(json[r'userInteraction'] != null, 'Required key "CreateWorldRatingComputeResponseDataAnswers[userInteraction]" has a null value in JSON.');
+        assert(json.containsKey(r'purchases'), 'Required key "CreateWorldRatingComputeResponseDataAnswers[purchases]" is missing from JSON.');
+        assert(json[r'purchases'] != null, 'Required key "CreateWorldRatingComputeResponseDataAnswers[purchases]" has a null value in JSON.');
+        assert(json.containsKey(r'randomItems'), 'Required key "CreateWorldRatingComputeResponseDataAnswers[randomItems]" is missing from JSON.');
+        assert(json[r'randomItems'] != null, 'Required key "CreateWorldRatingComputeResponseDataAnswers[randomItems]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldRatingComputeResponseDataAnswers(
         version: json[r'version'] == null
-          ? null
-          : num.parse(json[r'version'].toString()),
-        violence: CreateWorldRatingComputeResponseDataAnswersViolenceEnum.fromJson(json[r'violence']),
-        blood: CreateWorldRatingComputeResponseDataAnswersBloodEnum.fromJson(json[r'blood']),
-        fear: CreateWorldRatingComputeResponseDataAnswersFearEnum.fromJson(json[r'fear']),
-        crudeHumour: CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum.fromJson(json[r'crudeHumour']),
-        language: CreateWorldRatingComputeResponseDataAnswersLanguageEnum.fromJson(json[r'language']),
-        romance: CreateWorldRatingComputeResponseDataAnswersRomanceEnum.fromJson(json[r'romance']),
-        nudity: mapValueOfType<bool>(json, r'nudity'),
-        substances: CreateWorldRatingComputeResponseDataAnswersSubstancesEnum.fromJson(json[r'substances']),
-        simulatedGambling: mapValueOfType<bool>(json, r'simulatedGambling'),
-        realMoneyGambling: mapValueOfType<bool>(json, r'realMoneyGambling'),
-        userInteraction: mapValueOfType<bool>(json, r'userInteraction'),
-        purchases: mapValueOfType<bool>(json, r'purchases'),
-        randomItems: mapValueOfType<bool>(json, r'randomItems'),
+            ? null
+            : num.parse('${json[r'version']}'),
+        violence: CreateWorldRatingComputeResponseDataAnswersViolenceEnum.fromJson(json[r'violence'])!,
+        blood: CreateWorldRatingComputeResponseDataAnswersBloodEnum.fromJson(json[r'blood'])!,
+        fear: CreateWorldRatingComputeResponseDataAnswersFearEnum.fromJson(json[r'fear'])!,
+        crudeHumour: CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum.fromJson(json[r'crudeHumour'])!,
+        language: CreateWorldRatingComputeResponseDataAnswersLanguageEnum.fromJson(json[r'language'])!,
+        romance: CreateWorldRatingComputeResponseDataAnswersRomanceEnum.fromJson(json[r'romance'])!,
+        nudity: mapValueOfType<bool>(json, r'nudity')!,
+        substances: CreateWorldRatingComputeResponseDataAnswersSubstancesEnum.fromJson(json[r'substances'])!,
+        simulatedGambling: mapValueOfType<bool>(json, r'simulatedGambling')!,
+        realMoneyGambling: mapValueOfType<bool>(json, r'realMoneyGambling')!,
+        userInteraction: mapValueOfType<bool>(json, r'userInteraction')!,
+        purchases: mapValueOfType<bool>(json, r'purchases')!,
+        randomItems: mapValueOfType<bool>(json, r'randomItems')!,
       );
     }
     return null;
   }
 
-  static List<CreateWorldRatingComputeResponseDataAnswers> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldRatingComputeResponseDataAnswers.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldRatingComputeResponseDataAnswers>[];
+  static List<CreateWorldRatingComputeResponseDataAnswers> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldRatingComputeResponseDataAnswers>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldRatingComputeResponseDataAnswers.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldRatingComputeResponseDataAnswers> mapFromJson(dynamic json) {
     final map = <String, CreateWorldRatingComputeResponseDataAnswers>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldRatingComputeResponseDataAnswers.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldRatingComputeResponseDataAnswers.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldRatingComputeResponseDataAnswers-objects as value to a dart map
-  static Map<String, List<CreateWorldRatingComputeResponseDataAnswers>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldRatingComputeResponseDataAnswers>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldRatingComputeResponseDataAnswers>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldRatingComputeResponseDataAnswers.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldRatingComputeResponseDataAnswers.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'violence',
+    'blood',
+    'fear',
+    'crudeHumour',
+    'language',
+    'romance',
+    'nudity',
+    'substances',
+    'simulatedGambling',
+    'realMoneyGambling',
+    'userInteraction',
+    'purchases',
+    'randomItems',
+  };
 }
 
 
-class CreateWorldRatingComputeResponseDataAnswersViolenceEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldRatingComputeResponseDataAnswersViolenceEnum._(this.value);
+enum CreateWorldRatingComputeResponseDataAnswersViolenceEnum {
+  none._(r'none'),
+  cartoon._(r'cartoon'),
+  realistic._(r'realistic'),
+  intense._(r'intense'),
+  gore._(r'gore'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldRatingComputeResponseDataAnswersViolenceEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = CreateWorldRatingComputeResponseDataAnswersViolenceEnum._(r'none');
-  static const cartoon = CreateWorldRatingComputeResponseDataAnswersViolenceEnum._(r'cartoon');
-  static const realistic = CreateWorldRatingComputeResponseDataAnswersViolenceEnum._(r'realistic');
-  static const intense = CreateWorldRatingComputeResponseDataAnswersViolenceEnum._(r'intense');
-  static const gore = CreateWorldRatingComputeResponseDataAnswersViolenceEnum._(r'gore');
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersViolenceEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldRatingComputeResponseDataAnswersViolenceEnum? fromJson(dynamic value) => CreateWorldRatingComputeResponseDataAnswersViolenceEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldRatingComputeResponseDataAnswersViolenceEnum].
-  static const values = <CreateWorldRatingComputeResponseDataAnswersViolenceEnum>[
-    none,
-    cartoon,
-    realistic,
-    intense,
-    gore,
-  ];
-
-  static CreateWorldRatingComputeResponseDataAnswersViolenceEnum fromJson(dynamic value) =>
-    CreateWorldRatingComputeResponseDataAnswersViolenceEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldRatingComputeResponseDataAnswersViolenceEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldRatingComputeResponseDataAnswersViolenceEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldRatingComputeResponseDataAnswersViolenceEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldRatingComputeResponseDataAnswersViolenceEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldRatingComputeResponseDataAnswersViolenceEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldRatingComputeResponseDataAnswersViolenceEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldRatingComputeResponseDataAnswersViolenceEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldRatingComputeResponseDataAnswersViolenceEnum] to String,
@@ -233,9 +298,10 @@ class CreateWorldRatingComputeResponseDataAnswersViolenceEnumTypeTransformer {
 
   const CreateWorldRatingComputeResponseDataAnswersViolenceEnumTypeTransformer._();
 
-  String encode(CreateWorldRatingComputeResponseDataAnswersViolenceEnum data) => data.value;
+  String encode(CreateWorldRatingComputeResponseDataAnswersViolenceEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldRatingComputeResponseDataAnswersViolenceEnum.
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersViolenceEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -243,16 +309,19 @@ class CreateWorldRatingComputeResponseDataAnswersViolenceEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldRatingComputeResponseDataAnswersViolenceEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldRatingComputeResponseDataAnswersViolenceEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldRatingComputeResponseDataAnswersViolenceEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return CreateWorldRatingComputeResponseDataAnswersViolenceEnum.none;
         case r'cartoon': return CreateWorldRatingComputeResponseDataAnswersViolenceEnum.cartoon;
         case r'realistic': return CreateWorldRatingComputeResponseDataAnswersViolenceEnum.realistic;
         case r'intense': return CreateWorldRatingComputeResponseDataAnswersViolenceEnum.intense;
         case r'gore': return CreateWorldRatingComputeResponseDataAnswersViolenceEnum.gore;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -260,42 +329,48 @@ class CreateWorldRatingComputeResponseDataAnswersViolenceEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldRatingComputeResponseDataAnswersViolenceEnumTypeTransformer] instance.
-  static CreateWorldRatingComputeResponseDataAnswersViolenceEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldRatingComputeResponseDataAnswersViolenceEnumTypeTransformer? _instance;
 }
 
 
 /// Blood shown when characters are hurt.
-class CreateWorldRatingComputeResponseDataAnswersBloodEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldRatingComputeResponseDataAnswersBloodEnum._(this.value);
+enum CreateWorldRatingComputeResponseDataAnswersBloodEnum {
+  none._(r'none'),
+  strong._(r'strong'),
+  mild._(r'mild'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldRatingComputeResponseDataAnswersBloodEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = CreateWorldRatingComputeResponseDataAnswersBloodEnum._(r'none');
-  static const strong = CreateWorldRatingComputeResponseDataAnswersBloodEnum._(r'strong');
-  static const mild = CreateWorldRatingComputeResponseDataAnswersBloodEnum._(r'mild');
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersBloodEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldRatingComputeResponseDataAnswersBloodEnum? fromJson(dynamic value) => CreateWorldRatingComputeResponseDataAnswersBloodEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldRatingComputeResponseDataAnswersBloodEnum].
-  static const values = <CreateWorldRatingComputeResponseDataAnswersBloodEnum>[
-    none,
-    strong,
-    mild,
-  ];
-
-  static CreateWorldRatingComputeResponseDataAnswersBloodEnum fromJson(dynamic value) =>
-    CreateWorldRatingComputeResponseDataAnswersBloodEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldRatingComputeResponseDataAnswersBloodEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldRatingComputeResponseDataAnswersBloodEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldRatingComputeResponseDataAnswersBloodEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldRatingComputeResponseDataAnswersBloodEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldRatingComputeResponseDataAnswersBloodEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldRatingComputeResponseDataAnswersBloodEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldRatingComputeResponseDataAnswersBloodEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldRatingComputeResponseDataAnswersBloodEnum] to String,
@@ -305,9 +380,10 @@ class CreateWorldRatingComputeResponseDataAnswersBloodEnumTypeTransformer {
 
   const CreateWorldRatingComputeResponseDataAnswersBloodEnumTypeTransformer._();
 
-  String encode(CreateWorldRatingComputeResponseDataAnswersBloodEnum data) => data.value;
+  String encode(CreateWorldRatingComputeResponseDataAnswersBloodEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldRatingComputeResponseDataAnswersBloodEnum.
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersBloodEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -315,14 +391,17 @@ class CreateWorldRatingComputeResponseDataAnswersBloodEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldRatingComputeResponseDataAnswersBloodEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldRatingComputeResponseDataAnswersBloodEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldRatingComputeResponseDataAnswersBloodEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return CreateWorldRatingComputeResponseDataAnswersBloodEnum.none;
         case r'strong': return CreateWorldRatingComputeResponseDataAnswersBloodEnum.strong;
         case r'mild': return CreateWorldRatingComputeResponseDataAnswersBloodEnum.mild;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -330,44 +409,49 @@ class CreateWorldRatingComputeResponseDataAnswersBloodEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldRatingComputeResponseDataAnswersBloodEnumTypeTransformer] instance.
-  static CreateWorldRatingComputeResponseDataAnswersBloodEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldRatingComputeResponseDataAnswersBloodEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateWorldRatingComputeResponseDataAnswersFearEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldRatingComputeResponseDataAnswersFearEnum._(this.value);
+enum CreateWorldRatingComputeResponseDataAnswersFearEnum {
+  none._(r'none'),
+  strong._(r'strong'),
+  moderate._(r'moderate'),
+  mild._(r'mild'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldRatingComputeResponseDataAnswersFearEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = CreateWorldRatingComputeResponseDataAnswersFearEnum._(r'none');
-  static const strong = CreateWorldRatingComputeResponseDataAnswersFearEnum._(r'strong');
-  static const moderate = CreateWorldRatingComputeResponseDataAnswersFearEnum._(r'moderate');
-  static const mild = CreateWorldRatingComputeResponseDataAnswersFearEnum._(r'mild');
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersFearEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldRatingComputeResponseDataAnswersFearEnum? fromJson(dynamic value) => CreateWorldRatingComputeResponseDataAnswersFearEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldRatingComputeResponseDataAnswersFearEnum].
-  static const values = <CreateWorldRatingComputeResponseDataAnswersFearEnum>[
-    none,
-    strong,
-    moderate,
-    mild,
-  ];
-
-  static CreateWorldRatingComputeResponseDataAnswersFearEnum fromJson(dynamic value) =>
-    CreateWorldRatingComputeResponseDataAnswersFearEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldRatingComputeResponseDataAnswersFearEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldRatingComputeResponseDataAnswersFearEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldRatingComputeResponseDataAnswersFearEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldRatingComputeResponseDataAnswersFearEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldRatingComputeResponseDataAnswersFearEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldRatingComputeResponseDataAnswersFearEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldRatingComputeResponseDataAnswersFearEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldRatingComputeResponseDataAnswersFearEnum] to String,
@@ -377,9 +461,10 @@ class CreateWorldRatingComputeResponseDataAnswersFearEnumTypeTransformer {
 
   const CreateWorldRatingComputeResponseDataAnswersFearEnumTypeTransformer._();
 
-  String encode(CreateWorldRatingComputeResponseDataAnswersFearEnum data) => data.value;
+  String encode(CreateWorldRatingComputeResponseDataAnswersFearEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldRatingComputeResponseDataAnswersFearEnum.
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersFearEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -387,15 +472,18 @@ class CreateWorldRatingComputeResponseDataAnswersFearEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldRatingComputeResponseDataAnswersFearEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldRatingComputeResponseDataAnswersFearEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldRatingComputeResponseDataAnswersFearEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return CreateWorldRatingComputeResponseDataAnswersFearEnum.none;
         case r'strong': return CreateWorldRatingComputeResponseDataAnswersFearEnum.strong;
         case r'moderate': return CreateWorldRatingComputeResponseDataAnswersFearEnum.moderate;
         case r'mild': return CreateWorldRatingComputeResponseDataAnswersFearEnum.mild;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -403,44 +491,49 @@ class CreateWorldRatingComputeResponseDataAnswersFearEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldRatingComputeResponseDataAnswersFearEnumTypeTransformer] instance.
-  static CreateWorldRatingComputeResponseDataAnswersFearEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldRatingComputeResponseDataAnswersFearEnumTypeTransformer? _instance;
 }
 
 
 /// Crude humour / innuendo (never sexual content).
-class CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum._(this.value);
+enum CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum {
+  none._(r'none'),
+  strong._(r'strong'),
+  moderate._(r'moderate'),
+  mild._(r'mild'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum._(r'none');
-  static const strong = CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum._(r'strong');
-  static const moderate = CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum._(r'moderate');
-  static const mild = CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum._(r'mild');
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum? fromJson(dynamic value) => CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum].
-  static const values = <CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum>[
-    none,
-    strong,
-    moderate,
-    mild,
-  ];
-
-  static CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum fromJson(dynamic value) =>
-    CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum] to String,
@@ -450,9 +543,10 @@ class CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnumTypeTransformer 
 
   const CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnumTypeTransformer._();
 
-  String encode(CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum data) => data.value;
+  String encode(CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum.
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -460,15 +554,18 @@ class CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnumTypeTransformer 
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum.none;
         case r'strong': return CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum.strong;
         case r'moderate': return CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum.moderate;
         case r'mild': return CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnum.mild;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -476,42 +573,48 @@ class CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnumTypeTransformer 
     return null;
   }
 
-  /// Singleton [CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnumTypeTransformer] instance.
-  static CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldRatingComputeResponseDataAnswersCrudeHumourEnumTypeTransformer? _instance;
 }
 
 
 /// Strong language written into the experience (player chat is filtered separately).
-class CreateWorldRatingComputeResponseDataAnswersLanguageEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldRatingComputeResponseDataAnswersLanguageEnum._(this.value);
+enum CreateWorldRatingComputeResponseDataAnswersLanguageEnum {
+  none._(r'none'),
+  strong._(r'strong'),
+  mild._(r'mild'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldRatingComputeResponseDataAnswersLanguageEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = CreateWorldRatingComputeResponseDataAnswersLanguageEnum._(r'none');
-  static const strong = CreateWorldRatingComputeResponseDataAnswersLanguageEnum._(r'strong');
-  static const mild = CreateWorldRatingComputeResponseDataAnswersLanguageEnum._(r'mild');
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersLanguageEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldRatingComputeResponseDataAnswersLanguageEnum? fromJson(dynamic value) => CreateWorldRatingComputeResponseDataAnswersLanguageEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldRatingComputeResponseDataAnswersLanguageEnum].
-  static const values = <CreateWorldRatingComputeResponseDataAnswersLanguageEnum>[
-    none,
-    strong,
-    mild,
-  ];
-
-  static CreateWorldRatingComputeResponseDataAnswersLanguageEnum fromJson(dynamic value) =>
-    CreateWorldRatingComputeResponseDataAnswersLanguageEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldRatingComputeResponseDataAnswersLanguageEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldRatingComputeResponseDataAnswersLanguageEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldRatingComputeResponseDataAnswersLanguageEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldRatingComputeResponseDataAnswersLanguageEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldRatingComputeResponseDataAnswersLanguageEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldRatingComputeResponseDataAnswersLanguageEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldRatingComputeResponseDataAnswersLanguageEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldRatingComputeResponseDataAnswersLanguageEnum] to String,
@@ -521,9 +624,10 @@ class CreateWorldRatingComputeResponseDataAnswersLanguageEnumTypeTransformer {
 
   const CreateWorldRatingComputeResponseDataAnswersLanguageEnumTypeTransformer._();
 
-  String encode(CreateWorldRatingComputeResponseDataAnswersLanguageEnum data) => data.value;
+  String encode(CreateWorldRatingComputeResponseDataAnswersLanguageEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldRatingComputeResponseDataAnswersLanguageEnum.
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersLanguageEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -531,14 +635,17 @@ class CreateWorldRatingComputeResponseDataAnswersLanguageEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldRatingComputeResponseDataAnswersLanguageEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldRatingComputeResponseDataAnswersLanguageEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldRatingComputeResponseDataAnswersLanguageEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return CreateWorldRatingComputeResponseDataAnswersLanguageEnum.none;
         case r'strong': return CreateWorldRatingComputeResponseDataAnswersLanguageEnum.strong;
         case r'mild': return CreateWorldRatingComputeResponseDataAnswersLanguageEnum.mild;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -546,44 +653,49 @@ class CreateWorldRatingComputeResponseDataAnswersLanguageEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldRatingComputeResponseDataAnswersLanguageEnumTypeTransformer] instance.
-  static CreateWorldRatingComputeResponseDataAnswersLanguageEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldRatingComputeResponseDataAnswersLanguageEnumTypeTransformer? _instance;
 }
 
 
 /// Romantic themes. Sexual content and nudity are never allowed on Crossly.
-class CreateWorldRatingComputeResponseDataAnswersRomanceEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldRatingComputeResponseDataAnswersRomanceEnum._(this.value);
+enum CreateWorldRatingComputeResponseDataAnswersRomanceEnum {
+  none._(r'none'),
+  strong._(r'strong'),
+  mild._(r'mild'),
+  sexual._(r'sexual'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldRatingComputeResponseDataAnswersRomanceEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = CreateWorldRatingComputeResponseDataAnswersRomanceEnum._(r'none');
-  static const strong = CreateWorldRatingComputeResponseDataAnswersRomanceEnum._(r'strong');
-  static const mild = CreateWorldRatingComputeResponseDataAnswersRomanceEnum._(r'mild');
-  static const sexual = CreateWorldRatingComputeResponseDataAnswersRomanceEnum._(r'sexual');
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersRomanceEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldRatingComputeResponseDataAnswersRomanceEnum? fromJson(dynamic value) => CreateWorldRatingComputeResponseDataAnswersRomanceEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldRatingComputeResponseDataAnswersRomanceEnum].
-  static const values = <CreateWorldRatingComputeResponseDataAnswersRomanceEnum>[
-    none,
-    strong,
-    mild,
-    sexual,
-  ];
-
-  static CreateWorldRatingComputeResponseDataAnswersRomanceEnum fromJson(dynamic value) =>
-    CreateWorldRatingComputeResponseDataAnswersRomanceEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldRatingComputeResponseDataAnswersRomanceEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldRatingComputeResponseDataAnswersRomanceEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldRatingComputeResponseDataAnswersRomanceEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldRatingComputeResponseDataAnswersRomanceEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldRatingComputeResponseDataAnswersRomanceEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldRatingComputeResponseDataAnswersRomanceEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldRatingComputeResponseDataAnswersRomanceEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldRatingComputeResponseDataAnswersRomanceEnum] to String,
@@ -593,9 +705,10 @@ class CreateWorldRatingComputeResponseDataAnswersRomanceEnumTypeTransformer {
 
   const CreateWorldRatingComputeResponseDataAnswersRomanceEnumTypeTransformer._();
 
-  String encode(CreateWorldRatingComputeResponseDataAnswersRomanceEnum data) => data.value;
+  String encode(CreateWorldRatingComputeResponseDataAnswersRomanceEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldRatingComputeResponseDataAnswersRomanceEnum.
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersRomanceEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -603,15 +716,18 @@ class CreateWorldRatingComputeResponseDataAnswersRomanceEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldRatingComputeResponseDataAnswersRomanceEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldRatingComputeResponseDataAnswersRomanceEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldRatingComputeResponseDataAnswersRomanceEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return CreateWorldRatingComputeResponseDataAnswersRomanceEnum.none;
         case r'strong': return CreateWorldRatingComputeResponseDataAnswersRomanceEnum.strong;
         case r'mild': return CreateWorldRatingComputeResponseDataAnswersRomanceEnum.mild;
         case r'sexual': return CreateWorldRatingComputeResponseDataAnswersRomanceEnum.sexual;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -619,42 +735,48 @@ class CreateWorldRatingComputeResponseDataAnswersRomanceEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldRatingComputeResponseDataAnswersRomanceEnumTypeTransformer] instance.
-  static CreateWorldRatingComputeResponseDataAnswersRomanceEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldRatingComputeResponseDataAnswersRomanceEnumTypeTransformer? _instance;
 }
 
 
 /// References to alcohol, tobacco or drugs.
-class CreateWorldRatingComputeResponseDataAnswersSubstancesEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldRatingComputeResponseDataAnswersSubstancesEnum._(this.value);
+enum CreateWorldRatingComputeResponseDataAnswersSubstancesEnum {
+  none._(r'none'),
+  use._(r'use'),
+  references._(r'references'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldRatingComputeResponseDataAnswersSubstancesEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = CreateWorldRatingComputeResponseDataAnswersSubstancesEnum._(r'none');
-  static const use = CreateWorldRatingComputeResponseDataAnswersSubstancesEnum._(r'use');
-  static const references = CreateWorldRatingComputeResponseDataAnswersSubstancesEnum._(r'references');
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersSubstancesEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldRatingComputeResponseDataAnswersSubstancesEnum? fromJson(dynamic value) => CreateWorldRatingComputeResponseDataAnswersSubstancesEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldRatingComputeResponseDataAnswersSubstancesEnum].
-  static const values = <CreateWorldRatingComputeResponseDataAnswersSubstancesEnum>[
-    none,
-    use,
-    references,
-  ];
-
-  static CreateWorldRatingComputeResponseDataAnswersSubstancesEnum fromJson(dynamic value) =>
-    CreateWorldRatingComputeResponseDataAnswersSubstancesEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldRatingComputeResponseDataAnswersSubstancesEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldRatingComputeResponseDataAnswersSubstancesEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldRatingComputeResponseDataAnswersSubstancesEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldRatingComputeResponseDataAnswersSubstancesEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldRatingComputeResponseDataAnswersSubstancesEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldRatingComputeResponseDataAnswersSubstancesEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldRatingComputeResponseDataAnswersSubstancesEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldRatingComputeResponseDataAnswersSubstancesEnum] to String,
@@ -664,9 +786,10 @@ class CreateWorldRatingComputeResponseDataAnswersSubstancesEnumTypeTransformer {
 
   const CreateWorldRatingComputeResponseDataAnswersSubstancesEnumTypeTransformer._();
 
-  String encode(CreateWorldRatingComputeResponseDataAnswersSubstancesEnum data) => data.value;
+  String encode(CreateWorldRatingComputeResponseDataAnswersSubstancesEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldRatingComputeResponseDataAnswersSubstancesEnum.
+  /// Returns the instance of [CreateWorldRatingComputeResponseDataAnswersSubstancesEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -674,14 +797,17 @@ class CreateWorldRatingComputeResponseDataAnswersSubstancesEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldRatingComputeResponseDataAnswersSubstancesEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldRatingComputeResponseDataAnswersSubstancesEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldRatingComputeResponseDataAnswersSubstancesEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return CreateWorldRatingComputeResponseDataAnswersSubstancesEnum.none;
         case r'use': return CreateWorldRatingComputeResponseDataAnswersSubstancesEnum.use;
         case r'references': return CreateWorldRatingComputeResponseDataAnswersSubstancesEnum.references;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -689,8 +815,8 @@ class CreateWorldRatingComputeResponseDataAnswersSubstancesEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldRatingComputeResponseDataAnswersSubstancesEnumTypeTransformer] instance.
-  static CreateWorldRatingComputeResponseDataAnswersSubstancesEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldRatingComputeResponseDataAnswersSubstancesEnumTypeTransformer? _instance;
 }
 
 

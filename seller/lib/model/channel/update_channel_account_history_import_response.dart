@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,19 +14,19 @@ class UpdateChannelAccountHistoryImportResponse {
   /// Returns a new [UpdateChannelAccountHistoryImportResponse] instance.
   UpdateChannelAccountHistoryImportResponse({
     this.backfill,
-    @required this.accountId,
-    @required this.track,
-    @required this.platform,
-    @required this.accountSlot,
+    required this.accountId,
+    required this.track,
+    required this.platform,
+    required this.accountSlot,
     this.label,
     this.days,
-    @required this.chosen,
-    @required this.source_,
+    required this.chosen,
+    required this.source_,
     this.setAt,
-    @required this.backfillPending,
+    required this.backfillPending,
   });
 
-  UpdateChannelAccountHistoryImportResponseBackfill backfill;
+  UpdateChannelAccountHistoryImportResponseBackfill? backfill;
 
   String accountId;
 
@@ -36,10 +36,10 @@ class UpdateChannelAccountHistoryImportResponse {
 
   num accountSlot;
 
-  String label;
+  String? label;
 
   /// The effective window: null = All time (or never chosen, see `chosen`), 0 = None, N = the last N days.
-  num days;
+  num? days;
 
   /// false = never chosen for this account (and no legacy global value): nothing imports until the seller picks.
   bool chosen;
@@ -47,156 +47,210 @@ class UpdateChannelAccountHistoryImportResponse {
   UpdateChannelAccountHistoryImportResponseSource_Enum source_;
 
   /// When the account's own choice was saved; null = it has none (source is the fallback or unset).
-  String setAt;
+  String? setAt;
 
   /// True while this account's one-time backfill has not run: saving a window now runs it.
   bool backfillPending;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateChannelAccountHistoryImportResponse &&
-     other.backfill == backfill &&
-     other.accountId == accountId &&
-     other.track == track &&
-     other.platform == platform &&
-     other.accountSlot == accountSlot &&
-     other.label == label &&
-     other.days == days &&
-     other.chosen == chosen &&
-     other.source_ == source_ &&
-     other.setAt == setAt &&
-     other.backfillPending == backfillPending;
+    other.backfill == backfill &&
+    other.accountId == accountId &&
+    other.track == track &&
+    other.platform == platform &&
+    other.accountSlot == accountSlot &&
+    other.label == label &&
+    other.days == days &&
+    other.chosen == chosen &&
+    other.source_ == source_ &&
+    other.setAt == setAt &&
+    other.backfillPending == backfillPending;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (backfill == null ? 0 : backfill.hashCode) +
-    (accountId == null ? 0 : accountId.hashCode) +
-    (track == null ? 0 : track.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (accountSlot == null ? 0 : accountSlot.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (days == null ? 0 : days.hashCode) +
-    (chosen == null ? 0 : chosen.hashCode) +
-    (source_ == null ? 0 : source_.hashCode) +
-    (setAt == null ? 0 : setAt.hashCode) +
-    (backfillPending == null ? 0 : backfillPending.hashCode);
+    // ignore: unnecessary_parenthesis
+    (backfill == null ? 0 : backfill!.hashCode) +
+    (accountId.hashCode) +
+    (track.hashCode) +
+    (platform.hashCode) +
+    (accountSlot.hashCode) +
+    (label == null ? 0 : label!.hashCode) +
+    (days == null ? 0 : days!.hashCode) +
+    (chosen.hashCode) +
+    (source_.hashCode) +
+    (setAt == null ? 0 : setAt!.hashCode) +
+    (backfillPending.hashCode);
 
   @override
   String toString() => 'UpdateChannelAccountHistoryImportResponse[backfill=$backfill, accountId=$accountId, track=$track, platform=$platform, accountSlot=$accountSlot, label=$label, days=$days, chosen=$chosen, source_=$source_, setAt=$setAt, backfillPending=$backfillPending]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (backfill != null) {
-      json[r'backfill'] = backfill;
+    if (this.backfill != null) {
+      json[r'backfill'] = this.backfill;
+    } else {
+      json[r'backfill'] = null;
     }
-      json[r'accountId'] = accountId;
-      json[r'track'] = track;
-      json[r'platform'] = platform;
-      json[r'accountSlot'] = accountSlot;
-    if (label != null) {
-      json[r'label'] = label;
+      json[r'accountId'] = this.accountId;
+      json[r'track'] = this.track;
+      json[r'platform'] = this.platform;
+      json[r'accountSlot'] = this.accountSlot;
+    if (this.label != null) {
+      json[r'label'] = this.label;
+    } else {
+      json[r'label'] = null;
     }
-    if (days != null) {
-      json[r'days'] = days;
+    if (this.days != null) {
+      json[r'days'] = this.days;
+    } else {
+      json[r'days'] = null;
     }
-      json[r'chosen'] = chosen;
-      json[r'source'] = source_;
-    if (setAt != null) {
-      json[r'setAt'] = setAt;
+      json[r'chosen'] = this.chosen;
+      json[r'source'] = this.source_;
+    if (this.setAt != null) {
+      json[r'setAt'] = this.setAt;
+    } else {
+      json[r'setAt'] = null;
     }
-      json[r'backfillPending'] = backfillPending;
+      json[r'backfillPending'] = this.backfillPending;
     return json;
   }
 
   /// Returns a new [UpdateChannelAccountHistoryImportResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateChannelAccountHistoryImportResponse fromJson(dynamic value) {
+  static UpdateChannelAccountHistoryImportResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'accountId'), 'Required key "UpdateChannelAccountHistoryImportResponse[accountId]" is missing from JSON.');
+        assert(json[r'accountId'] != null, 'Required key "UpdateChannelAccountHistoryImportResponse[accountId]" has a null value in JSON.');
+        assert(json.containsKey(r'track'), 'Required key "UpdateChannelAccountHistoryImportResponse[track]" is missing from JSON.');
+        assert(json[r'track'] != null, 'Required key "UpdateChannelAccountHistoryImportResponse[track]" has a null value in JSON.');
+        assert(json.containsKey(r'platform'), 'Required key "UpdateChannelAccountHistoryImportResponse[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "UpdateChannelAccountHistoryImportResponse[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'accountSlot'), 'Required key "UpdateChannelAccountHistoryImportResponse[accountSlot]" is missing from JSON.');
+        assert(json[r'accountSlot'] != null, 'Required key "UpdateChannelAccountHistoryImportResponse[accountSlot]" has a null value in JSON.');
+        assert(json.containsKey(r'chosen'), 'Required key "UpdateChannelAccountHistoryImportResponse[chosen]" is missing from JSON.');
+        assert(json[r'chosen'] != null, 'Required key "UpdateChannelAccountHistoryImportResponse[chosen]" has a null value in JSON.');
+        assert(json.containsKey(r'source'), 'Required key "UpdateChannelAccountHistoryImportResponse[source]" is missing from JSON.');
+        assert(json[r'source'] != null, 'Required key "UpdateChannelAccountHistoryImportResponse[source]" has a null value in JSON.');
+        assert(json.containsKey(r'backfillPending'), 'Required key "UpdateChannelAccountHistoryImportResponse[backfillPending]" is missing from JSON.');
+        assert(json[r'backfillPending'] != null, 'Required key "UpdateChannelAccountHistoryImportResponse[backfillPending]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateChannelAccountHistoryImportResponse(
         backfill: UpdateChannelAccountHistoryImportResponseBackfill.fromJson(json[r'backfill']),
-        accountId: mapValueOfType<String>(json, r'accountId'),
-        track: UpdateChannelAccountHistoryImportResponseTrackEnum.fromJson(json[r'track']),
-        platform: mapValueOfType<String>(json, r'platform'),
-        accountSlot: json[r'accountSlot'] == null
-          ? null
-          : num.parse(json[r'accountSlot'].toString()),
+        accountId: mapValueOfType<String>(json, r'accountId')!,
+        track: UpdateChannelAccountHistoryImportResponseTrackEnum.fromJson(json[r'track'])!,
+        platform: mapValueOfType<String>(json, r'platform')!,
+        accountSlot: num.parse('${json[r'accountSlot']}'),
         label: mapValueOfType<String>(json, r'label'),
         days: json[r'days'] == null
-          ? null
-          : num.parse(json[r'days'].toString()),
-        chosen: mapValueOfType<bool>(json, r'chosen'),
-        source_: UpdateChannelAccountHistoryImportResponseSource_Enum.fromJson(json[r'source']),
+            ? null
+            : num.parse('${json[r'days']}'),
+        chosen: mapValueOfType<bool>(json, r'chosen')!,
+        source_: UpdateChannelAccountHistoryImportResponseSource_Enum.fromJson(json[r'source'])!,
         setAt: mapValueOfType<String>(json, r'setAt'),
-        backfillPending: mapValueOfType<bool>(json, r'backfillPending'),
+        backfillPending: mapValueOfType<bool>(json, r'backfillPending')!,
       );
     }
     return null;
   }
 
-  static List<UpdateChannelAccountHistoryImportResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateChannelAccountHistoryImportResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateChannelAccountHistoryImportResponse>[];
+  static List<UpdateChannelAccountHistoryImportResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateChannelAccountHistoryImportResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateChannelAccountHistoryImportResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateChannelAccountHistoryImportResponse> mapFromJson(dynamic json) {
     final map = <String, UpdateChannelAccountHistoryImportResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateChannelAccountHistoryImportResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateChannelAccountHistoryImportResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateChannelAccountHistoryImportResponse-objects as value to a dart map
-  static Map<String, List<UpdateChannelAccountHistoryImportResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateChannelAccountHistoryImportResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateChannelAccountHistoryImportResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateChannelAccountHistoryImportResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateChannelAccountHistoryImportResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'accountId',
+    'track',
+    'platform',
+    'accountSlot',
+    'chosen',
+    'source',
+    'backfillPending',
+  };
 }
 
 
-class UpdateChannelAccountHistoryImportResponseTrackEnum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateChannelAccountHistoryImportResponseTrackEnum._(this.value);
+enum UpdateChannelAccountHistoryImportResponseTrackEnum {
+  cookie._(r'cookie'),
+  api._(r'api'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateChannelAccountHistoryImportResponseTrackEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const api = UpdateChannelAccountHistoryImportResponseTrackEnum._(r'api');
-  static const cookie = UpdateChannelAccountHistoryImportResponseTrackEnum._(r'cookie');
+  /// Returns the instance of [UpdateChannelAccountHistoryImportResponseTrackEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateChannelAccountHistoryImportResponseTrackEnum? fromJson(dynamic value) => UpdateChannelAccountHistoryImportResponseTrackEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateChannelAccountHistoryImportResponseTrackEnum].
-  static const values = <UpdateChannelAccountHistoryImportResponseTrackEnum>[
-    api,
-    cookie,
-  ];
-
-  static UpdateChannelAccountHistoryImportResponseTrackEnum fromJson(dynamic value) =>
-    UpdateChannelAccountHistoryImportResponseTrackEnumTypeTransformer().decode(value);
-
-  static List<UpdateChannelAccountHistoryImportResponseTrackEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateChannelAccountHistoryImportResponseTrackEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateChannelAccountHistoryImportResponseTrackEnum>[];
+  /// Returns a [List] containing instances of [UpdateChannelAccountHistoryImportResponseTrackEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateChannelAccountHistoryImportResponseTrackEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateChannelAccountHistoryImportResponseTrackEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateChannelAccountHistoryImportResponseTrackEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateChannelAccountHistoryImportResponseTrackEnum] to String,
@@ -206,9 +260,10 @@ class UpdateChannelAccountHistoryImportResponseTrackEnumTypeTransformer {
 
   const UpdateChannelAccountHistoryImportResponseTrackEnumTypeTransformer._();
 
-  String encode(UpdateChannelAccountHistoryImportResponseTrackEnum data) => data.value;
+  String encode(UpdateChannelAccountHistoryImportResponseTrackEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateChannelAccountHistoryImportResponseTrackEnum.
+  /// Returns the instance of [UpdateChannelAccountHistoryImportResponseTrackEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -216,13 +271,16 @@ class UpdateChannelAccountHistoryImportResponseTrackEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateChannelAccountHistoryImportResponseTrackEnum decode(dynamic data, {bool allowNull}) {
+  UpdateChannelAccountHistoryImportResponseTrackEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateChannelAccountHistoryImportResponseTrackEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'api': return UpdateChannelAccountHistoryImportResponseTrackEnum.api;
+      switch (data) {
         case r'cookie': return UpdateChannelAccountHistoryImportResponseTrackEnum.cookie;
+        case r'api': return UpdateChannelAccountHistoryImportResponseTrackEnum.api;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -230,44 +288,49 @@ class UpdateChannelAccountHistoryImportResponseTrackEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateChannelAccountHistoryImportResponseTrackEnumTypeTransformer] instance.
-  static UpdateChannelAccountHistoryImportResponseTrackEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateChannelAccountHistoryImportResponseTrackEnumTypeTransformer? _instance;
 }
 
 
 
-class UpdateChannelAccountHistoryImportResponseSource_Enum {
-  /// Instantiate a new enum with the provided [value].
-  const UpdateChannelAccountHistoryImportResponseSource_Enum._(this.value);
+enum UpdateChannelAccountHistoryImportResponseSource_Enum {
+  account._(r'account'),
+  userDefault._(r'user_default'),
+  inherited._(r'inherited'),
+  unset._(r'unset'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const UpdateChannelAccountHistoryImportResponseSource_Enum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const account = UpdateChannelAccountHistoryImportResponseSource_Enum._(r'account');
-  static const userDefault = UpdateChannelAccountHistoryImportResponseSource_Enum._(r'user_default');
-  static const inherited = UpdateChannelAccountHistoryImportResponseSource_Enum._(r'inherited');
-  static const unset = UpdateChannelAccountHistoryImportResponseSource_Enum._(r'unset');
+  /// Returns the instance of [UpdateChannelAccountHistoryImportResponseSource_Enum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static UpdateChannelAccountHistoryImportResponseSource_Enum? fromJson(dynamic value) => UpdateChannelAccountHistoryImportResponseSource_EnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][UpdateChannelAccountHistoryImportResponseSource_Enum].
-  static const values = <UpdateChannelAccountHistoryImportResponseSource_Enum>[
-    account,
-    userDefault,
-    inherited,
-    unset,
-  ];
-
-  static UpdateChannelAccountHistoryImportResponseSource_Enum fromJson(dynamic value) =>
-    UpdateChannelAccountHistoryImportResponseSource_EnumTypeTransformer().decode(value);
-
-  static List<UpdateChannelAccountHistoryImportResponseSource_Enum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateChannelAccountHistoryImportResponseSource_Enum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateChannelAccountHistoryImportResponseSource_Enum>[];
+  /// Returns a [List] containing instances of [UpdateChannelAccountHistoryImportResponseSource_Enum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<UpdateChannelAccountHistoryImportResponseSource_Enum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateChannelAccountHistoryImportResponseSource_Enum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateChannelAccountHistoryImportResponseSource_Enum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [UpdateChannelAccountHistoryImportResponseSource_Enum] to String,
@@ -277,9 +340,10 @@ class UpdateChannelAccountHistoryImportResponseSource_EnumTypeTransformer {
 
   const UpdateChannelAccountHistoryImportResponseSource_EnumTypeTransformer._();
 
-  String encode(UpdateChannelAccountHistoryImportResponseSource_Enum data) => data.value;
+  String encode(UpdateChannelAccountHistoryImportResponseSource_Enum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a UpdateChannelAccountHistoryImportResponseSource_Enum.
+  /// Returns the instance of [UpdateChannelAccountHistoryImportResponseSource_Enum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -287,15 +351,18 @@ class UpdateChannelAccountHistoryImportResponseSource_EnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  UpdateChannelAccountHistoryImportResponseSource_Enum decode(dynamic data, {bool allowNull}) {
+  UpdateChannelAccountHistoryImportResponseSource_Enum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is UpdateChannelAccountHistoryImportResponseSource_Enum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'account': return UpdateChannelAccountHistoryImportResponseSource_Enum.account;
         case r'user_default': return UpdateChannelAccountHistoryImportResponseSource_Enum.userDefault;
         case r'inherited': return UpdateChannelAccountHistoryImportResponseSource_Enum.inherited;
         case r'unset': return UpdateChannelAccountHistoryImportResponseSource_Enum.unset;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -303,8 +370,8 @@ class UpdateChannelAccountHistoryImportResponseSource_EnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [UpdateChannelAccountHistoryImportResponseSource_EnumTypeTransformer] instance.
-  static UpdateChannelAccountHistoryImportResponseSource_EnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static UpdateChannelAccountHistoryImportResponseSource_EnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,8 +14,8 @@ class GetDiscordResponseDataAlerts {
   /// Returns a new [GetDiscordResponseDataAlerts] instance.
   GetDiscordResponseDataAlerts({
     this.muted = const [],
-    @required this.mode,
-    @required this.dailyHour,
+    required this.mode,
+    required this.dailyHour,
   });
 
   /// Alert keys turned off for Discord (the phone's own switches apply first).
@@ -29,107 +29,141 @@ class GetDiscordResponseDataAlerts {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetDiscordResponseDataAlerts &&
-     other.muted == muted &&
-     other.mode == mode &&
-     other.dailyHour == dailyHour;
+    _deepEquality.equals(other.muted, muted) &&
+    other.mode == mode &&
+    other.dailyHour == dailyHour;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (muted == null ? 0 : muted.hashCode) +
-    (mode == null ? 0 : mode.hashCode) +
-    (dailyHour == null ? 0 : dailyHour.hashCode);
+    // ignore: unnecessary_parenthesis
+    (muted.hashCode) +
+    (mode.hashCode) +
+    (dailyHour.hashCode);
 
   @override
   String toString() => 'GetDiscordResponseDataAlerts[muted=$muted, mode=$mode, dailyHour=$dailyHour]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'muted'] = muted;
-      json[r'mode'] = mode;
-      json[r'dailyHour'] = dailyHour;
+      json[r'muted'] = this.muted;
+      json[r'mode'] = this.mode;
+      json[r'dailyHour'] = this.dailyHour;
     return json;
   }
 
   /// Returns a new [GetDiscordResponseDataAlerts] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetDiscordResponseDataAlerts fromJson(dynamic value) {
+  static GetDiscordResponseDataAlerts? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'muted'), 'Required key "GetDiscordResponseDataAlerts[muted]" is missing from JSON.');
+        assert(json[r'muted'] != null, 'Required key "GetDiscordResponseDataAlerts[muted]" has a null value in JSON.');
+        assert(json.containsKey(r'mode'), 'Required key "GetDiscordResponseDataAlerts[mode]" is missing from JSON.');
+        assert(json[r'mode'] != null, 'Required key "GetDiscordResponseDataAlerts[mode]" has a null value in JSON.');
+        assert(json.containsKey(r'dailyHour'), 'Required key "GetDiscordResponseDataAlerts[dailyHour]" is missing from JSON.');
+        assert(json[r'dailyHour'] != null, 'Required key "GetDiscordResponseDataAlerts[dailyHour]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetDiscordResponseDataAlerts(
         muted: GetDiscordResponseDataAlertsMutedItem.listFromJson(json[r'muted']),
-        mode: GetDiscordResponseDataAlertsModeEnum.fromJson(json[r'mode']),
-        dailyHour: json[r'dailyHour'] == null
-          ? null
-          : num.parse(json[r'dailyHour'].toString()),
+        mode: GetDiscordResponseDataAlertsModeEnum.fromJson(json[r'mode'])!,
+        dailyHour: num.parse('${json[r'dailyHour']}'),
       );
     }
     return null;
   }
 
-  static List<GetDiscordResponseDataAlerts> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDiscordResponseDataAlerts.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDiscordResponseDataAlerts>[];
+  static List<GetDiscordResponseDataAlerts> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDiscordResponseDataAlerts>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDiscordResponseDataAlerts.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetDiscordResponseDataAlerts> mapFromJson(dynamic json) {
     final map = <String, GetDiscordResponseDataAlerts>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetDiscordResponseDataAlerts.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetDiscordResponseDataAlerts.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetDiscordResponseDataAlerts-objects as value to a dart map
-  static Map<String, List<GetDiscordResponseDataAlerts>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetDiscordResponseDataAlerts>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetDiscordResponseDataAlerts>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetDiscordResponseDataAlerts.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetDiscordResponseDataAlerts.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'muted',
+    'mode',
+    'dailyHour',
+  };
 }
 
 /// instant: each alert as it happens; daily: one summary a day at `dailyHour`.
-class GetDiscordResponseDataAlertsModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetDiscordResponseDataAlertsModeEnum._(this.value);
+enum GetDiscordResponseDataAlertsModeEnum {
+  daily._(r'daily'),
+  instant._(r'instant'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetDiscordResponseDataAlertsModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const daily = GetDiscordResponseDataAlertsModeEnum._(r'daily');
-  static const instant = GetDiscordResponseDataAlertsModeEnum._(r'instant');
+  /// Returns the instance of [GetDiscordResponseDataAlertsModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetDiscordResponseDataAlertsModeEnum? fromJson(dynamic value) => GetDiscordResponseDataAlertsModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetDiscordResponseDataAlertsModeEnum].
-  static const values = <GetDiscordResponseDataAlertsModeEnum>[
-    daily,
-    instant,
-  ];
-
-  static GetDiscordResponseDataAlertsModeEnum fromJson(dynamic value) =>
-    GetDiscordResponseDataAlertsModeEnumTypeTransformer().decode(value);
-
-  static List<GetDiscordResponseDataAlertsModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDiscordResponseDataAlertsModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDiscordResponseDataAlertsModeEnum>[];
+  /// Returns a [List] containing instances of [GetDiscordResponseDataAlertsModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetDiscordResponseDataAlertsModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDiscordResponseDataAlertsModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDiscordResponseDataAlertsModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetDiscordResponseDataAlertsModeEnum] to String,
@@ -139,9 +173,10 @@ class GetDiscordResponseDataAlertsModeEnumTypeTransformer {
 
   const GetDiscordResponseDataAlertsModeEnumTypeTransformer._();
 
-  String encode(GetDiscordResponseDataAlertsModeEnum data) => data.value;
+  String encode(GetDiscordResponseDataAlertsModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetDiscordResponseDataAlertsModeEnum.
+  /// Returns the instance of [GetDiscordResponseDataAlertsModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -149,13 +184,16 @@ class GetDiscordResponseDataAlertsModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetDiscordResponseDataAlertsModeEnum decode(dynamic data, {bool allowNull}) {
+  GetDiscordResponseDataAlertsModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetDiscordResponseDataAlertsModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'daily': return GetDiscordResponseDataAlertsModeEnum.daily;
         case r'instant': return GetDiscordResponseDataAlertsModeEnum.instant;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -163,8 +201,8 @@ class GetDiscordResponseDataAlertsModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetDiscordResponseDataAlertsModeEnumTypeTransformer] instance.
-  static GetDiscordResponseDataAlertsModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetDiscordResponseDataAlertsModeEnumTypeTransformer? _instance;
 }
 
 

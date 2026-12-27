@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class ConnectionsApi {
-  ConnectionsApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  ConnectionsApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -23,24 +23,18 @@ class ConnectionsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deleteDeviceWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deleteDeviceWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/devices/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -51,8 +45,8 @@ class ConnectionsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -61,19 +55,19 @@ class ConnectionsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<DeleteDeviceResponse> deleteDevice(String id,) async {
-    final response = await deleteDeviceWithHttpInfo(id,);
+  Future<DeleteDeviceResponse?> deleteDevice(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deleteDeviceWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'DeleteDeviceResponse',) as DeleteDeviceResponse;
     
     }
-    return Future<DeleteDeviceResponse>.value();
+    return null;
   }
 
   /// Health of each connected marketplace account, with a plain-English diagnosis.
@@ -85,24 +79,21 @@ class ConnectionsApi {
   /// Parameters:
   ///
   /// * [bool] includeUnconnected:
-  Future<Response> getConnectionHealthWithHttpInfo({ bool includeUnconnected, }) async {
-    // Verify required params are set.
-
+  Future<Response> getConnectionHealthWithHttpInfo({ bool? includeUnconnected, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/connection-health';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (includeUnconnected != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'includeUnconnected', includeUnconnected));
+      queryParams.addAll(_queryParams('', 'includeUnconnected', includeUnconnected));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -113,8 +104,8 @@ class ConnectionsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -125,19 +116,19 @@ class ConnectionsApi {
   /// Parameters:
   ///
   /// * [bool] includeUnconnected:
-  Future<GetConnectionHealthResponse> getConnectionHealth({ bool includeUnconnected, }) async {
-    final response = await getConnectionHealthWithHttpInfo( includeUnconnected: includeUnconnected, );
+  Future<GetConnectionHealthResponse?> getConnectionHealth({ bool? includeUnconnected, Future<void>? abortTrigger, }) async {
+    final response = await getConnectionHealthWithHttpInfo(includeUnconnected: includeUnconnected, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetConnectionHealthResponse',) as GetConnectionHealthResponse;
     
     }
-    return Future<GetConnectionHealthResponse>.value();
+    return null;
   }
 
   /// Everything Crossly runs on: the browser extension, paired computers, the seller app and print agents.
@@ -145,18 +136,17 @@ class ConnectionsApi {
   /// extension: the newest release, whether a browser is talking to Crossly now, each browser profile with its last heartbeat and build, and the cookie accounts the extension keeps signed in. desktop: the paired computers. phones: the seller-app sign-ins (null when they could not be read) and the phones with alerts on. print: the paired computers that can print.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getDeviceOverviewWithHttpInfo() async {
+  Future<Response> getDeviceOverviewWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/devices/overview';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -167,27 +157,27 @@ class ConnectionsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Everything Crossly runs on: the browser extension, paired computers, the seller app and print agents.
   ///
   /// extension: the newest release, whether a browser is talking to Crossly now, each browser profile with its last heartbeat and build, and the cookie accounts the extension keeps signed in. desktop: the paired computers. phones: the seller-app sign-ins (null when they could not be read) and the phones with alerts on. print: the paired computers that can print.
-  Future<GetDeviceOverviewResponse> getDeviceOverview() async {
-    final response = await getDeviceOverviewWithHttpInfo();
+  Future<GetDeviceOverviewResponse?> getDeviceOverview({ Future<void>? abortTrigger, }) async {
+    final response = await getDeviceOverviewWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDeviceOverviewResponse',) as GetDeviceOverviewResponse;
     
     }
-    return Future<GetDeviceOverviewResponse>.value();
+    return null;
   }
 
   /// A paired computer's own controls: keep-warm accounts, backups, printing defaults.
@@ -199,24 +189,18 @@ class ConnectionsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getDeviceSettingWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getDeviceSettingWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/devices/{id}/settings'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -227,8 +211,8 @@ class ConnectionsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -239,19 +223,19 @@ class ConnectionsApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetDeviceSettingResponse> getDeviceSetting(String id,) async {
-    final response = await getDeviceSettingWithHttpInfo(id,);
+  Future<GetDeviceSettingResponse?> getDeviceSetting(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getDeviceSettingWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetDeviceSettingResponse',) as GetDeviceSettingResponse;
     
     }
-    return Future<GetDeviceSettingResponse>.value();
+    return null;
   }
 
   /// What a paired computer did: keep-warm visits, backups and print jobs, newest first.
@@ -265,31 +249,25 @@ class ConnectionsApi {
   /// * [String] kind:
   ///
   /// * [int] limit:
-  Future<Response> listDeviceActivityWithHttpInfo(String id, { String kind, int limit, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> listDeviceActivityWithHttpInfo(String id, { String? kind, int? limit, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/devices/{id}/activity'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (kind != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'kind', kind));
+      queryParams.addAll(_queryParams('', 'kind', kind));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -300,8 +278,8 @@ class ConnectionsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -314,19 +292,19 @@ class ConnectionsApi {
   /// * [String] kind:
   ///
   /// * [int] limit:
-  Future<ListDeviceActivityResponse> listDeviceActivity(String id, { String kind, int limit, }) async {
-    final response = await listDeviceActivityWithHttpInfo(id,  kind: kind, limit: limit, );
+  Future<ListDeviceActivityResponse?> listDeviceActivity(String id, { String? kind, int? limit, Future<void>? abortTrigger, }) async {
+    final response = await listDeviceActivityWithHttpInfo(id, kind: kind, limit: limit, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListDeviceActivityResponse',) as ListDeviceActivityResponse;
     
     }
-    return Future<ListDeviceActivityResponse>.value();
+    return null;
   }
 
   /// Machines paired to this account, and what each can do.
@@ -334,18 +312,17 @@ class ConnectionsApi {
   /// Capabilities are what the machine DECLARED it can do at pairing — print, scan_watch, browser, cookie_jar, proxy_bind, scale. A machine only declares \"scale\" when one actually answered, never on the assumption that one might.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listDevicesWithHttpInfo() async {
+  Future<Response> listDevicesWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/devices';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -356,27 +333,27 @@ class ConnectionsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Machines paired to this account, and what each can do.
   ///
   /// Capabilities are what the machine DECLARED it can do at pairing — print, scan_watch, browser, cookie_jar, proxy_bind, scale. A machine only declares \"scale\" when one actually answered, never on the assumption that one might.
-  Future<ListDevicesResponse> listDevices() async {
-    final response = await listDevicesWithHttpInfo();
+  Future<ListDevicesResponse?> listDevices({ Future<void>? abortTrigger, }) async {
+    final response = await listDevicesWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListDevicesResponse',) as ListDevicesResponse;
     
     }
-    return Future<ListDevicesResponse>.value();
+    return null;
   }
 
   /// Rename a paired machine.
@@ -388,27 +365,18 @@ class ConnectionsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateDeviceRequest] updateDeviceRequest (required):
-  Future<Response> updateDeviceWithHttpInfo(String id, UpdateDeviceRequest updateDeviceRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateDeviceRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateDeviceRequest');
-    }
-
+  Future<Response> updateDeviceWithHttpInfo(String id, UpdateDeviceRequest updateDeviceRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/devices/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateDeviceRequest;
+    Object? postBody = updateDeviceRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -419,8 +387,8 @@ class ConnectionsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -431,19 +399,19 @@ class ConnectionsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateDeviceRequest] updateDeviceRequest (required):
-  Future<UpdateDeviceResponse> updateDevice(String id, UpdateDeviceRequest updateDeviceRequest,) async {
-    final response = await updateDeviceWithHttpInfo(id, updateDeviceRequest,);
+  Future<UpdateDeviceResponse?> updateDevice(String id, UpdateDeviceRequest updateDeviceRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateDeviceWithHttpInfo(id, updateDeviceRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateDeviceResponse',) as UpdateDeviceResponse;
     
     }
-    return Future<UpdateDeviceResponse>.value();
+    return null;
   }
 
   /// Change a paired computer's controls. Any subset; null resets a field to Crossly's default.
@@ -457,27 +425,18 @@ class ConnectionsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateDeviceSettingRequest] updateDeviceSettingRequest (required):
-  Future<Response> updateDeviceSettingWithHttpInfo(String id, UpdateDeviceSettingRequest updateDeviceSettingRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updateDeviceSettingRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updateDeviceSettingRequest');
-    }
-
+  Future<Response> updateDeviceSettingWithHttpInfo(String id, UpdateDeviceSettingRequest updateDeviceSettingRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/devices/{id}/settings'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updateDeviceSettingRequest;
+    Object? postBody = updateDeviceSettingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -488,8 +447,8 @@ class ConnectionsApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -502,18 +461,18 @@ class ConnectionsApi {
   /// * [String] id (required):
   ///
   /// * [UpdateDeviceSettingRequest] updateDeviceSettingRequest (required):
-  Future<UpdateDeviceSettingResponse> updateDeviceSetting(String id, UpdateDeviceSettingRequest updateDeviceSettingRequest,) async {
-    final response = await updateDeviceSettingWithHttpInfo(id, updateDeviceSettingRequest,);
+  Future<UpdateDeviceSettingResponse?> updateDeviceSetting(String id, UpdateDeviceSettingRequest updateDeviceSettingRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updateDeviceSettingWithHttpInfo(id, updateDeviceSettingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'UpdateDeviceSettingResponse',) as UpdateDeviceSettingResponse;
     
     }
-    return Future<UpdateDeviceSettingResponse>.value();
+    return null;
   }
 }

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,50 +14,60 @@ class UpdateVaultMarketPartnerMeRequest {
   /// Returns a new [UpdateVaultMarketPartnerMeRequest] instance.
   UpdateVaultMarketPartnerMeRequest({
     this.postalCode,
-    this.hours,
+    this.hours = const {},
     this.services = const [],
     this.listed,
   });
 
-  String postalCode;
+  String? postalCode;
 
-  Map<String, Object> hours;
+  Map<String, Object>? hours;
 
   List<UpdateVaultMarketPartnerMeRequestServicesItem> services;
 
-  bool listed;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? listed;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateVaultMarketPartnerMeRequest &&
-     other.postalCode == postalCode &&
-     other.hours == hours &&
-     other.services == services &&
-     other.listed == listed;
+    other.postalCode == postalCode &&
+    _deepEquality.equals(other.hours, hours) &&
+    _deepEquality.equals(other.services, services) &&
+    other.listed == listed;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (postalCode == null ? 0 : postalCode.hashCode) +
-    (hours == null ? 0 : hours.hashCode) +
-    (services == null ? 0 : services.hashCode) +
-    (listed == null ? 0 : listed.hashCode);
+    // ignore: unnecessary_parenthesis
+    (postalCode == null ? 0 : postalCode!.hashCode) +
+    (hours == null ? 0 : hours!.hashCode) +
+    (services.hashCode) +
+    (listed == null ? 0 : listed!.hashCode);
 
   @override
   String toString() => 'UpdateVaultMarketPartnerMeRequest[postalCode=$postalCode, hours=$hours, services=$services, listed=$listed]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (postalCode != null) {
-      json[r'postalCode'] = postalCode;
+    if (this.postalCode != null) {
+      json[r'postalCode'] = this.postalCode;
+    } else {
+      json[r'postalCode'] = null;
     }
-    if (hours != null) {
-      json[r'hours'] = hours;
+    if (this.hours != null) {
+      json[r'hours'] = this.hours;
+    } else {
+      json[r'hours'] = null;
     }
-    if (services != null) {
-      json[r'services'] = services;
-    }
-    if (listed != null) {
-      json[r'listed'] = listed;
+      json[r'services'] = this.services;
+    if (this.listed != null) {
+      json[r'listed'] = this.listed;
+    } else {
+      json[r'listed'] = null;
     }
     return json;
   }
@@ -65,12 +75,20 @@ class UpdateVaultMarketPartnerMeRequest {
   /// Returns a new [UpdateVaultMarketPartnerMeRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateVaultMarketPartnerMeRequest fromJson(dynamic value) {
+  static UpdateVaultMarketPartnerMeRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return UpdateVaultMarketPartnerMeRequest(
         postalCode: mapValueOfType<String>(json, r'postalCode'),
-        hours: mapValueOfType<Map<String, Object>>(json, r'hours'),
+        hours: mapCastOfType<String, Object>(json, r'hours') ?? const {},
         services: UpdateVaultMarketPartnerMeRequestServicesItem.listFromJson(json[r'services']),
         listed: mapValueOfType<bool>(json, r'listed'),
       );
@@ -78,36 +96,48 @@ class UpdateVaultMarketPartnerMeRequest {
     return null;
   }
 
-  static List<UpdateVaultMarketPartnerMeRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateVaultMarketPartnerMeRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateVaultMarketPartnerMeRequest>[];
+  static List<UpdateVaultMarketPartnerMeRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateVaultMarketPartnerMeRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateVaultMarketPartnerMeRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateVaultMarketPartnerMeRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateVaultMarketPartnerMeRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateVaultMarketPartnerMeRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateVaultMarketPartnerMeRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateVaultMarketPartnerMeRequest-objects as value to a dart map
-  static Map<String, List<UpdateVaultMarketPartnerMeRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateVaultMarketPartnerMeRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateVaultMarketPartnerMeRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateVaultMarketPartnerMeRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateVaultMarketPartnerMeRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

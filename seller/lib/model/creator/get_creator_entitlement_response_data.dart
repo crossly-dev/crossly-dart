@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -24,80 +24,146 @@ class GetCreatorEntitlementResponseData {
     this.upgradeUrl,
   });
 
-  String tier;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? tier;
 
-  String requiredTier;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? requiredTier;
 
-  bool canAuthor;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? canAuthor;
 
-  bool grandfathered;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? grandfathered;
 
-  bool canReadAndGetPaid;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? canReadAndGetPaid;
 
-  bool toolboxPaidAssets;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? toolboxPaidAssets;
 
-  GetCreatorEntitlementResponseDataLimits limits;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  GetCreatorEntitlementResponseDataLimits? limits;
 
-  String upgradeTier;
+  String? upgradeTier;
 
-  String upgradeUrl;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? upgradeUrl;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCreatorEntitlementResponseData &&
-     other.tier == tier &&
-     other.requiredTier == requiredTier &&
-     other.canAuthor == canAuthor &&
-     other.grandfathered == grandfathered &&
-     other.canReadAndGetPaid == canReadAndGetPaid &&
-     other.toolboxPaidAssets == toolboxPaidAssets &&
-     other.limits == limits &&
-     other.upgradeTier == upgradeTier &&
-     other.upgradeUrl == upgradeUrl;
+    other.tier == tier &&
+    other.requiredTier == requiredTier &&
+    other.canAuthor == canAuthor &&
+    other.grandfathered == grandfathered &&
+    other.canReadAndGetPaid == canReadAndGetPaid &&
+    other.toolboxPaidAssets == toolboxPaidAssets &&
+    other.limits == limits &&
+    other.upgradeTier == upgradeTier &&
+    other.upgradeUrl == upgradeUrl;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (tier == null ? 0 : tier.hashCode) +
-    (requiredTier == null ? 0 : requiredTier.hashCode) +
-    (canAuthor == null ? 0 : canAuthor.hashCode) +
-    (grandfathered == null ? 0 : grandfathered.hashCode) +
-    (canReadAndGetPaid == null ? 0 : canReadAndGetPaid.hashCode) +
-    (toolboxPaidAssets == null ? 0 : toolboxPaidAssets.hashCode) +
-    (limits == null ? 0 : limits.hashCode) +
-    (upgradeTier == null ? 0 : upgradeTier.hashCode) +
-    (upgradeUrl == null ? 0 : upgradeUrl.hashCode);
+    // ignore: unnecessary_parenthesis
+    (tier == null ? 0 : tier!.hashCode) +
+    (requiredTier == null ? 0 : requiredTier!.hashCode) +
+    (canAuthor == null ? 0 : canAuthor!.hashCode) +
+    (grandfathered == null ? 0 : grandfathered!.hashCode) +
+    (canReadAndGetPaid == null ? 0 : canReadAndGetPaid!.hashCode) +
+    (toolboxPaidAssets == null ? 0 : toolboxPaidAssets!.hashCode) +
+    (limits == null ? 0 : limits!.hashCode) +
+    (upgradeTier == null ? 0 : upgradeTier!.hashCode) +
+    (upgradeUrl == null ? 0 : upgradeUrl!.hashCode);
 
   @override
   String toString() => 'GetCreatorEntitlementResponseData[tier=$tier, requiredTier=$requiredTier, canAuthor=$canAuthor, grandfathered=$grandfathered, canReadAndGetPaid=$canReadAndGetPaid, toolboxPaidAssets=$toolboxPaidAssets, limits=$limits, upgradeTier=$upgradeTier, upgradeUrl=$upgradeUrl]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (tier != null) {
-      json[r'tier'] = tier;
+    if (this.tier != null) {
+      json[r'tier'] = this.tier;
+    } else {
+      json[r'tier'] = null;
     }
-    if (requiredTier != null) {
-      json[r'requiredTier'] = requiredTier;
+    if (this.requiredTier != null) {
+      json[r'requiredTier'] = this.requiredTier;
+    } else {
+      json[r'requiredTier'] = null;
     }
-    if (canAuthor != null) {
-      json[r'canAuthor'] = canAuthor;
+    if (this.canAuthor != null) {
+      json[r'canAuthor'] = this.canAuthor;
+    } else {
+      json[r'canAuthor'] = null;
     }
-    if (grandfathered != null) {
-      json[r'grandfathered'] = grandfathered;
+    if (this.grandfathered != null) {
+      json[r'grandfathered'] = this.grandfathered;
+    } else {
+      json[r'grandfathered'] = null;
     }
-    if (canReadAndGetPaid != null) {
-      json[r'canReadAndGetPaid'] = canReadAndGetPaid;
+    if (this.canReadAndGetPaid != null) {
+      json[r'canReadAndGetPaid'] = this.canReadAndGetPaid;
+    } else {
+      json[r'canReadAndGetPaid'] = null;
     }
-    if (toolboxPaidAssets != null) {
-      json[r'toolboxPaidAssets'] = toolboxPaidAssets;
+    if (this.toolboxPaidAssets != null) {
+      json[r'toolboxPaidAssets'] = this.toolboxPaidAssets;
+    } else {
+      json[r'toolboxPaidAssets'] = null;
     }
-    if (limits != null) {
-      json[r'limits'] = limits;
+    if (this.limits != null) {
+      json[r'limits'] = this.limits;
+    } else {
+      json[r'limits'] = null;
     }
-    if (upgradeTier != null) {
-      json[r'upgradeTier'] = upgradeTier;
+    if (this.upgradeTier != null) {
+      json[r'upgradeTier'] = this.upgradeTier;
+    } else {
+      json[r'upgradeTier'] = null;
     }
-    if (upgradeUrl != null) {
-      json[r'upgradeUrl'] = upgradeUrl;
+    if (this.upgradeUrl != null) {
+      json[r'upgradeUrl'] = this.upgradeUrl;
+    } else {
+      json[r'upgradeUrl'] = null;
     }
     return json;
   }
@@ -105,9 +171,17 @@ class GetCreatorEntitlementResponseData {
   /// Returns a new [GetCreatorEntitlementResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetCreatorEntitlementResponseData fromJson(dynamic value) {
+  static GetCreatorEntitlementResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return GetCreatorEntitlementResponseData(
         tier: mapValueOfType<String>(json, r'tier'),
         requiredTier: mapValueOfType<String>(json, r'requiredTier'),
@@ -123,36 +197,48 @@ class GetCreatorEntitlementResponseData {
     return null;
   }
 
-  static List<GetCreatorEntitlementResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCreatorEntitlementResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCreatorEntitlementResponseData>[];
+  static List<GetCreatorEntitlementResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCreatorEntitlementResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCreatorEntitlementResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetCreatorEntitlementResponseData> mapFromJson(dynamic json) {
     final map = <String, GetCreatorEntitlementResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetCreatorEntitlementResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetCreatorEntitlementResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetCreatorEntitlementResponseData-objects as value to a dart map
-  static Map<String, List<GetCreatorEntitlementResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetCreatorEntitlementResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetCreatorEntitlementResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetCreatorEntitlementResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetCreatorEntitlementResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

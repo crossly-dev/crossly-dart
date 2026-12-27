@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,44 +11,46 @@
 part of openapi.api;
 
 
-class GetDiscountHolderResponseDataChannelsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetDiscountHolderResponseDataChannelsItem._(this.value);
+enum GetDiscountHolderResponseDataChannelsItem {
+  marketplace._(r'marketplace'),
+  rentals._(r'rentals'),
+  storefront._(r'storefront'),
+  live._(r'live'),
+  pos._(r'pos'),
+  website._(r'website'),
+  world._(r'world'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetDiscountHolderResponseDataChannelsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const rentals = GetDiscountHolderResponseDataChannelsItem._(r'rentals');
-  static const storefront = GetDiscountHolderResponseDataChannelsItem._(r'storefront');
-  static const live = GetDiscountHolderResponseDataChannelsItem._(r'live');
-  static const marketplace = GetDiscountHolderResponseDataChannelsItem._(r'marketplace');
-  static const world = GetDiscountHolderResponseDataChannelsItem._(r'world');
-  static const pos = GetDiscountHolderResponseDataChannelsItem._(r'pos');
-  static const website = GetDiscountHolderResponseDataChannelsItem._(r'website');
+  /// Returns the instance of [GetDiscountHolderResponseDataChannelsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetDiscountHolderResponseDataChannelsItem? fromJson(dynamic value) => GetDiscountHolderResponseDataChannelsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetDiscountHolderResponseDataChannelsItem].
-  static const values = <GetDiscountHolderResponseDataChannelsItem>[
-    rentals,
-    storefront,
-    live,
-    marketplace,
-    world,
-    pos,
-    website,
-  ];
-
-  static GetDiscountHolderResponseDataChannelsItem fromJson(dynamic value) =>
-    GetDiscountHolderResponseDataChannelsItemTypeTransformer().decode(value);
-
-  static List<GetDiscountHolderResponseDataChannelsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDiscountHolderResponseDataChannelsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDiscountHolderResponseDataChannelsItem>[];
+  /// Returns a [List] containing instances of [GetDiscountHolderResponseDataChannelsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetDiscountHolderResponseDataChannelsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDiscountHolderResponseDataChannelsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDiscountHolderResponseDataChannelsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetDiscountHolderResponseDataChannelsItem] to String,
@@ -58,9 +60,11 @@ class GetDiscountHolderResponseDataChannelsItemTypeTransformer {
 
   const GetDiscountHolderResponseDataChannelsItemTypeTransformer._();
 
-  String encode(GetDiscountHolderResponseDataChannelsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetDiscountHolderResponseDataChannelsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetDiscountHolderResponseDataChannelsItem.
+  /// Returns the instance of [GetDiscountHolderResponseDataChannelsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -68,18 +72,21 @@ class GetDiscountHolderResponseDataChannelsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetDiscountHolderResponseDataChannelsItem decode(dynamic data, {bool allowNull}) {
+  GetDiscountHolderResponseDataChannelsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetDiscountHolderResponseDataChannelsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'marketplace': return GetDiscountHolderResponseDataChannelsItem.marketplace;
         case r'rentals': return GetDiscountHolderResponseDataChannelsItem.rentals;
         case r'storefront': return GetDiscountHolderResponseDataChannelsItem.storefront;
         case r'live': return GetDiscountHolderResponseDataChannelsItem.live;
-        case r'marketplace': return GetDiscountHolderResponseDataChannelsItem.marketplace;
-        case r'world': return GetDiscountHolderResponseDataChannelsItem.world;
         case r'pos': return GetDiscountHolderResponseDataChannelsItem.pos;
         case r'website': return GetDiscountHolderResponseDataChannelsItem.website;
+        case r'world': return GetDiscountHolderResponseDataChannelsItem.world;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -87,7 +94,7 @@ class GetDiscountHolderResponseDataChannelsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetDiscountHolderResponseDataChannelsItemTypeTransformer] instance.
-  static GetDiscountHolderResponseDataChannelsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetDiscountHolderResponseDataChannelsItemTypeTransformer? _instance;
 }
 

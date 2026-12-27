@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetCreatorCollectionResponseDataDashboardDaily {
   /// Returns a new [GetCreatorCollectionResponseDataDashboardDaily] instance.
   GetCreatorCollectionResponseDataDashboardDaily({
-    @required this.day,
-    @required this.sales,
-    @required this.volumeWei,
+    required this.day,
+    required this.sales,
+    required this.volumeWei,
   });
 
   String day;
@@ -26,75 +26,102 @@ class GetCreatorCollectionResponseDataDashboardDaily {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetCreatorCollectionResponseDataDashboardDaily &&
-     other.day == day &&
-     other.sales == sales &&
-     other.volumeWei == volumeWei;
+    other.day == day &&
+    other.sales == sales &&
+    other.volumeWei == volumeWei;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (day == null ? 0 : day.hashCode) +
-    (sales == null ? 0 : sales.hashCode) +
-    (volumeWei == null ? 0 : volumeWei.hashCode);
+    // ignore: unnecessary_parenthesis
+    (day.hashCode) +
+    (sales.hashCode) +
+    (volumeWei.hashCode);
 
   @override
   String toString() => 'GetCreatorCollectionResponseDataDashboardDaily[day=$day, sales=$sales, volumeWei=$volumeWei]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'day'] = day;
-      json[r'sales'] = sales;
-      json[r'volumeWei'] = volumeWei;
+      json[r'day'] = this.day;
+      json[r'sales'] = this.sales;
+      json[r'volumeWei'] = this.volumeWei;
     return json;
   }
 
   /// Returns a new [GetCreatorCollectionResponseDataDashboardDaily] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetCreatorCollectionResponseDataDashboardDaily fromJson(dynamic value) {
+  static GetCreatorCollectionResponseDataDashboardDaily? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'day'), 'Required key "GetCreatorCollectionResponseDataDashboardDaily[day]" is missing from JSON.');
+        assert(json[r'day'] != null, 'Required key "GetCreatorCollectionResponseDataDashboardDaily[day]" has a null value in JSON.');
+        assert(json.containsKey(r'sales'), 'Required key "GetCreatorCollectionResponseDataDashboardDaily[sales]" is missing from JSON.');
+        assert(json[r'sales'] != null, 'Required key "GetCreatorCollectionResponseDataDashboardDaily[sales]" has a null value in JSON.');
+        assert(json.containsKey(r'volumeWei'), 'Required key "GetCreatorCollectionResponseDataDashboardDaily[volumeWei]" is missing from JSON.');
+        assert(json[r'volumeWei'] != null, 'Required key "GetCreatorCollectionResponseDataDashboardDaily[volumeWei]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetCreatorCollectionResponseDataDashboardDaily(
-        day: mapValueOfType<String>(json, r'day'),
-        sales: json[r'sales'] == null
-          ? null
-          : num.parse(json[r'sales'].toString()),
-        volumeWei: mapValueOfType<String>(json, r'volumeWei'),
+        day: mapValueOfType<String>(json, r'day')!,
+        sales: num.parse('${json[r'sales']}'),
+        volumeWei: mapValueOfType<String>(json, r'volumeWei')!,
       );
     }
     return null;
   }
 
-  static List<GetCreatorCollectionResponseDataDashboardDaily> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetCreatorCollectionResponseDataDashboardDaily.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetCreatorCollectionResponseDataDashboardDaily>[];
+  static List<GetCreatorCollectionResponseDataDashboardDaily> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetCreatorCollectionResponseDataDashboardDaily>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetCreatorCollectionResponseDataDashboardDaily.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetCreatorCollectionResponseDataDashboardDaily> mapFromJson(dynamic json) {
     final map = <String, GetCreatorCollectionResponseDataDashboardDaily>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetCreatorCollectionResponseDataDashboardDaily.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetCreatorCollectionResponseDataDashboardDaily.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetCreatorCollectionResponseDataDashboardDaily-objects as value to a dart map
-  static Map<String, List<GetCreatorCollectionResponseDataDashboardDaily>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetCreatorCollectionResponseDataDashboardDaily>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetCreatorCollectionResponseDataDashboardDaily>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetCreatorCollectionResponseDataDashboardDaily.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetCreatorCollectionResponseDataDashboardDaily.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'day',
+    'sales',
+    'volumeWei',
+  };
 }
 

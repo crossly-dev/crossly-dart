@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,72 +13,95 @@ part of openapi.api;
 class GetSpatialSceneWarehouseResponse {
   /// Returns a new [GetSpatialSceneWarehouseResponse] instance.
   GetSpatialSceneWarehouseResponse({
-    @required this.data,
+    required this.data,
   });
 
   GetSpatialSceneWarehouseResponseData data;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetSpatialSceneWarehouseResponse &&
-     other.data == data;
+    other.data == data;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (data == null ? 0 : data.hashCode);
+    // ignore: unnecessary_parenthesis
+    (data.hashCode);
 
   @override
   String toString() => 'GetSpatialSceneWarehouseResponse[data=$data]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'data'] = data;
+      json[r'data'] = this.data;
     return json;
   }
 
   /// Returns a new [GetSpatialSceneWarehouseResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetSpatialSceneWarehouseResponse fromJson(dynamic value) {
+  static GetSpatialSceneWarehouseResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'data'), 'Required key "GetSpatialSceneWarehouseResponse[data]" is missing from JSON.');
+        assert(json[r'data'] != null, 'Required key "GetSpatialSceneWarehouseResponse[data]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetSpatialSceneWarehouseResponse(
-        data: GetSpatialSceneWarehouseResponseData.fromJson(json[r'data']),
+        data: GetSpatialSceneWarehouseResponseData.fromJson(json[r'data'])!,
       );
     }
     return null;
   }
 
-  static List<GetSpatialSceneWarehouseResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialSceneWarehouseResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialSceneWarehouseResponse>[];
+  static List<GetSpatialSceneWarehouseResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialSceneWarehouseResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialSceneWarehouseResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetSpatialSceneWarehouseResponse> mapFromJson(dynamic json) {
     final map = <String, GetSpatialSceneWarehouseResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetSpatialSceneWarehouseResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetSpatialSceneWarehouseResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetSpatialSceneWarehouseResponse-objects as value to a dart map
-  static Map<String, List<GetSpatialSceneWarehouseResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetSpatialSceneWarehouseResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetSpatialSceneWarehouseResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetSpatialSceneWarehouseResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetSpatialSceneWarehouseResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'data',
+  };
 }
 

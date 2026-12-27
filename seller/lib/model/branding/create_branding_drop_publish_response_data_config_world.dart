@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,87 +13,101 @@ part of openapi.api;
 class CreateBrandingDropPublishResponseDataConfigWorld {
   /// Returns a new [CreateBrandingDropPublishResponseDataConfigWorld] instance.
   CreateBrandingDropPublishResponseDataConfigWorld({
-    @required this.purchaseFlow,
-    @required this.countdownObject,
+    required this.purchaseFlow,
+    required this.countdownObject,
     this.worldId,
     this.placeSlug,
     this.boothSpotIndex,
     this.displayModelId,
-    this.avatarGate,
+    this.avatarGate = const {},
     this.eventTieId,
-    this.rewardItemIds,
+    this.rewardItemIds = const [],
   });
 
   CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum purchaseFlow;
 
   bool countdownObject;
 
-  String worldId;
+  String? worldId;
 
-  String placeSlug;
+  String? placeSlug;
 
-  num boothSpotIndex;
+  num? boothSpotIndex;
 
-  String displayModelId;
+  String? displayModelId;
 
-  Map<String, Object> avatarGate;
+  Map<String, Object>? avatarGate;
 
-  String eventTieId;
+  String? eventTieId;
 
-  List<String> rewardItemIds;
+  List<String>? rewardItemIds;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateBrandingDropPublishResponseDataConfigWorld &&
-     other.purchaseFlow == purchaseFlow &&
-     other.countdownObject == countdownObject &&
-     other.worldId == worldId &&
-     other.placeSlug == placeSlug &&
-     other.boothSpotIndex == boothSpotIndex &&
-     other.displayModelId == displayModelId &&
-     other.avatarGate == avatarGate &&
-     other.eventTieId == eventTieId &&
-     other.rewardItemIds == rewardItemIds;
+    other.purchaseFlow == purchaseFlow &&
+    other.countdownObject == countdownObject &&
+    other.worldId == worldId &&
+    other.placeSlug == placeSlug &&
+    other.boothSpotIndex == boothSpotIndex &&
+    other.displayModelId == displayModelId &&
+    _deepEquality.equals(other.avatarGate, avatarGate) &&
+    other.eventTieId == eventTieId &&
+    _deepEquality.equals(other.rewardItemIds, rewardItemIds);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (purchaseFlow == null ? 0 : purchaseFlow.hashCode) +
-    (countdownObject == null ? 0 : countdownObject.hashCode) +
-    (worldId == null ? 0 : worldId.hashCode) +
-    (placeSlug == null ? 0 : placeSlug.hashCode) +
-    (boothSpotIndex == null ? 0 : boothSpotIndex.hashCode) +
-    (displayModelId == null ? 0 : displayModelId.hashCode) +
-    (avatarGate == null ? 0 : avatarGate.hashCode) +
-    (eventTieId == null ? 0 : eventTieId.hashCode) +
-    (rewardItemIds == null ? 0 : rewardItemIds.hashCode);
+    // ignore: unnecessary_parenthesis
+    (purchaseFlow.hashCode) +
+    (countdownObject.hashCode) +
+    (worldId == null ? 0 : worldId!.hashCode) +
+    (placeSlug == null ? 0 : placeSlug!.hashCode) +
+    (boothSpotIndex == null ? 0 : boothSpotIndex!.hashCode) +
+    (displayModelId == null ? 0 : displayModelId!.hashCode) +
+    (avatarGate == null ? 0 : avatarGate!.hashCode) +
+    (eventTieId == null ? 0 : eventTieId!.hashCode) +
+    (rewardItemIds == null ? 0 : rewardItemIds!.hashCode);
 
   @override
   String toString() => 'CreateBrandingDropPublishResponseDataConfigWorld[purchaseFlow=$purchaseFlow, countdownObject=$countdownObject, worldId=$worldId, placeSlug=$placeSlug, boothSpotIndex=$boothSpotIndex, displayModelId=$displayModelId, avatarGate=$avatarGate, eventTieId=$eventTieId, rewardItemIds=$rewardItemIds]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'purchaseFlow'] = purchaseFlow;
-      json[r'countdownObject'] = countdownObject;
-    if (worldId != null) {
-      json[r'worldId'] = worldId;
+      json[r'purchaseFlow'] = this.purchaseFlow;
+      json[r'countdownObject'] = this.countdownObject;
+    if (this.worldId != null) {
+      json[r'worldId'] = this.worldId;
+    } else {
+      json[r'worldId'] = null;
     }
-    if (placeSlug != null) {
-      json[r'placeSlug'] = placeSlug;
+    if (this.placeSlug != null) {
+      json[r'placeSlug'] = this.placeSlug;
+    } else {
+      json[r'placeSlug'] = null;
     }
-    if (boothSpotIndex != null) {
-      json[r'boothSpotIndex'] = boothSpotIndex;
+    if (this.boothSpotIndex != null) {
+      json[r'boothSpotIndex'] = this.boothSpotIndex;
+    } else {
+      json[r'boothSpotIndex'] = null;
     }
-    if (displayModelId != null) {
-      json[r'displayModelId'] = displayModelId;
+    if (this.displayModelId != null) {
+      json[r'displayModelId'] = this.displayModelId;
+    } else {
+      json[r'displayModelId'] = null;
     }
-    if (avatarGate != null) {
-      json[r'avatarGate'] = avatarGate;
+    if (this.avatarGate != null) {
+      json[r'avatarGate'] = this.avatarGate;
+    } else {
+      json[r'avatarGate'] = null;
     }
-    if (eventTieId != null) {
-      json[r'eventTieId'] = eventTieId;
+    if (this.eventTieId != null) {
+      json[r'eventTieId'] = this.eventTieId;
+    } else {
+      json[r'eventTieId'] = null;
     }
-    if (rewardItemIds != null) {
-      json[r'rewardItemIds'] = rewardItemIds;
+    if (this.rewardItemIds != null) {
+      json[r'rewardItemIds'] = this.rewardItemIds;
+    } else {
+      json[r'rewardItemIds'] = null;
     }
     return json;
   }
@@ -101,90 +115,123 @@ class CreateBrandingDropPublishResponseDataConfigWorld {
   /// Returns a new [CreateBrandingDropPublishResponseDataConfigWorld] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateBrandingDropPublishResponseDataConfigWorld fromJson(dynamic value) {
+  static CreateBrandingDropPublishResponseDataConfigWorld? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'purchaseFlow'), 'Required key "CreateBrandingDropPublishResponseDataConfigWorld[purchaseFlow]" is missing from JSON.');
+        assert(json[r'purchaseFlow'] != null, 'Required key "CreateBrandingDropPublishResponseDataConfigWorld[purchaseFlow]" has a null value in JSON.');
+        assert(json.containsKey(r'countdownObject'), 'Required key "CreateBrandingDropPublishResponseDataConfigWorld[countdownObject]" is missing from JSON.');
+        assert(json[r'countdownObject'] != null, 'Required key "CreateBrandingDropPublishResponseDataConfigWorld[countdownObject]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateBrandingDropPublishResponseDataConfigWorld(
-        purchaseFlow: CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum.fromJson(json[r'purchaseFlow']),
-        countdownObject: mapValueOfType<bool>(json, r'countdownObject'),
+        purchaseFlow: CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum.fromJson(json[r'purchaseFlow'])!,
+        countdownObject: mapValueOfType<bool>(json, r'countdownObject')!,
         worldId: mapValueOfType<String>(json, r'worldId'),
         placeSlug: mapValueOfType<String>(json, r'placeSlug'),
         boothSpotIndex: json[r'boothSpotIndex'] == null
-          ? null
-          : num.parse(json[r'boothSpotIndex'].toString()),
+            ? null
+            : num.parse('${json[r'boothSpotIndex']}'),
         displayModelId: mapValueOfType<String>(json, r'displayModelId'),
-        avatarGate: mapValueOfType<Map<String, Object>>(json, r'avatarGate'),
+        avatarGate: mapCastOfType<String, Object>(json, r'avatarGate') ?? const {},
         eventTieId: mapValueOfType<String>(json, r'eventTieId'),
-        rewardItemIds: json[r'rewardItemIds'] is List
-          ? (json[r'rewardItemIds'] as List).cast<String>()
-          : null,
+        rewardItemIds: json[r'rewardItemIds'] is Iterable
+            ? (json[r'rewardItemIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<CreateBrandingDropPublishResponseDataConfigWorld> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBrandingDropPublishResponseDataConfigWorld.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBrandingDropPublishResponseDataConfigWorld>[];
+  static List<CreateBrandingDropPublishResponseDataConfigWorld> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBrandingDropPublishResponseDataConfigWorld>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBrandingDropPublishResponseDataConfigWorld.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateBrandingDropPublishResponseDataConfigWorld> mapFromJson(dynamic json) {
     final map = <String, CreateBrandingDropPublishResponseDataConfigWorld>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateBrandingDropPublishResponseDataConfigWorld.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateBrandingDropPublishResponseDataConfigWorld.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateBrandingDropPublishResponseDataConfigWorld-objects as value to a dart map
-  static Map<String, List<CreateBrandingDropPublishResponseDataConfigWorld>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateBrandingDropPublishResponseDataConfigWorld>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateBrandingDropPublishResponseDataConfigWorld>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateBrandingDropPublishResponseDataConfigWorld.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateBrandingDropPublishResponseDataConfigWorld.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'purchaseFlow',
+    'countdownObject',
+  };
 }
 
 
-class CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum._(this.value);
+enum CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum {
+  handoff._(r'handoff'),
+  inWorldCbx._(r'in_world_cbx'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const handoff = CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum._(r'handoff');
-  static const inWorldCbx = CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum._(r'in_world_cbx');
+  /// Returns the instance of [CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum? fromJson(dynamic value) => CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum].
-  static const values = <CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum>[
-    handoff,
-    inWorldCbx,
-  ];
-
-  static CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum fromJson(dynamic value) =>
-    CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnumTypeTransformer().decode(value);
-
-  static List<CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum>[];
+  /// Returns a [List] containing instances of [CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum] to String,
@@ -194,9 +241,10 @@ class CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnumTypeTransf
 
   const CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnumTypeTransformer._();
 
-  String encode(CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum data) => data.value;
+  String encode(CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum.
+  /// Returns the instance of [CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -204,13 +252,16 @@ class CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnumTypeTransf
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum decode(dynamic data, {bool allowNull}) {
+  CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'handoff': return CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum.handoff;
         case r'in_world_cbx': return CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnum.inWorldCbx;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -218,8 +269,8 @@ class CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnumTypeTransf
     return null;
   }
 
-  /// Singleton [CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnumTypeTransformer] instance.
-  static CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateBrandingDropPublishResponseDataConfigWorldPurchaseFlowEnumTypeTransformer? _instance;
 }
 
 

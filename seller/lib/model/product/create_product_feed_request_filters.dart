@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -48,13 +48,37 @@ class CreateProductFeedRequestFilters {
 
   List<String> excludeListingIds;
 
-  num minPrice;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? minPrice;
 
-  num maxPrice;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? maxPrice;
 
-  bool includeOutOfStock;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? includeOutOfStock;
 
-  num minQuantity;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? minQuantity;
 
   List<CreateProductFeedRequestFiltersStatusesItem> statuses;
 
@@ -64,104 +88,96 @@ class CreateProductFeedRequestFilters {
 
   List<String> notOnPlatforms;
 
-  num listedWithinDays;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? listedWithinDays;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateProductFeedRequestFilters &&
-     other.includeCategories == includeCategories &&
-     other.excludeCategories == excludeCategories &&
-     other.includeBrands == includeBrands &&
-     other.excludeBrands == excludeBrands &&
-     other.includeTags == includeTags &&
-     other.excludeTags == excludeTags &&
-     other.includeListingIds == includeListingIds &&
-     other.excludeListingIds == excludeListingIds &&
-     other.minPrice == minPrice &&
-     other.maxPrice == maxPrice &&
-     other.includeOutOfStock == includeOutOfStock &&
-     other.minQuantity == minQuantity &&
-     other.statuses == statuses &&
-     other.conditions == conditions &&
-     other.onPlatforms == onPlatforms &&
-     other.notOnPlatforms == notOnPlatforms &&
-     other.listedWithinDays == listedWithinDays;
+    _deepEquality.equals(other.includeCategories, includeCategories) &&
+    _deepEquality.equals(other.excludeCategories, excludeCategories) &&
+    _deepEquality.equals(other.includeBrands, includeBrands) &&
+    _deepEquality.equals(other.excludeBrands, excludeBrands) &&
+    _deepEquality.equals(other.includeTags, includeTags) &&
+    _deepEquality.equals(other.excludeTags, excludeTags) &&
+    _deepEquality.equals(other.includeListingIds, includeListingIds) &&
+    _deepEquality.equals(other.excludeListingIds, excludeListingIds) &&
+    other.minPrice == minPrice &&
+    other.maxPrice == maxPrice &&
+    other.includeOutOfStock == includeOutOfStock &&
+    other.minQuantity == minQuantity &&
+    _deepEquality.equals(other.statuses, statuses) &&
+    _deepEquality.equals(other.conditions, conditions) &&
+    _deepEquality.equals(other.onPlatforms, onPlatforms) &&
+    _deepEquality.equals(other.notOnPlatforms, notOnPlatforms) &&
+    other.listedWithinDays == listedWithinDays;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (includeCategories == null ? 0 : includeCategories.hashCode) +
-    (excludeCategories == null ? 0 : excludeCategories.hashCode) +
-    (includeBrands == null ? 0 : includeBrands.hashCode) +
-    (excludeBrands == null ? 0 : excludeBrands.hashCode) +
-    (includeTags == null ? 0 : includeTags.hashCode) +
-    (excludeTags == null ? 0 : excludeTags.hashCode) +
-    (includeListingIds == null ? 0 : includeListingIds.hashCode) +
-    (excludeListingIds == null ? 0 : excludeListingIds.hashCode) +
-    (minPrice == null ? 0 : minPrice.hashCode) +
-    (maxPrice == null ? 0 : maxPrice.hashCode) +
-    (includeOutOfStock == null ? 0 : includeOutOfStock.hashCode) +
-    (minQuantity == null ? 0 : minQuantity.hashCode) +
-    (statuses == null ? 0 : statuses.hashCode) +
-    (conditions == null ? 0 : conditions.hashCode) +
-    (onPlatforms == null ? 0 : onPlatforms.hashCode) +
-    (notOnPlatforms == null ? 0 : notOnPlatforms.hashCode) +
-    (listedWithinDays == null ? 0 : listedWithinDays.hashCode);
+    // ignore: unnecessary_parenthesis
+    (includeCategories.hashCode) +
+    (excludeCategories.hashCode) +
+    (includeBrands.hashCode) +
+    (excludeBrands.hashCode) +
+    (includeTags.hashCode) +
+    (excludeTags.hashCode) +
+    (includeListingIds.hashCode) +
+    (excludeListingIds.hashCode) +
+    (minPrice == null ? 0 : minPrice!.hashCode) +
+    (maxPrice == null ? 0 : maxPrice!.hashCode) +
+    (includeOutOfStock == null ? 0 : includeOutOfStock!.hashCode) +
+    (minQuantity == null ? 0 : minQuantity!.hashCode) +
+    (statuses.hashCode) +
+    (conditions.hashCode) +
+    (onPlatforms.hashCode) +
+    (notOnPlatforms.hashCode) +
+    (listedWithinDays == null ? 0 : listedWithinDays!.hashCode);
 
   @override
   String toString() => 'CreateProductFeedRequestFilters[includeCategories=$includeCategories, excludeCategories=$excludeCategories, includeBrands=$includeBrands, excludeBrands=$excludeBrands, includeTags=$includeTags, excludeTags=$excludeTags, includeListingIds=$includeListingIds, excludeListingIds=$excludeListingIds, minPrice=$minPrice, maxPrice=$maxPrice, includeOutOfStock=$includeOutOfStock, minQuantity=$minQuantity, statuses=$statuses, conditions=$conditions, onPlatforms=$onPlatforms, notOnPlatforms=$notOnPlatforms, listedWithinDays=$listedWithinDays]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (includeCategories != null) {
-      json[r'includeCategories'] = includeCategories;
+      json[r'includeCategories'] = this.includeCategories;
+      json[r'excludeCategories'] = this.excludeCategories;
+      json[r'includeBrands'] = this.includeBrands;
+      json[r'excludeBrands'] = this.excludeBrands;
+      json[r'includeTags'] = this.includeTags;
+      json[r'excludeTags'] = this.excludeTags;
+      json[r'includeListingIds'] = this.includeListingIds;
+      json[r'excludeListingIds'] = this.excludeListingIds;
+    if (this.minPrice != null) {
+      json[r'minPrice'] = this.minPrice;
+    } else {
+      json[r'minPrice'] = null;
     }
-    if (excludeCategories != null) {
-      json[r'excludeCategories'] = excludeCategories;
+    if (this.maxPrice != null) {
+      json[r'maxPrice'] = this.maxPrice;
+    } else {
+      json[r'maxPrice'] = null;
     }
-    if (includeBrands != null) {
-      json[r'includeBrands'] = includeBrands;
+    if (this.includeOutOfStock != null) {
+      json[r'includeOutOfStock'] = this.includeOutOfStock;
+    } else {
+      json[r'includeOutOfStock'] = null;
     }
-    if (excludeBrands != null) {
-      json[r'excludeBrands'] = excludeBrands;
+    if (this.minQuantity != null) {
+      json[r'minQuantity'] = this.minQuantity;
+    } else {
+      json[r'minQuantity'] = null;
     }
-    if (includeTags != null) {
-      json[r'includeTags'] = includeTags;
-    }
-    if (excludeTags != null) {
-      json[r'excludeTags'] = excludeTags;
-    }
-    if (includeListingIds != null) {
-      json[r'includeListingIds'] = includeListingIds;
-    }
-    if (excludeListingIds != null) {
-      json[r'excludeListingIds'] = excludeListingIds;
-    }
-    if (minPrice != null) {
-      json[r'minPrice'] = minPrice;
-    }
-    if (maxPrice != null) {
-      json[r'maxPrice'] = maxPrice;
-    }
-    if (includeOutOfStock != null) {
-      json[r'includeOutOfStock'] = includeOutOfStock;
-    }
-    if (minQuantity != null) {
-      json[r'minQuantity'] = minQuantity;
-    }
-    if (statuses != null) {
-      json[r'statuses'] = statuses;
-    }
-    if (conditions != null) {
-      json[r'conditions'] = conditions;
-    }
-    if (onPlatforms != null) {
-      json[r'onPlatforms'] = onPlatforms;
-    }
-    if (notOnPlatforms != null) {
-      json[r'notOnPlatforms'] = notOnPlatforms;
-    }
-    if (listedWithinDays != null) {
-      json[r'listedWithinDays'] = listedWithinDays;
+      json[r'statuses'] = this.statuses;
+      json[r'conditions'] = this.conditions;
+      json[r'onPlatforms'] = this.onPlatforms;
+      json[r'notOnPlatforms'] = this.notOnPlatforms;
+    if (this.listedWithinDays != null) {
+      json[r'listedWithinDays'] = this.listedWithinDays;
+    } else {
+      json[r'listedWithinDays'] = null;
     }
     return json;
   }
@@ -169,90 +185,110 @@ class CreateProductFeedRequestFilters {
   /// Returns a new [CreateProductFeedRequestFilters] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateProductFeedRequestFilters fromJson(dynamic value) {
+  static CreateProductFeedRequestFilters? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateProductFeedRequestFilters(
-        includeCategories: json[r'includeCategories'] is List
-          ? (json[r'includeCategories'] as List).cast<String>()
-          : null,
-        excludeCategories: json[r'excludeCategories'] is List
-          ? (json[r'excludeCategories'] as List).cast<String>()
-          : null,
-        includeBrands: json[r'includeBrands'] is List
-          ? (json[r'includeBrands'] as List).cast<String>()
-          : null,
-        excludeBrands: json[r'excludeBrands'] is List
-          ? (json[r'excludeBrands'] as List).cast<String>()
-          : null,
-        includeTags: json[r'includeTags'] is List
-          ? (json[r'includeTags'] as List).cast<String>()
-          : null,
-        excludeTags: json[r'excludeTags'] is List
-          ? (json[r'excludeTags'] as List).cast<String>()
-          : null,
-        includeListingIds: json[r'includeListingIds'] is List
-          ? (json[r'includeListingIds'] as List).cast<String>()
-          : null,
-        excludeListingIds: json[r'excludeListingIds'] is List
-          ? (json[r'excludeListingIds'] as List).cast<String>()
-          : null,
+        includeCategories: json[r'includeCategories'] is Iterable
+            ? (json[r'includeCategories'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        excludeCategories: json[r'excludeCategories'] is Iterable
+            ? (json[r'excludeCategories'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        includeBrands: json[r'includeBrands'] is Iterable
+            ? (json[r'includeBrands'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        excludeBrands: json[r'excludeBrands'] is Iterable
+            ? (json[r'excludeBrands'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        includeTags: json[r'includeTags'] is Iterable
+            ? (json[r'includeTags'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        excludeTags: json[r'excludeTags'] is Iterable
+            ? (json[r'excludeTags'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        includeListingIds: json[r'includeListingIds'] is Iterable
+            ? (json[r'includeListingIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        excludeListingIds: json[r'excludeListingIds'] is Iterable
+            ? (json[r'excludeListingIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         minPrice: json[r'minPrice'] == null
-          ? null
-          : num.parse(json[r'minPrice'].toString()),
+            ? null
+            : num.parse('${json[r'minPrice']}'),
         maxPrice: json[r'maxPrice'] == null
-          ? null
-          : num.parse(json[r'maxPrice'].toString()),
+            ? null
+            : num.parse('${json[r'maxPrice']}'),
         includeOutOfStock: mapValueOfType<bool>(json, r'includeOutOfStock'),
         minQuantity: json[r'minQuantity'] == null
-          ? null
-          : num.parse(json[r'minQuantity'].toString()),
+            ? null
+            : num.parse('${json[r'minQuantity']}'),
         statuses: CreateProductFeedRequestFiltersStatusesItem.listFromJson(json[r'statuses']),
         conditions: CreateProductFeedRequestFiltersConditionsItem.listFromJson(json[r'conditions']),
-        onPlatforms: json[r'onPlatforms'] is List
-          ? (json[r'onPlatforms'] as List).cast<String>()
-          : null,
-        notOnPlatforms: json[r'notOnPlatforms'] is List
-          ? (json[r'notOnPlatforms'] as List).cast<String>()
-          : null,
+        onPlatforms: json[r'onPlatforms'] is Iterable
+            ? (json[r'onPlatforms'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        notOnPlatforms: json[r'notOnPlatforms'] is Iterable
+            ? (json[r'notOnPlatforms'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         listedWithinDays: json[r'listedWithinDays'] == null
-          ? null
-          : num.parse(json[r'listedWithinDays'].toString()),
+            ? null
+            : num.parse('${json[r'listedWithinDays']}'),
       );
     }
     return null;
   }
 
-  static List<CreateProductFeedRequestFilters> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductFeedRequestFilters.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductFeedRequestFilters>[];
+  static List<CreateProductFeedRequestFilters> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductFeedRequestFilters>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductFeedRequestFilters.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateProductFeedRequestFilters> mapFromJson(dynamic json) {
     final map = <String, CreateProductFeedRequestFilters>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateProductFeedRequestFilters.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateProductFeedRequestFilters.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateProductFeedRequestFilters-objects as value to a dart map
-  static Map<String, List<CreateProductFeedRequestFilters>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateProductFeedRequestFilters>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateProductFeedRequestFilters>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateProductFeedRequestFilters.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateProductFeedRequestFilters.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,14 +13,14 @@ part of openapi.api;
 class GetPayoutWalletResponseDataOneOf1Status {
   /// Returns a new [GetPayoutWalletResponseDataOneOf1Status] instance.
   GetPayoutWalletResponseDataOneOf1Status({
-    @required this.status,
-    @required this.payoutsEnabled,
-    @required this.chargesEnabled,
-    @required this.transfersActive,
-    @required this.detailsSubmitted,
-    @required this.taxReporting1099kReady,
+    required this.status,
+    required this.payoutsEnabled,
+    required this.chargesEnabled,
+    required this.transfersActive,
+    required this.detailsSubmitted,
+    required this.taxReporting1099kReady,
     this.country,
-    @required this.agreement,
+    required this.agreement,
     this.defaultCurrency,
   });
 
@@ -38,55 +38,59 @@ class GetPayoutWalletResponseDataOneOf1Status {
   bool taxReporting1099kReady;
 
   /// ISO 3166-1 alpha-2, upper case.
-  String country;
+  String? country;
 
   GetPayoutWalletResponseDataOneOf1StatusAgreementEnum agreement;
 
   /// Settlement currency, upper case (USD, GBP, EUR…).
-  String defaultCurrency;
+  String? defaultCurrency;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetPayoutWalletResponseDataOneOf1Status &&
-     other.status == status &&
-     other.payoutsEnabled == payoutsEnabled &&
-     other.chargesEnabled == chargesEnabled &&
-     other.transfersActive == transfersActive &&
-     other.detailsSubmitted == detailsSubmitted &&
-     other.taxReporting1099kReady == taxReporting1099kReady &&
-     other.country == country &&
-     other.agreement == agreement &&
-     other.defaultCurrency == defaultCurrency;
+    other.status == status &&
+    other.payoutsEnabled == payoutsEnabled &&
+    other.chargesEnabled == chargesEnabled &&
+    other.transfersActive == transfersActive &&
+    other.detailsSubmitted == detailsSubmitted &&
+    other.taxReporting1099kReady == taxReporting1099kReady &&
+    other.country == country &&
+    other.agreement == agreement &&
+    other.defaultCurrency == defaultCurrency;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (status == null ? 0 : status.hashCode) +
-    (payoutsEnabled == null ? 0 : payoutsEnabled.hashCode) +
-    (chargesEnabled == null ? 0 : chargesEnabled.hashCode) +
-    (transfersActive == null ? 0 : transfersActive.hashCode) +
-    (detailsSubmitted == null ? 0 : detailsSubmitted.hashCode) +
-    (taxReporting1099kReady == null ? 0 : taxReporting1099kReady.hashCode) +
-    (country == null ? 0 : country.hashCode) +
-    (agreement == null ? 0 : agreement.hashCode) +
-    (defaultCurrency == null ? 0 : defaultCurrency.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status.hashCode) +
+    (payoutsEnabled.hashCode) +
+    (chargesEnabled.hashCode) +
+    (transfersActive.hashCode) +
+    (detailsSubmitted.hashCode) +
+    (taxReporting1099kReady.hashCode) +
+    (country == null ? 0 : country!.hashCode) +
+    (agreement.hashCode) +
+    (defaultCurrency == null ? 0 : defaultCurrency!.hashCode);
 
   @override
   String toString() => 'GetPayoutWalletResponseDataOneOf1Status[status=$status, payoutsEnabled=$payoutsEnabled, chargesEnabled=$chargesEnabled, transfersActive=$transfersActive, detailsSubmitted=$detailsSubmitted, taxReporting1099kReady=$taxReporting1099kReady, country=$country, agreement=$agreement, defaultCurrency=$defaultCurrency]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'status'] = status;
-      json[r'payoutsEnabled'] = payoutsEnabled;
-      json[r'chargesEnabled'] = chargesEnabled;
-      json[r'transfersActive'] = transfersActive;
-      json[r'detailsSubmitted'] = detailsSubmitted;
-      json[r'taxReporting1099kReady'] = taxReporting1099kReady;
-    if (country != null) {
-      json[r'country'] = country;
+      json[r'status'] = this.status;
+      json[r'payoutsEnabled'] = this.payoutsEnabled;
+      json[r'chargesEnabled'] = this.chargesEnabled;
+      json[r'transfersActive'] = this.transfersActive;
+      json[r'detailsSubmitted'] = this.detailsSubmitted;
+      json[r'taxReporting1099kReady'] = this.taxReporting1099kReady;
+    if (this.country != null) {
+      json[r'country'] = this.country;
+    } else {
+      json[r'country'] = null;
     }
-      json[r'agreement'] = agreement;
-    if (defaultCurrency != null) {
-      json[r'defaultCurrency'] = defaultCurrency;
+      json[r'agreement'] = this.agreement;
+    if (this.defaultCurrency != null) {
+      json[r'defaultCurrency'] = this.defaultCurrency;
+    } else {
+      json[r'defaultCurrency'] = null;
     }
     return json;
   }
@@ -94,90 +98,136 @@ class GetPayoutWalletResponseDataOneOf1Status {
   /// Returns a new [GetPayoutWalletResponseDataOneOf1Status] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetPayoutWalletResponseDataOneOf1Status fromJson(dynamic value) {
+  static GetPayoutWalletResponseDataOneOf1Status? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "GetPayoutWalletResponseDataOneOf1Status[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetPayoutWalletResponseDataOneOf1Status[status]" has a null value in JSON.');
+        assert(json.containsKey(r'payoutsEnabled'), 'Required key "GetPayoutWalletResponseDataOneOf1Status[payoutsEnabled]" is missing from JSON.');
+        assert(json[r'payoutsEnabled'] != null, 'Required key "GetPayoutWalletResponseDataOneOf1Status[payoutsEnabled]" has a null value in JSON.');
+        assert(json.containsKey(r'chargesEnabled'), 'Required key "GetPayoutWalletResponseDataOneOf1Status[chargesEnabled]" is missing from JSON.');
+        assert(json[r'chargesEnabled'] != null, 'Required key "GetPayoutWalletResponseDataOneOf1Status[chargesEnabled]" has a null value in JSON.');
+        assert(json.containsKey(r'transfersActive'), 'Required key "GetPayoutWalletResponseDataOneOf1Status[transfersActive]" is missing from JSON.');
+        assert(json[r'transfersActive'] != null, 'Required key "GetPayoutWalletResponseDataOneOf1Status[transfersActive]" has a null value in JSON.');
+        assert(json.containsKey(r'detailsSubmitted'), 'Required key "GetPayoutWalletResponseDataOneOf1Status[detailsSubmitted]" is missing from JSON.');
+        assert(json[r'detailsSubmitted'] != null, 'Required key "GetPayoutWalletResponseDataOneOf1Status[detailsSubmitted]" has a null value in JSON.');
+        assert(json.containsKey(r'taxReporting1099kReady'), 'Required key "GetPayoutWalletResponseDataOneOf1Status[taxReporting1099kReady]" is missing from JSON.');
+        assert(json[r'taxReporting1099kReady'] != null, 'Required key "GetPayoutWalletResponseDataOneOf1Status[taxReporting1099kReady]" has a null value in JSON.');
+        assert(json.containsKey(r'agreement'), 'Required key "GetPayoutWalletResponseDataOneOf1Status[agreement]" is missing from JSON.');
+        assert(json[r'agreement'] != null, 'Required key "GetPayoutWalletResponseDataOneOf1Status[agreement]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetPayoutWalletResponseDataOneOf1Status(
-        status: GetPayoutWalletResponseDataOneOf1StatusStatusEnum.fromJson(json[r'status']),
-        payoutsEnabled: mapValueOfType<bool>(json, r'payoutsEnabled'),
-        chargesEnabled: mapValueOfType<bool>(json, r'chargesEnabled'),
-        transfersActive: mapValueOfType<bool>(json, r'transfersActive'),
-        detailsSubmitted: mapValueOfType<bool>(json, r'detailsSubmitted'),
-        taxReporting1099kReady: mapValueOfType<bool>(json, r'taxReporting1099kReady'),
+        status: GetPayoutWalletResponseDataOneOf1StatusStatusEnum.fromJson(json[r'status'])!,
+        payoutsEnabled: mapValueOfType<bool>(json, r'payoutsEnabled')!,
+        chargesEnabled: mapValueOfType<bool>(json, r'chargesEnabled')!,
+        transfersActive: mapValueOfType<bool>(json, r'transfersActive')!,
+        detailsSubmitted: mapValueOfType<bool>(json, r'detailsSubmitted')!,
+        taxReporting1099kReady: mapValueOfType<bool>(json, r'taxReporting1099kReady')!,
         country: mapValueOfType<String>(json, r'country'),
-        agreement: GetPayoutWalletResponseDataOneOf1StatusAgreementEnum.fromJson(json[r'agreement']),
+        agreement: GetPayoutWalletResponseDataOneOf1StatusAgreementEnum.fromJson(json[r'agreement'])!,
         defaultCurrency: mapValueOfType<String>(json, r'defaultCurrency'),
       );
     }
     return null;
   }
 
-  static List<GetPayoutWalletResponseDataOneOf1Status> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetPayoutWalletResponseDataOneOf1Status.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetPayoutWalletResponseDataOneOf1Status>[];
+  static List<GetPayoutWalletResponseDataOneOf1Status> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetPayoutWalletResponseDataOneOf1Status>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetPayoutWalletResponseDataOneOf1Status.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetPayoutWalletResponseDataOneOf1Status> mapFromJson(dynamic json) {
     final map = <String, GetPayoutWalletResponseDataOneOf1Status>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetPayoutWalletResponseDataOneOf1Status.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetPayoutWalletResponseDataOneOf1Status.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetPayoutWalletResponseDataOneOf1Status-objects as value to a dart map
-  static Map<String, List<GetPayoutWalletResponseDataOneOf1Status>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetPayoutWalletResponseDataOneOf1Status>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetPayoutWalletResponseDataOneOf1Status>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetPayoutWalletResponseDataOneOf1Status.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetPayoutWalletResponseDataOneOf1Status.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'payoutsEnabled',
+    'chargesEnabled',
+    'transfersActive',
+    'detailsSubmitted',
+    'taxReporting1099kReady',
+    'agreement',
+  };
 }
 
 
-class GetPayoutWalletResponseDataOneOf1StatusStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetPayoutWalletResponseDataOneOf1StatusStatusEnum._(this.value);
+enum GetPayoutWalletResponseDataOneOf1StatusStatusEnum {
+  active._(r'active'),
+  pending._(r'pending'),
+  restricted._(r'restricted'),
+  payoutsUnavailable._(r'payouts_unavailable'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetPayoutWalletResponseDataOneOf1StatusStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const active = GetPayoutWalletResponseDataOneOf1StatusStatusEnum._(r'active');
-  static const pending = GetPayoutWalletResponseDataOneOf1StatusStatusEnum._(r'pending');
-  static const restricted = GetPayoutWalletResponseDataOneOf1StatusStatusEnum._(r'restricted');
-  static const payoutsUnavailable = GetPayoutWalletResponseDataOneOf1StatusStatusEnum._(r'payouts_unavailable');
+  /// Returns the instance of [GetPayoutWalletResponseDataOneOf1StatusStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetPayoutWalletResponseDataOneOf1StatusStatusEnum? fromJson(dynamic value) => GetPayoutWalletResponseDataOneOf1StatusStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetPayoutWalletResponseDataOneOf1StatusStatusEnum].
-  static const values = <GetPayoutWalletResponseDataOneOf1StatusStatusEnum>[
-    active,
-    pending,
-    restricted,
-    payoutsUnavailable,
-  ];
-
-  static GetPayoutWalletResponseDataOneOf1StatusStatusEnum fromJson(dynamic value) =>
-    GetPayoutWalletResponseDataOneOf1StatusStatusEnumTypeTransformer().decode(value);
-
-  static List<GetPayoutWalletResponseDataOneOf1StatusStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetPayoutWalletResponseDataOneOf1StatusStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetPayoutWalletResponseDataOneOf1StatusStatusEnum>[];
+  /// Returns a [List] containing instances of [GetPayoutWalletResponseDataOneOf1StatusStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetPayoutWalletResponseDataOneOf1StatusStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetPayoutWalletResponseDataOneOf1StatusStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetPayoutWalletResponseDataOneOf1StatusStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetPayoutWalletResponseDataOneOf1StatusStatusEnum] to String,
@@ -187,9 +237,10 @@ class GetPayoutWalletResponseDataOneOf1StatusStatusEnumTypeTransformer {
 
   const GetPayoutWalletResponseDataOneOf1StatusStatusEnumTypeTransformer._();
 
-  String encode(GetPayoutWalletResponseDataOneOf1StatusStatusEnum data) => data.value;
+  String encode(GetPayoutWalletResponseDataOneOf1StatusStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetPayoutWalletResponseDataOneOf1StatusStatusEnum.
+  /// Returns the instance of [GetPayoutWalletResponseDataOneOf1StatusStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -197,15 +248,18 @@ class GetPayoutWalletResponseDataOneOf1StatusStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetPayoutWalletResponseDataOneOf1StatusStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetPayoutWalletResponseDataOneOf1StatusStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetPayoutWalletResponseDataOneOf1StatusStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'active': return GetPayoutWalletResponseDataOneOf1StatusStatusEnum.active;
         case r'pending': return GetPayoutWalletResponseDataOneOf1StatusStatusEnum.pending;
         case r'restricted': return GetPayoutWalletResponseDataOneOf1StatusStatusEnum.restricted;
         case r'payouts_unavailable': return GetPayoutWalletResponseDataOneOf1StatusStatusEnum.payoutsUnavailable;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -213,40 +267,47 @@ class GetPayoutWalletResponseDataOneOf1StatusStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetPayoutWalletResponseDataOneOf1StatusStatusEnumTypeTransformer] instance.
-  static GetPayoutWalletResponseDataOneOf1StatusStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetPayoutWalletResponseDataOneOf1StatusStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class GetPayoutWalletResponseDataOneOf1StatusAgreementEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetPayoutWalletResponseDataOneOf1StatusAgreementEnum._(this.value);
+enum GetPayoutWalletResponseDataOneOf1StatusAgreementEnum {
+  full._(r'full'),
+  recipient._(r'recipient'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetPayoutWalletResponseDataOneOf1StatusAgreementEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const full = GetPayoutWalletResponseDataOneOf1StatusAgreementEnum._(r'full');
-  static const recipient = GetPayoutWalletResponseDataOneOf1StatusAgreementEnum._(r'recipient');
+  /// Returns the instance of [GetPayoutWalletResponseDataOneOf1StatusAgreementEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetPayoutWalletResponseDataOneOf1StatusAgreementEnum? fromJson(dynamic value) => GetPayoutWalletResponseDataOneOf1StatusAgreementEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetPayoutWalletResponseDataOneOf1StatusAgreementEnum].
-  static const values = <GetPayoutWalletResponseDataOneOf1StatusAgreementEnum>[
-    full,
-    recipient,
-  ];
-
-  static GetPayoutWalletResponseDataOneOf1StatusAgreementEnum fromJson(dynamic value) =>
-    GetPayoutWalletResponseDataOneOf1StatusAgreementEnumTypeTransformer().decode(value);
-
-  static List<GetPayoutWalletResponseDataOneOf1StatusAgreementEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetPayoutWalletResponseDataOneOf1StatusAgreementEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetPayoutWalletResponseDataOneOf1StatusAgreementEnum>[];
+  /// Returns a [List] containing instances of [GetPayoutWalletResponseDataOneOf1StatusAgreementEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetPayoutWalletResponseDataOneOf1StatusAgreementEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetPayoutWalletResponseDataOneOf1StatusAgreementEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetPayoutWalletResponseDataOneOf1StatusAgreementEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetPayoutWalletResponseDataOneOf1StatusAgreementEnum] to String,
@@ -256,9 +317,10 @@ class GetPayoutWalletResponseDataOneOf1StatusAgreementEnumTypeTransformer {
 
   const GetPayoutWalletResponseDataOneOf1StatusAgreementEnumTypeTransformer._();
 
-  String encode(GetPayoutWalletResponseDataOneOf1StatusAgreementEnum data) => data.value;
+  String encode(GetPayoutWalletResponseDataOneOf1StatusAgreementEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetPayoutWalletResponseDataOneOf1StatusAgreementEnum.
+  /// Returns the instance of [GetPayoutWalletResponseDataOneOf1StatusAgreementEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -266,13 +328,16 @@ class GetPayoutWalletResponseDataOneOf1StatusAgreementEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetPayoutWalletResponseDataOneOf1StatusAgreementEnum decode(dynamic data, {bool allowNull}) {
+  GetPayoutWalletResponseDataOneOf1StatusAgreementEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetPayoutWalletResponseDataOneOf1StatusAgreementEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'full': return GetPayoutWalletResponseDataOneOf1StatusAgreementEnum.full;
         case r'recipient': return GetPayoutWalletResponseDataOneOf1StatusAgreementEnum.recipient;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -280,8 +345,8 @@ class GetPayoutWalletResponseDataOneOf1StatusAgreementEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetPayoutWalletResponseDataOneOf1StatusAgreementEnumTypeTransformer] instance.
-  static GetPayoutWalletResponseDataOneOf1StatusAgreementEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetPayoutWalletResponseDataOneOf1StatusAgreementEnumTypeTransformer? _instance;
 }
 
 

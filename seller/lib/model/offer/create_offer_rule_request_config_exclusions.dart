@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -30,7 +30,7 @@ class CreateOfferRuleRequestConfigExclusions {
   List<String> labels;
 
   /// Never offer on a listing that went live less than this many hours ago.
-  num listedWithinHours;
+  num? listedWithinHours;
 
   List<String> skuContains;
 
@@ -38,107 +38,119 @@ class CreateOfferRuleRequestConfigExclusions {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateOfferRuleRequestConfigExclusions &&
-     other.conditions == conditions &&
-     other.categories == categories &&
-     other.labels == labels &&
-     other.listedWithinHours == listedWithinHours &&
-     other.skuContains == skuContains &&
-     other.titleContains == titleContains;
+    _deepEquality.equals(other.conditions, conditions) &&
+    _deepEquality.equals(other.categories, categories) &&
+    _deepEquality.equals(other.labels, labels) &&
+    other.listedWithinHours == listedWithinHours &&
+    _deepEquality.equals(other.skuContains, skuContains) &&
+    _deepEquality.equals(other.titleContains, titleContains);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (conditions == null ? 0 : conditions.hashCode) +
-    (categories == null ? 0 : categories.hashCode) +
-    (labels == null ? 0 : labels.hashCode) +
-    (listedWithinHours == null ? 0 : listedWithinHours.hashCode) +
-    (skuContains == null ? 0 : skuContains.hashCode) +
-    (titleContains == null ? 0 : titleContains.hashCode);
+    // ignore: unnecessary_parenthesis
+    (conditions.hashCode) +
+    (categories.hashCode) +
+    (labels.hashCode) +
+    (listedWithinHours == null ? 0 : listedWithinHours!.hashCode) +
+    (skuContains.hashCode) +
+    (titleContains.hashCode);
 
   @override
   String toString() => 'CreateOfferRuleRequestConfigExclusions[conditions=$conditions, categories=$categories, labels=$labels, listedWithinHours=$listedWithinHours, skuContains=$skuContains, titleContains=$titleContains]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (conditions != null) {
-      json[r'conditions'] = conditions;
+      json[r'conditions'] = this.conditions;
+      json[r'categories'] = this.categories;
+      json[r'labels'] = this.labels;
+    if (this.listedWithinHours != null) {
+      json[r'listedWithinHours'] = this.listedWithinHours;
+    } else {
+      json[r'listedWithinHours'] = null;
     }
-    if (categories != null) {
-      json[r'categories'] = categories;
-    }
-    if (labels != null) {
-      json[r'labels'] = labels;
-    }
-    if (listedWithinHours != null) {
-      json[r'listedWithinHours'] = listedWithinHours;
-    }
-    if (skuContains != null) {
-      json[r'skuContains'] = skuContains;
-    }
-    if (titleContains != null) {
-      json[r'titleContains'] = titleContains;
-    }
+      json[r'skuContains'] = this.skuContains;
+      json[r'titleContains'] = this.titleContains;
     return json;
   }
 
   /// Returns a new [CreateOfferRuleRequestConfigExclusions] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateOfferRuleRequestConfigExclusions fromJson(dynamic value) {
+  static CreateOfferRuleRequestConfigExclusions? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateOfferRuleRequestConfigExclusions(
         conditions: CreateOfferRuleRequestConfigExclusionsConditionsItem.listFromJson(json[r'conditions']),
-        categories: json[r'categories'] is List
-          ? (json[r'categories'] as List).cast<String>()
-          : null,
-        labels: json[r'labels'] is List
-          ? (json[r'labels'] as List).cast<String>()
-          : null,
+        categories: json[r'categories'] is Iterable
+            ? (json[r'categories'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        labels: json[r'labels'] is Iterable
+            ? (json[r'labels'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         listedWithinHours: json[r'listedWithinHours'] == null
-          ? null
-          : num.parse(json[r'listedWithinHours'].toString()),
-        skuContains: json[r'skuContains'] is List
-          ? (json[r'skuContains'] as List).cast<String>()
-          : null,
-        titleContains: json[r'titleContains'] is List
-          ? (json[r'titleContains'] as List).cast<String>()
-          : null,
+            ? null
+            : num.parse('${json[r'listedWithinHours']}'),
+        skuContains: json[r'skuContains'] is Iterable
+            ? (json[r'skuContains'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        titleContains: json[r'titleContains'] is Iterable
+            ? (json[r'titleContains'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<CreateOfferRuleRequestConfigExclusions> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateOfferRuleRequestConfigExclusions.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateOfferRuleRequestConfigExclusions>[];
+  static List<CreateOfferRuleRequestConfigExclusions> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateOfferRuleRequestConfigExclusions>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateOfferRuleRequestConfigExclusions.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateOfferRuleRequestConfigExclusions> mapFromJson(dynamic json) {
     final map = <String, CreateOfferRuleRequestConfigExclusions>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateOfferRuleRequestConfigExclusions.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateOfferRuleRequestConfigExclusions.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateOfferRuleRequestConfigExclusions-objects as value to a dart map
-  static Map<String, List<CreateOfferRuleRequestConfigExclusions>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateOfferRuleRequestConfigExclusions>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateOfferRuleRequestConfigExclusions>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateOfferRuleRequestConfigExclusions.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateOfferRuleRequestConfigExclusions.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

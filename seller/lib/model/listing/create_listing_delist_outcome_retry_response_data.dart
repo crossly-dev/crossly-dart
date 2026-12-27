@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class CreateListingDelistOutcomeRetryResponseData {
   /// Returns a new [CreateListingDelistOutcomeRetryResponseData] instance.
   CreateListingDelistOutcomeRetryResponseData({
-    @required this.saleId,
-    @required this.platform,
-    @required this.code,
-    @required this.message,
+    required this.saleId,
+    required this.platform,
+    required this.code,
+    required this.message,
   });
 
   String saleId;
@@ -30,123 +30,155 @@ class CreateListingDelistOutcomeRetryResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateListingDelistOutcomeRetryResponseData &&
-     other.saleId == saleId &&
-     other.platform == platform &&
-     other.code == code &&
-     other.message == message;
+    other.saleId == saleId &&
+    other.platform == platform &&
+    other.code == code &&
+    other.message == message;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (saleId == null ? 0 : saleId.hashCode) +
-    (platform == null ? 0 : platform.hashCode) +
-    (code == null ? 0 : code.hashCode) +
-    (message == null ? 0 : message.hashCode);
+    // ignore: unnecessary_parenthesis
+    (saleId.hashCode) +
+    (platform.hashCode) +
+    (code.hashCode) +
+    (message.hashCode);
 
   @override
   String toString() => 'CreateListingDelistOutcomeRetryResponseData[saleId=$saleId, platform=$platform, code=$code, message=$message]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'saleId'] = saleId;
-      json[r'platform'] = platform;
-      json[r'code'] = code;
-      json[r'message'] = message;
+      json[r'saleId'] = this.saleId;
+      json[r'platform'] = this.platform;
+      json[r'code'] = this.code;
+      json[r'message'] = this.message;
     return json;
   }
 
   /// Returns a new [CreateListingDelistOutcomeRetryResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateListingDelistOutcomeRetryResponseData fromJson(dynamic value) {
+  static CreateListingDelistOutcomeRetryResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'saleId'), 'Required key "CreateListingDelistOutcomeRetryResponseData[saleId]" is missing from JSON.');
+        assert(json[r'saleId'] != null, 'Required key "CreateListingDelistOutcomeRetryResponseData[saleId]" has a null value in JSON.');
+        assert(json.containsKey(r'platform'), 'Required key "CreateListingDelistOutcomeRetryResponseData[platform]" is missing from JSON.');
+        assert(json[r'platform'] != null, 'Required key "CreateListingDelistOutcomeRetryResponseData[platform]" has a null value in JSON.');
+        assert(json.containsKey(r'code'), 'Required key "CreateListingDelistOutcomeRetryResponseData[code]" is missing from JSON.');
+        assert(json[r'code'] != null, 'Required key "CreateListingDelistOutcomeRetryResponseData[code]" has a null value in JSON.');
+        assert(json.containsKey(r'message'), 'Required key "CreateListingDelistOutcomeRetryResponseData[message]" is missing from JSON.');
+        assert(json[r'message'] != null, 'Required key "CreateListingDelistOutcomeRetryResponseData[message]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateListingDelistOutcomeRetryResponseData(
-        saleId: mapValueOfType<String>(json, r'saleId'),
-        platform: mapValueOfType<String>(json, r'platform'),
-        code: CreateListingDelistOutcomeRetryResponseDataCodeEnum.fromJson(json[r'code']),
-        message: mapValueOfType<String>(json, r'message'),
+        saleId: mapValueOfType<String>(json, r'saleId')!,
+        platform: mapValueOfType<String>(json, r'platform')!,
+        code: CreateListingDelistOutcomeRetryResponseDataCodeEnum.fromJson(json[r'code'])!,
+        message: mapValueOfType<String>(json, r'message')!,
       );
     }
     return null;
   }
 
-  static List<CreateListingDelistOutcomeRetryResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingDelistOutcomeRetryResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingDelistOutcomeRetryResponseData>[];
+  static List<CreateListingDelistOutcomeRetryResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingDelistOutcomeRetryResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingDelistOutcomeRetryResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateListingDelistOutcomeRetryResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateListingDelistOutcomeRetryResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateListingDelistOutcomeRetryResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateListingDelistOutcomeRetryResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateListingDelistOutcomeRetryResponseData-objects as value to a dart map
-  static Map<String, List<CreateListingDelistOutcomeRetryResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateListingDelistOutcomeRetryResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateListingDelistOutcomeRetryResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateListingDelistOutcomeRetryResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateListingDelistOutcomeRetryResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'saleId',
+    'platform',
+    'code',
+    'message',
+  };
 }
 
 /// `pending` = sent again; `already_delisted` = the row was no longer live, nothing to send.
-class CreateListingDelistOutcomeRetryResponseDataCodeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateListingDelistOutcomeRetryResponseDataCodeEnum._(this.value);
+enum CreateListingDelistOutcomeRetryResponseDataCodeEnum {
+  pending._(r'pending'),
+  delisted._(r'delisted'),
+  delistedAfterOfferCancel._(r'delisted_after_offer_cancel'),
+  qtyDecremented._(r'qty_decremented'),
+  notListed._(r'not_listed'),
+  alreadyDelisted._(r'already_delisted'),
+  disabledByPolicy._(r'disabled_by_policy'),
+  failedConnection._(r'failed_connection'),
+  failedUnexpected._(r'failed_unexpected'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateListingDelistOutcomeRetryResponseDataCodeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const pending = CreateListingDelistOutcomeRetryResponseDataCodeEnum._(r'pending');
-  static const delisted = CreateListingDelistOutcomeRetryResponseDataCodeEnum._(r'delisted');
-  static const delistedAfterOfferCancel = CreateListingDelistOutcomeRetryResponseDataCodeEnum._(r'delisted_after_offer_cancel');
-  static const qtyDecremented = CreateListingDelistOutcomeRetryResponseDataCodeEnum._(r'qty_decremented');
-  static const notListed = CreateListingDelistOutcomeRetryResponseDataCodeEnum._(r'not_listed');
-  static const alreadyDelisted = CreateListingDelistOutcomeRetryResponseDataCodeEnum._(r'already_delisted');
-  static const disabledByPolicy = CreateListingDelistOutcomeRetryResponseDataCodeEnum._(r'disabled_by_policy');
-  static const failedConnection = CreateListingDelistOutcomeRetryResponseDataCodeEnum._(r'failed_connection');
-  static const failedUnexpected = CreateListingDelistOutcomeRetryResponseDataCodeEnum._(r'failed_unexpected');
+  /// Returns the instance of [CreateListingDelistOutcomeRetryResponseDataCodeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateListingDelistOutcomeRetryResponseDataCodeEnum? fromJson(dynamic value) => CreateListingDelistOutcomeRetryResponseDataCodeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateListingDelistOutcomeRetryResponseDataCodeEnum].
-  static const values = <CreateListingDelistOutcomeRetryResponseDataCodeEnum>[
-    pending,
-    delisted,
-    delistedAfterOfferCancel,
-    qtyDecremented,
-    notListed,
-    alreadyDelisted,
-    disabledByPolicy,
-    failedConnection,
-    failedUnexpected,
-  ];
-
-  static CreateListingDelistOutcomeRetryResponseDataCodeEnum fromJson(dynamic value) =>
-    CreateListingDelistOutcomeRetryResponseDataCodeEnumTypeTransformer().decode(value);
-
-  static List<CreateListingDelistOutcomeRetryResponseDataCodeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateListingDelistOutcomeRetryResponseDataCodeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateListingDelistOutcomeRetryResponseDataCodeEnum>[];
+  /// Returns a [List] containing instances of [CreateListingDelistOutcomeRetryResponseDataCodeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateListingDelistOutcomeRetryResponseDataCodeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateListingDelistOutcomeRetryResponseDataCodeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateListingDelistOutcomeRetryResponseDataCodeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateListingDelistOutcomeRetryResponseDataCodeEnum] to String,
@@ -156,9 +188,10 @@ class CreateListingDelistOutcomeRetryResponseDataCodeEnumTypeTransformer {
 
   const CreateListingDelistOutcomeRetryResponseDataCodeEnumTypeTransformer._();
 
-  String encode(CreateListingDelistOutcomeRetryResponseDataCodeEnum data) => data.value;
+  String encode(CreateListingDelistOutcomeRetryResponseDataCodeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateListingDelistOutcomeRetryResponseDataCodeEnum.
+  /// Returns the instance of [CreateListingDelistOutcomeRetryResponseDataCodeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -166,9 +199,12 @@ class CreateListingDelistOutcomeRetryResponseDataCodeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateListingDelistOutcomeRetryResponseDataCodeEnum decode(dynamic data, {bool allowNull}) {
+  CreateListingDelistOutcomeRetryResponseDataCodeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateListingDelistOutcomeRetryResponseDataCodeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'pending': return CreateListingDelistOutcomeRetryResponseDataCodeEnum.pending;
         case r'delisted': return CreateListingDelistOutcomeRetryResponseDataCodeEnum.delisted;
         case r'delisted_after_offer_cancel': return CreateListingDelistOutcomeRetryResponseDataCodeEnum.delistedAfterOfferCancel;
@@ -179,7 +215,7 @@ class CreateListingDelistOutcomeRetryResponseDataCodeEnumTypeTransformer {
         case r'failed_connection': return CreateListingDelistOutcomeRetryResponseDataCodeEnum.failedConnection;
         case r'failed_unexpected': return CreateListingDelistOutcomeRetryResponseDataCodeEnum.failedUnexpected;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -187,8 +223,8 @@ class CreateListingDelistOutcomeRetryResponseDataCodeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateListingDelistOutcomeRetryResponseDataCodeEnumTypeTransformer] instance.
-  static CreateListingDelistOutcomeRetryResponseDataCodeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateListingDelistOutcomeRetryResponseDataCodeEnumTypeTransformer? _instance;
 }
 
 

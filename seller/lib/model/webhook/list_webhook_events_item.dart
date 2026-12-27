@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class ListWebhookEventsItem {
   /// Returns a new [ListWebhookEventsItem] instance.
   ListWebhookEventsItem({
-    @required this.id,
-    @required this.group,
-    @required this.trigger,
-    @required this.label,
-    @required this.description,
+    required this.id,
+    required this.group,
+    required this.trigger,
+    required this.label,
+    required this.description,
   });
 
   ListWebhookEventsItemIdEnum id;
@@ -34,647 +34,422 @@ class ListWebhookEventsItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWebhookEventsItem &&
-     other.id == id &&
-     other.group == group &&
-     other.trigger == trigger &&
-     other.label == label &&
-     other.description == description;
+    other.id == id &&
+    other.group == group &&
+    other.trigger == trigger &&
+    other.label == label &&
+    other.description == description;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (group == null ? 0 : group.hashCode) +
-    (trigger == null ? 0 : trigger.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (description == null ? 0 : description.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (group.hashCode) +
+    (trigger.hashCode) +
+    (label.hashCode) +
+    (description.hashCode);
 
   @override
   String toString() => 'ListWebhookEventsItem[id=$id, group=$group, trigger=$trigger, label=$label, description=$description]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'group'] = group;
-      json[r'trigger'] = trigger;
-      json[r'label'] = label;
-      json[r'description'] = description;
+      json[r'id'] = this.id;
+      json[r'group'] = this.group;
+      json[r'trigger'] = this.trigger;
+      json[r'label'] = this.label;
+      json[r'description'] = this.description;
     return json;
   }
 
   /// Returns a new [ListWebhookEventsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWebhookEventsItem fromJson(dynamic value) {
+  static ListWebhookEventsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListWebhookEventsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListWebhookEventsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'group'), 'Required key "ListWebhookEventsItem[group]" is missing from JSON.');
+        assert(json[r'group'] != null, 'Required key "ListWebhookEventsItem[group]" has a null value in JSON.');
+        assert(json.containsKey(r'trigger'), 'Required key "ListWebhookEventsItem[trigger]" is missing from JSON.');
+        assert(json[r'trigger'] != null, 'Required key "ListWebhookEventsItem[trigger]" has a null value in JSON.');
+        assert(json.containsKey(r'label'), 'Required key "ListWebhookEventsItem[label]" is missing from JSON.');
+        assert(json[r'label'] != null, 'Required key "ListWebhookEventsItem[label]" has a null value in JSON.');
+        assert(json.containsKey(r'description'), 'Required key "ListWebhookEventsItem[description]" is missing from JSON.');
+        assert(json[r'description'] != null, 'Required key "ListWebhookEventsItem[description]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWebhookEventsItem(
-        id: ListWebhookEventsItemIdEnum.fromJson(json[r'id']),
-        group: ListWebhookEventsItemGroupEnum.fromJson(json[r'group']),
-        trigger: mapValueOfType<bool>(json, r'trigger'),
-        label: mapValueOfType<String>(json, r'label'),
-        description: mapValueOfType<String>(json, r'description'),
+        id: ListWebhookEventsItemIdEnum.fromJson(json[r'id'])!,
+        group: ListWebhookEventsItemGroupEnum.fromJson(json[r'group'])!,
+        trigger: mapValueOfType<bool>(json, r'trigger')!,
+        label: mapValueOfType<String>(json, r'label')!,
+        description: mapValueOfType<String>(json, r'description')!,
       );
     }
     return null;
   }
 
-  static List<ListWebhookEventsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWebhookEventsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWebhookEventsItem>[];
+  static List<ListWebhookEventsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWebhookEventsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWebhookEventsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWebhookEventsItem> mapFromJson(dynamic json) {
     final map = <String, ListWebhookEventsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWebhookEventsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWebhookEventsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWebhookEventsItem-objects as value to a dart map
-  static Map<String, List<ListWebhookEventsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWebhookEventsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWebhookEventsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWebhookEventsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWebhookEventsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'group',
+    'trigger',
+    'label',
+    'description',
+  };
 }
 
 
-class ListWebhookEventsItemIdEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWebhookEventsItemIdEnum._(this.value);
+enum ListWebhookEventsItemIdEnum {
+  salePeriodDetected._(r'sale.detected'),
+  orderPeriodCreated._(r'order.created'),
+  orderPeriodAddressAvailable._(r'order.address_available'),
+  orderPeriodShipped._(r'order.shipped'),
+  orderPeriodDelivered._(r'order.delivered'),
+  orderPeriodCancelled._(r'order.cancelled'),
+  refundPeriodIssued._(r'refund.issued'),
+  orderPeriodRefunded._(r'order.refunded'),
+  returnPeriodRequested._(r'return.requested'),
+  returnPeriodResolved._(r'return.resolved'),
+  listingPeriodSold._(r'listing.sold'),
+  orderPeriodReturned._(r'order.returned'),
+  orderPeriodDisputed._(r'order.disputed'),
+  orderPeriodDisputeClosed._(r'order.dispute_closed'),
+  orderPeriodShipBySoon._(r'order.ship_by_soon'),
+  orderPeriodShipByOverdue._(r'order.ship_by_overdue'),
+  trackingPeriodUpdated._(r'tracking.updated'),
+  payoutPeriodSent._(r'payout.sent'),
+  payoutPeriodReleased._(r'payout.released'),
+  payoutPeriodFailed._(r'payout.failed'),
+  feedbackPeriodReceived._(r'feedback.received'),
+  listingPeriodCreated._(r'listing.created'),
+  listingPeriodPriceChanged._(r'listing.price_changed'),
+  listingPeriodDelisted._(r'listing.delisted'),
+  listingPeriodLinked._(r'listing.linked'),
+  listingPeriodUnlinked._(r'listing.unlinked'),
+  listingPeriodUpdated._(r'listing.updated'),
+  listingPeriodDelistRequested._(r'listing.delist_requested'),
+  listingPeriodUpdateRequested._(r'listing.update_requested'),
+  listingPeriodRelistRequested._(r'listing.relist_requested'),
+  listingPeriodCommandExpired._(r'listing.command_expired'),
+  orderPeriodTrackingRequested._(r'order.tracking_requested'),
+  orderPeriodCancelRequested._(r'order.cancel_requested'),
+  orderPeriodRefundRequested._(r'order.refund_requested'),
+  orderPeriodMessageRequested._(r'order.message_requested'),
+  commandPeriodExpired._(r'command.expired'),
+  commandPeriodCancelled._(r'command.cancelled'),
+  listingPeriodPublished._(r'listing.published'),
+  listingPeriodPublishFailed._(r'listing.publish_failed'),
+  listingPeriodPriceDropped._(r'listing.price_dropped'),
+  listingPeriodDelistedExternally._(r'listing.delisted_externally'),
+  listingPeriodDriftDetected._(r'listing.drift_detected'),
+  listingPeriodFoundUntracked._(r'listing.found_untracked'),
+  listingPeriodLiked._(r'listing.liked'),
+  listingPeriodCommented._(r'listing.commented'),
+  listingPeriodWatcherAdded._(r'listing.watcher_added'),
+  listingPeriodAppUnlinked._(r'listing.app_unlinked'),
+  bulkBatchPeriodCompleted._(r'bulk_batch.completed'),
+  inventoryPeriodCreated._(r'inventory.created'),
+  inventoryPeriodQuantityChanged._(r'inventory.quantity_changed'),
+  inventoryPeriodLowStock._(r'inventory.low_stock'),
+  inventoryPeriodZeroQty._(r'inventory.zero_qty'),
+  inventoryPeriodRestocked._(r'inventory.restocked'),
+  restockPromptPeriodCreated._(r'restock_prompt.created'),
+  catalogMatchPeriodProposed._(r'catalog_match.proposed'),
+  gradingPeriodSlabGraded._(r'grading.slab_graded'),
+  passportPeriodCreated._(r'passport.created'),
+  passportPeriodActivated._(r'passport.activated'),
+  passportPeriodTagBound._(r'passport.tag_bound'),
+  passportPeriodPrinted._(r'passport.printed'),
+  passportPeriodTransferred._(r'passport.transferred'),
+  passportPeriodClaimed._(r'passport.claimed'),
+  passportPeriodCustodyChanged._(r'passport.custody_changed'),
+  passportPeriodRevoked._(r'passport.revoked'),
+  offerPeriodReceived._(r'offer.received'),
+  offerPeriodAccepted._(r'offer.accepted'),
+  offerPeriodDeclined._(r'offer.declined'),
+  offerPeriodCountered._(r'offer.countered'),
+  offerPeriodUpdated._(r'offer.updated'),
+  tradeBlockPeriodOfferReceived._(r'trade_block.offer_received'),
+  messagePeriodReceived._(r'message.received'),
+  buyerPeriodQuestion._(r'buyer.question'),
+  buyerPeriodBundleRequest._(r'buyer.bundle_request'),
+  videoRequestPeriodReceived._(r'video_request.received'),
+  marketPeriodCompetitorUnderprice._(r'market.competitor_underprice'),
+  compWatchlistPeriodHit._(r'comp_watchlist.hit'),
+  priceScoutPeriodDrop._(r'price_scout.drop'),
+  repricePeriodProposed._(r'reprice.proposed'),
+  saleEventPeriodStarted._(r'sale_event.started'),
+  saleEventPeriodEnded._(r'sale_event.ended'),
+  connectionPeriodDisconnected._(r'connection.disconnected'),
+  connectionPeriodLost._(r'connection.lost'),
+  connectionPeriodDegraded._(r'connection.degraded'),
+  connectionPeriodRestored._(r'connection.restored'),
+  connectionPeriodSessionExpiring._(r'connection.session_expiring'),
+  sellingLimitPeriodReached._(r'selling_limit.reached'),
+  importPeriodCompleted._(r'import.completed'),
+  magicPeriodDraftReady._(r'magic.draft_ready'),
+  shopPeriodFollowed._(r'shop.followed'),
+  billingPeriodUsageThreshold._(r'billing.usage_threshold'),
+  automationPeriodFailed._(r'automation.failed'),
+  workflowPeriodEvent._(r'workflow.event'),
+  detectedEventPeriodActed._(r'detected_event.acted'),
+  detectedEventPeriodAsked._(r'detected_event.asked'),
+  detectedEventPeriodFailed._(r'detected_event.failed'),
+  detectedEventPeriodUndone._(r'detected_event.undone'),
+  wholesalePeriodAccessRequested._(r'wholesale.access_requested'),
+  wholesalePeriodAccessDecided._(r'wholesale.access_decided'),
+  invoicePeriodIssued._(r'invoice.issued'),
+  invoicePeriodPaid._(r'invoice.paid'),
+  invoicePeriodOverdue._(r'invoice.overdue'),
+  worldPeriodSale._(r'world.sale'),
+  worldPeriodShowroomPeriodCreated._(r'world.showroom.created'),
+  worldPeriodShowroomPeriodUpdated._(r'world.showroom.updated'),
+  worldPeriodShowroomPeriodArchived._(r'world.showroom.archived'),
+  worldPeriodShowroomPeriodBillingFailed._(r'world.showroom.billing_failed'),
+  worldPeriodPlacementPeriodAssigned._(r'world.placement.assigned'),
+  worldPeriodPlacementPeriodUnassigned._(r'world.placement.unassigned'),
+  stallPeriodBooked._(r'stall.booked'),
+  worldPeriodVenuePeriodBooked._(r'world.venue.booked'),
+  worldPeriodConventionPeriodCreated._(r'world.convention.created'),
+  worldPeriodConventionPeriodApplication._(r'world.convention.application'),
+  worldPeriodConventionPeriodBoothAssigned._(r'world.convention.booth_assigned'),
+  worldPeriodConventionPeriodCheckedIn._(r'world.convention.checked_in'),
+  spacePeriodEventStarting._(r'space.event_starting'),
+  dropPeriodWon._(r'drop.won'),
+  dropPeriodScheduled._(r'drop.scheduled'),
+  dropPeriodLive._(r'drop.live'),
+  dropPeriodPaused._(r'drop.paused'),
+  dropPeriodWaveReleased._(r'drop.wave_released'),
+  dropPeriodSoldOut._(r'drop.sold_out'),
+  dropPeriodEnded._(r'drop.ended'),
+  dropPeriodRaffleDrawn._(r'drop.raffle_drawn'),
+  dropPeriodRestockRunStarted._(r'drop.restock_run_started'),
+  eventPeriodPublished._(r'event.published'),
+  eventPeriodUpdated._(r'event.updated'),
+  eventPeriodCancelled._(r'event.cancelled'),
+  eventPeriodRsvp._(r'event.rsvp'),
+  eventPeriodTicketIssued._(r'event.ticket_issued'),
+  eventPeriodCheckedIn._(r'event.checked_in'),
+  auctionPeriodLotSold._(r'auction.lot_sold'),
+  livePeriodShowScheduled._(r'live.show_scheduled'),
+  livePeriodShowStarted._(r'live.show_started'),
+  livePeriodShowEnded._(r'live.show_ended'),
+  roomPeriodVisitDigest._(r'room.visit_digest'),
+  appraisalPeriodAnswered._(r'appraisal.answered'),
+  worldPeriodHuntFinished._(r'world.hunt_finished'),
+  worldPeriodTrialRecord._(r'world.trial_record'),
+  worldPeriodPlotPeriodListed._(r'world.plot.listed'),
+  worldPeriodPlotPeriodSold._(r'world.plot.sold'),
+  worldPeriodPlotPeriodRented._(r'world.plot.rented'),
+  worldPeriodPlotPeriodLeaseEnded._(r'world.plot.lease_ended'),
+  worldPeriodStreetPeriodListed._(r'world.street.listed'),
+  worldPeriodStreetPeriodSold._(r'world.street.sold'),
+  worldPeriodStreetPeriodApplicationDecided._(r'world.street.application_decided'),
+  worldPeriodTrespassPeriodAdded._(r'world.trespass.added'),
+  worldPeriodTrespassPeriodRemoved._(r'world.trespass.removed'),
+  worldPeriodJobPeriodPosted._(r'world.job.posted'),
+  worldPeriodJobPeriodApplied._(r'world.job.applied'),
+  worldPeriodJobPeriodAccepted._(r'world.job.accepted'),
+  worldPeriodShiftPeriodCheckedIn._(r'world.shift.checked_in'),
+  worldPeriodShiftPeriodCompleted._(r'world.shift.completed'),
+  worldPeriodShiftPeriodNoShow._(r'world.shift.no_show'),
+  worldPeriodRatingPeriodCreated._(r'world.rating.created'),
+  worldPeriodAttendantPeriodAction._(r'world.attendant.action'),
+  worldPeriodHuntBuilt._(r'world.hunt_built'),
+  worldPeriodHuntWon._(r'world.hunt_won'),
+  worldPeriodBreakLive._(r'world.break_live'),
+  worldPeriodBreakEnded._(r'world.break_ended'),
+  worldPeriodCosmeticPurchased._(r'world.cosmetic_purchased'),
+  gamePeriodReviewed._(r'game.reviewed'),
+  gamePeriodRewardGranted._(r'game.reward_granted'),
+  gamePeriodPublished._(r'game.published'),
+  gamePeriodPlayed._(r'game.played'),
+  gamePeriodEnded._(r'game.ended'),
+  gamePeriodReported._(r'game.reported'),
+  contestPeriodEntered._(r'contest.entered'),
+  contestPeriodSettled._(r'contest.settled'),
+  contestPeriodPrizeWon._(r'contest.prize_won'),
+  capabilityPeriodReviewed._(r'capability.reviewed'),
+  capabilityPeriodDeclared._(r'capability.declared'),
+  capabilityPeriodRevoked._(r'capability.revoked'),
+  capabilityPeriodUsed._(r'capability.used'),
+  experiencePeriodSubjectErased._(r'experience.subject_erased'),
+  experiencePeriodReported._(r'experience.reported'),
+  experiencePeriodModerated._(r'experience.moderated'),
+  worldPeriodPurchase._(r'world.purchase'),
+  worldPeriodSubscriptionRenewed._(r'world.subscription_renewed'),
+  worldPeriodReceiptRefunded._(r'world.receipt_refunded'),
+  worldPeriodPayoutSent._(r'world.payout_sent'),
+  worldPeriodAlert._(r'world.alert'),
+  worldPeriodRewardsCredited._(r'world.rewards_credited'),
+  creatorPeriodCreationSubmitted._(r'creator.creation_submitted'),
+  creatorPeriodCreationDecided._(r'creator.creation_decided'),
+  creatorPeriodCreationLive._(r'creator.creation_live'),
+  creatorPeriodCreationPaused._(r'creator.creation_paused'),
+  creatorPeriodCreationSold._(r'creator.creation_sold'),
+  creatorPeriodReviewCreated._(r'creator.review_created'),
+  creatorPeriodCollectionStageChanged._(r'creator.collection_stage_changed'),
+  carnivalGamePeriodCreated._(r'carnival_game.created'),
+  carnivalGamePeriodUpdated._(r'carnival_game.updated'),
+  carnivalGamePeriodAccessChanged._(r'carnival_game.access_changed'),
+  carnivalGamePeriodDeleted._(r'carnival_game.deleted'),
+  carnivalGamePeriodRestored._(r'carnival_game.restored'),
+  carnivalGamePeriodPurged._(r'carnival_game.purged'),
+  carnivalGamePeriodTransferRequested._(r'carnival_game.transfer_requested'),
+  carnivalGamePeriodTransferred._(r'carnival_game.transferred'),
+  appPeriodCertificationDecided._(r'app.certification_decided'),
+  appPeriodVerificationDecided._(r'app.verification_decided'),
+  rentalPeriodRequested._(r'rental.requested'),
+  rentalPeriodBooked._(r'rental.booked'),
+  rentalPeriodDeclined._(r'rental.declined'),
+  rentalPeriodCancelled._(r'rental.cancelled'),
+  rentalPeriodShipped._(r'rental.shipped'),
+  rentalPeriodDelivered._(r'rental.delivered'),
+  rentalPeriodExtended._(r'rental.extended'),
+  rentalPeriodReturned._(r'rental.returned'),
+  rentalPeriodClaimFiled._(r'rental.claim_filed'),
+  rentalPeriodDepositReleased._(r'rental.deposit_released'),
+  rentalPeriodBoughtOut._(r'rental.bought_out'),
+  rentalPeriodNotReturned._(r'rental.not_returned'),
+  rentalPeriodExtensionRequested._(r'rental.extension_requested'),
+  rentalPeriodReturnShipped._(r'rental.return_shipped'),
+  rentalPeriodInspected._(r'rental.inspected'),
+  rentalPeriodOverdue._(r'rental.overdue'),
+  rentalPeriodClaimDisputed._(r'rental.claim_disputed'),
+  rentalPeriodClaimResolved._(r'rental.claim_resolved'),
+  rentalPeriodPickupDue._(r'rental.pickup_due'),
+  rentalPeriodReturnDue._(r'rental.return_due'),
+  rentalPeriodStatusChanged._(r'rental.status_changed'),
+  layawayPeriodPayment._(r'layaway.payment'),
+  vaultPeriodAlert._(r'vault.alert'),
+  vaultPeriodShipmentCreated._(r'vault.shipment_created'),
+  vaultPeriodUnitReceived._(r'vault.unit_received'),
+  vaultPeriodSaleAssigned._(r'vault.sale_assigned'),
+  vaultPeriodAutoBuyPurchased._(r'vault.auto_buy_purchased'),
+  gradingPeriodOrderPaid._(r'grading.order_paid'),
+  gradingPeriodOrderStatusChanged._(r'grading.order_status_changed'),
+  gradingPeriodCardGraded._(r'grading.card_graded'),
+  adsPeriodTopupSucceeded._(r'ads.topup_succeeded'),
+  adsPeriodTopupFailed._(r'ads.topup_failed'),
+  adsPeriodAutoTopupFailed._(r'ads.auto_topup_failed'),
+  adsPeriodBalanceLow._(r'ads.balance_low'),
+  adsPeriodRefundIssued._(r'ads.refund_issued'),
+  adsPeriodPausedForFunds._(r'ads.paused_for_funds'),
+  adsPeriodPausedAll._(r'ads.paused_all'),
+  adsPeriodResumedAll._(r'ads.resumed_all'),
+  adsPeriodCampaignCreated._(r'ads.campaign_created'),
+  adsPeriodCampaignUpdated._(r'ads.campaign_updated'),
+  adsPeriodCampaignStatusChanged._(r'ads.campaign_status_changed'),
+  adsPeriodPlatformAdAdded._(r'ads.platform_ad_added'),
+  adsPeriodPlatformAdRemoved._(r'ads.platform_ad_removed'),
+  adsPeriodPlatformAdFailed._(r'ads.platform_ad_failed'),
+  adsPeriodPlatformCampaignCreated._(r'ads.platform_campaign_created'),
+  adsPeriodPlatformAdStatusChanged._(r'ads.platform_ad_status_changed'),
+  fundingPeriodApplicationDecided._(r'funding.application_decided'),
+  fundingPeriodWaitlistPromoted._(r'funding.waitlist_promoted'),
+  fundingPeriodDrawRequested._(r'funding.draw_requested'),
+  fundingPeriodDrawDecided._(r'funding.draw_decided'),
+  fundingPeriodDrawDisbursed._(r'funding.draw_disbursed'),
+  fundingPeriodDrawSpent._(r'funding.draw_spent'),
+  fundingPeriodRepaymentApplied._(r'funding.repayment_applied'),
+  fundingPeriodDueSoon._(r'funding.due_soon'),
+  fundingPeriodLate._(r'funding.late'),
+  fundingPeriodLineFrozen._(r'funding.line_frozen'),
+  groupBuyPeriodCreated._(r'group_buy.created'),
+  groupBuyPeriodUpdated._(r'group_buy.updated'),
+  groupBuyPeriodJoined._(r'group_buy.joined'),
+  groupBuyPeriodLeft._(r'group_buy.left'),
+  groupBuyPeriodTierReached._(r'group_buy.tier_reached'),
+  groupBuyPeriodExtended._(r'group_buy.extended'),
+  groupBuyPeriodClosed._(r'group_buy.closed'),
+  groupBuyPeriodCancelled._(r'group_buy.cancelled'),
+  loyaltyPeriodTierChanged._(r'loyalty.tier_changed'),
+  loyaltyPeriodPointsAwarded._(r'loyalty.points_awarded'),
+  loyaltyPeriodRewardRedeemed._(r'loyalty.reward_redeemed'),
+  profilePeriodMilestoneEarned._(r'profile.milestone_earned'),
+  clubPeriodJoined._(r'club.joined'),
+  referralPeriodActivated._(r'referral.activated'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWebhookEventsItemIdEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const salePeriodDetected = ListWebhookEventsItemIdEnum._(r'sale.detected');
-  static const orderPeriodCreated = ListWebhookEventsItemIdEnum._(r'order.created');
-  static const orderPeriodAddressAvailable = ListWebhookEventsItemIdEnum._(r'order.address_available');
-  static const orderPeriodShipped = ListWebhookEventsItemIdEnum._(r'order.shipped');
-  static const orderPeriodDelivered = ListWebhookEventsItemIdEnum._(r'order.delivered');
-  static const orderPeriodCancelled = ListWebhookEventsItemIdEnum._(r'order.cancelled');
-  static const refundPeriodIssued = ListWebhookEventsItemIdEnum._(r'refund.issued');
-  static const orderPeriodRefunded = ListWebhookEventsItemIdEnum._(r'order.refunded');
-  static const returnPeriodRequested = ListWebhookEventsItemIdEnum._(r'return.requested');
-  static const returnPeriodResolved = ListWebhookEventsItemIdEnum._(r'return.resolved');
-  static const listingPeriodSold = ListWebhookEventsItemIdEnum._(r'listing.sold');
-  static const orderPeriodReturned = ListWebhookEventsItemIdEnum._(r'order.returned');
-  static const orderPeriodDisputed = ListWebhookEventsItemIdEnum._(r'order.disputed');
-  static const orderPeriodDisputeClosed = ListWebhookEventsItemIdEnum._(r'order.dispute_closed');
-  static const orderPeriodShipBySoon = ListWebhookEventsItemIdEnum._(r'order.ship_by_soon');
-  static const orderPeriodShipByOverdue = ListWebhookEventsItemIdEnum._(r'order.ship_by_overdue');
-  static const trackingPeriodUpdated = ListWebhookEventsItemIdEnum._(r'tracking.updated');
-  static const payoutPeriodSent = ListWebhookEventsItemIdEnum._(r'payout.sent');
-  static const payoutPeriodReleased = ListWebhookEventsItemIdEnum._(r'payout.released');
-  static const payoutPeriodFailed = ListWebhookEventsItemIdEnum._(r'payout.failed');
-  static const feedbackPeriodReceived = ListWebhookEventsItemIdEnum._(r'feedback.received');
-  static const listingPeriodCreated = ListWebhookEventsItemIdEnum._(r'listing.created');
-  static const listingPeriodPriceChanged = ListWebhookEventsItemIdEnum._(r'listing.price_changed');
-  static const listingPeriodDelisted = ListWebhookEventsItemIdEnum._(r'listing.delisted');
-  static const listingPeriodLinked = ListWebhookEventsItemIdEnum._(r'listing.linked');
-  static const listingPeriodUnlinked = ListWebhookEventsItemIdEnum._(r'listing.unlinked');
-  static const listingPeriodUpdated = ListWebhookEventsItemIdEnum._(r'listing.updated');
-  static const listingPeriodDelistRequested = ListWebhookEventsItemIdEnum._(r'listing.delist_requested');
-  static const listingPeriodUpdateRequested = ListWebhookEventsItemIdEnum._(r'listing.update_requested');
-  static const listingPeriodRelistRequested = ListWebhookEventsItemIdEnum._(r'listing.relist_requested');
-  static const listingPeriodCommandExpired = ListWebhookEventsItemIdEnum._(r'listing.command_expired');
-  static const orderPeriodTrackingRequested = ListWebhookEventsItemIdEnum._(r'order.tracking_requested');
-  static const orderPeriodCancelRequested = ListWebhookEventsItemIdEnum._(r'order.cancel_requested');
-  static const orderPeriodRefundRequested = ListWebhookEventsItemIdEnum._(r'order.refund_requested');
-  static const orderPeriodMessageRequested = ListWebhookEventsItemIdEnum._(r'order.message_requested');
-  static const commandPeriodExpired = ListWebhookEventsItemIdEnum._(r'command.expired');
-  static const commandPeriodCancelled = ListWebhookEventsItemIdEnum._(r'command.cancelled');
-  static const listingPeriodPublished = ListWebhookEventsItemIdEnum._(r'listing.published');
-  static const listingPeriodPublishFailed = ListWebhookEventsItemIdEnum._(r'listing.publish_failed');
-  static const listingPeriodPriceDropped = ListWebhookEventsItemIdEnum._(r'listing.price_dropped');
-  static const listingPeriodDelistedExternally = ListWebhookEventsItemIdEnum._(r'listing.delisted_externally');
-  static const listingPeriodDriftDetected = ListWebhookEventsItemIdEnum._(r'listing.drift_detected');
-  static const listingPeriodFoundUntracked = ListWebhookEventsItemIdEnum._(r'listing.found_untracked');
-  static const listingPeriodLiked = ListWebhookEventsItemIdEnum._(r'listing.liked');
-  static const listingPeriodCommented = ListWebhookEventsItemIdEnum._(r'listing.commented');
-  static const listingPeriodWatcherAdded = ListWebhookEventsItemIdEnum._(r'listing.watcher_added');
-  static const listingPeriodAppUnlinked = ListWebhookEventsItemIdEnum._(r'listing.app_unlinked');
-  static const bulkBatchPeriodCompleted = ListWebhookEventsItemIdEnum._(r'bulk_batch.completed');
-  static const inventoryPeriodCreated = ListWebhookEventsItemIdEnum._(r'inventory.created');
-  static const inventoryPeriodQuantityChanged = ListWebhookEventsItemIdEnum._(r'inventory.quantity_changed');
-  static const inventoryPeriodLowStock = ListWebhookEventsItemIdEnum._(r'inventory.low_stock');
-  static const inventoryPeriodZeroQty = ListWebhookEventsItemIdEnum._(r'inventory.zero_qty');
-  static const inventoryPeriodRestocked = ListWebhookEventsItemIdEnum._(r'inventory.restocked');
-  static const restockPromptPeriodCreated = ListWebhookEventsItemIdEnum._(r'restock_prompt.created');
-  static const catalogMatchPeriodProposed = ListWebhookEventsItemIdEnum._(r'catalog_match.proposed');
-  static const gradingPeriodSlabGraded = ListWebhookEventsItemIdEnum._(r'grading.slab_graded');
-  static const passportPeriodCreated = ListWebhookEventsItemIdEnum._(r'passport.created');
-  static const passportPeriodActivated = ListWebhookEventsItemIdEnum._(r'passport.activated');
-  static const passportPeriodTagBound = ListWebhookEventsItemIdEnum._(r'passport.tag_bound');
-  static const passportPeriodPrinted = ListWebhookEventsItemIdEnum._(r'passport.printed');
-  static const passportPeriodTransferred = ListWebhookEventsItemIdEnum._(r'passport.transferred');
-  static const passportPeriodClaimed = ListWebhookEventsItemIdEnum._(r'passport.claimed');
-  static const passportPeriodCustodyChanged = ListWebhookEventsItemIdEnum._(r'passport.custody_changed');
-  static const passportPeriodRevoked = ListWebhookEventsItemIdEnum._(r'passport.revoked');
-  static const offerPeriodReceived = ListWebhookEventsItemIdEnum._(r'offer.received');
-  static const offerPeriodAccepted = ListWebhookEventsItemIdEnum._(r'offer.accepted');
-  static const offerPeriodDeclined = ListWebhookEventsItemIdEnum._(r'offer.declined');
-  static const offerPeriodCountered = ListWebhookEventsItemIdEnum._(r'offer.countered');
-  static const offerPeriodUpdated = ListWebhookEventsItemIdEnum._(r'offer.updated');
-  static const tradeBlockPeriodOfferReceived = ListWebhookEventsItemIdEnum._(r'trade_block.offer_received');
-  static const messagePeriodReceived = ListWebhookEventsItemIdEnum._(r'message.received');
-  static const buyerPeriodQuestion = ListWebhookEventsItemIdEnum._(r'buyer.question');
-  static const buyerPeriodBundleRequest = ListWebhookEventsItemIdEnum._(r'buyer.bundle_request');
-  static const videoRequestPeriodReceived = ListWebhookEventsItemIdEnum._(r'video_request.received');
-  static const marketPeriodCompetitorUnderprice = ListWebhookEventsItemIdEnum._(r'market.competitor_underprice');
-  static const compWatchlistPeriodHit = ListWebhookEventsItemIdEnum._(r'comp_watchlist.hit');
-  static const priceScoutPeriodDrop = ListWebhookEventsItemIdEnum._(r'price_scout.drop');
-  static const repricePeriodProposed = ListWebhookEventsItemIdEnum._(r'reprice.proposed');
-  static const saleEventPeriodStarted = ListWebhookEventsItemIdEnum._(r'sale_event.started');
-  static const saleEventPeriodEnded = ListWebhookEventsItemIdEnum._(r'sale_event.ended');
-  static const connectionPeriodDisconnected = ListWebhookEventsItemIdEnum._(r'connection.disconnected');
-  static const connectionPeriodLost = ListWebhookEventsItemIdEnum._(r'connection.lost');
-  static const connectionPeriodDegraded = ListWebhookEventsItemIdEnum._(r'connection.degraded');
-  static const connectionPeriodRestored = ListWebhookEventsItemIdEnum._(r'connection.restored');
-  static const connectionPeriodSessionExpiring = ListWebhookEventsItemIdEnum._(r'connection.session_expiring');
-  static const sellingLimitPeriodReached = ListWebhookEventsItemIdEnum._(r'selling_limit.reached');
-  static const importPeriodCompleted = ListWebhookEventsItemIdEnum._(r'import.completed');
-  static const magicPeriodDraftReady = ListWebhookEventsItemIdEnum._(r'magic.draft_ready');
-  static const shopPeriodFollowed = ListWebhookEventsItemIdEnum._(r'shop.followed');
-  static const billingPeriodUsageThreshold = ListWebhookEventsItemIdEnum._(r'billing.usage_threshold');
-  static const automationPeriodFailed = ListWebhookEventsItemIdEnum._(r'automation.failed');
-  static const workflowPeriodEvent = ListWebhookEventsItemIdEnum._(r'workflow.event');
-  static const detectedEventPeriodActed = ListWebhookEventsItemIdEnum._(r'detected_event.acted');
-  static const detectedEventPeriodAsked = ListWebhookEventsItemIdEnum._(r'detected_event.asked');
-  static const detectedEventPeriodFailed = ListWebhookEventsItemIdEnum._(r'detected_event.failed');
-  static const detectedEventPeriodUndone = ListWebhookEventsItemIdEnum._(r'detected_event.undone');
-  static const wholesalePeriodAccessRequested = ListWebhookEventsItemIdEnum._(r'wholesale.access_requested');
-  static const wholesalePeriodAccessDecided = ListWebhookEventsItemIdEnum._(r'wholesale.access_decided');
-  static const invoicePeriodIssued = ListWebhookEventsItemIdEnum._(r'invoice.issued');
-  static const invoicePeriodPaid = ListWebhookEventsItemIdEnum._(r'invoice.paid');
-  static const invoicePeriodOverdue = ListWebhookEventsItemIdEnum._(r'invoice.overdue');
-  static const worldPeriodSale = ListWebhookEventsItemIdEnum._(r'world.sale');
-  static const worldPeriodShowroomPeriodCreated = ListWebhookEventsItemIdEnum._(r'world.showroom.created');
-  static const worldPeriodShowroomPeriodUpdated = ListWebhookEventsItemIdEnum._(r'world.showroom.updated');
-  static const worldPeriodShowroomPeriodArchived = ListWebhookEventsItemIdEnum._(r'world.showroom.archived');
-  static const worldPeriodShowroomPeriodBillingFailed = ListWebhookEventsItemIdEnum._(r'world.showroom.billing_failed');
-  static const worldPeriodPlacementPeriodAssigned = ListWebhookEventsItemIdEnum._(r'world.placement.assigned');
-  static const worldPeriodPlacementPeriodUnassigned = ListWebhookEventsItemIdEnum._(r'world.placement.unassigned');
-  static const stallPeriodBooked = ListWebhookEventsItemIdEnum._(r'stall.booked');
-  static const worldPeriodVenuePeriodBooked = ListWebhookEventsItemIdEnum._(r'world.venue.booked');
-  static const worldPeriodConventionPeriodCreated = ListWebhookEventsItemIdEnum._(r'world.convention.created');
-  static const worldPeriodConventionPeriodApplication = ListWebhookEventsItemIdEnum._(r'world.convention.application');
-  static const worldPeriodConventionPeriodBoothAssigned = ListWebhookEventsItemIdEnum._(r'world.convention.booth_assigned');
-  static const worldPeriodConventionPeriodCheckedIn = ListWebhookEventsItemIdEnum._(r'world.convention.checked_in');
-  static const spacePeriodEventStarting = ListWebhookEventsItemIdEnum._(r'space.event_starting');
-  static const dropPeriodWon = ListWebhookEventsItemIdEnum._(r'drop.won');
-  static const dropPeriodScheduled = ListWebhookEventsItemIdEnum._(r'drop.scheduled');
-  static const dropPeriodLive = ListWebhookEventsItemIdEnum._(r'drop.live');
-  static const dropPeriodPaused = ListWebhookEventsItemIdEnum._(r'drop.paused');
-  static const dropPeriodWaveReleased = ListWebhookEventsItemIdEnum._(r'drop.wave_released');
-  static const dropPeriodSoldOut = ListWebhookEventsItemIdEnum._(r'drop.sold_out');
-  static const dropPeriodEnded = ListWebhookEventsItemIdEnum._(r'drop.ended');
-  static const dropPeriodRaffleDrawn = ListWebhookEventsItemIdEnum._(r'drop.raffle_drawn');
-  static const dropPeriodRestockRunStarted = ListWebhookEventsItemIdEnum._(r'drop.restock_run_started');
-  static const eventPeriodPublished = ListWebhookEventsItemIdEnum._(r'event.published');
-  static const eventPeriodUpdated = ListWebhookEventsItemIdEnum._(r'event.updated');
-  static const eventPeriodCancelled = ListWebhookEventsItemIdEnum._(r'event.cancelled');
-  static const eventPeriodRsvp = ListWebhookEventsItemIdEnum._(r'event.rsvp');
-  static const eventPeriodTicketIssued = ListWebhookEventsItemIdEnum._(r'event.ticket_issued');
-  static const eventPeriodCheckedIn = ListWebhookEventsItemIdEnum._(r'event.checked_in');
-  static const auctionPeriodLotSold = ListWebhookEventsItemIdEnum._(r'auction.lot_sold');
-  static const livePeriodShowScheduled = ListWebhookEventsItemIdEnum._(r'live.show_scheduled');
-  static const livePeriodShowStarted = ListWebhookEventsItemIdEnum._(r'live.show_started');
-  static const livePeriodShowEnded = ListWebhookEventsItemIdEnum._(r'live.show_ended');
-  static const roomPeriodVisitDigest = ListWebhookEventsItemIdEnum._(r'room.visit_digest');
-  static const appraisalPeriodAnswered = ListWebhookEventsItemIdEnum._(r'appraisal.answered');
-  static const worldPeriodHuntFinished = ListWebhookEventsItemIdEnum._(r'world.hunt_finished');
-  static const worldPeriodTrialRecord = ListWebhookEventsItemIdEnum._(r'world.trial_record');
-  static const worldPeriodPlotPeriodListed = ListWebhookEventsItemIdEnum._(r'world.plot.listed');
-  static const worldPeriodPlotPeriodSold = ListWebhookEventsItemIdEnum._(r'world.plot.sold');
-  static const worldPeriodPlotPeriodRented = ListWebhookEventsItemIdEnum._(r'world.plot.rented');
-  static const worldPeriodPlotPeriodLeaseEnded = ListWebhookEventsItemIdEnum._(r'world.plot.lease_ended');
-  static const worldPeriodStreetPeriodListed = ListWebhookEventsItemIdEnum._(r'world.street.listed');
-  static const worldPeriodStreetPeriodSold = ListWebhookEventsItemIdEnum._(r'world.street.sold');
-  static const worldPeriodStreetPeriodApplicationDecided = ListWebhookEventsItemIdEnum._(r'world.street.application_decided');
-  static const worldPeriodTrespassPeriodAdded = ListWebhookEventsItemIdEnum._(r'world.trespass.added');
-  static const worldPeriodTrespassPeriodRemoved = ListWebhookEventsItemIdEnum._(r'world.trespass.removed');
-  static const worldPeriodJobPeriodPosted = ListWebhookEventsItemIdEnum._(r'world.job.posted');
-  static const worldPeriodJobPeriodApplied = ListWebhookEventsItemIdEnum._(r'world.job.applied');
-  static const worldPeriodJobPeriodAccepted = ListWebhookEventsItemIdEnum._(r'world.job.accepted');
-  static const worldPeriodShiftPeriodCheckedIn = ListWebhookEventsItemIdEnum._(r'world.shift.checked_in');
-  static const worldPeriodShiftPeriodCompleted = ListWebhookEventsItemIdEnum._(r'world.shift.completed');
-  static const worldPeriodShiftPeriodNoShow = ListWebhookEventsItemIdEnum._(r'world.shift.no_show');
-  static const worldPeriodRatingPeriodCreated = ListWebhookEventsItemIdEnum._(r'world.rating.created');
-  static const worldPeriodAttendantPeriodAction = ListWebhookEventsItemIdEnum._(r'world.attendant.action');
-  static const worldPeriodHuntBuilt = ListWebhookEventsItemIdEnum._(r'world.hunt_built');
-  static const worldPeriodHuntWon = ListWebhookEventsItemIdEnum._(r'world.hunt_won');
-  static const worldPeriodBreakLive = ListWebhookEventsItemIdEnum._(r'world.break_live');
-  static const worldPeriodBreakEnded = ListWebhookEventsItemIdEnum._(r'world.break_ended');
-  static const worldPeriodCosmeticPurchased = ListWebhookEventsItemIdEnum._(r'world.cosmetic_purchased');
-  static const gamePeriodReviewed = ListWebhookEventsItemIdEnum._(r'game.reviewed');
-  static const gamePeriodRewardGranted = ListWebhookEventsItemIdEnum._(r'game.reward_granted');
-  static const gamePeriodPublished = ListWebhookEventsItemIdEnum._(r'game.published');
-  static const gamePeriodPlayed = ListWebhookEventsItemIdEnum._(r'game.played');
-  static const gamePeriodEnded = ListWebhookEventsItemIdEnum._(r'game.ended');
-  static const gamePeriodReported = ListWebhookEventsItemIdEnum._(r'game.reported');
-  static const contestPeriodEntered = ListWebhookEventsItemIdEnum._(r'contest.entered');
-  static const contestPeriodSettled = ListWebhookEventsItemIdEnum._(r'contest.settled');
-  static const contestPeriodPrizeWon = ListWebhookEventsItemIdEnum._(r'contest.prize_won');
-  static const capabilityPeriodReviewed = ListWebhookEventsItemIdEnum._(r'capability.reviewed');
-  static const capabilityPeriodDeclared = ListWebhookEventsItemIdEnum._(r'capability.declared');
-  static const capabilityPeriodRevoked = ListWebhookEventsItemIdEnum._(r'capability.revoked');
-  static const capabilityPeriodUsed = ListWebhookEventsItemIdEnum._(r'capability.used');
-  static const experiencePeriodSubjectErased = ListWebhookEventsItemIdEnum._(r'experience.subject_erased');
-  static const experiencePeriodReported = ListWebhookEventsItemIdEnum._(r'experience.reported');
-  static const experiencePeriodModerated = ListWebhookEventsItemIdEnum._(r'experience.moderated');
-  static const worldPeriodPurchase = ListWebhookEventsItemIdEnum._(r'world.purchase');
-  static const worldPeriodSubscriptionRenewed = ListWebhookEventsItemIdEnum._(r'world.subscription_renewed');
-  static const worldPeriodReceiptRefunded = ListWebhookEventsItemIdEnum._(r'world.receipt_refunded');
-  static const worldPeriodPayoutSent = ListWebhookEventsItemIdEnum._(r'world.payout_sent');
-  static const worldPeriodAlert = ListWebhookEventsItemIdEnum._(r'world.alert');
-  static const worldPeriodRewardsCredited = ListWebhookEventsItemIdEnum._(r'world.rewards_credited');
-  static const creatorPeriodCreationSubmitted = ListWebhookEventsItemIdEnum._(r'creator.creation_submitted');
-  static const creatorPeriodCreationDecided = ListWebhookEventsItemIdEnum._(r'creator.creation_decided');
-  static const creatorPeriodCreationLive = ListWebhookEventsItemIdEnum._(r'creator.creation_live');
-  static const creatorPeriodCreationPaused = ListWebhookEventsItemIdEnum._(r'creator.creation_paused');
-  static const creatorPeriodCreationSold = ListWebhookEventsItemIdEnum._(r'creator.creation_sold');
-  static const creatorPeriodReviewCreated = ListWebhookEventsItemIdEnum._(r'creator.review_created');
-  static const creatorPeriodCollectionStageChanged = ListWebhookEventsItemIdEnum._(r'creator.collection_stage_changed');
-  static const carnivalGamePeriodCreated = ListWebhookEventsItemIdEnum._(r'carnival_game.created');
-  static const carnivalGamePeriodUpdated = ListWebhookEventsItemIdEnum._(r'carnival_game.updated');
-  static const carnivalGamePeriodAccessChanged = ListWebhookEventsItemIdEnum._(r'carnival_game.access_changed');
-  static const carnivalGamePeriodDeleted = ListWebhookEventsItemIdEnum._(r'carnival_game.deleted');
-  static const carnivalGamePeriodRestored = ListWebhookEventsItemIdEnum._(r'carnival_game.restored');
-  static const carnivalGamePeriodPurged = ListWebhookEventsItemIdEnum._(r'carnival_game.purged');
-  static const carnivalGamePeriodTransferRequested = ListWebhookEventsItemIdEnum._(r'carnival_game.transfer_requested');
-  static const carnivalGamePeriodTransferred = ListWebhookEventsItemIdEnum._(r'carnival_game.transferred');
-  static const appPeriodCertificationDecided = ListWebhookEventsItemIdEnum._(r'app.certification_decided');
-  static const appPeriodVerificationDecided = ListWebhookEventsItemIdEnum._(r'app.verification_decided');
-  static const rentalPeriodRequested = ListWebhookEventsItemIdEnum._(r'rental.requested');
-  static const rentalPeriodBooked = ListWebhookEventsItemIdEnum._(r'rental.booked');
-  static const rentalPeriodDeclined = ListWebhookEventsItemIdEnum._(r'rental.declined');
-  static const rentalPeriodCancelled = ListWebhookEventsItemIdEnum._(r'rental.cancelled');
-  static const rentalPeriodShipped = ListWebhookEventsItemIdEnum._(r'rental.shipped');
-  static const rentalPeriodDelivered = ListWebhookEventsItemIdEnum._(r'rental.delivered');
-  static const rentalPeriodExtended = ListWebhookEventsItemIdEnum._(r'rental.extended');
-  static const rentalPeriodReturned = ListWebhookEventsItemIdEnum._(r'rental.returned');
-  static const rentalPeriodClaimFiled = ListWebhookEventsItemIdEnum._(r'rental.claim_filed');
-  static const rentalPeriodDepositReleased = ListWebhookEventsItemIdEnum._(r'rental.deposit_released');
-  static const rentalPeriodBoughtOut = ListWebhookEventsItemIdEnum._(r'rental.bought_out');
-  static const rentalPeriodNotReturned = ListWebhookEventsItemIdEnum._(r'rental.not_returned');
-  static const rentalPeriodExtensionRequested = ListWebhookEventsItemIdEnum._(r'rental.extension_requested');
-  static const rentalPeriodReturnShipped = ListWebhookEventsItemIdEnum._(r'rental.return_shipped');
-  static const rentalPeriodInspected = ListWebhookEventsItemIdEnum._(r'rental.inspected');
-  static const rentalPeriodOverdue = ListWebhookEventsItemIdEnum._(r'rental.overdue');
-  static const rentalPeriodClaimDisputed = ListWebhookEventsItemIdEnum._(r'rental.claim_disputed');
-  static const rentalPeriodClaimResolved = ListWebhookEventsItemIdEnum._(r'rental.claim_resolved');
-  static const rentalPeriodPickupDue = ListWebhookEventsItemIdEnum._(r'rental.pickup_due');
-  static const rentalPeriodReturnDue = ListWebhookEventsItemIdEnum._(r'rental.return_due');
-  static const rentalPeriodStatusChanged = ListWebhookEventsItemIdEnum._(r'rental.status_changed');
-  static const layawayPeriodPayment = ListWebhookEventsItemIdEnum._(r'layaway.payment');
-  static const vaultPeriodAlert = ListWebhookEventsItemIdEnum._(r'vault.alert');
-  static const vaultPeriodShipmentCreated = ListWebhookEventsItemIdEnum._(r'vault.shipment_created');
-  static const vaultPeriodUnitReceived = ListWebhookEventsItemIdEnum._(r'vault.unit_received');
-  static const vaultPeriodSaleAssigned = ListWebhookEventsItemIdEnum._(r'vault.sale_assigned');
-  static const vaultPeriodAutoBuyPurchased = ListWebhookEventsItemIdEnum._(r'vault.auto_buy_purchased');
-  static const gradingPeriodOrderPaid = ListWebhookEventsItemIdEnum._(r'grading.order_paid');
-  static const gradingPeriodOrderStatusChanged = ListWebhookEventsItemIdEnum._(r'grading.order_status_changed');
-  static const gradingPeriodCardGraded = ListWebhookEventsItemIdEnum._(r'grading.card_graded');
-  static const adsPeriodTopupSucceeded = ListWebhookEventsItemIdEnum._(r'ads.topup_succeeded');
-  static const adsPeriodTopupFailed = ListWebhookEventsItemIdEnum._(r'ads.topup_failed');
-  static const adsPeriodAutoTopupFailed = ListWebhookEventsItemIdEnum._(r'ads.auto_topup_failed');
-  static const adsPeriodBalanceLow = ListWebhookEventsItemIdEnum._(r'ads.balance_low');
-  static const adsPeriodRefundIssued = ListWebhookEventsItemIdEnum._(r'ads.refund_issued');
-  static const adsPeriodPausedForFunds = ListWebhookEventsItemIdEnum._(r'ads.paused_for_funds');
-  static const adsPeriodPausedAll = ListWebhookEventsItemIdEnum._(r'ads.paused_all');
-  static const adsPeriodResumedAll = ListWebhookEventsItemIdEnum._(r'ads.resumed_all');
-  static const adsPeriodCampaignCreated = ListWebhookEventsItemIdEnum._(r'ads.campaign_created');
-  static const adsPeriodCampaignUpdated = ListWebhookEventsItemIdEnum._(r'ads.campaign_updated');
-  static const adsPeriodCampaignStatusChanged = ListWebhookEventsItemIdEnum._(r'ads.campaign_status_changed');
-  static const adsPeriodPlatformAdAdded = ListWebhookEventsItemIdEnum._(r'ads.platform_ad_added');
-  static const adsPeriodPlatformAdRemoved = ListWebhookEventsItemIdEnum._(r'ads.platform_ad_removed');
-  static const adsPeriodPlatformAdFailed = ListWebhookEventsItemIdEnum._(r'ads.platform_ad_failed');
-  static const adsPeriodPlatformCampaignCreated = ListWebhookEventsItemIdEnum._(r'ads.platform_campaign_created');
-  static const adsPeriodPlatformAdStatusChanged = ListWebhookEventsItemIdEnum._(r'ads.platform_ad_status_changed');
-  static const fundingPeriodApplicationDecided = ListWebhookEventsItemIdEnum._(r'funding.application_decided');
-  static const fundingPeriodWaitlistPromoted = ListWebhookEventsItemIdEnum._(r'funding.waitlist_promoted');
-  static const fundingPeriodDrawRequested = ListWebhookEventsItemIdEnum._(r'funding.draw_requested');
-  static const fundingPeriodDrawDecided = ListWebhookEventsItemIdEnum._(r'funding.draw_decided');
-  static const fundingPeriodDrawDisbursed = ListWebhookEventsItemIdEnum._(r'funding.draw_disbursed');
-  static const fundingPeriodDrawSpent = ListWebhookEventsItemIdEnum._(r'funding.draw_spent');
-  static const fundingPeriodRepaymentApplied = ListWebhookEventsItemIdEnum._(r'funding.repayment_applied');
-  static const fundingPeriodDueSoon = ListWebhookEventsItemIdEnum._(r'funding.due_soon');
-  static const fundingPeriodLate = ListWebhookEventsItemIdEnum._(r'funding.late');
-  static const fundingPeriodLineFrozen = ListWebhookEventsItemIdEnum._(r'funding.line_frozen');
-  static const groupBuyPeriodCreated = ListWebhookEventsItemIdEnum._(r'group_buy.created');
-  static const groupBuyPeriodUpdated = ListWebhookEventsItemIdEnum._(r'group_buy.updated');
-  static const groupBuyPeriodJoined = ListWebhookEventsItemIdEnum._(r'group_buy.joined');
-  static const groupBuyPeriodLeft = ListWebhookEventsItemIdEnum._(r'group_buy.left');
-  static const groupBuyPeriodTierReached = ListWebhookEventsItemIdEnum._(r'group_buy.tier_reached');
-  static const groupBuyPeriodExtended = ListWebhookEventsItemIdEnum._(r'group_buy.extended');
-  static const groupBuyPeriodClosed = ListWebhookEventsItemIdEnum._(r'group_buy.closed');
-  static const groupBuyPeriodCancelled = ListWebhookEventsItemIdEnum._(r'group_buy.cancelled');
-  static const loyaltyPeriodTierChanged = ListWebhookEventsItemIdEnum._(r'loyalty.tier_changed');
-  static const loyaltyPeriodPointsAwarded = ListWebhookEventsItemIdEnum._(r'loyalty.points_awarded');
-  static const loyaltyPeriodRewardRedeemed = ListWebhookEventsItemIdEnum._(r'loyalty.reward_redeemed');
-  static const profilePeriodMilestoneEarned = ListWebhookEventsItemIdEnum._(r'profile.milestone_earned');
-  static const clubPeriodJoined = ListWebhookEventsItemIdEnum._(r'club.joined');
-  static const referralPeriodActivated = ListWebhookEventsItemIdEnum._(r'referral.activated');
+  /// Returns the instance of [ListWebhookEventsItemIdEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWebhookEventsItemIdEnum? fromJson(dynamic value) => ListWebhookEventsItemIdEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWebhookEventsItemIdEnum].
-  static const values = <ListWebhookEventsItemIdEnum>[
-    salePeriodDetected,
-    orderPeriodCreated,
-    orderPeriodAddressAvailable,
-    orderPeriodShipped,
-    orderPeriodDelivered,
-    orderPeriodCancelled,
-    refundPeriodIssued,
-    orderPeriodRefunded,
-    returnPeriodRequested,
-    returnPeriodResolved,
-    listingPeriodSold,
-    orderPeriodReturned,
-    orderPeriodDisputed,
-    orderPeriodDisputeClosed,
-    orderPeriodShipBySoon,
-    orderPeriodShipByOverdue,
-    trackingPeriodUpdated,
-    payoutPeriodSent,
-    payoutPeriodReleased,
-    payoutPeriodFailed,
-    feedbackPeriodReceived,
-    listingPeriodCreated,
-    listingPeriodPriceChanged,
-    listingPeriodDelisted,
-    listingPeriodLinked,
-    listingPeriodUnlinked,
-    listingPeriodUpdated,
-    listingPeriodDelistRequested,
-    listingPeriodUpdateRequested,
-    listingPeriodRelistRequested,
-    listingPeriodCommandExpired,
-    orderPeriodTrackingRequested,
-    orderPeriodCancelRequested,
-    orderPeriodRefundRequested,
-    orderPeriodMessageRequested,
-    commandPeriodExpired,
-    commandPeriodCancelled,
-    listingPeriodPublished,
-    listingPeriodPublishFailed,
-    listingPeriodPriceDropped,
-    listingPeriodDelistedExternally,
-    listingPeriodDriftDetected,
-    listingPeriodFoundUntracked,
-    listingPeriodLiked,
-    listingPeriodCommented,
-    listingPeriodWatcherAdded,
-    listingPeriodAppUnlinked,
-    bulkBatchPeriodCompleted,
-    inventoryPeriodCreated,
-    inventoryPeriodQuantityChanged,
-    inventoryPeriodLowStock,
-    inventoryPeriodZeroQty,
-    inventoryPeriodRestocked,
-    restockPromptPeriodCreated,
-    catalogMatchPeriodProposed,
-    gradingPeriodSlabGraded,
-    passportPeriodCreated,
-    passportPeriodActivated,
-    passportPeriodTagBound,
-    passportPeriodPrinted,
-    passportPeriodTransferred,
-    passportPeriodClaimed,
-    passportPeriodCustodyChanged,
-    passportPeriodRevoked,
-    offerPeriodReceived,
-    offerPeriodAccepted,
-    offerPeriodDeclined,
-    offerPeriodCountered,
-    offerPeriodUpdated,
-    tradeBlockPeriodOfferReceived,
-    messagePeriodReceived,
-    buyerPeriodQuestion,
-    buyerPeriodBundleRequest,
-    videoRequestPeriodReceived,
-    marketPeriodCompetitorUnderprice,
-    compWatchlistPeriodHit,
-    priceScoutPeriodDrop,
-    repricePeriodProposed,
-    saleEventPeriodStarted,
-    saleEventPeriodEnded,
-    connectionPeriodDisconnected,
-    connectionPeriodLost,
-    connectionPeriodDegraded,
-    connectionPeriodRestored,
-    connectionPeriodSessionExpiring,
-    sellingLimitPeriodReached,
-    importPeriodCompleted,
-    magicPeriodDraftReady,
-    shopPeriodFollowed,
-    billingPeriodUsageThreshold,
-    automationPeriodFailed,
-    workflowPeriodEvent,
-    detectedEventPeriodActed,
-    detectedEventPeriodAsked,
-    detectedEventPeriodFailed,
-    detectedEventPeriodUndone,
-    wholesalePeriodAccessRequested,
-    wholesalePeriodAccessDecided,
-    invoicePeriodIssued,
-    invoicePeriodPaid,
-    invoicePeriodOverdue,
-    worldPeriodSale,
-    worldPeriodShowroomPeriodCreated,
-    worldPeriodShowroomPeriodUpdated,
-    worldPeriodShowroomPeriodArchived,
-    worldPeriodShowroomPeriodBillingFailed,
-    worldPeriodPlacementPeriodAssigned,
-    worldPeriodPlacementPeriodUnassigned,
-    stallPeriodBooked,
-    worldPeriodVenuePeriodBooked,
-    worldPeriodConventionPeriodCreated,
-    worldPeriodConventionPeriodApplication,
-    worldPeriodConventionPeriodBoothAssigned,
-    worldPeriodConventionPeriodCheckedIn,
-    spacePeriodEventStarting,
-    dropPeriodWon,
-    dropPeriodScheduled,
-    dropPeriodLive,
-    dropPeriodPaused,
-    dropPeriodWaveReleased,
-    dropPeriodSoldOut,
-    dropPeriodEnded,
-    dropPeriodRaffleDrawn,
-    dropPeriodRestockRunStarted,
-    eventPeriodPublished,
-    eventPeriodUpdated,
-    eventPeriodCancelled,
-    eventPeriodRsvp,
-    eventPeriodTicketIssued,
-    eventPeriodCheckedIn,
-    auctionPeriodLotSold,
-    livePeriodShowScheduled,
-    livePeriodShowStarted,
-    livePeriodShowEnded,
-    roomPeriodVisitDigest,
-    appraisalPeriodAnswered,
-    worldPeriodHuntFinished,
-    worldPeriodTrialRecord,
-    worldPeriodPlotPeriodListed,
-    worldPeriodPlotPeriodSold,
-    worldPeriodPlotPeriodRented,
-    worldPeriodPlotPeriodLeaseEnded,
-    worldPeriodStreetPeriodListed,
-    worldPeriodStreetPeriodSold,
-    worldPeriodStreetPeriodApplicationDecided,
-    worldPeriodTrespassPeriodAdded,
-    worldPeriodTrespassPeriodRemoved,
-    worldPeriodJobPeriodPosted,
-    worldPeriodJobPeriodApplied,
-    worldPeriodJobPeriodAccepted,
-    worldPeriodShiftPeriodCheckedIn,
-    worldPeriodShiftPeriodCompleted,
-    worldPeriodShiftPeriodNoShow,
-    worldPeriodRatingPeriodCreated,
-    worldPeriodAttendantPeriodAction,
-    worldPeriodHuntBuilt,
-    worldPeriodHuntWon,
-    worldPeriodBreakLive,
-    worldPeriodBreakEnded,
-    worldPeriodCosmeticPurchased,
-    gamePeriodReviewed,
-    gamePeriodRewardGranted,
-    gamePeriodPublished,
-    gamePeriodPlayed,
-    gamePeriodEnded,
-    gamePeriodReported,
-    contestPeriodEntered,
-    contestPeriodSettled,
-    contestPeriodPrizeWon,
-    capabilityPeriodReviewed,
-    capabilityPeriodDeclared,
-    capabilityPeriodRevoked,
-    capabilityPeriodUsed,
-    experiencePeriodSubjectErased,
-    experiencePeriodReported,
-    experiencePeriodModerated,
-    worldPeriodPurchase,
-    worldPeriodSubscriptionRenewed,
-    worldPeriodReceiptRefunded,
-    worldPeriodPayoutSent,
-    worldPeriodAlert,
-    worldPeriodRewardsCredited,
-    creatorPeriodCreationSubmitted,
-    creatorPeriodCreationDecided,
-    creatorPeriodCreationLive,
-    creatorPeriodCreationPaused,
-    creatorPeriodCreationSold,
-    creatorPeriodReviewCreated,
-    creatorPeriodCollectionStageChanged,
-    carnivalGamePeriodCreated,
-    carnivalGamePeriodUpdated,
-    carnivalGamePeriodAccessChanged,
-    carnivalGamePeriodDeleted,
-    carnivalGamePeriodRestored,
-    carnivalGamePeriodPurged,
-    carnivalGamePeriodTransferRequested,
-    carnivalGamePeriodTransferred,
-    appPeriodCertificationDecided,
-    appPeriodVerificationDecided,
-    rentalPeriodRequested,
-    rentalPeriodBooked,
-    rentalPeriodDeclined,
-    rentalPeriodCancelled,
-    rentalPeriodShipped,
-    rentalPeriodDelivered,
-    rentalPeriodExtended,
-    rentalPeriodReturned,
-    rentalPeriodClaimFiled,
-    rentalPeriodDepositReleased,
-    rentalPeriodBoughtOut,
-    rentalPeriodNotReturned,
-    rentalPeriodExtensionRequested,
-    rentalPeriodReturnShipped,
-    rentalPeriodInspected,
-    rentalPeriodOverdue,
-    rentalPeriodClaimDisputed,
-    rentalPeriodClaimResolved,
-    rentalPeriodPickupDue,
-    rentalPeriodReturnDue,
-    rentalPeriodStatusChanged,
-    layawayPeriodPayment,
-    vaultPeriodAlert,
-    vaultPeriodShipmentCreated,
-    vaultPeriodUnitReceived,
-    vaultPeriodSaleAssigned,
-    vaultPeriodAutoBuyPurchased,
-    gradingPeriodOrderPaid,
-    gradingPeriodOrderStatusChanged,
-    gradingPeriodCardGraded,
-    adsPeriodTopupSucceeded,
-    adsPeriodTopupFailed,
-    adsPeriodAutoTopupFailed,
-    adsPeriodBalanceLow,
-    adsPeriodRefundIssued,
-    adsPeriodPausedForFunds,
-    adsPeriodPausedAll,
-    adsPeriodResumedAll,
-    adsPeriodCampaignCreated,
-    adsPeriodCampaignUpdated,
-    adsPeriodCampaignStatusChanged,
-    adsPeriodPlatformAdAdded,
-    adsPeriodPlatformAdRemoved,
-    adsPeriodPlatformAdFailed,
-    adsPeriodPlatformCampaignCreated,
-    adsPeriodPlatformAdStatusChanged,
-    fundingPeriodApplicationDecided,
-    fundingPeriodWaitlistPromoted,
-    fundingPeriodDrawRequested,
-    fundingPeriodDrawDecided,
-    fundingPeriodDrawDisbursed,
-    fundingPeriodDrawSpent,
-    fundingPeriodRepaymentApplied,
-    fundingPeriodDueSoon,
-    fundingPeriodLate,
-    fundingPeriodLineFrozen,
-    groupBuyPeriodCreated,
-    groupBuyPeriodUpdated,
-    groupBuyPeriodJoined,
-    groupBuyPeriodLeft,
-    groupBuyPeriodTierReached,
-    groupBuyPeriodExtended,
-    groupBuyPeriodClosed,
-    groupBuyPeriodCancelled,
-    loyaltyPeriodTierChanged,
-    loyaltyPeriodPointsAwarded,
-    loyaltyPeriodRewardRedeemed,
-    profilePeriodMilestoneEarned,
-    clubPeriodJoined,
-    referralPeriodActivated,
-  ];
-
-  static ListWebhookEventsItemIdEnum fromJson(dynamic value) =>
-    ListWebhookEventsItemIdEnumTypeTransformer().decode(value);
-
-  static List<ListWebhookEventsItemIdEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWebhookEventsItemIdEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWebhookEventsItemIdEnum>[];
+  /// Returns a [List] containing instances of [ListWebhookEventsItemIdEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWebhookEventsItemIdEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWebhookEventsItemIdEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWebhookEventsItemIdEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWebhookEventsItemIdEnum] to String,
@@ -684,9 +459,10 @@ class ListWebhookEventsItemIdEnumTypeTransformer {
 
   const ListWebhookEventsItemIdEnumTypeTransformer._();
 
-  String encode(ListWebhookEventsItemIdEnum data) => data.value;
+  String encode(ListWebhookEventsItemIdEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWebhookEventsItemIdEnum.
+  /// Returns the instance of [ListWebhookEventsItemIdEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -694,9 +470,12 @@ class ListWebhookEventsItemIdEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWebhookEventsItemIdEnum decode(dynamic data, {bool allowNull}) {
+  ListWebhookEventsItemIdEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWebhookEventsItemIdEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'sale.detected': return ListWebhookEventsItemIdEnum.salePeriodDetected;
         case r'order.created': return ListWebhookEventsItemIdEnum.orderPeriodCreated;
         case r'order.address_available': return ListWebhookEventsItemIdEnum.orderPeriodAddressAvailable;
@@ -967,7 +746,7 @@ class ListWebhookEventsItemIdEnumTypeTransformer {
         case r'club.joined': return ListWebhookEventsItemIdEnum.clubPeriodJoined;
         case r'referral.activated': return ListWebhookEventsItemIdEnum.referralPeriodActivated;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -975,62 +754,58 @@ class ListWebhookEventsItemIdEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWebhookEventsItemIdEnumTypeTransformer] instance.
-  static ListWebhookEventsItemIdEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWebhookEventsItemIdEnumTypeTransformer? _instance;
 }
 
 
 /// The picker group: the event family in the ONE event catalog (shared/events/catalog.ts).
-class ListWebhookEventsItemGroupEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListWebhookEventsItemGroupEnum._(this.value);
+enum ListWebhookEventsItemGroupEnum {
+  listings._(r'Listings'),
+  account._(r'Account'),
+  sales._(r'Sales'),
+  offers._(r'Offers'),
+  messages._(r'Messages'),
+  wholesale._(r'Wholesale'),
+  ads._(r'Ads'),
+  branding._(r'Branding'),
+  market._(r'Market'),
+  inventory._(r'Inventory'),
+  world._(r'World'),
+  builders._(r'Builders'),
+  system._(r'System'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListWebhookEventsItemGroupEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const listings = ListWebhookEventsItemGroupEnum._(r'Listings');
-  static const wholesale = ListWebhookEventsItemGroupEnum._(r'Wholesale');
-  static const ads = ListWebhookEventsItemGroupEnum._(r'Ads');
-  static const branding = ListWebhookEventsItemGroupEnum._(r'Branding');
-  static const market = ListWebhookEventsItemGroupEnum._(r'Market');
-  static const account = ListWebhookEventsItemGroupEnum._(r'Account');
-  static const sales = ListWebhookEventsItemGroupEnum._(r'Sales');
-  static const offers = ListWebhookEventsItemGroupEnum._(r'Offers');
-  static const messages = ListWebhookEventsItemGroupEnum._(r'Messages');
-  static const inventory = ListWebhookEventsItemGroupEnum._(r'Inventory');
-  static const world = ListWebhookEventsItemGroupEnum._(r'World');
-  static const builders = ListWebhookEventsItemGroupEnum._(r'Builders');
-  static const system = ListWebhookEventsItemGroupEnum._(r'System');
+  /// Returns the instance of [ListWebhookEventsItemGroupEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListWebhookEventsItemGroupEnum? fromJson(dynamic value) => ListWebhookEventsItemGroupEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListWebhookEventsItemGroupEnum].
-  static const values = <ListWebhookEventsItemGroupEnum>[
-    listings,
-    wholesale,
-    ads,
-    branding,
-    market,
-    account,
-    sales,
-    offers,
-    messages,
-    inventory,
-    world,
-    builders,
-    system,
-  ];
-
-  static ListWebhookEventsItemGroupEnum fromJson(dynamic value) =>
-    ListWebhookEventsItemGroupEnumTypeTransformer().decode(value);
-
-  static List<ListWebhookEventsItemGroupEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWebhookEventsItemGroupEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWebhookEventsItemGroupEnum>[];
+  /// Returns a [List] containing instances of [ListWebhookEventsItemGroupEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListWebhookEventsItemGroupEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWebhookEventsItemGroupEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWebhookEventsItemGroupEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListWebhookEventsItemGroupEnum] to String,
@@ -1040,9 +815,10 @@ class ListWebhookEventsItemGroupEnumTypeTransformer {
 
   const ListWebhookEventsItemGroupEnumTypeTransformer._();
 
-  String encode(ListWebhookEventsItemGroupEnum data) => data.value;
+  String encode(ListWebhookEventsItemGroupEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListWebhookEventsItemGroupEnum.
+  /// Returns the instance of [ListWebhookEventsItemGroupEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -1050,24 +826,27 @@ class ListWebhookEventsItemGroupEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListWebhookEventsItemGroupEnum decode(dynamic data, {bool allowNull}) {
+  ListWebhookEventsItemGroupEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListWebhookEventsItemGroupEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'Listings': return ListWebhookEventsItemGroupEnum.listings;
-        case r'Wholesale': return ListWebhookEventsItemGroupEnum.wholesale;
-        case r'Ads': return ListWebhookEventsItemGroupEnum.ads;
-        case r'Branding': return ListWebhookEventsItemGroupEnum.branding;
-        case r'Market': return ListWebhookEventsItemGroupEnum.market;
         case r'Account': return ListWebhookEventsItemGroupEnum.account;
         case r'Sales': return ListWebhookEventsItemGroupEnum.sales;
         case r'Offers': return ListWebhookEventsItemGroupEnum.offers;
         case r'Messages': return ListWebhookEventsItemGroupEnum.messages;
+        case r'Wholesale': return ListWebhookEventsItemGroupEnum.wholesale;
+        case r'Ads': return ListWebhookEventsItemGroupEnum.ads;
+        case r'Branding': return ListWebhookEventsItemGroupEnum.branding;
+        case r'Market': return ListWebhookEventsItemGroupEnum.market;
         case r'Inventory': return ListWebhookEventsItemGroupEnum.inventory;
         case r'World': return ListWebhookEventsItemGroupEnum.world;
         case r'Builders': return ListWebhookEventsItemGroupEnum.builders;
         case r'System': return ListWebhookEventsItemGroupEnum.system;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -1075,8 +854,8 @@ class ListWebhookEventsItemGroupEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListWebhookEventsItemGroupEnumTypeTransformer] instance.
-  static ListWebhookEventsItemGroupEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListWebhookEventsItemGroupEnumTypeTransformer? _instance;
 }
 
 

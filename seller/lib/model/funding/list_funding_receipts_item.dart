@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,19 +13,19 @@ part of openapi.api;
 class ListFundingReceiptsItem {
   /// Returns a new [ListFundingReceiptsItem] instance.
   ListFundingReceiptsItem({
-    @required this.id,
-    @required this.use,
-    @required this.subjectType,
+    required this.id,
+    required this.use,
+    required this.subjectType,
     this.subjectRef,
-    @required this.idempotencyKey,
-    @required this.amountCents,
-    @required this.chargedCents,
+    required this.idempotencyKey,
+    required this.amountCents,
+    required this.chargedCents,
     this.drawId,
-    @required this.status,
+    required this.status,
     this.error,
     this.memo,
     this.actorUserId,
-    @required this.createdAt,
+    required this.createdAt,
     this.paidAt,
   });
 
@@ -35,7 +35,7 @@ class ListFundingReceiptsItem {
 
   String subjectType;
 
-  String subjectRef;
+  String? subjectRef;
 
   String idempotencyKey;
 
@@ -43,85 +43,97 @@ class ListFundingReceiptsItem {
 
   num chargedCents;
 
-  String drawId;
+  String? drawId;
 
   ListFundingReceiptsItemStatusEnum status;
 
-  String error;
+  String? error;
 
-  String memo;
+  String? memo;
 
-  String actorUserId;
+  String? actorUserId;
 
   String createdAt;
 
-  String paidAt;
+  String? paidAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListFundingReceiptsItem &&
-     other.id == id &&
-     other.use == use &&
-     other.subjectType == subjectType &&
-     other.subjectRef == subjectRef &&
-     other.idempotencyKey == idempotencyKey &&
-     other.amountCents == amountCents &&
-     other.chargedCents == chargedCents &&
-     other.drawId == drawId &&
-     other.status == status &&
-     other.error == error &&
-     other.memo == memo &&
-     other.actorUserId == actorUserId &&
-     other.createdAt == createdAt &&
-     other.paidAt == paidAt;
+    other.id == id &&
+    other.use == use &&
+    other.subjectType == subjectType &&
+    other.subjectRef == subjectRef &&
+    other.idempotencyKey == idempotencyKey &&
+    other.amountCents == amountCents &&
+    other.chargedCents == chargedCents &&
+    other.drawId == drawId &&
+    other.status == status &&
+    other.error == error &&
+    other.memo == memo &&
+    other.actorUserId == actorUserId &&
+    other.createdAt == createdAt &&
+    other.paidAt == paidAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (use == null ? 0 : use.hashCode) +
-    (subjectType == null ? 0 : subjectType.hashCode) +
-    (subjectRef == null ? 0 : subjectRef.hashCode) +
-    (idempotencyKey == null ? 0 : idempotencyKey.hashCode) +
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (chargedCents == null ? 0 : chargedCents.hashCode) +
-    (drawId == null ? 0 : drawId.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (error == null ? 0 : error.hashCode) +
-    (memo == null ? 0 : memo.hashCode) +
-    (actorUserId == null ? 0 : actorUserId.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (paidAt == null ? 0 : paidAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (use.hashCode) +
+    (subjectType.hashCode) +
+    (subjectRef == null ? 0 : subjectRef!.hashCode) +
+    (idempotencyKey.hashCode) +
+    (amountCents.hashCode) +
+    (chargedCents.hashCode) +
+    (drawId == null ? 0 : drawId!.hashCode) +
+    (status.hashCode) +
+    (error == null ? 0 : error!.hashCode) +
+    (memo == null ? 0 : memo!.hashCode) +
+    (actorUserId == null ? 0 : actorUserId!.hashCode) +
+    (createdAt.hashCode) +
+    (paidAt == null ? 0 : paidAt!.hashCode);
 
   @override
   String toString() => 'ListFundingReceiptsItem[id=$id, use=$use, subjectType=$subjectType, subjectRef=$subjectRef, idempotencyKey=$idempotencyKey, amountCents=$amountCents, chargedCents=$chargedCents, drawId=$drawId, status=$status, error=$error, memo=$memo, actorUserId=$actorUserId, createdAt=$createdAt, paidAt=$paidAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'use'] = use;
-      json[r'subjectType'] = subjectType;
-    if (subjectRef != null) {
-      json[r'subjectRef'] = subjectRef;
+      json[r'id'] = this.id;
+      json[r'use'] = this.use;
+      json[r'subjectType'] = this.subjectType;
+    if (this.subjectRef != null) {
+      json[r'subjectRef'] = this.subjectRef;
+    } else {
+      json[r'subjectRef'] = null;
     }
-      json[r'idempotencyKey'] = idempotencyKey;
-      json[r'amountCents'] = amountCents;
-      json[r'chargedCents'] = chargedCents;
-    if (drawId != null) {
-      json[r'drawId'] = drawId;
+      json[r'idempotencyKey'] = this.idempotencyKey;
+      json[r'amountCents'] = this.amountCents;
+      json[r'chargedCents'] = this.chargedCents;
+    if (this.drawId != null) {
+      json[r'drawId'] = this.drawId;
+    } else {
+      json[r'drawId'] = null;
     }
-      json[r'status'] = status;
-    if (error != null) {
-      json[r'error'] = error;
+      json[r'status'] = this.status;
+    if (this.error != null) {
+      json[r'error'] = this.error;
+    } else {
+      json[r'error'] = null;
     }
-    if (memo != null) {
-      json[r'memo'] = memo;
+    if (this.memo != null) {
+      json[r'memo'] = this.memo;
+    } else {
+      json[r'memo'] = null;
     }
-    if (actorUserId != null) {
-      json[r'actorUserId'] = actorUserId;
+    if (this.actorUserId != null) {
+      json[r'actorUserId'] = this.actorUserId;
+    } else {
+      json[r'actorUserId'] = null;
     }
-      json[r'createdAt'] = createdAt;
-    if (paidAt != null) {
-      json[r'paidAt'] = paidAt;
+      json[r'createdAt'] = this.createdAt;
+    if (this.paidAt != null) {
+      json[r'paidAt'] = this.paidAt;
+    } else {
+      json[r'paidAt'] = null;
     }
     return json;
   }
@@ -129,97 +141,143 @@ class ListFundingReceiptsItem {
   /// Returns a new [ListFundingReceiptsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListFundingReceiptsItem fromJson(dynamic value) {
+  static ListFundingReceiptsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListFundingReceiptsItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListFundingReceiptsItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'use'), 'Required key "ListFundingReceiptsItem[use]" is missing from JSON.');
+        assert(json[r'use'] != null, 'Required key "ListFundingReceiptsItem[use]" has a null value in JSON.');
+        assert(json.containsKey(r'subjectType'), 'Required key "ListFundingReceiptsItem[subjectType]" is missing from JSON.');
+        assert(json[r'subjectType'] != null, 'Required key "ListFundingReceiptsItem[subjectType]" has a null value in JSON.');
+        assert(json.containsKey(r'idempotencyKey'), 'Required key "ListFundingReceiptsItem[idempotencyKey]" is missing from JSON.');
+        assert(json[r'idempotencyKey'] != null, 'Required key "ListFundingReceiptsItem[idempotencyKey]" has a null value in JSON.');
+        assert(json.containsKey(r'amountCents'), 'Required key "ListFundingReceiptsItem[amountCents]" is missing from JSON.');
+        assert(json[r'amountCents'] != null, 'Required key "ListFundingReceiptsItem[amountCents]" has a null value in JSON.');
+        assert(json.containsKey(r'chargedCents'), 'Required key "ListFundingReceiptsItem[chargedCents]" is missing from JSON.');
+        assert(json[r'chargedCents'] != null, 'Required key "ListFundingReceiptsItem[chargedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListFundingReceiptsItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListFundingReceiptsItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListFundingReceiptsItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListFundingReceiptsItem[createdAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListFundingReceiptsItem(
-        id: mapValueOfType<String>(json, r'id'),
-        use: mapValueOfType<String>(json, r'use'),
-        subjectType: mapValueOfType<String>(json, r'subjectType'),
+        id: mapValueOfType<String>(json, r'id')!,
+        use: mapValueOfType<String>(json, r'use')!,
+        subjectType: mapValueOfType<String>(json, r'subjectType')!,
         subjectRef: mapValueOfType<String>(json, r'subjectRef'),
-        idempotencyKey: mapValueOfType<String>(json, r'idempotencyKey'),
-        amountCents: json[r'amountCents'] == null
-          ? null
-          : num.parse(json[r'amountCents'].toString()),
-        chargedCents: json[r'chargedCents'] == null
-          ? null
-          : num.parse(json[r'chargedCents'].toString()),
+        idempotencyKey: mapValueOfType<String>(json, r'idempotencyKey')!,
+        amountCents: num.parse('${json[r'amountCents']}'),
+        chargedCents: num.parse('${json[r'chargedCents']}'),
         drawId: mapValueOfType<String>(json, r'drawId'),
-        status: ListFundingReceiptsItemStatusEnum.fromJson(json[r'status']),
+        status: ListFundingReceiptsItemStatusEnum.fromJson(json[r'status'])!,
         error: mapValueOfType<String>(json, r'error'),
         memo: mapValueOfType<String>(json, r'memo'),
         actorUserId: mapValueOfType<String>(json, r'actorUserId'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
         paidAt: mapValueOfType<String>(json, r'paidAt'),
       );
     }
     return null;
   }
 
-  static List<ListFundingReceiptsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListFundingReceiptsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListFundingReceiptsItem>[];
+  static List<ListFundingReceiptsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListFundingReceiptsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListFundingReceiptsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListFundingReceiptsItem> mapFromJson(dynamic json) {
     final map = <String, ListFundingReceiptsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListFundingReceiptsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListFundingReceiptsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListFundingReceiptsItem-objects as value to a dart map
-  static Map<String, List<ListFundingReceiptsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListFundingReceiptsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListFundingReceiptsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListFundingReceiptsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListFundingReceiptsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'use',
+    'subjectType',
+    'idempotencyKey',
+    'amountCents',
+    'chargedCents',
+    'status',
+    'createdAt',
+  };
 }
 
 
-class ListFundingReceiptsItemStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListFundingReceiptsItemStatusEnum._(this.value);
+enum ListFundingReceiptsItemStatusEnum {
+  pending._(r'pending'),
+  failed._(r'failed'),
+  paid._(r'paid'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListFundingReceiptsItemStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const pending = ListFundingReceiptsItemStatusEnum._(r'pending');
-  static const failed = ListFundingReceiptsItemStatusEnum._(r'failed');
-  static const paid = ListFundingReceiptsItemStatusEnum._(r'paid');
+  /// Returns the instance of [ListFundingReceiptsItemStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListFundingReceiptsItemStatusEnum? fromJson(dynamic value) => ListFundingReceiptsItemStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListFundingReceiptsItemStatusEnum].
-  static const values = <ListFundingReceiptsItemStatusEnum>[
-    pending,
-    failed,
-    paid,
-  ];
-
-  static ListFundingReceiptsItemStatusEnum fromJson(dynamic value) =>
-    ListFundingReceiptsItemStatusEnumTypeTransformer().decode(value);
-
-  static List<ListFundingReceiptsItemStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListFundingReceiptsItemStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListFundingReceiptsItemStatusEnum>[];
+  /// Returns a [List] containing instances of [ListFundingReceiptsItemStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListFundingReceiptsItemStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListFundingReceiptsItemStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListFundingReceiptsItemStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListFundingReceiptsItemStatusEnum] to String,
@@ -229,9 +287,10 @@ class ListFundingReceiptsItemStatusEnumTypeTransformer {
 
   const ListFundingReceiptsItemStatusEnumTypeTransformer._();
 
-  String encode(ListFundingReceiptsItemStatusEnum data) => data.value;
+  String encode(ListFundingReceiptsItemStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListFundingReceiptsItemStatusEnum.
+  /// Returns the instance of [ListFundingReceiptsItemStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -239,14 +298,17 @@ class ListFundingReceiptsItemStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListFundingReceiptsItemStatusEnum decode(dynamic data, {bool allowNull}) {
+  ListFundingReceiptsItemStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListFundingReceiptsItemStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'pending': return ListFundingReceiptsItemStatusEnum.pending;
         case r'failed': return ListFundingReceiptsItemStatusEnum.failed;
         case r'paid': return ListFundingReceiptsItemStatusEnum.paid;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -254,8 +316,8 @@ class ListFundingReceiptsItemStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListFundingReceiptsItemStatusEnumTypeTransformer] instance.
-  static ListFundingReceiptsItemStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListFundingReceiptsItemStatusEnumTypeTransformer? _instance;
 }
 
 

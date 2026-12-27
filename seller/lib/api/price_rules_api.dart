@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,25 +12,24 @@ part of openapi.api;
 
 
 class PriceRulesApi {
-  PriceRulesApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  PriceRulesApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
   /// Compute the price each marketplace would list a listing (or a price) at.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> createPriceRulePreviewWithHttpInfo() async {
+  Future<Response> createPriceRulePreviewWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/price-rules/preview';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -41,25 +40,25 @@ class PriceRulesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Compute the price each marketplace would list a listing (or a price) at.
-  Future<CreatePriceRulePreviewResponse> createPriceRulePreview() async {
-    final response = await createPriceRulePreviewWithHttpInfo();
+  Future<CreatePriceRulePreviewResponse?> createPriceRulePreview({ Future<void>? abortTrigger, }) async {
+    final response = await createPriceRulePreviewWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreatePriceRulePreviewResponse',) as CreatePriceRulePreviewResponse;
     
     }
-    return Future<CreatePriceRulePreviewResponse>.value();
+    return null;
   }
 
   /// Delete a price rule.
@@ -69,24 +68,18 @@ class PriceRulesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> deletePriceRuleWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> deletePriceRuleWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/price-rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -97,8 +90,8 @@ class PriceRulesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -107,19 +100,19 @@ class PriceRulesApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> deletePriceRule(String id,) async {
-    final response = await deletePriceRuleWithHttpInfo(id,);
+  Future<OkResponse?> deletePriceRule(String id, { Future<void>? abortTrigger, }) async {
+    final response = await deletePriceRuleWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// List the seller's per-channel price rules.
@@ -129,24 +122,21 @@ class PriceRulesApi {
   /// Parameters:
   ///
   /// * [String] platform:
-  Future<Response> listPriceRulesWithHttpInfo({ String platform, }) async {
-    // Verify required params are set.
-
+  Future<Response> listPriceRulesWithHttpInfo({ String? platform, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/price-rules';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (platform != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'platform', platform));
+      queryParams.addAll(_queryParams('', 'platform', platform));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -157,8 +147,8 @@ class PriceRulesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -167,19 +157,19 @@ class PriceRulesApi {
   /// Parameters:
   ///
   /// * [String] platform:
-  Future<ListPriceRulesResponse> listPriceRules({ String platform, }) async {
-    final response = await listPriceRulesWithHttpInfo( platform: platform, );
+  Future<ListPriceRulesResponse?> listPriceRules({ String? platform, Future<void>? abortTrigger, }) async {
+    final response = await listPriceRulesWithHttpInfo(platform: platform, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListPriceRulesResponse',) as ListPriceRulesResponse;
     
     }
-    return Future<ListPriceRulesResponse>.value();
+    return null;
   }
 
   /// Create or replace the price rule for a platform (and optional account / category).
@@ -189,23 +179,17 @@ class PriceRulesApi {
   /// Parameters:
   ///
   /// * [UpdatePriceRuleRequest] updatePriceRuleRequest (required):
-  Future<Response> updatePriceRuleWithHttpInfo(UpdatePriceRuleRequest updatePriceRuleRequest,) async {
-    // Verify required params are set.
-    if (updatePriceRuleRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updatePriceRuleRequest');
-    }
-
+  Future<Response> updatePriceRuleWithHttpInfo(UpdatePriceRuleRequest updatePriceRuleRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/price-rules';
 
     // ignore: prefer_final_locals
-    Object postBody = updatePriceRuleRequest;
+    Object? postBody = updatePriceRuleRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -216,8 +200,8 @@ class PriceRulesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -226,19 +210,19 @@ class PriceRulesApi {
   /// Parameters:
   ///
   /// * [UpdatePriceRuleRequest] updatePriceRuleRequest (required):
-  Future<ListPriceRulesItem> updatePriceRule(UpdatePriceRuleRequest updatePriceRuleRequest,) async {
-    final response = await updatePriceRuleWithHttpInfo(updatePriceRuleRequest,);
+  Future<ListPriceRulesItem?> updatePriceRule(UpdatePriceRuleRequest updatePriceRuleRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updatePriceRuleWithHttpInfo(updatePriceRuleRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListPriceRulesItem',) as ListPriceRulesItem;
     
     }
-    return Future<ListPriceRulesItem>.value();
+    return null;
   }
 
   /// Update a price rule.
@@ -250,27 +234,18 @@ class PriceRulesApi {
   /// * [String] id (required):
   ///
   /// * [UpdatePriceRuleByIdRequest] updatePriceRuleByIdRequest (required):
-  Future<Response> updatePriceRuleByIdWithHttpInfo(String id, UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-    if (updatePriceRuleByIdRequest == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: updatePriceRuleByIdRequest');
-    }
-
+  Future<Response> updatePriceRuleByIdWithHttpInfo(String id, UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/price-rules/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = updatePriceRuleByIdRequest;
+    Object? postBody = updatePriceRuleByIdRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -281,8 +256,8 @@ class PriceRulesApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -293,18 +268,18 @@ class PriceRulesApi {
   /// * [String] id (required):
   ///
   /// * [UpdatePriceRuleByIdRequest] updatePriceRuleByIdRequest (required):
-  Future<ListPriceRulesItem> updatePriceRuleById(String id, UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest,) async {
-    final response = await updatePriceRuleByIdWithHttpInfo(id, updatePriceRuleByIdRequest,);
+  Future<ListPriceRulesItem?> updatePriceRuleById(String id, UpdatePriceRuleByIdRequest updatePriceRuleByIdRequest, { Future<void>? abortTrigger, }) async {
+    final response = await updatePriceRuleByIdWithHttpInfo(id, updatePriceRuleByIdRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListPriceRulesItem',) as ListPriceRulesItem;
     
     }
-    return Future<ListPriceRulesItem>.value();
+    return null;
   }
 }

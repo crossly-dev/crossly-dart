@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,41 +13,57 @@ part of openapi.api;
 class CreateSandboxSimulateRefundRequest {
   /// Returns a new [CreateSandboxSimulateRefundRequest] instance.
   CreateSandboxSimulateRefundRequest({
-    @required this.orderId,
+    required this.orderId,
     this.reason,
     this.amount,
   });
 
   String orderId;
 
-  String reason;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? reason;
 
-  num amount;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? amount;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateSandboxSimulateRefundRequest &&
-     other.orderId == orderId &&
-     other.reason == reason &&
-     other.amount == amount;
+    other.orderId == orderId &&
+    other.reason == reason &&
+    other.amount == amount;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (orderId == null ? 0 : orderId.hashCode) +
-    (reason == null ? 0 : reason.hashCode) +
-    (amount == null ? 0 : amount.hashCode);
+    // ignore: unnecessary_parenthesis
+    (orderId.hashCode) +
+    (reason == null ? 0 : reason!.hashCode) +
+    (amount == null ? 0 : amount!.hashCode);
 
   @override
   String toString() => 'CreateSandboxSimulateRefundRequest[orderId=$orderId, reason=$reason, amount=$amount]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'orderId'] = orderId;
-    if (reason != null) {
-      json[r'reason'] = reason;
+      json[r'orderId'] = this.orderId;
+    if (this.reason != null) {
+      json[r'reason'] = this.reason;
+    } else {
+      json[r'reason'] = null;
     }
-    if (amount != null) {
-      json[r'amount'] = amount;
+    if (this.amount != null) {
+      json[r'amount'] = this.amount;
+    } else {
+      json[r'amount'] = null;
     }
     return json;
   }
@@ -55,50 +71,73 @@ class CreateSandboxSimulateRefundRequest {
   /// Returns a new [CreateSandboxSimulateRefundRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateSandboxSimulateRefundRequest fromJson(dynamic value) {
+  static CreateSandboxSimulateRefundRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'orderId'), 'Required key "CreateSandboxSimulateRefundRequest[orderId]" is missing from JSON.');
+        assert(json[r'orderId'] != null, 'Required key "CreateSandboxSimulateRefundRequest[orderId]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateSandboxSimulateRefundRequest(
-        orderId: mapValueOfType<String>(json, r'orderId'),
+        orderId: mapValueOfType<String>(json, r'orderId')!,
         reason: mapValueOfType<String>(json, r'reason'),
         amount: json[r'amount'] == null
-          ? null
-          : num.parse(json[r'amount'].toString()),
+            ? null
+            : num.parse('${json[r'amount']}'),
       );
     }
     return null;
   }
 
-  static List<CreateSandboxSimulateRefundRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateSandboxSimulateRefundRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateSandboxSimulateRefundRequest>[];
+  static List<CreateSandboxSimulateRefundRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateSandboxSimulateRefundRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateSandboxSimulateRefundRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateSandboxSimulateRefundRequest> mapFromJson(dynamic json) {
     final map = <String, CreateSandboxSimulateRefundRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateSandboxSimulateRefundRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateSandboxSimulateRefundRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateSandboxSimulateRefundRequest-objects as value to a dart map
-  static Map<String, List<CreateSandboxSimulateRefundRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateSandboxSimulateRefundRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateSandboxSimulateRefundRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateSandboxSimulateRefundRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateSandboxSimulateRefundRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'orderId',
+  };
 }
 

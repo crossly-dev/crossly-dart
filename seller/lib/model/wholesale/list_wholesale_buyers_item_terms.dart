@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,15 +13,15 @@ part of openapi.api;
 class ListWholesaleBuyersItemTerms {
   /// Returns a new [ListWholesaleBuyersItemTerms] instance.
   ListWholesaleBuyersItemTerms({
-    @required this.netDays,
+    required this.netDays,
     this.creditLimitCents,
-    @required this.discountPercentBps,
-    @required this.active,
+    required this.discountPercentBps,
+    required this.active,
   });
 
   num netDays;
 
-  num creditLimitCents;
+  num? creditLimitCents;
 
   num discountPercentBps;
 
@@ -29,85 +29,112 @@ class ListWholesaleBuyersItemTerms {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListWholesaleBuyersItemTerms &&
-     other.netDays == netDays &&
-     other.creditLimitCents == creditLimitCents &&
-     other.discountPercentBps == discountPercentBps &&
-     other.active == active;
+    other.netDays == netDays &&
+    other.creditLimitCents == creditLimitCents &&
+    other.discountPercentBps == discountPercentBps &&
+    other.active == active;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (netDays == null ? 0 : netDays.hashCode) +
-    (creditLimitCents == null ? 0 : creditLimitCents.hashCode) +
-    (discountPercentBps == null ? 0 : discountPercentBps.hashCode) +
-    (active == null ? 0 : active.hashCode);
+    // ignore: unnecessary_parenthesis
+    (netDays.hashCode) +
+    (creditLimitCents == null ? 0 : creditLimitCents!.hashCode) +
+    (discountPercentBps.hashCode) +
+    (active.hashCode);
 
   @override
   String toString() => 'ListWholesaleBuyersItemTerms[netDays=$netDays, creditLimitCents=$creditLimitCents, discountPercentBps=$discountPercentBps, active=$active]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'netDays'] = netDays;
-    if (creditLimitCents != null) {
-      json[r'creditLimitCents'] = creditLimitCents;
+      json[r'netDays'] = this.netDays;
+    if (this.creditLimitCents != null) {
+      json[r'creditLimitCents'] = this.creditLimitCents;
+    } else {
+      json[r'creditLimitCents'] = null;
     }
-      json[r'discountPercentBps'] = discountPercentBps;
-      json[r'active'] = active;
+      json[r'discountPercentBps'] = this.discountPercentBps;
+      json[r'active'] = this.active;
     return json;
   }
 
   /// Returns a new [ListWholesaleBuyersItemTerms] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListWholesaleBuyersItemTerms fromJson(dynamic value) {
+  static ListWholesaleBuyersItemTerms? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'netDays'), 'Required key "ListWholesaleBuyersItemTerms[netDays]" is missing from JSON.');
+        assert(json[r'netDays'] != null, 'Required key "ListWholesaleBuyersItemTerms[netDays]" has a null value in JSON.');
+        assert(json.containsKey(r'discountPercentBps'), 'Required key "ListWholesaleBuyersItemTerms[discountPercentBps]" is missing from JSON.');
+        assert(json[r'discountPercentBps'] != null, 'Required key "ListWholesaleBuyersItemTerms[discountPercentBps]" has a null value in JSON.');
+        assert(json.containsKey(r'active'), 'Required key "ListWholesaleBuyersItemTerms[active]" is missing from JSON.');
+        assert(json[r'active'] != null, 'Required key "ListWholesaleBuyersItemTerms[active]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListWholesaleBuyersItemTerms(
-        netDays: json[r'netDays'] == null
-          ? null
-          : num.parse(json[r'netDays'].toString()),
+        netDays: num.parse('${json[r'netDays']}'),
         creditLimitCents: json[r'creditLimitCents'] == null
-          ? null
-          : num.parse(json[r'creditLimitCents'].toString()),
-        discountPercentBps: json[r'discountPercentBps'] == null
-          ? null
-          : num.parse(json[r'discountPercentBps'].toString()),
-        active: mapValueOfType<bool>(json, r'active'),
+            ? null
+            : num.parse('${json[r'creditLimitCents']}'),
+        discountPercentBps: num.parse('${json[r'discountPercentBps']}'),
+        active: mapValueOfType<bool>(json, r'active')!,
       );
     }
     return null;
   }
 
-  static List<ListWholesaleBuyersItemTerms> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListWholesaleBuyersItemTerms.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListWholesaleBuyersItemTerms>[];
+  static List<ListWholesaleBuyersItemTerms> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListWholesaleBuyersItemTerms>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListWholesaleBuyersItemTerms.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListWholesaleBuyersItemTerms> mapFromJson(dynamic json) {
     final map = <String, ListWholesaleBuyersItemTerms>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListWholesaleBuyersItemTerms.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListWholesaleBuyersItemTerms.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListWholesaleBuyersItemTerms-objects as value to a dart map
-  static Map<String, List<ListWholesaleBuyersItemTerms>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListWholesaleBuyersItemTerms>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListWholesaleBuyersItemTerms>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListWholesaleBuyersItemTerms.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListWholesaleBuyersItemTerms.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'netDays',
+    'discountPercentBps',
+    'active',
+  };
 }
 

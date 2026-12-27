@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,18 +13,18 @@ part of openapi.api;
 class GetOrderEvidenceResponseDataPackingBoundaries {
   /// Returns a new [GetOrderEvidenceResponseDataPackingBoundaries] instance.
   GetOrderEvidenceResponseDataPackingBoundaries({
-    @required this.after,
+    required this.after,
     this.gapMs,
-    @required this.state,
+    required this.state,
     this.seals = const [],
-    @required this.detail,
+    required this.detail,
   });
 
   /// Between clip `after` and clip `after + 1` (1-based clip numbers).
   num after;
 
   /// Camera-off time by the server's clock, ms (null when it cannot be known).
-  num gapMs;
+  num? gapMs;
 
   GetOrderEvidenceResponseDataPackingBoundariesStateEnum state;
 
@@ -34,121 +34,159 @@ class GetOrderEvidenceResponseDataPackingBoundaries {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetOrderEvidenceResponseDataPackingBoundaries &&
-     other.after == after &&
-     other.gapMs == gapMs &&
-     other.state == state &&
-     other.seals == seals &&
-     other.detail == detail;
+    other.after == after &&
+    other.gapMs == gapMs &&
+    other.state == state &&
+    _deepEquality.equals(other.seals, seals) &&
+    other.detail == detail;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (after == null ? 0 : after.hashCode) +
-    (gapMs == null ? 0 : gapMs.hashCode) +
-    (state == null ? 0 : state.hashCode) +
-    (seals == null ? 0 : seals.hashCode) +
-    (detail == null ? 0 : detail.hashCode);
+    // ignore: unnecessary_parenthesis
+    (after.hashCode) +
+    (gapMs == null ? 0 : gapMs!.hashCode) +
+    (state.hashCode) +
+    (seals.hashCode) +
+    (detail.hashCode);
 
   @override
   String toString() => 'GetOrderEvidenceResponseDataPackingBoundaries[after=$after, gapMs=$gapMs, state=$state, seals=$seals, detail=$detail]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'after'] = after;
-    if (gapMs != null) {
-      json[r'gapMs'] = gapMs;
+      json[r'after'] = this.after;
+    if (this.gapMs != null) {
+      json[r'gapMs'] = this.gapMs;
+    } else {
+      json[r'gapMs'] = null;
     }
-      json[r'state'] = state;
-      json[r'seals'] = seals;
-      json[r'detail'] = detail;
+      json[r'state'] = this.state;
+      json[r'seals'] = this.seals;
+      json[r'detail'] = this.detail;
     return json;
   }
 
   /// Returns a new [GetOrderEvidenceResponseDataPackingBoundaries] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetOrderEvidenceResponseDataPackingBoundaries fromJson(dynamic value) {
+  static GetOrderEvidenceResponseDataPackingBoundaries? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'after'), 'Required key "GetOrderEvidenceResponseDataPackingBoundaries[after]" is missing from JSON.');
+        assert(json[r'after'] != null, 'Required key "GetOrderEvidenceResponseDataPackingBoundaries[after]" has a null value in JSON.');
+        assert(json.containsKey(r'state'), 'Required key "GetOrderEvidenceResponseDataPackingBoundaries[state]" is missing from JSON.');
+        assert(json[r'state'] != null, 'Required key "GetOrderEvidenceResponseDataPackingBoundaries[state]" has a null value in JSON.');
+        assert(json.containsKey(r'seals'), 'Required key "GetOrderEvidenceResponseDataPackingBoundaries[seals]" is missing from JSON.');
+        assert(json[r'seals'] != null, 'Required key "GetOrderEvidenceResponseDataPackingBoundaries[seals]" has a null value in JSON.');
+        assert(json.containsKey(r'detail'), 'Required key "GetOrderEvidenceResponseDataPackingBoundaries[detail]" is missing from JSON.');
+        assert(json[r'detail'] != null, 'Required key "GetOrderEvidenceResponseDataPackingBoundaries[detail]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetOrderEvidenceResponseDataPackingBoundaries(
-        after: json[r'after'] == null
-          ? null
-          : num.parse(json[r'after'].toString()),
+        after: num.parse('${json[r'after']}'),
         gapMs: json[r'gapMs'] == null
-          ? null
-          : num.parse(json[r'gapMs'].toString()),
-        state: GetOrderEvidenceResponseDataPackingBoundariesStateEnum.fromJson(json[r'state']),
-        seals: json[r'seals'] is List ? (json[r'seals'] as List).cast<Map<String, Object>>() : const [],
-        detail: mapValueOfType<String>(json, r'detail'),
+            ? null
+            : num.parse('${json[r'gapMs']}'),
+        state: GetOrderEvidenceResponseDataPackingBoundariesStateEnum.fromJson(json[r'state'])!,
+        seals: json[r'seals'] is List ? (json[r'seals'] as List).map((e) => (e as Map).cast<String, Object>()).toList(growable: false) : const [],
+        detail: mapValueOfType<String>(json, r'detail')!,
       );
     }
     return null;
   }
 
-  static List<GetOrderEvidenceResponseDataPackingBoundaries> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetOrderEvidenceResponseDataPackingBoundaries.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetOrderEvidenceResponseDataPackingBoundaries>[];
+  static List<GetOrderEvidenceResponseDataPackingBoundaries> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetOrderEvidenceResponseDataPackingBoundaries>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetOrderEvidenceResponseDataPackingBoundaries.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetOrderEvidenceResponseDataPackingBoundaries> mapFromJson(dynamic json) {
     final map = <String, GetOrderEvidenceResponseDataPackingBoundaries>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetOrderEvidenceResponseDataPackingBoundaries.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetOrderEvidenceResponseDataPackingBoundaries.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetOrderEvidenceResponseDataPackingBoundaries-objects as value to a dart map
-  static Map<String, List<GetOrderEvidenceResponseDataPackingBoundaries>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetOrderEvidenceResponseDataPackingBoundaries>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetOrderEvidenceResponseDataPackingBoundaries>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetOrderEvidenceResponseDataPackingBoundaries.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetOrderEvidenceResponseDataPackingBoundaries.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'after',
+    'state',
+    'seals',
+    'detail',
+  };
 }
 
 
-class GetOrderEvidenceResponseDataPackingBoundariesStateEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetOrderEvidenceResponseDataPackingBoundariesStateEnum._(this.value);
+enum GetOrderEvidenceResponseDataPackingBoundariesStateEnum {
+  open._(r'open'),
+  discrepancy._(r'discrepancy'),
+  sealed_._(r'sealed'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetOrderEvidenceResponseDataPackingBoundariesStateEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const open = GetOrderEvidenceResponseDataPackingBoundariesStateEnum._(r'open');
-  static const discrepancy = GetOrderEvidenceResponseDataPackingBoundariesStateEnum._(r'discrepancy');
-  static const sealed = GetOrderEvidenceResponseDataPackingBoundariesStateEnum._(r'sealed');
+  /// Returns the instance of [GetOrderEvidenceResponseDataPackingBoundariesStateEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetOrderEvidenceResponseDataPackingBoundariesStateEnum? fromJson(dynamic value) => GetOrderEvidenceResponseDataPackingBoundariesStateEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetOrderEvidenceResponseDataPackingBoundariesStateEnum].
-  static const values = <GetOrderEvidenceResponseDataPackingBoundariesStateEnum>[
-    open,
-    discrepancy,
-    sealed,
-  ];
-
-  static GetOrderEvidenceResponseDataPackingBoundariesStateEnum fromJson(dynamic value) =>
-    GetOrderEvidenceResponseDataPackingBoundariesStateEnumTypeTransformer().decode(value);
-
-  static List<GetOrderEvidenceResponseDataPackingBoundariesStateEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetOrderEvidenceResponseDataPackingBoundariesStateEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetOrderEvidenceResponseDataPackingBoundariesStateEnum>[];
+  /// Returns a [List] containing instances of [GetOrderEvidenceResponseDataPackingBoundariesStateEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetOrderEvidenceResponseDataPackingBoundariesStateEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetOrderEvidenceResponseDataPackingBoundariesStateEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetOrderEvidenceResponseDataPackingBoundariesStateEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetOrderEvidenceResponseDataPackingBoundariesStateEnum] to String,
@@ -158,9 +196,10 @@ class GetOrderEvidenceResponseDataPackingBoundariesStateEnumTypeTransformer {
 
   const GetOrderEvidenceResponseDataPackingBoundariesStateEnumTypeTransformer._();
 
-  String encode(GetOrderEvidenceResponseDataPackingBoundariesStateEnum data) => data.value;
+  String encode(GetOrderEvidenceResponseDataPackingBoundariesStateEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetOrderEvidenceResponseDataPackingBoundariesStateEnum.
+  /// Returns the instance of [GetOrderEvidenceResponseDataPackingBoundariesStateEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -168,14 +207,17 @@ class GetOrderEvidenceResponseDataPackingBoundariesStateEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetOrderEvidenceResponseDataPackingBoundariesStateEnum decode(dynamic data, {bool allowNull}) {
+  GetOrderEvidenceResponseDataPackingBoundariesStateEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetOrderEvidenceResponseDataPackingBoundariesStateEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'open': return GetOrderEvidenceResponseDataPackingBoundariesStateEnum.open;
         case r'discrepancy': return GetOrderEvidenceResponseDataPackingBoundariesStateEnum.discrepancy;
-        case r'sealed': return GetOrderEvidenceResponseDataPackingBoundariesStateEnum.sealed;
+        case r'sealed': return GetOrderEvidenceResponseDataPackingBoundariesStateEnum.sealed_;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -183,8 +225,8 @@ class GetOrderEvidenceResponseDataPackingBoundariesStateEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetOrderEvidenceResponseDataPackingBoundariesStateEnumTypeTransformer] instance.
-  static GetOrderEvidenceResponseDataPackingBoundariesStateEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetOrderEvidenceResponseDataPackingBoundariesStateEnumTypeTransformer? _instance;
 }
 
 

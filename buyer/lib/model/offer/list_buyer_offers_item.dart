@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,19 +13,19 @@ part of openapi.api;
 class ListBuyerOffersItem {
   /// Returns a new [ListBuyerOffersItem] instance.
   ListBuyerOffersItem({
-    @required this.id,
-    @required this.platformListingId,
-    @required this.sellerUserId,
-    @required this.amountCents,
-    @required this.status,
-    @required this.expiresAt,
-    @required this.createdAt,
+    required this.id,
+    required this.platformListingId,
+    required this.sellerUserId,
+    required this.amountCents,
+    required this.status,
+    required this.expiresAt,
+    required this.createdAt,
     this.items = const [],
-    @required this.isBundle,
-    @required this.redeemable,
-    @required this.expired,
-    @required this.awaitingBuyer,
-    this.platformListingIds,
+    required this.isBundle,
+    required this.redeemable,
+    required this.expired,
+    required this.awaitingBuyer,
+    this.platformListingIds = const [],
     this.listedTotalCents,
     this.message,
     this.parentOfferId,
@@ -61,104 +61,118 @@ class ListBuyerOffersItem {
   /// A seller counter waiting on YOU: accept, decline or counter back.
   bool awaitingBuyer;
 
-  List<String> platformListingIds;
+  List<String>? platformListingIds;
 
   /// Asking-price total when the offer was made, in cents.
-  num listedTotalCents;
+  num? listedTotalCents;
 
-  String message;
+  String? message;
 
-  String parentOfferId;
+  String? parentOfferId;
 
   /// null = you made it; seller_counter / buyer_counter / second_chance / seller_offer (to watchers) / live_auction otherwise.
-  String origin;
+  String? origin;
 
-  String decidedAt;
+  String? decidedAt;
 
-  String consumedAt;
+  String? consumedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListBuyerOffersItem &&
-     other.id == id &&
-     other.platformListingId == platformListingId &&
-     other.sellerUserId == sellerUserId &&
-     other.amountCents == amountCents &&
-     other.status == status &&
-     other.expiresAt == expiresAt &&
-     other.createdAt == createdAt &&
-     other.items == items &&
-     other.isBundle == isBundle &&
-     other.redeemable == redeemable &&
-     other.expired == expired &&
-     other.awaitingBuyer == awaitingBuyer &&
-     other.platformListingIds == platformListingIds &&
-     other.listedTotalCents == listedTotalCents &&
-     other.message == message &&
-     other.parentOfferId == parentOfferId &&
-     other.origin == origin &&
-     other.decidedAt == decidedAt &&
-     other.consumedAt == consumedAt;
+    other.id == id &&
+    other.platformListingId == platformListingId &&
+    other.sellerUserId == sellerUserId &&
+    other.amountCents == amountCents &&
+    other.status == status &&
+    other.expiresAt == expiresAt &&
+    other.createdAt == createdAt &&
+    _deepEquality.equals(other.items, items) &&
+    other.isBundle == isBundle &&
+    other.redeemable == redeemable &&
+    other.expired == expired &&
+    other.awaitingBuyer == awaitingBuyer &&
+    _deepEquality.equals(other.platformListingIds, platformListingIds) &&
+    other.listedTotalCents == listedTotalCents &&
+    other.message == message &&
+    other.parentOfferId == parentOfferId &&
+    other.origin == origin &&
+    other.decidedAt == decidedAt &&
+    other.consumedAt == consumedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (amountCents == null ? 0 : amountCents.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (items == null ? 0 : items.hashCode) +
-    (isBundle == null ? 0 : isBundle.hashCode) +
-    (redeemable == null ? 0 : redeemable.hashCode) +
-    (expired == null ? 0 : expired.hashCode) +
-    (awaitingBuyer == null ? 0 : awaitingBuyer.hashCode) +
-    (platformListingIds == null ? 0 : platformListingIds.hashCode) +
-    (listedTotalCents == null ? 0 : listedTotalCents.hashCode) +
-    (message == null ? 0 : message.hashCode) +
-    (parentOfferId == null ? 0 : parentOfferId.hashCode) +
-    (origin == null ? 0 : origin.hashCode) +
-    (decidedAt == null ? 0 : decidedAt.hashCode) +
-    (consumedAt == null ? 0 : consumedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (platformListingId.hashCode) +
+    (sellerUserId.hashCode) +
+    (amountCents.hashCode) +
+    (status.hashCode) +
+    (expiresAt.hashCode) +
+    (createdAt.hashCode) +
+    (items.hashCode) +
+    (isBundle.hashCode) +
+    (redeemable.hashCode) +
+    (expired.hashCode) +
+    (awaitingBuyer.hashCode) +
+    (platformListingIds == null ? 0 : platformListingIds!.hashCode) +
+    (listedTotalCents == null ? 0 : listedTotalCents!.hashCode) +
+    (message == null ? 0 : message!.hashCode) +
+    (parentOfferId == null ? 0 : parentOfferId!.hashCode) +
+    (origin == null ? 0 : origin!.hashCode) +
+    (decidedAt == null ? 0 : decidedAt!.hashCode) +
+    (consumedAt == null ? 0 : consumedAt!.hashCode);
 
   @override
   String toString() => 'ListBuyerOffersItem[id=$id, platformListingId=$platformListingId, sellerUserId=$sellerUserId, amountCents=$amountCents, status=$status, expiresAt=$expiresAt, createdAt=$createdAt, items=$items, isBundle=$isBundle, redeemable=$redeemable, expired=$expired, awaitingBuyer=$awaitingBuyer, platformListingIds=$platformListingIds, listedTotalCents=$listedTotalCents, message=$message, parentOfferId=$parentOfferId, origin=$origin, decidedAt=$decidedAt, consumedAt=$consumedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'platformListingId'] = platformListingId;
-      json[r'sellerUserId'] = sellerUserId;
-      json[r'amountCents'] = amountCents;
-      json[r'status'] = status;
-      json[r'expiresAt'] = expiresAt;
-      json[r'createdAt'] = createdAt;
-      json[r'items'] = items;
-      json[r'isBundle'] = isBundle;
-      json[r'redeemable'] = redeemable;
-      json[r'expired'] = expired;
-      json[r'awaitingBuyer'] = awaitingBuyer;
-    if (platformListingIds != null) {
-      json[r'platformListingIds'] = platformListingIds;
+      json[r'id'] = this.id;
+      json[r'platformListingId'] = this.platformListingId;
+      json[r'sellerUserId'] = this.sellerUserId;
+      json[r'amountCents'] = this.amountCents;
+      json[r'status'] = this.status;
+      json[r'expiresAt'] = this.expiresAt;
+      json[r'createdAt'] = this.createdAt;
+      json[r'items'] = this.items;
+      json[r'isBundle'] = this.isBundle;
+      json[r'redeemable'] = this.redeemable;
+      json[r'expired'] = this.expired;
+      json[r'awaitingBuyer'] = this.awaitingBuyer;
+    if (this.platformListingIds != null) {
+      json[r'platformListingIds'] = this.platformListingIds;
+    } else {
+      json[r'platformListingIds'] = null;
     }
-    if (listedTotalCents != null) {
-      json[r'listedTotalCents'] = listedTotalCents;
+    if (this.listedTotalCents != null) {
+      json[r'listedTotalCents'] = this.listedTotalCents;
+    } else {
+      json[r'listedTotalCents'] = null;
     }
-    if (message != null) {
-      json[r'message'] = message;
+    if (this.message != null) {
+      json[r'message'] = this.message;
+    } else {
+      json[r'message'] = null;
     }
-    if (parentOfferId != null) {
-      json[r'parentOfferId'] = parentOfferId;
+    if (this.parentOfferId != null) {
+      json[r'parentOfferId'] = this.parentOfferId;
+    } else {
+      json[r'parentOfferId'] = null;
     }
-    if (origin != null) {
-      json[r'origin'] = origin;
+    if (this.origin != null) {
+      json[r'origin'] = this.origin;
+    } else {
+      json[r'origin'] = null;
     }
-    if (decidedAt != null) {
-      json[r'decidedAt'] = decidedAt;
+    if (this.decidedAt != null) {
+      json[r'decidedAt'] = this.decidedAt;
+    } else {
+      json[r'decidedAt'] = null;
     }
-    if (consumedAt != null) {
-      json[r'consumedAt'] = consumedAt;
+    if (this.consumedAt != null) {
+      json[r'consumedAt'] = this.consumedAt;
+    } else {
+      json[r'consumedAt'] = null;
     }
     return json;
   }
@@ -166,30 +180,60 @@ class ListBuyerOffersItem {
   /// Returns a new [ListBuyerOffersItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListBuyerOffersItem fromJson(dynamic value) {
+  static ListBuyerOffersItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListBuyerOffersItem[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListBuyerOffersItem[id]" has a null value in JSON.');
+        assert(json.containsKey(r'platformListingId'), 'Required key "ListBuyerOffersItem[platformListingId]" is missing from JSON.');
+        assert(json[r'platformListingId'] != null, 'Required key "ListBuyerOffersItem[platformListingId]" has a null value in JSON.');
+        assert(json.containsKey(r'sellerUserId'), 'Required key "ListBuyerOffersItem[sellerUserId]" is missing from JSON.');
+        assert(json[r'sellerUserId'] != null, 'Required key "ListBuyerOffersItem[sellerUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'amountCents'), 'Required key "ListBuyerOffersItem[amountCents]" is missing from JSON.');
+        assert(json[r'amountCents'] != null, 'Required key "ListBuyerOffersItem[amountCents]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "ListBuyerOffersItem[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "ListBuyerOffersItem[status]" has a null value in JSON.');
+        assert(json.containsKey(r'expiresAt'), 'Required key "ListBuyerOffersItem[expiresAt]" is missing from JSON.');
+        assert(json[r'expiresAt'] != null, 'Required key "ListBuyerOffersItem[expiresAt]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "ListBuyerOffersItem[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "ListBuyerOffersItem[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'items'), 'Required key "ListBuyerOffersItem[items]" is missing from JSON.');
+        assert(json[r'items'] != null, 'Required key "ListBuyerOffersItem[items]" has a null value in JSON.');
+        assert(json.containsKey(r'isBundle'), 'Required key "ListBuyerOffersItem[isBundle]" is missing from JSON.');
+        assert(json[r'isBundle'] != null, 'Required key "ListBuyerOffersItem[isBundle]" has a null value in JSON.');
+        assert(json.containsKey(r'redeemable'), 'Required key "ListBuyerOffersItem[redeemable]" is missing from JSON.');
+        assert(json[r'redeemable'] != null, 'Required key "ListBuyerOffersItem[redeemable]" has a null value in JSON.');
+        assert(json.containsKey(r'expired'), 'Required key "ListBuyerOffersItem[expired]" is missing from JSON.');
+        assert(json[r'expired'] != null, 'Required key "ListBuyerOffersItem[expired]" has a null value in JSON.');
+        assert(json.containsKey(r'awaitingBuyer'), 'Required key "ListBuyerOffersItem[awaitingBuyer]" is missing from JSON.');
+        assert(json[r'awaitingBuyer'] != null, 'Required key "ListBuyerOffersItem[awaitingBuyer]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListBuyerOffersItem(
-        id: mapValueOfType<String>(json, r'id'),
-        platformListingId: mapValueOfType<String>(json, r'platformListingId'),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
-        amountCents: json[r'amountCents'] == null
-          ? null
-          : num.parse(json[r'amountCents'].toString()),
-        status: mapValueOfType<String>(json, r'status'),
-        expiresAt: mapValueOfType<String>(json, r'expiresAt'),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
+        id: mapValueOfType<String>(json, r'id')!,
+        platformListingId: mapValueOfType<String>(json, r'platformListingId')!,
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId')!,
+        amountCents: num.parse('${json[r'amountCents']}'),
+        status: mapValueOfType<String>(json, r'status')!,
+        expiresAt: mapValueOfType<String>(json, r'expiresAt')!,
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
         items: ListBuyerOffersItemItems.listFromJson(json[r'items']),
-        isBundle: mapValueOfType<bool>(json, r'isBundle'),
-        redeemable: mapValueOfType<bool>(json, r'redeemable'),
-        expired: mapValueOfType<bool>(json, r'expired'),
-        awaitingBuyer: mapValueOfType<bool>(json, r'awaitingBuyer'),
-        platformListingIds: json[r'platformListingIds'] is List
-          ? (json[r'platformListingIds'] as List).cast<String>()
-          : null,
+        isBundle: mapValueOfType<bool>(json, r'isBundle')!,
+        redeemable: mapValueOfType<bool>(json, r'redeemable')!,
+        expired: mapValueOfType<bool>(json, r'expired')!,
+        awaitingBuyer: mapValueOfType<bool>(json, r'awaitingBuyer')!,
+        platformListingIds: json[r'platformListingIds'] is Iterable
+            ? (json[r'platformListingIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         listedTotalCents: json[r'listedTotalCents'] == null
-          ? null
-          : num.parse(json[r'listedTotalCents'].toString()),
+            ? null
+            : num.parse('${json[r'listedTotalCents']}'),
         message: mapValueOfType<String>(json, r'message'),
         parentOfferId: mapValueOfType<String>(json, r'parentOfferId'),
         origin: mapValueOfType<String>(json, r'origin'),
@@ -200,36 +244,60 @@ class ListBuyerOffersItem {
     return null;
   }
 
-  static List<ListBuyerOffersItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListBuyerOffersItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListBuyerOffersItem>[];
+  static List<ListBuyerOffersItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListBuyerOffersItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListBuyerOffersItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListBuyerOffersItem> mapFromJson(dynamic json) {
     final map = <String, ListBuyerOffersItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListBuyerOffersItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListBuyerOffersItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListBuyerOffersItem-objects as value to a dart map
-  static Map<String, List<ListBuyerOffersItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListBuyerOffersItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListBuyerOffersItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListBuyerOffersItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListBuyerOffersItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'platformListingId',
+    'sellerUserId',
+    'amountCents',
+    'status',
+    'expiresAt',
+    'createdAt',
+    'items',
+    'isBundle',
+    'redeemable',
+    'expired',
+    'awaitingBuyer',
+  };
 }
 

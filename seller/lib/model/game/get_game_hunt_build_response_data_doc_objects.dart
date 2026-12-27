@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetGameHuntBuildResponseDataDocObjects {
   /// Returns a new [GetGameHuntBuildResponseDataDocObjects] instance.
   GetGameHuntBuildResponseDataDocObjects({
-    @required this.id,
-    @required this.kind,
+    required this.id,
+    required this.kind,
     this.position = const [],
-    @required this.rotationY,
+    required this.rotationY,
     this.props = const {},
   });
 
@@ -32,117 +32,157 @@ class GetGameHuntBuildResponseDataDocObjects {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetGameHuntBuildResponseDataDocObjects &&
-     other.id == id &&
-     other.kind == kind &&
-     other.position == position &&
-     other.rotationY == rotationY &&
-     other.props == props;
+    other.id == id &&
+    other.kind == kind &&
+    _deepEquality.equals(other.position, position) &&
+    other.rotationY == rotationY &&
+    _deepEquality.equals(other.props, props);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (position == null ? 0 : position.hashCode) +
-    (rotationY == null ? 0 : rotationY.hashCode) +
-    (props == null ? 0 : props.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (kind.hashCode) +
+    (position.hashCode) +
+    (rotationY.hashCode) +
+    (props.hashCode);
 
   @override
   String toString() => 'GetGameHuntBuildResponseDataDocObjects[id=$id, kind=$kind, position=$position, rotationY=$rotationY, props=$props]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'kind'] = kind;
-      json[r'position'] = position;
-      json[r'rotationY'] = rotationY;
-      json[r'props'] = props;
+      json[r'id'] = this.id;
+      json[r'kind'] = this.kind;
+      json[r'position'] = this.position;
+      json[r'rotationY'] = this.rotationY;
+      json[r'props'] = this.props;
     return json;
   }
 
   /// Returns a new [GetGameHuntBuildResponseDataDocObjects] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetGameHuntBuildResponseDataDocObjects fromJson(dynamic value) {
+  static GetGameHuntBuildResponseDataDocObjects? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetGameHuntBuildResponseDataDocObjects[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetGameHuntBuildResponseDataDocObjects[id]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "GetGameHuntBuildResponseDataDocObjects[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetGameHuntBuildResponseDataDocObjects[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'position'), 'Required key "GetGameHuntBuildResponseDataDocObjects[position]" is missing from JSON.');
+        assert(json[r'position'] != null, 'Required key "GetGameHuntBuildResponseDataDocObjects[position]" has a null value in JSON.');
+        assert(json.containsKey(r'rotationY'), 'Required key "GetGameHuntBuildResponseDataDocObjects[rotationY]" is missing from JSON.');
+        assert(json[r'rotationY'] != null, 'Required key "GetGameHuntBuildResponseDataDocObjects[rotationY]" has a null value in JSON.');
+        assert(json.containsKey(r'props'), 'Required key "GetGameHuntBuildResponseDataDocObjects[props]" is missing from JSON.');
+        assert(json[r'props'] != null, 'Required key "GetGameHuntBuildResponseDataDocObjects[props]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetGameHuntBuildResponseDataDocObjects(
-        id: mapValueOfType<String>(json, r'id'),
-        kind: GetGameHuntBuildResponseDataDocObjectsKindEnum.fromJson(json[r'kind']),
-        position: json[r'position'] is List
-          ? (json[r'position'] as List).cast<num>()
-          : null,
-        rotationY: json[r'rotationY'] == null
-          ? null
-          : num.parse(json[r'rotationY'].toString()),
-        props: mapValueOfType<Map<String, Object>>(json, r'props'),
+        id: mapValueOfType<String>(json, r'id')!,
+        kind: GetGameHuntBuildResponseDataDocObjectsKindEnum.fromJson(json[r'kind'])!,
+        position: json[r'position'] is Iterable
+            ? (json[r'position'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
+        rotationY: num.parse('${json[r'rotationY']}'),
+        props: mapCastOfType<String, Object>(json, r'props')!,
       );
     }
     return null;
   }
 
-  static List<GetGameHuntBuildResponseDataDocObjects> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetGameHuntBuildResponseDataDocObjects.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetGameHuntBuildResponseDataDocObjects>[];
+  static List<GetGameHuntBuildResponseDataDocObjects> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetGameHuntBuildResponseDataDocObjects>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetGameHuntBuildResponseDataDocObjects.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetGameHuntBuildResponseDataDocObjects> mapFromJson(dynamic json) {
     final map = <String, GetGameHuntBuildResponseDataDocObjects>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetGameHuntBuildResponseDataDocObjects.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetGameHuntBuildResponseDataDocObjects.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetGameHuntBuildResponseDataDocObjects-objects as value to a dart map
-  static Map<String, List<GetGameHuntBuildResponseDataDocObjects>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetGameHuntBuildResponseDataDocObjects>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetGameHuntBuildResponseDataDocObjects>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetGameHuntBuildResponseDataDocObjects.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetGameHuntBuildResponseDataDocObjects.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'kind',
+    'position',
+    'rotationY',
+    'props',
+  };
 }
 
 
-class GetGameHuntBuildResponseDataDocObjectsKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetGameHuntBuildResponseDataDocObjectsKindEnum._(this.value);
+enum GetGameHuntBuildResponseDataDocObjectsKindEnum {
+  coin._(r'coin'),
+  clue._(r'clue'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetGameHuntBuildResponseDataDocObjectsKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const coin = GetGameHuntBuildResponseDataDocObjectsKindEnum._(r'coin');
-  static const clue = GetGameHuntBuildResponseDataDocObjectsKindEnum._(r'clue');
+  /// Returns the instance of [GetGameHuntBuildResponseDataDocObjectsKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetGameHuntBuildResponseDataDocObjectsKindEnum? fromJson(dynamic value) => GetGameHuntBuildResponseDataDocObjectsKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetGameHuntBuildResponseDataDocObjectsKindEnum].
-  static const values = <GetGameHuntBuildResponseDataDocObjectsKindEnum>[
-    coin,
-    clue,
-  ];
-
-  static GetGameHuntBuildResponseDataDocObjectsKindEnum fromJson(dynamic value) =>
-    GetGameHuntBuildResponseDataDocObjectsKindEnumTypeTransformer().decode(value);
-
-  static List<GetGameHuntBuildResponseDataDocObjectsKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetGameHuntBuildResponseDataDocObjectsKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetGameHuntBuildResponseDataDocObjectsKindEnum>[];
+  /// Returns a [List] containing instances of [GetGameHuntBuildResponseDataDocObjectsKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetGameHuntBuildResponseDataDocObjectsKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetGameHuntBuildResponseDataDocObjectsKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetGameHuntBuildResponseDataDocObjectsKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetGameHuntBuildResponseDataDocObjectsKindEnum] to String,
@@ -152,9 +192,10 @@ class GetGameHuntBuildResponseDataDocObjectsKindEnumTypeTransformer {
 
   const GetGameHuntBuildResponseDataDocObjectsKindEnumTypeTransformer._();
 
-  String encode(GetGameHuntBuildResponseDataDocObjectsKindEnum data) => data.value;
+  String encode(GetGameHuntBuildResponseDataDocObjectsKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetGameHuntBuildResponseDataDocObjectsKindEnum.
+  /// Returns the instance of [GetGameHuntBuildResponseDataDocObjectsKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -162,13 +203,16 @@ class GetGameHuntBuildResponseDataDocObjectsKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetGameHuntBuildResponseDataDocObjectsKindEnum decode(dynamic data, {bool allowNull}) {
+  GetGameHuntBuildResponseDataDocObjectsKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetGameHuntBuildResponseDataDocObjectsKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'coin': return GetGameHuntBuildResponseDataDocObjectsKindEnum.coin;
         case r'clue': return GetGameHuntBuildResponseDataDocObjectsKindEnum.clue;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -176,8 +220,8 @@ class GetGameHuntBuildResponseDataDocObjectsKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetGameHuntBuildResponseDataDocObjectsKindEnumTypeTransformer] instance.
-  static GetGameHuntBuildResponseDataDocObjectsKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetGameHuntBuildResponseDataDocObjectsKindEnumTypeTransformer? _instance;
 }
 
 

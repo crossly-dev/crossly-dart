@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -12,7 +12,7 @@ part of openapi.api;
 
 
 class GradingApi {
-  GradingApi([ApiClient apiClient]) : apiClient = apiClient ?? defaultApiClient;
+  GradingApi([ApiClient? apiClient]) : apiClient = apiClient ?? defaultApiClient;
 
   final ApiClient apiClient;
 
@@ -25,24 +25,18 @@ class GradingApi {
   /// * [String] id (required):
   ///
   /// * [CreateGradingRunReserveRequest] createGradingRunReserveRequest:
-  Future<Response> createGradingRunReserveWithHttpInfo(String id, { CreateGradingRunReserveRequest createGradingRunReserveRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createGradingRunReserveWithHttpInfo(String id, { CreateGradingRunReserveRequest? createGradingRunReserveRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/grading/runs/{id}/reserve'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createGradingRunReserveRequest;
+    Object? postBody = createGradingRunReserveRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -53,8 +47,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -65,19 +59,19 @@ class GradingApi {
   /// * [String] id (required):
   ///
   /// * [CreateGradingRunReserveRequest] createGradingRunReserveRequest:
-  Future<IdResponse> createGradingRunReserve(String id, { CreateGradingRunReserveRequest createGradingRunReserveRequest, }) async {
-    final response = await createGradingRunReserveWithHttpInfo(id,  createGradingRunReserveRequest: createGradingRunReserveRequest, );
+  Future<IdResponse?> createGradingRunReserve(String id, { CreateGradingRunReserveRequest? createGradingRunReserveRequest, Future<void>? abortTrigger, }) async {
+    final response = await createGradingRunReserveWithHttpInfo(id, createGradingRunReserveRequest: createGradingRunReserveRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'IdResponse',) as IdResponse;
     
     }
-    return Future<IdResponse>.value();
+    return null;
   }
 
   /// Pull a reserved card out of its run. Only while it is reserved; nothing was charged.
@@ -87,24 +81,18 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createGradingSubmissionCancelWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createGradingSubmissionCancelWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/grading/submissions/{id}/cancel'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -115,8 +103,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -125,19 +113,19 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<OkResponse> createGradingSubmissionCancel(String id,) async {
-    final response = await createGradingSubmissionCancelWithHttpInfo(id,);
+  Future<OkResponse?> createGradingSubmissionCancel(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createGradingSubmissionCancelWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Say you mailed a charged card to the hub, with optional tracking.
@@ -149,24 +137,18 @@ class GradingApi {
   /// * [String] id (required):
   ///
   /// * [CreateGradingSubmissionShippedRequest] createGradingSubmissionShippedRequest:
-  Future<Response> createGradingSubmissionShippedWithHttpInfo(String id, { CreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createGradingSubmissionShippedWithHttpInfo(String id, { CreateGradingSubmissionShippedRequest? createGradingSubmissionShippedRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/grading/submissions/{id}/shipped'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createGradingSubmissionShippedRequest;
+    Object? postBody = createGradingSubmissionShippedRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -177,8 +159,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -189,19 +171,19 @@ class GradingApi {
   /// * [String] id (required):
   ///
   /// * [CreateGradingSubmissionShippedRequest] createGradingSubmissionShippedRequest:
-  Future<OkResponse> createGradingSubmissionShipped(String id, { CreateGradingSubmissionShippedRequest createGradingSubmissionShippedRequest, }) async {
-    final response = await createGradingSubmissionShippedWithHttpInfo(id,  createGradingSubmissionShippedRequest: createGradingSubmissionShippedRequest, );
+  Future<OkResponse?> createGradingSubmissionShipped(String id, { CreateGradingSubmissionShippedRequest? createGradingSubmissionShippedRequest, Future<void>? abortTrigger, }) async {
+    final response = await createGradingSubmissionShippedWithHttpInfo(id, createGradingSubmissionShippedRequest: createGradingSubmissionShippedRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'OkResponse',) as OkResponse;
     
     }
-    return Future<OkResponse>.value();
+    return null;
   }
 
   /// Look a cert number up with its grader. found=false when the grader has no record.
@@ -211,20 +193,17 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [CreateGradingVerifyCertRequest] createGradingVerifyCertRequest:
-  Future<Response> createGradingVerifyCertWithHttpInfo({ CreateGradingVerifyCertRequest createGradingVerifyCertRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createGradingVerifyCertWithHttpInfo({ CreateGradingVerifyCertRequest? createGradingVerifyCertRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/grading/verify-cert';
 
     // ignore: prefer_final_locals
-    Object postBody = createGradingVerifyCertRequest;
+    Object? postBody = createGradingVerifyCertRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -235,8 +214,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -245,19 +224,19 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [CreateGradingVerifyCertRequest] createGradingVerifyCertRequest:
-  Future<CreateGradingVerifyCertResponse> createGradingVerifyCert({ CreateGradingVerifyCertRequest createGradingVerifyCertRequest, }) async {
-    final response = await createGradingVerifyCertWithHttpInfo( createGradingVerifyCertRequest: createGradingVerifyCertRequest, );
+  Future<CreateGradingVerifyCertResponse?> createGradingVerifyCert({ CreateGradingVerifyCertRequest? createGradingVerifyCertRequest, Future<void>? abortTrigger, }) async {
+    final response = await createGradingVerifyCertWithHttpInfo(createGradingVerifyCertRequest: createGradingVerifyCertRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateGradingVerifyCertResponse',) as CreateGradingVerifyCertResponse;
     
     }
-    return Future<CreateGradingVerifyCertResponse>.value();
+    return null;
   }
 
   /// Start a grading submission: cards (vault units or inventory items) to one grader at one service. Priced from the price book; vault units are held. Nothing is charged until you pay.
@@ -267,20 +246,17 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [CreateVaultMarketGradingOrderRequest] createVaultMarketGradingOrderRequest:
-  Future<Response> createVaultMarketGradingOrderWithHttpInfo({ CreateVaultMarketGradingOrderRequest createVaultMarketGradingOrderRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> createVaultMarketGradingOrderWithHttpInfo({ CreateVaultMarketGradingOrderRequest? createVaultMarketGradingOrderRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/grading/orders';
 
     // ignore: prefer_final_locals
-    Object postBody = createVaultMarketGradingOrderRequest;
+    Object? postBody = createVaultMarketGradingOrderRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -291,8 +267,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -301,19 +277,19 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [CreateVaultMarketGradingOrderRequest] createVaultMarketGradingOrderRequest:
-  Future<CreateVaultMarketGradingOrderResponse> createVaultMarketGradingOrder({ CreateVaultMarketGradingOrderRequest createVaultMarketGradingOrderRequest, }) async {
-    final response = await createVaultMarketGradingOrderWithHttpInfo( createVaultMarketGradingOrderRequest: createVaultMarketGradingOrderRequest, );
+  Future<CreateVaultMarketGradingOrderResponse?> createVaultMarketGradingOrder({ CreateVaultMarketGradingOrderRequest? createVaultMarketGradingOrderRequest, Future<void>? abortTrigger, }) async {
+    final response = await createVaultMarketGradingOrderWithHttpInfo(createVaultMarketGradingOrderRequest: createVaultMarketGradingOrderRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateVaultMarketGradingOrderResponse',) as CreateVaultMarketGradingOrderResponse;
     
     }
-    return Future<CreateVaultMarketGradingOrderResponse>.value();
+    return null;
   }
 
   /// Cancel a draft submission; its vault units go back on their shelf. A paid submission cannot be cancelled here.
@@ -323,24 +299,18 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> createVaultMarketGradingOrderCancelWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createVaultMarketGradingOrderCancelWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/grading/orders/{id}/cancel'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -351,8 +321,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -361,19 +331,19 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<StatusResponse> createVaultMarketGradingOrderCancel(String id,) async {
-    final response = await createVaultMarketGradingOrderCancelWithHttpInfo(id,);
+  Future<StatusResponse?> createVaultMarketGradingOrderCancel(String id, { Future<void>? abortTrigger, }) async {
+    final response = await createVaultMarketGradingOrderCancelWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'StatusResponse',) as StatusResponse;
     
     }
-    return Future<StatusResponse>.value();
+    return null;
   }
 
   /// Pay for a draft submission. savedCard: true charges your saved card (paid, or requires_action with a client secret for 3-D Secure). Full-access token and Idempotency-Key required.
@@ -385,24 +355,18 @@ class GradingApi {
   /// * [String] id (required):
   ///
   /// * [CreateVaultMarketGradingOrderPayRequest] createVaultMarketGradingOrderPayRequest:
-  Future<Response> createVaultMarketGradingOrderPayWithHttpInfo(String id, { CreateVaultMarketGradingOrderPayRequest createVaultMarketGradingOrderPayRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createVaultMarketGradingOrderPayWithHttpInfo(String id, { CreateVaultMarketGradingOrderPayRequest? createVaultMarketGradingOrderPayRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/grading/orders/{id}/pay'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createVaultMarketGradingOrderPayRequest;
+    Object? postBody = createVaultMarketGradingOrderPayRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -413,8 +377,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -425,19 +389,19 @@ class GradingApi {
   /// * [String] id (required):
   ///
   /// * [CreateVaultMarketGradingOrderPayRequest] createVaultMarketGradingOrderPayRequest:
-  Future<CreateVaultMarketGradingOrderPayResponse> createVaultMarketGradingOrderPay(String id, { CreateVaultMarketGradingOrderPayRequest createVaultMarketGradingOrderPayRequest, }) async {
-    final response = await createVaultMarketGradingOrderPayWithHttpInfo(id,  createVaultMarketGradingOrderPayRequest: createVaultMarketGradingOrderPayRequest, );
+  Future<CreateVaultMarketGradingOrderPayResponse?> createVaultMarketGradingOrderPay(String id, { CreateVaultMarketGradingOrderPayRequest? createVaultMarketGradingOrderPayRequest, Future<void>? abortTrigger, }) async {
+    final response = await createVaultMarketGradingOrderPayWithHttpInfo(id, createVaultMarketGradingOrderPayRequest: createVaultMarketGradingOrderPayRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'CreateVaultMarketGradingOrderPayResponse',) as CreateVaultMarketGradingOrderPayResponse;
     
     }
-    return Future<CreateVaultMarketGradingOrderPayResponse>.value();
+    return null;
   }
 
   /// After a 3-D Secure step or a card form: confirm the PaymentIntent with Stripe and mark the submission paid.
@@ -449,24 +413,18 @@ class GradingApi {
   /// * [String] id (required):
   ///
   /// * [CreateVaultMarketGradingOrderPayConfirmRequest] createVaultMarketGradingOrderPayConfirmRequest:
-  Future<Response> createVaultMarketGradingOrderPayConfirmWithHttpInfo(String id, { CreateVaultMarketGradingOrderPayConfirmRequest createVaultMarketGradingOrderPayConfirmRequest, }) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> createVaultMarketGradingOrderPayConfirmWithHttpInfo(String id, { CreateVaultMarketGradingOrderPayConfirmRequest? createVaultMarketGradingOrderPayConfirmRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/grading/orders/{id}/pay/confirm'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody = createVaultMarketGradingOrderPayConfirmRequest;
+    Object? postBody = createVaultMarketGradingOrderPayConfirmRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -477,8 +435,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -489,36 +447,35 @@ class GradingApi {
   /// * [String] id (required):
   ///
   /// * [CreateVaultMarketGradingOrderPayConfirmRequest] createVaultMarketGradingOrderPayConfirmRequest:
-  Future<StatusResponse> createVaultMarketGradingOrderPayConfirm(String id, { CreateVaultMarketGradingOrderPayConfirmRequest createVaultMarketGradingOrderPayConfirmRequest, }) async {
-    final response = await createVaultMarketGradingOrderPayConfirmWithHttpInfo(id,  createVaultMarketGradingOrderPayConfirmRequest: createVaultMarketGradingOrderPayConfirmRequest, );
+  Future<StatusResponse?> createVaultMarketGradingOrderPayConfirm(String id, { CreateVaultMarketGradingOrderPayConfirmRequest? createVaultMarketGradingOrderPayConfirmRequest, Future<void>? abortTrigger, }) async {
+    final response = await createVaultMarketGradingOrderPayConfirmWithHttpInfo(id, createVaultMarketGradingOrderPayConfirmRequest: createVaultMarketGradingOrderPayConfirmRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'StatusResponse',) as StatusResponse;
     
     }
-    return Future<StatusResponse>.value();
+    return null;
   }
 
   /// The grading price book: every grader, its services (per-card price, minimum cards, max declared value, turnaround) and add-ons, plus Crossly handling. The same data the dashboard prices from.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getGradingPriceBookWithHttpInfo() async {
+  Future<Response> getGradingPriceBookWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/grading/price-book';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -529,42 +486,41 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// The grading price book: every grader, its services (per-card price, minimum cards, max declared value, turnaround) and add-ons, plus Crossly handling. The same data the dashboard prices from.
-  Future<GetGradingPriceBookResponse> getGradingPriceBook() async {
-    final response = await getGradingPriceBookWithHttpInfo();
+  Future<GetGradingPriceBookResponse?> getGradingPriceBook({ Future<void>? abortTrigger, }) async {
+    final response = await getGradingPriceBookWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetGradingPriceBookResponse',) as GetGradingPriceBookResponse;
     
     }
-    return Future<GetGradingPriceBookResponse>.value();
+    return null;
   }
 
   /// Your grading defaults: defaultGrader (null = ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> getGradingSettingWithHttpInfo() async {
+  Future<Response> getGradingSettingWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/grading/settings';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -575,25 +531,25 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Your grading defaults: defaultGrader (null = ask each time), defaultMissMode (roll_over | release, if a run does not fill), defaultReturnMode (always vault: every graded card goes into your vault) and defaultPrescreen.
-  Future<GetGradingSettingResponse> getGradingSetting() async {
-    final response = await getGradingSettingWithHttpInfo();
+  Future<GetGradingSettingResponse?> getGradingSetting({ Future<void>? abortTrigger, }) async {
+    final response = await getGradingSettingWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetGradingSettingResponse',) as GetGradingSettingResponse;
     
     }
-    return Future<GetGradingSettingResponse>.value();
+    return null;
   }
 
   /// Worth grading? Raw value vs what each grade is worth at each grader, against the cost. Never predicts the grade.
@@ -603,24 +559,18 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] inventoryItemId (required):
-  Future<Response> getGradingWorthWithHttpInfo(String inventoryItemId,) async {
-    // Verify required params are set.
-    if (inventoryItemId == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: inventoryItemId');
-    }
-
+  Future<Response> getGradingWorthWithHttpInfo(String inventoryItemId, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/grading/worth/{inventoryItemId}'
       .replaceAll('{inventoryItemId}', inventoryItemId);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -631,8 +581,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -641,19 +591,19 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] inventoryItemId (required):
-  Future<GetGradingWorthResponse> getGradingWorth(String inventoryItemId,) async {
-    final response = await getGradingWorthWithHttpInfo(inventoryItemId,);
+  Future<GetGradingWorthResponse?> getGradingWorth(String inventoryItemId, { Future<void>? abortTrigger, }) async {
+    final response = await getGradingWorthWithHttpInfo(inventoryItemId, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetGradingWorthResponse',) as GetGradingWorthResponse;
     
     }
-    return Future<GetGradingWorthResponse>.value();
+    return null;
   }
 
   /// One grading submission: its timeline, every card with its grade, cert number and photos, the costs and the tracking.
@@ -663,24 +613,18 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<Response> getVaultMarketGradingOrderWithHttpInfo(String id,) async {
-    // Verify required params are set.
-    if (id == null) {
-     throw ApiException(HttpStatus.badRequest, 'Missing required param: id');
-    }
-
+  Future<Response> getVaultMarketGradingOrderWithHttpInfo(String id, { Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/grading/orders/{id}'
       .replaceAll('{id}', id);
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -691,8 +635,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -701,36 +645,35 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] id (required):
-  Future<GetVaultMarketGradingOrderResponse> getVaultMarketGradingOrder(String id,) async {
-    final response = await getVaultMarketGradingOrderWithHttpInfo(id,);
+  Future<GetVaultMarketGradingOrderResponse?> getVaultMarketGradingOrder(String id, { Future<void>? abortTrigger, }) async {
+    final response = await getVaultMarketGradingOrderWithHttpInfo(id, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetVaultMarketGradingOrderResponse',) as GetVaultMarketGradingOrderResponse;
     
     }
-    return Future<GetVaultMarketGradingOrderResponse>.value();
+    return null;
   }
 
   /// Every grader and tier Crossly can send to, with the per-card price in cents (null = paused at the grader).
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listGradingRateCardWithHttpInfo() async {
+  Future<Response> listGradingRateCardWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/grading/rate-card';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -741,42 +684,41 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Every grader and tier Crossly can send to, with the per-card price in cents (null = paused at the grader).
-  Future<ListGradingRateCardResponse> listGradingRateCard() async {
-    final response = await listGradingRateCardWithHttpInfo();
+  Future<ListGradingRateCardResponse?> listGradingRateCard({ Future<void>? abortTrigger, }) async {
+    final response = await listGradingRateCardWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListGradingRateCardResponse',) as ListGradingRateCardResponse;
     
     }
-    return Future<ListGradingRateCardResponse>.value();
+    return null;
   }
 
   /// Grading Runs taking reservations now, soonest cutoff first. meta.open is false while runs are switched off.
   ///
   /// Note: This method returns the HTTP [Response].
-  Future<Response> listGradingRunsWithHttpInfo() async {
+  Future<Response> listGradingRunsWithHttpInfo({ Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/grading/runs';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -787,25 +729,25 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
   /// Grading Runs taking reservations now, soonest cutoff first. meta.open is false while runs are switched off.
-  Future<ListGradingRunsResponse> listGradingRuns() async {
-    final response = await listGradingRunsWithHttpInfo();
+  Future<ListGradingRunsResponse?> listGradingRuns({ Future<void>? abortTrigger, }) async {
+    final response = await listGradingRunsWithHttpInfo(abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListGradingRunsResponse',) as ListGradingRunsResponse;
     
     }
-    return Future<ListGradingRunsResponse>.value();
+    return null;
   }
 
   /// Your cards out for grading (runs and Direct), newest first. active=1 keeps only the ones still in flight.
@@ -816,24 +758,21 @@ class GradingApi {
   ///
   /// * [String] active:
   ///   Only cards that have not finished.
-  Future<Response> listGradingSubmissionsWithHttpInfo({ String active, }) async {
-    // Verify required params are set.
-
+  Future<Response> listGradingSubmissionsWithHttpInfo({ String? active, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/grading/submissions';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (active != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'active', active));
+      queryParams.addAll(_queryParams('', 'active', active));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -844,8 +783,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -855,19 +794,19 @@ class GradingApi {
   ///
   /// * [String] active:
   ///   Only cards that have not finished.
-  Future<ListGradingSubmissionsResponse> listGradingSubmissions({ String active, }) async {
-    final response = await listGradingSubmissionsWithHttpInfo( active: active, );
+  Future<ListGradingSubmissionsResponse?> listGradingSubmissions({ String? active, Future<void>? abortTrigger, }) async {
+    final response = await listGradingSubmissionsWithHttpInfo(active: active, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListGradingSubmissionsResponse',) as ListGradingSubmissionsResponse;
     
     }
-    return Future<ListGradingSubmissionsResponse>.value();
+    return null;
   }
 
   /// What you can send to grading: raw units already in your vault and inventory items, each with a declared value to start from and the reason when one cannot go.
@@ -877,24 +816,21 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] q:
-  Future<Response> listVaultMarketGradingCandidatesWithHttpInfo({ String q, }) async {
-    // Verify required params are set.
-
+  Future<Response> listVaultMarketGradingCandidatesWithHttpInfo({ String? q, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/grading/candidates';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -905,8 +841,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -915,19 +851,19 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [String] q:
-  Future<ListVaultMarketGradingCandidatesResponse> listVaultMarketGradingCandidates({ String q, }) async {
-    final response = await listVaultMarketGradingCandidatesWithHttpInfo( q: q, );
+  Future<ListVaultMarketGradingCandidatesResponse?> listVaultMarketGradingCandidates({ String? q, Future<void>? abortTrigger, }) async {
+    final response = await listVaultMarketGradingCandidatesWithHttpInfo(q: q, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListVaultMarketGradingCandidatesResponse',) as ListVaultMarketGradingCandidatesResponse;
     
     }
-    return Future<ListVaultMarketGradingCandidatesResponse>.value();
+    return null;
   }
 
   /// Your grading submissions, newest first. Filter by status, active, grader, tier and dates; q searches the number, card names and cert numbers.
@@ -953,48 +889,45 @@ class GradingApi {
   /// * [num] limit:
   ///
   /// * [num] offset:
-  Future<Response> listVaultMarketGradingOrdersWithHttpInfo({ String status, String active, String grader, String tier, String q, String from, String to, num limit, num offset, }) async {
-    // Verify required params are set.
-
+  Future<Response> listVaultMarketGradingOrdersWithHttpInfo({ String? status, String? active, String? grader, String? tier, String? q, String? from, String? to, num? limit, num? offset, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/vault-markets/grading/orders';
 
     // ignore: prefer_final_locals
-    Object postBody;
+    Object? postBody;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
     if (status != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'status', status));
+      queryParams.addAll(_queryParams('', 'status', status));
     }
     if (active != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'active', active));
+      queryParams.addAll(_queryParams('', 'active', active));
     }
     if (grader != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'grader', grader));
+      queryParams.addAll(_queryParams('', 'grader', grader));
     }
     if (tier != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'tier', tier));
+      queryParams.addAll(_queryParams('', 'tier', tier));
     }
     if (q != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'q', q));
+      queryParams.addAll(_queryParams('', 'q', q));
     }
     if (from != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'from', from));
+      queryParams.addAll(_queryParams('', 'from', from));
     }
     if (to != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'to', to));
+      queryParams.addAll(_queryParams('', 'to', to));
     }
     if (limit != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'limit', limit));
+      queryParams.addAll(_queryParams('', 'limit', limit));
     }
     if (offset != null) {
-      queryParams.addAll(_convertParametersForCollectionFormat('', 'offset', offset));
+      queryParams.addAll(_queryParams('', 'offset', offset));
     }
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>[];
 
 
@@ -1005,8 +938,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1031,19 +964,19 @@ class GradingApi {
   /// * [num] limit:
   ///
   /// * [num] offset:
-  Future<ListVaultMarketGradingOrdersResponse> listVaultMarketGradingOrders({ String status, String active, String grader, String tier, String q, String from, String to, num limit, num offset, }) async {
-    final response = await listVaultMarketGradingOrdersWithHttpInfo( status: status, active: active, grader: grader, tier: tier, q: q, from: from, to: to, limit: limit, offset: offset, );
+  Future<ListVaultMarketGradingOrdersResponse?> listVaultMarketGradingOrders({ String? status, String? active, String? grader, String? tier, String? q, String? from, String? to, num? limit, num? offset, Future<void>? abortTrigger, }) async {
+    final response = await listVaultMarketGradingOrdersWithHttpInfo(status: status, active: active, grader: grader, tier: tier, q: q, from: from, to: to, limit: limit, offset: offset, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'ListVaultMarketGradingOrdersResponse',) as ListVaultMarketGradingOrdersResponse;
     
     }
-    return Future<ListVaultMarketGradingOrdersResponse>.value();
+    return null;
   }
 
   /// Change your grading defaults (any of defaultGrader, defaultMissMode, defaultPrescreen; defaultReturnMode is always vault, and an old \"return\" is saved as vault). Logged to Activity. Returns the saved defaults.
@@ -1053,20 +986,17 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [UpdateGradingSettingRequest] updateGradingSettingRequest:
-  Future<Response> updateGradingSettingWithHttpInfo({ UpdateGradingSettingRequest updateGradingSettingRequest, }) async {
-    // Verify required params are set.
-
+  Future<Response> updateGradingSettingWithHttpInfo({ UpdateGradingSettingRequest? updateGradingSettingRequest, Future<void>? abortTrigger, }) async {
     // ignore: prefer_const_declarations
     final path = r'/v1/grading/settings';
 
     // ignore: prefer_final_locals
-    Object postBody = updateGradingSettingRequest;
+    Object? postBody = updateGradingSettingRequest;
 
     final queryParams = <QueryParam>[];
     final headerParams = <String, String>{};
     final formParams = <String, String>{};
 
-    const authNames = <String>['PersonalAccessToken'];
     const contentTypes = <String>['application/json'];
 
 
@@ -1077,8 +1007,8 @@ class GradingApi {
       postBody,
       headerParams,
       formParams,
-      contentTypes.isEmpty ? null : contentTypes[0],
-      authNames,
+      contentTypes.isEmpty ? null : contentTypes.first,
+      abortTrigger: abortTrigger,
     );
   }
 
@@ -1087,18 +1017,18 @@ class GradingApi {
   /// Parameters:
   ///
   /// * [UpdateGradingSettingRequest] updateGradingSettingRequest:
-  Future<GetGradingSettingResponse> updateGradingSetting({ UpdateGradingSettingRequest updateGradingSettingRequest, }) async {
-    final response = await updateGradingSettingWithHttpInfo( updateGradingSettingRequest: updateGradingSettingRequest, );
+  Future<GetGradingSettingResponse?> updateGradingSetting({ UpdateGradingSettingRequest? updateGradingSettingRequest, Future<void>? abortTrigger, }) async {
+    final response = await updateGradingSettingWithHttpInfo(updateGradingSettingRequest: updateGradingSettingRequest, abortTrigger: abortTrigger,);
     if (response.statusCode >= HttpStatus.badRequest) {
       throw ApiException(response.statusCode, await _decodeBodyBytes(response));
     }
     // When a remote server returns no body with a status of 204, we shall not decode it.
     // At the time of writing this, `dart:convert` will throw an "Unexpected end of input"
     // FormatException when trying to decode an empty string.
-    if (response.body != null && response.statusCode != HttpStatus.noContent) {
+    if (response.body.isNotEmpty && response.statusCode != HttpStatus.noContent) {
       return await apiClient.deserializeAsync(await _decodeBodyBytes(response), 'GetGradingSettingResponse',) as GetGradingSettingResponse;
     
     }
-    return Future<GetGradingSettingResponse>.value();
+    return null;
   }
 }

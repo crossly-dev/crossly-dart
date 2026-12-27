@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,44 +11,46 @@
 part of openapi.api;
 
 
-class ListDiscountCodesItemRulesChannelsItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListDiscountCodesItemRulesChannelsItem._(this.value);
+enum ListDiscountCodesItemRulesChannelsItem {
+  marketplace._(r'marketplace'),
+  rentals._(r'rentals'),
+  storefront._(r'storefront'),
+  live._(r'live'),
+  pos._(r'pos'),
+  website._(r'website'),
+  world._(r'world'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListDiscountCodesItemRulesChannelsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const rentals = ListDiscountCodesItemRulesChannelsItem._(r'rentals');
-  static const storefront = ListDiscountCodesItemRulesChannelsItem._(r'storefront');
-  static const live = ListDiscountCodesItemRulesChannelsItem._(r'live');
-  static const marketplace = ListDiscountCodesItemRulesChannelsItem._(r'marketplace');
-  static const world = ListDiscountCodesItemRulesChannelsItem._(r'world');
-  static const pos = ListDiscountCodesItemRulesChannelsItem._(r'pos');
-  static const website = ListDiscountCodesItemRulesChannelsItem._(r'website');
+  /// Returns the instance of [ListDiscountCodesItemRulesChannelsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListDiscountCodesItemRulesChannelsItem? fromJson(dynamic value) => ListDiscountCodesItemRulesChannelsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListDiscountCodesItemRulesChannelsItem].
-  static const values = <ListDiscountCodesItemRulesChannelsItem>[
-    rentals,
-    storefront,
-    live,
-    marketplace,
-    world,
-    pos,
-    website,
-  ];
-
-  static ListDiscountCodesItemRulesChannelsItem fromJson(dynamic value) =>
-    ListDiscountCodesItemRulesChannelsItemTypeTransformer().decode(value);
-
-  static List<ListDiscountCodesItemRulesChannelsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDiscountCodesItemRulesChannelsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDiscountCodesItemRulesChannelsItem>[];
+  /// Returns a [List] containing instances of [ListDiscountCodesItemRulesChannelsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListDiscountCodesItemRulesChannelsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDiscountCodesItemRulesChannelsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDiscountCodesItemRulesChannelsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListDiscountCodesItemRulesChannelsItem] to String,
@@ -58,9 +60,11 @@ class ListDiscountCodesItemRulesChannelsItemTypeTransformer {
 
   const ListDiscountCodesItemRulesChannelsItemTypeTransformer._();
 
-  String encode(ListDiscountCodesItemRulesChannelsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListDiscountCodesItemRulesChannelsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListDiscountCodesItemRulesChannelsItem.
+  /// Returns the instance of [ListDiscountCodesItemRulesChannelsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -68,18 +72,21 @@ class ListDiscountCodesItemRulesChannelsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListDiscountCodesItemRulesChannelsItem decode(dynamic data, {bool allowNull}) {
+  ListDiscountCodesItemRulesChannelsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListDiscountCodesItemRulesChannelsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'marketplace': return ListDiscountCodesItemRulesChannelsItem.marketplace;
         case r'rentals': return ListDiscountCodesItemRulesChannelsItem.rentals;
         case r'storefront': return ListDiscountCodesItemRulesChannelsItem.storefront;
         case r'live': return ListDiscountCodesItemRulesChannelsItem.live;
-        case r'marketplace': return ListDiscountCodesItemRulesChannelsItem.marketplace;
-        case r'world': return ListDiscountCodesItemRulesChannelsItem.world;
         case r'pos': return ListDiscountCodesItemRulesChannelsItem.pos;
         case r'website': return ListDiscountCodesItemRulesChannelsItem.website;
+        case r'world': return ListDiscountCodesItemRulesChannelsItem.world;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -87,7 +94,7 @@ class ListDiscountCodesItemRulesChannelsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListDiscountCodesItemRulesChannelsItemTypeTransformer] instance.
-  static ListDiscountCodesItemRulesChannelsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListDiscountCodesItemRulesChannelsItemTypeTransformer? _instance;
 }
 

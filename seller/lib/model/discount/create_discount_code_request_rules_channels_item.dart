@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,44 +11,46 @@
 part of openapi.api;
 
 
-class CreateDiscountCodeRequestRulesChannelsItem {
-  /// Instantiate a new enum with the provided [value].
-  const CreateDiscountCodeRequestRulesChannelsItem._(this.value);
+enum CreateDiscountCodeRequestRulesChannelsItem {
+  marketplace._(r'marketplace'),
+  rentals._(r'rentals'),
+  storefront._(r'storefront'),
+  live._(r'live'),
+  pos._(r'pos'),
+  website._(r'website'),
+  world._(r'world'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateDiscountCodeRequestRulesChannelsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const rentals = CreateDiscountCodeRequestRulesChannelsItem._(r'rentals');
-  static const storefront = CreateDiscountCodeRequestRulesChannelsItem._(r'storefront');
-  static const live = CreateDiscountCodeRequestRulesChannelsItem._(r'live');
-  static const marketplace = CreateDiscountCodeRequestRulesChannelsItem._(r'marketplace');
-  static const world = CreateDiscountCodeRequestRulesChannelsItem._(r'world');
-  static const pos = CreateDiscountCodeRequestRulesChannelsItem._(r'pos');
-  static const website = CreateDiscountCodeRequestRulesChannelsItem._(r'website');
+  /// Returns the instance of [CreateDiscountCodeRequestRulesChannelsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateDiscountCodeRequestRulesChannelsItem? fromJson(dynamic value) => CreateDiscountCodeRequestRulesChannelsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateDiscountCodeRequestRulesChannelsItem].
-  static const values = <CreateDiscountCodeRequestRulesChannelsItem>[
-    rentals,
-    storefront,
-    live,
-    marketplace,
-    world,
-    pos,
-    website,
-  ];
-
-  static CreateDiscountCodeRequestRulesChannelsItem fromJson(dynamic value) =>
-    CreateDiscountCodeRequestRulesChannelsItemTypeTransformer().decode(value);
-
-  static List<CreateDiscountCodeRequestRulesChannelsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDiscountCodeRequestRulesChannelsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDiscountCodeRequestRulesChannelsItem>[];
+  /// Returns a [List] containing instances of [CreateDiscountCodeRequestRulesChannelsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateDiscountCodeRequestRulesChannelsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDiscountCodeRequestRulesChannelsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDiscountCodeRequestRulesChannelsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateDiscountCodeRequestRulesChannelsItem] to String,
@@ -58,9 +60,11 @@ class CreateDiscountCodeRequestRulesChannelsItemTypeTransformer {
 
   const CreateDiscountCodeRequestRulesChannelsItemTypeTransformer._();
 
-  String encode(CreateDiscountCodeRequestRulesChannelsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(CreateDiscountCodeRequestRulesChannelsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateDiscountCodeRequestRulesChannelsItem.
+  /// Returns the instance of [CreateDiscountCodeRequestRulesChannelsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -68,18 +72,21 @@ class CreateDiscountCodeRequestRulesChannelsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateDiscountCodeRequestRulesChannelsItem decode(dynamic data, {bool allowNull}) {
+  CreateDiscountCodeRequestRulesChannelsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateDiscountCodeRequestRulesChannelsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'marketplace': return CreateDiscountCodeRequestRulesChannelsItem.marketplace;
         case r'rentals': return CreateDiscountCodeRequestRulesChannelsItem.rentals;
         case r'storefront': return CreateDiscountCodeRequestRulesChannelsItem.storefront;
         case r'live': return CreateDiscountCodeRequestRulesChannelsItem.live;
-        case r'marketplace': return CreateDiscountCodeRequestRulesChannelsItem.marketplace;
-        case r'world': return CreateDiscountCodeRequestRulesChannelsItem.world;
         case r'pos': return CreateDiscountCodeRequestRulesChannelsItem.pos;
         case r'website': return CreateDiscountCodeRequestRulesChannelsItem.website;
+        case r'world': return CreateDiscountCodeRequestRulesChannelsItem.world;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -87,7 +94,7 @@ class CreateDiscountCodeRequestRulesChannelsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateDiscountCodeRequestRulesChannelsItemTypeTransformer] instance.
-  static CreateDiscountCodeRequestRulesChannelsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateDiscountCodeRequestRulesChannelsItemTypeTransformer? _instance;
 }
 

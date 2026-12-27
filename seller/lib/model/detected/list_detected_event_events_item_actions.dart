@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,13 +13,13 @@ part of openapi.api;
 class ListDetectedEventEventsItemActions {
   /// Returns a new [ListDetectedEventEventsItemActions] instance.
   ListDetectedEventEventsItemActions({
-    @required this.id,
-    @required this.type,
-    @required this.targetLabel,
+    required this.id,
+    required this.type,
+    required this.targetLabel,
     this.mode,
-    @required this.outcome,
+    required this.outcome,
     this.detail,
-    @required this.reversible,
+    required this.reversible,
   });
 
   String id;
@@ -28,227 +28,227 @@ class ListDetectedEventEventsItemActions {
 
   String targetLabel;
 
-  ListDetectedEventEventsItemActionsModeEnum mode;
+  ListDetectedEventEventsItemActionsModeEnum? mode;
 
   ListDetectedEventEventsItemActionsOutcomeEnum outcome;
 
-  String detail;
+  String? detail;
 
   bool reversible;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListDetectedEventEventsItemActions &&
-     other.id == id &&
-     other.type == type &&
-     other.targetLabel == targetLabel &&
-     other.mode == mode &&
-     other.outcome == outcome &&
-     other.detail == detail &&
-     other.reversible == reversible;
+    other.id == id &&
+    other.type == type &&
+    other.targetLabel == targetLabel &&
+    other.mode == mode &&
+    other.outcome == outcome &&
+    other.detail == detail &&
+    other.reversible == reversible;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (type == null ? 0 : type.hashCode) +
-    (targetLabel == null ? 0 : targetLabel.hashCode) +
-    (mode == null ? 0 : mode.hashCode) +
-    (outcome == null ? 0 : outcome.hashCode) +
-    (detail == null ? 0 : detail.hashCode) +
-    (reversible == null ? 0 : reversible.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (type.hashCode) +
+    (targetLabel.hashCode) +
+    (mode == null ? 0 : mode!.hashCode) +
+    (outcome.hashCode) +
+    (detail == null ? 0 : detail!.hashCode) +
+    (reversible.hashCode);
 
   @override
   String toString() => 'ListDetectedEventEventsItemActions[id=$id, type=$type, targetLabel=$targetLabel, mode=$mode, outcome=$outcome, detail=$detail, reversible=$reversible]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'type'] = type;
-      json[r'targetLabel'] = targetLabel;
-    if (mode != null) {
-      json[r'mode'] = mode;
+      json[r'id'] = this.id;
+      json[r'type'] = this.type;
+      json[r'targetLabel'] = this.targetLabel;
+    if (this.mode != null) {
+      json[r'mode'] = this.mode;
+    } else {
+      json[r'mode'] = null;
     }
-      json[r'outcome'] = outcome;
-    if (detail != null) {
-      json[r'detail'] = detail;
+      json[r'outcome'] = this.outcome;
+    if (this.detail != null) {
+      json[r'detail'] = this.detail;
+    } else {
+      json[r'detail'] = null;
     }
-      json[r'reversible'] = reversible;
+      json[r'reversible'] = this.reversible;
     return json;
   }
 
   /// Returns a new [ListDetectedEventEventsItemActions] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListDetectedEventEventsItemActions fromJson(dynamic value) {
+  static ListDetectedEventEventsItemActions? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "ListDetectedEventEventsItemActions[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "ListDetectedEventEventsItemActions[id]" has a null value in JSON.');
+        assert(json.containsKey(r'type'), 'Required key "ListDetectedEventEventsItemActions[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "ListDetectedEventEventsItemActions[type]" has a null value in JSON.');
+        assert(json.containsKey(r'targetLabel'), 'Required key "ListDetectedEventEventsItemActions[targetLabel]" is missing from JSON.');
+        assert(json[r'targetLabel'] != null, 'Required key "ListDetectedEventEventsItemActions[targetLabel]" has a null value in JSON.');
+        assert(json.containsKey(r'outcome'), 'Required key "ListDetectedEventEventsItemActions[outcome]" is missing from JSON.');
+        assert(json[r'outcome'] != null, 'Required key "ListDetectedEventEventsItemActions[outcome]" has a null value in JSON.');
+        assert(json.containsKey(r'reversible'), 'Required key "ListDetectedEventEventsItemActions[reversible]" is missing from JSON.');
+        assert(json[r'reversible'] != null, 'Required key "ListDetectedEventEventsItemActions[reversible]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListDetectedEventEventsItemActions(
-        id: mapValueOfType<String>(json, r'id'),
-        type: ListDetectedEventEventsItemActionsTypeEnum.fromJson(json[r'type']),
-        targetLabel: mapValueOfType<String>(json, r'targetLabel'),
+        id: mapValueOfType<String>(json, r'id')!,
+        type: ListDetectedEventEventsItemActionsTypeEnum.fromJson(json[r'type'])!,
+        targetLabel: mapValueOfType<String>(json, r'targetLabel')!,
         mode: ListDetectedEventEventsItemActionsModeEnum.fromJson(json[r'mode']),
-        outcome: ListDetectedEventEventsItemActionsOutcomeEnum.fromJson(json[r'outcome']),
+        outcome: ListDetectedEventEventsItemActionsOutcomeEnum.fromJson(json[r'outcome'])!,
         detail: mapValueOfType<String>(json, r'detail'),
-        reversible: mapValueOfType<bool>(json, r'reversible'),
+        reversible: mapValueOfType<bool>(json, r'reversible')!,
       );
     }
     return null;
   }
 
-  static List<ListDetectedEventEventsItemActions> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDetectedEventEventsItemActions.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDetectedEventEventsItemActions>[];
+  static List<ListDetectedEventEventsItemActions> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDetectedEventEventsItemActions>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDetectedEventEventsItemActions.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListDetectedEventEventsItemActions> mapFromJson(dynamic json) {
     final map = <String, ListDetectedEventEventsItemActions>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListDetectedEventEventsItemActions.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListDetectedEventEventsItemActions.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListDetectedEventEventsItemActions-objects as value to a dart map
-  static Map<String, List<ListDetectedEventEventsItemActions>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListDetectedEventEventsItemActions>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListDetectedEventEventsItemActions>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListDetectedEventEventsItemActions.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListDetectedEventEventsItemActions.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'type',
+    'targetLabel',
+    'outcome',
+    'reversible',
+  };
 }
 
 
-class ListDetectedEventEventsItemActionsTypeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListDetectedEventEventsItemActionsTypeEnum._(this.value);
+enum ListDetectedEventEventsItemActionsTypeEnum {
+  ignore._(r'ignore'),
+  share._(r'share'),
+  relist._(r'relist'),
+  cancelOrder._(r'cancel_order'),
+  notify._(r'notify'),
+  ask._(r'ask'),
+  recordSale._(r'record_sale'),
+  voidSale._(r'void_sale'),
+  recordEvent._(r'record_event'),
+  linkToItem._(r'link_to_item'),
+  unlinkItem._(r'unlink_item'),
+  importAsItem._(r'import_as_item'),
+  createStub._(r'create_stub'),
+  attachHistoryOnly._(r'attach_history_only'),
+  decrementStock._(r'decrement_stock'),
+  restoreStock._(r'restore_stock'),
+  setStock._(r'set_stock'),
+  oversellAlert._(r'oversell_alert'),
+  syncSiblingQty._(r'sync_sibling_qty'),
+  delistSiblings._(r'delist_siblings'),
+  endSiblings._(r'end_siblings'),
+  relistSiblings._(r'relist_siblings'),
+  updateSiblings._(r'update_siblings'),
+  endThisListing._(r'end_this_listing'),
+  applyRemoteChange._(r'apply_remote_change'),
+  revertRemoteChange._(r'revert_remote_change'),
+  markEnded._(r'mark_ended'),
+  recordPlatformChange._(r'record_platform_change'),
+  applyOrderEvent._(r'apply_order_event'),
+  acceptCancelRequest._(r'accept_cancel_request'),
+  declineCancelRequest._(r'decline_cancel_request'),
+  markShipped._(r'mark_shipped'),
+  markDelivered._(r'mark_delivered'),
+  recordRefund._(r'record_refund'),
+  restockOnReturn._(r'restock_on_return'),
+  trackWithCrossly._(r'track_with_crossly'),
+  acceptOffer._(r'accept_offer'),
+  declineOffer._(r'decline_offer'),
+  counterOffer._(r'counter_offer'),
+  sendOfferToLikers._(r'send_offer_to_likers'),
+  reply._(r'reply'),
+  autoReplyVacation._(r'auto_reply_vacation'),
+  leaveFeedback._(r'leave_feedback'),
+  awaitConfirmation._(r'await_confirmation'),
+  fireAutomation._(r'fire_automation'),
+  outboundWebhook._(r'outbound_webhook'),
+  confirmJob._(r'confirm_job'),
+  logOnly._(r'log_only'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListDetectedEventEventsItemActionsTypeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const share = ListDetectedEventEventsItemActionsTypeEnum._(r'share');
-  static const relist = ListDetectedEventEventsItemActionsTypeEnum._(r'relist');
-  static const ignore = ListDetectedEventEventsItemActionsTypeEnum._(r'ignore');
-  static const cancelOrder = ListDetectedEventEventsItemActionsTypeEnum._(r'cancel_order');
-  static const notify = ListDetectedEventEventsItemActionsTypeEnum._(r'notify');
-  static const ask = ListDetectedEventEventsItemActionsTypeEnum._(r'ask');
-  static const recordSale = ListDetectedEventEventsItemActionsTypeEnum._(r'record_sale');
-  static const voidSale = ListDetectedEventEventsItemActionsTypeEnum._(r'void_sale');
-  static const recordEvent = ListDetectedEventEventsItemActionsTypeEnum._(r'record_event');
-  static const linkToItem = ListDetectedEventEventsItemActionsTypeEnum._(r'link_to_item');
-  static const unlinkItem = ListDetectedEventEventsItemActionsTypeEnum._(r'unlink_item');
-  static const importAsItem = ListDetectedEventEventsItemActionsTypeEnum._(r'import_as_item');
-  static const createStub = ListDetectedEventEventsItemActionsTypeEnum._(r'create_stub');
-  static const attachHistoryOnly = ListDetectedEventEventsItemActionsTypeEnum._(r'attach_history_only');
-  static const decrementStock = ListDetectedEventEventsItemActionsTypeEnum._(r'decrement_stock');
-  static const restoreStock = ListDetectedEventEventsItemActionsTypeEnum._(r'restore_stock');
-  static const setStock = ListDetectedEventEventsItemActionsTypeEnum._(r'set_stock');
-  static const oversellAlert = ListDetectedEventEventsItemActionsTypeEnum._(r'oversell_alert');
-  static const syncSiblingQty = ListDetectedEventEventsItemActionsTypeEnum._(r'sync_sibling_qty');
-  static const delistSiblings = ListDetectedEventEventsItemActionsTypeEnum._(r'delist_siblings');
-  static const endSiblings = ListDetectedEventEventsItemActionsTypeEnum._(r'end_siblings');
-  static const relistSiblings = ListDetectedEventEventsItemActionsTypeEnum._(r'relist_siblings');
-  static const updateSiblings = ListDetectedEventEventsItemActionsTypeEnum._(r'update_siblings');
-  static const endThisListing = ListDetectedEventEventsItemActionsTypeEnum._(r'end_this_listing');
-  static const applyRemoteChange = ListDetectedEventEventsItemActionsTypeEnum._(r'apply_remote_change');
-  static const revertRemoteChange = ListDetectedEventEventsItemActionsTypeEnum._(r'revert_remote_change');
-  static const markEnded = ListDetectedEventEventsItemActionsTypeEnum._(r'mark_ended');
-  static const recordPlatformChange = ListDetectedEventEventsItemActionsTypeEnum._(r'record_platform_change');
-  static const applyOrderEvent = ListDetectedEventEventsItemActionsTypeEnum._(r'apply_order_event');
-  static const acceptCancelRequest = ListDetectedEventEventsItemActionsTypeEnum._(r'accept_cancel_request');
-  static const declineCancelRequest = ListDetectedEventEventsItemActionsTypeEnum._(r'decline_cancel_request');
-  static const markShipped = ListDetectedEventEventsItemActionsTypeEnum._(r'mark_shipped');
-  static const markDelivered = ListDetectedEventEventsItemActionsTypeEnum._(r'mark_delivered');
-  static const recordRefund = ListDetectedEventEventsItemActionsTypeEnum._(r'record_refund');
-  static const restockOnReturn = ListDetectedEventEventsItemActionsTypeEnum._(r'restock_on_return');
-  static const trackWithCrossly = ListDetectedEventEventsItemActionsTypeEnum._(r'track_with_crossly');
-  static const acceptOffer = ListDetectedEventEventsItemActionsTypeEnum._(r'accept_offer');
-  static const declineOffer = ListDetectedEventEventsItemActionsTypeEnum._(r'decline_offer');
-  static const counterOffer = ListDetectedEventEventsItemActionsTypeEnum._(r'counter_offer');
-  static const sendOfferToLikers = ListDetectedEventEventsItemActionsTypeEnum._(r'send_offer_to_likers');
-  static const reply = ListDetectedEventEventsItemActionsTypeEnum._(r'reply');
-  static const autoReplyVacation = ListDetectedEventEventsItemActionsTypeEnum._(r'auto_reply_vacation');
-  static const leaveFeedback = ListDetectedEventEventsItemActionsTypeEnum._(r'leave_feedback');
-  static const awaitConfirmation = ListDetectedEventEventsItemActionsTypeEnum._(r'await_confirmation');
-  static const fireAutomation = ListDetectedEventEventsItemActionsTypeEnum._(r'fire_automation');
-  static const outboundWebhook = ListDetectedEventEventsItemActionsTypeEnum._(r'outbound_webhook');
-  static const confirmJob = ListDetectedEventEventsItemActionsTypeEnum._(r'confirm_job');
-  static const logOnly = ListDetectedEventEventsItemActionsTypeEnum._(r'log_only');
+  /// Returns the instance of [ListDetectedEventEventsItemActionsTypeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListDetectedEventEventsItemActionsTypeEnum? fromJson(dynamic value) => ListDetectedEventEventsItemActionsTypeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListDetectedEventEventsItemActionsTypeEnum].
-  static const values = <ListDetectedEventEventsItemActionsTypeEnum>[
-    share,
-    relist,
-    ignore,
-    cancelOrder,
-    notify,
-    ask,
-    recordSale,
-    voidSale,
-    recordEvent,
-    linkToItem,
-    unlinkItem,
-    importAsItem,
-    createStub,
-    attachHistoryOnly,
-    decrementStock,
-    restoreStock,
-    setStock,
-    oversellAlert,
-    syncSiblingQty,
-    delistSiblings,
-    endSiblings,
-    relistSiblings,
-    updateSiblings,
-    endThisListing,
-    applyRemoteChange,
-    revertRemoteChange,
-    markEnded,
-    recordPlatformChange,
-    applyOrderEvent,
-    acceptCancelRequest,
-    declineCancelRequest,
-    markShipped,
-    markDelivered,
-    recordRefund,
-    restockOnReturn,
-    trackWithCrossly,
-    acceptOffer,
-    declineOffer,
-    counterOffer,
-    sendOfferToLikers,
-    reply,
-    autoReplyVacation,
-    leaveFeedback,
-    awaitConfirmation,
-    fireAutomation,
-    outboundWebhook,
-    confirmJob,
-    logOnly,
-  ];
-
-  static ListDetectedEventEventsItemActionsTypeEnum fromJson(dynamic value) =>
-    ListDetectedEventEventsItemActionsTypeEnumTypeTransformer().decode(value);
-
-  static List<ListDetectedEventEventsItemActionsTypeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDetectedEventEventsItemActionsTypeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDetectedEventEventsItemActionsTypeEnum>[];
+  /// Returns a [List] containing instances of [ListDetectedEventEventsItemActionsTypeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListDetectedEventEventsItemActionsTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDetectedEventEventsItemActionsTypeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDetectedEventEventsItemActionsTypeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListDetectedEventEventsItemActionsTypeEnum] to String,
@@ -258,9 +258,10 @@ class ListDetectedEventEventsItemActionsTypeEnumTypeTransformer {
 
   const ListDetectedEventEventsItemActionsTypeEnumTypeTransformer._();
 
-  String encode(ListDetectedEventEventsItemActionsTypeEnum data) => data.value;
+  String encode(ListDetectedEventEventsItemActionsTypeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListDetectedEventEventsItemActionsTypeEnum.
+  /// Returns the instance of [ListDetectedEventEventsItemActionsTypeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -268,12 +269,15 @@ class ListDetectedEventEventsItemActionsTypeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListDetectedEventEventsItemActionsTypeEnum decode(dynamic data, {bool allowNull}) {
+  ListDetectedEventEventsItemActionsTypeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListDetectedEventEventsItemActionsTypeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
+        case r'ignore': return ListDetectedEventEventsItemActionsTypeEnum.ignore;
         case r'share': return ListDetectedEventEventsItemActionsTypeEnum.share;
         case r'relist': return ListDetectedEventEventsItemActionsTypeEnum.relist;
-        case r'ignore': return ListDetectedEventEventsItemActionsTypeEnum.ignore;
         case r'cancel_order': return ListDetectedEventEventsItemActionsTypeEnum.cancelOrder;
         case r'notify': return ListDetectedEventEventsItemActionsTypeEnum.notify;
         case r'ask': return ListDetectedEventEventsItemActionsTypeEnum.ask;
@@ -320,7 +324,7 @@ class ListDetectedEventEventsItemActionsTypeEnumTypeTransformer {
         case r'confirm_job': return ListDetectedEventEventsItemActionsTypeEnum.confirmJob;
         case r'log_only': return ListDetectedEventEventsItemActionsTypeEnum.logOnly;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -328,44 +332,49 @@ class ListDetectedEventEventsItemActionsTypeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListDetectedEventEventsItemActionsTypeEnumTypeTransformer] instance.
-  static ListDetectedEventEventsItemActionsTypeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListDetectedEventEventsItemActionsTypeEnumTypeTransformer? _instance;
 }
 
 
 
-class ListDetectedEventEventsItemActionsModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListDetectedEventEventsItemActionsModeEnum._(this.value);
+enum ListDetectedEventEventsItemActionsModeEnum {
+  direct._(r'direct'),
+  ask._(r'ask'),
+  relay._(r'relay'),
+  skip._(r'skip'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListDetectedEventEventsItemActionsModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const direct = ListDetectedEventEventsItemActionsModeEnum._(r'direct');
-  static const ask = ListDetectedEventEventsItemActionsModeEnum._(r'ask');
-  static const relay = ListDetectedEventEventsItemActionsModeEnum._(r'relay');
-  static const skip = ListDetectedEventEventsItemActionsModeEnum._(r'skip');
+  /// Returns the instance of [ListDetectedEventEventsItemActionsModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListDetectedEventEventsItemActionsModeEnum? fromJson(dynamic value) => ListDetectedEventEventsItemActionsModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListDetectedEventEventsItemActionsModeEnum].
-  static const values = <ListDetectedEventEventsItemActionsModeEnum>[
-    direct,
-    ask,
-    relay,
-    skip,
-  ];
-
-  static ListDetectedEventEventsItemActionsModeEnum fromJson(dynamic value) =>
-    ListDetectedEventEventsItemActionsModeEnumTypeTransformer().decode(value);
-
-  static List<ListDetectedEventEventsItemActionsModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDetectedEventEventsItemActionsModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDetectedEventEventsItemActionsModeEnum>[];
+  /// Returns a [List] containing instances of [ListDetectedEventEventsItemActionsModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListDetectedEventEventsItemActionsModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDetectedEventEventsItemActionsModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDetectedEventEventsItemActionsModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListDetectedEventEventsItemActionsModeEnum] to String,
@@ -375,9 +384,10 @@ class ListDetectedEventEventsItemActionsModeEnumTypeTransformer {
 
   const ListDetectedEventEventsItemActionsModeEnumTypeTransformer._();
 
-  String encode(ListDetectedEventEventsItemActionsModeEnum data) => data.value;
+  String encode(ListDetectedEventEventsItemActionsModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListDetectedEventEventsItemActionsModeEnum.
+  /// Returns the instance of [ListDetectedEventEventsItemActionsModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -385,15 +395,18 @@ class ListDetectedEventEventsItemActionsModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListDetectedEventEventsItemActionsModeEnum decode(dynamic data, {bool allowNull}) {
+  ListDetectedEventEventsItemActionsModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListDetectedEventEventsItemActionsModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'direct': return ListDetectedEventEventsItemActionsModeEnum.direct;
         case r'ask': return ListDetectedEventEventsItemActionsModeEnum.ask;
         case r'relay': return ListDetectedEventEventsItemActionsModeEnum.relay;
         case r'skip': return ListDetectedEventEventsItemActionsModeEnum.skip;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -401,48 +414,51 @@ class ListDetectedEventEventsItemActionsModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListDetectedEventEventsItemActionsModeEnumTypeTransformer] instance.
-  static ListDetectedEventEventsItemActionsModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListDetectedEventEventsItemActionsModeEnumTypeTransformer? _instance;
 }
 
 
 
-class ListDetectedEventEventsItemActionsOutcomeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListDetectedEventEventsItemActionsOutcomeEnum._(this.value);
+enum ListDetectedEventEventsItemActionsOutcomeEnum {
+  pending._(r'pending'),
+  skipped._(r'skipped'),
+  failed._(r'failed'),
+  done._(r'done'),
+  asked._(r'asked'),
+  undone._(r'undone'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListDetectedEventEventsItemActionsOutcomeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const pending = ListDetectedEventEventsItemActionsOutcomeEnum._(r'pending');
-  static const skipped = ListDetectedEventEventsItemActionsOutcomeEnum._(r'skipped');
-  static const failed = ListDetectedEventEventsItemActionsOutcomeEnum._(r'failed');
-  static const done = ListDetectedEventEventsItemActionsOutcomeEnum._(r'done');
-  static const asked = ListDetectedEventEventsItemActionsOutcomeEnum._(r'asked');
-  static const undone = ListDetectedEventEventsItemActionsOutcomeEnum._(r'undone');
+  /// Returns the instance of [ListDetectedEventEventsItemActionsOutcomeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListDetectedEventEventsItemActionsOutcomeEnum? fromJson(dynamic value) => ListDetectedEventEventsItemActionsOutcomeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListDetectedEventEventsItemActionsOutcomeEnum].
-  static const values = <ListDetectedEventEventsItemActionsOutcomeEnum>[
-    pending,
-    skipped,
-    failed,
-    done,
-    asked,
-    undone,
-  ];
-
-  static ListDetectedEventEventsItemActionsOutcomeEnum fromJson(dynamic value) =>
-    ListDetectedEventEventsItemActionsOutcomeEnumTypeTransformer().decode(value);
-
-  static List<ListDetectedEventEventsItemActionsOutcomeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListDetectedEventEventsItemActionsOutcomeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListDetectedEventEventsItemActionsOutcomeEnum>[];
+  /// Returns a [List] containing instances of [ListDetectedEventEventsItemActionsOutcomeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListDetectedEventEventsItemActionsOutcomeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListDetectedEventEventsItemActionsOutcomeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListDetectedEventEventsItemActionsOutcomeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListDetectedEventEventsItemActionsOutcomeEnum] to String,
@@ -452,9 +468,10 @@ class ListDetectedEventEventsItemActionsOutcomeEnumTypeTransformer {
 
   const ListDetectedEventEventsItemActionsOutcomeEnumTypeTransformer._();
 
-  String encode(ListDetectedEventEventsItemActionsOutcomeEnum data) => data.value;
+  String encode(ListDetectedEventEventsItemActionsOutcomeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListDetectedEventEventsItemActionsOutcomeEnum.
+  /// Returns the instance of [ListDetectedEventEventsItemActionsOutcomeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -462,9 +479,12 @@ class ListDetectedEventEventsItemActionsOutcomeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListDetectedEventEventsItemActionsOutcomeEnum decode(dynamic data, {bool allowNull}) {
+  ListDetectedEventEventsItemActionsOutcomeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListDetectedEventEventsItemActionsOutcomeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'pending': return ListDetectedEventEventsItemActionsOutcomeEnum.pending;
         case r'skipped': return ListDetectedEventEventsItemActionsOutcomeEnum.skipped;
         case r'failed': return ListDetectedEventEventsItemActionsOutcomeEnum.failed;
@@ -472,7 +492,7 @@ class ListDetectedEventEventsItemActionsOutcomeEnumTypeTransformer {
         case r'asked': return ListDetectedEventEventsItemActionsOutcomeEnum.asked;
         case r'undone': return ListDetectedEventEventsItemActionsOutcomeEnum.undone;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -480,8 +500,8 @@ class ListDetectedEventEventsItemActionsOutcomeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListDetectedEventEventsItemActionsOutcomeEnumTypeTransformer] instance.
-  static ListDetectedEventEventsItemActionsOutcomeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListDetectedEventEventsItemActionsOutcomeEnumTypeTransformer? _instance;
 }
 
 

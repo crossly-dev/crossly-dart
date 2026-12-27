@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,36 +13,36 @@ part of openapi.api;
 class CreateProductFeedCopyResponseCreated {
   /// Returns a new [CreateProductFeedCopyResponseCreated] instance.
   CreateProductFeedCopyResponseCreated({
-    @required this.id,
+    required this.id,
     this.storefrontId,
-    @required this.channel,
-    @required this.channelLabel,
-    @required this.kind,
-    @required this.name,
-    @required this.format,
+    required this.channel,
+    required this.channelLabel,
+    required this.kind,
+    required this.name,
+    required this.format,
     this.formats = const [],
-    @required this.formatLabels,
-    @required this.enabled,
-    @required this.url,
-    @required this.urls,
-    @required this.destination,
-    @required this.recommendedSchedule,
-    @required this.filters,
-    @required this.settings,
+    required this.formatLabels,
+    required this.enabled,
+    required this.url,
+    required this.urls,
+    required this.destination,
+    required this.recommendedSchedule,
+    required this.filters,
+    required this.settings,
     this.tokenRotatedAt,
     this.previousUrlExpiresAt,
     this.lastFetchedAt,
     this.lastFetchedBy,
-    @required this.fetchCount,
+    required this.fetchCount,
     this.lastItemCount,
     this.lastStats,
-    @required this.createdAt,
-    @required this.updatedAt,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
   String id;
 
-  String storefrontId;
+  String? storefrontId;
 
   CreateProductFeedCopyResponseCreatedChannelEnum channel;
 
@@ -72,20 +72,20 @@ class CreateProductFeedCopyResponseCreated {
 
   CreateProductFeedCopyResponseCreatedSettings settings;
 
-  String tokenRotatedAt;
+  String? tokenRotatedAt;
 
   /// While the previous URL still answers (a rotation's grace window), its end.
-  String previousUrlExpiresAt;
+  String? previousUrlExpiresAt;
 
-  String lastFetchedAt;
+  String? lastFetchedAt;
 
-  String lastFetchedBy;
+  String? lastFetchedBy;
 
   num fetchCount;
 
-  num lastItemCount;
+  num? lastItemCount;
 
-  CreateProductFeedCopyResponseCreatedLastStats lastStats;
+  CreateProductFeedCopyResponseCreatedLastStats? lastStats;
 
   String createdAt;
 
@@ -93,225 +93,311 @@ class CreateProductFeedCopyResponseCreated {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateProductFeedCopyResponseCreated &&
-     other.id == id &&
-     other.storefrontId == storefrontId &&
-     other.channel == channel &&
-     other.channelLabel == channelLabel &&
-     other.kind == kind &&
-     other.name == name &&
-     other.format == format &&
-     other.formats == formats &&
-     other.formatLabels == formatLabels &&
-     other.enabled == enabled &&
-     other.url == url &&
-     other.urls == urls &&
-     other.destination == destination &&
-     other.recommendedSchedule == recommendedSchedule &&
-     other.filters == filters &&
-     other.settings == settings &&
-     other.tokenRotatedAt == tokenRotatedAt &&
-     other.previousUrlExpiresAt == previousUrlExpiresAt &&
-     other.lastFetchedAt == lastFetchedAt &&
-     other.lastFetchedBy == lastFetchedBy &&
-     other.fetchCount == fetchCount &&
-     other.lastItemCount == lastItemCount &&
-     other.lastStats == lastStats &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt;
+    other.id == id &&
+    other.storefrontId == storefrontId &&
+    other.channel == channel &&
+    other.channelLabel == channelLabel &&
+    other.kind == kind &&
+    other.name == name &&
+    other.format == format &&
+    _deepEquality.equals(other.formats, formats) &&
+    other.formatLabels == formatLabels &&
+    other.enabled == enabled &&
+    other.url == url &&
+    other.urls == urls &&
+    other.destination == destination &&
+    other.recommendedSchedule == recommendedSchedule &&
+    other.filters == filters &&
+    other.settings == settings &&
+    other.tokenRotatedAt == tokenRotatedAt &&
+    other.previousUrlExpiresAt == previousUrlExpiresAt &&
+    other.lastFetchedAt == lastFetchedAt &&
+    other.lastFetchedBy == lastFetchedBy &&
+    other.fetchCount == fetchCount &&
+    other.lastItemCount == lastItemCount &&
+    other.lastStats == lastStats &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (channel == null ? 0 : channel.hashCode) +
-    (channelLabel == null ? 0 : channelLabel.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (format == null ? 0 : format.hashCode) +
-    (formats == null ? 0 : formats.hashCode) +
-    (formatLabels == null ? 0 : formatLabels.hashCode) +
-    (enabled == null ? 0 : enabled.hashCode) +
-    (url == null ? 0 : url.hashCode) +
-    (urls == null ? 0 : urls.hashCode) +
-    (destination == null ? 0 : destination.hashCode) +
-    (recommendedSchedule == null ? 0 : recommendedSchedule.hashCode) +
-    (filters == null ? 0 : filters.hashCode) +
-    (settings == null ? 0 : settings.hashCode) +
-    (tokenRotatedAt == null ? 0 : tokenRotatedAt.hashCode) +
-    (previousUrlExpiresAt == null ? 0 : previousUrlExpiresAt.hashCode) +
-    (lastFetchedAt == null ? 0 : lastFetchedAt.hashCode) +
-    (lastFetchedBy == null ? 0 : lastFetchedBy.hashCode) +
-    (fetchCount == null ? 0 : fetchCount.hashCode) +
-    (lastItemCount == null ? 0 : lastItemCount.hashCode) +
-    (lastStats == null ? 0 : lastStats.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (channel.hashCode) +
+    (channelLabel.hashCode) +
+    (kind.hashCode) +
+    (name.hashCode) +
+    (format.hashCode) +
+    (formats.hashCode) +
+    (formatLabels.hashCode) +
+    (enabled.hashCode) +
+    (url.hashCode) +
+    (urls.hashCode) +
+    (destination.hashCode) +
+    (recommendedSchedule.hashCode) +
+    (filters.hashCode) +
+    (settings.hashCode) +
+    (tokenRotatedAt == null ? 0 : tokenRotatedAt!.hashCode) +
+    (previousUrlExpiresAt == null ? 0 : previousUrlExpiresAt!.hashCode) +
+    (lastFetchedAt == null ? 0 : lastFetchedAt!.hashCode) +
+    (lastFetchedBy == null ? 0 : lastFetchedBy!.hashCode) +
+    (fetchCount.hashCode) +
+    (lastItemCount == null ? 0 : lastItemCount!.hashCode) +
+    (lastStats == null ? 0 : lastStats!.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode);
 
   @override
   String toString() => 'CreateProductFeedCopyResponseCreated[id=$id, storefrontId=$storefrontId, channel=$channel, channelLabel=$channelLabel, kind=$kind, name=$name, format=$format, formats=$formats, formatLabels=$formatLabels, enabled=$enabled, url=$url, urls=$urls, destination=$destination, recommendedSchedule=$recommendedSchedule, filters=$filters, settings=$settings, tokenRotatedAt=$tokenRotatedAt, previousUrlExpiresAt=$previousUrlExpiresAt, lastFetchedAt=$lastFetchedAt, lastFetchedBy=$lastFetchedBy, fetchCount=$fetchCount, lastItemCount=$lastItemCount, lastStats=$lastStats, createdAt=$createdAt, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+      json[r'id'] = this.id;
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-      json[r'channel'] = channel;
-      json[r'channelLabel'] = channelLabel;
-      json[r'kind'] = kind;
-      json[r'name'] = name;
-      json[r'format'] = format;
-      json[r'formats'] = formats;
-      json[r'formatLabels'] = formatLabels;
-      json[r'enabled'] = enabled;
-      json[r'url'] = url;
-      json[r'urls'] = urls;
-      json[r'destination'] = destination;
-      json[r'recommendedSchedule'] = recommendedSchedule;
-      json[r'filters'] = filters;
-      json[r'settings'] = settings;
-    if (tokenRotatedAt != null) {
-      json[r'tokenRotatedAt'] = tokenRotatedAt;
+      json[r'channel'] = this.channel;
+      json[r'channelLabel'] = this.channelLabel;
+      json[r'kind'] = this.kind;
+      json[r'name'] = this.name;
+      json[r'format'] = this.format;
+      json[r'formats'] = this.formats;
+      json[r'formatLabels'] = this.formatLabels;
+      json[r'enabled'] = this.enabled;
+      json[r'url'] = this.url;
+      json[r'urls'] = this.urls;
+      json[r'destination'] = this.destination;
+      json[r'recommendedSchedule'] = this.recommendedSchedule;
+      json[r'filters'] = this.filters;
+      json[r'settings'] = this.settings;
+    if (this.tokenRotatedAt != null) {
+      json[r'tokenRotatedAt'] = this.tokenRotatedAt;
+    } else {
+      json[r'tokenRotatedAt'] = null;
     }
-    if (previousUrlExpiresAt != null) {
-      json[r'previousUrlExpiresAt'] = previousUrlExpiresAt;
+    if (this.previousUrlExpiresAt != null) {
+      json[r'previousUrlExpiresAt'] = this.previousUrlExpiresAt;
+    } else {
+      json[r'previousUrlExpiresAt'] = null;
     }
-    if (lastFetchedAt != null) {
-      json[r'lastFetchedAt'] = lastFetchedAt;
+    if (this.lastFetchedAt != null) {
+      json[r'lastFetchedAt'] = this.lastFetchedAt;
+    } else {
+      json[r'lastFetchedAt'] = null;
     }
-    if (lastFetchedBy != null) {
-      json[r'lastFetchedBy'] = lastFetchedBy;
+    if (this.lastFetchedBy != null) {
+      json[r'lastFetchedBy'] = this.lastFetchedBy;
+    } else {
+      json[r'lastFetchedBy'] = null;
     }
-      json[r'fetchCount'] = fetchCount;
-    if (lastItemCount != null) {
-      json[r'lastItemCount'] = lastItemCount;
+      json[r'fetchCount'] = this.fetchCount;
+    if (this.lastItemCount != null) {
+      json[r'lastItemCount'] = this.lastItemCount;
+    } else {
+      json[r'lastItemCount'] = null;
     }
-    if (lastStats != null) {
-      json[r'lastStats'] = lastStats;
+    if (this.lastStats != null) {
+      json[r'lastStats'] = this.lastStats;
+    } else {
+      json[r'lastStats'] = null;
     }
-      json[r'createdAt'] = createdAt;
-      json[r'updatedAt'] = updatedAt;
+      json[r'createdAt'] = this.createdAt;
+      json[r'updatedAt'] = this.updatedAt;
     return json;
   }
 
   /// Returns a new [CreateProductFeedCopyResponseCreated] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateProductFeedCopyResponseCreated fromJson(dynamic value) {
+  static CreateProductFeedCopyResponseCreated? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "CreateProductFeedCopyResponseCreated[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "CreateProductFeedCopyResponseCreated[id]" has a null value in JSON.');
+        assert(json.containsKey(r'channel'), 'Required key "CreateProductFeedCopyResponseCreated[channel]" is missing from JSON.');
+        assert(json[r'channel'] != null, 'Required key "CreateProductFeedCopyResponseCreated[channel]" has a null value in JSON.');
+        assert(json.containsKey(r'channelLabel'), 'Required key "CreateProductFeedCopyResponseCreated[channelLabel]" is missing from JSON.');
+        assert(json[r'channelLabel'] != null, 'Required key "CreateProductFeedCopyResponseCreated[channelLabel]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "CreateProductFeedCopyResponseCreated[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreateProductFeedCopyResponseCreated[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "CreateProductFeedCopyResponseCreated[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreateProductFeedCopyResponseCreated[name]" has a null value in JSON.');
+        assert(json.containsKey(r'format'), 'Required key "CreateProductFeedCopyResponseCreated[format]" is missing from JSON.');
+        assert(json[r'format'] != null, 'Required key "CreateProductFeedCopyResponseCreated[format]" has a null value in JSON.');
+        assert(json.containsKey(r'formats'), 'Required key "CreateProductFeedCopyResponseCreated[formats]" is missing from JSON.');
+        assert(json[r'formats'] != null, 'Required key "CreateProductFeedCopyResponseCreated[formats]" has a null value in JSON.');
+        assert(json.containsKey(r'formatLabels'), 'Required key "CreateProductFeedCopyResponseCreated[formatLabels]" is missing from JSON.');
+        assert(json[r'formatLabels'] != null, 'Required key "CreateProductFeedCopyResponseCreated[formatLabels]" has a null value in JSON.');
+        assert(json.containsKey(r'enabled'), 'Required key "CreateProductFeedCopyResponseCreated[enabled]" is missing from JSON.');
+        assert(json[r'enabled'] != null, 'Required key "CreateProductFeedCopyResponseCreated[enabled]" has a null value in JSON.');
+        assert(json.containsKey(r'url'), 'Required key "CreateProductFeedCopyResponseCreated[url]" is missing from JSON.');
+        assert(json[r'url'] != null, 'Required key "CreateProductFeedCopyResponseCreated[url]" has a null value in JSON.');
+        assert(json.containsKey(r'urls'), 'Required key "CreateProductFeedCopyResponseCreated[urls]" is missing from JSON.');
+        assert(json[r'urls'] != null, 'Required key "CreateProductFeedCopyResponseCreated[urls]" has a null value in JSON.');
+        assert(json.containsKey(r'destination'), 'Required key "CreateProductFeedCopyResponseCreated[destination]" is missing from JSON.');
+        assert(json[r'destination'] != null, 'Required key "CreateProductFeedCopyResponseCreated[destination]" has a null value in JSON.');
+        assert(json.containsKey(r'recommendedSchedule'), 'Required key "CreateProductFeedCopyResponseCreated[recommendedSchedule]" is missing from JSON.');
+        assert(json[r'recommendedSchedule'] != null, 'Required key "CreateProductFeedCopyResponseCreated[recommendedSchedule]" has a null value in JSON.');
+        assert(json.containsKey(r'filters'), 'Required key "CreateProductFeedCopyResponseCreated[filters]" is missing from JSON.');
+        assert(json[r'filters'] != null, 'Required key "CreateProductFeedCopyResponseCreated[filters]" has a null value in JSON.');
+        assert(json.containsKey(r'settings'), 'Required key "CreateProductFeedCopyResponseCreated[settings]" is missing from JSON.');
+        assert(json[r'settings'] != null, 'Required key "CreateProductFeedCopyResponseCreated[settings]" has a null value in JSON.');
+        assert(json.containsKey(r'fetchCount'), 'Required key "CreateProductFeedCopyResponseCreated[fetchCount]" is missing from JSON.');
+        assert(json[r'fetchCount'] != null, 'Required key "CreateProductFeedCopyResponseCreated[fetchCount]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "CreateProductFeedCopyResponseCreated[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "CreateProductFeedCopyResponseCreated[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "CreateProductFeedCopyResponseCreated[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "CreateProductFeedCopyResponseCreated[updatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateProductFeedCopyResponseCreated(
-        id: mapValueOfType<String>(json, r'id'),
+        id: mapValueOfType<String>(json, r'id')!,
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        channel: CreateProductFeedCopyResponseCreatedChannelEnum.fromJson(json[r'channel']),
-        channelLabel: mapValueOfType<String>(json, r'channelLabel'),
-        kind: CreateProductFeedCopyResponseCreatedKindEnum.fromJson(json[r'kind']),
-        name: mapValueOfType<String>(json, r'name'),
-        format: CreateProductFeedCopyResponseCreatedFormatEnum.fromJson(json[r'format']),
+        channel: CreateProductFeedCopyResponseCreatedChannelEnum.fromJson(json[r'channel'])!,
+        channelLabel: mapValueOfType<String>(json, r'channelLabel')!,
+        kind: CreateProductFeedCopyResponseCreatedKindEnum.fromJson(json[r'kind'])!,
+        name: mapValueOfType<String>(json, r'name')!,
+        format: CreateProductFeedCopyResponseCreatedFormatEnum.fromJson(json[r'format'])!,
         formats: CreateProductFeedCopyResponseCreatedFormatsItem.listFromJson(json[r'formats']),
-        formatLabels: ListProductFeedsItemFormatLabels.fromJson(json[r'formatLabels']),
-        enabled: mapValueOfType<bool>(json, r'enabled'),
-        url: mapValueOfType<String>(json, r'url'),
-        urls: ListProductFeedsItemFormatLabels.fromJson(json[r'urls']),
-        destination: mapValueOfType<String>(json, r'destination'),
-        recommendedSchedule: mapValueOfType<String>(json, r'recommendedSchedule'),
-        filters: ListProductFeedsItemFilters.fromJson(json[r'filters']),
-        settings: CreateProductFeedCopyResponseCreatedSettings.fromJson(json[r'settings']),
+        formatLabels: ListProductFeedsItemFormatLabels.fromJson(json[r'formatLabels'])!,
+        enabled: mapValueOfType<bool>(json, r'enabled')!,
+        url: mapValueOfType<String>(json, r'url')!,
+        urls: ListProductFeedsItemFormatLabels.fromJson(json[r'urls'])!,
+        destination: mapValueOfType<String>(json, r'destination')!,
+        recommendedSchedule: mapValueOfType<String>(json, r'recommendedSchedule')!,
+        filters: ListProductFeedsItemFilters.fromJson(json[r'filters'])!,
+        settings: CreateProductFeedCopyResponseCreatedSettings.fromJson(json[r'settings'])!,
         tokenRotatedAt: mapValueOfType<String>(json, r'tokenRotatedAt'),
         previousUrlExpiresAt: mapValueOfType<String>(json, r'previousUrlExpiresAt'),
         lastFetchedAt: mapValueOfType<String>(json, r'lastFetchedAt'),
         lastFetchedBy: mapValueOfType<String>(json, r'lastFetchedBy'),
-        fetchCount: json[r'fetchCount'] == null
-          ? null
-          : num.parse(json[r'fetchCount'].toString()),
+        fetchCount: num.parse('${json[r'fetchCount']}'),
         lastItemCount: json[r'lastItemCount'] == null
-          ? null
-          : num.parse(json[r'lastItemCount'].toString()),
+            ? null
+            : num.parse('${json[r'lastItemCount']}'),
         lastStats: CreateProductFeedCopyResponseCreatedLastStats.fromJson(json[r'lastStats']),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
       );
     }
     return null;
   }
 
-  static List<CreateProductFeedCopyResponseCreated> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductFeedCopyResponseCreated.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductFeedCopyResponseCreated>[];
+  static List<CreateProductFeedCopyResponseCreated> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductFeedCopyResponseCreated>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductFeedCopyResponseCreated.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateProductFeedCopyResponseCreated> mapFromJson(dynamic json) {
     final map = <String, CreateProductFeedCopyResponseCreated>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateProductFeedCopyResponseCreated.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateProductFeedCopyResponseCreated.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateProductFeedCopyResponseCreated-objects as value to a dart map
-  static Map<String, List<CreateProductFeedCopyResponseCreated>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateProductFeedCopyResponseCreated>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateProductFeedCopyResponseCreated>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateProductFeedCopyResponseCreated.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateProductFeedCopyResponseCreated.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'channel',
+    'channelLabel',
+    'kind',
+    'name',
+    'format',
+    'formats',
+    'formatLabels',
+    'enabled',
+    'url',
+    'urls',
+    'destination',
+    'recommendedSchedule',
+    'filters',
+    'settings',
+    'fetchCount',
+    'createdAt',
+    'updatedAt',
+  };
 }
 
 
-class CreateProductFeedCopyResponseCreatedChannelEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateProductFeedCopyResponseCreatedChannelEnum._(this.value);
+enum CreateProductFeedCopyResponseCreatedChannelEnum {
+  json._(r'json'),
+  google._(r'google'),
+  csv._(r'csv'),
+  tiktok._(r'tiktok'),
+  meta._(r'meta'),
+  pinterest._(r'pinterest'),
+  bing._(r'bing'),
+  snapchat._(r'snapchat'),
+  rss._(r'rss'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateProductFeedCopyResponseCreatedChannelEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const json = CreateProductFeedCopyResponseCreatedChannelEnum._(r'json');
-  static const google = CreateProductFeedCopyResponseCreatedChannelEnum._(r'google');
-  static const csv = CreateProductFeedCopyResponseCreatedChannelEnum._(r'csv');
-  static const tiktok = CreateProductFeedCopyResponseCreatedChannelEnum._(r'tiktok');
-  static const meta = CreateProductFeedCopyResponseCreatedChannelEnum._(r'meta');
-  static const pinterest = CreateProductFeedCopyResponseCreatedChannelEnum._(r'pinterest');
-  static const bing = CreateProductFeedCopyResponseCreatedChannelEnum._(r'bing');
-  static const snapchat = CreateProductFeedCopyResponseCreatedChannelEnum._(r'snapchat');
-  static const rss = CreateProductFeedCopyResponseCreatedChannelEnum._(r'rss');
+  /// Returns the instance of [CreateProductFeedCopyResponseCreatedChannelEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateProductFeedCopyResponseCreatedChannelEnum? fromJson(dynamic value) => CreateProductFeedCopyResponseCreatedChannelEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateProductFeedCopyResponseCreatedChannelEnum].
-  static const values = <CreateProductFeedCopyResponseCreatedChannelEnum>[
-    json,
-    google,
-    csv,
-    tiktok,
-    meta,
-    pinterest,
-    bing,
-    snapchat,
-    rss,
-  ];
-
-  static CreateProductFeedCopyResponseCreatedChannelEnum fromJson(dynamic value) =>
-    CreateProductFeedCopyResponseCreatedChannelEnumTypeTransformer().decode(value);
-
-  static List<CreateProductFeedCopyResponseCreatedChannelEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductFeedCopyResponseCreatedChannelEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductFeedCopyResponseCreatedChannelEnum>[];
+  /// Returns a [List] containing instances of [CreateProductFeedCopyResponseCreatedChannelEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateProductFeedCopyResponseCreatedChannelEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductFeedCopyResponseCreatedChannelEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductFeedCopyResponseCreatedChannelEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateProductFeedCopyResponseCreatedChannelEnum] to String,
@@ -321,9 +407,10 @@ class CreateProductFeedCopyResponseCreatedChannelEnumTypeTransformer {
 
   const CreateProductFeedCopyResponseCreatedChannelEnumTypeTransformer._();
 
-  String encode(CreateProductFeedCopyResponseCreatedChannelEnum data) => data.value;
+  String encode(CreateProductFeedCopyResponseCreatedChannelEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateProductFeedCopyResponseCreatedChannelEnum.
+  /// Returns the instance of [CreateProductFeedCopyResponseCreatedChannelEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -331,9 +418,12 @@ class CreateProductFeedCopyResponseCreatedChannelEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateProductFeedCopyResponseCreatedChannelEnum decode(dynamic data, {bool allowNull}) {
+  CreateProductFeedCopyResponseCreatedChannelEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateProductFeedCopyResponseCreatedChannelEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'json': return CreateProductFeedCopyResponseCreatedChannelEnum.json;
         case r'google': return CreateProductFeedCopyResponseCreatedChannelEnum.google;
         case r'csv': return CreateProductFeedCopyResponseCreatedChannelEnum.csv;
@@ -344,7 +434,7 @@ class CreateProductFeedCopyResponseCreatedChannelEnumTypeTransformer {
         case r'snapchat': return CreateProductFeedCopyResponseCreatedChannelEnum.snapchat;
         case r'rss': return CreateProductFeedCopyResponseCreatedChannelEnum.rss;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -352,40 +442,47 @@ class CreateProductFeedCopyResponseCreatedChannelEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateProductFeedCopyResponseCreatedChannelEnumTypeTransformer] instance.
-  static CreateProductFeedCopyResponseCreatedChannelEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateProductFeedCopyResponseCreatedChannelEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateProductFeedCopyResponseCreatedKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateProductFeedCopyResponseCreatedKindEnum._(this.value);
+enum CreateProductFeedCopyResponseCreatedKindEnum {
+  marketplace._(r'marketplace'),
+  generic._(r'generic'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateProductFeedCopyResponseCreatedKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const marketplace = CreateProductFeedCopyResponseCreatedKindEnum._(r'marketplace');
-  static const generic = CreateProductFeedCopyResponseCreatedKindEnum._(r'generic');
+  /// Returns the instance of [CreateProductFeedCopyResponseCreatedKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateProductFeedCopyResponseCreatedKindEnum? fromJson(dynamic value) => CreateProductFeedCopyResponseCreatedKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateProductFeedCopyResponseCreatedKindEnum].
-  static const values = <CreateProductFeedCopyResponseCreatedKindEnum>[
-    marketplace,
-    generic,
-  ];
-
-  static CreateProductFeedCopyResponseCreatedKindEnum fromJson(dynamic value) =>
-    CreateProductFeedCopyResponseCreatedKindEnumTypeTransformer().decode(value);
-
-  static List<CreateProductFeedCopyResponseCreatedKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductFeedCopyResponseCreatedKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductFeedCopyResponseCreatedKindEnum>[];
+  /// Returns a [List] containing instances of [CreateProductFeedCopyResponseCreatedKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateProductFeedCopyResponseCreatedKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductFeedCopyResponseCreatedKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductFeedCopyResponseCreatedKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateProductFeedCopyResponseCreatedKindEnum] to String,
@@ -395,9 +492,10 @@ class CreateProductFeedCopyResponseCreatedKindEnumTypeTransformer {
 
   const CreateProductFeedCopyResponseCreatedKindEnumTypeTransformer._();
 
-  String encode(CreateProductFeedCopyResponseCreatedKindEnum data) => data.value;
+  String encode(CreateProductFeedCopyResponseCreatedKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateProductFeedCopyResponseCreatedKindEnum.
+  /// Returns the instance of [CreateProductFeedCopyResponseCreatedKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -405,13 +503,16 @@ class CreateProductFeedCopyResponseCreatedKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateProductFeedCopyResponseCreatedKindEnum decode(dynamic data, {bool allowNull}) {
+  CreateProductFeedCopyResponseCreatedKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateProductFeedCopyResponseCreatedKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'marketplace': return CreateProductFeedCopyResponseCreatedKindEnum.marketplace;
         case r'generic': return CreateProductFeedCopyResponseCreatedKindEnum.generic;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -419,46 +520,50 @@ class CreateProductFeedCopyResponseCreatedKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateProductFeedCopyResponseCreatedKindEnumTypeTransformer] instance.
-  static CreateProductFeedCopyResponseCreatedKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateProductFeedCopyResponseCreatedKindEnumTypeTransformer? _instance;
 }
 
 
 
-class CreateProductFeedCopyResponseCreatedFormatEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateProductFeedCopyResponseCreatedFormatEnum._(this.value);
+enum CreateProductFeedCopyResponseCreatedFormatEnum {
+  json._(r'json'),
+  csv._(r'csv'),
+  xml._(r'xml'),
+  tsv._(r'tsv'),
+  atom._(r'atom'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateProductFeedCopyResponseCreatedFormatEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const json = CreateProductFeedCopyResponseCreatedFormatEnum._(r'json');
-  static const csv = CreateProductFeedCopyResponseCreatedFormatEnum._(r'csv');
-  static const xml = CreateProductFeedCopyResponseCreatedFormatEnum._(r'xml');
-  static const tsv = CreateProductFeedCopyResponseCreatedFormatEnum._(r'tsv');
-  static const atom = CreateProductFeedCopyResponseCreatedFormatEnum._(r'atom');
+  /// Returns the instance of [CreateProductFeedCopyResponseCreatedFormatEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateProductFeedCopyResponseCreatedFormatEnum? fromJson(dynamic value) => CreateProductFeedCopyResponseCreatedFormatEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateProductFeedCopyResponseCreatedFormatEnum].
-  static const values = <CreateProductFeedCopyResponseCreatedFormatEnum>[
-    json,
-    csv,
-    xml,
-    tsv,
-    atom,
-  ];
-
-  static CreateProductFeedCopyResponseCreatedFormatEnum fromJson(dynamic value) =>
-    CreateProductFeedCopyResponseCreatedFormatEnumTypeTransformer().decode(value);
-
-  static List<CreateProductFeedCopyResponseCreatedFormatEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProductFeedCopyResponseCreatedFormatEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProductFeedCopyResponseCreatedFormatEnum>[];
+  /// Returns a [List] containing instances of [CreateProductFeedCopyResponseCreatedFormatEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateProductFeedCopyResponseCreatedFormatEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProductFeedCopyResponseCreatedFormatEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProductFeedCopyResponseCreatedFormatEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateProductFeedCopyResponseCreatedFormatEnum] to String,
@@ -468,9 +573,10 @@ class CreateProductFeedCopyResponseCreatedFormatEnumTypeTransformer {
 
   const CreateProductFeedCopyResponseCreatedFormatEnumTypeTransformer._();
 
-  String encode(CreateProductFeedCopyResponseCreatedFormatEnum data) => data.value;
+  String encode(CreateProductFeedCopyResponseCreatedFormatEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateProductFeedCopyResponseCreatedFormatEnum.
+  /// Returns the instance of [CreateProductFeedCopyResponseCreatedFormatEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -478,16 +584,19 @@ class CreateProductFeedCopyResponseCreatedFormatEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateProductFeedCopyResponseCreatedFormatEnum decode(dynamic data, {bool allowNull}) {
+  CreateProductFeedCopyResponseCreatedFormatEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateProductFeedCopyResponseCreatedFormatEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'json': return CreateProductFeedCopyResponseCreatedFormatEnum.json;
         case r'csv': return CreateProductFeedCopyResponseCreatedFormatEnum.csv;
         case r'xml': return CreateProductFeedCopyResponseCreatedFormatEnum.xml;
         case r'tsv': return CreateProductFeedCopyResponseCreatedFormatEnum.tsv;
         case r'atom': return CreateProductFeedCopyResponseCreatedFormatEnum.atom;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -495,8 +604,8 @@ class CreateProductFeedCopyResponseCreatedFormatEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateProductFeedCopyResponseCreatedFormatEnumTypeTransformer] instance.
-  static CreateProductFeedCopyResponseCreatedFormatEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateProductFeedCopyResponseCreatedFormatEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -16,55 +16,63 @@ class ListVaultMarketShareCardsItemChange {
     this.bps,
     this.since,
     this.sinceAt,
-    @required this.state,
+    required this.state,
     this.side,
   });
 
-  num bps;
+  num? bps;
 
   /// What the % is measured from.
-  ListVaultMarketShareCardsItemChangeSinceEnum since;
+  ListVaultMarketShareCardsItemChangeSinceEnum? since;
 
-  String sinceAt;
+  String? sinceAt;
 
   ListVaultMarketShareCardsItemChangeStateEnum state;
 
-  ListVaultMarketShareCardsItemChangeSideEnum side;
+  ListVaultMarketShareCardsItemChangeSideEnum? side;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListVaultMarketShareCardsItemChange &&
-     other.bps == bps &&
-     other.since == since &&
-     other.sinceAt == sinceAt &&
-     other.state == state &&
-     other.side == side;
+    other.bps == bps &&
+    other.since == since &&
+    other.sinceAt == sinceAt &&
+    other.state == state &&
+    other.side == side;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (bps == null ? 0 : bps.hashCode) +
-    (since == null ? 0 : since.hashCode) +
-    (sinceAt == null ? 0 : sinceAt.hashCode) +
-    (state == null ? 0 : state.hashCode) +
-    (side == null ? 0 : side.hashCode);
+    // ignore: unnecessary_parenthesis
+    (bps == null ? 0 : bps!.hashCode) +
+    (since == null ? 0 : since!.hashCode) +
+    (sinceAt == null ? 0 : sinceAt!.hashCode) +
+    (state.hashCode) +
+    (side == null ? 0 : side!.hashCode);
 
   @override
   String toString() => 'ListVaultMarketShareCardsItemChange[bps=$bps, since=$since, sinceAt=$sinceAt, state=$state, side=$side]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (bps != null) {
-      json[r'bps'] = bps;
+    if (this.bps != null) {
+      json[r'bps'] = this.bps;
+    } else {
+      json[r'bps'] = null;
     }
-    if (since != null) {
-      json[r'since'] = since;
+    if (this.since != null) {
+      json[r'since'] = this.since;
+    } else {
+      json[r'since'] = null;
     }
-    if (sinceAt != null) {
-      json[r'sinceAt'] = sinceAt;
+    if (this.sinceAt != null) {
+      json[r'sinceAt'] = this.sinceAt;
+    } else {
+      json[r'sinceAt'] = null;
     }
-      json[r'state'] = state;
-    if (side != null) {
-      json[r'side'] = side;
+      json[r'state'] = this.state;
+    if (this.side != null) {
+      json[r'side'] = this.side;
+    } else {
+      json[r'side'] = null;
     }
     return json;
   }
@@ -72,88 +80,116 @@ class ListVaultMarketShareCardsItemChange {
   /// Returns a new [ListVaultMarketShareCardsItemChange] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListVaultMarketShareCardsItemChange fromJson(dynamic value) {
+  static ListVaultMarketShareCardsItemChange? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'state'), 'Required key "ListVaultMarketShareCardsItemChange[state]" is missing from JSON.');
+        assert(json[r'state'] != null, 'Required key "ListVaultMarketShareCardsItemChange[state]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListVaultMarketShareCardsItemChange(
         bps: json[r'bps'] == null
-          ? null
-          : num.parse(json[r'bps'].toString()),
+            ? null
+            : num.parse('${json[r'bps']}'),
         since: ListVaultMarketShareCardsItemChangeSinceEnum.fromJson(json[r'since']),
         sinceAt: mapValueOfType<String>(json, r'sinceAt'),
-        state: ListVaultMarketShareCardsItemChangeStateEnum.fromJson(json[r'state']),
+        state: ListVaultMarketShareCardsItemChangeStateEnum.fromJson(json[r'state'])!,
         side: ListVaultMarketShareCardsItemChangeSideEnum.fromJson(json[r'side']),
       );
     }
     return null;
   }
 
-  static List<ListVaultMarketShareCardsItemChange> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketShareCardsItemChange.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketShareCardsItemChange>[];
+  static List<ListVaultMarketShareCardsItemChange> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketShareCardsItemChange>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketShareCardsItemChange.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListVaultMarketShareCardsItemChange> mapFromJson(dynamic json) {
     final map = <String, ListVaultMarketShareCardsItemChange>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListVaultMarketShareCardsItemChange.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListVaultMarketShareCardsItemChange.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListVaultMarketShareCardsItemChange-objects as value to a dart map
-  static Map<String, List<ListVaultMarketShareCardsItemChange>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListVaultMarketShareCardsItemChange>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListVaultMarketShareCardsItemChange>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListVaultMarketShareCardsItemChange.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListVaultMarketShareCardsItemChange.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'state',
+  };
 }
 
 /// What the % is measured from.
-class ListVaultMarketShareCardsItemChangeSinceEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketShareCardsItemChangeSinceEnum._(this.value);
+enum ListVaultMarketShareCardsItemChangeSinceEnum {
+  fill._(r'fill'),
+  entry._(r'entry'),
+  cost._(r'cost'),
+  inception._(r'inception'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketShareCardsItemChangeSinceEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const fill = ListVaultMarketShareCardsItemChangeSinceEnum._(r'fill');
-  static const entry = ListVaultMarketShareCardsItemChangeSinceEnum._(r'entry');
-  static const cost = ListVaultMarketShareCardsItemChangeSinceEnum._(r'cost');
-  static const inception = ListVaultMarketShareCardsItemChangeSinceEnum._(r'inception');
+  /// Returns the instance of [ListVaultMarketShareCardsItemChangeSinceEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketShareCardsItemChangeSinceEnum? fromJson(dynamic value) => ListVaultMarketShareCardsItemChangeSinceEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketShareCardsItemChangeSinceEnum].
-  static const values = <ListVaultMarketShareCardsItemChangeSinceEnum>[
-    fill,
-    entry,
-    cost,
-    inception,
-  ];
-
-  static ListVaultMarketShareCardsItemChangeSinceEnum fromJson(dynamic value) =>
-    ListVaultMarketShareCardsItemChangeSinceEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketShareCardsItemChangeSinceEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketShareCardsItemChangeSinceEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketShareCardsItemChangeSinceEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketShareCardsItemChangeSinceEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketShareCardsItemChangeSinceEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketShareCardsItemChangeSinceEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketShareCardsItemChangeSinceEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketShareCardsItemChangeSinceEnum] to String,
@@ -163,9 +199,10 @@ class ListVaultMarketShareCardsItemChangeSinceEnumTypeTransformer {
 
   const ListVaultMarketShareCardsItemChangeSinceEnumTypeTransformer._();
 
-  String encode(ListVaultMarketShareCardsItemChangeSinceEnum data) => data.value;
+  String encode(ListVaultMarketShareCardsItemChangeSinceEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketShareCardsItemChangeSinceEnum.
+  /// Returns the instance of [ListVaultMarketShareCardsItemChangeSinceEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -173,15 +210,18 @@ class ListVaultMarketShareCardsItemChangeSinceEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketShareCardsItemChangeSinceEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketShareCardsItemChangeSinceEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketShareCardsItemChangeSinceEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'fill': return ListVaultMarketShareCardsItemChangeSinceEnum.fill;
         case r'entry': return ListVaultMarketShareCardsItemChangeSinceEnum.entry;
         case r'cost': return ListVaultMarketShareCardsItemChangeSinceEnum.cost;
         case r'inception': return ListVaultMarketShareCardsItemChangeSinceEnum.inception;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -189,48 +229,51 @@ class ListVaultMarketShareCardsItemChangeSinceEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketShareCardsItemChangeSinceEnumTypeTransformer] instance.
-  static ListVaultMarketShareCardsItemChangeSinceEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketShareCardsItemChangeSinceEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketShareCardsItemChangeStateEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketShareCardsItemChangeStateEnum._(this.value);
+enum ListVaultMarketShareCardsItemChangeStateEnum {
+  live._(r'live'),
+  open._(r'open'),
+  closed._(r'closed'),
+  sold._(r'sold'),
+  held._(r'held'),
+  gone._(r'gone'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketShareCardsItemChangeStateEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const live = ListVaultMarketShareCardsItemChangeStateEnum._(r'live');
-  static const open = ListVaultMarketShareCardsItemChangeStateEnum._(r'open');
-  static const closed = ListVaultMarketShareCardsItemChangeStateEnum._(r'closed');
-  static const sold = ListVaultMarketShareCardsItemChangeStateEnum._(r'sold');
-  static const held = ListVaultMarketShareCardsItemChangeStateEnum._(r'held');
-  static const gone = ListVaultMarketShareCardsItemChangeStateEnum._(r'gone');
+  /// Returns the instance of [ListVaultMarketShareCardsItemChangeStateEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketShareCardsItemChangeStateEnum? fromJson(dynamic value) => ListVaultMarketShareCardsItemChangeStateEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketShareCardsItemChangeStateEnum].
-  static const values = <ListVaultMarketShareCardsItemChangeStateEnum>[
-    live,
-    open,
-    closed,
-    sold,
-    held,
-    gone,
-  ];
-
-  static ListVaultMarketShareCardsItemChangeStateEnum fromJson(dynamic value) =>
-    ListVaultMarketShareCardsItemChangeStateEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketShareCardsItemChangeStateEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketShareCardsItemChangeStateEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketShareCardsItemChangeStateEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketShareCardsItemChangeStateEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketShareCardsItemChangeStateEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketShareCardsItemChangeStateEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketShareCardsItemChangeStateEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketShareCardsItemChangeStateEnum] to String,
@@ -240,9 +283,10 @@ class ListVaultMarketShareCardsItemChangeStateEnumTypeTransformer {
 
   const ListVaultMarketShareCardsItemChangeStateEnumTypeTransformer._();
 
-  String encode(ListVaultMarketShareCardsItemChangeStateEnum data) => data.value;
+  String encode(ListVaultMarketShareCardsItemChangeStateEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketShareCardsItemChangeStateEnum.
+  /// Returns the instance of [ListVaultMarketShareCardsItemChangeStateEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -250,9 +294,12 @@ class ListVaultMarketShareCardsItemChangeStateEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketShareCardsItemChangeStateEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketShareCardsItemChangeStateEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketShareCardsItemChangeStateEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'live': return ListVaultMarketShareCardsItemChangeStateEnum.live;
         case r'open': return ListVaultMarketShareCardsItemChangeStateEnum.open;
         case r'closed': return ListVaultMarketShareCardsItemChangeStateEnum.closed;
@@ -260,7 +307,7 @@ class ListVaultMarketShareCardsItemChangeStateEnumTypeTransformer {
         case r'held': return ListVaultMarketShareCardsItemChangeStateEnum.held;
         case r'gone': return ListVaultMarketShareCardsItemChangeStateEnum.gone;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -268,42 +315,48 @@ class ListVaultMarketShareCardsItemChangeStateEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketShareCardsItemChangeStateEnumTypeTransformer] instance.
-  static ListVaultMarketShareCardsItemChangeStateEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketShareCardsItemChangeStateEnumTypeTransformer? _instance;
 }
 
 
 
-class ListVaultMarketShareCardsItemChangeSideEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListVaultMarketShareCardsItemChangeSideEnum._(this.value);
+enum ListVaultMarketShareCardsItemChangeSideEnum {
+  short._(r'short'),
+  long._(r'long'),
+  own._(r'own'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListVaultMarketShareCardsItemChangeSideEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const short = ListVaultMarketShareCardsItemChangeSideEnum._(r'short');
-  static const long = ListVaultMarketShareCardsItemChangeSideEnum._(r'long');
-  static const own = ListVaultMarketShareCardsItemChangeSideEnum._(r'own');
+  /// Returns the instance of [ListVaultMarketShareCardsItemChangeSideEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListVaultMarketShareCardsItemChangeSideEnum? fromJson(dynamic value) => ListVaultMarketShareCardsItemChangeSideEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListVaultMarketShareCardsItemChangeSideEnum].
-  static const values = <ListVaultMarketShareCardsItemChangeSideEnum>[
-    short,
-    long,
-    own,
-  ];
-
-  static ListVaultMarketShareCardsItemChangeSideEnum fromJson(dynamic value) =>
-    ListVaultMarketShareCardsItemChangeSideEnumTypeTransformer().decode(value);
-
-  static List<ListVaultMarketShareCardsItemChangeSideEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListVaultMarketShareCardsItemChangeSideEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListVaultMarketShareCardsItemChangeSideEnum>[];
+  /// Returns a [List] containing instances of [ListVaultMarketShareCardsItemChangeSideEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListVaultMarketShareCardsItemChangeSideEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListVaultMarketShareCardsItemChangeSideEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListVaultMarketShareCardsItemChangeSideEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListVaultMarketShareCardsItemChangeSideEnum] to String,
@@ -313,9 +366,10 @@ class ListVaultMarketShareCardsItemChangeSideEnumTypeTransformer {
 
   const ListVaultMarketShareCardsItemChangeSideEnumTypeTransformer._();
 
-  String encode(ListVaultMarketShareCardsItemChangeSideEnum data) => data.value;
+  String encode(ListVaultMarketShareCardsItemChangeSideEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListVaultMarketShareCardsItemChangeSideEnum.
+  /// Returns the instance of [ListVaultMarketShareCardsItemChangeSideEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -323,14 +377,17 @@ class ListVaultMarketShareCardsItemChangeSideEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListVaultMarketShareCardsItemChangeSideEnum decode(dynamic data, {bool allowNull}) {
+  ListVaultMarketShareCardsItemChangeSideEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListVaultMarketShareCardsItemChangeSideEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'short': return ListVaultMarketShareCardsItemChangeSideEnum.short;
         case r'long': return ListVaultMarketShareCardsItemChangeSideEnum.long;
         case r'own': return ListVaultMarketShareCardsItemChangeSideEnum.own;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -338,8 +395,8 @@ class ListVaultMarketShareCardsItemChangeSideEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListVaultMarketShareCardsItemChangeSideEnumTypeTransformer] instance.
-  static ListVaultMarketShareCardsItemChangeSideEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListVaultMarketShareCardsItemChangeSideEnumTypeTransformer? _instance;
 }
 
 

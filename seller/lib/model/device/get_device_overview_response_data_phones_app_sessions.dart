@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,104 +13,137 @@ part of openapi.api;
 class GetDeviceOverviewResponseDataPhonesAppSessions {
   /// Returns a new [GetDeviceOverviewResponseDataPhonesAppSessions] instance.
   GetDeviceOverviewResponseDataPhonesAppSessions({
-    @required this.id,
-    @required this.device,
+    required this.id,
+    required this.device,
     this.location,
     this.lastActiveAt,
-    @required this.isCurrent,
+    required this.isCurrent,
   });
 
   String id;
 
   String device;
 
-  String location;
+  String? location;
 
-  String lastActiveAt;
+  String? lastActiveAt;
 
   bool isCurrent;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetDeviceOverviewResponseDataPhonesAppSessions &&
-     other.id == id &&
-     other.device == device &&
-     other.location == location &&
-     other.lastActiveAt == lastActiveAt &&
-     other.isCurrent == isCurrent;
+    other.id == id &&
+    other.device == device &&
+    other.location == location &&
+    other.lastActiveAt == lastActiveAt &&
+    other.isCurrent == isCurrent;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (device == null ? 0 : device.hashCode) +
-    (location == null ? 0 : location.hashCode) +
-    (lastActiveAt == null ? 0 : lastActiveAt.hashCode) +
-    (isCurrent == null ? 0 : isCurrent.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (device.hashCode) +
+    (location == null ? 0 : location!.hashCode) +
+    (lastActiveAt == null ? 0 : lastActiveAt!.hashCode) +
+    (isCurrent.hashCode);
 
   @override
   String toString() => 'GetDeviceOverviewResponseDataPhonesAppSessions[id=$id, device=$device, location=$location, lastActiveAt=$lastActiveAt, isCurrent=$isCurrent]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'device'] = device;
-    if (location != null) {
-      json[r'location'] = location;
+      json[r'id'] = this.id;
+      json[r'device'] = this.device;
+    if (this.location != null) {
+      json[r'location'] = this.location;
+    } else {
+      json[r'location'] = null;
     }
-    if (lastActiveAt != null) {
-      json[r'lastActiveAt'] = lastActiveAt;
+    if (this.lastActiveAt != null) {
+      json[r'lastActiveAt'] = this.lastActiveAt;
+    } else {
+      json[r'lastActiveAt'] = null;
     }
-      json[r'isCurrent'] = isCurrent;
+      json[r'isCurrent'] = this.isCurrent;
     return json;
   }
 
   /// Returns a new [GetDeviceOverviewResponseDataPhonesAppSessions] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetDeviceOverviewResponseDataPhonesAppSessions fromJson(dynamic value) {
+  static GetDeviceOverviewResponseDataPhonesAppSessions? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetDeviceOverviewResponseDataPhonesAppSessions[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetDeviceOverviewResponseDataPhonesAppSessions[id]" has a null value in JSON.');
+        assert(json.containsKey(r'device'), 'Required key "GetDeviceOverviewResponseDataPhonesAppSessions[device]" is missing from JSON.');
+        assert(json[r'device'] != null, 'Required key "GetDeviceOverviewResponseDataPhonesAppSessions[device]" has a null value in JSON.');
+        assert(json.containsKey(r'isCurrent'), 'Required key "GetDeviceOverviewResponseDataPhonesAppSessions[isCurrent]" is missing from JSON.');
+        assert(json[r'isCurrent'] != null, 'Required key "GetDeviceOverviewResponseDataPhonesAppSessions[isCurrent]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetDeviceOverviewResponseDataPhonesAppSessions(
-        id: mapValueOfType<String>(json, r'id'),
-        device: mapValueOfType<String>(json, r'device'),
+        id: mapValueOfType<String>(json, r'id')!,
+        device: mapValueOfType<String>(json, r'device')!,
         location: mapValueOfType<String>(json, r'location'),
         lastActiveAt: mapValueOfType<String>(json, r'lastActiveAt'),
-        isCurrent: mapValueOfType<bool>(json, r'isCurrent'),
+        isCurrent: mapValueOfType<bool>(json, r'isCurrent')!,
       );
     }
     return null;
   }
 
-  static List<GetDeviceOverviewResponseDataPhonesAppSessions> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetDeviceOverviewResponseDataPhonesAppSessions.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetDeviceOverviewResponseDataPhonesAppSessions>[];
+  static List<GetDeviceOverviewResponseDataPhonesAppSessions> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetDeviceOverviewResponseDataPhonesAppSessions>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetDeviceOverviewResponseDataPhonesAppSessions.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetDeviceOverviewResponseDataPhonesAppSessions> mapFromJson(dynamic json) {
     final map = <String, GetDeviceOverviewResponseDataPhonesAppSessions>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetDeviceOverviewResponseDataPhonesAppSessions.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetDeviceOverviewResponseDataPhonesAppSessions.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetDeviceOverviewResponseDataPhonesAppSessions-objects as value to a dart map
-  static Map<String, List<GetDeviceOverviewResponseDataPhonesAppSessions>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetDeviceOverviewResponseDataPhonesAppSessions>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetDeviceOverviewResponseDataPhonesAppSessions>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetDeviceOverviewResponseDataPhonesAppSessions.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetDeviceOverviewResponseDataPhonesAppSessions.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'device',
+    'isCurrent',
+  };
 }
 

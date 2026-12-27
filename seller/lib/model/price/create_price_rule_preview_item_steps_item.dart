@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class CreatePriceRulePreviewItemStepsItem {
   /// Returns a new [CreatePriceRulePreviewItemStepsItem] instance.
   CreatePriceRulePreviewItemStepsItem({
-    @required this.kind,
+    required this.kind,
     this.primaryPlatform,
     this.primaryNet,
-    @required this.value,
+    required this.value,
     this.from,
     this.to,
     this.rate,
@@ -30,102 +30,184 @@ class CreatePriceRulePreviewItemStepsItem {
 
   String kind;
 
-  String primaryPlatform;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? primaryPlatform;
 
-  num primaryNet;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? primaryNet;
 
   num value;
 
-  String from;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? from;
 
-  String to;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? to;
 
-  num rate;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? rate;
 
-  num bufferPercent;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? bufferPercent;
 
-  num percent;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? percent;
 
-  num amount;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? amount;
 
-  CreatePriceRulePreviewItemStepsItemModeEnum mode;
+  CreatePriceRulePreviewItemStepsItemModeEnum? mode;
 
-  num floor;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? floor;
 
-  num ceiling;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? ceiling;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreatePriceRulePreviewItemStepsItem &&
-     other.kind == kind &&
-     other.primaryPlatform == primaryPlatform &&
-     other.primaryNet == primaryNet &&
-     other.value == value &&
-     other.from == from &&
-     other.to == to &&
-     other.rate == rate &&
-     other.bufferPercent == bufferPercent &&
-     other.percent == percent &&
-     other.amount == amount &&
-     other.mode == mode &&
-     other.floor == floor &&
-     other.ceiling == ceiling;
+    other.kind == kind &&
+    other.primaryPlatform == primaryPlatform &&
+    other.primaryNet == primaryNet &&
+    other.value == value &&
+    other.from == from &&
+    other.to == to &&
+    other.rate == rate &&
+    other.bufferPercent == bufferPercent &&
+    other.percent == percent &&
+    other.amount == amount &&
+    other.mode == mode &&
+    other.floor == floor &&
+    other.ceiling == ceiling;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (kind == null ? 0 : kind.hashCode) +
-    (primaryPlatform == null ? 0 : primaryPlatform.hashCode) +
-    (primaryNet == null ? 0 : primaryNet.hashCode) +
-    (value == null ? 0 : value.hashCode) +
-    (from == null ? 0 : from.hashCode) +
-    (to == null ? 0 : to.hashCode) +
-    (rate == null ? 0 : rate.hashCode) +
-    (bufferPercent == null ? 0 : bufferPercent.hashCode) +
-    (percent == null ? 0 : percent.hashCode) +
-    (amount == null ? 0 : amount.hashCode) +
-    (mode == null ? 0 : mode.hashCode) +
-    (floor == null ? 0 : floor.hashCode) +
-    (ceiling == null ? 0 : ceiling.hashCode);
+    // ignore: unnecessary_parenthesis
+    (kind.hashCode) +
+    (primaryPlatform == null ? 0 : primaryPlatform!.hashCode) +
+    (primaryNet == null ? 0 : primaryNet!.hashCode) +
+    (value.hashCode) +
+    (from == null ? 0 : from!.hashCode) +
+    (to == null ? 0 : to!.hashCode) +
+    (rate == null ? 0 : rate!.hashCode) +
+    (bufferPercent == null ? 0 : bufferPercent!.hashCode) +
+    (percent == null ? 0 : percent!.hashCode) +
+    (amount == null ? 0 : amount!.hashCode) +
+    (mode == null ? 0 : mode!.hashCode) +
+    (floor == null ? 0 : floor!.hashCode) +
+    (ceiling == null ? 0 : ceiling!.hashCode);
 
   @override
   String toString() => 'CreatePriceRulePreviewItemStepsItem[kind=$kind, primaryPlatform=$primaryPlatform, primaryNet=$primaryNet, value=$value, from=$from, to=$to, rate=$rate, bufferPercent=$bufferPercent, percent=$percent, amount=$amount, mode=$mode, floor=$floor, ceiling=$ceiling]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'kind'] = kind;
-    if (primaryPlatform != null) {
-      json[r'primaryPlatform'] = primaryPlatform;
+      json[r'kind'] = this.kind;
+    if (this.primaryPlatform != null) {
+      json[r'primaryPlatform'] = this.primaryPlatform;
+    } else {
+      json[r'primaryPlatform'] = null;
     }
-    if (primaryNet != null) {
-      json[r'primaryNet'] = primaryNet;
+    if (this.primaryNet != null) {
+      json[r'primaryNet'] = this.primaryNet;
+    } else {
+      json[r'primaryNet'] = null;
     }
-      json[r'value'] = value;
-    if (from != null) {
-      json[r'from'] = from;
+      json[r'value'] = this.value;
+    if (this.from != null) {
+      json[r'from'] = this.from;
+    } else {
+      json[r'from'] = null;
     }
-    if (to != null) {
-      json[r'to'] = to;
+    if (this.to != null) {
+      json[r'to'] = this.to;
+    } else {
+      json[r'to'] = null;
     }
-    if (rate != null) {
-      json[r'rate'] = rate;
+    if (this.rate != null) {
+      json[r'rate'] = this.rate;
+    } else {
+      json[r'rate'] = null;
     }
-    if (bufferPercent != null) {
-      json[r'bufferPercent'] = bufferPercent;
+    if (this.bufferPercent != null) {
+      json[r'bufferPercent'] = this.bufferPercent;
+    } else {
+      json[r'bufferPercent'] = null;
     }
-    if (percent != null) {
-      json[r'percent'] = percent;
+    if (this.percent != null) {
+      json[r'percent'] = this.percent;
+    } else {
+      json[r'percent'] = null;
     }
-    if (amount != null) {
-      json[r'amount'] = amount;
+    if (this.amount != null) {
+      json[r'amount'] = this.amount;
+    } else {
+      json[r'amount'] = null;
     }
-    if (mode != null) {
-      json[r'mode'] = mode;
+    if (this.mode != null) {
+      json[r'mode'] = this.mode;
+    } else {
+      json[r'mode'] = null;
     }
-    if (floor != null) {
-      json[r'floor'] = floor;
+    if (this.floor != null) {
+      json[r'floor'] = this.floor;
+    } else {
+      json[r'floor'] = null;
     }
-    if (ceiling != null) {
-      json[r'ceiling'] = ceiling;
+    if (this.ceiling != null) {
+      json[r'ceiling'] = this.ceiling;
+    } else {
+      json[r'ceiling'] = null;
     }
     return json;
   }
@@ -133,110 +215,139 @@ class CreatePriceRulePreviewItemStepsItem {
   /// Returns a new [CreatePriceRulePreviewItemStepsItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreatePriceRulePreviewItemStepsItem fromJson(dynamic value) {
+  static CreatePriceRulePreviewItemStepsItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'kind'), 'Required key "CreatePriceRulePreviewItemStepsItem[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "CreatePriceRulePreviewItemStepsItem[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'value'), 'Required key "CreatePriceRulePreviewItemStepsItem[value]" is missing from JSON.');
+        assert(json[r'value'] != null, 'Required key "CreatePriceRulePreviewItemStepsItem[value]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreatePriceRulePreviewItemStepsItem(
-        kind: mapValueOfType<String>(json, r'kind'),
+        kind: mapValueOfType<String>(json, r'kind')!,
         primaryPlatform: mapValueOfType<String>(json, r'primaryPlatform'),
         primaryNet: json[r'primaryNet'] == null
-          ? null
-          : num.parse(json[r'primaryNet'].toString()),
-        value: json[r'value'] == null
-          ? null
-          : num.parse(json[r'value'].toString()),
+            ? null
+            : num.parse('${json[r'primaryNet']}'),
+        value: num.parse('${json[r'value']}'),
         from: mapValueOfType<String>(json, r'from'),
         to: mapValueOfType<String>(json, r'to'),
         rate: json[r'rate'] == null
-          ? null
-          : num.parse(json[r'rate'].toString()),
+            ? null
+            : num.parse('${json[r'rate']}'),
         bufferPercent: json[r'bufferPercent'] == null
-          ? null
-          : num.parse(json[r'bufferPercent'].toString()),
+            ? null
+            : num.parse('${json[r'bufferPercent']}'),
         percent: json[r'percent'] == null
-          ? null
-          : num.parse(json[r'percent'].toString()),
+            ? null
+            : num.parse('${json[r'percent']}'),
         amount: json[r'amount'] == null
-          ? null
-          : num.parse(json[r'amount'].toString()),
+            ? null
+            : num.parse('${json[r'amount']}'),
         mode: CreatePriceRulePreviewItemStepsItemModeEnum.fromJson(json[r'mode']),
         floor: json[r'floor'] == null
-          ? null
-          : num.parse(json[r'floor'].toString()),
+            ? null
+            : num.parse('${json[r'floor']}'),
         ceiling: json[r'ceiling'] == null
-          ? null
-          : num.parse(json[r'ceiling'].toString()),
+            ? null
+            : num.parse('${json[r'ceiling']}'),
       );
     }
     return null;
   }
 
-  static List<CreatePriceRulePreviewItemStepsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePriceRulePreviewItemStepsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePriceRulePreviewItemStepsItem>[];
+  static List<CreatePriceRulePreviewItemStepsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePriceRulePreviewItemStepsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePriceRulePreviewItemStepsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreatePriceRulePreviewItemStepsItem> mapFromJson(dynamic json) {
     final map = <String, CreatePriceRulePreviewItemStepsItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreatePriceRulePreviewItemStepsItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreatePriceRulePreviewItemStepsItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreatePriceRulePreviewItemStepsItem-objects as value to a dart map
-  static Map<String, List<CreatePriceRulePreviewItemStepsItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreatePriceRulePreviewItemStepsItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreatePriceRulePreviewItemStepsItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreatePriceRulePreviewItemStepsItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreatePriceRulePreviewItemStepsItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'kind',
+    'value',
+  };
 }
 
 
-class CreatePriceRulePreviewItemStepsItemModeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreatePriceRulePreviewItemStepsItemModeEnum._(this.value);
+enum CreatePriceRulePreviewItemStepsItemModeEnum {
+  none._(r'none'),
+  n99._(r'99'),
+  n95._(r'95'),
+  whole._(r'whole'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreatePriceRulePreviewItemStepsItemModeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const none = CreatePriceRulePreviewItemStepsItemModeEnum._(r'none');
-  static const n99 = CreatePriceRulePreviewItemStepsItemModeEnum._(r'99');
-  static const n95 = CreatePriceRulePreviewItemStepsItemModeEnum._(r'95');
-  static const whole = CreatePriceRulePreviewItemStepsItemModeEnum._(r'whole');
+  /// Returns the instance of [CreatePriceRulePreviewItemStepsItemModeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreatePriceRulePreviewItemStepsItemModeEnum? fromJson(dynamic value) => CreatePriceRulePreviewItemStepsItemModeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreatePriceRulePreviewItemStepsItemModeEnum].
-  static const values = <CreatePriceRulePreviewItemStepsItemModeEnum>[
-    none,
-    n99,
-    n95,
-    whole,
-  ];
-
-  static CreatePriceRulePreviewItemStepsItemModeEnum fromJson(dynamic value) =>
-    CreatePriceRulePreviewItemStepsItemModeEnumTypeTransformer().decode(value);
-
-  static List<CreatePriceRulePreviewItemStepsItemModeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreatePriceRulePreviewItemStepsItemModeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreatePriceRulePreviewItemStepsItemModeEnum>[];
+  /// Returns a [List] containing instances of [CreatePriceRulePreviewItemStepsItemModeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreatePriceRulePreviewItemStepsItemModeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreatePriceRulePreviewItemStepsItemModeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreatePriceRulePreviewItemStepsItemModeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreatePriceRulePreviewItemStepsItemModeEnum] to String,
@@ -246,9 +357,10 @@ class CreatePriceRulePreviewItemStepsItemModeEnumTypeTransformer {
 
   const CreatePriceRulePreviewItemStepsItemModeEnumTypeTransformer._();
 
-  String encode(CreatePriceRulePreviewItemStepsItemModeEnum data) => data.value;
+  String encode(CreatePriceRulePreviewItemStepsItemModeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreatePriceRulePreviewItemStepsItemModeEnum.
+  /// Returns the instance of [CreatePriceRulePreviewItemStepsItemModeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -256,15 +368,18 @@ class CreatePriceRulePreviewItemStepsItemModeEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreatePriceRulePreviewItemStepsItemModeEnum decode(dynamic data, {bool allowNull}) {
+  CreatePriceRulePreviewItemStepsItemModeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreatePriceRulePreviewItemStepsItemModeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'none': return CreatePriceRulePreviewItemStepsItemModeEnum.none;
         case r'99': return CreatePriceRulePreviewItemStepsItemModeEnum.n99;
         case r'95': return CreatePriceRulePreviewItemStepsItemModeEnum.n95;
         case r'whole': return CreatePriceRulePreviewItemStepsItemModeEnum.whole;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -272,8 +387,8 @@ class CreatePriceRulePreviewItemStepsItemModeEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreatePriceRulePreviewItemStepsItemModeEnumTypeTransformer] instance.
-  static CreatePriceRulePreviewItemStepsItemModeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreatePriceRulePreviewItemStepsItemModeEnumTypeTransformer? _instance;
 }
 
 

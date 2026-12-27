@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class GetVaultMarketFeeQuoteResponseMaker {
   /// Returns a new [GetVaultMarketFeeQuoteResponseMaker] instance.
   GetVaultMarketFeeQuoteResponseMaker({
-    @required this.role,
-    @required this.program,
-    @required this.rateBps,
-    @required this.trimCents,
-    @required this.perUnitCents,
-    @required this.totalCents,
+    required this.role,
+    required this.program,
+    required this.rateBps,
+    required this.trimCents,
+    required this.perUnitCents,
+    required this.totalCents,
   });
 
   GetVaultMarketFeeQuoteResponseMakerRoleEnum role;
@@ -36,125 +36,162 @@ class GetVaultMarketFeeQuoteResponseMaker {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketFeeQuoteResponseMaker &&
-     other.role == role &&
-     other.program == program &&
-     other.rateBps == rateBps &&
-     other.trimCents == trimCents &&
-     other.perUnitCents == perUnitCents &&
-     other.totalCents == totalCents;
+    other.role == role &&
+    other.program == program &&
+    other.rateBps == rateBps &&
+    other.trimCents == trimCents &&
+    other.perUnitCents == perUnitCents &&
+    other.totalCents == totalCents;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (role == null ? 0 : role.hashCode) +
-    (program == null ? 0 : program.hashCode) +
-    (rateBps == null ? 0 : rateBps.hashCode) +
-    (trimCents == null ? 0 : trimCents.hashCode) +
-    (perUnitCents == null ? 0 : perUnitCents.hashCode) +
-    (totalCents == null ? 0 : totalCents.hashCode);
+    // ignore: unnecessary_parenthesis
+    (role.hashCode) +
+    (program.hashCode) +
+    (rateBps.hashCode) +
+    (trimCents.hashCode) +
+    (perUnitCents.hashCode) +
+    (totalCents.hashCode);
 
   @override
   String toString() => 'GetVaultMarketFeeQuoteResponseMaker[role=$role, program=$program, rateBps=$rateBps, trimCents=$trimCents, perUnitCents=$perUnitCents, totalCents=$totalCents]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'role'] = role;
-      json[r'program'] = program;
-      json[r'rateBps'] = rateBps;
-      json[r'trimCents'] = trimCents;
-      json[r'perUnitCents'] = perUnitCents;
-      json[r'totalCents'] = totalCents;
+      json[r'role'] = this.role;
+      json[r'program'] = this.program;
+      json[r'rateBps'] = this.rateBps;
+      json[r'trimCents'] = this.trimCents;
+      json[r'perUnitCents'] = this.perUnitCents;
+      json[r'totalCents'] = this.totalCents;
     return json;
   }
 
   /// Returns a new [GetVaultMarketFeeQuoteResponseMaker] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketFeeQuoteResponseMaker fromJson(dynamic value) {
+  static GetVaultMarketFeeQuoteResponseMaker? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'role'), 'Required key "GetVaultMarketFeeQuoteResponseMaker[role]" is missing from JSON.');
+        assert(json[r'role'] != null, 'Required key "GetVaultMarketFeeQuoteResponseMaker[role]" has a null value in JSON.');
+        assert(json.containsKey(r'program'), 'Required key "GetVaultMarketFeeQuoteResponseMaker[program]" is missing from JSON.');
+        assert(json[r'program'] != null, 'Required key "GetVaultMarketFeeQuoteResponseMaker[program]" has a null value in JSON.');
+        assert(json.containsKey(r'rateBps'), 'Required key "GetVaultMarketFeeQuoteResponseMaker[rateBps]" is missing from JSON.');
+        assert(json[r'rateBps'] != null, 'Required key "GetVaultMarketFeeQuoteResponseMaker[rateBps]" has a null value in JSON.');
+        assert(json.containsKey(r'trimCents'), 'Required key "GetVaultMarketFeeQuoteResponseMaker[trimCents]" is missing from JSON.');
+        assert(json[r'trimCents'] != null, 'Required key "GetVaultMarketFeeQuoteResponseMaker[trimCents]" has a null value in JSON.');
+        assert(json.containsKey(r'perUnitCents'), 'Required key "GetVaultMarketFeeQuoteResponseMaker[perUnitCents]" is missing from JSON.');
+        assert(json[r'perUnitCents'] != null, 'Required key "GetVaultMarketFeeQuoteResponseMaker[perUnitCents]" has a null value in JSON.');
+        assert(json.containsKey(r'totalCents'), 'Required key "GetVaultMarketFeeQuoteResponseMaker[totalCents]" is missing from JSON.');
+        assert(json[r'totalCents'] != null, 'Required key "GetVaultMarketFeeQuoteResponseMaker[totalCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketFeeQuoteResponseMaker(
-        role: GetVaultMarketFeeQuoteResponseMakerRoleEnum.fromJson(json[r'role']),
-        program: GetVaultMarketFeeQuoteResponseMakerProgramEnum.fromJson(json[r'program']),
-        rateBps: json[r'rateBps'] == null
-          ? null
-          : num.parse(json[r'rateBps'].toString()),
-        trimCents: json[r'trimCents'] == null
-          ? null
-          : num.parse(json[r'trimCents'].toString()),
-        perUnitCents: json[r'perUnitCents'] == null
-          ? null
-          : num.parse(json[r'perUnitCents'].toString()),
-        totalCents: json[r'totalCents'] == null
-          ? null
-          : num.parse(json[r'totalCents'].toString()),
+        role: GetVaultMarketFeeQuoteResponseMakerRoleEnum.fromJson(json[r'role'])!,
+        program: GetVaultMarketFeeQuoteResponseMakerProgramEnum.fromJson(json[r'program'])!,
+        rateBps: num.parse('${json[r'rateBps']}'),
+        trimCents: num.parse('${json[r'trimCents']}'),
+        perUnitCents: num.parse('${json[r'perUnitCents']}'),
+        totalCents: num.parse('${json[r'totalCents']}'),
       );
     }
     return null;
   }
 
-  static List<GetVaultMarketFeeQuoteResponseMaker> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketFeeQuoteResponseMaker.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketFeeQuoteResponseMaker>[];
+  static List<GetVaultMarketFeeQuoteResponseMaker> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketFeeQuoteResponseMaker>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketFeeQuoteResponseMaker.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketFeeQuoteResponseMaker> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketFeeQuoteResponseMaker>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketFeeQuoteResponseMaker.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketFeeQuoteResponseMaker.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketFeeQuoteResponseMaker-objects as value to a dart map
-  static Map<String, List<GetVaultMarketFeeQuoteResponseMaker>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketFeeQuoteResponseMaker>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketFeeQuoteResponseMaker>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketFeeQuoteResponseMaker.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketFeeQuoteResponseMaker.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'role',
+    'program',
+    'rateBps',
+    'trimCents',
+    'perUnitCents',
+    'totalCents',
+  };
 }
 
 
-class GetVaultMarketFeeQuoteResponseMakerRoleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketFeeQuoteResponseMakerRoleEnum._(this.value);
+enum GetVaultMarketFeeQuoteResponseMakerRoleEnum {
+  maker._(r'maker'),
+  taker._(r'taker'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketFeeQuoteResponseMakerRoleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const maker = GetVaultMarketFeeQuoteResponseMakerRoleEnum._(r'maker');
-  static const taker = GetVaultMarketFeeQuoteResponseMakerRoleEnum._(r'taker');
+  /// Returns the instance of [GetVaultMarketFeeQuoteResponseMakerRoleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketFeeQuoteResponseMakerRoleEnum? fromJson(dynamic value) => GetVaultMarketFeeQuoteResponseMakerRoleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketFeeQuoteResponseMakerRoleEnum].
-  static const values = <GetVaultMarketFeeQuoteResponseMakerRoleEnum>[
-    maker,
-    taker,
-  ];
-
-  static GetVaultMarketFeeQuoteResponseMakerRoleEnum fromJson(dynamic value) =>
-    GetVaultMarketFeeQuoteResponseMakerRoleEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketFeeQuoteResponseMakerRoleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketFeeQuoteResponseMakerRoleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketFeeQuoteResponseMakerRoleEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketFeeQuoteResponseMakerRoleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketFeeQuoteResponseMakerRoleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketFeeQuoteResponseMakerRoleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketFeeQuoteResponseMakerRoleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketFeeQuoteResponseMakerRoleEnum] to String,
@@ -164,9 +201,10 @@ class GetVaultMarketFeeQuoteResponseMakerRoleEnumTypeTransformer {
 
   const GetVaultMarketFeeQuoteResponseMakerRoleEnumTypeTransformer._();
 
-  String encode(GetVaultMarketFeeQuoteResponseMakerRoleEnum data) => data.value;
+  String encode(GetVaultMarketFeeQuoteResponseMakerRoleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketFeeQuoteResponseMakerRoleEnum.
+  /// Returns the instance of [GetVaultMarketFeeQuoteResponseMakerRoleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -174,13 +212,16 @@ class GetVaultMarketFeeQuoteResponseMakerRoleEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketFeeQuoteResponseMakerRoleEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketFeeQuoteResponseMakerRoleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketFeeQuoteResponseMakerRoleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'maker': return GetVaultMarketFeeQuoteResponseMakerRoleEnum.maker;
         case r'taker': return GetVaultMarketFeeQuoteResponseMakerRoleEnum.taker;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -188,44 +229,49 @@ class GetVaultMarketFeeQuoteResponseMakerRoleEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketFeeQuoteResponseMakerRoleEnumTypeTransformer] instance.
-  static GetVaultMarketFeeQuoteResponseMakerRoleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketFeeQuoteResponseMakerRoleEnumTypeTransformer? _instance;
 }
 
 
 
-class GetVaultMarketFeeQuoteResponseMakerProgramEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketFeeQuoteResponseMakerProgramEnum._(this.value);
+enum GetVaultMarketFeeQuoteResponseMakerProgramEnum {
+  retail._(r'retail'),
+  volume._(r'volume'),
+  lp._(r'lp'),
+  dmm._(r'dmm'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketFeeQuoteResponseMakerProgramEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const retail = GetVaultMarketFeeQuoteResponseMakerProgramEnum._(r'retail');
-  static const volume = GetVaultMarketFeeQuoteResponseMakerProgramEnum._(r'volume');
-  static const lp = GetVaultMarketFeeQuoteResponseMakerProgramEnum._(r'lp');
-  static const dmm = GetVaultMarketFeeQuoteResponseMakerProgramEnum._(r'dmm');
+  /// Returns the instance of [GetVaultMarketFeeQuoteResponseMakerProgramEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketFeeQuoteResponseMakerProgramEnum? fromJson(dynamic value) => GetVaultMarketFeeQuoteResponseMakerProgramEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketFeeQuoteResponseMakerProgramEnum].
-  static const values = <GetVaultMarketFeeQuoteResponseMakerProgramEnum>[
-    retail,
-    volume,
-    lp,
-    dmm,
-  ];
-
-  static GetVaultMarketFeeQuoteResponseMakerProgramEnum fromJson(dynamic value) =>
-    GetVaultMarketFeeQuoteResponseMakerProgramEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketFeeQuoteResponseMakerProgramEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketFeeQuoteResponseMakerProgramEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketFeeQuoteResponseMakerProgramEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketFeeQuoteResponseMakerProgramEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketFeeQuoteResponseMakerProgramEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketFeeQuoteResponseMakerProgramEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketFeeQuoteResponseMakerProgramEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketFeeQuoteResponseMakerProgramEnum] to String,
@@ -235,9 +281,10 @@ class GetVaultMarketFeeQuoteResponseMakerProgramEnumTypeTransformer {
 
   const GetVaultMarketFeeQuoteResponseMakerProgramEnumTypeTransformer._();
 
-  String encode(GetVaultMarketFeeQuoteResponseMakerProgramEnum data) => data.value;
+  String encode(GetVaultMarketFeeQuoteResponseMakerProgramEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketFeeQuoteResponseMakerProgramEnum.
+  /// Returns the instance of [GetVaultMarketFeeQuoteResponseMakerProgramEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -245,15 +292,18 @@ class GetVaultMarketFeeQuoteResponseMakerProgramEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketFeeQuoteResponseMakerProgramEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketFeeQuoteResponseMakerProgramEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketFeeQuoteResponseMakerProgramEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'retail': return GetVaultMarketFeeQuoteResponseMakerProgramEnum.retail;
         case r'volume': return GetVaultMarketFeeQuoteResponseMakerProgramEnum.volume;
         case r'lp': return GetVaultMarketFeeQuoteResponseMakerProgramEnum.lp;
         case r'dmm': return GetVaultMarketFeeQuoteResponseMakerProgramEnum.dmm;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -261,8 +311,8 @@ class GetVaultMarketFeeQuoteResponseMakerProgramEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketFeeQuoteResponseMakerProgramEnumTypeTransformer] instance.
-  static GetVaultMarketFeeQuoteResponseMakerProgramEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketFeeQuoteResponseMakerProgramEnumTypeTransformer? _instance;
 }
 
 

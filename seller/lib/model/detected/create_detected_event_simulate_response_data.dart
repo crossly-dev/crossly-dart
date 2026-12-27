@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,8 +13,8 @@ part of openapi.api;
 class CreateDetectedEventSimulateResponseData {
   /// Returns a new [CreateDetectedEventSimulateResponseData] instance.
   CreateDetectedEventSimulateResponseData({
-    @required this.resolution,
-    @required this.guards,
+    required this.resolution,
+    required this.guards,
     this.plan = const [],
   });
 
@@ -26,73 +26,102 @@ class CreateDetectedEventSimulateResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateDetectedEventSimulateResponseData &&
-     other.resolution == resolution &&
-     other.guards == guards &&
-     other.plan == plan;
+    other.resolution == resolution &&
+    other.guards == guards &&
+    _deepEquality.equals(other.plan, plan);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (resolution == null ? 0 : resolution.hashCode) +
-    (guards == null ? 0 : guards.hashCode) +
-    (plan == null ? 0 : plan.hashCode);
+    // ignore: unnecessary_parenthesis
+    (resolution.hashCode) +
+    (guards.hashCode) +
+    (plan.hashCode);
 
   @override
   String toString() => 'CreateDetectedEventSimulateResponseData[resolution=$resolution, guards=$guards, plan=$plan]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'resolution'] = resolution;
-      json[r'guards'] = guards;
-      json[r'plan'] = plan;
+      json[r'resolution'] = this.resolution;
+      json[r'guards'] = this.guards;
+      json[r'plan'] = this.plan;
     return json;
   }
 
   /// Returns a new [CreateDetectedEventSimulateResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateDetectedEventSimulateResponseData fromJson(dynamic value) {
+  static CreateDetectedEventSimulateResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'resolution'), 'Required key "CreateDetectedEventSimulateResponseData[resolution]" is missing from JSON.');
+        assert(json[r'resolution'] != null, 'Required key "CreateDetectedEventSimulateResponseData[resolution]" has a null value in JSON.');
+        assert(json.containsKey(r'guards'), 'Required key "CreateDetectedEventSimulateResponseData[guards]" is missing from JSON.');
+        assert(json[r'guards'] != null, 'Required key "CreateDetectedEventSimulateResponseData[guards]" has a null value in JSON.');
+        assert(json.containsKey(r'plan'), 'Required key "CreateDetectedEventSimulateResponseData[plan]" is missing from JSON.');
+        assert(json[r'plan'] != null, 'Required key "CreateDetectedEventSimulateResponseData[plan]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateDetectedEventSimulateResponseData(
-        resolution: CreateDetectedEventSimulateResponseDataResolution.fromJson(json[r'resolution']),
-        guards: CreateDetectedEventSimulateResponseDataGuards.fromJson(json[r'guards']),
+        resolution: CreateDetectedEventSimulateResponseDataResolution.fromJson(json[r'resolution'])!,
+        guards: CreateDetectedEventSimulateResponseDataGuards.fromJson(json[r'guards'])!,
         plan: ListDetectedEventEventsItemPlan.listFromJson(json[r'plan']),
       );
     }
     return null;
   }
 
-  static List<CreateDetectedEventSimulateResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateDetectedEventSimulateResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateDetectedEventSimulateResponseData>[];
+  static List<CreateDetectedEventSimulateResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateDetectedEventSimulateResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateDetectedEventSimulateResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateDetectedEventSimulateResponseData> mapFromJson(dynamic json) {
     final map = <String, CreateDetectedEventSimulateResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateDetectedEventSimulateResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateDetectedEventSimulateResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateDetectedEventSimulateResponseData-objects as value to a dart map
-  static Map<String, List<CreateDetectedEventSimulateResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateDetectedEventSimulateResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateDetectedEventSimulateResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateDetectedEventSimulateResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateDetectedEventSimulateResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'resolution',
+    'guards',
+    'plan',
+  };
 }
 

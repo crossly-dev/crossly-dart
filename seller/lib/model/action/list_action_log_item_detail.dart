@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,76 +13,88 @@ part of openapi.api;
 class ListActionLogItemDetail {
   /// Returns a new [ListActionLogItemDetail] instance.
   ListActionLogItemDetail({
-    @required this.detailV,
+    required this.detailV,
     this.subject,
     this.initiatedBy,
     this.parentEventId,
     this.visibility,
-    this.changes,
+    this.changes = const [],
     this.currency,
   });
 
   num detailV;
 
-  ListActionLogItemDetailSubject subject;
+  ListActionLogItemDetailSubject? subject;
 
-  ListActionLogItemDetailInitiatedBy initiatedBy;
+  ListActionLogItemDetailInitiatedBy? initiatedBy;
 
   /// The bulk job / rule run event this one is part of (D10).
-  String parentEventId;
+  String? parentEventId;
 
-  ListActionLogItemDetailVisibilityEnum visibility;
+  ListActionLogItemDetailVisibilityEnum? visibility;
 
   /// Old → new values (≤ 20 in detail; Watchtower allows 50).
-  List<ListActionLogItemDetailChanges> changes;
+  List<ListActionLogItemDetailChanges>? changes;
 
   /// Currency for money-like change values (price, cost) and bare-number money fields. Default USD.
-  String currency;
+  String? currency;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListActionLogItemDetail &&
-     other.detailV == detailV &&
-     other.subject == subject &&
-     other.initiatedBy == initiatedBy &&
-     other.parentEventId == parentEventId &&
-     other.visibility == visibility &&
-     other.changes == changes &&
-     other.currency == currency;
+    other.detailV == detailV &&
+    other.subject == subject &&
+    other.initiatedBy == initiatedBy &&
+    other.parentEventId == parentEventId &&
+    other.visibility == visibility &&
+    _deepEquality.equals(other.changes, changes) &&
+    other.currency == currency;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (detailV == null ? 0 : detailV.hashCode) +
-    (subject == null ? 0 : subject.hashCode) +
-    (initiatedBy == null ? 0 : initiatedBy.hashCode) +
-    (parentEventId == null ? 0 : parentEventId.hashCode) +
-    (visibility == null ? 0 : visibility.hashCode) +
-    (changes == null ? 0 : changes.hashCode) +
-    (currency == null ? 0 : currency.hashCode);
+    // ignore: unnecessary_parenthesis
+    (detailV.hashCode) +
+    (subject == null ? 0 : subject!.hashCode) +
+    (initiatedBy == null ? 0 : initiatedBy!.hashCode) +
+    (parentEventId == null ? 0 : parentEventId!.hashCode) +
+    (visibility == null ? 0 : visibility!.hashCode) +
+    (changes == null ? 0 : changes!.hashCode) +
+    (currency == null ? 0 : currency!.hashCode);
 
   @override
   String toString() => 'ListActionLogItemDetail[detailV=$detailV, subject=$subject, initiatedBy=$initiatedBy, parentEventId=$parentEventId, visibility=$visibility, changes=$changes, currency=$currency]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'detail_v'] = detailV;
-    if (subject != null) {
-      json[r'subject'] = subject;
+      json[r'detail_v'] = this.detailV;
+    if (this.subject != null) {
+      json[r'subject'] = this.subject;
+    } else {
+      json[r'subject'] = null;
     }
-    if (initiatedBy != null) {
-      json[r'initiatedBy'] = initiatedBy;
+    if (this.initiatedBy != null) {
+      json[r'initiatedBy'] = this.initiatedBy;
+    } else {
+      json[r'initiatedBy'] = null;
     }
-    if (parentEventId != null) {
-      json[r'parentEventId'] = parentEventId;
+    if (this.parentEventId != null) {
+      json[r'parentEventId'] = this.parentEventId;
+    } else {
+      json[r'parentEventId'] = null;
     }
-    if (visibility != null) {
-      json[r'visibility'] = visibility;
+    if (this.visibility != null) {
+      json[r'visibility'] = this.visibility;
+    } else {
+      json[r'visibility'] = null;
     }
-    if (changes != null) {
-      json[r'changes'] = changes;
+    if (this.changes != null) {
+      json[r'changes'] = this.changes;
+    } else {
+      json[r'changes'] = null;
     }
-    if (currency != null) {
-      json[r'currency'] = currency;
+    if (this.currency != null) {
+      json[r'currency'] = this.currency;
+    } else {
+      json[r'currency'] = null;
     }
     return json;
   }
@@ -90,13 +102,21 @@ class ListActionLogItemDetail {
   /// Returns a new [ListActionLogItemDetail] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListActionLogItemDetail fromJson(dynamic value) {
+  static ListActionLogItemDetail? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'detail_v'), 'Required key "ListActionLogItemDetail[detail_v]" is missing from JSON.');
+        assert(json[r'detail_v'] != null, 'Required key "ListActionLogItemDetail[detail_v]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListActionLogItemDetail(
-        detailV: json[r'detail_v'] == null
-          ? null
-          : num.parse(json[r'detail_v'].toString()),
+        detailV: num.parse('${json[r'detail_v']}'),
         subject: ListActionLogItemDetailSubject.fromJson(json[r'subject']),
         initiatedBy: ListActionLogItemDetailInitiatedBy.fromJson(json[r'initiatedBy']),
         parentEventId: mapValueOfType<String>(json, r'parentEventId'),
@@ -108,68 +128,88 @@ class ListActionLogItemDetail {
     return null;
   }
 
-  static List<ListActionLogItemDetail> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListActionLogItemDetail.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListActionLogItemDetail>[];
+  static List<ListActionLogItemDetail> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListActionLogItemDetail>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListActionLogItemDetail.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListActionLogItemDetail> mapFromJson(dynamic json) {
     final map = <String, ListActionLogItemDetail>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListActionLogItemDetail.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListActionLogItemDetail.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListActionLogItemDetail-objects as value to a dart map
-  static Map<String, List<ListActionLogItemDetail>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListActionLogItemDetail>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListActionLogItemDetail>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListActionLogItemDetail.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListActionLogItemDetail.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'detail_v',
+  };
 }
 
 
-class ListActionLogItemDetailVisibilityEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListActionLogItemDetailVisibilityEnum._(this.value);
+enum ListActionLogItemDetailVisibilityEnum {
+  seller._(r'seller'),
+  internal._(r'internal'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListActionLogItemDetailVisibilityEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const seller = ListActionLogItemDetailVisibilityEnum._(r'seller');
-  static const internal = ListActionLogItemDetailVisibilityEnum._(r'internal');
+  /// Returns the instance of [ListActionLogItemDetailVisibilityEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListActionLogItemDetailVisibilityEnum? fromJson(dynamic value) => ListActionLogItemDetailVisibilityEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListActionLogItemDetailVisibilityEnum].
-  static const values = <ListActionLogItemDetailVisibilityEnum>[
-    seller,
-    internal,
-  ];
-
-  static ListActionLogItemDetailVisibilityEnum fromJson(dynamic value) =>
-    ListActionLogItemDetailVisibilityEnumTypeTransformer().decode(value);
-
-  static List<ListActionLogItemDetailVisibilityEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListActionLogItemDetailVisibilityEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListActionLogItemDetailVisibilityEnum>[];
+  /// Returns a [List] containing instances of [ListActionLogItemDetailVisibilityEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListActionLogItemDetailVisibilityEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListActionLogItemDetailVisibilityEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListActionLogItemDetailVisibilityEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListActionLogItemDetailVisibilityEnum] to String,
@@ -179,9 +219,10 @@ class ListActionLogItemDetailVisibilityEnumTypeTransformer {
 
   const ListActionLogItemDetailVisibilityEnumTypeTransformer._();
 
-  String encode(ListActionLogItemDetailVisibilityEnum data) => data.value;
+  String encode(ListActionLogItemDetailVisibilityEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListActionLogItemDetailVisibilityEnum.
+  /// Returns the instance of [ListActionLogItemDetailVisibilityEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -189,13 +230,16 @@ class ListActionLogItemDetailVisibilityEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListActionLogItemDetailVisibilityEnum decode(dynamic data, {bool allowNull}) {
+  ListActionLogItemDetailVisibilityEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListActionLogItemDetailVisibilityEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'seller': return ListActionLogItemDetailVisibilityEnum.seller;
         case r'internal': return ListActionLogItemDetailVisibilityEnum.internal;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -203,8 +247,8 @@ class ListActionLogItemDetailVisibilityEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListActionLogItemDetailVisibilityEnumTypeTransformer] instance.
-  static ListActionLogItemDetailVisibilityEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListActionLogItemDetailVisibilityEnumTypeTransformer? _instance;
 }
 
 

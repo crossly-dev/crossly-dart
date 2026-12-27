@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetPolicyGeneralResponseVacationActions {
   /// Returns a new [GetPolicyGeneralResponseVacationActions] instance.
   GetPolicyGeneralResponseVacationActions({
-    @required this.closeShop,
-    @required this.pauseAutomations,
-    @required this.autoReply,
-    @required this.pushToMarketplaces,
+    required this.closeShop,
+    required this.pauseAutomations,
+    required this.autoReply,
+    required this.pushToMarketplaces,
   });
 
   /// Close the Crossly shop: checkout refuses new orders and the store shows the message.
@@ -33,77 +33,109 @@ class GetPolicyGeneralResponseVacationActions {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetPolicyGeneralResponseVacationActions &&
-     other.closeShop == closeShop &&
-     other.pauseAutomations == pauseAutomations &&
-     other.autoReply == autoReply &&
-     other.pushToMarketplaces == pushToMarketplaces;
+    other.closeShop == closeShop &&
+    other.pauseAutomations == pauseAutomations &&
+    other.autoReply == autoReply &&
+    other.pushToMarketplaces == pushToMarketplaces;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (closeShop == null ? 0 : closeShop.hashCode) +
-    (pauseAutomations == null ? 0 : pauseAutomations.hashCode) +
-    (autoReply == null ? 0 : autoReply.hashCode) +
-    (pushToMarketplaces == null ? 0 : pushToMarketplaces.hashCode);
+    // ignore: unnecessary_parenthesis
+    (closeShop.hashCode) +
+    (pauseAutomations.hashCode) +
+    (autoReply.hashCode) +
+    (pushToMarketplaces.hashCode);
 
   @override
   String toString() => 'GetPolicyGeneralResponseVacationActions[closeShop=$closeShop, pauseAutomations=$pauseAutomations, autoReply=$autoReply, pushToMarketplaces=$pushToMarketplaces]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'closeShop'] = closeShop;
-      json[r'pauseAutomations'] = pauseAutomations;
-      json[r'autoReply'] = autoReply;
-      json[r'pushToMarketplaces'] = pushToMarketplaces;
+      json[r'closeShop'] = this.closeShop;
+      json[r'pauseAutomations'] = this.pauseAutomations;
+      json[r'autoReply'] = this.autoReply;
+      json[r'pushToMarketplaces'] = this.pushToMarketplaces;
     return json;
   }
 
   /// Returns a new [GetPolicyGeneralResponseVacationActions] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetPolicyGeneralResponseVacationActions fromJson(dynamic value) {
+  static GetPolicyGeneralResponseVacationActions? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'closeShop'), 'Required key "GetPolicyGeneralResponseVacationActions[closeShop]" is missing from JSON.');
+        assert(json[r'closeShop'] != null, 'Required key "GetPolicyGeneralResponseVacationActions[closeShop]" has a null value in JSON.');
+        assert(json.containsKey(r'pauseAutomations'), 'Required key "GetPolicyGeneralResponseVacationActions[pauseAutomations]" is missing from JSON.');
+        assert(json[r'pauseAutomations'] != null, 'Required key "GetPolicyGeneralResponseVacationActions[pauseAutomations]" has a null value in JSON.');
+        assert(json.containsKey(r'autoReply'), 'Required key "GetPolicyGeneralResponseVacationActions[autoReply]" is missing from JSON.');
+        assert(json[r'autoReply'] != null, 'Required key "GetPolicyGeneralResponseVacationActions[autoReply]" has a null value in JSON.');
+        assert(json.containsKey(r'pushToMarketplaces'), 'Required key "GetPolicyGeneralResponseVacationActions[pushToMarketplaces]" is missing from JSON.');
+        assert(json[r'pushToMarketplaces'] != null, 'Required key "GetPolicyGeneralResponseVacationActions[pushToMarketplaces]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetPolicyGeneralResponseVacationActions(
-        closeShop: mapValueOfType<bool>(json, r'closeShop'),
-        pauseAutomations: mapValueOfType<bool>(json, r'pauseAutomations'),
-        autoReply: mapValueOfType<bool>(json, r'autoReply'),
-        pushToMarketplaces: mapValueOfType<bool>(json, r'pushToMarketplaces'),
+        closeShop: mapValueOfType<bool>(json, r'closeShop')!,
+        pauseAutomations: mapValueOfType<bool>(json, r'pauseAutomations')!,
+        autoReply: mapValueOfType<bool>(json, r'autoReply')!,
+        pushToMarketplaces: mapValueOfType<bool>(json, r'pushToMarketplaces')!,
       );
     }
     return null;
   }
 
-  static List<GetPolicyGeneralResponseVacationActions> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetPolicyGeneralResponseVacationActions.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetPolicyGeneralResponseVacationActions>[];
+  static List<GetPolicyGeneralResponseVacationActions> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetPolicyGeneralResponseVacationActions>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetPolicyGeneralResponseVacationActions.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetPolicyGeneralResponseVacationActions> mapFromJson(dynamic json) {
     final map = <String, GetPolicyGeneralResponseVacationActions>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetPolicyGeneralResponseVacationActions.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetPolicyGeneralResponseVacationActions.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetPolicyGeneralResponseVacationActions-objects as value to a dart map
-  static Map<String, List<GetPolicyGeneralResponseVacationActions>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetPolicyGeneralResponseVacationActions>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetPolicyGeneralResponseVacationActions>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetPolicyGeneralResponseVacationActions.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetPolicyGeneralResponseVacationActions.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'closeShop',
+    'pauseAutomations',
+    'autoReply',
+    'pushToMarketplaces',
+  };
 }
 

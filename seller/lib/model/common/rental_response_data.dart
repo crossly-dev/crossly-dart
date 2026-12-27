@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,55 +13,55 @@ part of openapi.api;
 class RentalResponseData {
   /// Returns a new [RentalResponseData] instance.
   RentalResponseData({
-    @required this.id,
-    @required this.createdAt,
-    @required this.status,
+    required this.status,
+    required this.id,
+    required this.createdAt,
     this.storefrontId,
-    @required this.days,
-    @required this.platformListingId,
+    required this.days,
+    required this.platformListingId,
     this.shippedAt,
     this.deliveredAt,
     this.cancelledAt,
     this.orderId,
-    @required this.shippingCents,
-    @required this.sellerUserId,
-    this.approvedAt,
-    this.closedAt,
     this.inspectedAt,
     this.returnLabelUrl,
+    required this.sellerUserId,
     this.stripePaymentIntentId,
     this.payoutAccountId,
-    @required this.crosslyFeeCents,
+    required this.crosslyFeeCents,
+    required this.shippingCents,
+    this.closedAt,
+    this.approvedAt,
     this.terms = const {},
-    @required this.depositCents,
+    required this.depositCents,
     this.outboundLabelUrl,
     this.claimedAt,
-    @required this.fulfilment,
+    required this.fulfilment,
     this.shipTo = const {},
-    @required this.renterUserId,
-    @required this.startDate,
-    @required this.endDate,
-    @required this.rentCents,
-    this.shipFrom,
+    required this.renterUserId,
+    required this.startDate,
+    required this.endDate,
+    required this.rentCents,
+    this.shipFrom = const {},
     this.outboundTracking,
     this.returnTracking,
     this.returnedAt,
-    @required this.claimCents,
+    required this.claimCents,
     this.claimNote,
     this.claimPhotos = const [],
-    @required this.claimDisputed,
-    @required this.depositRefundedCents,
+    required this.claimDisputed,
+    required this.depositRefundedCents,
     this.approvalDueAt,
     this.conditionPhotosOut = const [],
     this.conditionPhotosIn = const [],
-    @required this.unitIndex,
+    required this.unitIndex,
     this.charges = const {},
-    @required this.damageWaiver,
-    @required this.cleaningFeeCents,
-    @required this.damageWaiverCents,
-    @required this.lateFeeCents,
-    @required this.rentRefundedCents,
-    @required this.payoutTiming,
+    required this.damageWaiver,
+    required this.cleaningFeeCents,
+    required this.damageWaiverCents,
+    required this.lateFeeCents,
+    required this.rentRefundedCents,
+    required this.payoutTiming,
     this.payoutReleasedAt,
     this.returnShippedAt,
     this.conditionPhotosReturn = const [],
@@ -71,51 +71,51 @@ class RentalResponseData {
     this.notReturnedAt,
   });
 
+  String status;
+
   String id;
 
   DateTime createdAt;
 
-  String status;
-
-  String storefrontId;
+  String? storefrontId;
 
   num days;
 
   String platformListingId;
 
-  DateTime shippedAt;
+  DateTime? shippedAt;
 
-  DateTime deliveredAt;
+  DateTime? deliveredAt;
 
-  DateTime cancelledAt;
+  DateTime? cancelledAt;
 
-  String orderId;
+  String? orderId;
 
-  num shippingCents;
+  DateTime? inspectedAt;
+
+  String? returnLabelUrl;
 
   String sellerUserId;
 
-  DateTime approvedAt;
+  String? stripePaymentIntentId;
 
-  DateTime closedAt;
-
-  DateTime inspectedAt;
-
-  String returnLabelUrl;
-
-  String stripePaymentIntentId;
-
-  String payoutAccountId;
+  String? payoutAccountId;
 
   num crosslyFeeCents;
+
+  num shippingCents;
+
+  DateTime? closedAt;
+
+  DateTime? approvedAt;
 
   Map<String, Object> terms;
 
   num depositCents;
 
-  String outboundLabelUrl;
+  String? outboundLabelUrl;
 
-  DateTime claimedAt;
+  DateTime? claimedAt;
 
   String fulfilment;
 
@@ -129,17 +129,17 @@ class RentalResponseData {
 
   num rentCents;
 
-  Map<String, Object> shipFrom;
+  Map<String, Object>? shipFrom;
 
-  String outboundTracking;
+  String? outboundTracking;
 
-  String returnTracking;
+  String? returnTracking;
 
-  DateTime returnedAt;
+  DateTime? returnedAt;
 
   num claimCents;
 
-  String claimNote;
+  String? claimNote;
 
   List<String> claimPhotos;
 
@@ -147,7 +147,7 @@ class RentalResponseData {
 
   num depositRefundedCents;
 
-  DateTime approvalDueAt;
+  DateTime? approvalDueAt;
 
   List<String> conditionPhotosOut;
 
@@ -169,247 +169,295 @@ class RentalResponseData {
 
   String payoutTiming;
 
-  DateTime payoutReleasedAt;
+  DateTime? payoutReleasedAt;
 
-  DateTime returnShippedAt;
+  DateTime? returnShippedAt;
 
   List<String> conditionPhotosReturn;
 
   List<ItemOk> inspection;
 
-  DateTime boughtOutAt;
+  DateTime? boughtOutAt;
 
-  num buyoutCents;
+  num? buyoutCents;
 
-  DateTime notReturnedAt;
+  DateTime? notReturnedAt;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is RentalResponseData &&
-     other.id == id &&
-     other.createdAt == createdAt &&
-     other.status == status &&
-     other.storefrontId == storefrontId &&
-     other.days == days &&
-     other.platformListingId == platformListingId &&
-     other.shippedAt == shippedAt &&
-     other.deliveredAt == deliveredAt &&
-     other.cancelledAt == cancelledAt &&
-     other.orderId == orderId &&
-     other.shippingCents == shippingCents &&
-     other.sellerUserId == sellerUserId &&
-     other.approvedAt == approvedAt &&
-     other.closedAt == closedAt &&
-     other.inspectedAt == inspectedAt &&
-     other.returnLabelUrl == returnLabelUrl &&
-     other.stripePaymentIntentId == stripePaymentIntentId &&
-     other.payoutAccountId == payoutAccountId &&
-     other.crosslyFeeCents == crosslyFeeCents &&
-     other.terms == terms &&
-     other.depositCents == depositCents &&
-     other.outboundLabelUrl == outboundLabelUrl &&
-     other.claimedAt == claimedAt &&
-     other.fulfilment == fulfilment &&
-     other.shipTo == shipTo &&
-     other.renterUserId == renterUserId &&
-     other.startDate == startDate &&
-     other.endDate == endDate &&
-     other.rentCents == rentCents &&
-     other.shipFrom == shipFrom &&
-     other.outboundTracking == outboundTracking &&
-     other.returnTracking == returnTracking &&
-     other.returnedAt == returnedAt &&
-     other.claimCents == claimCents &&
-     other.claimNote == claimNote &&
-     other.claimPhotos == claimPhotos &&
-     other.claimDisputed == claimDisputed &&
-     other.depositRefundedCents == depositRefundedCents &&
-     other.approvalDueAt == approvalDueAt &&
-     other.conditionPhotosOut == conditionPhotosOut &&
-     other.conditionPhotosIn == conditionPhotosIn &&
-     other.unitIndex == unitIndex &&
-     other.charges == charges &&
-     other.damageWaiver == damageWaiver &&
-     other.cleaningFeeCents == cleaningFeeCents &&
-     other.damageWaiverCents == damageWaiverCents &&
-     other.lateFeeCents == lateFeeCents &&
-     other.rentRefundedCents == rentRefundedCents &&
-     other.payoutTiming == payoutTiming &&
-     other.payoutReleasedAt == payoutReleasedAt &&
-     other.returnShippedAt == returnShippedAt &&
-     other.conditionPhotosReturn == conditionPhotosReturn &&
-     other.inspection == inspection &&
-     other.boughtOutAt == boughtOutAt &&
-     other.buyoutCents == buyoutCents &&
-     other.notReturnedAt == notReturnedAt;
+    other.status == status &&
+    other.id == id &&
+    other.createdAt == createdAt &&
+    other.storefrontId == storefrontId &&
+    other.days == days &&
+    other.platformListingId == platformListingId &&
+    other.shippedAt == shippedAt &&
+    other.deliveredAt == deliveredAt &&
+    other.cancelledAt == cancelledAt &&
+    other.orderId == orderId &&
+    other.inspectedAt == inspectedAt &&
+    other.returnLabelUrl == returnLabelUrl &&
+    other.sellerUserId == sellerUserId &&
+    other.stripePaymentIntentId == stripePaymentIntentId &&
+    other.payoutAccountId == payoutAccountId &&
+    other.crosslyFeeCents == crosslyFeeCents &&
+    other.shippingCents == shippingCents &&
+    other.closedAt == closedAt &&
+    other.approvedAt == approvedAt &&
+    _deepEquality.equals(other.terms, terms) &&
+    other.depositCents == depositCents &&
+    other.outboundLabelUrl == outboundLabelUrl &&
+    other.claimedAt == claimedAt &&
+    other.fulfilment == fulfilment &&
+    _deepEquality.equals(other.shipTo, shipTo) &&
+    other.renterUserId == renterUserId &&
+    other.startDate == startDate &&
+    other.endDate == endDate &&
+    other.rentCents == rentCents &&
+    _deepEquality.equals(other.shipFrom, shipFrom) &&
+    other.outboundTracking == outboundTracking &&
+    other.returnTracking == returnTracking &&
+    other.returnedAt == returnedAt &&
+    other.claimCents == claimCents &&
+    other.claimNote == claimNote &&
+    _deepEquality.equals(other.claimPhotos, claimPhotos) &&
+    other.claimDisputed == claimDisputed &&
+    other.depositRefundedCents == depositRefundedCents &&
+    other.approvalDueAt == approvalDueAt &&
+    _deepEquality.equals(other.conditionPhotosOut, conditionPhotosOut) &&
+    _deepEquality.equals(other.conditionPhotosIn, conditionPhotosIn) &&
+    other.unitIndex == unitIndex &&
+    _deepEquality.equals(other.charges, charges) &&
+    other.damageWaiver == damageWaiver &&
+    other.cleaningFeeCents == cleaningFeeCents &&
+    other.damageWaiverCents == damageWaiverCents &&
+    other.lateFeeCents == lateFeeCents &&
+    other.rentRefundedCents == rentRefundedCents &&
+    other.payoutTiming == payoutTiming &&
+    other.payoutReleasedAt == payoutReleasedAt &&
+    other.returnShippedAt == returnShippedAt &&
+    _deepEquality.equals(other.conditionPhotosReturn, conditionPhotosReturn) &&
+    _deepEquality.equals(other.inspection, inspection) &&
+    other.boughtOutAt == boughtOutAt &&
+    other.buyoutCents == buyoutCents &&
+    other.notReturnedAt == notReturnedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (days == null ? 0 : days.hashCode) +
-    (platformListingId == null ? 0 : platformListingId.hashCode) +
-    (shippedAt == null ? 0 : shippedAt.hashCode) +
-    (deliveredAt == null ? 0 : deliveredAt.hashCode) +
-    (cancelledAt == null ? 0 : cancelledAt.hashCode) +
-    (orderId == null ? 0 : orderId.hashCode) +
-    (shippingCents == null ? 0 : shippingCents.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (approvedAt == null ? 0 : approvedAt.hashCode) +
-    (closedAt == null ? 0 : closedAt.hashCode) +
-    (inspectedAt == null ? 0 : inspectedAt.hashCode) +
-    (returnLabelUrl == null ? 0 : returnLabelUrl.hashCode) +
-    (stripePaymentIntentId == null ? 0 : stripePaymentIntentId.hashCode) +
-    (payoutAccountId == null ? 0 : payoutAccountId.hashCode) +
-    (crosslyFeeCents == null ? 0 : crosslyFeeCents.hashCode) +
-    (terms == null ? 0 : terms.hashCode) +
-    (depositCents == null ? 0 : depositCents.hashCode) +
-    (outboundLabelUrl == null ? 0 : outboundLabelUrl.hashCode) +
-    (claimedAt == null ? 0 : claimedAt.hashCode) +
-    (fulfilment == null ? 0 : fulfilment.hashCode) +
-    (shipTo == null ? 0 : shipTo.hashCode) +
-    (renterUserId == null ? 0 : renterUserId.hashCode) +
-    (startDate == null ? 0 : startDate.hashCode) +
-    (endDate == null ? 0 : endDate.hashCode) +
-    (rentCents == null ? 0 : rentCents.hashCode) +
-    (shipFrom == null ? 0 : shipFrom.hashCode) +
-    (outboundTracking == null ? 0 : outboundTracking.hashCode) +
-    (returnTracking == null ? 0 : returnTracking.hashCode) +
-    (returnedAt == null ? 0 : returnedAt.hashCode) +
-    (claimCents == null ? 0 : claimCents.hashCode) +
-    (claimNote == null ? 0 : claimNote.hashCode) +
-    (claimPhotos == null ? 0 : claimPhotos.hashCode) +
-    (claimDisputed == null ? 0 : claimDisputed.hashCode) +
-    (depositRefundedCents == null ? 0 : depositRefundedCents.hashCode) +
-    (approvalDueAt == null ? 0 : approvalDueAt.hashCode) +
-    (conditionPhotosOut == null ? 0 : conditionPhotosOut.hashCode) +
-    (conditionPhotosIn == null ? 0 : conditionPhotosIn.hashCode) +
-    (unitIndex == null ? 0 : unitIndex.hashCode) +
-    (charges == null ? 0 : charges.hashCode) +
-    (damageWaiver == null ? 0 : damageWaiver.hashCode) +
-    (cleaningFeeCents == null ? 0 : cleaningFeeCents.hashCode) +
-    (damageWaiverCents == null ? 0 : damageWaiverCents.hashCode) +
-    (lateFeeCents == null ? 0 : lateFeeCents.hashCode) +
-    (rentRefundedCents == null ? 0 : rentRefundedCents.hashCode) +
-    (payoutTiming == null ? 0 : payoutTiming.hashCode) +
-    (payoutReleasedAt == null ? 0 : payoutReleasedAt.hashCode) +
-    (returnShippedAt == null ? 0 : returnShippedAt.hashCode) +
-    (conditionPhotosReturn == null ? 0 : conditionPhotosReturn.hashCode) +
-    (inspection == null ? 0 : inspection.hashCode) +
-    (boughtOutAt == null ? 0 : boughtOutAt.hashCode) +
-    (buyoutCents == null ? 0 : buyoutCents.hashCode) +
-    (notReturnedAt == null ? 0 : notReturnedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status.hashCode) +
+    (id.hashCode) +
+    (createdAt.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (days.hashCode) +
+    (platformListingId.hashCode) +
+    (shippedAt == null ? 0 : shippedAt!.hashCode) +
+    (deliveredAt == null ? 0 : deliveredAt!.hashCode) +
+    (cancelledAt == null ? 0 : cancelledAt!.hashCode) +
+    (orderId == null ? 0 : orderId!.hashCode) +
+    (inspectedAt == null ? 0 : inspectedAt!.hashCode) +
+    (returnLabelUrl == null ? 0 : returnLabelUrl!.hashCode) +
+    (sellerUserId.hashCode) +
+    (stripePaymentIntentId == null ? 0 : stripePaymentIntentId!.hashCode) +
+    (payoutAccountId == null ? 0 : payoutAccountId!.hashCode) +
+    (crosslyFeeCents.hashCode) +
+    (shippingCents.hashCode) +
+    (closedAt == null ? 0 : closedAt!.hashCode) +
+    (approvedAt == null ? 0 : approvedAt!.hashCode) +
+    (terms.hashCode) +
+    (depositCents.hashCode) +
+    (outboundLabelUrl == null ? 0 : outboundLabelUrl!.hashCode) +
+    (claimedAt == null ? 0 : claimedAt!.hashCode) +
+    (fulfilment.hashCode) +
+    (shipTo.hashCode) +
+    (renterUserId.hashCode) +
+    (startDate.hashCode) +
+    (endDate.hashCode) +
+    (rentCents.hashCode) +
+    (shipFrom == null ? 0 : shipFrom!.hashCode) +
+    (outboundTracking == null ? 0 : outboundTracking!.hashCode) +
+    (returnTracking == null ? 0 : returnTracking!.hashCode) +
+    (returnedAt == null ? 0 : returnedAt!.hashCode) +
+    (claimCents.hashCode) +
+    (claimNote == null ? 0 : claimNote!.hashCode) +
+    (claimPhotos.hashCode) +
+    (claimDisputed.hashCode) +
+    (depositRefundedCents.hashCode) +
+    (approvalDueAt == null ? 0 : approvalDueAt!.hashCode) +
+    (conditionPhotosOut.hashCode) +
+    (conditionPhotosIn.hashCode) +
+    (unitIndex.hashCode) +
+    (charges.hashCode) +
+    (damageWaiver.hashCode) +
+    (cleaningFeeCents.hashCode) +
+    (damageWaiverCents.hashCode) +
+    (lateFeeCents.hashCode) +
+    (rentRefundedCents.hashCode) +
+    (payoutTiming.hashCode) +
+    (payoutReleasedAt == null ? 0 : payoutReleasedAt!.hashCode) +
+    (returnShippedAt == null ? 0 : returnShippedAt!.hashCode) +
+    (conditionPhotosReturn.hashCode) +
+    (inspection.hashCode) +
+    (boughtOutAt == null ? 0 : boughtOutAt!.hashCode) +
+    (buyoutCents == null ? 0 : buyoutCents!.hashCode) +
+    (notReturnedAt == null ? 0 : notReturnedAt!.hashCode);
 
   @override
-  String toString() => 'RentalResponseData[id=$id, createdAt=$createdAt, status=$status, storefrontId=$storefrontId, days=$days, platformListingId=$platformListingId, shippedAt=$shippedAt, deliveredAt=$deliveredAt, cancelledAt=$cancelledAt, orderId=$orderId, shippingCents=$shippingCents, sellerUserId=$sellerUserId, approvedAt=$approvedAt, closedAt=$closedAt, inspectedAt=$inspectedAt, returnLabelUrl=$returnLabelUrl, stripePaymentIntentId=$stripePaymentIntentId, payoutAccountId=$payoutAccountId, crosslyFeeCents=$crosslyFeeCents, terms=$terms, depositCents=$depositCents, outboundLabelUrl=$outboundLabelUrl, claimedAt=$claimedAt, fulfilment=$fulfilment, shipTo=$shipTo, renterUserId=$renterUserId, startDate=$startDate, endDate=$endDate, rentCents=$rentCents, shipFrom=$shipFrom, outboundTracking=$outboundTracking, returnTracking=$returnTracking, returnedAt=$returnedAt, claimCents=$claimCents, claimNote=$claimNote, claimPhotos=$claimPhotos, claimDisputed=$claimDisputed, depositRefundedCents=$depositRefundedCents, approvalDueAt=$approvalDueAt, conditionPhotosOut=$conditionPhotosOut, conditionPhotosIn=$conditionPhotosIn, unitIndex=$unitIndex, charges=$charges, damageWaiver=$damageWaiver, cleaningFeeCents=$cleaningFeeCents, damageWaiverCents=$damageWaiverCents, lateFeeCents=$lateFeeCents, rentRefundedCents=$rentRefundedCents, payoutTiming=$payoutTiming, payoutReleasedAt=$payoutReleasedAt, returnShippedAt=$returnShippedAt, conditionPhotosReturn=$conditionPhotosReturn, inspection=$inspection, boughtOutAt=$boughtOutAt, buyoutCents=$buyoutCents, notReturnedAt=$notReturnedAt]';
+  String toString() => 'RentalResponseData[status=$status, id=$id, createdAt=$createdAt, storefrontId=$storefrontId, days=$days, platformListingId=$platformListingId, shippedAt=$shippedAt, deliveredAt=$deliveredAt, cancelledAt=$cancelledAt, orderId=$orderId, inspectedAt=$inspectedAt, returnLabelUrl=$returnLabelUrl, sellerUserId=$sellerUserId, stripePaymentIntentId=$stripePaymentIntentId, payoutAccountId=$payoutAccountId, crosslyFeeCents=$crosslyFeeCents, shippingCents=$shippingCents, closedAt=$closedAt, approvedAt=$approvedAt, terms=$terms, depositCents=$depositCents, outboundLabelUrl=$outboundLabelUrl, claimedAt=$claimedAt, fulfilment=$fulfilment, shipTo=$shipTo, renterUserId=$renterUserId, startDate=$startDate, endDate=$endDate, rentCents=$rentCents, shipFrom=$shipFrom, outboundTracking=$outboundTracking, returnTracking=$returnTracking, returnedAt=$returnedAt, claimCents=$claimCents, claimNote=$claimNote, claimPhotos=$claimPhotos, claimDisputed=$claimDisputed, depositRefundedCents=$depositRefundedCents, approvalDueAt=$approvalDueAt, conditionPhotosOut=$conditionPhotosOut, conditionPhotosIn=$conditionPhotosIn, unitIndex=$unitIndex, charges=$charges, damageWaiver=$damageWaiver, cleaningFeeCents=$cleaningFeeCents, damageWaiverCents=$damageWaiverCents, lateFeeCents=$lateFeeCents, rentRefundedCents=$rentRefundedCents, payoutTiming=$payoutTiming, payoutReleasedAt=$payoutReleasedAt, returnShippedAt=$returnShippedAt, conditionPhotosReturn=$conditionPhotosReturn, inspection=$inspection, boughtOutAt=$boughtOutAt, buyoutCents=$buyoutCents, notReturnedAt=$notReturnedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'status'] = status;
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+      json[r'status'] = this.status;
+      json[r'id'] = this.id;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-      json[r'days'] = days;
-      json[r'platformListingId'] = platformListingId;
-    if (shippedAt != null) {
-      json[r'shippedAt'] = shippedAt.toUtc().toIso8601String();
+      json[r'days'] = this.days;
+      json[r'platformListingId'] = this.platformListingId;
+    if (this.shippedAt != null) {
+      json[r'shippedAt'] = this.shippedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'shippedAt'] = null;
     }
-    if (deliveredAt != null) {
-      json[r'deliveredAt'] = deliveredAt.toUtc().toIso8601String();
+    if (this.deliveredAt != null) {
+      json[r'deliveredAt'] = this.deliveredAt!.toUtc().toIso8601String();
+    } else {
+      json[r'deliveredAt'] = null;
     }
-    if (cancelledAt != null) {
-      json[r'cancelledAt'] = cancelledAt.toUtc().toIso8601String();
+    if (this.cancelledAt != null) {
+      json[r'cancelledAt'] = this.cancelledAt!.toUtc().toIso8601String();
+    } else {
+      json[r'cancelledAt'] = null;
     }
-    if (orderId != null) {
-      json[r'orderId'] = orderId;
+    if (this.orderId != null) {
+      json[r'orderId'] = this.orderId;
+    } else {
+      json[r'orderId'] = null;
     }
-      json[r'shippingCents'] = shippingCents;
-      json[r'sellerUserId'] = sellerUserId;
-    if (approvedAt != null) {
-      json[r'approvedAt'] = approvedAt.toUtc().toIso8601String();
+    if (this.inspectedAt != null) {
+      json[r'inspectedAt'] = this.inspectedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'inspectedAt'] = null;
     }
-    if (closedAt != null) {
-      json[r'closedAt'] = closedAt.toUtc().toIso8601String();
+    if (this.returnLabelUrl != null) {
+      json[r'returnLabelUrl'] = this.returnLabelUrl;
+    } else {
+      json[r'returnLabelUrl'] = null;
     }
-    if (inspectedAt != null) {
-      json[r'inspectedAt'] = inspectedAt.toUtc().toIso8601String();
+      json[r'sellerUserId'] = this.sellerUserId;
+    if (this.stripePaymentIntentId != null) {
+      json[r'stripePaymentIntentId'] = this.stripePaymentIntentId;
+    } else {
+      json[r'stripePaymentIntentId'] = null;
     }
-    if (returnLabelUrl != null) {
-      json[r'returnLabelUrl'] = returnLabelUrl;
+    if (this.payoutAccountId != null) {
+      json[r'payoutAccountId'] = this.payoutAccountId;
+    } else {
+      json[r'payoutAccountId'] = null;
     }
-    if (stripePaymentIntentId != null) {
-      json[r'stripePaymentIntentId'] = stripePaymentIntentId;
+      json[r'crosslyFeeCents'] = this.crosslyFeeCents;
+      json[r'shippingCents'] = this.shippingCents;
+    if (this.closedAt != null) {
+      json[r'closedAt'] = this.closedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'closedAt'] = null;
     }
-    if (payoutAccountId != null) {
-      json[r'payoutAccountId'] = payoutAccountId;
+    if (this.approvedAt != null) {
+      json[r'approvedAt'] = this.approvedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'approvedAt'] = null;
     }
-      json[r'crosslyFeeCents'] = crosslyFeeCents;
-      json[r'terms'] = terms;
-      json[r'depositCents'] = depositCents;
-    if (outboundLabelUrl != null) {
-      json[r'outboundLabelUrl'] = outboundLabelUrl;
+      json[r'terms'] = this.terms;
+      json[r'depositCents'] = this.depositCents;
+    if (this.outboundLabelUrl != null) {
+      json[r'outboundLabelUrl'] = this.outboundLabelUrl;
+    } else {
+      json[r'outboundLabelUrl'] = null;
     }
-    if (claimedAt != null) {
-      json[r'claimedAt'] = claimedAt.toUtc().toIso8601String();
+    if (this.claimedAt != null) {
+      json[r'claimedAt'] = this.claimedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'claimedAt'] = null;
     }
-      json[r'fulfilment'] = fulfilment;
-      json[r'shipTo'] = shipTo;
-      json[r'renterUserId'] = renterUserId;
-      json[r'startDate'] = startDate;
-      json[r'endDate'] = endDate;
-      json[r'rentCents'] = rentCents;
-    if (shipFrom != null) {
-      json[r'shipFrom'] = shipFrom;
+      json[r'fulfilment'] = this.fulfilment;
+      json[r'shipTo'] = this.shipTo;
+      json[r'renterUserId'] = this.renterUserId;
+      json[r'startDate'] = this.startDate;
+      json[r'endDate'] = this.endDate;
+      json[r'rentCents'] = this.rentCents;
+    if (this.shipFrom != null) {
+      json[r'shipFrom'] = this.shipFrom;
+    } else {
+      json[r'shipFrom'] = null;
     }
-    if (outboundTracking != null) {
-      json[r'outboundTracking'] = outboundTracking;
+    if (this.outboundTracking != null) {
+      json[r'outboundTracking'] = this.outboundTracking;
+    } else {
+      json[r'outboundTracking'] = null;
     }
-    if (returnTracking != null) {
-      json[r'returnTracking'] = returnTracking;
+    if (this.returnTracking != null) {
+      json[r'returnTracking'] = this.returnTracking;
+    } else {
+      json[r'returnTracking'] = null;
     }
-    if (returnedAt != null) {
-      json[r'returnedAt'] = returnedAt.toUtc().toIso8601String();
+    if (this.returnedAt != null) {
+      json[r'returnedAt'] = this.returnedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'returnedAt'] = null;
     }
-      json[r'claimCents'] = claimCents;
-    if (claimNote != null) {
-      json[r'claimNote'] = claimNote;
+      json[r'claimCents'] = this.claimCents;
+    if (this.claimNote != null) {
+      json[r'claimNote'] = this.claimNote;
+    } else {
+      json[r'claimNote'] = null;
     }
-      json[r'claimPhotos'] = claimPhotos;
-      json[r'claimDisputed'] = claimDisputed;
-      json[r'depositRefundedCents'] = depositRefundedCents;
-    if (approvalDueAt != null) {
-      json[r'approvalDueAt'] = approvalDueAt.toUtc().toIso8601String();
+      json[r'claimPhotos'] = this.claimPhotos;
+      json[r'claimDisputed'] = this.claimDisputed;
+      json[r'depositRefundedCents'] = this.depositRefundedCents;
+    if (this.approvalDueAt != null) {
+      json[r'approvalDueAt'] = this.approvalDueAt!.toUtc().toIso8601String();
+    } else {
+      json[r'approvalDueAt'] = null;
     }
-      json[r'conditionPhotosOut'] = conditionPhotosOut;
-      json[r'conditionPhotosIn'] = conditionPhotosIn;
-      json[r'unitIndex'] = unitIndex;
-      json[r'charges'] = charges;
-      json[r'damageWaiver'] = damageWaiver;
-      json[r'cleaningFeeCents'] = cleaningFeeCents;
-      json[r'damageWaiverCents'] = damageWaiverCents;
-      json[r'lateFeeCents'] = lateFeeCents;
-      json[r'rentRefundedCents'] = rentRefundedCents;
-      json[r'payoutTiming'] = payoutTiming;
-    if (payoutReleasedAt != null) {
-      json[r'payoutReleasedAt'] = payoutReleasedAt.toUtc().toIso8601String();
+      json[r'conditionPhotosOut'] = this.conditionPhotosOut;
+      json[r'conditionPhotosIn'] = this.conditionPhotosIn;
+      json[r'unitIndex'] = this.unitIndex;
+      json[r'charges'] = this.charges;
+      json[r'damageWaiver'] = this.damageWaiver;
+      json[r'cleaningFeeCents'] = this.cleaningFeeCents;
+      json[r'damageWaiverCents'] = this.damageWaiverCents;
+      json[r'lateFeeCents'] = this.lateFeeCents;
+      json[r'rentRefundedCents'] = this.rentRefundedCents;
+      json[r'payoutTiming'] = this.payoutTiming;
+    if (this.payoutReleasedAt != null) {
+      json[r'payoutReleasedAt'] = this.payoutReleasedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'payoutReleasedAt'] = null;
     }
-    if (returnShippedAt != null) {
-      json[r'returnShippedAt'] = returnShippedAt.toUtc().toIso8601String();
+    if (this.returnShippedAt != null) {
+      json[r'returnShippedAt'] = this.returnShippedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'returnShippedAt'] = null;
     }
-      json[r'conditionPhotosReturn'] = conditionPhotosReturn;
-      json[r'inspection'] = inspection;
-    if (boughtOutAt != null) {
-      json[r'boughtOutAt'] = boughtOutAt.toUtc().toIso8601String();
+      json[r'conditionPhotosReturn'] = this.conditionPhotosReturn;
+      json[r'inspection'] = this.inspection;
+    if (this.boughtOutAt != null) {
+      json[r'boughtOutAt'] = this.boughtOutAt!.toUtc().toIso8601String();
+    } else {
+      json[r'boughtOutAt'] = null;
     }
-    if (buyoutCents != null) {
-      json[r'buyoutCents'] = buyoutCents;
+    if (this.buyoutCents != null) {
+      json[r'buyoutCents'] = this.buyoutCents;
+    } else {
+      json[r'buyoutCents'] = null;
     }
-    if (notReturnedAt != null) {
-      json[r'notReturnedAt'] = notReturnedAt.toUtc().toIso8601String();
+    if (this.notReturnedAt != null) {
+      json[r'notReturnedAt'] = this.notReturnedAt!.toUtc().toIso8601String();
+    } else {
+      json[r'notReturnedAt'] = null;
     }
     return json;
   }
@@ -417,135 +465,227 @@ class RentalResponseData {
   /// Returns a new [RentalResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static RentalResponseData fromJson(dynamic value) {
+  static RentalResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "RentalResponseData[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "RentalResponseData[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "RentalResponseData[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "RentalResponseData[id]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "RentalResponseData[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "RentalResponseData[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'days'), 'Required key "RentalResponseData[days]" is missing from JSON.');
+        assert(json[r'days'] != null, 'Required key "RentalResponseData[days]" has a null value in JSON.');
+        assert(json.containsKey(r'platformListingId'), 'Required key "RentalResponseData[platformListingId]" is missing from JSON.');
+        assert(json[r'platformListingId'] != null, 'Required key "RentalResponseData[platformListingId]" has a null value in JSON.');
+        assert(json.containsKey(r'sellerUserId'), 'Required key "RentalResponseData[sellerUserId]" is missing from JSON.');
+        assert(json[r'sellerUserId'] != null, 'Required key "RentalResponseData[sellerUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'crosslyFeeCents'), 'Required key "RentalResponseData[crosslyFeeCents]" is missing from JSON.');
+        assert(json[r'crosslyFeeCents'] != null, 'Required key "RentalResponseData[crosslyFeeCents]" has a null value in JSON.');
+        assert(json.containsKey(r'shippingCents'), 'Required key "RentalResponseData[shippingCents]" is missing from JSON.');
+        assert(json[r'shippingCents'] != null, 'Required key "RentalResponseData[shippingCents]" has a null value in JSON.');
+        assert(json.containsKey(r'terms'), 'Required key "RentalResponseData[terms]" is missing from JSON.');
+        assert(json[r'terms'] != null, 'Required key "RentalResponseData[terms]" has a null value in JSON.');
+        assert(json.containsKey(r'depositCents'), 'Required key "RentalResponseData[depositCents]" is missing from JSON.');
+        assert(json[r'depositCents'] != null, 'Required key "RentalResponseData[depositCents]" has a null value in JSON.');
+        assert(json.containsKey(r'fulfilment'), 'Required key "RentalResponseData[fulfilment]" is missing from JSON.');
+        assert(json[r'fulfilment'] != null, 'Required key "RentalResponseData[fulfilment]" has a null value in JSON.');
+        assert(json.containsKey(r'shipTo'), 'Required key "RentalResponseData[shipTo]" is missing from JSON.');
+        assert(json[r'shipTo'] != null, 'Required key "RentalResponseData[shipTo]" has a null value in JSON.');
+        assert(json.containsKey(r'renterUserId'), 'Required key "RentalResponseData[renterUserId]" is missing from JSON.');
+        assert(json[r'renterUserId'] != null, 'Required key "RentalResponseData[renterUserId]" has a null value in JSON.');
+        assert(json.containsKey(r'startDate'), 'Required key "RentalResponseData[startDate]" is missing from JSON.');
+        assert(json[r'startDate'] != null, 'Required key "RentalResponseData[startDate]" has a null value in JSON.');
+        assert(json.containsKey(r'endDate'), 'Required key "RentalResponseData[endDate]" is missing from JSON.');
+        assert(json[r'endDate'] != null, 'Required key "RentalResponseData[endDate]" has a null value in JSON.');
+        assert(json.containsKey(r'rentCents'), 'Required key "RentalResponseData[rentCents]" is missing from JSON.');
+        assert(json[r'rentCents'] != null, 'Required key "RentalResponseData[rentCents]" has a null value in JSON.');
+        assert(json.containsKey(r'claimCents'), 'Required key "RentalResponseData[claimCents]" is missing from JSON.');
+        assert(json[r'claimCents'] != null, 'Required key "RentalResponseData[claimCents]" has a null value in JSON.');
+        assert(json.containsKey(r'claimPhotos'), 'Required key "RentalResponseData[claimPhotos]" is missing from JSON.');
+        assert(json[r'claimPhotos'] != null, 'Required key "RentalResponseData[claimPhotos]" has a null value in JSON.');
+        assert(json.containsKey(r'claimDisputed'), 'Required key "RentalResponseData[claimDisputed]" is missing from JSON.');
+        assert(json[r'claimDisputed'] != null, 'Required key "RentalResponseData[claimDisputed]" has a null value in JSON.');
+        assert(json.containsKey(r'depositRefundedCents'), 'Required key "RentalResponseData[depositRefundedCents]" is missing from JSON.');
+        assert(json[r'depositRefundedCents'] != null, 'Required key "RentalResponseData[depositRefundedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'conditionPhotosOut'), 'Required key "RentalResponseData[conditionPhotosOut]" is missing from JSON.');
+        assert(json[r'conditionPhotosOut'] != null, 'Required key "RentalResponseData[conditionPhotosOut]" has a null value in JSON.');
+        assert(json.containsKey(r'conditionPhotosIn'), 'Required key "RentalResponseData[conditionPhotosIn]" is missing from JSON.');
+        assert(json[r'conditionPhotosIn'] != null, 'Required key "RentalResponseData[conditionPhotosIn]" has a null value in JSON.');
+        assert(json.containsKey(r'unitIndex'), 'Required key "RentalResponseData[unitIndex]" is missing from JSON.');
+        assert(json[r'unitIndex'] != null, 'Required key "RentalResponseData[unitIndex]" has a null value in JSON.');
+        assert(json.containsKey(r'charges'), 'Required key "RentalResponseData[charges]" is missing from JSON.');
+        assert(json[r'charges'] != null, 'Required key "RentalResponseData[charges]" has a null value in JSON.');
+        assert(json.containsKey(r'damageWaiver'), 'Required key "RentalResponseData[damageWaiver]" is missing from JSON.');
+        assert(json[r'damageWaiver'] != null, 'Required key "RentalResponseData[damageWaiver]" has a null value in JSON.');
+        assert(json.containsKey(r'cleaningFeeCents'), 'Required key "RentalResponseData[cleaningFeeCents]" is missing from JSON.');
+        assert(json[r'cleaningFeeCents'] != null, 'Required key "RentalResponseData[cleaningFeeCents]" has a null value in JSON.');
+        assert(json.containsKey(r'damageWaiverCents'), 'Required key "RentalResponseData[damageWaiverCents]" is missing from JSON.');
+        assert(json[r'damageWaiverCents'] != null, 'Required key "RentalResponseData[damageWaiverCents]" has a null value in JSON.');
+        assert(json.containsKey(r'lateFeeCents'), 'Required key "RentalResponseData[lateFeeCents]" is missing from JSON.');
+        assert(json[r'lateFeeCents'] != null, 'Required key "RentalResponseData[lateFeeCents]" has a null value in JSON.');
+        assert(json.containsKey(r'rentRefundedCents'), 'Required key "RentalResponseData[rentRefundedCents]" is missing from JSON.');
+        assert(json[r'rentRefundedCents'] != null, 'Required key "RentalResponseData[rentRefundedCents]" has a null value in JSON.');
+        assert(json.containsKey(r'payoutTiming'), 'Required key "RentalResponseData[payoutTiming]" is missing from JSON.');
+        assert(json[r'payoutTiming'] != null, 'Required key "RentalResponseData[payoutTiming]" has a null value in JSON.');
+        assert(json.containsKey(r'conditionPhotosReturn'), 'Required key "RentalResponseData[conditionPhotosReturn]" is missing from JSON.');
+        assert(json[r'conditionPhotosReturn'] != null, 'Required key "RentalResponseData[conditionPhotosReturn]" has a null value in JSON.');
+        assert(json.containsKey(r'inspection'), 'Required key "RentalResponseData[inspection]" is missing from JSON.');
+        assert(json[r'inspection'] != null, 'Required key "RentalResponseData[inspection]" has a null value in JSON.');
+        return true;
+      }());
+
       return RentalResponseData(
-        id: mapValueOfType<String>(json, r'id'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        status: mapValueOfType<String>(json, r'status'),
+        status: mapValueOfType<String>(json, r'status')!,
+        id: mapValueOfType<String>(json, r'id')!,
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
         storefrontId: mapValueOfType<String>(json, r'storefrontId'),
-        days: json[r'days'] == null
-          ? null
-          : num.parse(json[r'days'].toString()),
-        platformListingId: mapValueOfType<String>(json, r'platformListingId'),
-        shippedAt: mapDateTime(json, r'shippedAt', ''),
-        deliveredAt: mapDateTime(json, r'deliveredAt', ''),
-        cancelledAt: mapDateTime(json, r'cancelledAt', ''),
+        days: num.parse('${json[r'days']}'),
+        platformListingId: mapValueOfType<String>(json, r'platformListingId')!,
+        shippedAt: mapDateTime(json, r'shippedAt', r''),
+        deliveredAt: mapDateTime(json, r'deliveredAt', r''),
+        cancelledAt: mapDateTime(json, r'cancelledAt', r''),
         orderId: mapValueOfType<String>(json, r'orderId'),
-        shippingCents: json[r'shippingCents'] == null
-          ? null
-          : num.parse(json[r'shippingCents'].toString()),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
-        approvedAt: mapDateTime(json, r'approvedAt', ''),
-        closedAt: mapDateTime(json, r'closedAt', ''),
-        inspectedAt: mapDateTime(json, r'inspectedAt', ''),
+        inspectedAt: mapDateTime(json, r'inspectedAt', r''),
         returnLabelUrl: mapValueOfType<String>(json, r'returnLabelUrl'),
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId')!,
         stripePaymentIntentId: mapValueOfType<String>(json, r'stripePaymentIntentId'),
         payoutAccountId: mapValueOfType<String>(json, r'payoutAccountId'),
-        crosslyFeeCents: json[r'crosslyFeeCents'] == null
-          ? null
-          : num.parse(json[r'crosslyFeeCents'].toString()),
-        terms: mapValueOfType<Map<String, Object>>(json, r'terms'),
-        depositCents: json[r'depositCents'] == null
-          ? null
-          : num.parse(json[r'depositCents'].toString()),
+        crosslyFeeCents: num.parse('${json[r'crosslyFeeCents']}'),
+        shippingCents: num.parse('${json[r'shippingCents']}'),
+        closedAt: mapDateTime(json, r'closedAt', r''),
+        approvedAt: mapDateTime(json, r'approvedAt', r''),
+        terms: mapCastOfType<String, Object>(json, r'terms')!,
+        depositCents: num.parse('${json[r'depositCents']}'),
         outboundLabelUrl: mapValueOfType<String>(json, r'outboundLabelUrl'),
-        claimedAt: mapDateTime(json, r'claimedAt', ''),
-        fulfilment: mapValueOfType<String>(json, r'fulfilment'),
-        shipTo: mapValueOfType<Map<String, Object>>(json, r'shipTo'),
-        renterUserId: mapValueOfType<String>(json, r'renterUserId'),
-        startDate: mapValueOfType<String>(json, r'startDate'),
-        endDate: mapValueOfType<String>(json, r'endDate'),
-        rentCents: json[r'rentCents'] == null
-          ? null
-          : num.parse(json[r'rentCents'].toString()),
-        shipFrom: mapValueOfType<Map<String, Object>>(json, r'shipFrom'),
+        claimedAt: mapDateTime(json, r'claimedAt', r''),
+        fulfilment: mapValueOfType<String>(json, r'fulfilment')!,
+        shipTo: mapCastOfType<String, Object>(json, r'shipTo')!,
+        renterUserId: mapValueOfType<String>(json, r'renterUserId')!,
+        startDate: mapValueOfType<String>(json, r'startDate')!,
+        endDate: mapValueOfType<String>(json, r'endDate')!,
+        rentCents: num.parse('${json[r'rentCents']}'),
+        shipFrom: mapCastOfType<String, Object>(json, r'shipFrom') ?? const {},
         outboundTracking: mapValueOfType<String>(json, r'outboundTracking'),
         returnTracking: mapValueOfType<String>(json, r'returnTracking'),
-        returnedAt: mapDateTime(json, r'returnedAt', ''),
-        claimCents: json[r'claimCents'] == null
-          ? null
-          : num.parse(json[r'claimCents'].toString()),
+        returnedAt: mapDateTime(json, r'returnedAt', r''),
+        claimCents: num.parse('${json[r'claimCents']}'),
         claimNote: mapValueOfType<String>(json, r'claimNote'),
-        claimPhotos: json[r'claimPhotos'] is List
-          ? (json[r'claimPhotos'] as List).cast<String>()
-          : null,
-        claimDisputed: mapValueOfType<bool>(json, r'claimDisputed'),
-        depositRefundedCents: json[r'depositRefundedCents'] == null
-          ? null
-          : num.parse(json[r'depositRefundedCents'].toString()),
-        approvalDueAt: mapDateTime(json, r'approvalDueAt', ''),
-        conditionPhotosOut: json[r'conditionPhotosOut'] is List
-          ? (json[r'conditionPhotosOut'] as List).cast<String>()
-          : null,
-        conditionPhotosIn: json[r'conditionPhotosIn'] is List
-          ? (json[r'conditionPhotosIn'] as List).cast<String>()
-          : null,
-        unitIndex: json[r'unitIndex'] == null
-          ? null
-          : num.parse(json[r'unitIndex'].toString()),
-        charges: mapValueOfType<Map<String, Object>>(json, r'charges'),
-        damageWaiver: mapValueOfType<bool>(json, r'damageWaiver'),
-        cleaningFeeCents: json[r'cleaningFeeCents'] == null
-          ? null
-          : num.parse(json[r'cleaningFeeCents'].toString()),
-        damageWaiverCents: json[r'damageWaiverCents'] == null
-          ? null
-          : num.parse(json[r'damageWaiverCents'].toString()),
-        lateFeeCents: json[r'lateFeeCents'] == null
-          ? null
-          : num.parse(json[r'lateFeeCents'].toString()),
-        rentRefundedCents: json[r'rentRefundedCents'] == null
-          ? null
-          : num.parse(json[r'rentRefundedCents'].toString()),
-        payoutTiming: mapValueOfType<String>(json, r'payoutTiming'),
-        payoutReleasedAt: mapDateTime(json, r'payoutReleasedAt', ''),
-        returnShippedAt: mapDateTime(json, r'returnShippedAt', ''),
-        conditionPhotosReturn: json[r'conditionPhotosReturn'] is List
-          ? (json[r'conditionPhotosReturn'] as List).cast<String>()
-          : null,
+        claimPhotos: json[r'claimPhotos'] is Iterable
+            ? (json[r'claimPhotos'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        claimDisputed: mapValueOfType<bool>(json, r'claimDisputed')!,
+        depositRefundedCents: num.parse('${json[r'depositRefundedCents']}'),
+        approvalDueAt: mapDateTime(json, r'approvalDueAt', r''),
+        conditionPhotosOut: json[r'conditionPhotosOut'] is Iterable
+            ? (json[r'conditionPhotosOut'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        conditionPhotosIn: json[r'conditionPhotosIn'] is Iterable
+            ? (json[r'conditionPhotosIn'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        unitIndex: num.parse('${json[r'unitIndex']}'),
+        charges: mapCastOfType<String, Object>(json, r'charges')!,
+        damageWaiver: mapValueOfType<bool>(json, r'damageWaiver')!,
+        cleaningFeeCents: num.parse('${json[r'cleaningFeeCents']}'),
+        damageWaiverCents: num.parse('${json[r'damageWaiverCents']}'),
+        lateFeeCents: num.parse('${json[r'lateFeeCents']}'),
+        rentRefundedCents: num.parse('${json[r'rentRefundedCents']}'),
+        payoutTiming: mapValueOfType<String>(json, r'payoutTiming')!,
+        payoutReleasedAt: mapDateTime(json, r'payoutReleasedAt', r''),
+        returnShippedAt: mapDateTime(json, r'returnShippedAt', r''),
+        conditionPhotosReturn: json[r'conditionPhotosReturn'] is Iterable
+            ? (json[r'conditionPhotosReturn'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         inspection: ItemOk.listFromJson(json[r'inspection']),
-        boughtOutAt: mapDateTime(json, r'boughtOutAt', ''),
+        boughtOutAt: mapDateTime(json, r'boughtOutAt', r''),
         buyoutCents: json[r'buyoutCents'] == null
-          ? null
-          : num.parse(json[r'buyoutCents'].toString()),
-        notReturnedAt: mapDateTime(json, r'notReturnedAt', ''),
+            ? null
+            : num.parse('${json[r'buyoutCents']}'),
+        notReturnedAt: mapDateTime(json, r'notReturnedAt', r''),
       );
     }
     return null;
   }
 
-  static List<RentalResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(RentalResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <RentalResponseData>[];
+  static List<RentalResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <RentalResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = RentalResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, RentalResponseData> mapFromJson(dynamic json) {
     final map = <String, RentalResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = RentalResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = RentalResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of RentalResponseData-objects as value to a dart map
-  static Map<String, List<RentalResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<RentalResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<RentalResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = RentalResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = RentalResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'id',
+    'createdAt',
+    'days',
+    'platformListingId',
+    'sellerUserId',
+    'crosslyFeeCents',
+    'shippingCents',
+    'terms',
+    'depositCents',
+    'fulfilment',
+    'shipTo',
+    'renterUserId',
+    'startDate',
+    'endDate',
+    'rentCents',
+    'claimCents',
+    'claimPhotos',
+    'claimDisputed',
+    'depositRefundedCents',
+    'conditionPhotosOut',
+    'conditionPhotosIn',
+    'unitIndex',
+    'charges',
+    'damageWaiver',
+    'cleaningFeeCents',
+    'damageWaiverCents',
+    'lateFeeCents',
+    'rentRefundedCents',
+    'payoutTiming',
+    'conditionPhotosReturn',
+    'inspection',
+  };
 }
 

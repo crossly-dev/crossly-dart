@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,40 +11,44 @@
 part of openapi.api;
 
 
-class GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem {
-  /// Instantiate a new enum with the provided [value].
-  const GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem._(this.value);
+enum GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem {
+  location._(r'location'),
+  title._(r'title'),
+  price._(r'price'),
+  size._(r'size'),
+  sku._(r'sku'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const location = GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem._(r'location');
-  static const sku = GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem._(r'sku');
-  static const size = GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem._(r'size');
-  static const title = GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem._(r'title');
-  static const price = GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem._(r'price');
+  /// Returns the instance of [GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem? fromJson(dynamic value) => GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem].
-  static const values = <GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem>[
-    location,
-    sku,
-    size,
-    title,
-    price,
-  ];
-
-  static GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem fromJson(dynamic value) =>
-    GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemTypeTransformer().decode(value);
-
-  static List<GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem>[];
+  /// Returns a [List] containing instances of [GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem] to String,
@@ -54,9 +58,11 @@ class GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemTypeTransformer
 
   const GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemTypeTransformer._();
 
-  String encode(GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem.
+  /// Returns the instance of [GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -64,16 +70,19 @@ class GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemTypeTransformer
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem decode(dynamic data, {bool allowNull}) {
+  GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'location': return GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem.location;
-        case r'sku': return GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem.sku;
-        case r'size': return GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem.size;
         case r'title': return GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem.title;
         case r'price': return GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem.price;
+        case r'size': return GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem.size;
+        case r'sku': return GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItem.sku;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -81,7 +90,7 @@ class GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemTypeTransformer
     return null;
   }
 
-  /// Singleton [GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemTypeTransformer] instance.
-  static GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetInventoryLabelPrintSettingResponseDataDefaultsFieldsItemTypeTransformer? _instance;
 }
 

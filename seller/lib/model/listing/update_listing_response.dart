@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,81 +13,108 @@ part of openapi.api;
 class UpdateListingResponse {
   /// Returns a new [UpdateListingResponse] instance.
   UpdateListingResponse({
-    this.warnings,
     this.jobs = const [],
+    this.clientReferenceId,
   });
 
-  List<CreateListingResponseWarnings> warnings;
+  List<Object> jobs;
 
-  List<UpdateListingResponseJobs> jobs;
+  String? clientReferenceId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateListingResponse &&
-     other.warnings == warnings &&
-     other.jobs == jobs;
+    _deepEquality.equals(other.jobs, jobs) &&
+    other.clientReferenceId == clientReferenceId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (warnings == null ? 0 : warnings.hashCode) +
-    (jobs == null ? 0 : jobs.hashCode);
+    // ignore: unnecessary_parenthesis
+    (jobs.hashCode) +
+    (clientReferenceId == null ? 0 : clientReferenceId!.hashCode);
 
   @override
-  String toString() => 'UpdateListingResponse[warnings=$warnings, jobs=$jobs]';
+  String toString() => 'UpdateListingResponse[jobs=$jobs, clientReferenceId=$clientReferenceId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (warnings != null) {
-      json[r'warnings'] = warnings;
+      json[r'jobs'] = this.jobs;
+    if (this.clientReferenceId != null) {
+      json[r'clientReferenceId'] = this.clientReferenceId;
+    } else {
+      json[r'clientReferenceId'] = null;
     }
-      json[r'jobs'] = jobs;
     return json;
   }
 
   /// Returns a new [UpdateListingResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateListingResponse fromJson(dynamic value) {
+  static UpdateListingResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'jobs'), 'Required key "UpdateListingResponse[jobs]" is missing from JSON.');
+        assert(json[r'jobs'] != null, 'Required key "UpdateListingResponse[jobs]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateListingResponse(
-        warnings: CreateListingResponseWarnings.listFromJson(json[r'warnings']),
-        jobs: UpdateListingResponseJobs.listFromJson(json[r'jobs']),
+        jobs: json[r'jobs'] is Iterable
+            ? (json[r'jobs'] as Iterable).cast<Object>().toList(growable: false)
+            : const [],
+        clientReferenceId: mapValueOfType<String>(json, r'clientReferenceId'),
       );
     }
     return null;
   }
 
-  static List<UpdateListingResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateListingResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateListingResponse>[];
+  static List<UpdateListingResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateListingResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateListingResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateListingResponse> mapFromJson(dynamic json) {
     final map = <String, UpdateListingResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateListingResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateListingResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateListingResponse-objects as value to a dart map
-  static Map<String, List<UpdateListingResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateListingResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateListingResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateListingResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateListingResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'jobs',
+  };
 }
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,52 +20,92 @@ class CreateWorldExperiencePlaceRequest {
     this.emptyShutdownS,
   });
 
-  String name;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? name;
 
-  num maxPlayers;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? maxPlayers;
 
-  num fillTargetPct;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? fillTargetPct;
 
-  num socialSlots;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? socialSlots;
 
-  num emptyShutdownS;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? emptyShutdownS;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldExperiencePlaceRequest &&
-     other.name == name &&
-     other.maxPlayers == maxPlayers &&
-     other.fillTargetPct == fillTargetPct &&
-     other.socialSlots == socialSlots &&
-     other.emptyShutdownS == emptyShutdownS;
+    other.name == name &&
+    other.maxPlayers == maxPlayers &&
+    other.fillTargetPct == fillTargetPct &&
+    other.socialSlots == socialSlots &&
+    other.emptyShutdownS == emptyShutdownS;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (name == null ? 0 : name.hashCode) +
-    (maxPlayers == null ? 0 : maxPlayers.hashCode) +
-    (fillTargetPct == null ? 0 : fillTargetPct.hashCode) +
-    (socialSlots == null ? 0 : socialSlots.hashCode) +
-    (emptyShutdownS == null ? 0 : emptyShutdownS.hashCode);
+    // ignore: unnecessary_parenthesis
+    (name == null ? 0 : name!.hashCode) +
+    (maxPlayers == null ? 0 : maxPlayers!.hashCode) +
+    (fillTargetPct == null ? 0 : fillTargetPct!.hashCode) +
+    (socialSlots == null ? 0 : socialSlots!.hashCode) +
+    (emptyShutdownS == null ? 0 : emptyShutdownS!.hashCode);
 
   @override
   String toString() => 'CreateWorldExperiencePlaceRequest[name=$name, maxPlayers=$maxPlayers, fillTargetPct=$fillTargetPct, socialSlots=$socialSlots, emptyShutdownS=$emptyShutdownS]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (name != null) {
-      json[r'name'] = name;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-    if (maxPlayers != null) {
-      json[r'maxPlayers'] = maxPlayers;
+    if (this.maxPlayers != null) {
+      json[r'maxPlayers'] = this.maxPlayers;
+    } else {
+      json[r'maxPlayers'] = null;
     }
-    if (fillTargetPct != null) {
-      json[r'fillTargetPct'] = fillTargetPct;
+    if (this.fillTargetPct != null) {
+      json[r'fillTargetPct'] = this.fillTargetPct;
+    } else {
+      json[r'fillTargetPct'] = null;
     }
-    if (socialSlots != null) {
-      json[r'socialSlots'] = socialSlots;
+    if (this.socialSlots != null) {
+      json[r'socialSlots'] = this.socialSlots;
+    } else {
+      json[r'socialSlots'] = null;
     }
-    if (emptyShutdownS != null) {
-      json[r'emptyShutdownS'] = emptyShutdownS;
+    if (this.emptyShutdownS != null) {
+      json[r'emptyShutdownS'] = this.emptyShutdownS;
+    } else {
+      json[r'emptyShutdownS'] = null;
     }
     return json;
   }
@@ -73,58 +113,78 @@ class CreateWorldExperiencePlaceRequest {
   /// Returns a new [CreateWorldExperiencePlaceRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldExperiencePlaceRequest fromJson(dynamic value) {
+  static CreateWorldExperiencePlaceRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateWorldExperiencePlaceRequest(
         name: mapValueOfType<String>(json, r'name'),
         maxPlayers: json[r'maxPlayers'] == null
-          ? null
-          : num.parse(json[r'maxPlayers'].toString()),
+            ? null
+            : num.parse('${json[r'maxPlayers']}'),
         fillTargetPct: json[r'fillTargetPct'] == null
-          ? null
-          : num.parse(json[r'fillTargetPct'].toString()),
+            ? null
+            : num.parse('${json[r'fillTargetPct']}'),
         socialSlots: json[r'socialSlots'] == null
-          ? null
-          : num.parse(json[r'socialSlots'].toString()),
+            ? null
+            : num.parse('${json[r'socialSlots']}'),
         emptyShutdownS: json[r'emptyShutdownS'] == null
-          ? null
-          : num.parse(json[r'emptyShutdownS'].toString()),
+            ? null
+            : num.parse('${json[r'emptyShutdownS']}'),
       );
     }
     return null;
   }
 
-  static List<CreateWorldExperiencePlaceRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldExperiencePlaceRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldExperiencePlaceRequest>[];
+  static List<CreateWorldExperiencePlaceRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldExperiencePlaceRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldExperiencePlaceRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldExperiencePlaceRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWorldExperiencePlaceRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldExperiencePlaceRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldExperiencePlaceRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldExperiencePlaceRequest-objects as value to a dart map
-  static Map<String, List<CreateWorldExperiencePlaceRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldExperiencePlaceRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldExperiencePlaceRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldExperiencePlaceRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldExperiencePlaceRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

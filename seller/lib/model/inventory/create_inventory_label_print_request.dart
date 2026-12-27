@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -27,70 +27,98 @@ class CreateInventoryLabelPrintRequest {
 
   List<String> locationIds;
 
-  CreateInventoryLabelPrintRequestTemplateEnum template;
+  CreateInventoryLabelPrintRequestTemplateEnum? template;
 
   List<CreateInventoryLabelPrintRequestFieldsItem> fields;
 
-  num copies;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  num? copies;
 
-  String agentId;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? agentId;
 
-  String printerName;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? printerName;
 
   /// Skip the print station: return the PDF link.
-  bool pdfOnly;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  bool? pdfOnly;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateInventoryLabelPrintRequest &&
-     other.itemIds == itemIds &&
-     other.locationIds == locationIds &&
-     other.template == template &&
-     other.fields == fields &&
-     other.copies == copies &&
-     other.agentId == agentId &&
-     other.printerName == printerName &&
-     other.pdfOnly == pdfOnly;
+    _deepEquality.equals(other.itemIds, itemIds) &&
+    _deepEquality.equals(other.locationIds, locationIds) &&
+    other.template == template &&
+    _deepEquality.equals(other.fields, fields) &&
+    other.copies == copies &&
+    other.agentId == agentId &&
+    other.printerName == printerName &&
+    other.pdfOnly == pdfOnly;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (itemIds == null ? 0 : itemIds.hashCode) +
-    (locationIds == null ? 0 : locationIds.hashCode) +
-    (template == null ? 0 : template.hashCode) +
-    (fields == null ? 0 : fields.hashCode) +
-    (copies == null ? 0 : copies.hashCode) +
-    (agentId == null ? 0 : agentId.hashCode) +
-    (printerName == null ? 0 : printerName.hashCode) +
-    (pdfOnly == null ? 0 : pdfOnly.hashCode);
+    // ignore: unnecessary_parenthesis
+    (itemIds.hashCode) +
+    (locationIds.hashCode) +
+    (template == null ? 0 : template!.hashCode) +
+    (fields.hashCode) +
+    (copies == null ? 0 : copies!.hashCode) +
+    (agentId == null ? 0 : agentId!.hashCode) +
+    (printerName == null ? 0 : printerName!.hashCode) +
+    (pdfOnly == null ? 0 : pdfOnly!.hashCode);
 
   @override
   String toString() => 'CreateInventoryLabelPrintRequest[itemIds=$itemIds, locationIds=$locationIds, template=$template, fields=$fields, copies=$copies, agentId=$agentId, printerName=$printerName, pdfOnly=$pdfOnly]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (itemIds != null) {
-      json[r'itemIds'] = itemIds;
+      json[r'itemIds'] = this.itemIds;
+      json[r'locationIds'] = this.locationIds;
+    if (this.template != null) {
+      json[r'template'] = this.template;
+    } else {
+      json[r'template'] = null;
     }
-    if (locationIds != null) {
-      json[r'locationIds'] = locationIds;
+      json[r'fields'] = this.fields;
+    if (this.copies != null) {
+      json[r'copies'] = this.copies;
+    } else {
+      json[r'copies'] = null;
     }
-    if (template != null) {
-      json[r'template'] = template;
+    if (this.agentId != null) {
+      json[r'agentId'] = this.agentId;
+    } else {
+      json[r'agentId'] = null;
     }
-    if (fields != null) {
-      json[r'fields'] = fields;
+    if (this.printerName != null) {
+      json[r'printerName'] = this.printerName;
+    } else {
+      json[r'printerName'] = null;
     }
-    if (copies != null) {
-      json[r'copies'] = copies;
-    }
-    if (agentId != null) {
-      json[r'agentId'] = agentId;
-    }
-    if (printerName != null) {
-      json[r'printerName'] = printerName;
-    }
-    if (pdfOnly != null) {
-      json[r'pdfOnly'] = pdfOnly;
+    if (this.pdfOnly != null) {
+      json[r'pdfOnly'] = this.pdfOnly;
+    } else {
+      json[r'pdfOnly'] = null;
     }
     return json;
   }
@@ -98,21 +126,29 @@ class CreateInventoryLabelPrintRequest {
   /// Returns a new [CreateInventoryLabelPrintRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateInventoryLabelPrintRequest fromJson(dynamic value) {
+  static CreateInventoryLabelPrintRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateInventoryLabelPrintRequest(
-        itemIds: json[r'itemIds'] is List
-          ? (json[r'itemIds'] as List).cast<String>()
-          : null,
-        locationIds: json[r'locationIds'] is List
-          ? (json[r'locationIds'] as List).cast<String>()
-          : null,
+        itemIds: json[r'itemIds'] is Iterable
+            ? (json[r'itemIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
+        locationIds: json[r'locationIds'] is Iterable
+            ? (json[r'locationIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         template: CreateInventoryLabelPrintRequestTemplateEnum.fromJson(json[r'template']),
         fields: CreateInventoryLabelPrintRequestFieldsItem.listFromJson(json[r'fields']),
         copies: json[r'copies'] == null
-          ? null
-          : num.parse(json[r'copies'].toString()),
+            ? null
+            : num.parse('${json[r'copies']}'),
         agentId: mapValueOfType<String>(json, r'agentId'),
         printerName: mapValueOfType<String>(json, r'printerName'),
         pdfOnly: mapValueOfType<bool>(json, r'pdfOnly'),
@@ -121,72 +157,89 @@ class CreateInventoryLabelPrintRequest {
     return null;
   }
 
-  static List<CreateInventoryLabelPrintRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateInventoryLabelPrintRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateInventoryLabelPrintRequest>[];
+  static List<CreateInventoryLabelPrintRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateInventoryLabelPrintRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateInventoryLabelPrintRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateInventoryLabelPrintRequest> mapFromJson(dynamic json) {
     final map = <String, CreateInventoryLabelPrintRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateInventoryLabelPrintRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateInventoryLabelPrintRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateInventoryLabelPrintRequest-objects as value to a dart map
-  static Map<String, List<CreateInventoryLabelPrintRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateInventoryLabelPrintRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateInventoryLabelPrintRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateInventoryLabelPrintRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateInventoryLabelPrintRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 
 
-class CreateInventoryLabelPrintRequestTemplateEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateInventoryLabelPrintRequestTemplateEnum._(this.value);
+enum CreateInventoryLabelPrintRequestTemplateEnum {
+  skuQr2x1._(r'sku_qr_2x1'),
+  skuBarcode2x1._(r'sku_barcode_2x1'),
+  bin4x6._(r'bin_4x6'),
+  avery5160._(r'avery_5160'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateInventoryLabelPrintRequestTemplateEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const skuQr2x1 = CreateInventoryLabelPrintRequestTemplateEnum._(r'sku_qr_2x1');
-  static const skuBarcode2x1 = CreateInventoryLabelPrintRequestTemplateEnum._(r'sku_barcode_2x1');
-  static const bin4x6 = CreateInventoryLabelPrintRequestTemplateEnum._(r'bin_4x6');
-  static const avery5160 = CreateInventoryLabelPrintRequestTemplateEnum._(r'avery_5160');
+  /// Returns the instance of [CreateInventoryLabelPrintRequestTemplateEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateInventoryLabelPrintRequestTemplateEnum? fromJson(dynamic value) => CreateInventoryLabelPrintRequestTemplateEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateInventoryLabelPrintRequestTemplateEnum].
-  static const values = <CreateInventoryLabelPrintRequestTemplateEnum>[
-    skuQr2x1,
-    skuBarcode2x1,
-    bin4x6,
-    avery5160,
-  ];
-
-  static CreateInventoryLabelPrintRequestTemplateEnum fromJson(dynamic value) =>
-    CreateInventoryLabelPrintRequestTemplateEnumTypeTransformer().decode(value);
-
-  static List<CreateInventoryLabelPrintRequestTemplateEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateInventoryLabelPrintRequestTemplateEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateInventoryLabelPrintRequestTemplateEnum>[];
+  /// Returns a [List] containing instances of [CreateInventoryLabelPrintRequestTemplateEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateInventoryLabelPrintRequestTemplateEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateInventoryLabelPrintRequestTemplateEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateInventoryLabelPrintRequestTemplateEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateInventoryLabelPrintRequestTemplateEnum] to String,
@@ -196,9 +249,10 @@ class CreateInventoryLabelPrintRequestTemplateEnumTypeTransformer {
 
   const CreateInventoryLabelPrintRequestTemplateEnumTypeTransformer._();
 
-  String encode(CreateInventoryLabelPrintRequestTemplateEnum data) => data.value;
+  String encode(CreateInventoryLabelPrintRequestTemplateEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateInventoryLabelPrintRequestTemplateEnum.
+  /// Returns the instance of [CreateInventoryLabelPrintRequestTemplateEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -206,15 +260,18 @@ class CreateInventoryLabelPrintRequestTemplateEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateInventoryLabelPrintRequestTemplateEnum decode(dynamic data, {bool allowNull}) {
+  CreateInventoryLabelPrintRequestTemplateEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateInventoryLabelPrintRequestTemplateEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'sku_qr_2x1': return CreateInventoryLabelPrintRequestTemplateEnum.skuQr2x1;
         case r'sku_barcode_2x1': return CreateInventoryLabelPrintRequestTemplateEnum.skuBarcode2x1;
         case r'bin_4x6': return CreateInventoryLabelPrintRequestTemplateEnum.bin4x6;
         case r'avery_5160': return CreateInventoryLabelPrintRequestTemplateEnum.avery5160;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -222,8 +279,8 @@ class CreateInventoryLabelPrintRequestTemplateEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateInventoryLabelPrintRequestTemplateEnumTypeTransformer] instance.
-  static CreateInventoryLabelPrintRequestTemplateEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateInventoryLabelPrintRequestTemplateEnumTypeTransformer? _instance;
 }
 
 

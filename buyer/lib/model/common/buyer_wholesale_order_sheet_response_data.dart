@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -14,18 +14,18 @@ class BuyerWholesaleOrderSheetResponseData {
   /// Returns a new [BuyerWholesaleOrderSheetResponseData] instance.
   BuyerWholesaleOrderSheetResponseData({
     this.lines = const [],
-    @required this.subtotalCents,
-    @required this.id,
-    @required this.name,
+    required this.subtotalCents,
+    required this.id,
+    required this.name,
     this.sellerUserId,
     this.sellerName,
     this.catalogId,
     this.poReference,
     this.note,
-    @required this.lineCount,
-    @required this.unitCount,
-    @required this.createdAt,
-    @required this.updatedAt,
+    required this.lineCount,
+    required this.unitCount,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
   List<BuyerWholesaleOrderSheetResponseDataLines> lines;
@@ -37,15 +37,15 @@ class BuyerWholesaleOrderSheetResponseData {
 
   String name;
 
-  String sellerUserId;
+  String? sellerUserId;
 
-  String sellerName;
+  String? sellerName;
 
-  String catalogId;
+  String? catalogId;
 
-  String poReference;
+  String? poReference;
 
-  String note;
+  String? note;
 
   num lineCount;
 
@@ -57,129 +57,177 @@ class BuyerWholesaleOrderSheetResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is BuyerWholesaleOrderSheetResponseData &&
-     other.lines == lines &&
-     other.subtotalCents == subtotalCents &&
-     other.id == id &&
-     other.name == name &&
-     other.sellerUserId == sellerUserId &&
-     other.sellerName == sellerName &&
-     other.catalogId == catalogId &&
-     other.poReference == poReference &&
-     other.note == note &&
-     other.lineCount == lineCount &&
-     other.unitCount == unitCount &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt;
+    _deepEquality.equals(other.lines, lines) &&
+    other.subtotalCents == subtotalCents &&
+    other.id == id &&
+    other.name == name &&
+    other.sellerUserId == sellerUserId &&
+    other.sellerName == sellerName &&
+    other.catalogId == catalogId &&
+    other.poReference == poReference &&
+    other.note == note &&
+    other.lineCount == lineCount &&
+    other.unitCount == unitCount &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (lines == null ? 0 : lines.hashCode) +
-    (subtotalCents == null ? 0 : subtotalCents.hashCode) +
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (sellerName == null ? 0 : sellerName.hashCode) +
-    (catalogId == null ? 0 : catalogId.hashCode) +
-    (poReference == null ? 0 : poReference.hashCode) +
-    (note == null ? 0 : note.hashCode) +
-    (lineCount == null ? 0 : lineCount.hashCode) +
-    (unitCount == null ? 0 : unitCount.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode);
+    // ignore: unnecessary_parenthesis
+    (lines.hashCode) +
+    (subtotalCents.hashCode) +
+    (id.hashCode) +
+    (name.hashCode) +
+    (sellerUserId == null ? 0 : sellerUserId!.hashCode) +
+    (sellerName == null ? 0 : sellerName!.hashCode) +
+    (catalogId == null ? 0 : catalogId!.hashCode) +
+    (poReference == null ? 0 : poReference!.hashCode) +
+    (note == null ? 0 : note!.hashCode) +
+    (lineCount.hashCode) +
+    (unitCount.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode);
 
   @override
   String toString() => 'BuyerWholesaleOrderSheetResponseData[lines=$lines, subtotalCents=$subtotalCents, id=$id, name=$name, sellerUserId=$sellerUserId, sellerName=$sellerName, catalogId=$catalogId, poReference=$poReference, note=$note, lineCount=$lineCount, unitCount=$unitCount, createdAt=$createdAt, updatedAt=$updatedAt]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'lines'] = lines;
-      json[r'subtotalCents'] = subtotalCents;
-      json[r'id'] = id;
-      json[r'name'] = name;
-    if (sellerUserId != null) {
-      json[r'sellerUserId'] = sellerUserId;
+      json[r'lines'] = this.lines;
+      json[r'subtotalCents'] = this.subtotalCents;
+      json[r'id'] = this.id;
+      json[r'name'] = this.name;
+    if (this.sellerUserId != null) {
+      json[r'sellerUserId'] = this.sellerUserId;
+    } else {
+      json[r'sellerUserId'] = null;
     }
-    if (sellerName != null) {
-      json[r'sellerName'] = sellerName;
+    if (this.sellerName != null) {
+      json[r'sellerName'] = this.sellerName;
+    } else {
+      json[r'sellerName'] = null;
     }
-    if (catalogId != null) {
-      json[r'catalogId'] = catalogId;
+    if (this.catalogId != null) {
+      json[r'catalogId'] = this.catalogId;
+    } else {
+      json[r'catalogId'] = null;
     }
-    if (poReference != null) {
-      json[r'poReference'] = poReference;
+    if (this.poReference != null) {
+      json[r'poReference'] = this.poReference;
+    } else {
+      json[r'poReference'] = null;
     }
-    if (note != null) {
-      json[r'note'] = note;
+    if (this.note != null) {
+      json[r'note'] = this.note;
+    } else {
+      json[r'note'] = null;
     }
-      json[r'lineCount'] = lineCount;
-      json[r'unitCount'] = unitCount;
-      json[r'createdAt'] = createdAt;
-      json[r'updatedAt'] = updatedAt;
+      json[r'lineCount'] = this.lineCount;
+      json[r'unitCount'] = this.unitCount;
+      json[r'createdAt'] = this.createdAt;
+      json[r'updatedAt'] = this.updatedAt;
     return json;
   }
 
   /// Returns a new [BuyerWholesaleOrderSheetResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static BuyerWholesaleOrderSheetResponseData fromJson(dynamic value) {
+  static BuyerWholesaleOrderSheetResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'lines'), 'Required key "BuyerWholesaleOrderSheetResponseData[lines]" is missing from JSON.');
+        assert(json[r'lines'] != null, 'Required key "BuyerWholesaleOrderSheetResponseData[lines]" has a null value in JSON.');
+        assert(json.containsKey(r'subtotalCents'), 'Required key "BuyerWholesaleOrderSheetResponseData[subtotalCents]" is missing from JSON.');
+        assert(json[r'subtotalCents'] != null, 'Required key "BuyerWholesaleOrderSheetResponseData[subtotalCents]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "BuyerWholesaleOrderSheetResponseData[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "BuyerWholesaleOrderSheetResponseData[id]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "BuyerWholesaleOrderSheetResponseData[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "BuyerWholesaleOrderSheetResponseData[name]" has a null value in JSON.');
+        assert(json.containsKey(r'lineCount'), 'Required key "BuyerWholesaleOrderSheetResponseData[lineCount]" is missing from JSON.');
+        assert(json[r'lineCount'] != null, 'Required key "BuyerWholesaleOrderSheetResponseData[lineCount]" has a null value in JSON.');
+        assert(json.containsKey(r'unitCount'), 'Required key "BuyerWholesaleOrderSheetResponseData[unitCount]" is missing from JSON.');
+        assert(json[r'unitCount'] != null, 'Required key "BuyerWholesaleOrderSheetResponseData[unitCount]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "BuyerWholesaleOrderSheetResponseData[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "BuyerWholesaleOrderSheetResponseData[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "BuyerWholesaleOrderSheetResponseData[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "BuyerWholesaleOrderSheetResponseData[updatedAt]" has a null value in JSON.');
+        return true;
+      }());
+
       return BuyerWholesaleOrderSheetResponseData(
         lines: BuyerWholesaleOrderSheetResponseDataLines.listFromJson(json[r'lines']),
-        subtotalCents: json[r'subtotalCents'] == null
-          ? null
-          : num.parse(json[r'subtotalCents'].toString()),
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
+        subtotalCents: num.parse('${json[r'subtotalCents']}'),
+        id: mapValueOfType<String>(json, r'id')!,
+        name: mapValueOfType<String>(json, r'name')!,
         sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
         sellerName: mapValueOfType<String>(json, r'sellerName'),
         catalogId: mapValueOfType<String>(json, r'catalogId'),
         poReference: mapValueOfType<String>(json, r'poReference'),
         note: mapValueOfType<String>(json, r'note'),
-        lineCount: json[r'lineCount'] == null
-          ? null
-          : num.parse(json[r'lineCount'].toString()),
-        unitCount: json[r'unitCount'] == null
-          ? null
-          : num.parse(json[r'unitCount'].toString()),
-        createdAt: mapValueOfType<String>(json, r'createdAt'),
-        updatedAt: mapValueOfType<String>(json, r'updatedAt'),
+        lineCount: num.parse('${json[r'lineCount']}'),
+        unitCount: num.parse('${json[r'unitCount']}'),
+        createdAt: mapValueOfType<String>(json, r'createdAt')!,
+        updatedAt: mapValueOfType<String>(json, r'updatedAt')!,
       );
     }
     return null;
   }
 
-  static List<BuyerWholesaleOrderSheetResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(BuyerWholesaleOrderSheetResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <BuyerWholesaleOrderSheetResponseData>[];
+  static List<BuyerWholesaleOrderSheetResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <BuyerWholesaleOrderSheetResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = BuyerWholesaleOrderSheetResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, BuyerWholesaleOrderSheetResponseData> mapFromJson(dynamic json) {
     final map = <String, BuyerWholesaleOrderSheetResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = BuyerWholesaleOrderSheetResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = BuyerWholesaleOrderSheetResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of BuyerWholesaleOrderSheetResponseData-objects as value to a dart map
-  static Map<String, List<BuyerWholesaleOrderSheetResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<BuyerWholesaleOrderSheetResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<BuyerWholesaleOrderSheetResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = BuyerWholesaleOrderSheetResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = BuyerWholesaleOrderSheetResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'lines',
+    'subtotalCents',
+    'id',
+    'name',
+    'lineCount',
+    'unitCount',
+    'createdAt',
+    'updatedAt',
+  };
 }
 

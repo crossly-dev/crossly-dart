@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,12 +13,12 @@ part of openapi.api;
 class GetVaultMarketPositionResponseLegs {
   /// Returns a new [GetVaultMarketPositionResponseLegs] instance.
   GetVaultMarketPositionResponseLegs({
-    @required this.id,
-    @required this.side,
-    @required this.status,
+    required this.id,
+    required this.side,
+    required this.status,
     this.priceCents,
     this.proceedsCents,
-    @required this.poolLoanCents,
+    required this.poolLoanCents,
     this.filledAt,
     this.movedToPositionId,
   });
@@ -29,59 +29,67 @@ class GetVaultMarketPositionResponseLegs {
 
   GetVaultMarketPositionResponseLegsStatusEnum status;
 
-  num priceCents;
+  num? priceCents;
 
-  num proceedsCents;
+  num? proceedsCents;
 
   num poolLoanCents;
 
-  String filledAt;
+  String? filledAt;
 
-  String movedToPositionId;
+  String? movedToPositionId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetVaultMarketPositionResponseLegs &&
-     other.id == id &&
-     other.side == side &&
-     other.status == status &&
-     other.priceCents == priceCents &&
-     other.proceedsCents == proceedsCents &&
-     other.poolLoanCents == poolLoanCents &&
-     other.filledAt == filledAt &&
-     other.movedToPositionId == movedToPositionId;
+    other.id == id &&
+    other.side == side &&
+    other.status == status &&
+    other.priceCents == priceCents &&
+    other.proceedsCents == proceedsCents &&
+    other.poolLoanCents == poolLoanCents &&
+    other.filledAt == filledAt &&
+    other.movedToPositionId == movedToPositionId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (side == null ? 0 : side.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (priceCents == null ? 0 : priceCents.hashCode) +
-    (proceedsCents == null ? 0 : proceedsCents.hashCode) +
-    (poolLoanCents == null ? 0 : poolLoanCents.hashCode) +
-    (filledAt == null ? 0 : filledAt.hashCode) +
-    (movedToPositionId == null ? 0 : movedToPositionId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (side.hashCode) +
+    (status.hashCode) +
+    (priceCents == null ? 0 : priceCents!.hashCode) +
+    (proceedsCents == null ? 0 : proceedsCents!.hashCode) +
+    (poolLoanCents.hashCode) +
+    (filledAt == null ? 0 : filledAt!.hashCode) +
+    (movedToPositionId == null ? 0 : movedToPositionId!.hashCode);
 
   @override
   String toString() => 'GetVaultMarketPositionResponseLegs[id=$id, side=$side, status=$status, priceCents=$priceCents, proceedsCents=$proceedsCents, poolLoanCents=$poolLoanCents, filledAt=$filledAt, movedToPositionId=$movedToPositionId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'side'] = side;
-      json[r'status'] = status;
-    if (priceCents != null) {
-      json[r'priceCents'] = priceCents;
+      json[r'id'] = this.id;
+      json[r'side'] = this.side;
+      json[r'status'] = this.status;
+    if (this.priceCents != null) {
+      json[r'priceCents'] = this.priceCents;
+    } else {
+      json[r'priceCents'] = null;
     }
-    if (proceedsCents != null) {
-      json[r'proceedsCents'] = proceedsCents;
+    if (this.proceedsCents != null) {
+      json[r'proceedsCents'] = this.proceedsCents;
+    } else {
+      json[r'proceedsCents'] = null;
     }
-      json[r'poolLoanCents'] = poolLoanCents;
-    if (filledAt != null) {
-      json[r'filledAt'] = filledAt;
+      json[r'poolLoanCents'] = this.poolLoanCents;
+    if (this.filledAt != null) {
+      json[r'filledAt'] = this.filledAt;
+    } else {
+      json[r'filledAt'] = null;
     }
-    if (movedToPositionId != null) {
-      json[r'movedToPositionId'] = movedToPositionId;
+    if (this.movedToPositionId != null) {
+      json[r'movedToPositionId'] = this.movedToPositionId;
+    } else {
+      json[r'movedToPositionId'] = null;
     }
     return json;
   }
@@ -89,22 +97,36 @@ class GetVaultMarketPositionResponseLegs {
   /// Returns a new [GetVaultMarketPositionResponseLegs] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetVaultMarketPositionResponseLegs fromJson(dynamic value) {
+  static GetVaultMarketPositionResponseLegs? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetVaultMarketPositionResponseLegs[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetVaultMarketPositionResponseLegs[id]" has a null value in JSON.');
+        assert(json.containsKey(r'side'), 'Required key "GetVaultMarketPositionResponseLegs[side]" is missing from JSON.');
+        assert(json[r'side'] != null, 'Required key "GetVaultMarketPositionResponseLegs[side]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetVaultMarketPositionResponseLegs[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetVaultMarketPositionResponseLegs[status]" has a null value in JSON.');
+        assert(json.containsKey(r'poolLoanCents'), 'Required key "GetVaultMarketPositionResponseLegs[poolLoanCents]" is missing from JSON.');
+        assert(json[r'poolLoanCents'] != null, 'Required key "GetVaultMarketPositionResponseLegs[poolLoanCents]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetVaultMarketPositionResponseLegs(
-        id: mapValueOfType<String>(json, r'id'),
-        side: GetVaultMarketPositionResponseLegsSideEnum.fromJson(json[r'side']),
-        status: GetVaultMarketPositionResponseLegsStatusEnum.fromJson(json[r'status']),
+        id: mapValueOfType<String>(json, r'id')!,
+        side: GetVaultMarketPositionResponseLegsSideEnum.fromJson(json[r'side'])!,
+        status: GetVaultMarketPositionResponseLegsStatusEnum.fromJson(json[r'status'])!,
         priceCents: json[r'priceCents'] == null
-          ? null
-          : num.parse(json[r'priceCents'].toString()),
+            ? null
+            : num.parse('${json[r'priceCents']}'),
         proceedsCents: json[r'proceedsCents'] == null
-          ? null
-          : num.parse(json[r'proceedsCents'].toString()),
-        poolLoanCents: json[r'poolLoanCents'] == null
-          ? null
-          : num.parse(json[r'poolLoanCents'].toString()),
+            ? null
+            : num.parse('${json[r'proceedsCents']}'),
+        poolLoanCents: num.parse('${json[r'poolLoanCents']}'),
         filledAt: mapValueOfType<String>(json, r'filledAt'),
         movedToPositionId: mapValueOfType<String>(json, r'movedToPositionId'),
       );
@@ -112,68 +134,91 @@ class GetVaultMarketPositionResponseLegs {
     return null;
   }
 
-  static List<GetVaultMarketPositionResponseLegs> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPositionResponseLegs.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPositionResponseLegs>[];
+  static List<GetVaultMarketPositionResponseLegs> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPositionResponseLegs>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPositionResponseLegs.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetVaultMarketPositionResponseLegs> mapFromJson(dynamic json) {
     final map = <String, GetVaultMarketPositionResponseLegs>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetVaultMarketPositionResponseLegs.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetVaultMarketPositionResponseLegs.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetVaultMarketPositionResponseLegs-objects as value to a dart map
-  static Map<String, List<GetVaultMarketPositionResponseLegs>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetVaultMarketPositionResponseLegs>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetVaultMarketPositionResponseLegs>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetVaultMarketPositionResponseLegs.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetVaultMarketPositionResponseLegs.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'side',
+    'status',
+    'poolLoanCents',
+  };
 }
 
 
-class GetVaultMarketPositionResponseLegsSideEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketPositionResponseLegsSideEnum._(this.value);
+enum GetVaultMarketPositionResponseLegsSideEnum {
+  ask._(r'ask'),
+  bid._(r'bid'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketPositionResponseLegsSideEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const ask = GetVaultMarketPositionResponseLegsSideEnum._(r'ask');
-  static const bid = GetVaultMarketPositionResponseLegsSideEnum._(r'bid');
+  /// Returns the instance of [GetVaultMarketPositionResponseLegsSideEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketPositionResponseLegsSideEnum? fromJson(dynamic value) => GetVaultMarketPositionResponseLegsSideEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketPositionResponseLegsSideEnum].
-  static const values = <GetVaultMarketPositionResponseLegsSideEnum>[
-    ask,
-    bid,
-  ];
-
-  static GetVaultMarketPositionResponseLegsSideEnum fromJson(dynamic value) =>
-    GetVaultMarketPositionResponseLegsSideEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketPositionResponseLegsSideEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPositionResponseLegsSideEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPositionResponseLegsSideEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketPositionResponseLegsSideEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketPositionResponseLegsSideEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPositionResponseLegsSideEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPositionResponseLegsSideEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketPositionResponseLegsSideEnum] to String,
@@ -183,9 +228,10 @@ class GetVaultMarketPositionResponseLegsSideEnumTypeTransformer {
 
   const GetVaultMarketPositionResponseLegsSideEnumTypeTransformer._();
 
-  String encode(GetVaultMarketPositionResponseLegsSideEnum data) => data.value;
+  String encode(GetVaultMarketPositionResponseLegsSideEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketPositionResponseLegsSideEnum.
+  /// Returns the instance of [GetVaultMarketPositionResponseLegsSideEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -193,13 +239,16 @@ class GetVaultMarketPositionResponseLegsSideEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketPositionResponseLegsSideEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketPositionResponseLegsSideEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketPositionResponseLegsSideEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'ask': return GetVaultMarketPositionResponseLegsSideEnum.ask;
         case r'bid': return GetVaultMarketPositionResponseLegsSideEnum.bid;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -207,44 +256,49 @@ class GetVaultMarketPositionResponseLegsSideEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketPositionResponseLegsSideEnumTypeTransformer] instance.
-  static GetVaultMarketPositionResponseLegsSideEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketPositionResponseLegsSideEnumTypeTransformer? _instance;
 }
 
 
 
-class GetVaultMarketPositionResponseLegsStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetVaultMarketPositionResponseLegsStatusEnum._(this.value);
+enum GetVaultMarketPositionResponseLegsStatusEnum {
+  cancelled._(r'cancelled'),
+  filled._(r'filled'),
+  working._(r'working'),
+  busted._(r'busted'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetVaultMarketPositionResponseLegsStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cancelled = GetVaultMarketPositionResponseLegsStatusEnum._(r'cancelled');
-  static const filled = GetVaultMarketPositionResponseLegsStatusEnum._(r'filled');
-  static const working = GetVaultMarketPositionResponseLegsStatusEnum._(r'working');
-  static const busted = GetVaultMarketPositionResponseLegsStatusEnum._(r'busted');
+  /// Returns the instance of [GetVaultMarketPositionResponseLegsStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetVaultMarketPositionResponseLegsStatusEnum? fromJson(dynamic value) => GetVaultMarketPositionResponseLegsStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetVaultMarketPositionResponseLegsStatusEnum].
-  static const values = <GetVaultMarketPositionResponseLegsStatusEnum>[
-    cancelled,
-    filled,
-    working,
-    busted,
-  ];
-
-  static GetVaultMarketPositionResponseLegsStatusEnum fromJson(dynamic value) =>
-    GetVaultMarketPositionResponseLegsStatusEnumTypeTransformer().decode(value);
-
-  static List<GetVaultMarketPositionResponseLegsStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetVaultMarketPositionResponseLegsStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetVaultMarketPositionResponseLegsStatusEnum>[];
+  /// Returns a [List] containing instances of [GetVaultMarketPositionResponseLegsStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetVaultMarketPositionResponseLegsStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetVaultMarketPositionResponseLegsStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetVaultMarketPositionResponseLegsStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetVaultMarketPositionResponseLegsStatusEnum] to String,
@@ -254,9 +308,10 @@ class GetVaultMarketPositionResponseLegsStatusEnumTypeTransformer {
 
   const GetVaultMarketPositionResponseLegsStatusEnumTypeTransformer._();
 
-  String encode(GetVaultMarketPositionResponseLegsStatusEnum data) => data.value;
+  String encode(GetVaultMarketPositionResponseLegsStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetVaultMarketPositionResponseLegsStatusEnum.
+  /// Returns the instance of [GetVaultMarketPositionResponseLegsStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -264,15 +319,18 @@ class GetVaultMarketPositionResponseLegsStatusEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetVaultMarketPositionResponseLegsStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetVaultMarketPositionResponseLegsStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetVaultMarketPositionResponseLegsStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cancelled': return GetVaultMarketPositionResponseLegsStatusEnum.cancelled;
         case r'filled': return GetVaultMarketPositionResponseLegsStatusEnum.filled;
         case r'working': return GetVaultMarketPositionResponseLegsStatusEnum.working;
         case r'busted': return GetVaultMarketPositionResponseLegsStatusEnum.busted;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -280,8 +338,8 @@ class GetVaultMarketPositionResponseLegsStatusEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetVaultMarketPositionResponseLegsStatusEnumTypeTransformer] instance.
-  static GetVaultMarketPositionResponseLegsStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetVaultMarketPositionResponseLegsStatusEnumTypeTransformer? _instance;
 }
 
 

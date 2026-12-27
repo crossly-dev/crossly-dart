@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class CreateVaultMarketSupplySendInResponse {
   /// Returns a new [CreateVaultMarketSupplySendInResponse] instance.
   CreateVaultMarketSupplySendInResponse({
-    @required this.method,
+    required this.method,
     this.dropoffCode,
     this.partner,
     this.batchId,
-    this.created,
+    required this.created,
     this.skipped = const [],
     this.label,
     this.labelError,
@@ -26,72 +26,88 @@ class CreateVaultMarketSupplySendInResponse {
 
   CreateVaultMarketSupplySendInResponseMethodEnum method;
 
-  String dropoffCode;
+  String? dropoffCode;
 
-  CreateVaultMarketSupplySendInResponseOneOfPartner partner;
+  CreateVaultMarketSupplySendInResponseOneOfPartner? partner;
 
-  Object batchId;
+  Object? batchId;
 
-  Object created;
+  Object? created;
 
   List<InventoryItemIdReason> skipped;
 
-  Object label;
+  Object? label;
 
-  Object labelError;
+  Object? labelError;
 
-  String storefrontId;
+  String? storefrontId;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateVaultMarketSupplySendInResponse &&
-     other.method == method &&
-     other.dropoffCode == dropoffCode &&
-     other.partner == partner &&
-     other.batchId == batchId &&
-     other.created == created &&
-     other.skipped == skipped &&
-     other.label == label &&
-     other.labelError == labelError &&
-     other.storefrontId == storefrontId;
+    other.method == method &&
+    other.dropoffCode == dropoffCode &&
+    other.partner == partner &&
+    other.batchId == batchId &&
+    other.created == created &&
+    _deepEquality.equals(other.skipped, skipped) &&
+    other.label == label &&
+    other.labelError == labelError &&
+    other.storefrontId == storefrontId;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (method == null ? 0 : method.hashCode) +
-    (dropoffCode == null ? 0 : dropoffCode.hashCode) +
-    (partner == null ? 0 : partner.hashCode) +
-    (batchId == null ? 0 : batchId.hashCode) +
-    (created == null ? 0 : created.hashCode) +
-    (skipped == null ? 0 : skipped.hashCode) +
-    (label == null ? 0 : label.hashCode) +
-    (labelError == null ? 0 : labelError.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode);
+    // ignore: unnecessary_parenthesis
+    (method.hashCode) +
+    (dropoffCode == null ? 0 : dropoffCode!.hashCode) +
+    (partner == null ? 0 : partner!.hashCode) +
+    (batchId == null ? 0 : batchId!.hashCode) +
+    (created == null ? 0 : created!.hashCode) +
+    (skipped.hashCode) +
+    (label == null ? 0 : label!.hashCode) +
+    (labelError == null ? 0 : labelError!.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode);
 
   @override
   String toString() => 'CreateVaultMarketSupplySendInResponse[method=$method, dropoffCode=$dropoffCode, partner=$partner, batchId=$batchId, created=$created, skipped=$skipped, label=$label, labelError=$labelError, storefrontId=$storefrontId]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'method'] = method;
-    if (dropoffCode != null) {
-      json[r'dropoffCode'] = dropoffCode;
+      json[r'method'] = this.method;
+    if (this.dropoffCode != null) {
+      json[r'dropoffCode'] = this.dropoffCode;
+    } else {
+      json[r'dropoffCode'] = null;
     }
-    if (partner != null) {
-      json[r'partner'] = partner;
+    if (this.partner != null) {
+      json[r'partner'] = this.partner;
+    } else {
+      json[r'partner'] = null;
     }
-    if (batchId != null) {
-      json[r'batchId'] = batchId;
+    if (this.batchId != null) {
+      json[r'batchId'] = this.batchId;
+    } else {
+      json[r'batchId'] = null;
     }
-      json[r'created'] = created == null ? null : created;
-      json[r'skipped'] = skipped;
-    if (label != null) {
-      json[r'label'] = label;
+    if (this.created != null) {
+      json[r'created'] = this.created;
+    } else {
+      json[r'created'] = null;
     }
-    if (labelError != null) {
-      json[r'labelError'] = labelError;
+      json[r'skipped'] = this.skipped;
+    if (this.label != null) {
+      json[r'label'] = this.label;
+    } else {
+      json[r'label'] = null;
     }
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+    if (this.labelError != null) {
+      json[r'labelError'] = this.labelError;
+    } else {
+      json[r'labelError'] = null;
+    }
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
     return json;
   }
@@ -99,11 +115,24 @@ class CreateVaultMarketSupplySendInResponse {
   /// Returns a new [CreateVaultMarketSupplySendInResponse] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateVaultMarketSupplySendInResponse fromJson(dynamic value) {
+  static CreateVaultMarketSupplySendInResponse? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'method'), 'Required key "CreateVaultMarketSupplySendInResponse[method]" is missing from JSON.');
+        assert(json[r'method'] != null, 'Required key "CreateVaultMarketSupplySendInResponse[method]" has a null value in JSON.');
+        assert(json.containsKey(r'created'), 'Required key "CreateVaultMarketSupplySendInResponse[created]" is missing from JSON.');
+        assert(json.containsKey(r'skipped'), 'Required key "CreateVaultMarketSupplySendInResponse[skipped]" is missing from JSON.');
+        assert(json[r'skipped'] != null, 'Required key "CreateVaultMarketSupplySendInResponse[skipped]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateVaultMarketSupplySendInResponse(
-        method: CreateVaultMarketSupplySendInResponseMethodEnum.fromJson(json[r'method']),
+        method: CreateVaultMarketSupplySendInResponseMethodEnum.fromJson(json[r'method'])!,
         dropoffCode: mapValueOfType<String>(json, r'dropoffCode'),
         partner: CreateVaultMarketSupplySendInResponseOneOfPartner.fromJson(json[r'partner']),
         batchId: mapValueOfType<Object>(json, r'batchId'),
@@ -117,68 +146,90 @@ class CreateVaultMarketSupplySendInResponse {
     return null;
   }
 
-  static List<CreateVaultMarketSupplySendInResponse> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketSupplySendInResponse.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketSupplySendInResponse>[];
+  static List<CreateVaultMarketSupplySendInResponse> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketSupplySendInResponse>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketSupplySendInResponse.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateVaultMarketSupplySendInResponse> mapFromJson(dynamic json) {
     final map = <String, CreateVaultMarketSupplySendInResponse>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateVaultMarketSupplySendInResponse.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateVaultMarketSupplySendInResponse.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateVaultMarketSupplySendInResponse-objects as value to a dart map
-  static Map<String, List<CreateVaultMarketSupplySendInResponse>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateVaultMarketSupplySendInResponse>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateVaultMarketSupplySendInResponse>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateVaultMarketSupplySendInResponse.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateVaultMarketSupplySendInResponse.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'method',
+    'created',
+    'skipped',
+  };
 }
 
 
-class CreateVaultMarketSupplySendInResponseMethodEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateVaultMarketSupplySendInResponseMethodEnum._(this.value);
+enum CreateVaultMarketSupplySendInResponseMethodEnum {
+  label._(r'label'),
+  dropoff._(r'dropoff'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateVaultMarketSupplySendInResponseMethodEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const label = CreateVaultMarketSupplySendInResponseMethodEnum._(r'label');
-  static const dropoff = CreateVaultMarketSupplySendInResponseMethodEnum._(r'dropoff');
+  /// Returns the instance of [CreateVaultMarketSupplySendInResponseMethodEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateVaultMarketSupplySendInResponseMethodEnum? fromJson(dynamic value) => CreateVaultMarketSupplySendInResponseMethodEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateVaultMarketSupplySendInResponseMethodEnum].
-  static const values = <CreateVaultMarketSupplySendInResponseMethodEnum>[
-    label,
-    dropoff,
-  ];
-
-  static CreateVaultMarketSupplySendInResponseMethodEnum fromJson(dynamic value) =>
-    CreateVaultMarketSupplySendInResponseMethodEnumTypeTransformer().decode(value);
-
-  static List<CreateVaultMarketSupplySendInResponseMethodEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateVaultMarketSupplySendInResponseMethodEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateVaultMarketSupplySendInResponseMethodEnum>[];
+  /// Returns a [List] containing instances of [CreateVaultMarketSupplySendInResponseMethodEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateVaultMarketSupplySendInResponseMethodEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateVaultMarketSupplySendInResponseMethodEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateVaultMarketSupplySendInResponseMethodEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateVaultMarketSupplySendInResponseMethodEnum] to String,
@@ -188,9 +239,10 @@ class CreateVaultMarketSupplySendInResponseMethodEnumTypeTransformer {
 
   const CreateVaultMarketSupplySendInResponseMethodEnumTypeTransformer._();
 
-  String encode(CreateVaultMarketSupplySendInResponseMethodEnum data) => data.value;
+  String encode(CreateVaultMarketSupplySendInResponseMethodEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateVaultMarketSupplySendInResponseMethodEnum.
+  /// Returns the instance of [CreateVaultMarketSupplySendInResponseMethodEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -198,13 +250,16 @@ class CreateVaultMarketSupplySendInResponseMethodEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateVaultMarketSupplySendInResponseMethodEnum decode(dynamic data, {bool allowNull}) {
+  CreateVaultMarketSupplySendInResponseMethodEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateVaultMarketSupplySendInResponseMethodEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'label': return CreateVaultMarketSupplySendInResponseMethodEnum.label;
         case r'dropoff': return CreateVaultMarketSupplySendInResponseMethodEnum.dropoff;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -212,8 +267,8 @@ class CreateVaultMarketSupplySendInResponseMethodEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateVaultMarketSupplySendInResponseMethodEnumTypeTransformer] instance.
-  static CreateVaultMarketSupplySendInResponseMethodEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateVaultMarketSupplySendInResponseMethodEnumTypeTransformer? _instance;
 }
 
 

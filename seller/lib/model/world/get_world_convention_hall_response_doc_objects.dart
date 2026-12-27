@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,10 +13,10 @@ part of openapi.api;
 class GetWorldConventionHallResponseDocObjects {
   /// Returns a new [GetWorldConventionHallResponseDocObjects] instance.
   GetWorldConventionHallResponseDocObjects({
-    @required this.id,
-    @required this.kind,
+    required this.id,
+    required this.kind,
     this.position = const [],
-    @required this.rotationY,
+    required this.rotationY,
     this.props = const {},
   });
 
@@ -33,123 +33,160 @@ class GetWorldConventionHallResponseDocObjects {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetWorldConventionHallResponseDocObjects &&
-     other.id == id &&
-     other.kind == kind &&
-     other.position == position &&
-     other.rotationY == rotationY &&
-     other.props == props;
+    other.id == id &&
+    other.kind == kind &&
+    _deepEquality.equals(other.position, position) &&
+    other.rotationY == rotationY &&
+    _deepEquality.equals(other.props, props);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (position == null ? 0 : position.hashCode) +
-    (rotationY == null ? 0 : rotationY.hashCode) +
-    (props == null ? 0 : props.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (kind.hashCode) +
+    (position.hashCode) +
+    (rotationY.hashCode) +
+    (props.hashCode);
 
   @override
   String toString() => 'GetWorldConventionHallResponseDocObjects[id=$id, kind=$kind, position=$position, rotationY=$rotationY, props=$props]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'kind'] = kind;
-      json[r'position'] = position;
-      json[r'rotationY'] = rotationY;
-      json[r'props'] = props;
+      json[r'id'] = this.id;
+      json[r'kind'] = this.kind;
+      json[r'position'] = this.position;
+      json[r'rotationY'] = this.rotationY;
+      json[r'props'] = this.props;
     return json;
   }
 
   /// Returns a new [GetWorldConventionHallResponseDocObjects] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetWorldConventionHallResponseDocObjects fromJson(dynamic value) {
+  static GetWorldConventionHallResponseDocObjects? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetWorldConventionHallResponseDocObjects[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetWorldConventionHallResponseDocObjects[id]" has a null value in JSON.');
+        assert(json.containsKey(r'kind'), 'Required key "GetWorldConventionHallResponseDocObjects[kind]" is missing from JSON.');
+        assert(json[r'kind'] != null, 'Required key "GetWorldConventionHallResponseDocObjects[kind]" has a null value in JSON.');
+        assert(json.containsKey(r'position'), 'Required key "GetWorldConventionHallResponseDocObjects[position]" is missing from JSON.');
+        assert(json[r'position'] != null, 'Required key "GetWorldConventionHallResponseDocObjects[position]" has a null value in JSON.');
+        assert(json.containsKey(r'rotationY'), 'Required key "GetWorldConventionHallResponseDocObjects[rotationY]" is missing from JSON.');
+        assert(json[r'rotationY'] != null, 'Required key "GetWorldConventionHallResponseDocObjects[rotationY]" has a null value in JSON.');
+        assert(json.containsKey(r'props'), 'Required key "GetWorldConventionHallResponseDocObjects[props]" is missing from JSON.');
+        assert(json[r'props'] != null, 'Required key "GetWorldConventionHallResponseDocObjects[props]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetWorldConventionHallResponseDocObjects(
-        id: mapValueOfType<String>(json, r'id'),
-        kind: GetWorldConventionHallResponseDocObjectsKindEnum.fromJson(json[r'kind']),
-        position: json[r'position'] is List
-          ? (json[r'position'] as List).cast<num>()
-          : null,
-        rotationY: json[r'rotationY'] == null
-          ? null
-          : num.parse(json[r'rotationY'].toString()),
-        props: mapValueOfType<Map<String, Object>>(json, r'props'),
+        id: mapValueOfType<String>(json, r'id')!,
+        kind: GetWorldConventionHallResponseDocObjectsKindEnum.fromJson(json[r'kind'])!,
+        position: json[r'position'] is Iterable
+            ? (json[r'position'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
+        rotationY: num.parse('${json[r'rotationY']}'),
+        props: mapCastOfType<String, Object>(json, r'props')!,
       );
     }
     return null;
   }
 
-  static List<GetWorldConventionHallResponseDocObjects> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldConventionHallResponseDocObjects.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldConventionHallResponseDocObjects>[];
+  static List<GetWorldConventionHallResponseDocObjects> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldConventionHallResponseDocObjects>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldConventionHallResponseDocObjects.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetWorldConventionHallResponseDocObjects> mapFromJson(dynamic json) {
     final map = <String, GetWorldConventionHallResponseDocObjects>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetWorldConventionHallResponseDocObjects.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetWorldConventionHallResponseDocObjects.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetWorldConventionHallResponseDocObjects-objects as value to a dart map
-  static Map<String, List<GetWorldConventionHallResponseDocObjects>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetWorldConventionHallResponseDocObjects>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetWorldConventionHallResponseDocObjects>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetWorldConventionHallResponseDocObjects.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetWorldConventionHallResponseDocObjects.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'kind',
+    'position',
+    'rotationY',
+    'props',
+  };
 }
 
 
-class GetWorldConventionHallResponseDocObjectsKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetWorldConventionHallResponseDocObjectsKindEnum._(this.value);
+enum GetWorldConventionHallResponseDocObjectsKindEnum {
+  stage._(r'stage'),
+  booth._(r'booth'),
+  sign._(r'sign'),
+  kiosk._(r'kiosk'),
+  entrance._(r'entrance'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetWorldConventionHallResponseDocObjectsKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const stage = GetWorldConventionHallResponseDocObjectsKindEnum._(r'stage');
-  static const booth = GetWorldConventionHallResponseDocObjectsKindEnum._(r'booth');
-  static const sign = GetWorldConventionHallResponseDocObjectsKindEnum._(r'sign');
-  static const kiosk = GetWorldConventionHallResponseDocObjectsKindEnum._(r'kiosk');
-  static const entrance = GetWorldConventionHallResponseDocObjectsKindEnum._(r'entrance');
+  /// Returns the instance of [GetWorldConventionHallResponseDocObjectsKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetWorldConventionHallResponseDocObjectsKindEnum? fromJson(dynamic value) => GetWorldConventionHallResponseDocObjectsKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetWorldConventionHallResponseDocObjectsKindEnum].
-  static const values = <GetWorldConventionHallResponseDocObjectsKindEnum>[
-    stage,
-    booth,
-    sign,
-    kiosk,
-    entrance,
-  ];
-
-  static GetWorldConventionHallResponseDocObjectsKindEnum fromJson(dynamic value) =>
-    GetWorldConventionHallResponseDocObjectsKindEnumTypeTransformer().decode(value);
-
-  static List<GetWorldConventionHallResponseDocObjectsKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetWorldConventionHallResponseDocObjectsKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetWorldConventionHallResponseDocObjectsKindEnum>[];
+  /// Returns a [List] containing instances of [GetWorldConventionHallResponseDocObjectsKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetWorldConventionHallResponseDocObjectsKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetWorldConventionHallResponseDocObjectsKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetWorldConventionHallResponseDocObjectsKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetWorldConventionHallResponseDocObjectsKindEnum] to String,
@@ -159,9 +196,10 @@ class GetWorldConventionHallResponseDocObjectsKindEnumTypeTransformer {
 
   const GetWorldConventionHallResponseDocObjectsKindEnumTypeTransformer._();
 
-  String encode(GetWorldConventionHallResponseDocObjectsKindEnum data) => data.value;
+  String encode(GetWorldConventionHallResponseDocObjectsKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetWorldConventionHallResponseDocObjectsKindEnum.
+  /// Returns the instance of [GetWorldConventionHallResponseDocObjectsKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -169,16 +207,19 @@ class GetWorldConventionHallResponseDocObjectsKindEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetWorldConventionHallResponseDocObjectsKindEnum decode(dynamic data, {bool allowNull}) {
+  GetWorldConventionHallResponseDocObjectsKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetWorldConventionHallResponseDocObjectsKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'stage': return GetWorldConventionHallResponseDocObjectsKindEnum.stage;
         case r'booth': return GetWorldConventionHallResponseDocObjectsKindEnum.booth;
         case r'sign': return GetWorldConventionHallResponseDocObjectsKindEnum.sign;
         case r'kiosk': return GetWorldConventionHallResponseDocObjectsKindEnum.kiosk;
         case r'entrance': return GetWorldConventionHallResponseDocObjectsKindEnum.entrance;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -186,8 +227,8 @@ class GetWorldConventionHallResponseDocObjectsKindEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [GetWorldConventionHallResponseDocObjectsKindEnumTypeTransformer] instance.
-  static GetWorldConventionHallResponseDocObjectsKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetWorldConventionHallResponseDocObjectsKindEnumTypeTransformer? _instance;
 }
 
 

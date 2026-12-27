@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class GetSpatialEmoteResponsePacksQuest {
   /// Returns a new [GetSpatialEmoteResponsePacksQuest] instance.
   GetSpatialEmoteResponsePacksQuest({
-    @required this.key,
-    @required this.pin,
-    @required this.goal,
+    required this.key,
+    required this.pin,
+    required this.goal,
   });
 
   String key;
@@ -26,73 +26,102 @@ class GetSpatialEmoteResponsePacksQuest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetSpatialEmoteResponsePacksQuest &&
-     other.key == key &&
-     other.pin == pin &&
-     other.goal == goal;
+    other.key == key &&
+    other.pin == pin &&
+    other.goal == goal;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (pin == null ? 0 : pin.hashCode) +
-    (goal == null ? 0 : goal.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key.hashCode) +
+    (pin.hashCode) +
+    (goal.hashCode);
 
   @override
   String toString() => 'GetSpatialEmoteResponsePacksQuest[key=$key, pin=$pin, goal=$goal]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'key'] = key;
-      json[r'pin'] = pin;
-      json[r'goal'] = goal;
+      json[r'key'] = this.key;
+      json[r'pin'] = this.pin;
+      json[r'goal'] = this.goal;
     return json;
   }
 
   /// Returns a new [GetSpatialEmoteResponsePacksQuest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetSpatialEmoteResponsePacksQuest fromJson(dynamic value) {
+  static GetSpatialEmoteResponsePacksQuest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'key'), 'Required key "GetSpatialEmoteResponsePacksQuest[key]" is missing from JSON.');
+        assert(json[r'key'] != null, 'Required key "GetSpatialEmoteResponsePacksQuest[key]" has a null value in JSON.');
+        assert(json.containsKey(r'pin'), 'Required key "GetSpatialEmoteResponsePacksQuest[pin]" is missing from JSON.');
+        assert(json[r'pin'] != null, 'Required key "GetSpatialEmoteResponsePacksQuest[pin]" has a null value in JSON.');
+        assert(json.containsKey(r'goal'), 'Required key "GetSpatialEmoteResponsePacksQuest[goal]" is missing from JSON.');
+        assert(json[r'goal'] != null, 'Required key "GetSpatialEmoteResponsePacksQuest[goal]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetSpatialEmoteResponsePacksQuest(
-        key: mapValueOfType<String>(json, r'key'),
-        pin: mapValueOfType<String>(json, r'pin'),
-        goal: mapValueOfType<String>(json, r'goal'),
+        key: mapValueOfType<String>(json, r'key')!,
+        pin: mapValueOfType<String>(json, r'pin')!,
+        goal: mapValueOfType<String>(json, r'goal')!,
       );
     }
     return null;
   }
 
-  static List<GetSpatialEmoteResponsePacksQuest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetSpatialEmoteResponsePacksQuest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetSpatialEmoteResponsePacksQuest>[];
+  static List<GetSpatialEmoteResponsePacksQuest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetSpatialEmoteResponsePacksQuest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetSpatialEmoteResponsePacksQuest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetSpatialEmoteResponsePacksQuest> mapFromJson(dynamic json) {
     final map = <String, GetSpatialEmoteResponsePacksQuest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetSpatialEmoteResponsePacksQuest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetSpatialEmoteResponsePacksQuest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetSpatialEmoteResponsePacksQuest-objects as value to a dart map
-  static Map<String, List<GetSpatialEmoteResponsePacksQuest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetSpatialEmoteResponsePacksQuest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetSpatialEmoteResponsePacksQuest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetSpatialEmoteResponsePacksQuest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetSpatialEmoteResponsePacksQuest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'key',
+    'pin',
+    'goal',
+  };
 }
 

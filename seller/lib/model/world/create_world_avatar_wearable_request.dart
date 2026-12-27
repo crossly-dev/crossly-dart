@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class CreateWorldAvatarWearableRequest {
   /// Returns a new [CreateWorldAvatarWearableRequest] instance.
   CreateWorldAvatarWearableRequest({
-    @required this.slug,
-    @required this.name,
-    @required this.slot,
-    @required this.meshProfile,
-    @required this.priceBaseUnits,
+    required this.slug,
+    required this.name,
+    required this.slot,
+    required this.meshProfile,
+    required this.priceBaseUnits,
     this.meshParams = const {},
     this.description,
     this.previewImageUrl,
@@ -37,58 +37,74 @@ class CreateWorldAvatarWearableRequest {
 
   Map<String, Object> meshParams;
 
-  String description;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? description;
 
-  String previewImageUrl;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? previewImageUrl;
 
-  num maxSupply;
+  num? maxSupply;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateWorldAvatarWearableRequest &&
-     other.slug == slug &&
-     other.name == name &&
-     other.slot == slot &&
-     other.meshProfile == meshProfile &&
-     other.priceBaseUnits == priceBaseUnits &&
-     other.meshParams == meshParams &&
-     other.description == description &&
-     other.previewImageUrl == previewImageUrl &&
-     other.maxSupply == maxSupply;
+    other.slug == slug &&
+    other.name == name &&
+    other.slot == slot &&
+    other.meshProfile == meshProfile &&
+    other.priceBaseUnits == priceBaseUnits &&
+    _deepEquality.equals(other.meshParams, meshParams) &&
+    other.description == description &&
+    other.previewImageUrl == previewImageUrl &&
+    other.maxSupply == maxSupply;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (slug == null ? 0 : slug.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (slot == null ? 0 : slot.hashCode) +
-    (meshProfile == null ? 0 : meshProfile.hashCode) +
-    (priceBaseUnits == null ? 0 : priceBaseUnits.hashCode) +
-    (meshParams == null ? 0 : meshParams.hashCode) +
-    (description == null ? 0 : description.hashCode) +
-    (previewImageUrl == null ? 0 : previewImageUrl.hashCode) +
-    (maxSupply == null ? 0 : maxSupply.hashCode);
+    // ignore: unnecessary_parenthesis
+    (slug.hashCode) +
+    (name.hashCode) +
+    (slot.hashCode) +
+    (meshProfile.hashCode) +
+    (priceBaseUnits.hashCode) +
+    (meshParams.hashCode) +
+    (description == null ? 0 : description!.hashCode) +
+    (previewImageUrl == null ? 0 : previewImageUrl!.hashCode) +
+    (maxSupply == null ? 0 : maxSupply!.hashCode);
 
   @override
   String toString() => 'CreateWorldAvatarWearableRequest[slug=$slug, name=$name, slot=$slot, meshProfile=$meshProfile, priceBaseUnits=$priceBaseUnits, meshParams=$meshParams, description=$description, previewImageUrl=$previewImageUrl, maxSupply=$maxSupply]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'slug'] = slug;
-      json[r'name'] = name;
-      json[r'slot'] = slot;
-      json[r'meshProfile'] = meshProfile;
-      json[r'priceBaseUnits'] = priceBaseUnits;
-    if (meshParams != null) {
-      json[r'meshParams'] = meshParams;
+      json[r'slug'] = this.slug;
+      json[r'name'] = this.name;
+      json[r'slot'] = this.slot;
+      json[r'meshProfile'] = this.meshProfile;
+      json[r'priceBaseUnits'] = this.priceBaseUnits;
+      json[r'meshParams'] = this.meshParams;
+    if (this.description != null) {
+      json[r'description'] = this.description;
+    } else {
+      json[r'description'] = null;
     }
-    if (description != null) {
-      json[r'description'] = description;
+    if (this.previewImageUrl != null) {
+      json[r'previewImageUrl'] = this.previewImageUrl;
+    } else {
+      json[r'previewImageUrl'] = null;
     }
-    if (previewImageUrl != null) {
-      json[r'previewImageUrl'] = previewImageUrl;
-    }
-    if (maxSupply != null) {
-      json[r'maxSupply'] = maxSupply;
+    if (this.maxSupply != null) {
+      json[r'maxSupply'] = this.maxSupply;
+    } else {
+      json[r'maxSupply'] = null;
     }
     return json;
   }
@@ -96,96 +112,134 @@ class CreateWorldAvatarWearableRequest {
   /// Returns a new [CreateWorldAvatarWearableRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateWorldAvatarWearableRequest fromJson(dynamic value) {
+  static CreateWorldAvatarWearableRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'slug'), 'Required key "CreateWorldAvatarWearableRequest[slug]" is missing from JSON.');
+        assert(json[r'slug'] != null, 'Required key "CreateWorldAvatarWearableRequest[slug]" has a null value in JSON.');
+        assert(json.containsKey(r'name'), 'Required key "CreateWorldAvatarWearableRequest[name]" is missing from JSON.');
+        assert(json[r'name'] != null, 'Required key "CreateWorldAvatarWearableRequest[name]" has a null value in JSON.');
+        assert(json.containsKey(r'slot'), 'Required key "CreateWorldAvatarWearableRequest[slot]" is missing from JSON.');
+        assert(json[r'slot'] != null, 'Required key "CreateWorldAvatarWearableRequest[slot]" has a null value in JSON.');
+        assert(json.containsKey(r'meshProfile'), 'Required key "CreateWorldAvatarWearableRequest[meshProfile]" is missing from JSON.');
+        assert(json[r'meshProfile'] != null, 'Required key "CreateWorldAvatarWearableRequest[meshProfile]" has a null value in JSON.');
+        assert(json.containsKey(r'priceBaseUnits'), 'Required key "CreateWorldAvatarWearableRequest[priceBaseUnits]" is missing from JSON.');
+        assert(json[r'priceBaseUnits'] != null, 'Required key "CreateWorldAvatarWearableRequest[priceBaseUnits]" has a null value in JSON.');
+        return true;
+      }());
+
       return CreateWorldAvatarWearableRequest(
-        slug: mapValueOfType<String>(json, r'slug'),
-        name: mapValueOfType<String>(json, r'name'),
-        slot: CreateWorldAvatarWearableRequestSlotEnum.fromJson(json[r'slot']),
-        meshProfile: mapValueOfType<String>(json, r'meshProfile'),
-        priceBaseUnits: mapValueOfType<String>(json, r'priceBaseUnits'),
-        meshParams: mapValueOfType<Map<String, Object>>(json, r'meshParams'),
+        slug: mapValueOfType<String>(json, r'slug')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        slot: CreateWorldAvatarWearableRequestSlotEnum.fromJson(json[r'slot'])!,
+        meshProfile: mapValueOfType<String>(json, r'meshProfile')!,
+        priceBaseUnits: mapValueOfType<String>(json, r'priceBaseUnits')!,
+        meshParams: mapCastOfType<String, Object>(json, r'meshParams') ?? const {},
         description: mapValueOfType<String>(json, r'description'),
         previewImageUrl: mapValueOfType<String>(json, r'previewImageUrl'),
         maxSupply: json[r'maxSupply'] == null
-          ? null
-          : num.parse(json[r'maxSupply'].toString()),
+            ? null
+            : num.parse('${json[r'maxSupply']}'),
       );
     }
     return null;
   }
 
-  static List<CreateWorldAvatarWearableRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldAvatarWearableRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldAvatarWearableRequest>[];
+  static List<CreateWorldAvatarWearableRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldAvatarWearableRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldAvatarWearableRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateWorldAvatarWearableRequest> mapFromJson(dynamic json) {
     final map = <String, CreateWorldAvatarWearableRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateWorldAvatarWearableRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateWorldAvatarWearableRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateWorldAvatarWearableRequest-objects as value to a dart map
-  static Map<String, List<CreateWorldAvatarWearableRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateWorldAvatarWearableRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateWorldAvatarWearableRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateWorldAvatarWearableRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateWorldAvatarWearableRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'slug',
+    'name',
+    'slot',
+    'meshProfile',
+    'priceBaseUnits',
+  };
 }
 
 
-class CreateWorldAvatarWearableRequestSlotEnum {
-  /// Instantiate a new enum with the provided [value].
-  const CreateWorldAvatarWearableRequestSlotEnum._(this.value);
+enum CreateWorldAvatarWearableRequestSlotEnum {
+  avatarHead._(r'avatar_head'),
+  avatarBody._(r'avatar_body'),
+  avatarOuter._(r'avatar_outer'),
+  avatarLegs._(r'avatar_legs'),
+  avatarFeet._(r'avatar_feet'),
+  avatarBack._(r'avatar_back'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const CreateWorldAvatarWearableRequestSlotEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const head = CreateWorldAvatarWearableRequestSlotEnum._(r'avatar_head');
-  static const body = CreateWorldAvatarWearableRequestSlotEnum._(r'avatar_body');
-  static const outer = CreateWorldAvatarWearableRequestSlotEnum._(r'avatar_outer');
-  static const legs = CreateWorldAvatarWearableRequestSlotEnum._(r'avatar_legs');
-  static const feet = CreateWorldAvatarWearableRequestSlotEnum._(r'avatar_feet');
-  static const back = CreateWorldAvatarWearableRequestSlotEnum._(r'avatar_back');
+  /// Returns the instance of [CreateWorldAvatarWearableRequestSlotEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static CreateWorldAvatarWearableRequestSlotEnum? fromJson(dynamic value) => CreateWorldAvatarWearableRequestSlotEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][CreateWorldAvatarWearableRequestSlotEnum].
-  static const values = <CreateWorldAvatarWearableRequestSlotEnum>[
-    head,
-    body,
-    outer,
-    legs,
-    feet,
-    back,
-  ];
-
-  static CreateWorldAvatarWearableRequestSlotEnum fromJson(dynamic value) =>
-    CreateWorldAvatarWearableRequestSlotEnumTypeTransformer().decode(value);
-
-  static List<CreateWorldAvatarWearableRequestSlotEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateWorldAvatarWearableRequestSlotEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateWorldAvatarWearableRequestSlotEnum>[];
+  /// Returns a [List] containing instances of [CreateWorldAvatarWearableRequestSlotEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<CreateWorldAvatarWearableRequestSlotEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateWorldAvatarWearableRequestSlotEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateWorldAvatarWearableRequestSlotEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [CreateWorldAvatarWearableRequestSlotEnum] to String,
@@ -195,9 +249,10 @@ class CreateWorldAvatarWearableRequestSlotEnumTypeTransformer {
 
   const CreateWorldAvatarWearableRequestSlotEnumTypeTransformer._();
 
-  String encode(CreateWorldAvatarWearableRequestSlotEnum data) => data.value;
+  String encode(CreateWorldAvatarWearableRequestSlotEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a CreateWorldAvatarWearableRequestSlotEnum.
+  /// Returns the instance of [CreateWorldAvatarWearableRequestSlotEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -205,17 +260,20 @@ class CreateWorldAvatarWearableRequestSlotEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  CreateWorldAvatarWearableRequestSlotEnum decode(dynamic data, {bool allowNull}) {
+  CreateWorldAvatarWearableRequestSlotEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is CreateWorldAvatarWearableRequestSlotEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'avatar_head': return CreateWorldAvatarWearableRequestSlotEnum.head;
-        case r'avatar_body': return CreateWorldAvatarWearableRequestSlotEnum.body;
-        case r'avatar_outer': return CreateWorldAvatarWearableRequestSlotEnum.outer;
-        case r'avatar_legs': return CreateWorldAvatarWearableRequestSlotEnum.legs;
-        case r'avatar_feet': return CreateWorldAvatarWearableRequestSlotEnum.feet;
-        case r'avatar_back': return CreateWorldAvatarWearableRequestSlotEnum.back;
+      switch (data) {
+        case r'avatar_head': return CreateWorldAvatarWearableRequestSlotEnum.avatarHead;
+        case r'avatar_body': return CreateWorldAvatarWearableRequestSlotEnum.avatarBody;
+        case r'avatar_outer': return CreateWorldAvatarWearableRequestSlotEnum.avatarOuter;
+        case r'avatar_legs': return CreateWorldAvatarWearableRequestSlotEnum.avatarLegs;
+        case r'avatar_feet': return CreateWorldAvatarWearableRequestSlotEnum.avatarFeet;
+        case r'avatar_back': return CreateWorldAvatarWearableRequestSlotEnum.avatarBack;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -223,8 +281,8 @@ class CreateWorldAvatarWearableRequestSlotEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [CreateWorldAvatarWearableRequestSlotEnumTypeTransformer] instance.
-  static CreateWorldAvatarWearableRequestSlotEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static CreateWorldAvatarWearableRequestSlotEnumTypeTransformer? _instance;
 }
 
 

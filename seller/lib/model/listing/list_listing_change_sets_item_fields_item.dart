@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -11,54 +11,51 @@
 part of openapi.api;
 
 
-class ListListingChangeSetsItemFieldsItem {
-  /// Instantiate a new enum with the provided [value].
-  const ListListingChangeSetsItemFieldsItem._(this.value);
+enum ListListingChangeSetsItemFieldsItem {
+  condition._(r'condition'),
+  tags._(r'tags'),
+  description._(r'description'),
+  brand._(r'brand'),
+  category._(r'category'),
+  images._(r'images'),
+  title._(r'title'),
+  price._(r'price'),
+  size._(r'size'),
+  sku._(r'sku'),
+  quantity._(r'quantity'),
+  color._(r'color'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListListingChangeSetsItemFieldsItem._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const brand = ListListingChangeSetsItemFieldsItem._(r'brand');
-  static const description = ListListingChangeSetsItemFieldsItem._(r'description');
-  static const category = ListListingChangeSetsItemFieldsItem._(r'category');
-  static const images = ListListingChangeSetsItemFieldsItem._(r'images');
-  static const sku = ListListingChangeSetsItemFieldsItem._(r'sku');
-  static const quantity = ListListingChangeSetsItemFieldsItem._(r'quantity');
-  static const condition = ListListingChangeSetsItemFieldsItem._(r'condition');
-  static const size = ListListingChangeSetsItemFieldsItem._(r'size');
-  static const color = ListListingChangeSetsItemFieldsItem._(r'color');
-  static const tags = ListListingChangeSetsItemFieldsItem._(r'tags');
-  static const title = ListListingChangeSetsItemFieldsItem._(r'title');
-  static const price = ListListingChangeSetsItemFieldsItem._(r'price');
+  /// Returns the instance of [ListListingChangeSetsItemFieldsItem] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListListingChangeSetsItemFieldsItem? fromJson(dynamic value) => ListListingChangeSetsItemFieldsItemTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListListingChangeSetsItemFieldsItem].
-  static const values = <ListListingChangeSetsItemFieldsItem>[
-    brand,
-    description,
-    category,
-    images,
-    sku,
-    quantity,
-    condition,
-    size,
-    color,
-    tags,
-    title,
-    price,
-  ];
-
-  static ListListingChangeSetsItemFieldsItem fromJson(dynamic value) =>
-    ListListingChangeSetsItemFieldsItemTypeTransformer().decode(value);
-
-  static List<ListListingChangeSetsItemFieldsItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListListingChangeSetsItemFieldsItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListListingChangeSetsItemFieldsItem>[];
+  /// Returns a [List] containing instances of [ListListingChangeSetsItemFieldsItem]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListListingChangeSetsItemFieldsItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListListingChangeSetsItemFieldsItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListListingChangeSetsItemFieldsItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListListingChangeSetsItemFieldsItem] to String,
@@ -68,9 +65,11 @@ class ListListingChangeSetsItemFieldsItemTypeTransformer {
 
   const ListListingChangeSetsItemFieldsItemTypeTransformer._();
 
-  String encode(ListListingChangeSetsItemFieldsItem data) => data.value;
+  /// Encodes this enum as a value suitable for JSON.
+  String encode(ListListingChangeSetsItemFieldsItem data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListListingChangeSetsItemFieldsItem.
+  /// Returns the instance of [ListListingChangeSetsItemFieldsItem] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -78,23 +77,26 @@ class ListListingChangeSetsItemFieldsItemTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListListingChangeSetsItemFieldsItem decode(dynamic data, {bool allowNull}) {
+  ListListingChangeSetsItemFieldsItem? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListListingChangeSetsItemFieldsItem) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
-        case r'brand': return ListListingChangeSetsItemFieldsItem.brand;
+      switch (data) {
+        case r'condition': return ListListingChangeSetsItemFieldsItem.condition;
+        case r'tags': return ListListingChangeSetsItemFieldsItem.tags;
         case r'description': return ListListingChangeSetsItemFieldsItem.description;
+        case r'brand': return ListListingChangeSetsItemFieldsItem.brand;
         case r'category': return ListListingChangeSetsItemFieldsItem.category;
         case r'images': return ListListingChangeSetsItemFieldsItem.images;
-        case r'sku': return ListListingChangeSetsItemFieldsItem.sku;
-        case r'quantity': return ListListingChangeSetsItemFieldsItem.quantity;
-        case r'condition': return ListListingChangeSetsItemFieldsItem.condition;
-        case r'size': return ListListingChangeSetsItemFieldsItem.size;
-        case r'color': return ListListingChangeSetsItemFieldsItem.color;
-        case r'tags': return ListListingChangeSetsItemFieldsItem.tags;
         case r'title': return ListListingChangeSetsItemFieldsItem.title;
         case r'price': return ListListingChangeSetsItemFieldsItem.price;
+        case r'size': return ListListingChangeSetsItemFieldsItem.size;
+        case r'sku': return ListListingChangeSetsItemFieldsItem.sku;
+        case r'quantity': return ListListingChangeSetsItemFieldsItem.quantity;
+        case r'color': return ListListingChangeSetsItemFieldsItem.color;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -102,7 +104,7 @@ class ListListingChangeSetsItemFieldsItemTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListListingChangeSetsItemFieldsItemTypeTransformer] instance.
-  static ListListingChangeSetsItemFieldsItemTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListListingChangeSetsItemFieldsItemTypeTransformer? _instance;
 }
 

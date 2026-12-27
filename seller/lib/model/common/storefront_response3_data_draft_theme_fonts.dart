@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,9 +13,9 @@ part of openapi.api;
 class StorefrontResponse3DataDraftThemeFonts {
   /// Returns a new [StorefrontResponse3DataDraftThemeFonts] instance.
   StorefrontResponse3DataDraftThemeFonts({
-    @required this.heading,
-    @required this.body,
-    @required this.headingUppercase,
+    required this.heading,
+    required this.body,
+    required this.headingUppercase,
   });
 
   StorefrontResponse3DataDraftThemeFontsHeadingEnum heading;
@@ -26,129 +26,153 @@ class StorefrontResponse3DataDraftThemeFonts {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is StorefrontResponse3DataDraftThemeFonts &&
-     other.heading == heading &&
-     other.body == body &&
-     other.headingUppercase == headingUppercase;
+    other.heading == heading &&
+    other.body == body &&
+    other.headingUppercase == headingUppercase;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (heading == null ? 0 : heading.hashCode) +
-    (body == null ? 0 : body.hashCode) +
-    (headingUppercase == null ? 0 : headingUppercase.hashCode);
+    // ignore: unnecessary_parenthesis
+    (heading.hashCode) +
+    (body.hashCode) +
+    (headingUppercase.hashCode);
 
   @override
   String toString() => 'StorefrontResponse3DataDraftThemeFonts[heading=$heading, body=$body, headingUppercase=$headingUppercase]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'heading'] = heading;
-      json[r'body'] = body;
-      json[r'headingUppercase'] = headingUppercase;
+      json[r'heading'] = this.heading;
+      json[r'body'] = this.body;
+      json[r'headingUppercase'] = this.headingUppercase;
     return json;
   }
 
   /// Returns a new [StorefrontResponse3DataDraftThemeFonts] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static StorefrontResponse3DataDraftThemeFonts fromJson(dynamic value) {
+  static StorefrontResponse3DataDraftThemeFonts? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'heading'), 'Required key "StorefrontResponse3DataDraftThemeFonts[heading]" is missing from JSON.');
+        assert(json[r'heading'] != null, 'Required key "StorefrontResponse3DataDraftThemeFonts[heading]" has a null value in JSON.');
+        assert(json.containsKey(r'body'), 'Required key "StorefrontResponse3DataDraftThemeFonts[body]" is missing from JSON.');
+        assert(json[r'body'] != null, 'Required key "StorefrontResponse3DataDraftThemeFonts[body]" has a null value in JSON.');
+        assert(json.containsKey(r'headingUppercase'), 'Required key "StorefrontResponse3DataDraftThemeFonts[headingUppercase]" is missing from JSON.');
+        assert(json[r'headingUppercase'] != null, 'Required key "StorefrontResponse3DataDraftThemeFonts[headingUppercase]" has a null value in JSON.');
+        return true;
+      }());
+
       return StorefrontResponse3DataDraftThemeFonts(
-        heading: StorefrontResponse3DataDraftThemeFontsHeadingEnum.fromJson(json[r'heading']),
-        body: StorefrontResponse3DataDraftThemeFontsBodyEnum.fromJson(json[r'body']),
-        headingUppercase: mapValueOfType<bool>(json, r'headingUppercase'),
+        heading: StorefrontResponse3DataDraftThemeFontsHeadingEnum.fromJson(json[r'heading'])!,
+        body: StorefrontResponse3DataDraftThemeFontsBodyEnum.fromJson(json[r'body'])!,
+        headingUppercase: mapValueOfType<bool>(json, r'headingUppercase')!,
       );
     }
     return null;
   }
 
-  static List<StorefrontResponse3DataDraftThemeFonts> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(StorefrontResponse3DataDraftThemeFonts.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <StorefrontResponse3DataDraftThemeFonts>[];
+  static List<StorefrontResponse3DataDraftThemeFonts> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <StorefrontResponse3DataDraftThemeFonts>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = StorefrontResponse3DataDraftThemeFonts.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, StorefrontResponse3DataDraftThemeFonts> mapFromJson(dynamic json) {
     final map = <String, StorefrontResponse3DataDraftThemeFonts>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = StorefrontResponse3DataDraftThemeFonts.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = StorefrontResponse3DataDraftThemeFonts.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of StorefrontResponse3DataDraftThemeFonts-objects as value to a dart map
-  static Map<String, List<StorefrontResponse3DataDraftThemeFonts>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<StorefrontResponse3DataDraftThemeFonts>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<StorefrontResponse3DataDraftThemeFonts>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = StorefrontResponse3DataDraftThemeFonts.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = StorefrontResponse3DataDraftThemeFonts.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'heading',
+    'body',
+    'headingUppercase',
+  };
 }
 
 
-class StorefrontResponse3DataDraftThemeFontsHeadingEnum {
-  /// Instantiate a new enum with the provided [value].
-  const StorefrontResponse3DataDraftThemeFontsHeadingEnum._(this.value);
+enum StorefrontResponse3DataDraftThemeFontsHeadingEnum {
+  inter._(r'inter'),
+  dmSans._(r'dm-sans'),
+  manrope._(r'manrope'),
+  poppins._(r'poppins'),
+  montserrat._(r'montserrat'),
+  workSans._(r'work-sans'),
+  spaceGrotesk._(r'space-grotesk'),
+  playfair._(r'playfair'),
+  cormorant._(r'cormorant'),
+  fraunces._(r'fraunces'),
+  libreBaskerville._(r'libre-baskerville'),
+  bebasNeue._(r'bebas-neue'),
+  archivoBlack._(r'archivo-black'),
+  jetbrainsMono._(r'jetbrains-mono'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const StorefrontResponse3DataDraftThemeFontsHeadingEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const inter = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'inter');
-  static const dmSans = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'dm-sans');
-  static const manrope = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'manrope');
-  static const poppins = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'poppins');
-  static const montserrat = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'montserrat');
-  static const workSans = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'work-sans');
-  static const spaceGrotesk = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'space-grotesk');
-  static const playfair = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'playfair');
-  static const cormorant = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'cormorant');
-  static const fraunces = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'fraunces');
-  static const libreBaskerville = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'libre-baskerville');
-  static const bebasNeue = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'bebas-neue');
-  static const archivoBlack = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'archivo-black');
-  static const jetbrainsMono = StorefrontResponse3DataDraftThemeFontsHeadingEnum._(r'jetbrains-mono');
+  /// Returns the instance of [StorefrontResponse3DataDraftThemeFontsHeadingEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static StorefrontResponse3DataDraftThemeFontsHeadingEnum? fromJson(dynamic value) => StorefrontResponse3DataDraftThemeFontsHeadingEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][StorefrontResponse3DataDraftThemeFontsHeadingEnum].
-  static const values = <StorefrontResponse3DataDraftThemeFontsHeadingEnum>[
-    inter,
-    dmSans,
-    manrope,
-    poppins,
-    montserrat,
-    workSans,
-    spaceGrotesk,
-    playfair,
-    cormorant,
-    fraunces,
-    libreBaskerville,
-    bebasNeue,
-    archivoBlack,
-    jetbrainsMono,
-  ];
-
-  static StorefrontResponse3DataDraftThemeFontsHeadingEnum fromJson(dynamic value) =>
-    StorefrontResponse3DataDraftThemeFontsHeadingEnumTypeTransformer().decode(value);
-
-  static List<StorefrontResponse3DataDraftThemeFontsHeadingEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(StorefrontResponse3DataDraftThemeFontsHeadingEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <StorefrontResponse3DataDraftThemeFontsHeadingEnum>[];
+  /// Returns a [List] containing instances of [StorefrontResponse3DataDraftThemeFontsHeadingEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<StorefrontResponse3DataDraftThemeFontsHeadingEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <StorefrontResponse3DataDraftThemeFontsHeadingEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = StorefrontResponse3DataDraftThemeFontsHeadingEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [StorefrontResponse3DataDraftThemeFontsHeadingEnum] to String,
@@ -158,9 +182,10 @@ class StorefrontResponse3DataDraftThemeFontsHeadingEnumTypeTransformer {
 
   const StorefrontResponse3DataDraftThemeFontsHeadingEnumTypeTransformer._();
 
-  String encode(StorefrontResponse3DataDraftThemeFontsHeadingEnum data) => data.value;
+  String encode(StorefrontResponse3DataDraftThemeFontsHeadingEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a StorefrontResponse3DataDraftThemeFontsHeadingEnum.
+  /// Returns the instance of [StorefrontResponse3DataDraftThemeFontsHeadingEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -168,9 +193,12 @@ class StorefrontResponse3DataDraftThemeFontsHeadingEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  StorefrontResponse3DataDraftThemeFontsHeadingEnum decode(dynamic data, {bool allowNull}) {
+  StorefrontResponse3DataDraftThemeFontsHeadingEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is StorefrontResponse3DataDraftThemeFontsHeadingEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'inter': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.inter;
         case r'dm-sans': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.dmSans;
         case r'manrope': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.manrope;
@@ -186,7 +214,7 @@ class StorefrontResponse3DataDraftThemeFontsHeadingEnumTypeTransformer {
         case r'archivo-black': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.archivoBlack;
         case r'jetbrains-mono': return StorefrontResponse3DataDraftThemeFontsHeadingEnum.jetbrainsMono;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -194,64 +222,59 @@ class StorefrontResponse3DataDraftThemeFontsHeadingEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [StorefrontResponse3DataDraftThemeFontsHeadingEnumTypeTransformer] instance.
-  static StorefrontResponse3DataDraftThemeFontsHeadingEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static StorefrontResponse3DataDraftThemeFontsHeadingEnumTypeTransformer? _instance;
 }
 
 
 
-class StorefrontResponse3DataDraftThemeFontsBodyEnum {
-  /// Instantiate a new enum with the provided [value].
-  const StorefrontResponse3DataDraftThemeFontsBodyEnum._(this.value);
+enum StorefrontResponse3DataDraftThemeFontsBodyEnum {
+  inter._(r'inter'),
+  dmSans._(r'dm-sans'),
+  manrope._(r'manrope'),
+  poppins._(r'poppins'),
+  montserrat._(r'montserrat'),
+  workSans._(r'work-sans'),
+  spaceGrotesk._(r'space-grotesk'),
+  playfair._(r'playfair'),
+  cormorant._(r'cormorant'),
+  fraunces._(r'fraunces'),
+  libreBaskerville._(r'libre-baskerville'),
+  bebasNeue._(r'bebas-neue'),
+  archivoBlack._(r'archivo-black'),
+  jetbrainsMono._(r'jetbrains-mono'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const StorefrontResponse3DataDraftThemeFontsBodyEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const inter = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'inter');
-  static const dmSans = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'dm-sans');
-  static const manrope = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'manrope');
-  static const poppins = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'poppins');
-  static const montserrat = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'montserrat');
-  static const workSans = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'work-sans');
-  static const spaceGrotesk = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'space-grotesk');
-  static const playfair = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'playfair');
-  static const cormorant = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'cormorant');
-  static const fraunces = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'fraunces');
-  static const libreBaskerville = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'libre-baskerville');
-  static const bebasNeue = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'bebas-neue');
-  static const archivoBlack = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'archivo-black');
-  static const jetbrainsMono = StorefrontResponse3DataDraftThemeFontsBodyEnum._(r'jetbrains-mono');
+  /// Returns the instance of [StorefrontResponse3DataDraftThemeFontsBodyEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static StorefrontResponse3DataDraftThemeFontsBodyEnum? fromJson(dynamic value) => StorefrontResponse3DataDraftThemeFontsBodyEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][StorefrontResponse3DataDraftThemeFontsBodyEnum].
-  static const values = <StorefrontResponse3DataDraftThemeFontsBodyEnum>[
-    inter,
-    dmSans,
-    manrope,
-    poppins,
-    montserrat,
-    workSans,
-    spaceGrotesk,
-    playfair,
-    cormorant,
-    fraunces,
-    libreBaskerville,
-    bebasNeue,
-    archivoBlack,
-    jetbrainsMono,
-  ];
-
-  static StorefrontResponse3DataDraftThemeFontsBodyEnum fromJson(dynamic value) =>
-    StorefrontResponse3DataDraftThemeFontsBodyEnumTypeTransformer().decode(value);
-
-  static List<StorefrontResponse3DataDraftThemeFontsBodyEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(StorefrontResponse3DataDraftThemeFontsBodyEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <StorefrontResponse3DataDraftThemeFontsBodyEnum>[];
+  /// Returns a [List] containing instances of [StorefrontResponse3DataDraftThemeFontsBodyEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<StorefrontResponse3DataDraftThemeFontsBodyEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <StorefrontResponse3DataDraftThemeFontsBodyEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = StorefrontResponse3DataDraftThemeFontsBodyEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [StorefrontResponse3DataDraftThemeFontsBodyEnum] to String,
@@ -261,9 +284,10 @@ class StorefrontResponse3DataDraftThemeFontsBodyEnumTypeTransformer {
 
   const StorefrontResponse3DataDraftThemeFontsBodyEnumTypeTransformer._();
 
-  String encode(StorefrontResponse3DataDraftThemeFontsBodyEnum data) => data.value;
+  String encode(StorefrontResponse3DataDraftThemeFontsBodyEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a StorefrontResponse3DataDraftThemeFontsBodyEnum.
+  /// Returns the instance of [StorefrontResponse3DataDraftThemeFontsBodyEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -271,9 +295,12 @@ class StorefrontResponse3DataDraftThemeFontsBodyEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  StorefrontResponse3DataDraftThemeFontsBodyEnum decode(dynamic data, {bool allowNull}) {
+  StorefrontResponse3DataDraftThemeFontsBodyEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is StorefrontResponse3DataDraftThemeFontsBodyEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'inter': return StorefrontResponse3DataDraftThemeFontsBodyEnum.inter;
         case r'dm-sans': return StorefrontResponse3DataDraftThemeFontsBodyEnum.dmSans;
         case r'manrope': return StorefrontResponse3DataDraftThemeFontsBodyEnum.manrope;
@@ -289,7 +316,7 @@ class StorefrontResponse3DataDraftThemeFontsBodyEnumTypeTransformer {
         case r'archivo-black': return StorefrontResponse3DataDraftThemeFontsBodyEnum.archivoBlack;
         case r'jetbrains-mono': return StorefrontResponse3DataDraftThemeFontsBodyEnum.jetbrainsMono;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -297,8 +324,8 @@ class StorefrontResponse3DataDraftThemeFontsBodyEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [StorefrontResponse3DataDraftThemeFontsBodyEnumTypeTransformer] instance.
-  static StorefrontResponse3DataDraftThemeFontsBodyEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static StorefrontResponse3DataDraftThemeFontsBodyEnumTypeTransformer? _instance;
 }
 
 

@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,22 +13,22 @@ part of openapi.api;
 class GetBuyerVaultMarketOptionPositionResponsePositionsContract {
   /// Returns a new [GetBuyerVaultMarketOptionPositionResponsePositionsContract] instance.
   GetBuyerVaultMarketOptionPositionResponsePositionsContract({
-    @required this.id,
-    @required this.symbol,
-    @required this.type,
-    @required this.strikeCents,
-    @required this.expiryDay,
-    @required this.expiresAt,
-    @required this.cycle,
-    @required this.status,
+    required this.id,
+    required this.symbol,
+    required this.type,
+    required this.strikeCents,
+    required this.expiryDay,
+    required this.expiresAt,
+    required this.cycle,
+    required this.status,
     this.lastPriceCents,
-    @required this.openInterestMilli,
+    required this.openInterestMilli,
     this.partnerSymbol,
-    @required this.seriesId,
-    @required this.underlyingKind,
-    @required this.underlying,
-    @required this.underlyingName,
-    @required this.code,
+    required this.seriesId,
+    required this.underlyingKind,
+    required this.underlying,
+    required this.underlyingName,
+    required this.code,
   });
 
   String id;
@@ -47,11 +47,11 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContract {
 
   GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum status;
 
-  num lastPriceCents;
+  num? lastPriceCents;
 
   num openInterestMilli;
 
-  String partnerSymbol;
+  String? partnerSymbol;
 
   String seriesId;
 
@@ -65,167 +65,236 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContract {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetBuyerVaultMarketOptionPositionResponsePositionsContract &&
-     other.id == id &&
-     other.symbol == symbol &&
-     other.type == type &&
-     other.strikeCents == strikeCents &&
-     other.expiryDay == expiryDay &&
-     other.expiresAt == expiresAt &&
-     other.cycle == cycle &&
-     other.status == status &&
-     other.lastPriceCents == lastPriceCents &&
-     other.openInterestMilli == openInterestMilli &&
-     other.partnerSymbol == partnerSymbol &&
-     other.seriesId == seriesId &&
-     other.underlyingKind == underlyingKind &&
-     other.underlying == underlying &&
-     other.underlyingName == underlyingName &&
-     other.code == code;
+    other.id == id &&
+    other.symbol == symbol &&
+    other.type == type &&
+    other.strikeCents == strikeCents &&
+    other.expiryDay == expiryDay &&
+    other.expiresAt == expiresAt &&
+    other.cycle == cycle &&
+    other.status == status &&
+    other.lastPriceCents == lastPriceCents &&
+    other.openInterestMilli == openInterestMilli &&
+    other.partnerSymbol == partnerSymbol &&
+    other.seriesId == seriesId &&
+    other.underlyingKind == underlyingKind &&
+    other.underlying == underlying &&
+    other.underlyingName == underlyingName &&
+    other.code == code;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (symbol == null ? 0 : symbol.hashCode) +
-    (type == null ? 0 : type.hashCode) +
-    (strikeCents == null ? 0 : strikeCents.hashCode) +
-    (expiryDay == null ? 0 : expiryDay.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (cycle == null ? 0 : cycle.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (lastPriceCents == null ? 0 : lastPriceCents.hashCode) +
-    (openInterestMilli == null ? 0 : openInterestMilli.hashCode) +
-    (partnerSymbol == null ? 0 : partnerSymbol.hashCode) +
-    (seriesId == null ? 0 : seriesId.hashCode) +
-    (underlyingKind == null ? 0 : underlyingKind.hashCode) +
-    (underlying == null ? 0 : underlying.hashCode) +
-    (underlyingName == null ? 0 : underlyingName.hashCode) +
-    (code == null ? 0 : code.hashCode);
+    // ignore: unnecessary_parenthesis
+    (id.hashCode) +
+    (symbol.hashCode) +
+    (type.hashCode) +
+    (strikeCents.hashCode) +
+    (expiryDay.hashCode) +
+    (expiresAt.hashCode) +
+    (cycle.hashCode) +
+    (status.hashCode) +
+    (lastPriceCents == null ? 0 : lastPriceCents!.hashCode) +
+    (openInterestMilli.hashCode) +
+    (partnerSymbol == null ? 0 : partnerSymbol!.hashCode) +
+    (seriesId.hashCode) +
+    (underlyingKind.hashCode) +
+    (underlying.hashCode) +
+    (underlyingName.hashCode) +
+    (code.hashCode);
 
   @override
   String toString() => 'GetBuyerVaultMarketOptionPositionResponsePositionsContract[id=$id, symbol=$symbol, type=$type, strikeCents=$strikeCents, expiryDay=$expiryDay, expiresAt=$expiresAt, cycle=$cycle, status=$status, lastPriceCents=$lastPriceCents, openInterestMilli=$openInterestMilli, partnerSymbol=$partnerSymbol, seriesId=$seriesId, underlyingKind=$underlyingKind, underlying=$underlying, underlyingName=$underlyingName, code=$code]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-      json[r'symbol'] = symbol;
-      json[r'type'] = type;
-      json[r'strikeCents'] = strikeCents;
-      json[r'expiryDay'] = expiryDay;
-      json[r'expiresAt'] = expiresAt;
-      json[r'cycle'] = cycle;
-      json[r'status'] = status;
-    if (lastPriceCents != null) {
-      json[r'lastPriceCents'] = lastPriceCents;
+      json[r'id'] = this.id;
+      json[r'symbol'] = this.symbol;
+      json[r'type'] = this.type;
+      json[r'strikeCents'] = this.strikeCents;
+      json[r'expiryDay'] = this.expiryDay;
+      json[r'expiresAt'] = this.expiresAt;
+      json[r'cycle'] = this.cycle;
+      json[r'status'] = this.status;
+    if (this.lastPriceCents != null) {
+      json[r'lastPriceCents'] = this.lastPriceCents;
+    } else {
+      json[r'lastPriceCents'] = null;
     }
-      json[r'openInterestMilli'] = openInterestMilli;
-    if (partnerSymbol != null) {
-      json[r'partnerSymbol'] = partnerSymbol;
+      json[r'openInterestMilli'] = this.openInterestMilli;
+    if (this.partnerSymbol != null) {
+      json[r'partnerSymbol'] = this.partnerSymbol;
+    } else {
+      json[r'partnerSymbol'] = null;
     }
-      json[r'seriesId'] = seriesId;
-      json[r'underlyingKind'] = underlyingKind;
-      json[r'underlying'] = underlying;
-      json[r'underlyingName'] = underlyingName;
-      json[r'code'] = code;
+      json[r'seriesId'] = this.seriesId;
+      json[r'underlyingKind'] = this.underlyingKind;
+      json[r'underlying'] = this.underlying;
+      json[r'underlyingName'] = this.underlyingName;
+      json[r'code'] = this.code;
     return json;
   }
 
   /// Returns a new [GetBuyerVaultMarketOptionPositionResponsePositionsContract] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetBuyerVaultMarketOptionPositionResponsePositionsContract fromJson(dynamic value) {
+  static GetBuyerVaultMarketOptionPositionResponsePositionsContract? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'id'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[id]" has a null value in JSON.');
+        assert(json.containsKey(r'symbol'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[symbol]" is missing from JSON.');
+        assert(json[r'symbol'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[symbol]" has a null value in JSON.');
+        assert(json.containsKey(r'type'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[type]" is missing from JSON.');
+        assert(json[r'type'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[type]" has a null value in JSON.');
+        assert(json.containsKey(r'strikeCents'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[strikeCents]" is missing from JSON.');
+        assert(json[r'strikeCents'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[strikeCents]" has a null value in JSON.');
+        assert(json.containsKey(r'expiryDay'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[expiryDay]" is missing from JSON.');
+        assert(json[r'expiryDay'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[expiryDay]" has a null value in JSON.');
+        assert(json.containsKey(r'expiresAt'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[expiresAt]" is missing from JSON.');
+        assert(json[r'expiresAt'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[expiresAt]" has a null value in JSON.');
+        assert(json.containsKey(r'cycle'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[cycle]" is missing from JSON.');
+        assert(json[r'cycle'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[cycle]" has a null value in JSON.');
+        assert(json.containsKey(r'status'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[status]" has a null value in JSON.');
+        assert(json.containsKey(r'openInterestMilli'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[openInterestMilli]" is missing from JSON.');
+        assert(json[r'openInterestMilli'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[openInterestMilli]" has a null value in JSON.');
+        assert(json.containsKey(r'seriesId'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[seriesId]" is missing from JSON.');
+        assert(json[r'seriesId'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[seriesId]" has a null value in JSON.');
+        assert(json.containsKey(r'underlyingKind'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[underlyingKind]" is missing from JSON.');
+        assert(json[r'underlyingKind'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[underlyingKind]" has a null value in JSON.');
+        assert(json.containsKey(r'underlying'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[underlying]" is missing from JSON.');
+        assert(json[r'underlying'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[underlying]" has a null value in JSON.');
+        assert(json.containsKey(r'underlyingName'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[underlyingName]" is missing from JSON.');
+        assert(json[r'underlyingName'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[underlyingName]" has a null value in JSON.');
+        assert(json.containsKey(r'code'), 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[code]" is missing from JSON.');
+        assert(json[r'code'] != null, 'Required key "GetBuyerVaultMarketOptionPositionResponsePositionsContract[code]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetBuyerVaultMarketOptionPositionResponsePositionsContract(
-        id: mapValueOfType<String>(json, r'id'),
-        symbol: mapValueOfType<String>(json, r'symbol'),
-        type: GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum.fromJson(json[r'type']),
-        strikeCents: json[r'strikeCents'] == null
-          ? null
-          : num.parse(json[r'strikeCents'].toString()),
-        expiryDay: mapValueOfType<String>(json, r'expiryDay'),
-        expiresAt: mapValueOfType<String>(json, r'expiresAt'),
-        cycle: GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum.fromJson(json[r'cycle']),
-        status: GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum.fromJson(json[r'status']),
+        id: mapValueOfType<String>(json, r'id')!,
+        symbol: mapValueOfType<String>(json, r'symbol')!,
+        type: GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum.fromJson(json[r'type'])!,
+        strikeCents: num.parse('${json[r'strikeCents']}'),
+        expiryDay: mapValueOfType<String>(json, r'expiryDay')!,
+        expiresAt: mapValueOfType<String>(json, r'expiresAt')!,
+        cycle: GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum.fromJson(json[r'cycle'])!,
+        status: GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum.fromJson(json[r'status'])!,
         lastPriceCents: json[r'lastPriceCents'] == null
-          ? null
-          : num.parse(json[r'lastPriceCents'].toString()),
-        openInterestMilli: json[r'openInterestMilli'] == null
-          ? null
-          : num.parse(json[r'openInterestMilli'].toString()),
+            ? null
+            : num.parse('${json[r'lastPriceCents']}'),
+        openInterestMilli: num.parse('${json[r'openInterestMilli']}'),
         partnerSymbol: mapValueOfType<String>(json, r'partnerSymbol'),
-        seriesId: mapValueOfType<String>(json, r'seriesId'),
-        underlyingKind: GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum.fromJson(json[r'underlyingKind']),
-        underlying: mapValueOfType<String>(json, r'underlying'),
-        underlyingName: mapValueOfType<String>(json, r'underlyingName'),
-        code: mapValueOfType<String>(json, r'code'),
+        seriesId: mapValueOfType<String>(json, r'seriesId')!,
+        underlyingKind: GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum.fromJson(json[r'underlyingKind'])!,
+        underlying: mapValueOfType<String>(json, r'underlying')!,
+        underlyingName: mapValueOfType<String>(json, r'underlyingName')!,
+        code: mapValueOfType<String>(json, r'code')!,
       );
     }
     return null;
   }
 
-  static List<GetBuyerVaultMarketOptionPositionResponsePositionsContract> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketOptionPositionResponsePositionsContract.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketOptionPositionResponsePositionsContract>[];
+  static List<GetBuyerVaultMarketOptionPositionResponsePositionsContract> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketOptionPositionResponsePositionsContract>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketOptionPositionResponsePositionsContract.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetBuyerVaultMarketOptionPositionResponsePositionsContract> mapFromJson(dynamic json) {
     final map = <String, GetBuyerVaultMarketOptionPositionResponsePositionsContract>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetBuyerVaultMarketOptionPositionResponsePositionsContract.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetBuyerVaultMarketOptionPositionResponsePositionsContract.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetBuyerVaultMarketOptionPositionResponsePositionsContract-objects as value to a dart map
-  static Map<String, List<GetBuyerVaultMarketOptionPositionResponsePositionsContract>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetBuyerVaultMarketOptionPositionResponsePositionsContract>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetBuyerVaultMarketOptionPositionResponsePositionsContract>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetBuyerVaultMarketOptionPositionResponsePositionsContract.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetBuyerVaultMarketOptionPositionResponsePositionsContract.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'id',
+    'symbol',
+    'type',
+    'strikeCents',
+    'expiryDay',
+    'expiresAt',
+    'cycle',
+    'status',
+    'openInterestMilli',
+    'seriesId',
+    'underlyingKind',
+    'underlying',
+    'underlyingName',
+    'code',
+  };
 }
 
 
-class GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum._(this.value);
+enum GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum {
+  put._(r'put'),
+  call._(r'call'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const put = GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum._(r'put');
-  static const call = GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum._(r'call');
+  /// Returns the instance of [GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum? fromJson(dynamic value) => GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum].
-  static const values = <GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum>[
-    put,
-    call,
-  ];
-
-  static GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum fromJson(dynamic value) =>
-    GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum] to String,
@@ -235,9 +304,10 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnumTypeTran
 
   const GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnumTypeTransformer._();
 
-  String encode(GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum data) => data.value;
+  String encode(GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum.
+  /// Returns the instance of [GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -245,13 +315,16 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnumTypeTran
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'put': return GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum.put;
         case r'call': return GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnum.call;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -259,40 +332,47 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnumTypeTran
     return null;
   }
 
-  /// Singleton [GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnumTypeTransformer] instance.
-  static GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerVaultMarketOptionPositionResponsePositionsContractTypeEnumTypeTransformer? _instance;
 }
 
 
 
-class GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum._(this.value);
+enum GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum {
+  weekly._(r'weekly'),
+  monthly._(r'monthly'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const weekly = GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum._(r'weekly');
-  static const monthly = GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum._(r'monthly');
+  /// Returns the instance of [GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum? fromJson(dynamic value) => GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum].
-  static const values = <GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum>[
-    weekly,
-    monthly,
-  ];
-
-  static GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum fromJson(dynamic value) =>
-    GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum] to String,
@@ -302,9 +382,10 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnumTypeTra
 
   const GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnumTypeTransformer._();
 
-  String encode(GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum data) => data.value;
+  String encode(GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum.
+  /// Returns the instance of [GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -312,13 +393,16 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnumTypeTra
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'weekly': return GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum.weekly;
         case r'monthly': return GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnum.monthly;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -326,46 +410,50 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnumTypeTra
     return null;
   }
 
-  /// Singleton [GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnumTypeTransformer] instance.
-  static GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerVaultMarketOptionPositionResponsePositionsContractCycleEnumTypeTransformer? _instance;
 }
 
 
 
-class GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum._(this.value);
+enum GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum {
+  expired._(r'expired'),
+  open._(r'open'),
+  delisted._(r'delisted'),
+  settled._(r'settled'),
+  frozen._(r'frozen'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const expired = GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum._(r'expired');
-  static const open = GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum._(r'open');
-  static const delisted = GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum._(r'delisted');
-  static const settled = GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum._(r'settled');
-  static const frozen = GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum._(r'frozen');
+  /// Returns the instance of [GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum? fromJson(dynamic value) => GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum].
-  static const values = <GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum>[
-    expired,
-    open,
-    delisted,
-    settled,
-    frozen,
-  ];
-
-  static GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum fromJson(dynamic value) =>
-    GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum] to String,
@@ -375,9 +463,10 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnumTypeTr
 
   const GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnumTypeTransformer._();
 
-  String encode(GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum data) => data.value;
+  String encode(GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum.
+  /// Returns the instance of [GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -385,16 +474,19 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnumTypeTr
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'expired': return GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum.expired;
         case r'open': return GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum.open;
         case r'delisted': return GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum.delisted;
         case r'settled': return GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum.settled;
         case r'frozen': return GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnum.frozen;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -402,42 +494,48 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnumTypeTr
     return null;
   }
 
-  /// Singleton [GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnumTypeTransformer] instance.
-  static GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerVaultMarketOptionPositionResponsePositionsContractStatusEnumTypeTransformer? _instance;
 }
 
 
 
-class GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum {
-  /// Instantiate a new enum with the provided [value].
-  const GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum._(this.value);
+enum GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum {
+  key._(r'key'),
+  share._(r'share'),
+  index_._(r'index'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const key = GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum._(r'key');
-  static const share = GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum._(r'share');
-  static const index = GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum._(r'index');
+  /// Returns the instance of [GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum? fromJson(dynamic value) => GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum].
-  static const values = <GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum>[
-    key,
-    share,
-    index,
-  ];
-
-  static GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum fromJson(dynamic value) =>
-    GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnumTypeTransformer().decode(value);
-
-  static List<GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum>[];
+  /// Returns a [List] containing instances of [GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum] to String,
@@ -447,9 +545,10 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEn
 
   const GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnumTypeTransformer._();
 
-  String encode(GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum data) => data.value;
+  String encode(GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum.
+  /// Returns the instance of [GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -457,14 +556,17 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEn
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum decode(dynamic data, {bool allowNull}) {
+  GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'key': return GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum.key;
         case r'share': return GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum.share;
-        case r'index': return GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum.index;
+        case r'index': return GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnum.index_;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -472,8 +574,8 @@ class GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEn
     return null;
   }
 
-  /// Singleton [GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnumTypeTransformer] instance.
-  static GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static GetBuyerVaultMarketOptionPositionResponsePositionsContractUnderlyingKindEnumTypeTransformer? _instance;
 }
 
 

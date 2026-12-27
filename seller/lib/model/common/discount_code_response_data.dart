@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,273 +13,346 @@ part of openapi.api;
 class DiscountCodeResponseData {
   /// Returns a new [DiscountCodeResponseData] instance.
   DiscountCodeResponseData({
-    @required this.id,
-    this.name,
-    @required this.active,
-    @required this.createdAt,
-    @required this.updatedAt,
-    this.expiresAt,
-    @required this.status,
-    this.storefrontId,
+    required this.status,
+    required this.id,
     this.kind,
-    @required this.code,
-    this.sellerUserId,
+    required this.active,
+    this.name,
+    required this.createdAt,
+    required this.updatedAt,
+    this.expiresAt,
+    this.storefrontId,
+    required this.code,
     this.batchId,
+    this.sellerUserId,
     this.startsAt,
-    @required this.discountType,
+    required this.discountType,
     this.percentOffBps,
     this.fixedOffCents,
-    @required this.minOrderCents,
-    this.platformListingIds,
+    required this.minOrderCents,
+    this.platformListingIds = const [],
     this.maxRedemptions,
-    @required this.redemptionCount,
-    this.rules,
-    @required this.givenCents,
+    required this.redemptionCount,
+    this.rules = const {},
+    required this.givenCents,
     this.parentCodeId,
-    @required this.autoApply,
+    required this.autoApply,
   });
+
+  String status;
 
   String id;
 
-  String name;
+  String? kind;
 
   bool active;
+
+  String? name;
 
   DateTime createdAt;
 
   DateTime updatedAt;
 
-  DateTime expiresAt;
+  DateTime? expiresAt;
 
-  String status;
-
-  String storefrontId;
-
-  String kind;
+  String? storefrontId;
 
   String code;
 
-  String sellerUserId;
+  String? batchId;
 
-  String batchId;
+  String? sellerUserId;
 
-  DateTime startsAt;
+  DateTime? startsAt;
 
   String discountType;
 
-  num percentOffBps;
+  num? percentOffBps;
 
-  num fixedOffCents;
+  num? fixedOffCents;
 
   num minOrderCents;
 
-  List<String> platformListingIds;
+  List<String>? platformListingIds;
 
-  num maxRedemptions;
+  num? maxRedemptions;
 
   num redemptionCount;
 
-  Map<String, Object> rules;
+  Map<String, Object>? rules;
 
   num givenCents;
 
-  String parentCodeId;
+  String? parentCodeId;
 
   bool autoApply;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is DiscountCodeResponseData &&
-     other.id == id &&
-     other.name == name &&
-     other.active == active &&
-     other.createdAt == createdAt &&
-     other.updatedAt == updatedAt &&
-     other.expiresAt == expiresAt &&
-     other.status == status &&
-     other.storefrontId == storefrontId &&
-     other.kind == kind &&
-     other.code == code &&
-     other.sellerUserId == sellerUserId &&
-     other.batchId == batchId &&
-     other.startsAt == startsAt &&
-     other.discountType == discountType &&
-     other.percentOffBps == percentOffBps &&
-     other.fixedOffCents == fixedOffCents &&
-     other.minOrderCents == minOrderCents &&
-     other.platformListingIds == platformListingIds &&
-     other.maxRedemptions == maxRedemptions &&
-     other.redemptionCount == redemptionCount &&
-     other.rules == rules &&
-     other.givenCents == givenCents &&
-     other.parentCodeId == parentCodeId &&
-     other.autoApply == autoApply;
+    other.status == status &&
+    other.id == id &&
+    other.kind == kind &&
+    other.active == active &&
+    other.name == name &&
+    other.createdAt == createdAt &&
+    other.updatedAt == updatedAt &&
+    other.expiresAt == expiresAt &&
+    other.storefrontId == storefrontId &&
+    other.code == code &&
+    other.batchId == batchId &&
+    other.sellerUserId == sellerUserId &&
+    other.startsAt == startsAt &&
+    other.discountType == discountType &&
+    other.percentOffBps == percentOffBps &&
+    other.fixedOffCents == fixedOffCents &&
+    other.minOrderCents == minOrderCents &&
+    _deepEquality.equals(other.platformListingIds, platformListingIds) &&
+    other.maxRedemptions == maxRedemptions &&
+    other.redemptionCount == redemptionCount &&
+    _deepEquality.equals(other.rules, rules) &&
+    other.givenCents == givenCents &&
+    other.parentCodeId == parentCodeId &&
+    other.autoApply == autoApply;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (id == null ? 0 : id.hashCode) +
-    (name == null ? 0 : name.hashCode) +
-    (active == null ? 0 : active.hashCode) +
-    (createdAt == null ? 0 : createdAt.hashCode) +
-    (updatedAt == null ? 0 : updatedAt.hashCode) +
-    (expiresAt == null ? 0 : expiresAt.hashCode) +
-    (status == null ? 0 : status.hashCode) +
-    (storefrontId == null ? 0 : storefrontId.hashCode) +
-    (kind == null ? 0 : kind.hashCode) +
-    (code == null ? 0 : code.hashCode) +
-    (sellerUserId == null ? 0 : sellerUserId.hashCode) +
-    (batchId == null ? 0 : batchId.hashCode) +
-    (startsAt == null ? 0 : startsAt.hashCode) +
-    (discountType == null ? 0 : discountType.hashCode) +
-    (percentOffBps == null ? 0 : percentOffBps.hashCode) +
-    (fixedOffCents == null ? 0 : fixedOffCents.hashCode) +
-    (minOrderCents == null ? 0 : minOrderCents.hashCode) +
-    (platformListingIds == null ? 0 : platformListingIds.hashCode) +
-    (maxRedemptions == null ? 0 : maxRedemptions.hashCode) +
-    (redemptionCount == null ? 0 : redemptionCount.hashCode) +
-    (rules == null ? 0 : rules.hashCode) +
-    (givenCents == null ? 0 : givenCents.hashCode) +
-    (parentCodeId == null ? 0 : parentCodeId.hashCode) +
-    (autoApply == null ? 0 : autoApply.hashCode);
+    // ignore: unnecessary_parenthesis
+    (status.hashCode) +
+    (id.hashCode) +
+    (kind == null ? 0 : kind!.hashCode) +
+    (active.hashCode) +
+    (name == null ? 0 : name!.hashCode) +
+    (createdAt.hashCode) +
+    (updatedAt.hashCode) +
+    (expiresAt == null ? 0 : expiresAt!.hashCode) +
+    (storefrontId == null ? 0 : storefrontId!.hashCode) +
+    (code.hashCode) +
+    (batchId == null ? 0 : batchId!.hashCode) +
+    (sellerUserId == null ? 0 : sellerUserId!.hashCode) +
+    (startsAt == null ? 0 : startsAt!.hashCode) +
+    (discountType.hashCode) +
+    (percentOffBps == null ? 0 : percentOffBps!.hashCode) +
+    (fixedOffCents == null ? 0 : fixedOffCents!.hashCode) +
+    (minOrderCents.hashCode) +
+    (platformListingIds == null ? 0 : platformListingIds!.hashCode) +
+    (maxRedemptions == null ? 0 : maxRedemptions!.hashCode) +
+    (redemptionCount.hashCode) +
+    (rules == null ? 0 : rules!.hashCode) +
+    (givenCents.hashCode) +
+    (parentCodeId == null ? 0 : parentCodeId!.hashCode) +
+    (autoApply.hashCode);
 
   @override
-  String toString() => 'DiscountCodeResponseData[id=$id, name=$name, active=$active, createdAt=$createdAt, updatedAt=$updatedAt, expiresAt=$expiresAt, status=$status, storefrontId=$storefrontId, kind=$kind, code=$code, sellerUserId=$sellerUserId, batchId=$batchId, startsAt=$startsAt, discountType=$discountType, percentOffBps=$percentOffBps, fixedOffCents=$fixedOffCents, minOrderCents=$minOrderCents, platformListingIds=$platformListingIds, maxRedemptions=$maxRedemptions, redemptionCount=$redemptionCount, rules=$rules, givenCents=$givenCents, parentCodeId=$parentCodeId, autoApply=$autoApply]';
+  String toString() => 'DiscountCodeResponseData[status=$status, id=$id, kind=$kind, active=$active, name=$name, createdAt=$createdAt, updatedAt=$updatedAt, expiresAt=$expiresAt, storefrontId=$storefrontId, code=$code, batchId=$batchId, sellerUserId=$sellerUserId, startsAt=$startsAt, discountType=$discountType, percentOffBps=$percentOffBps, fixedOffCents=$fixedOffCents, minOrderCents=$minOrderCents, platformListingIds=$platformListingIds, maxRedemptions=$maxRedemptions, redemptionCount=$redemptionCount, rules=$rules, givenCents=$givenCents, parentCodeId=$parentCodeId, autoApply=$autoApply]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'id'] = id;
-    if (name != null) {
-      json[r'name'] = name;
+      json[r'status'] = this.status;
+      json[r'id'] = this.id;
+    if (this.kind != null) {
+      json[r'kind'] = this.kind;
+    } else {
+      json[r'kind'] = null;
     }
-      json[r'active'] = active;
-      json[r'createdAt'] = createdAt.toUtc().toIso8601String();
-      json[r'updatedAt'] = updatedAt.toUtc().toIso8601String();
-    if (expiresAt != null) {
-      json[r'expiresAt'] = expiresAt.toUtc().toIso8601String();
+      json[r'active'] = this.active;
+    if (this.name != null) {
+      json[r'name'] = this.name;
+    } else {
+      json[r'name'] = null;
     }
-      json[r'status'] = status;
-    if (storefrontId != null) {
-      json[r'storefrontId'] = storefrontId;
+      json[r'createdAt'] = this.createdAt.toUtc().toIso8601String();
+      json[r'updatedAt'] = this.updatedAt.toUtc().toIso8601String();
+    if (this.expiresAt != null) {
+      json[r'expiresAt'] = this.expiresAt!.toUtc().toIso8601String();
+    } else {
+      json[r'expiresAt'] = null;
     }
-    if (kind != null) {
-      json[r'kind'] = kind;
+    if (this.storefrontId != null) {
+      json[r'storefrontId'] = this.storefrontId;
+    } else {
+      json[r'storefrontId'] = null;
     }
-      json[r'code'] = code;
-    if (sellerUserId != null) {
-      json[r'sellerUserId'] = sellerUserId;
+      json[r'code'] = this.code;
+    if (this.batchId != null) {
+      json[r'batchId'] = this.batchId;
+    } else {
+      json[r'batchId'] = null;
     }
-    if (batchId != null) {
-      json[r'batchId'] = batchId;
+    if (this.sellerUserId != null) {
+      json[r'sellerUserId'] = this.sellerUserId;
+    } else {
+      json[r'sellerUserId'] = null;
     }
-    if (startsAt != null) {
-      json[r'startsAt'] = startsAt.toUtc().toIso8601String();
+    if (this.startsAt != null) {
+      json[r'startsAt'] = this.startsAt!.toUtc().toIso8601String();
+    } else {
+      json[r'startsAt'] = null;
     }
-      json[r'discountType'] = discountType;
-    if (percentOffBps != null) {
-      json[r'percentOffBps'] = percentOffBps;
+      json[r'discountType'] = this.discountType;
+    if (this.percentOffBps != null) {
+      json[r'percentOffBps'] = this.percentOffBps;
+    } else {
+      json[r'percentOffBps'] = null;
     }
-    if (fixedOffCents != null) {
-      json[r'fixedOffCents'] = fixedOffCents;
+    if (this.fixedOffCents != null) {
+      json[r'fixedOffCents'] = this.fixedOffCents;
+    } else {
+      json[r'fixedOffCents'] = null;
     }
-      json[r'minOrderCents'] = minOrderCents;
-    if (platformListingIds != null) {
-      json[r'platformListingIds'] = platformListingIds;
+      json[r'minOrderCents'] = this.minOrderCents;
+    if (this.platformListingIds != null) {
+      json[r'platformListingIds'] = this.platformListingIds;
+    } else {
+      json[r'platformListingIds'] = null;
     }
-    if (maxRedemptions != null) {
-      json[r'maxRedemptions'] = maxRedemptions;
+    if (this.maxRedemptions != null) {
+      json[r'maxRedemptions'] = this.maxRedemptions;
+    } else {
+      json[r'maxRedemptions'] = null;
     }
-      json[r'redemptionCount'] = redemptionCount;
-    if (rules != null) {
-      json[r'rules'] = rules;
+      json[r'redemptionCount'] = this.redemptionCount;
+    if (this.rules != null) {
+      json[r'rules'] = this.rules;
+    } else {
+      json[r'rules'] = null;
     }
-      json[r'givenCents'] = givenCents;
-    if (parentCodeId != null) {
-      json[r'parentCodeId'] = parentCodeId;
+      json[r'givenCents'] = this.givenCents;
+    if (this.parentCodeId != null) {
+      json[r'parentCodeId'] = this.parentCodeId;
+    } else {
+      json[r'parentCodeId'] = null;
     }
-      json[r'autoApply'] = autoApply;
+      json[r'autoApply'] = this.autoApply;
     return json;
   }
 
   /// Returns a new [DiscountCodeResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static DiscountCodeResponseData fromJson(dynamic value) {
+  static DiscountCodeResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'status'), 'Required key "DiscountCodeResponseData[status]" is missing from JSON.');
+        assert(json[r'status'] != null, 'Required key "DiscountCodeResponseData[status]" has a null value in JSON.');
+        assert(json.containsKey(r'id'), 'Required key "DiscountCodeResponseData[id]" is missing from JSON.');
+        assert(json[r'id'] != null, 'Required key "DiscountCodeResponseData[id]" has a null value in JSON.');
+        assert(json.containsKey(r'active'), 'Required key "DiscountCodeResponseData[active]" is missing from JSON.');
+        assert(json[r'active'] != null, 'Required key "DiscountCodeResponseData[active]" has a null value in JSON.');
+        assert(json.containsKey(r'createdAt'), 'Required key "DiscountCodeResponseData[createdAt]" is missing from JSON.');
+        assert(json[r'createdAt'] != null, 'Required key "DiscountCodeResponseData[createdAt]" has a null value in JSON.');
+        assert(json.containsKey(r'updatedAt'), 'Required key "DiscountCodeResponseData[updatedAt]" is missing from JSON.');
+        assert(json[r'updatedAt'] != null, 'Required key "DiscountCodeResponseData[updatedAt]" has a null value in JSON.');
+        assert(json.containsKey(r'code'), 'Required key "DiscountCodeResponseData[code]" is missing from JSON.');
+        assert(json[r'code'] != null, 'Required key "DiscountCodeResponseData[code]" has a null value in JSON.');
+        assert(json.containsKey(r'discountType'), 'Required key "DiscountCodeResponseData[discountType]" is missing from JSON.');
+        assert(json[r'discountType'] != null, 'Required key "DiscountCodeResponseData[discountType]" has a null value in JSON.');
+        assert(json.containsKey(r'minOrderCents'), 'Required key "DiscountCodeResponseData[minOrderCents]" is missing from JSON.');
+        assert(json[r'minOrderCents'] != null, 'Required key "DiscountCodeResponseData[minOrderCents]" has a null value in JSON.');
+        assert(json.containsKey(r'redemptionCount'), 'Required key "DiscountCodeResponseData[redemptionCount]" is missing from JSON.');
+        assert(json[r'redemptionCount'] != null, 'Required key "DiscountCodeResponseData[redemptionCount]" has a null value in JSON.');
+        assert(json.containsKey(r'givenCents'), 'Required key "DiscountCodeResponseData[givenCents]" is missing from JSON.');
+        assert(json[r'givenCents'] != null, 'Required key "DiscountCodeResponseData[givenCents]" has a null value in JSON.');
+        assert(json.containsKey(r'autoApply'), 'Required key "DiscountCodeResponseData[autoApply]" is missing from JSON.');
+        assert(json[r'autoApply'] != null, 'Required key "DiscountCodeResponseData[autoApply]" has a null value in JSON.');
+        return true;
+      }());
+
       return DiscountCodeResponseData(
-        id: mapValueOfType<String>(json, r'id'),
-        name: mapValueOfType<String>(json, r'name'),
-        active: mapValueOfType<bool>(json, r'active'),
-        createdAt: mapDateTime(json, r'createdAt', ''),
-        updatedAt: mapDateTime(json, r'updatedAt', ''),
-        expiresAt: mapDateTime(json, r'expiresAt', ''),
-        status: mapValueOfType<String>(json, r'status'),
-        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        status: mapValueOfType<String>(json, r'status')!,
+        id: mapValueOfType<String>(json, r'id')!,
         kind: mapValueOfType<String>(json, r'kind'),
-        code: mapValueOfType<String>(json, r'code'),
-        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
+        active: mapValueOfType<bool>(json, r'active')!,
+        name: mapValueOfType<String>(json, r'name'),
+        createdAt: mapDateTime(json, r'createdAt', r'')!,
+        updatedAt: mapDateTime(json, r'updatedAt', r'')!,
+        expiresAt: mapDateTime(json, r'expiresAt', r''),
+        storefrontId: mapValueOfType<String>(json, r'storefrontId'),
+        code: mapValueOfType<String>(json, r'code')!,
         batchId: mapValueOfType<String>(json, r'batchId'),
-        startsAt: mapDateTime(json, r'startsAt', ''),
-        discountType: mapValueOfType<String>(json, r'discountType'),
+        sellerUserId: mapValueOfType<String>(json, r'sellerUserId'),
+        startsAt: mapDateTime(json, r'startsAt', r''),
+        discountType: mapValueOfType<String>(json, r'discountType')!,
         percentOffBps: json[r'percentOffBps'] == null
-          ? null
-          : num.parse(json[r'percentOffBps'].toString()),
+            ? null
+            : num.parse('${json[r'percentOffBps']}'),
         fixedOffCents: json[r'fixedOffCents'] == null
-          ? null
-          : num.parse(json[r'fixedOffCents'].toString()),
-        minOrderCents: json[r'minOrderCents'] == null
-          ? null
-          : num.parse(json[r'minOrderCents'].toString()),
-        platformListingIds: json[r'platformListingIds'] is List
-          ? (json[r'platformListingIds'] as List).cast<String>()
-          : null,
+            ? null
+            : num.parse('${json[r'fixedOffCents']}'),
+        minOrderCents: num.parse('${json[r'minOrderCents']}'),
+        platformListingIds: json[r'platformListingIds'] is Iterable
+            ? (json[r'platformListingIds'] as Iterable).cast<String>().toList(growable: false)
+            : const [],
         maxRedemptions: json[r'maxRedemptions'] == null
-          ? null
-          : num.parse(json[r'maxRedemptions'].toString()),
-        redemptionCount: json[r'redemptionCount'] == null
-          ? null
-          : num.parse(json[r'redemptionCount'].toString()),
-        rules: mapValueOfType<Map<String, Object>>(json, r'rules'),
-        givenCents: json[r'givenCents'] == null
-          ? null
-          : num.parse(json[r'givenCents'].toString()),
+            ? null
+            : num.parse('${json[r'maxRedemptions']}'),
+        redemptionCount: num.parse('${json[r'redemptionCount']}'),
+        rules: mapCastOfType<String, Object>(json, r'rules') ?? const {},
+        givenCents: num.parse('${json[r'givenCents']}'),
         parentCodeId: mapValueOfType<String>(json, r'parentCodeId'),
-        autoApply: mapValueOfType<bool>(json, r'autoApply'),
+        autoApply: mapValueOfType<bool>(json, r'autoApply')!,
       );
     }
     return null;
   }
 
-  static List<DiscountCodeResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(DiscountCodeResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <DiscountCodeResponseData>[];
+  static List<DiscountCodeResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <DiscountCodeResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = DiscountCodeResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, DiscountCodeResponseData> mapFromJson(dynamic json) {
     final map = <String, DiscountCodeResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = DiscountCodeResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = DiscountCodeResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of DiscountCodeResponseData-objects as value to a dart map
-  static Map<String, List<DiscountCodeResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<DiscountCodeResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<DiscountCodeResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = DiscountCodeResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = DiscountCodeResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'status',
+    'id',
+    'active',
+    'createdAt',
+    'updatedAt',
+    'code',
+    'discountType',
+    'minOrderCents',
+    'redemptionCount',
+    'givenCents',
+    'autoApply',
+  };
 }
 

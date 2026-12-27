@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -20,67 +20,90 @@ class UpdateSpatialSceneNodeRequest {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is UpdateSpatialSceneNodeRequest &&
-     other.position == position;
+    _deepEquality.equals(other.position, position);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (position == null ? 0 : position.hashCode);
+    // ignore: unnecessary_parenthesis
+    (position.hashCode);
 
   @override
   String toString() => 'UpdateSpatialSceneNodeRequest[position=$position]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'position'] = position;
+      json[r'position'] = this.position;
     return json;
   }
 
   /// Returns a new [UpdateSpatialSceneNodeRequest] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static UpdateSpatialSceneNodeRequest fromJson(dynamic value) {
+  static UpdateSpatialSceneNodeRequest? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'position'), 'Required key "UpdateSpatialSceneNodeRequest[position]" is missing from JSON.');
+        assert(json[r'position'] != null, 'Required key "UpdateSpatialSceneNodeRequest[position]" has a null value in JSON.');
+        return true;
+      }());
+
       return UpdateSpatialSceneNodeRequest(
-        position: json[r'position'] is List
-          ? (json[r'position'] as List).cast<num>()
-          : null,
+        position: json[r'position'] is Iterable
+            ? (json[r'position'] as Iterable).cast<num>().toList(growable: false)
+            : const [],
       );
     }
     return null;
   }
 
-  static List<UpdateSpatialSceneNodeRequest> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(UpdateSpatialSceneNodeRequest.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <UpdateSpatialSceneNodeRequest>[];
+  static List<UpdateSpatialSceneNodeRequest> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <UpdateSpatialSceneNodeRequest>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = UpdateSpatialSceneNodeRequest.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, UpdateSpatialSceneNodeRequest> mapFromJson(dynamic json) {
     final map = <String, UpdateSpatialSceneNodeRequest>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = UpdateSpatialSceneNodeRequest.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = UpdateSpatialSceneNodeRequest.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of UpdateSpatialSceneNodeRequest-objects as value to a dart map
-  static Map<String, List<UpdateSpatialSceneNodeRequest>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<UpdateSpatialSceneNodeRequest>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<UpdateSpatialSceneNodeRequest>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = UpdateSpatialSceneNodeRequest.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = UpdateSpatialSceneNodeRequest.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'position',
+  };
 }
 

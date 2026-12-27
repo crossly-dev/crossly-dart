@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,11 +13,11 @@ part of openapi.api;
 class ListCreatorEarningTrendItem {
   /// Returns a new [ListCreatorEarningTrendItem] instance.
   ListCreatorEarningTrendItem({
-    @required this.at,
-    @required this.rail,
-    @required this.unit,
-    @required this.net,
-    @required this.count,
+    required this.at,
+    required this.rail,
+    required this.unit,
+    required this.net,
+    required this.count,
   });
 
   /// The bucket's first day, YYYY-MM-DD (UTC).
@@ -33,117 +33,156 @@ class ListCreatorEarningTrendItem {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is ListCreatorEarningTrendItem &&
-     other.at == at &&
-     other.rail == rail &&
-     other.unit == unit &&
-     other.net == net &&
-     other.count == count;
+    other.at == at &&
+    other.rail == rail &&
+    other.unit == unit &&
+    other.net == net &&
+    other.count == count;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (at == null ? 0 : at.hashCode) +
-    (rail == null ? 0 : rail.hashCode) +
-    (unit == null ? 0 : unit.hashCode) +
-    (net == null ? 0 : net.hashCode) +
-    (count == null ? 0 : count.hashCode);
+    // ignore: unnecessary_parenthesis
+    (at.hashCode) +
+    (rail.hashCode) +
+    (unit.hashCode) +
+    (net.hashCode) +
+    (count.hashCode);
 
   @override
   String toString() => 'ListCreatorEarningTrendItem[at=$at, rail=$rail, unit=$unit, net=$net, count=$count]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'at'] = at;
-      json[r'rail'] = rail;
-      json[r'unit'] = unit;
-      json[r'net'] = net;
-      json[r'count'] = count;
+      json[r'at'] = this.at;
+      json[r'rail'] = this.rail;
+      json[r'unit'] = this.unit;
+      json[r'net'] = this.net;
+      json[r'count'] = this.count;
     return json;
   }
 
   /// Returns a new [ListCreatorEarningTrendItem] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static ListCreatorEarningTrendItem fromJson(dynamic value) {
+  static ListCreatorEarningTrendItem? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'at'), 'Required key "ListCreatorEarningTrendItem[at]" is missing from JSON.');
+        assert(json[r'at'] != null, 'Required key "ListCreatorEarningTrendItem[at]" has a null value in JSON.');
+        assert(json.containsKey(r'rail'), 'Required key "ListCreatorEarningTrendItem[rail]" is missing from JSON.');
+        assert(json[r'rail'] != null, 'Required key "ListCreatorEarningTrendItem[rail]" has a null value in JSON.');
+        assert(json.containsKey(r'unit'), 'Required key "ListCreatorEarningTrendItem[unit]" is missing from JSON.');
+        assert(json[r'unit'] != null, 'Required key "ListCreatorEarningTrendItem[unit]" has a null value in JSON.');
+        assert(json.containsKey(r'net'), 'Required key "ListCreatorEarningTrendItem[net]" is missing from JSON.');
+        assert(json[r'net'] != null, 'Required key "ListCreatorEarningTrendItem[net]" has a null value in JSON.');
+        assert(json.containsKey(r'count'), 'Required key "ListCreatorEarningTrendItem[count]" is missing from JSON.');
+        assert(json[r'count'] != null, 'Required key "ListCreatorEarningTrendItem[count]" has a null value in JSON.');
+        return true;
+      }());
+
       return ListCreatorEarningTrendItem(
-        at: mapValueOfType<String>(json, r'at'),
-        rail: ListCreatorEarningTrendItemRailEnum.fromJson(json[r'rail']),
-        unit: ListCreatorEarningTrendItemUnitEnum.fromJson(json[r'unit']),
-        net: mapValueOfType<String>(json, r'net'),
-        count: json[r'count'] == null
-          ? null
-          : num.parse(json[r'count'].toString()),
+        at: mapValueOfType<String>(json, r'at')!,
+        rail: ListCreatorEarningTrendItemRailEnum.fromJson(json[r'rail'])!,
+        unit: ListCreatorEarningTrendItemUnitEnum.fromJson(json[r'unit'])!,
+        net: mapValueOfType<String>(json, r'net')!,
+        count: num.parse('${json[r'count']}'),
       );
     }
     return null;
   }
 
-  static List<ListCreatorEarningTrendItem> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorEarningTrendItem.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorEarningTrendItem>[];
+  static List<ListCreatorEarningTrendItem> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorEarningTrendItem>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorEarningTrendItem.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, ListCreatorEarningTrendItem> mapFromJson(dynamic json) {
     final map = <String, ListCreatorEarningTrendItem>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = ListCreatorEarningTrendItem.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ListCreatorEarningTrendItem.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of ListCreatorEarningTrendItem-objects as value to a dart map
-  static Map<String, List<ListCreatorEarningTrendItem>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<ListCreatorEarningTrendItem>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<ListCreatorEarningTrendItem>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = ListCreatorEarningTrendItem.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ListCreatorEarningTrendItem.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'at',
+    'rail',
+    'unit',
+    'net',
+    'count',
+  };
 }
 
 
-class ListCreatorEarningTrendItemRailEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListCreatorEarningTrendItemRailEnum._(this.value);
+enum ListCreatorEarningTrendItemRailEnum {
+  cash._(r'cash'),
+  cosm._(r'cosm'),
+  cbx._(r'cbx'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListCreatorEarningTrendItemRailEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cash = ListCreatorEarningTrendItemRailEnum._(r'cash');
-  static const cosm = ListCreatorEarningTrendItemRailEnum._(r'cosm');
-  static const cbx = ListCreatorEarningTrendItemRailEnum._(r'cbx');
+  /// Returns the instance of [ListCreatorEarningTrendItemRailEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListCreatorEarningTrendItemRailEnum? fromJson(dynamic value) => ListCreatorEarningTrendItemRailEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListCreatorEarningTrendItemRailEnum].
-  static const values = <ListCreatorEarningTrendItemRailEnum>[
-    cash,
-    cosm,
-    cbx,
-  ];
-
-  static ListCreatorEarningTrendItemRailEnum fromJson(dynamic value) =>
-    ListCreatorEarningTrendItemRailEnumTypeTransformer().decode(value);
-
-  static List<ListCreatorEarningTrendItemRailEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorEarningTrendItemRailEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorEarningTrendItemRailEnum>[];
+  /// Returns a [List] containing instances of [ListCreatorEarningTrendItemRailEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListCreatorEarningTrendItemRailEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorEarningTrendItemRailEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorEarningTrendItemRailEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListCreatorEarningTrendItemRailEnum] to String,
@@ -153,9 +192,10 @@ class ListCreatorEarningTrendItemRailEnumTypeTransformer {
 
   const ListCreatorEarningTrendItemRailEnumTypeTransformer._();
 
-  String encode(ListCreatorEarningTrendItemRailEnum data) => data.value;
+  String encode(ListCreatorEarningTrendItemRailEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListCreatorEarningTrendItemRailEnum.
+  /// Returns the instance of [ListCreatorEarningTrendItemRailEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -163,14 +203,17 @@ class ListCreatorEarningTrendItemRailEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListCreatorEarningTrendItemRailEnum decode(dynamic data, {bool allowNull}) {
+  ListCreatorEarningTrendItemRailEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListCreatorEarningTrendItemRailEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cash': return ListCreatorEarningTrendItemRailEnum.cash;
         case r'cosm': return ListCreatorEarningTrendItemRailEnum.cosm;
         case r'cbx': return ListCreatorEarningTrendItemRailEnum.cbx;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -178,42 +221,48 @@ class ListCreatorEarningTrendItemRailEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListCreatorEarningTrendItemRailEnumTypeTransformer] instance.
-  static ListCreatorEarningTrendItemRailEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListCreatorEarningTrendItemRailEnumTypeTransformer? _instance;
 }
 
 
 
-class ListCreatorEarningTrendItemUnitEnum {
-  /// Instantiate a new enum with the provided [value].
-  const ListCreatorEarningTrendItemUnitEnum._(this.value);
+enum ListCreatorEarningTrendItemUnitEnum {
+  cbxBaseUnits._(r'cbx_base_units'),
+  usdCents._(r'usd_cents'),
+  cosmBaseUnits._(r'cosm_base_units'),
+  ;
+
+  /// Instantiate a new enum with the provided value.
+  const ListCreatorEarningTrendItemUnitEnum._(this._value);
 
   /// The underlying value of this enum member.
-  final String value;
+  final String _value;
 
   @override
-  String toString() => value ?? '';
+  String toString() => _value;
 
-  String toJson() => value;
+  /// Encodes this enum as a value suitable for JSON.
+  String toJson() => _value;
 
-  static const cbxBaseUnits = ListCreatorEarningTrendItemUnitEnum._(r'cbx_base_units');
-  static const usdCents = ListCreatorEarningTrendItemUnitEnum._(r'usd_cents');
-  static const cosmBaseUnits = ListCreatorEarningTrendItemUnitEnum._(r'cosm_base_units');
+  /// Returns the instance of [ListCreatorEarningTrendItemUnitEnum] that was successfully decoded
+  /// from the passed [value] on success, null otherwise.
+  static ListCreatorEarningTrendItemUnitEnum? fromJson(dynamic value) => ListCreatorEarningTrendItemUnitEnumTypeTransformer().decode(value);
 
-  /// List of all possible values in this [enum][ListCreatorEarningTrendItemUnitEnum].
-  static const values = <ListCreatorEarningTrendItemUnitEnum>[
-    cbxBaseUnits,
-    usdCents,
-    cosmBaseUnits,
-  ];
-
-  static ListCreatorEarningTrendItemUnitEnum fromJson(dynamic value) =>
-    ListCreatorEarningTrendItemUnitEnumTypeTransformer().decode(value);
-
-  static List<ListCreatorEarningTrendItemUnitEnum> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(ListCreatorEarningTrendItemUnitEnum.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <ListCreatorEarningTrendItemUnitEnum>[];
+  /// Returns a [List] containing instances of [ListCreatorEarningTrendItemUnitEnum]
+  /// that were successfully decoded from the passed [JSON][json].
+  static List<ListCreatorEarningTrendItemUnitEnum> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ListCreatorEarningTrendItemUnitEnum>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ListCreatorEarningTrendItemUnitEnum.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 }
 
 /// Transformation class that can [encode] an instance of [ListCreatorEarningTrendItemUnitEnum] to String,
@@ -223,9 +272,10 @@ class ListCreatorEarningTrendItemUnitEnumTypeTransformer {
 
   const ListCreatorEarningTrendItemUnitEnumTypeTransformer._();
 
-  String encode(ListCreatorEarningTrendItemUnitEnum data) => data.value;
+  String encode(ListCreatorEarningTrendItemUnitEnum data) => data._value;
 
-  /// Decodes a [dynamic value][data] to a ListCreatorEarningTrendItemUnitEnum.
+  /// Returns the instance of [ListCreatorEarningTrendItemUnitEnum] that was successfully decoded
+  /// from the passed [data] value on success, null otherwise.
   ///
   /// If [allowNull] is true and the [dynamic value][data] cannot be decoded successfully,
   /// then null is returned. However, if [allowNull] is false and the [dynamic value][data]
@@ -233,14 +283,17 @@ class ListCreatorEarningTrendItemUnitEnumTypeTransformer {
   ///
   /// The [allowNull] is very handy when an API changes and a new enum value is added or removed,
   /// and users are still using an old app with the old code.
-  ListCreatorEarningTrendItemUnitEnum decode(dynamic data, {bool allowNull}) {
+  ListCreatorEarningTrendItemUnitEnum? decode(dynamic data, {bool allowNull = true}) {
+    if (data is ListCreatorEarningTrendItemUnitEnum) {
+      return data;
+    }
     if (data != null) {
-      switch (data.toString()) {
+      switch (data) {
         case r'cbx_base_units': return ListCreatorEarningTrendItemUnitEnum.cbxBaseUnits;
         case r'usd_cents': return ListCreatorEarningTrendItemUnitEnum.usdCents;
         case r'cosm_base_units': return ListCreatorEarningTrendItemUnitEnum.cosmBaseUnits;
         default:
-          if (allowNull == false) {
+          if (!allowNull) {
             throw ArgumentError('Unknown enum value to decode: $data');
           }
       }
@@ -248,8 +301,8 @@ class ListCreatorEarningTrendItemUnitEnumTypeTransformer {
     return null;
   }
 
-  /// Singleton [ListCreatorEarningTrendItemUnitEnumTypeTransformer] instance.
-  static ListCreatorEarningTrendItemUnitEnumTypeTransformer _instance;
+  /// The singleton instance of this transformer.
+  static ListCreatorEarningTrendItemUnitEnumTypeTransformer? _instance;
 }
 
 

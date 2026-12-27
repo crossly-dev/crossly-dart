@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -17,31 +17,47 @@ class CreateProfileShareCardRequestRef {
     this.timeframe,
   });
 
-  String key;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? key;
 
-  String timeframe;
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? timeframe;
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is CreateProfileShareCardRequestRef &&
-     other.key == key &&
-     other.timeframe == timeframe;
+    other.key == key &&
+    other.timeframe == timeframe;
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (key == null ? 0 : key.hashCode) +
-    (timeframe == null ? 0 : timeframe.hashCode);
+    // ignore: unnecessary_parenthesis
+    (key == null ? 0 : key!.hashCode) +
+    (timeframe == null ? 0 : timeframe!.hashCode);
 
   @override
   String toString() => 'CreateProfileShareCardRequestRef[key=$key, timeframe=$timeframe]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-    if (key != null) {
-      json[r'key'] = key;
+    if (this.key != null) {
+      json[r'key'] = this.key;
+    } else {
+      json[r'key'] = null;
     }
-    if (timeframe != null) {
-      json[r'timeframe'] = timeframe;
+    if (this.timeframe != null) {
+      json[r'timeframe'] = this.timeframe;
+    } else {
+      json[r'timeframe'] = null;
     }
     return json;
   }
@@ -49,9 +65,17 @@ class CreateProfileShareCardRequestRef {
   /// Returns a new [CreateProfileShareCardRequestRef] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static CreateProfileShareCardRequestRef fromJson(dynamic value) {
+  static CreateProfileShareCardRequestRef? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        return true;
+      }());
+
       return CreateProfileShareCardRequestRef(
         key: mapValueOfType<String>(json, r'key'),
         timeframe: mapValueOfType<String>(json, r'timeframe'),
@@ -60,36 +84,48 @@ class CreateProfileShareCardRequestRef {
     return null;
   }
 
-  static List<CreateProfileShareCardRequestRef> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(CreateProfileShareCardRequestRef.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <CreateProfileShareCardRequestRef>[];
+  static List<CreateProfileShareCardRequestRef> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <CreateProfileShareCardRequestRef>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = CreateProfileShareCardRequestRef.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, CreateProfileShareCardRequestRef> mapFromJson(dynamic json) {
     final map = <String, CreateProfileShareCardRequestRef>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = CreateProfileShareCardRequestRef.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = CreateProfileShareCardRequestRef.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of CreateProfileShareCardRequestRef-objects as value to a dart map
-  static Map<String, List<CreateProfileShareCardRequestRef>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<CreateProfileShareCardRequestRef>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<CreateProfileShareCardRequestRef>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = CreateProfileShareCardRequestRef.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = CreateProfileShareCardRequestRef.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+  };
 }
 

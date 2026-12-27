@@ -1,7 +1,7 @@
 //
 // AUTO-GENERATED FILE, DO NOT MODIFY!
 //
-// @dart=2.0
+// @dart=2.18
 
 // ignore_for_file: unused_element, unused_import
 // ignore_for_file: always_put_required_named_parameters_first
@@ -13,7 +13,7 @@ part of openapi.api;
 class GetRestockOrderResponseData {
   /// Returns a new [GetRestockOrderResponseData] instance.
   GetRestockOrderResponseData({
-    @required this.order,
+    required this.order,
     this.lines = const [],
     this.receipts = const [],
   });
@@ -26,36 +26,50 @@ class GetRestockOrderResponseData {
 
   @override
   bool operator ==(Object other) => identical(this, other) || other is GetRestockOrderResponseData &&
-     other.order == order &&
-     other.lines == lines &&
-     other.receipts == receipts;
+    other.order == order &&
+    _deepEquality.equals(other.lines, lines) &&
+    _deepEquality.equals(other.receipts, receipts);
 
   @override
   int get hashCode =>
-  // ignore: unnecessary_parenthesis
-    (order == null ? 0 : order.hashCode) +
-    (lines == null ? 0 : lines.hashCode) +
-    (receipts == null ? 0 : receipts.hashCode);
+    // ignore: unnecessary_parenthesis
+    (order.hashCode) +
+    (lines.hashCode) +
+    (receipts.hashCode);
 
   @override
   String toString() => 'GetRestockOrderResponseData[order=$order, lines=$lines, receipts=$receipts]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
-      json[r'order'] = order;
-      json[r'lines'] = lines;
-      json[r'receipts'] = receipts;
+      json[r'order'] = this.order;
+      json[r'lines'] = this.lines;
+      json[r'receipts'] = this.receipts;
     return json;
   }
 
   /// Returns a new [GetRestockOrderResponseData] instance and imports its values from
   /// [value] if it's a [Map], null otherwise.
   // ignore: prefer_constructors_over_static_methods
-  static GetRestockOrderResponseData fromJson(dynamic value) {
+  static GetRestockOrderResponseData? fromJson(dynamic value) {
     if (value is Map) {
       final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        assert(json.containsKey(r'order'), 'Required key "GetRestockOrderResponseData[order]" is missing from JSON.');
+        assert(json[r'order'] != null, 'Required key "GetRestockOrderResponseData[order]" has a null value in JSON.');
+        assert(json.containsKey(r'lines'), 'Required key "GetRestockOrderResponseData[lines]" is missing from JSON.');
+        assert(json[r'lines'] != null, 'Required key "GetRestockOrderResponseData[lines]" has a null value in JSON.');
+        assert(json.containsKey(r'receipts'), 'Required key "GetRestockOrderResponseData[receipts]" is missing from JSON.');
+        assert(json[r'receipts'] != null, 'Required key "GetRestockOrderResponseData[receipts]" has a null value in JSON.');
+        return true;
+      }());
+
       return GetRestockOrderResponseData(
-        order: ListRestockOrdersItem.fromJson(json[r'order']),
+        order: ListRestockOrdersItem.fromJson(json[r'order'])!,
         lines: GetRestockOrderResponseDataLines.listFromJson(json[r'lines']),
         receipts: CreateRestockOrderReceiveResponseDataReceipt.listFromJson(json[r'receipts']),
       );
@@ -63,36 +77,51 @@ class GetRestockOrderResponseData {
     return null;
   }
 
-  static List<GetRestockOrderResponseData> listFromJson(dynamic json, {bool emptyIsNull, bool growable,}) =>
-    json is List && json.isNotEmpty
-      ? json.map(GetRestockOrderResponseData.fromJson).toList(growable: true == growable)
-      : true == emptyIsNull ? null : <GetRestockOrderResponseData>[];
+  static List<GetRestockOrderResponseData> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <GetRestockOrderResponseData>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = GetRestockOrderResponseData.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
 
   static Map<String, GetRestockOrderResponseData> mapFromJson(dynamic json) {
     final map = <String, GetRestockOrderResponseData>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) => map[key] = GetRestockOrderResponseData.fromJson(value));
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = GetRestockOrderResponseData.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
     }
     return map;
   }
 
   // maps a json object with a list of GetRestockOrderResponseData-objects as value to a dart map
-  static Map<String, List<GetRestockOrderResponseData>> mapListFromJson(dynamic json, {bool emptyIsNull, bool growable,}) {
+  static Map<String, List<GetRestockOrderResponseData>> mapListFromJson(dynamic json, {bool growable = false,}) {
     final map = <String, List<GetRestockOrderResponseData>>{};
     if (json is Map && json.isNotEmpty) {
-      json
-        .cast<String, dynamic>()
-        .forEach((key, dynamic value) {
-          map[key] = GetRestockOrderResponseData.listFromJson(
-            value,
-            emptyIsNull: emptyIsNull,
-            growable: growable,
-          );
-        });
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = GetRestockOrderResponseData.listFromJson(entry.value, growable: growable,);
+      }
     }
     return map;
   }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'order',
+    'lines',
+    'receipts',
+  };
 }
 
